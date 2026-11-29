@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <!-- Windows executable icon generated at multiple sizes from Assets/app.svg. -->
+    <!-- Windows executable icon supplied with the Gramedika logo. -->
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
 
     <!-- Product identity shown in Windows file properties / installers. AssemblyName stays

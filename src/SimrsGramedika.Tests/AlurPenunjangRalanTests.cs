@@ -75,6 +75,37 @@ public sealed class AlurPenunjangRalanTests
         Assert.Contains(await labRepo.GetItemsAsync(LabCategory.PK, [noPk]), row => row.Detail == "Rincian 2");
         Assert.Equal(noPa, Assert.Single(await labRepo.GetListAsync(LabCategory.PA, labFilter)).NoOrder);
         Assert.Equal(noMb, Assert.Single(await labRepo.GetListAsync(LabCategory.MB, labFilter)).NoOrder);
+        // Waktu sampel rawat jalan memicu papan kategori terkait, seperti DlgCariPermintaanLab Khanza.
+        var board = new AntrianRepository(context);
+        foreach (var (kategori, noOrder, tabel, flag, jenis) in new[]
+                 {
+                     (LabCategory.PK, noPk, "permintaan_lab", "antrilabpk", AntrianBoardKind.LabPk),
+                     (LabCategory.PA, noPa, "permintaan_labpa", "antrilabpa", AntrianBoardKind.LabPa),
+                     (LabCategory.MB, noMb, "permintaan_labmb", "antrilabmb", AntrianBoardKind.LabMb),
+                 })
+        {
+            await labRepo.UpdateSampelAsync(kategori, noOrder, DateTime.Today.AddHours(9));
+            Assert.Equal(1, await db.CountAsync($"SELECT COUNT(*) FROM {flag} WHERE status='1'"));
+            var snapshotPapan = await board.LoadAsync(jenis);
+            Assert.True(snapshotPapan.Calls[0].Ring);
+            Assert.Contains(rawat, snapshotPapan.Calls[0].Text);
+            Assert.False((await board.LoadAsync(jenis)).Calls[0].Ring);
+            await db.ExecAsync($"UPDATE {tabel} SET tgl_sampel='0000-00-00',jam_sampel='00:00:00' WHERE noorder=@p0", noOrder);
+        }
+        await Assert.ThrowsAsync<InvalidOperationException>(() => labRepo.UpdateSampelAsync(LabCategory.PK, "TIDAK-ADA", DateTime.Now));
+        await db.ExecAsync("UPDATE permintaan_labpa SET status='ranap' WHERE noorder=@p0", noPa);
+        await labRepo.UpdateSampelAsync(LabCategory.PA, noPa, DateTime.Today.AddHours(9));
+        Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM antrilabpa WHERE status='1'"));
+        await db.ExecAsync("UPDATE permintaan_labpa SET status='ralan',tgl_sampel='0000-00-00',jam_sampel='00:00:00' WHERE noorder=@p0", noPa);
+        await db.ExecAsync("RENAME TABLE antrilabpk TO antrilabpk_uji_simpan");
+        try
+        {
+            var gagal = await Assert.ThrowsAsync<InvalidOperationException>(() => labRepo.UpdateSampelAsync(LabCategory.PK, noPk, DateTime.Today.AddHours(10)));
+            Assert.Contains("Waktu sampel sudah tersimpan", gagal.Message);
+            Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM permintaan_lab WHERE noorder=@p0 AND tgl_sampel=CURRENT_DATE AND jam_sampel='10:00:00'", noPk));
+        }
+        finally { await db.ExecAsync("RENAME TABLE antrilabpk_uji_simpan TO antrilabpk"); }
+        await db.ExecAsync("UPDATE permintaan_lab SET tgl_sampel='0000-00-00',jam_sampel='00:00:00' WHERE noorder=@p0", noPk);
         var radRepo = new RadiologiPermintaanRepository(context);
         Assert.Equal(noRad, Assert.Single(await radRepo.GetItemRowsAsync(new(RadiologiLokasi.RawatJalan, today, today, null, null, rawat, false))).NoOrder);
         var resume = new ResumeRalanService(settings, rawat, rm, user);

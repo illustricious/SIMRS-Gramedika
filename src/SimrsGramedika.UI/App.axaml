@@ -10,9 +10,6 @@
              logo red #E50108, with restrained blue tints and neutral surfaces. -->
         <ResourceDictionary>
             <Thickness x:Key="MenuFlyoutPresenterThemePadding">3</Thickness>
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceInclude Source="avares://SimrsGramedika.UI/Styles/AppMark.axaml" />
-            </ResourceDictionary.MergedDictionaries>
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
                     <SolidColorBrush x:Key="TegasPageBrush">#EAF1FC</SolidColorBrush>

@@ -222,10 +222,28 @@ public class LabPermintaanRepository(SimrsGramedikaDbContext db) : ILabPermintaa
 
     public async Task UpdateSampelAsync(LabCategory category, string noOrder, DateTime waktu, CancellationToken ct = default)
     {
+        if (category is not (LabCategory.PK or LabCategory.PA or LabCategory.MB)) throw new ArgumentOutOfRangeException(nameof(category));
         var hdr = Tables(category).Header;
+        var status = await db.Database.SqlQueryRaw<string>($"SELECT status AS Value FROM {hdr} WHERE noorder={{0}}", noOrder)
+            .SingleOrDefaultAsync(ct);
+        if (status is null) throw new InvalidOperationException($"Permintaan '{noOrder}' tidak ditemukan.");
         var n = await db.Database.ExecuteSqlRawAsync(
             $"update {hdr} set tgl_sampel={{0}}, jam_sampel={{1}} where noorder={{2}}",
             [waktu.ToString("yyyy-MM-dd"), waktu.ToString("HH:mm:ss"), noOrder], ct);
         if (n == 0) throw new InvalidOperationException($"Permintaan '{noOrder}' tidak ditemukan.");
+        if (status.Equals("ralan", StringComparison.OrdinalIgnoreCase))
+        {
+            var flag = category switch { LabCategory.PK => "antrilabpk", LabCategory.PA => "antrilabpa", LabCategory.MB => "antrilabmb", _ => throw new ArgumentOutOfRangeException(nameof(category)) };
+            // Penanda Khanza adalah MyISAM: waktu sampel sudah tersimpan walaupun pengiriman sinyal gagal.
+            try
+            {
+                await db.Database.ExecuteSqlRawAsync($"DELETE FROM {flag}", ct);
+                await db.Database.ExecuteSqlRawAsync($"INSERT INTO {flag} VALUES('1')", ct);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                throw new InvalidOperationException("Waktu sampel sudah tersimpan, tetapi sinyal panggilan laboratorium gagal dikirim. Periksa koneksi dan papan antrean.", ex);
+            }
+        }
     }
 }

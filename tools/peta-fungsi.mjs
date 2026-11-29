@@ -197,6 +197,7 @@ const manual = {
   'SimrsGramedika.Data/LabPeriksaRepository.cs': [['antrilabpk2 antrilabpa2 antrilabmb2', [T, H]]],
   'SimrsGramedika.Data/LabPermintaanRepository.cs': [
     ['permintaan_lab permintaan_labpa permintaan_labmb', [U, H]],
+    ['antrilabpk antrilabpa antrilabmb', [T, H]],
     ['permintaan_pemeriksaan_lab permintaan_pemeriksaan_labpa permintaan_pemeriksaan_labmb permintaan_detail_permintaan_lab permintaan_detail_permintaan_labmb', [H]]],
   'SimrsGramedika.Data/RawatInapRepository.cs': [['kamar_inap', [T, U, H]], ['reg_periksa kamar', [U]]],
   'SimrsGramedika.Data/RegistrasiRepository.cs': [['reg_periksa', [U]]],

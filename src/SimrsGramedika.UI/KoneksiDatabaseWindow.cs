@@ -50,7 +50,7 @@ public sealed class KoneksiDatabaseWindow : Window
         MinWidth = 640;
         MinHeight = 480;
         WindowStartupLocation = firstRun ? WindowStartupLocation.CenterScreen : WindowStartupLocation.CenterOwner;
-        try { Icon = new WindowIcon(AssetLoader.Open(new Uri("avares://SimrsGramedika.UI/Assets/SIMRS Gramedika Hospital System Icon.png"))); }
+        try { Icon = new WindowIcon(AssetLoader.Open(new Uri("avares://SimrsGramedika.UI/Assets/app.png"))); }
         catch { /* icon is cosmetic */ }
         Ui.Themed(this, BackgroundProperty, "ThemeBackgroundBrush");
 

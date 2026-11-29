@@ -5314,5 +5314,29 @@
   "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|ppMasukPoli": {
     "status": "sebagian",
     "bukti": "Tombol Panggil Masuk Poli pada Kasir memanggil PanggilanPoliService: mencatat mutasi_berkas Sudah Diterima lalu mengganti antripoli untuk dokter/poli. Berbeda dari Java, hanya kunjungan rawat jalan hari ini dan tidak batal yang diterima; MyISAM membuat penanda tidak atomik dengan pencatatan berkas. Fixture dan klik headless sintetis; perangkat nyata serta Java bersamaan belum diuji."
+  },
+  "aksi|permintaan/DlgCariPermintaanLab.java|BtnSampel": {
+    "status": "sebagian",
+    "bukti": "PermintaanLabListView dan LabPermintaanRepository menyimpan waktu sampel; untuk rawat jalan sinyal antrilabpk/pa/mb dikirim ke papan seperti Java. Fixture sintetis mencakup tiga kategori, rawat inap dan kegagalan sinyal; klik headless PK. Pilihan cetak lanjutan, perangkat nyata dan penggunaan bersama Java belum diuji."
+  },
+  "aksi|permintaan/DlgCariPermintaanLab.java|BtnSimpan4": {
+    "status": "sebagian",
+    "bukti": "PermintaanLabListView dan LabPermintaanRepository menyimpan waktu sampel; untuk rawat jalan sinyal antrilabpk/pa/mb dikirim ke papan seperti Java. Fixture sintetis mencakup tiga kategori, rawat inap dan kegagalan sinyal; klik headless PK. Pilihan cetak lanjutan, perangkat nyata dan penggunaan bersama Java belum diuji."
+  },
+  "aksi|permintaan/DlgCariPermintaanLabPA.java|BtnSampel": {
+    "status": "sebagian",
+    "bukti": "PermintaanLabListView dan LabPermintaanRepository menyimpan waktu sampel; untuk rawat jalan sinyal antrilabpk/pa/mb dikirim ke papan seperti Java. Fixture sintetis mencakup tiga kategori, rawat inap dan kegagalan sinyal; klik headless PK. Pilihan cetak lanjutan, perangkat nyata dan penggunaan bersama Java belum diuji."
+  },
+  "aksi|permintaan/DlgCariPermintaanLabPA.java|BtnSimpan4": {
+    "status": "sebagian",
+    "bukti": "PermintaanLabListView dan LabPermintaanRepository menyimpan waktu sampel; untuk rawat jalan sinyal antrilabpk/pa/mb dikirim ke papan seperti Java. Fixture sintetis mencakup tiga kategori, rawat inap dan kegagalan sinyal; klik headless PK. Pilihan cetak lanjutan, perangkat nyata dan penggunaan bersama Java belum diuji."
+  },
+  "aksi|permintaan/DlgCariPermintaanLabMB.java|BtnSampel": {
+    "status": "sebagian",
+    "bukti": "PermintaanLabListView dan LabPermintaanRepository menyimpan waktu sampel; untuk rawat jalan sinyal antrilabpk/pa/mb dikirim ke papan seperti Java. Fixture sintetis mencakup tiga kategori, rawat inap dan kegagalan sinyal; klik headless PK. Pilihan cetak lanjutan, perangkat nyata dan penggunaan bersama Java belum diuji."
+  },
+  "aksi|permintaan/DlgCariPermintaanLabMB.java|BtnSimpan4": {
+    "status": "sebagian",
+    "bukti": "PermintaanLabListView dan LabPermintaanRepository menyimpan waktu sampel; untuk rawat jalan sinyal antrilabpk/pa/mb dikirim ke papan seperti Java. Fixture sintetis mencakup tiga kategori, rawat inap dan kegagalan sinyal; klik headless PK. Pilihan cetak lanjutan, perangkat nyata dan penggunaan bersama Java belum diuji."
   }
 }

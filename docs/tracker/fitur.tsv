@@ -6762,11 +6762,11 @@ aksi|permintaan/DlgCariBookingMCUPerusahaan.java|BtnPrint	aksi	Cetak	permintaan/
 aksi|permintaan/DlgCariBookingMCUPerusahaan.java|BtnKeluar	aksi	Keluar	permintaan/DlgCariBookingMCUPerusahaan.java:542	belum diaudit	
 jendela|permintaan/DlgCariBookingMCUPerusahaan.java|DlgCariBookingMCUPerusahaan	jendela	DlgCariBookingMCUPerusahaan	permintaan/DlgCariBookingMCUPerusahaan.java:1	belum diaudit	
 aksi|permintaan/DlgCariPermintaanLab.java|BtnCloseIn4	aksi	Tutup	permintaan/DlgCariPermintaanLab.java:446	belum diaudit	
-aksi|permintaan/DlgCariPermintaanLab.java|BtnSimpan4	aksi	Simpan	permintaan/DlgCariPermintaanLab.java:459	belum diaudit	
+aksi|permintaan/DlgCariPermintaanLab.java|BtnSimpan4	aksi	Simpan	permintaan/DlgCariPermintaanLab.java:459	sebagian	PermintaanLabListView dan LabPermintaanRepository menyimpan waktu sampel; untuk rawat jalan sinyal antrilabpk/pa/mb dikirim ke papan seperti Java. Fixture sintetis mencakup tiga kategori, rawat inap dan kegagalan sinyal; klik headless PK. Pilihan cetak lanjutan, perangkat nyata dan penggunaan bersama Java belum diuji.
 aksi|permintaan/DlgCariPermintaanLab.java|jButton1	aksi	OK	permintaan/DlgCariPermintaanLab.java:497	belum diaudit	
 aksi|permintaan/DlgCariPermintaanLab.java|BtnCari	aksi	BtnCari	permintaan/DlgCariPermintaanLab.java:582	belum diaudit	
 aksi|permintaan/DlgCariPermintaanLab.java|BtnHapus	aksi	Hapus	permintaan/DlgCariPermintaanLab.java:606	belum diaudit	
-aksi|permintaan/DlgCariPermintaanLab.java|BtnSampel	aksi	Sampel	permintaan/DlgCariPermintaanLab.java:624	belum diaudit	
+aksi|permintaan/DlgCariPermintaanLab.java|BtnSampel	aksi	Sampel	permintaan/DlgCariPermintaanLab.java:624	sebagian	PermintaanLabListView dan LabPermintaanRepository menyimpan waktu sampel; untuk rawat jalan sinyal antrilabpk/pa/mb dikirim ke papan seperti Java. Fixture sintetis mencakup tiga kategori, rawat inap dan kegagalan sinyal; klik headless PK. Pilihan cetak lanjutan, perangkat nyata dan penggunaan bersama Java belum diuji.
 aksi|permintaan/DlgCariPermintaanLab.java|BtnHasil	aksi	Hasil	permintaan/DlgCariPermintaanLab.java:642	belum diaudit	
 aksi|permintaan/DlgCariPermintaanLab.java|BtnAll	aksi	Semua	permintaan/DlgCariPermintaanLab.java:660	belum diaudit	
 aksi|permintaan/DlgCariPermintaanLab.java|BtnPrint	aksi	Cetak	permintaan/DlgCariPermintaanLab.java:678	belum diaudit	
@@ -6799,11 +6799,11 @@ aksi|permintaan/DlgCariPermintaanLab.java|BtnKirimLISSLIMS	aksi	Kirim Permintaan
 aksi|permintaan/DlgCariPermintaanLab.java|BtnAmbilLISSLIMS	aksi	Ambil Hasil dari SLIMS	permintaan/DlgCariPermintaanLab.java:1386	belum diaudit	
 jendela|permintaan/DlgCariPermintaanLab.java|DlgCariPermintaanLab	jendela	DlgCariPermintaanLab	permintaan/DlgCariPermintaanLab.java:1	belum diaudit	
 aksi|permintaan/DlgCariPermintaanLabMB.java|BtnCloseIn4	aksi	Tutup	permintaan/DlgCariPermintaanLabMB.java:397	belum diaudit	
-aksi|permintaan/DlgCariPermintaanLabMB.java|BtnSimpan4	aksi	Simpan	permintaan/DlgCariPermintaanLabMB.java:410	belum diaudit	
+aksi|permintaan/DlgCariPermintaanLabMB.java|BtnSimpan4	aksi	Simpan	permintaan/DlgCariPermintaanLabMB.java:410	sebagian	PermintaanLabListView dan LabPermintaanRepository menyimpan waktu sampel; untuk rawat jalan sinyal antrilabpk/pa/mb dikirim ke papan seperti Java. Fixture sintetis mencakup tiga kategori, rawat inap dan kegagalan sinyal; klik headless PK. Pilihan cetak lanjutan, perangkat nyata dan penggunaan bersama Java belum diuji.
 aksi|permintaan/DlgCariPermintaanLabMB.java|jButton1	aksi	OK	permintaan/DlgCariPermintaanLabMB.java:448	belum diaudit	
 aksi|permintaan/DlgCariPermintaanLabMB.java|BtnCari	aksi	BtnCari	permintaan/DlgCariPermintaanLabMB.java:533	belum diaudit	
 aksi|permintaan/DlgCariPermintaanLabMB.java|BtnHapus	aksi	Hapus	permintaan/DlgCariPermintaanLabMB.java:557	belum diaudit	
-aksi|permintaan/DlgCariPermintaanLabMB.java|BtnSampel	aksi	Sampel	permintaan/DlgCariPermintaanLabMB.java:575	belum diaudit	
+aksi|permintaan/DlgCariPermintaanLabMB.java|BtnSampel	aksi	Sampel	permintaan/DlgCariPermintaanLabMB.java:575	sebagian	PermintaanLabListView dan LabPermintaanRepository menyimpan waktu sampel; untuk rawat jalan sinyal antrilabpk/pa/mb dikirim ke papan seperti Java. Fixture sintetis mencakup tiga kategori, rawat inap dan kegagalan sinyal; klik headless PK. Pilihan cetak lanjutan, perangkat nyata dan penggunaan bersama Java belum diuji.
 aksi|permintaan/DlgCariPermintaanLabMB.java|BtnHasil	aksi	Hasil	permintaan/DlgCariPermintaanLabMB.java:593	belum diaudit	
 aksi|permintaan/DlgCariPermintaanLabMB.java|BtnAll	aksi	Semua	permintaan/DlgCariPermintaanLabMB.java:611	belum diaudit	
 aksi|permintaan/DlgCariPermintaanLabMB.java|BtnPrint	aksi	Cetak	permintaan/DlgCariPermintaanLabMB.java:629	belum diaudit	
@@ -6818,10 +6818,10 @@ aksi|permintaan/DlgCariPermintaanLabMB.java|BtnBarcodePermintaan	aksi	Barcode No
 aksi|permintaan/DlgCariPermintaanLabMB.java|BtnBarcodePermintaan2	aksi	Barcode No.Permintaan 2	permintaan/DlgCariPermintaanLabMB.java:1021	belum diaudit	
 jendela|permintaan/DlgCariPermintaanLabMB.java|DlgCariPermintaanLabMB	jendela	DlgCariPermintaanLabMB	permintaan/DlgCariPermintaanLabMB.java:1	belum diaudit	
 aksi|permintaan/DlgCariPermintaanLabPA.java|BtnCloseIn4	aksi	Tutup	permintaan/DlgCariPermintaanLabPA.java:451	belum diaudit	
-aksi|permintaan/DlgCariPermintaanLabPA.java|BtnSimpan4	aksi	Simpan	permintaan/DlgCariPermintaanLabPA.java:464	belum diaudit	
+aksi|permintaan/DlgCariPermintaanLabPA.java|BtnSimpan4	aksi	Simpan	permintaan/DlgCariPermintaanLabPA.java:464	sebagian	PermintaanLabListView dan LabPermintaanRepository menyimpan waktu sampel; untuk rawat jalan sinyal antrilabpk/pa/mb dikirim ke papan seperti Java. Fixture sintetis mencakup tiga kategori, rawat inap dan kegagalan sinyal; klik headless PK. Pilihan cetak lanjutan, perangkat nyata dan penggunaan bersama Java belum diuji.
 aksi|permintaan/DlgCariPermintaanLabPA.java|BtnCari	aksi	BtnCari	permintaan/DlgCariPermintaanLabPA.java:564	belum diaudit	
 aksi|permintaan/DlgCariPermintaanLabPA.java|BtnHapus	aksi	Hapus	permintaan/DlgCariPermintaanLabPA.java:588	belum diaudit	
-aksi|permintaan/DlgCariPermintaanLabPA.java|BtnSampel	aksi	Sampel	permintaan/DlgCariPermintaanLabPA.java:606	belum diaudit	
+aksi|permintaan/DlgCariPermintaanLabPA.java|BtnSampel	aksi	Sampel	permintaan/DlgCariPermintaanLabPA.java:606	sebagian	PermintaanLabListView dan LabPermintaanRepository menyimpan waktu sampel; untuk rawat jalan sinyal antrilabpk/pa/mb dikirim ke papan seperti Java. Fixture sintetis mencakup tiga kategori, rawat inap dan kegagalan sinyal; klik headless PK. Pilihan cetak lanjutan, perangkat nyata dan penggunaan bersama Java belum diuji.
 aksi|permintaan/DlgCariPermintaanLabPA.java|BtnHasil	aksi	Hasil	permintaan/DlgCariPermintaanLabPA.java:624	belum diaudit	
 aksi|permintaan/DlgCariPermintaanLabPA.java|BtnAll	aksi	Semua	permintaan/DlgCariPermintaanLabPA.java:642	belum diaudit	
 aksi|permintaan/DlgCariPermintaanLabPA.java|BtnPrint	aksi	Cetak	permintaan/DlgCariPermintaanLabPA.java:660	belum diaudit	

@@ -6,6 +6,18 @@ Ditulis saat pemilik berpindah dari Claude ke ChatGPT. Dokumen ini cukup untuk m
 
 Menulis ulang SIMRS Khanza (Java Swing) menjadi aplikasi C#, .NET 10 dan Avalonia, memakai database Khanza yang sama sehingga bisa berdampingan dengan klien Java. Targetnya fungsi yang setara, bukan hanya layar. Bridging (BPJS, Satu Sehat, dan sejenisnya, Menu L) ditunda di repo ini; pemilik menyiapkannya sebagai aplikasi terpisah ([log 12](12-SESSION-2026-11-27.md#bridging-di-aplikasi-terpisah)).
 
+## Posisi terbaru sesi 30
+
+Source sesi 28–30 dicakup commit terbaru atas permintaan pemilik. EXE portabel lokal baru dan checksum ada di [log sesi 30](30-SESSION-2026-11-30.md); EXE tidak diunggah. Folder `Logo/` tetap lokal. Periksa status push melalui Git.
+
+## Posisi terbaru sesi 29
+
+Commit sampai `fdbc137` sudah di-push ke GitHub atas permintaan pemilik. Perubahan lokal sesi 28 dan ikon aplikasi baru belum di-commit atau di-push; tidak ada EXE baru. Lihat [log sesi 29](29-SESSION-2026-11-30.md).
+
+## Posisi terbaru sesi 28
+
+Penyimpanan waktu sampel laboratorium rawat jalan kini menyalakan penanda antrean PK/PA/MB. Perubahan belum di-commit; lihat [log sesi 28](28-SESSION-2026-11-30.md) dan [audit antrean](../tracker/AUDIT_ANTREAN.md).
+
 ## Posisi terbaru sesi 27
 
 Panggil Masuk Poli dari Kasir tersedia dengan status berkas dan penanda Khanza. Batas MyISAM dan uji tercatat di [audit antrean](../tracker/AUDIT_ANTREAN.md) dan [log sesi 27](27-SESSION-2026-11-29.md). Perubahan sesi 22–27 dicakup commit setelah sesi tersebut atas permintaan pemilik.

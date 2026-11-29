@@ -24,7 +24,7 @@
             <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                 <Border Name="LoginCard" Classes="card" MaxWidth="404" Margin="24,12" VerticalAlignment="Center">
                     <StackPanel>
-                        <Image Source="{StaticResource GramedikaMark}" Width="60" Height="60" Stretch="Uniform"
+                        <Image Source="avares://SimrsGramedika.UI/Assets/app.png" Width="60" Height="60" Stretch="Uniform"
                                HorizontalAlignment="Center" />
                         <TextBlock Text="SIMRS Gramedika" FontSize="26" FontWeight="Bold" Foreground="#152B54"
                                    TextAlignment="Center" TextWrapping="Wrap" Margin="0,12,0,0" />
