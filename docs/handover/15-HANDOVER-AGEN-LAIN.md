@@ -6,6 +6,30 @@ Ditulis saat pemilik berpindah dari Claude ke ChatGPT. Dokumen ini cukup untuk m
 
 Menulis ulang SIMRS Khanza (Java Swing) menjadi aplikasi C#, .NET 10 dan Avalonia, memakai database Khanza yang sama sehingga bisa berdampingan dengan klien Java. Targetnya fungsi yang setara, bukan hanya layar. Bridging (BPJS, Satu Sehat, dan sejenisnya, Menu L) ditunda di repo ini; pemilik menyiapkannya sebagai aplikasi terpisah ([log 12](12-SESSION-2026-11-27.md#bridging-di-aplikasi-terpisah)).
 
+## Posisi terbaru sesi 27
+
+Panggil Masuk Poli dari Kasir tersedia dengan status berkas dan penanda Khanza. Batas MyISAM dan uji tercatat di [audit antrean](../tracker/AUDIT_ANTREAN.md) dan [log sesi 27](27-SESSION-2026-11-29.md). Perubahan sesi 22–27 dicakup commit setelah sesi tersebut atas permintaan pemilik.
+
+## Posisi terbaru sesi 26
+
+Antrean belum siap menggantikan Khanza sepenuhnya. Panggilan farmasi Apotek 2 dan perbaikan polling loket ditambah dan diuji sintetis; tiket loket, pemanggil poli dan suara angka belum ada. Lihat [audit](../tracker/AUDIT_ANTREAN.md) dan [log sesi 26](26-SESSION-2026-11-29.md). Perubahan sesi 22–26 belum di-commit.
+
+## Posisi terbaru sesi 25
+
+Pembatalan cicilan Piutang Obat tersedia dan mengembalikan saldo melalui penghapusan pembayaran serta jurnal pembalik atomik. Fixture sintetis dan klik headless lulus; detail serta batasnya di [log sesi 25](25-SESSION-2026-11-29.md). Perubahan sesi 22–25 belum di-commit.
+
+## Posisi terbaru sesi 24
+
+Pembayaran cicilan Piutang Obat dan jurnal atomik tersedia, dengan uji sintetis termasuk dua pembayaran bersamaan. Pembatalan pembayaran dan uji bersama Java belum tersedia; lihat [log sesi 24](24-SESSION-2026-11-29.md). Perubahan sesi 22–24 belum di-commit.
+
+## Posisi terbaru sesi 23
+
+Daftar Piutang Obat kini menghitung sisa setelah cicilan, diskon dan tidak terbayar, serta menampilkan riwayat dengan hak bayar_piutang. Lihat [log sesi 23](23-SESSION-2026-11-29.md); input dan pembatalan cicilan belum tersedia.
+
+## Posisi terbaru sesi 22
+
+Commit lokal `58f7eab` menyimpan fixture transaksi Piutang Obat. Workspace sesudahnya menambahkan daftar, pencarian dan rincian nota Piutang Obat; pengujian dan batasnya ada di [log sesi 22](22-SESSION-2026-11-29.md). Perubahan sesi 22 belum di-commit atau di-push.
+
 ## Posisi terakhir
 
 | Hal | Keadaan |

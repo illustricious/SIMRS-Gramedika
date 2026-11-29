@@ -40,15 +40,23 @@ public partial class AntrianLoketWindow : Window
         {
             using var db = SimrsGramedikaDbContextFactory.Create(DatabaseSettings.Load());
             var call = await new AntrianRepository(db).GetLoketAsync();
-            if (call is null) return;
+            if (call is null)
+            {
+                _last = null;
+                this.FindControl<TextBlock>("NomorText")!.Text = "-";
+                this.FindControl<TextBlock>("LoketText")!.Text = "-";
+                return;
+            }
 
             this.FindControl<TextBlock>("NomorText")!.Text = call.Antrian.ToString();
             this.FindControl<TextBlock>("LoketText")!.Text = call.Loket.ToString();
 
-            // Same as the legacy display: after showing a call the operator's counter moves to the next number.
-            this.FindControl<TextBox>("NomorBox")!.Text = (call.Antrian + 1).ToString();
-
-            if (_last != call) AntrianBoards.PlayBell(1);
+            // Jangan menimpa nomor yang sedang diketik pada setiap polling.
+            if (_last != call)
+            {
+                this.FindControl<TextBox>("NomorBox")!.Text = (call.Antrian + 1).ToString();
+                AntrianBoards.PlayBell(1);
+            }
             _last = call;
         }
         catch (Exception ex)

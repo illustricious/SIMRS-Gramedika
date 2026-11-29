@@ -48,6 +48,7 @@ public class MenuCScreensTests
                 .Append(("D_btnPembelian", (PageView)new SimrsGramedika.UI.Modules.Farmasi.PembelianView()))
                 .Append(("D_btnReturBeli", (PageView)new SimrsGramedika.UI.Modules.Farmasi.ReturBeliView()))
                 .Append(("D_btnReturJual", (PageView)new SimrsGramedika.UI.Modules.Farmasi.ReturJualView()))
+                .Append(("D_btnPiutang", (PageView)new SimrsGramedika.UI.Modules.Farmasi.PiutangObatView()))
                 .Append(("M_btnLahir", (PageView)new SimrsGramedika.UI.Modules.RekamMedis.KelahiranBayiView()))
                 .Append(("D_btnPermintaanStokObatPasien", (PageView)new SimrsGramedika.UI.Modules.Farmasi.PermintaanStokPasienView()))
                 .Concat(SimrsGramedika.Data.Farmasi.MenuDLists.Masters.Select(kv => ("D_" + kv.Key, (PageView)new MasterView(kv.Value))))

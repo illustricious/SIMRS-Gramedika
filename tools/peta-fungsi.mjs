@@ -182,7 +182,7 @@ const manual = {
     // Ubah resep dilakukan dengan hapus lalu sisip dalam satu transaksi.
     ['resep_dokter resep_dokter_racikan resep_dokter_racikan_detail', [U, H]]],
   'SimrsGramedika.Data/TindakanRalanInputService.cs': [['rawat_jl_dr rawat_jl_pr rawat_jl_drpr', [H]]],
-  'SimrsGramedika.Data/Farmasi/ValidasiResepService.cs': [['detail_obat_racikan obat_racikan detail_pemberian_obat', [H]]],
+  'SimrsGramedika.Data/Farmasi/ValidasiResepService.cs': [['detail_obat_racikan obat_racikan detail_pemberian_obat', [H]], ['antriapotek2 antriapotek3', [T, H]]],
   'SimrsGramedika.Data/PemeriksaanObgynService.cs': [
     ['pemeriksaan_obstetri_ralan pemeriksaan_ginekologi_ralan pemeriksaan_obstetri_ranap pemeriksaan_ginekologi_ranap', [T, U, H]]],
   // Ubah dilakukan dengan hapus lalu sisip dalam satu transaksi.

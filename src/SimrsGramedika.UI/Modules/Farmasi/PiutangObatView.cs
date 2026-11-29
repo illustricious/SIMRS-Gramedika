@@ -35,6 +35,17 @@ public sealed class PiutangObatView : PageView
     private List<PiutangPasien> _pasien = [];
     private List<PiutangBarang> _barang = [];
     private List<PiutangStok> _stokRows = [];
+    private readonly PeriodPicker _periode = new(false, new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1));
+    private readonly TextBox _cariNota = Ui.Text("Cari nota / pasien / barang...");
+    private readonly DataGrid _daftarNota = Ui.Grid(new Col("nota", "No. Nota"), new Col("tanggal", "Tanggal"),
+        new Col("rm", "No. RM"), new Col("pasien", "Pasien"), new Col("petugas", "Petugas"), new Col("lokasi", "Lokasi"),
+        new Col("tempo", "Jatuh Tempo"), new Col("uangmuka", "Uang Muka"), new Col("sisa", "Sisa Piutang"));
+    private readonly DataGrid _rincianNota = Ui.Grid(new Col("kode", "Kode"), new Col("nama", "Barang"), new Col("satuan", "Satuan"),
+        new Col("batch", "Batch"), new Col("faktur", "Faktur"), new Col("harga", "Harga"), new Col("jumlah", "Jumlah"),
+        new Col("subtotal", "Subtotal"), new Col("diskon", "Diskon %"), new Col("nilai", "Diskon"), new Col("total", "Total"), new Col("aturan", "Aturan Pakai"));
+    private readonly DataGrid _cicilanNota = Ui.Grid(new Col("tanggal", "Tanggal"), new Col("akun", "Akun Bayar"),
+        new Col("piutang", "Rekening Piutang"), new Col("cicilan", "Cicilan"), new Col("diskon", "Diskon"),
+        new Col("tidak", "Tidak Terbayar"), new Col("catatan", "Catatan"));
     private string _noRm = "", _namaPasien = "";
 
     public PiutangObatView()
@@ -71,7 +82,27 @@ public sealed class PiutangObatView : PageView
         } };
         var body = new DockPanel { LastChildFill = true };
         DockPanel.SetDock(entry, Dock.Top); body.Children.Add(entry); DockPanel.SetDock(footer, Dock.Bottom); body.Children.Add(footer); body.Children.Add(_items);
-        Build("Piutang Obat & BHP", body, "Input piutang obat dan BHP mengikuti DlgPiutang Khanza: pilih pasien, petugas, lokasi, barang, stok/batch, lalu simpan stok, riwayat, dan jurnal dalam satu transaksi.");
+        _daftarNota.Height = 240;
+        _daftarNota.SelectionChanged += async (_, _) => await MuatRincianAsync();
+        _cariNota.KeyDown += async (_, e) => { if (e.Key == Key.Enter) await CariNotaAsync(); };
+        var daftar = new DockPanel();
+        var filter = Ui.Bar(_cariNota, _periode, Ui.Btn("Tampilkan", async (_, _) => await CariNotaAsync()),
+            Ui.Btn("Bayar Piutang", async (_, _) => await BayarNotaAsync(),
+                AppSession.CurrentUser?.HasPermission(SimrsGramedika.Data.PiutangPasienService.Izin) == true));
+        DockPanel.SetDock(filter, Dock.Top); daftar.Children.Add(filter);
+        var rincian = new TabControl { Items = { new TabItem { Header = "Barang", Content = _rincianNota } } };
+        if (AppSession.CurrentUser?.HasPermission(SimrsGramedika.Data.PiutangPasienService.Izin) == true)
+        {
+            var riwayat = new DockPanel();
+            var aksi = Ui.Bar(Ui.Btn("Batalkan Cicilan Terpilih", async (_, _) => await BatalkanCicilanAsync()));
+            DockPanel.SetDock(aksi, Dock.Bottom); riwayat.Children.Add(aksi); riwayat.Children.Add(_cicilanNota);
+            rincian.Items.Add(new TabItem { Header = "Riwayat Cicilan", Content = riwayat });
+        }
+        DockPanel.SetDock(_daftarNota, Dock.Top); daftar.Children.Add(_daftarNota); daftar.Children.Add(rincian);
+        Build("Piutang Obat & BHP", new TabControl { Items = {
+            new TabItem { Header = "Input Piutang", Content = body },
+            new TabItem { Header = "Daftar Piutang", Content = daftar }
+        } }, "Simpan piutang atau cari nota tersimpan dan lihat rincian barangnya.");
     }
 
     private void BuildColumns()
@@ -101,6 +132,76 @@ public sealed class PiutangObatView : PageView
         _nota.Text = await _repo.NomorBerikutnyaAsync(_tanggal.Value);
         Hitung();
     });
+
+    private async Task CariNotaAsync() => await RunAsync(CariNotaCoreAsync);
+
+    private async Task CariNotaCoreAsync()
+    {
+        _rincianNota.ItemsSource = null;
+        _cicilanNota.ItemsSource = null;
+        var rows = await _repo.CariNotaAsync(_periode.From, _periode.To, _cariNota.Text);
+        Ui.FillRows(_daftarNota, rows.Select(r => new GridRow([
+            r.S("nota_piutang"), Ui.Fmt(r, new Col("tgl_piutang", "")), r.S("no_rkm_medis"), r.S("nm_pasien"),
+            r.S("petugas"), r.S("lokasi"), Ui.Fmt(r, new Col("tgltempo", "")), Ui.Money(r.D("uangmuka")), Ui.Money(r.D("sisa_terkini"))], r)));
+        Ui.Info(StatusText, $"{rows.Count:N0} nota ditampilkan (maksimal 500); pilih nota untuk melihat rincian.");
+    }
+
+    private async Task BayarNotaAsync()
+    {
+        if (Ui.Selected<Row>(_daftarNota) is not { } nota) { Ui.Err(StatusText, "Pilih nota piutang terlebih dahulu."); return; }
+        if (AppSession.CurrentUser is not { } user || !user.HasPermission(SimrsGramedika.Data.PiutangPasienService.Izin))
+        { Ui.Err(StatusText, "Akun tidak memiliki hak Bayar Piutang."); return; }
+        if (TopLevel.GetTopLevel(this) is not Window owner) { Ui.Err(StatusText, "Jendela pembayaran tidak tersedia."); return; }
+        var sisa = decimal.Round((decimal)nota.D("sisa_terkini"), 4, MidpointRounding.AwayFromZero);
+        if (sisa <= 0) { Ui.Err(StatusText, "Nota ini sudah lunas."); return; }
+        var dialog = new BayarPiutangObatWindow(user, nota.S("nota_piutang"), sisa);
+        if (await dialog.ShowDialog<bool>(owner))
+            await RunAsync(async () =>
+            {
+                try { await CariNotaCoreAsync(); }
+                catch (Exception ex) { throw new InvalidOperationException("Pembayaran sudah tercatat, tetapi daftar gagal dimuat ulang. Gunakan Tampilkan.", ex); }
+            }, "Pembayaran piutang obat tercatat; pilih nota untuk melihat riwayat terbaru.");
+    }
+
+    private async Task BatalkanCicilanAsync()
+    {
+        if (Ui.Selected<Row>(_daftarNota) is not { } nota || Ui.Selected<SimrsGramedika.Data.CicilanPiutang>(_cicilanNota) is not { } cicilan)
+        { Ui.Err(StatusText, "Pilih nota dan cicilan yang akan dibatalkan."); return; }
+        if (AppSession.CurrentUser is not { } user || !user.HasPermission(SimrsGramedika.Data.PiutangPasienService.Izin))
+        { Ui.Err(StatusText, "Akun tidak memiliki hak Bayar Piutang."); return; }
+        var nomor = nota.S("nota_piutang");
+        if (!await Dialogs.ConfirmAsync(this, "Batalkan Cicilan", $"Batalkan cicilan {cicilan.Tanggal:dd/MM/yyyy} pada nota {nomor} sebesar {cicilan.Total.ToString("#,0.####", Ui.Id)}? Saldo akan dikembalikan dan jurnal dibalik.")) return;
+        await RunAsync(async () =>
+        {
+            await new BayarPiutangObatService(_settings, user).BatalkanAsync(nomor, cicilan);
+            try { await CariNotaCoreAsync(); }
+            catch (Exception ex) { throw new InvalidOperationException("Cicilan sudah dibatalkan, tetapi daftar gagal dimuat ulang. Gunakan Tampilkan.", ex); }
+        }, "Cicilan dibatalkan; pilih nota untuk melihat saldo dan riwayat terbaru.");
+    }
+
+    private async Task MuatRincianAsync()
+    {
+        _rincianNota.ItemsSource = null;
+        _cicilanNota.ItemsSource = null;
+        if (Ui.Selected<Row>(_daftarNota) is not { } nota) return;
+        await RunAsync(async () =>
+        {
+            var rows = await _repo.RincianNotaAsync(nota.S("nota_piutang"));
+            if (Ui.Selected<Row>(_daftarNota) != nota) return;
+            Ui.FillRows(_rincianNota, rows.Select(r => new GridRow([
+                r.S("kode_brng"), r.S("nama_brng"), r.S("satuan"), r.S("no_batch"), r.S("no_faktur"),
+                Ui.Money(r.D("h_jual")), r.D("jumlah").ToString("N2", Ui.Id), Ui.Money(r.D("subtotal")),
+                r.D("dis").ToString("N2", Ui.Id), Ui.Money(r.D("bsr_dis")), Ui.Money(r.D("total")), r.S("aturan_pakai")], r)));
+            if (AppSession.CurrentUser is { } user && user.HasPermission(SimrsGramedika.Data.PiutangPasienService.Izin))
+            {
+                var cicilan = await new SimrsGramedika.Data.PiutangPasienService(_settings, user).RiwayatAsync(nota.S("nota_piutang"));
+                if (Ui.Selected<Row>(_daftarNota) != nota) return;
+                Ui.FillRows(_cicilanNota, cicilan.Select(c => new GridRow([
+                    c.Tanggal.ToString("dd/MM/yyyy"), c.NamaRekeningBayar, c.RekeningPiutang, Ui.Money((double)c.Cicilan),
+                    Ui.Money((double)c.Diskon), Ui.Money((double)c.TidakTerbayar), c.Catatan], c)));
+            }
+        });
+    }
 
     private async Task<bool> ConfigPpnAsync()
     {

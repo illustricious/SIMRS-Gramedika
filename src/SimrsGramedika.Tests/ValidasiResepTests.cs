@@ -1,5 +1,6 @@
 using SimrsGramedika.Config;
 using SimrsGramedika.Core.Auth;
+using SimrsGramedika.Data;
 using SimrsGramedika.Data.Farmasi;
 using SimrsGramedika.Data.Sql;
 
@@ -44,7 +45,7 @@ public class ValidasiResepTests
                      "set_lokasi", "bangsal", "billing", "resep_dokter_racikan", "resep_dokter", "resep_obat", "reg_periksa", "pasien",
                      "dokter", "poliklinik", "penjab", "metode_racik", "resep_dokter_racikan_detail", "obat_racikan",
                      "detail_obat_racikan", "set_depo_ranap", "set_harga_obat_ranap", "kamar", "kamar_inap", "set_akun_ranap",
-                     "returpasien",
+                     "returpasien", "antriapotek2", "antriapotek3",
                  })
             await db.ExecAsync($"DELETE FROM {t}");
         await db.ExecAsync("INSERT INTO pasien(no_rkm_medis,nm_pasien) VALUES('000001','PASIEN SINTETIS')");
@@ -113,6 +114,32 @@ public class ValidasiResepTests
     {
         Assert.Equal(3, ValidasiResepService.Total(1, 2.5, 0, 0));
         Assert.Equal(3300, ValidasiResepService.Total(1500, 2, 200, 100));
+    }
+
+    [FixtureFact]
+    public async Task PanggilanFarmasiMasukKePapanDanBisaDipanggilUlang()
+    {
+        await using var db = await Db.OpenAsync(Settings());
+        await SiapkanAsync(db);
+        var service = Service();
+        await Assert.ThrowsAsync<InvalidOperationException>(() => new ValidasiResepService(Settings(), new()).PanggilAsync(Resep, PanggilanFarmasi.Validasi));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => service.PanggilAsync("TIDAKADA", PanggilanFarmasi.Validasi));
+        await service.PanggilAsync(Resep, PanggilanFarmasi.Validasi);
+        Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM antriapotek2 WHERE no_resep=@p0 AND no_rawat=@p1 AND status='1'", Resep, Rawat));
+        await using var context = SimrsGramedikaDbContextFactory.Create(Settings());
+        var board = new AntrianRepository(context);
+        var panggilan = await board.LoadAsync(AntrianBoardKind.Apotek2);
+        Assert.Single(panggilan.Rows);
+        Assert.True(panggilan.Calls[0].Ring);
+        Assert.Contains(Resep, panggilan.Calls[0].Text);
+        Assert.False((await board.LoadAsync(AntrianBoardKind.Apotek2)).Calls[0].Ring);
+        await service.PanggilAsync(Resep, PanggilanFarmasi.Validasi);
+        Assert.True((await board.LoadAsync(AntrianBoardKind.Apotek2)).Calls[0].Ring);
+        await service.PanggilAsync(Resep, PanggilanFarmasi.Penyerahan);
+        Assert.True((await board.LoadAsync(AntrianBoardKind.Apotek2)).Calls[1].Ring);
+        await db.ExecAsync("UPDATE resep_obat SET status='ranap' WHERE no_resep=@p0", Resep);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => service.PanggilAsync(Resep, PanggilanFarmasi.Validasi));
+        Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM antriapotek2 WHERE no_resep=@p0", Resep));
     }
 
     [FixtureFact]

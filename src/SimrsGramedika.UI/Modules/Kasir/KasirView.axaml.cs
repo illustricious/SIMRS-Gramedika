@@ -18,6 +18,7 @@ public partial class KasirView : UserControl
     private KasirBillItem? _current;
     private bool _loading;
     private bool _paying;
+    private bool _calling;
 
     public KasirView()
     {
@@ -92,7 +93,7 @@ public partial class KasirView : UserControl
 
     private async Task CariAsync(string? noRawat)
     {
-        if (_loading || _paying) return;
+        if (_loading || _paying || _calling) return;
         _current = null;
         var panel = this.FindControl<StackPanel>("BillPanel")!;
         panel.IsVisible = false;
@@ -132,6 +133,7 @@ public partial class KasirView : UserControl
 
             _current = bill;
             panel.IsVisible = true;
+            this.FindControl<Button>("PanggilPoliButton")!.IsVisible = !bill.Ranap && AppSession.CurrentUser?.HasPermission(PanggilanPoliService.Izin) == true;
             this.FindControl<TextBlock>("PatientText")!.Text = $"{bill.NamaPasien} · No. RM {bill.NoRekamMedis} · No. Rawat {bill.NoRawat}";
             this.FindControl<DataGrid>("RincianGrid")!.ItemsSource = bill.Rincian;
             this.FindControl<TextBlock>("TotalText")!.Text = Rupiah(bill.Total);
@@ -162,9 +164,24 @@ public partial class KasirView : UserControl
         }
     }
 
+    private async void OnPanggilPoliClick(object? sender, RoutedEventArgs e)
+    {
+        if (_loading || _paying || _calling || _current is not { Ranap: false } bill || AppSession.CurrentUser is not { } user) return;
+        var tombol = this.FindControl<Button>("PanggilPoliButton")!;
+        _calling = true;
+        tombol.IsEnabled = false;
+        try
+        {
+            var panggilan = await new PanggilanPoliService(DatabaseSettings.Load(), user).PanggilAsync(bill.NoRawat);
+            Status($"Panggilan nomor {panggilan.NoReg} untuk {bill.NamaPasien} dikirim ke papan poli. Berkas ditandai sudah diterima.", berhasil: true);
+        }
+        catch (Exception ex) { Status($"Panggilan poli: {ex.Message}"); }
+        finally { tombol.IsEnabled = true; _calling = false; }
+    }
+
     private async void OnBayarClick(object? sender, RoutedEventArgs e)
     {
-        if (_paying || _current is not { AlasanBelumBisaBayar: null, StatusBayar: "Belum Bayar" } bill || !BolehAkses(bill.Ranap) || AppSession.CurrentUser is not { } user) return;
+        if (_paying || _calling || _current is not { AlasanBelumBisaBayar: null, StatusBayar: "Belum Bayar" } bill || !BolehAkses(bill.Ranap) || AppSession.CurrentUser is not { } user) return;
         var akun = this.FindControl<ComboBox>("AkunBayarBox")!.SelectedItem as string;
         KasirPiutang? piutang = null;
         if (this.FindControl<CheckBox>("PiutangCheck")!.IsChecked == true)
@@ -382,9 +399,10 @@ public partial class KasirView : UserControl
         finally { tombol.IsEnabled = true; }
     }
 
-    private void Status(string? text)
+    private void Status(string? text, bool berhasil = false)
     {
         var status = this.FindControl<TextBlock>("NotFoundText")!;
+        status.Foreground = berhasil ? Avalonia.Media.Brushes.ForestGreen : Avalonia.Media.Brushes.Firebrick;
         status.Text = text;
         status.IsVisible = !string.IsNullOrWhiteSpace(text);
     }

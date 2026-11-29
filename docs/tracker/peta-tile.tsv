@@ -49,8 +49,8 @@ B	btnLabKeslingValidasiPengujianSampel	Data Validasi Pengujian Sampel Lab Keslin
 B	btnLabKeslingRekapPelayanan	Rekap Pelayanan Lab Kesling	LabKeslingRekapPelayanan	tidak	khusus	baca ada
 B	btnLabKeslingPembyaranPengujianSampel	Pembayaran Pengujian Sampel Lab Kesling	LabKeslingPembayaranPengujianSampel	tidak	khusus	baca ada
 B	btnLabKeslingRekapPembayaran	Rekap Pembayaran Lab Kesling	LabKeslingRekapPembayaran	ya	khusus	tulis ada
-C	btnPegawai	Petugas	DlgPetugas	ya	master	tulis sebagian
-C	btnDokter	Dokter	DlgDokter	ya	master	tulis sebagian
+C	btnPegawai	Petugas	DlgPetugas	ya	khusus	tulis ada
+C	btnDokter	Dokter	DlgDokter	ya	master	tulis ada
 C	btnBarcode	Barcode Presensi	DlgBarcode	ya	master	tulis ada
 C	btnSidikJari	Sidik Jari	DlgSidikJari	ya	master	tulis ada
 C	btnJamPresensi	Jam Presensi	DlgJamMasuk	ya	master	tulis ada
@@ -141,7 +141,7 @@ D	btnPenjualan	Penjualan Obat & BHP	DlgPenjualan	ya	khusus	tulis sebagian
 D	btnRingkasanPenjualanMedis	Ringkasan Penjualan Obat & BHP	InventoryRingkasanPenjualanBarangMedis	tidak	baca saja	baca ada
 D	btnRingkasanBeriObat	Ringkasan Beri Obat & BHP	InventoryRingkasanBeriObat	tidak	baca saja	baca ada
 D	btnDaftarPermintaanResep	Daftar Resep Dokter	DlgDaftarPermintaanResep	ya	khusus	tulis sebagian
-D	btnPiutang	Piutang Obat & BHP	DlgPiutang	ya	baca saja	tulis sebagian
+D	btnPiutang	Piutang Obat & BHP	DlgPiutang	ya	khusus	tulis ada
 D	btnRingkasanPiutangObat	Ringkasan Piutang Obat & BHP	InventoryRingkasanPiutangBarangMedis	tidak	baca saja	baca ada
 D	btnStokKeluarMedis	Stok Keluar Medis	DlgPengeluaranApotek	ya	khusus	tulis ada
 D	btnRingkasanStokKeluarObat	Ringkasan Stok Keluar Obat & BHP	InventoryRingkasanStokKeluarBarangMedis	tidak	baca saja	baca ada
@@ -1040,8 +1040,8 @@ O	btnGrafikJenjangJabatanPegawai	Pegawai Per Jenjang Jabatan	GrafikPegawaiPerJen
 O	btnGrafikBidangPegawai	Pegawai Per Bidang/Bagian	GrafikPegawaiPerBidang	tidak	baca saja	baca ada
 O	btnGrafikDepartemenPegawai	Pegawai Per Departemen	GrafikPegawaiPerDepartemen	tidak	baca saja	baca ada
 O	btnGrafikPendidikanPegawai	Pegawai Per Pendidikan	GrafikPegawaiPerPendidikan	tidak	baca saja	baca ada
-O	btnGrafikStatusWPPegawai	Pegawai Per Status WP	GrafikPegawaiPerStatusWP	tidak	baca saja	baca sebagian
-O	btnGrafikStatusKerjaPegawai	Pegawai Per Status Kerja	GrafikPegawaiPerStatusKerja	tidak	baca saja	baca sebagian
+O	btnGrafikStatusWPPegawai	Pegawai Per Status WP	GrafikPegawaiPerStatusWP	tidak	baca saja	baca ada
+O	btnGrafikStatusKerjaPegawai	Pegawai Per Status Kerja	GrafikPegawaiPerStatusKerja	tidak	baca saja	baca ada
 O	btnGrafikStatusPulangRanap	Status Pulang Ranap	GrafikStatusPulangRanap	tidak	baca saja	baca ada
 O	btnGrafikItemApotekPerJenis	Item Apotek Per Jenis	GrafikItemApotekPerJenis	tidak	baca saja	baca ada
 O	btnGrafikItemApotekPerKategori	Item Apotek Per Kategori	GrafikItemApotekPerKategori	tidak	baca saja	baca ada

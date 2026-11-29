@@ -1,4 +1,5 @@
 using SimrsGramedika.Config;
+using SimrsGramedika.Core.Auth;
 using SimrsGramedika.Data;
 using SimrsGramedika.Data.Sql;
 
@@ -83,5 +84,43 @@ public class NomorAntreanTests
         await Daftar(Atur(kuota: true), "D1", "IGDK");
         await new RegistrasiService(Atur(kuota: true)).DaftarAsync(
             new("000001", "D1", "P1", "UMU", "PJ", "ALAMAT", "DIRI SENDIRI", waktu), new(true, true));
+
+        // Panggil masuk poli dari Kasir: penanda per dokter/poli dan penerimaan berkas seperti Khanza.
+        var rawatPanggil = await db.StrAsync("SELECT no_rawat FROM reg_periksa WHERE kd_dokter='D1' AND kd_poli='P1' ORDER BY no_rawat LIMIT 1");
+        await db.ExecAsync("UPDATE reg_periksa SET tgl_registrasi=CURRENT_DATE,stts='Belum',status_lanjut='Ralan' WHERE no_rawat=@p0", rawatPanggil);
+        await db.ExecAsync("INSERT INTO antripoli(kd_dokter,kd_poli,status,no_rawat) VALUES('D1','P1','0','LAMA'),('D2','P2','1','LAIN')");
+        await db.ExecAsync("INSERT INTO mutasi_berkas(no_rawat,status,dikirim,diterima,kembali,tidakada,ranap) VALUES(@p0,'Sudah Dikirim','2020-01-01 00:00:00',NULL,NULL,NULL,'2020-01-01 00:00:00')", rawatPanggil);
+        var kasir = new AuthenticatedUser { UserId = "uji", Permissions = new HashSet<string> { PanggilanPoliService.Izin } };
+        var panggil = new PanggilanPoliService(Atur(), kasir);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => new PanggilanPoliService(Atur(), new()).PanggilAsync(rawatPanggil));
+        var hasil = await panggil.PanggilAsync(rawatPanggil);
+        Assert.Equal(("D1", "P1", rawatPanggil), (hasil.Dokter, hasil.Poli, hasil.NoRawat));
+        Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM antripoli WHERE kd_dokter='D1' AND kd_poli='P1' AND no_rawat=@p0 AND status='1'", rawatPanggil));
+        Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM antripoli WHERE kd_dokter='D2' AND kd_poli='P2' AND no_rawat='LAIN'"));
+        Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM mutasi_berkas WHERE no_rawat=@p0 AND status='Sudah Diterima' AND diterima IS NOT NULL AND dikirim='2020-01-01 00:00:00'", rawatPanggil));
+        await using var context = SimrsGramedikaDbContextFactory.Create(Atur());
+        var board = new AntrianRepository(context);
+        var snapshot = await board.LoadAsync(AntrianBoardKind.PoliDokter, "P1", "D1");
+        Assert.True(Assert.Single(snapshot.Calls).Ring);
+        Assert.Contains(rawatPanggil, snapshot.Calls[0].Text);
+        Assert.Contains(snapshot.Rows, row => row[1] == rawatPanggil);
+        Assert.False(Assert.Single((await board.LoadAsync(AntrianBoardKind.PoliDokter, "P1", "D1")).Calls).Ring);
+        await panggil.PanggilAsync(rawatPanggil);
+        Assert.True(Assert.Single((await board.LoadAsync(AntrianBoardKind.PoliDokter, "P1", "D1")).Calls).Ring);
+        await db.ExecAsync("UPDATE reg_periksa SET stts='Batal' WHERE no_rawat=@p0", rawatPanggil);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => panggil.PanggilAsync(rawatPanggil));
+        await db.ExecAsync("UPDATE reg_periksa SET stts='Belum',status_lanjut='Ranap' WHERE no_rawat=@p0", rawatPanggil);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => panggil.PanggilAsync(rawatPanggil));
+        await db.ExecAsync("UPDATE reg_periksa SET status_lanjut='Ralan',tgl_registrasi=DATE_SUB(CURRENT_DATE,INTERVAL 1 DAY) WHERE no_rawat=@p0", rawatPanggil);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => panggil.PanggilAsync(rawatPanggil));
+        await db.ExecAsync("UPDATE reg_periksa SET tgl_registrasi=CURRENT_DATE WHERE no_rawat=@p0", rawatPanggil);
+        await db.ExecAsync("RENAME TABLE antripoli TO antripoli_uji_simpan");
+        try
+        {
+            var gagal = await Assert.ThrowsAsync<InvalidOperationException>(() => panggil.PanggilAsync(rawatPanggil));
+            Assert.Contains("berkas sudah tercatat", gagal.Message);
+            Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM mutasi_berkas WHERE no_rawat=@p0 AND status='Sudah Diterima'", rawatPanggil));
+        }
+        finally { await db.ExecAsync("RENAME TABLE antripoli_uji_simpan TO antripoli"); }
     }
 }

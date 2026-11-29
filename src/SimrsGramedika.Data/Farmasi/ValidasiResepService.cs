@@ -5,6 +5,8 @@ using SimrsGramedika.Data.Sql;
 
 namespace SimrsGramedika.Data.Farmasi;
 
+public enum PanggilanFarmasi { Validasi, Penyerahan }
+
 /// <summary>Satu resep_obat di daftar farmasi.</summary>
 public sealed record ResepFarmasi(
     string NoResep, string NoRawat, string NoRm, string Pasien, string Dokter, string Poli, string CaraBayar,
@@ -82,6 +84,22 @@ public sealed class ValidasiResepService(DatabaseSettings settings, Authenticate
     private sealed record Konteks(bool Ranap, string KodeDepo, string Kelas, double Kenaikan, string KolomHarga);
 
     public bool BolehValidasi => user.HasPermission(Izin);
+
+    /// <summary>Panggil ulang pasien pada papan Apotek 2 tanpa mengubah status resep.</summary>
+    public async Task PanggilAsync(string noResep, PanggilanFarmasi jenis)
+    {
+        if (!BolehValidasi) throw new InvalidOperationException("Hak akses Pemberian Obat diperlukan.");
+        if (jenis is not (PanggilanFarmasi.Validasi or PanggilanFarmasi.Penyerahan)) throw new ArgumentOutOfRangeException(nameof(jenis));
+        await using var db = await Db.OpenAsync(settings);
+        var resep = await db.FirstAsync("SELECT no_rawat,status FROM resep_obat WHERE no_resep=@p0", noResep)
+            ?? throw new InvalidOperationException("Resep sudah tidak tersedia.");
+        if (!string.Equals(resep.S("status"), "ralan", StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("Panggilan Apotek 2 hanya untuk resep rawat jalan.");
+        var tabel = jenis == PanggilanFarmasi.Validasi ? "antriapotek2" : "antriapotek3";
+        // Tabel Khanza memakai MyISAM; delete+insert mengikuti Java dan tidak dapat di-rollback.
+        await db.ExecAsync($"DELETE FROM {tabel}");
+        await db.ExecAsync($"INSERT INTO {tabel}(no_resep,status,no_rawat) VALUES(@p0,'1',@p1)", noResep, resep.S("no_rawat"));
+    }
 
     /// <summary>Resep yang diresepkan atau divalidasi dalam rentang tanggal, terbaru di atas.</summary>
     public async Task<IReadOnlyList<ResepFarmasi>> DaftarAsync(DateTime dari, DateTime sampai, string cari = "", string? status = null,

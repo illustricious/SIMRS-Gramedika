@@ -109,6 +109,7 @@ public class DaftarResepView : PageView
     private readonly TextBlock _info = new() { TextWrapping = Avalonia.Media.TextWrapping.Wrap };
     private readonly TextBlock _total = new() { FontWeight = Avalonia.Media.FontWeight.Bold };
     private readonly Button _tambah, _ganti, _hapus, _validasi, _batal, _serahkan;
+    private readonly Button _panggilValidasi, _panggilSerah;
     private RincianResep? _rincian;
     private int _muatan;
     private bool _sibuk;
@@ -145,13 +146,15 @@ public class DaftarResepView : PageView
         _validasi = Ui.Btn("Validasi Resep", async (_, _) => await ValidasiAsync(), false);
         _batal = Ui.Btn("Batal Validasi", async (_, _) => await BatalAsync(), false);
         _serahkan = Ui.Btn("Serahkan Obat", async (_, _) => await SerahkanAsync(), false);
+        _panggilValidasi = Ui.Btn("Panggil Validasi", async (_, _) => await PanggilAsync(PanggilanFarmasi.Validasi), false);
+        _panggilSerah = Ui.Btn("Panggil Penyerahan", async (_, _) => await PanggilAsync(PanggilanFarmasi.Penyerahan), false);
         _daftar.Name = "ResepGrid";
         _diberikan.Name = "DiberikanGrid";
         _daftar.SelectionChanged += async (_, _) => await RincianAsync();
         _cari.KeyDown += async (_, e) => { if (e.Key == Key.Enter) await ReloadAsync(); };
 
         var atas = Ui.Bar(_cari, noRawat is null ? (Control)_periode : Ui.L($"No. Rawat: {noRawat}"),
-            _status, Ui.Btn("Tampilkan", async (_, _) => await ReloadAsync()));
+            _status, Ui.Btn("Tampilkan", async (_, _) => await ReloadAsync()), _panggilValidasi, _panggilSerah);
         var tabelObat = new Panel { Children = { _obat, _diberikan } };
         var body = new Grid { RowDefinitions = new RowDefinitions("Auto,2*,Auto,3*,Auto"), RowSpacing = 6 };
         Control[] isi = [atas, _daftar, _info, tabelObat, Ui.Bar(_tambah, _ganti, _hapus, _validasi, _batal, _serahkan, _total)];
@@ -205,7 +208,7 @@ public class DaftarResepView : PageView
         _obat.IsVisible = true;
         _info.Text = "Pilih resep untuk melihat obatnya.";
         _total.Text = "";
-        foreach (var b in new[] { _tambah, _ganti, _hapus, _validasi, _batal, _serahkan }) b.IsEnabled = false;
+        foreach (var b in new[] { _tambah, _ganti, _hapus, _validasi, _batal, _serahkan, _panggilValidasi, _panggilSerah }) b.IsEnabled = false;
     }
 
     private async Task RincianAsync()
@@ -220,6 +223,7 @@ public class DaftarResepView : PageView
             if (muatan != _muatan) return;
             _rincian = rincian;
             var r = rincian.Resep;
+            _panggilValidasi.IsEnabled = _panggilSerah.IsEnabled = _service.BolehValidasi && !r.Ranap;
             var judul = $"Resep {r.NoResep} · {r.Pasien} · {r.CaraBayar}" +
                         (r.Ranap ? $" · Rawat inap {rincian.Kelas}" : "");
             if (r.Status != ResepFarmasi.Menunggu)
@@ -406,6 +410,16 @@ public class DaftarResepView : PageView
                 await _service.SerahkanAsync(rincian.Resep.NoResep);
                 return $"Resep {rincian.Resep.NoResep} ditandai sudah diserahkan.";
             });
+    }
+
+    private async Task PanggilAsync(PanggilanFarmasi jenis)
+    {
+        if (_sibuk || _rincian is not { } rincian) return;
+        await RunAsync(async () =>
+        {
+            await _service.PanggilAsync(rincian.Resep.NoResep, jenis);
+            Ui.Ok(StatusText, $"Panggilan {(jenis == PanggilanFarmasi.Validasi ? "validasi" : "penyerahan")} resep {rincian.Resep.NoResep} dikirim ke papan Apotek 2.");
+        });
     }
 
     private async Task KonfirmasiAsync(string judul, string pesan, string noResep, Func<Task<string>> kerjakan)

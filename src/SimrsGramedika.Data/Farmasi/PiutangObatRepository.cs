@@ -105,6 +105,37 @@ public sealed class PiutangObatRepository(DatabaseSettings settings)
         return rows.Select(r => new PiutangStok(r.S("no_batch"), r.S("no_faktur"), r.D("stok"), r.D("harga_jual"), r.D("harga_beli"), r.S("kadaluarsa"))).ToList();
     }
 
+    public async Task<List<Row>> CariNotaAsync(DateTime dari, DateTime sampai, string? cari)
+    {
+        if (dari.Date > sampai.Date) throw new ArgumentException("Tanggal awal tidak boleh sesudah tanggal akhir.");
+        await using var db = await Db.OpenAsync(settings);
+        return await db.QueryAsync("""
+            SELECT p.nota_piutang,p.tgl_piutang,p.no_rkm_medis,p.nm_pasien,COALESCE(pt.nama,'') petugas,
+                   COALESCE(b.nm_bangsal,'') lokasi,p.tgltempo,p.uangmuka,p.sisapiutang,
+                   p.sisapiutang-COALESCE((SELECT SUM(bp.besar_cicilan+bp.diskon_piutang+bp.tidak_terbayar)
+                       FROM bayar_piutang bp WHERE bp.no_rawat=p.nota_piutang),0) sisa_terkini
+            FROM piutang p LEFT JOIN petugas pt ON pt.nip=p.nip LEFT JOIN bangsal b ON b.kd_bangsal=p.kd_bangsal
+            WHERE p.tgl_piutang BETWEEN @p0 AND @p1 AND
+                (CONCAT_WS(' ',p.nota_piutang,p.no_rkm_medis,p.nm_pasien,p.nip,pt.nama,p.catatan,p.jns_jual,b.nm_bangsal) LIKE @p2
+                 OR EXISTS (SELECT 1 FROM detailpiutang d LEFT JOIN databarang br ON br.kode_brng=d.kode_brng
+                            LEFT JOIN jenis j ON j.kdjns=br.kdjns WHERE d.nota_piutang=p.nota_piutang
+                            AND CONCAT_WS(' ',d.kode_brng,br.nama_brng,d.kode_sat,j.nama) LIKE @p2))
+            ORDER BY p.tgl_piutang DESC,p.nota_piutang DESC LIMIT 500
+            """, dari.Date, sampai.Date, $"%{cari?.Trim()}%");
+    }
+
+    public async Task<List<Row>> RincianNotaAsync(string nota)
+    {
+        await using var db = await Db.OpenAsync(settings);
+        return await db.QueryAsync("""
+            SELECT d.kode_brng,COALESCE(b.nama_brng,'') nama_brng,COALESCE(s.satuan,'') satuan,
+                   d.h_jual,d.jumlah,d.subtotal,d.dis,d.bsr_dis,d.total,d.no_batch,d.no_faktur,d.aturan_pakai
+            FROM detailpiutang d LEFT JOIN databarang b ON b.kode_brng=d.kode_brng
+            LEFT JOIN kodesatuan s ON s.kode_sat=d.kode_sat WHERE d.nota_piutang=@p0
+            ORDER BY d.kode_brng,d.no_batch,d.no_faktur
+            """, nota);
+    }
+
     public async Task SimpanAsync(PiutangHeader h, IReadOnlyList<PiutangObatLine> lines, string petugasLog)
     {
         if (h.Nota.Trim().Length is 0 or > 20) throw new ArgumentException("Nomor nota wajib diisi (maksimal 20 karakter).");

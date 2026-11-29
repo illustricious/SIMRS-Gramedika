@@ -24,6 +24,7 @@
             <TextBlock Name="NotFoundText" Foreground="{DynamicResource ThemeAccentBrush}" TextWrapping="Wrap" IsVisible="False" />
             <StackPanel Spacing="6" Name="BillPanel" IsVisible="False">
                 <TextBlock Name="PatientText" Classes="sectionTitle" />
+                <Button Name="PanggilPoliButton" Content="Panggil Masuk Poli" Click="OnPanggilPoliClick" HorizontalAlignment="Left" IsVisible="False" />
                 <DataGrid Name="RincianGrid" AutoGenerateColumns="False" IsReadOnly="True"
                           MaxHeight="360" GridLinesVisibility="All" HeadersVisibility="Column" x:DataType="data:KasirRincian">
                     <DataGrid.Columns>
