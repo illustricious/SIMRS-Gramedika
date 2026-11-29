@@ -4,6 +4,7 @@ using SimrsGramedika.Config;
 namespace SimrsGramedika.Data.Auth;
 
 public record KhanzaUserRow(string IdUser, string Nama, int JumlahAkses);
+public record KhanzaIdentityRow(string Id, string Nama);
 public record KhanzaTrackerRow(string Nip, string Nama, DateTime TglLogin, TimeSpan JamLogin)
 {
     public string Tanggal => TglLogin.ToString("dd/MM/yyyy");
@@ -59,6 +60,27 @@ public class KhanzaAkunRepository(DatabaseSettings settings)
     }
 
     // ---------------------------------------------------------------- user (pegawai)
+
+    /// <summary>Identitas pegawai, dokter, dan petugas that may be used as a Khanza login ID.</summary>
+    public async Task<IReadOnlyList<KhanzaIdentityRow>> ListIdentitiesAsync(CancellationToken ct = default)
+    {
+        await using var conn = await OpenAsync(ct);
+        var rows = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var sql in new[]
+                 {
+                     "SELECT nik,nama FROM pegawai ORDER BY nama",
+                     "SELECT kd_dokter,nm_dokter FROM dokter ORDER BY nm_dokter",
+                     "SELECT nip,nama FROM petugas ORDER BY nama",
+                 })
+        {
+            await using var cmd = Cmd(conn, sql);
+            await using var r = await cmd.ExecuteReaderAsync(ct);
+            while (await r.ReadAsync(ct))
+                if (!r.IsDBNull(0) && !r.IsDBNull(1)) rows.TryAdd(r.GetString(0), r.GetString(1));
+        }
+        return rows.Select(x => new KhanzaIdentityRow(x.Key, x.Value))
+            .OrderBy(x => x.Id, StringComparer.OrdinalIgnoreCase).ToList();
+    }
 
     public async Task<IReadOnlyList<KhanzaUserRow>> ListUsersAsync(string? cari, CancellationToken ct = default)
     {

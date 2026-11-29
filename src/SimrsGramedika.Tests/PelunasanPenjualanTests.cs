@@ -160,6 +160,9 @@ public sealed class PelunasanPenjualanTests
         Assert.Equal(kuitansi.WaktuBayar, cetakUlang.WaktuBayar);
         Assert.Equal(kuitansi.Tagihan.Rincian, cetakUlang.Tagihan.Rincian);
         Assert.Equal(new KasirPembayaran("Tunai", 0, 49305), Assert.Single(cetakUlang.Pembayaran));
+        var kepala = await KasirNotaKepala.MuatAsync(settings, "RJ-UJI", ranap: false, "PT");
+        Assert.Contains(("No.RM", "RM"), kepala.Identitas);
+        Assert.Equal("Petugas Uji", kepala.NamaPetugas);
         Assert.Equal(1, await sql.CountAsync("SELECT COUNT(*) FROM nota_jalan"));
         Assert.Equal(1, await sql.CountAsync("SELECT COUNT(*) FROM detail_nota_jalan"));
         Assert.Equal(2, await sql.CountAsync("SELECT COUNT(*) FROM jurnal WHERE no_bukti='RJ-UJI'"));

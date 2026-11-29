@@ -203,6 +203,9 @@ public class BillingRanapTests
         var kuitansi = Assert.IsType<KasirKuitansi>(await billing.MuatKuitansiAsync(rawat));
         Assert.Equal(nota, kuitansi.Tagihan.NoNota);
         Assert.Equal(new KasirPembayaran("Tunai Uji", 0, legacy), Assert.Single(kuitansi.Pembayaran));
+        var kepala = await KasirNotaKepala.MuatAsync(settings, rawat, ranap: true, "");
+        Assert.Contains(kepala.Identitas, i => i.Label == "Bangsal/Kamar" && i.Isi.Length > 0);
+        Assert.Equal("Admin Utama", kepala.NamaPetugas);
     }
 
     private static async Task SeedLayananTambahanAsync(Db db, string rawat)

@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:auth="using:SimrsGramedika.Data.Auth"
              xmlns:akun="using:SimrsGramedika.UI.Modules.Akun"
+             xmlns:shared="using:SimrsGramedika.UI.Modules.Shared"
              x:Class="SimrsGramedika.UI.Modules.Akun.ManajemenUserView"
              Background="{DynamicResource TegasPageBrush}">
 
@@ -9,7 +10,7 @@
          so accounts made here also log into the original Khanza and vice versa. -->
     <Grid RowDefinitions="Auto,*,Auto" Margin="16,12" RowSpacing="6">
         <Border Grid.Row="0" Classes="tegasHeading">
-            <TextBlock Classes="pageTitle" Text="Manajemen User &amp; Hak Akses" />
+            <TextBlock Classes="pageTitle" Text="Set User &amp; Hak Akses" />
         </Border>
 
         <Grid Grid.Row="1" RowDefinitions="Auto,*" RowSpacing="6">
@@ -28,17 +29,19 @@
             </ToggleButton>
             <Border Name="InputDataPanel" Padding="10,7"
                     IsVisible="{ReflectionBinding #InputDataToggle.IsChecked, FallbackValue=False, TargetNullValue=False}">
-<Grid Height="320" RowDefinitions="Auto,Auto,Auto,*,Auto">
-                <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto,*" Margin="0,0,0,8">
+<Grid Height="320" RowDefinitions="Auto,Auto,Auto,Auto,*,Auto">
+                <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto,*" Margin="0,0,0,4">
                     <TextBlock Grid.Column="0" Text="ID User :" VerticalAlignment="Center" Margin="0,0,6,0" />
-                    <TextBox Grid.Column="1" Name="IdUserBox" PlaceholderText="NIK pegawai / kode dokter" />
+                    <shared:LookupBox Grid.Column="1" Name="IdUserBox" MaxLength="20" />
                     <TextBlock Grid.Column="2" Text="Password :" VerticalAlignment="Center" Margin="12,0,6,0" />
-                    <TextBox Grid.Column="3" Name="PasswordUserBox" PasswordChar="*" />
+                    <TextBox Grid.Column="3" Name="PasswordUserBox" PasswordChar="*" MaxLength="50" />
                 </Grid>
-                <TextBlock Grid.Row="1" Name="ModeText" FontSize="11" Margin="0,0,0,8"
+                <TextBlock Grid.Row="1" Name="NamaUserText" FontSize="11" Margin="0,0,0,4"
+                           Foreground="{DynamicResource ThemeTextSecondaryBrush}" TextWrapping="Wrap" />
+                <TextBlock Grid.Row="2" Name="ModeText" FontSize="11" Margin="0,0,0,8"
                            Foreground="{DynamicResource ThemeTextSecondaryBrush}" TextWrapping="Wrap" />
 
-                <WrapPanel Grid.Row="2" Margin="0,0,0,8">
+                <WrapPanel Grid.Row="3" Margin="0,0,0,8">
                     <TextBox Name="FilterAksesBox" PlaceholderText="Filter hak akses..." Width="200" Margin="0,0,8,4"
                              TextChanged="OnFilterAksesChanged" />
                     <CheckBox Name="HanyaDicentangBox" Content="Hanya yang dicentang" Margin="0,0,8,4"
@@ -49,7 +52,7 @@
                     <Button Content="Salin" Click="OnSalinClick" Margin="0,0,8,4" />
                 </WrapPanel>
 
-                <Border Grid.Row="3" BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1" CornerRadius="4">
+                <Border Grid.Row="4" BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1" CornerRadius="4">
                     <ListBox Name="AksesList" x:DataType="akun:AksesItem">
                         <ListBox.ItemTemplate>
                             <DataTemplate x:DataType="akun:AksesItem">
@@ -63,7 +66,7 @@
                     </ListBox>
                 </Border>
 
-                <StackPanel Grid.Row="4" Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                <StackPanel Grid.Row="5" Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
                     <Button Content="Simpan" Click="OnSimpanClick" />
                     <TextBlock Name="StatusText" VerticalAlignment="Center" TextWrapping="Wrap" />
                 </StackPanel>

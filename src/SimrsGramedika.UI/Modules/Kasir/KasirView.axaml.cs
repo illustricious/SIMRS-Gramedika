@@ -3,9 +3,6 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
-using QuestPDF.Fluent;
-using QuestPDF.Helpers;
-using QuestPDF.Infrastructure;
 using SimrsGramedika.Config;
 using SimrsGramedika.Core.Auth;
 using SimrsGramedika.Data;
@@ -106,7 +103,8 @@ public partial class KasirView : UserControl
         _loading = true;
         try
         {
-            using var db = SimrsGramedikaDbContextFactory.Create(DatabaseSettings.Load());
+            var settings = DatabaseSettings.Load();
+            using var db = SimrsGramedikaDbContextFactory.Create(settings);
             var repo = new KasirRepository(db);
             var bill = await repo.GetBillAsync(noRawat);
             if (bill is null) { Status($"No. Rawat '{noRawat}' tidak ditemukan."); return; }
@@ -191,7 +189,8 @@ public partial class KasirView : UserControl
         {
             if (!await Dialogs.ConfirmAsync(this, piutang is null ? "Konfirmasi Pelunasan" : "Konfirmasi Piutang",
                     PesanKonfirmasi(bill, akun, piutang))) return;
-            using var db = SimrsGramedikaDbContextFactory.Create(DatabaseSettings.Load());
+            var settings = DatabaseSettings.Load();
+            using var db = SimrsGramedikaDbContextFactory.Create(settings);
             var repo = new KasirRepository(db);
             if (bill.Ranap)
                 await repo.BayarRanapAsync(bill, akun ?? "", user, piutang: piutang);
@@ -351,7 +350,8 @@ public partial class KasirView : UserControl
         tombol.IsEnabled = false;
         try
         {
-            using var db = SimrsGramedikaDbContextFactory.Create(DatabaseSettings.Load());
+            var settings = DatabaseSettings.Load();
+            using var db = SimrsGramedikaDbContextFactory.Create(settings);
             var kuitansi = await new KasirRepository(db).MuatKuitansiAsync(bill.NoRawat);
             if (kuitansi is null || kuitansi.Tagihan.NoNota != bill.NoNota || kuitansi.Tagihan.Ranap != bill.Ranap)
             {
@@ -367,59 +367,12 @@ public partial class KasirView : UserControl
                 FileTypeChoices = [new FilePickerFileType("PDF") { Patterns = ["*.pdf"] }]
             });
             if (file is null) return;
-            QuestPDF.Settings.License = LicenseType.Community;
-            var pdf = Document.Create(document => document.Page(page =>
-            {
-                page.Size(PageSizes.A4);
-                page.Margin(30);
-                page.Header().Column(header =>
-                {
-                    header.Spacing(4);
-                    var jenis = kuitansi.Piutang.Count > 0 ? "Nota Piutang" : "Kuitansi Pelunasan";
-                    header.Item().Text($"{jenis} {(bill.Ranap ? "Rawat Inap" : "Rawat Jalan")}").FontSize(18).Bold();
-                    header.Item().Text($"{(kuitansi.Piutang.Count > 0 ? "No. Nota" : "No. Kuitansi")} {bill.NoNota}   |   No. Rawat {bill.NoRawat}");
-                    header.Item().Text($"{(kuitansi.Piutang.Count > 0 ? "Dicatat" : "Dibayar")} {kuitansi.WaktuBayar.ToString("dd MMMM yyyy HH:mm:ss", CultureInfo.GetCultureInfo("id-ID"))}");
-                    header.Item().Text($"{bill.NamaPasien}   |   No. RM {bill.NoRekamMedis}");
-                });
-                page.Content().PaddingTop(14).Column(body =>
-                {
-                    body.Item().Table(table =>
-                    {
-                        table.ColumnsDefinition(columns =>
-                        {
-                            columns.RelativeColumn();
-                            columns.RelativeColumn(3);
-                            columns.RelativeColumn(2);
-                        });
-                        table.Header(header =>
-                        {
-                            foreach (var title in new[] { "Jenis", "Rincian", "Jumlah Tagihan" })
-                                header.Cell().Background(Colors.Grey.Lighten3).Padding(5).Text(title).Bold();
-                        });
-                        foreach (var row in bill.Rincian)
-                        {
-                            table.Cell().Padding(5).Text(row.Jenis);
-                            table.Cell().Padding(5).Text(row.Nama);
-                            table.Cell().Padding(5).AlignRight().Text(Rupiah(row.Total));
-                        }
-                    });
-                    var judulTotal = kuitansi.Piutang.Count > 0 ? "Total tagihan" : "Total tagihan lunas";
-                    body.Item().PaddingTop(10).AlignRight().Text($"{judulTotal}  {Rupiah(bill.Total)}").Bold();
-                    if (bill.Deposit > 0)
-                        body.Item().AlignRight().Text($"Deposit diperhitungkan  {Rupiah(bill.Deposit)}");
-                    if (bill.SisaDeposit > 0)
-                        body.Item().AlignRight().Text($"Sisa deposit dikembalikan  {Rupiah(bill.SisaDeposit)}");
-                    foreach (var pembayaran in kuitansi.Pembayaran)
-                    {
-                        body.Item().AlignRight().Text($"{pembayaran.AkunBayar}  {Rupiah(pembayaran.Jumlah)}");
-                        if (pembayaran.BiayaAdmin != 0)
-                            body.Item().AlignRight().Text($"Biaya admin  {Rupiah(pembayaran.BiayaAdmin)}");
-                    }
-                    foreach (var piutang in kuitansi.Piutang)
-                        body.Item().AlignRight().Text($"Piutang {piutang.AkunPiutang}  {Rupiah(piutang.Jumlah)} " +
-                            $"(jatuh tempo {piutang.JatuhTempo:dd/MM/yyyy}, sisa saat dicetak {Rupiah(piutang.Sisa)})");
-                });
-            })).GeneratePdf();
+            KopInstansi? kop = null;
+            try { kop = await KopInstansi.MuatAsync(settings); }
+            catch (Exception) { /* Tetap izinkan cetak nota jika data kop belum dikonfigurasi. */ }
+            var kepala = await KasirNotaKepala.MuatAsync(settings, bill.NoRawat, bill.Ranap,
+                AppSession.CurrentUser?.KodeLegacy ?? "");
+            var pdf = KasirNotaPdf.Buat(kuitansi, kop, kepala);
             await using var output = await file.OpenWriteAsync();
             if (output.CanSeek) output.SetLength(0);
             await output.WriteAsync(pdf);

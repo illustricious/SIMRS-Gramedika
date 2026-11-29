@@ -26,3 +26,10 @@
 Dari root repo, jalankan `node tools/audit-cabang.mjs ../simrs-khanza/src` saat source Java berubah. Tracker push memakai status.json dan fitur.tsv. Peta hubungan adalah indeks navigasi tambahan. Jumlah hubungan bukan jumlah fitur selesai. Audit ini berbasis source, tanpa transaksi pasien atau pengujian DB.
 
 Pemindaian membaca Java utama di luar folder bridging. Ia mengenali tab berlabel literal, sejumlah listener Swing, kandidat konstruktor layar, panggilan metode lokal serta operasi tulis SQL/helper dengan nama tabel literal. Nomor baris dan konteks metode merupakan petunjuk untuk pemeriksaan manual. Query rakitan, refleksi, nama tabel dinamis, transaksi lintas kelas, serta subproyek seperti anjungan masih membutuhkan penelusuran terpisah.
+
+## Set User dan Petugas (29 November 2026)
+
+| Alur | Acuan Khanza | Implementasi Avalonia dan batas pemeriksaan |
+|---|---|---|
+| Set User → pilih identitas → atur hak akses → simpan | `setting/DlgUser.java` dan `setting/DlgUpdateUser.java`; identitas login berasal dari pegawai/dokter/petugas dan hak akses disimpan per kolom enum di tabel `user`. | `ManajemenUserView` kini menyediakan pemilih ID pegawai/dokter/petugas, nama hasil pilihan, filter, centang massal, salin hak akses, dan simpan tetap ke format AES Khanza. Build berhasil; perubahan database dan login silang dengan Khanza belum diuji fixture atau UI. |
+| Menu [C] Petugas → tambah | `kepegawaian/DlgPetugas.java`: dalam satu transaksi membuat placeholder master referensi, `pegawai`, lalu `petugas`; kolom pegawai memakai enum `Pria/Wanita`, petugas memakai `L/P`. | `PetugasView` mengikuti susunan Input Data lipat, filter jenis kelamin/darah/status nikah, tabel lebar, serta aksi Baru/Simpan/Ganti/Hapus. `PetugasRepository` membuat pegawai dan petugas atomik serta menonaktifkan petugas dengan `status='0'`. Build berhasil; fixture insert/edit/nonaktif dan klik manual belum dijalankan. Cetak kartu serta pemulihan Data Sampah belum dipindahkan. |

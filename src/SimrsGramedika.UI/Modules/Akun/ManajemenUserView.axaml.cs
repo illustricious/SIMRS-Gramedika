@@ -15,6 +15,7 @@ public partial class ManajemenUserView : UserControl
     private readonly KhanzaAkunRepository _repo = new(DatabaseSettings.Load());
     private List<AksesItem> _akses = [];
     private IReadOnlyList<KhanzaUserRow> _users = [];
+    private IReadOnlyList<KhanzaIdentityRow> _identities = [];
     private string? _editingId; // null = user baru
 
     public ManajemenUserView()
@@ -30,6 +31,10 @@ public partial class ManajemenUserView : UserControl
         {
             if (_akses.Count == 0)
                 _akses = (await _repo.GetAksesColumnsAsync()).Select(AksesLabels.Create).ToList();
+            _identities = await _repo.ListIdentitiesAsync();
+            var idBox = C<LookupBox>("IdUserBox");
+            idBox.SetItems(_identities.Select(i => (i.Id, i.Nama)));
+            idBox.TextChanged += OnIdentityTextChanged;
             await LoadUsersAsync();
             StartNew();
         }
@@ -50,7 +55,8 @@ public partial class ManajemenUserView : UserControl
     private void StartNew()
     {
         _editingId = null;
-        C<TextBox>("IdUserBox").Text = "";
+        C<LookupBox>("IdUserBox").Text = "";
+        C<TextBlock>("NamaUserText").Text = "Pilih petugas atau dokter dari data master; ID tetap bisa diketik manual seperti Khanza.";
         C<TextBox>("PasswordUserBox").Text = "";
         C<TextBlock>("ModeText").Text = "Mode: USER BARU — isi ID (NIK pegawai / kode dokter), password, lalu centang hak aksesnya.";
         foreach (var a in _akses) a.IsChecked = false;
@@ -64,7 +70,7 @@ public partial class ManajemenUserView : UserControl
         {
             var set = await _repo.GetUserAksesAsync(row.IdUser);
             _editingId = row.IdUser;
-            C<TextBox>("IdUserBox").Text = row.IdUser;
+            SetIdentity(row.IdUser, row.Nama);
             C<TextBox>("PasswordUserBox").Text = "";
             C<TextBlock>("ModeText").Text = $"Mode: EDIT '{row.IdUser}' {row.Nama} — kosongkan password bila tidak ingin mengubahnya.";
             foreach (var a in _akses) a.IsChecked = set.Contains(a.Column);
@@ -75,6 +81,27 @@ public partial class ManajemenUserView : UserControl
         {
             SetStatus($"Gagal memuat hak akses: {ex.Message}", error: true);
         }
+    }
+
+    private void SetIdentity(string id, string? nama = null)
+    {
+        var box = C<LookupBox>("IdUserBox");
+        var person = _identities.FirstOrDefault(i => i.Id.Equals(id, StringComparison.OrdinalIgnoreCase));
+        if (person is not null) box.Kode = person.Id;
+        else box.Text = id;
+        C<TextBlock>("NamaUserText").Text = string.IsNullOrWhiteSpace(nama ?? person?.Nama)
+            ? "Nama user tidak ditemukan di data pegawai/dokter/petugas."
+            : $"Nama User : {nama ?? person!.Nama}";
+    }
+
+    private void OnIdentityTextChanged(object? sender, EventArgs e)
+    {
+        if (sender is not LookupBox box) return;
+        var id = box.Kode;
+        var person = _identities.FirstOrDefault(i => i.Id.Equals(id, StringComparison.OrdinalIgnoreCase));
+        C<TextBlock>("NamaUserText").Text = person is null
+            ? "Nama User : "
+            : $"Nama User : {person.Nama}";
     }
 
     private IEnumerable<AksesItem> Visible()
@@ -131,7 +158,8 @@ public partial class ManajemenUserView : UserControl
 
     private async void OnSimpanClick(object? sender, RoutedEventArgs e)
     {
-        var id = C<TextBox>("IdUserBox").Text?.Trim() ?? "";
+        var idBox = C<LookupBox>("IdUserBox");
+        var id = string.IsNullOrWhiteSpace(idBox.Kode) ? idBox.Text?.Trim() ?? "" : idBox.Kode;
         var pw = C<TextBox>("PasswordUserBox").Text ?? "";
         var set = _akses.Where(a => a.IsChecked).Select(a => a.Column).ToHashSet(StringComparer.OrdinalIgnoreCase);
         try
@@ -139,6 +167,7 @@ public partial class ManajemenUserView : UserControl
             await _repo.SaveUserAsync(_editingId, id, pw, set);
             var wasNew = _editingId is null;
             await LoadUsersAsync();
+            SetIdentity(id);
             _editingId = id;
             C<TextBox>("PasswordUserBox").Text = "";
             C<TextBlock>("ModeText").Text = $"Mode: EDIT '{id}'";

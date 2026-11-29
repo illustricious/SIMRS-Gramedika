@@ -2151,19 +2151,19 @@ aksi|inventory/DlgPindahGudang.java|BtnJenis	aksi	BtnJenis	inventory/DlgPindahGu
 aksi|inventory/DlgPindahGudang.java|BtnKategori	aksi	BtnKategori	inventory/DlgPindahGudang.java:933	belum diaudit	
 aksi|inventory/DlgPindahGudang.java|BtnGolongan	aksi	BtnGolongan	inventory/DlgPindahGudang.java:955	belum diaudit	
 jendela|inventory/DlgPindahGudang.java|DlgPindahGudang	jendela	DlgPindahGudang	inventory/DlgPindahGudang.java:1	belum diaudit	
-aksi|inventory/DlgPiutang.java|BtnTambah	aksi	Tambah	inventory/DlgPiutang.java:383	belum diaudit	
-aksi|inventory/DlgPiutang.java|BtnHapus	aksi	Hapus	inventory/DlgPiutang.java:401	belum diaudit	
-aksi|inventory/DlgPiutang.java|BtnNota	aksi	Nota	inventory/DlgPiutang.java:424	belum diaudit	
-aksi|inventory/DlgPiutang.java|BtnSimpan	aksi	Simpan	inventory/DlgPiutang.java:442	belum diaudit	
-aksi|inventory/DlgPiutang.java|BtnBatal	aksi	Clear	inventory/DlgPiutang.java:460	belum diaudit	
-aksi|inventory/DlgPiutang.java|BtnCari	aksi	Cari	inventory/DlgPiutang.java:478	belum diaudit	
-aksi|inventory/DlgPiutang.java|BtnKeluar	aksi	Keluar	inventory/DlgPiutang.java:496	belum diaudit	
-aksi|inventory/DlgPiutang.java|BtnBrg	aksi	BtnBrg	inventory/DlgPiutang.java:638	belum diaudit	
-aksi|inventory/DlgPiutang.java|BtnBrg1	aksi	BtnBrg1	inventory/DlgPiutang.java:835	belum diaudit	
-aksi|inventory/DlgPiutang.java|BtnPasien	aksi	BtnPasien	inventory/DlgPiutang.java:927	belum diaudit	
-aksi|inventory/DlgPiutang.java|BtnPtg	aksi	BtnPtg	inventory/DlgPiutang.java:940	belum diaudit	
-aksi|inventory/DlgPiutang.java|BtnGudang	aksi	BtnGudang	inventory/DlgPiutang.java:1025	belum diaudit	
-jendela|inventory/DlgPiutang.java|DlgPiutang	jendela	DlgPiutang	inventory/DlgPiutang.java:1	belum diaudit	
+aksi|inventory/DlgPiutang.java|BtnTambah	aksi	Tambah	inventory/DlgPiutang.java:383	sebagian	PiutangObatView menambah obat/BHP ke daftar dengan kuantitas, harga tambah/kurang, diskon, batch dan aturan pakai. Build berhasil; klik manual belum dijalankan.
+aksi|inventory/DlgPiutang.java|BtnHapus	aksi	Hapus	inventory/DlgPiutang.java:401	sebagian	PiutangObatView menghapus baris terpilih dari draf dalam memori. Draf per pengguna menghindari tabel tamppiutang bersama milik Java; klik manual belum diuji.
+aksi|inventory/DlgPiutang.java|BtnNota	aksi	Nota	inventory/DlgPiutang.java:424	sebagian	PiutangObatRepository.NomorBerikutnyaAsync menghasilkan nomor PD + yyMMdd + urutan tiga digit sesuai DlgPiutang. Build berhasil; konflik lintas klien Java belum diuji.
+aksi|inventory/DlgPiutang.java|BtnSimpan	aksi	Simpan	inventory/DlgPiutang.java:442	sebagian	PiutangObatRepository.SimpanAsync menulis piutang dan detailpiutang, mengurangi gudangbarang/data_batch, mencatat riwayat Piutang, serta memposting jurnal dalam satu transaksi. Build berhasil; tes MariaDB sintetis dan database RS belum dijalankan.
+aksi|inventory/DlgPiutang.java|BtnBatal	aksi	Clear	inventory/DlgPiutang.java:460	sebagian	PiutangObatView membersihkan draf dalam memori tanpa menghapus tamppiutang bersama. Klik manual belum diuji.
+aksi|inventory/DlgPiutang.java|BtnCari	aksi	Cari	inventory/DlgPiutang.java:478	kurang	Tombol Cari pada DlgPiutang membuka DlgCariPiutang untuk daftar dan pengelolaan nota tersimpan. Layar daftar/cari piutang obat belum dipindahkan; PiutangObatView baru menangani pencarian pasien dan barang saat membuat nota.
+aksi|inventory/DlgPiutang.java|BtnKeluar	aksi	Keluar	inventory/DlgPiutang.java:496	sebagian	PiutangObatView memakai tombol Kembali standar PageView. Build berhasil; klik manual belum diuji.
+aksi|inventory/DlgPiutang.java|BtnBrg	aksi	BtnBrg	inventory/DlgPiutang.java:638	sebagian	PiutangObatView mencari barang aktif dan menampilkan harga untuk jenis jual terpilih. Build berhasil; klik manual belum diuji.
+aksi|inventory/DlgPiutang.java|BtnBrg1	aksi	BtnBrg1	inventory/DlgPiutang.java:835	sebagian	Saat batch aktif, PiutangObatRepository menampilkan batch/faktur dengan stok lokasi, harga jual/HPP dan kedaluwarsa untuk dipilih. Tes MariaDB sintetis dan klik manual belum dijalankan.
+aksi|inventory/DlgPiutang.java|BtnPasien	aksi	BtnPasien	inventory/DlgPiutang.java:927	sebagian	PiutangObatView mencari pasien dari No.RM/nama dan mewajibkan pilihan hasil sebelum simpan. Build berhasil; klik manual belum diuji.
+aksi|inventory/DlgPiutang.java|BtnPtg	aksi	BtnPtg	inventory/DlgPiutang.java:940	sebagian	Petugas aktif dan lokasi aktif dipilih dari referensi Khanza; petugas awal mengikuti akun login. Build berhasil; klik manual belum diuji.
+aksi|inventory/DlgPiutang.java|BtnGudang	aksi	BtnGudang	inventory/DlgPiutang.java:1025	sebagian	PiutangObatView memuat lokasi aktif, lalu pilihan lokasi membatasi stok barang di layar. Build berhasil; klik manual belum diuji.
+jendela|inventory/DlgPiutang.java|DlgPiutang	jendela	DlgPiutang	inventory/DlgPiutang.java:1	sebagian	Komposer piutang obat/BHP dirutekan dari btnPiutang; simpan header/detail, stok/batch, riwayat dan jurnal di PiutangObatRepository. Build berhasil, transaksi belum diuji dengan fixture. Pencarian nota, cetak dan pengelolaan cicilan/pembatalan di DlgCariPiutang belum diport.
 aksi|inventory/DlgProyeksiBeriObat.java|btnBarang	aksi	btnBarang	inventory/DlgProyeksiBeriObat.java:203	belum diaudit	
 aksi|inventory/DlgProyeksiBeriObat.java|BtnCari	aksi	BtnCari	inventory/DlgProyeksiBeriObat.java:246	belum diaudit	
 aksi|inventory/DlgProyeksiBeriObat.java|BtnAll	aksi	Semua	inventory/DlgProyeksiBeriObat.java:275	belum diaudit	
@@ -4106,7 +4106,7 @@ aksi|keuangan/DlgBilingRalan.java|btnCariPiutang	aksi	btnCariPiutang	keuangan/Dl
 aksi|keuangan/DlgBilingRalan.java|BtnAll	aksi	BtnAll	keuangan/DlgBilingRalan.java:1929	belum diaudit	
 aksi|keuangan/DlgBilingRalan.java|BtnAll1	aksi	BtnAll1	keuangan/DlgBilingRalan.java:1947	belum diaudit	
 aksi|keuangan/DlgBilingRalan.java|BtnSimpan	aksi	Simpan	keuangan/DlgBilingRalan.java:2051	sebagian	KasirRepository.BayarRalanAsync menagihkan registrasi, tindakan, hasil Lab/Radiologi dan pemberian obat kunjungan. Penjualan terpisah dan permintaan belum selesai tidak masuk tagihan. Nota, jurnal, penguncian dan cetak ulang kuitansi PDF memakai data pelunasan tersimpan. Fixture MariaDB menguji dua kasir, rollback paksa jurnal, dan baca ulang tanpa transaksi baru. Deposit, piutang, retur dan penyesuaian masih melalui Khanza.
-aksi|keuangan/DlgBilingRalan.java|BtnNota	aksi	 Nota	keuangan/DlgBilingRalan.java:2071	belum diaudit	
+aksi|keuangan/DlgBilingRalan.java|BtnNota	aksi	 Nota	keuangan/DlgBilingRalan.java:2071	sebagian	Cetak ulang di KasirView memakai snapshot pembayaran tersimpan. KasirNotaPdf mengikuti tata letak ringkas nota billing Khanza dan menampilkan Subtotal Tindakan & Penunjang, Subtotal Obat & BHP, PPN, komponen lain, dan total tagihan tersimpan. Build berhasil; fixture serta cetak manual belum dijalankan.
 aksi|keuangan/DlgBilingRalan.java|BtnView	aksi	Lihat	keuangan/DlgBilingRalan.java:2091	belum diaudit	
 aksi|keuangan/DlgBilingRalan.java|BtnKeluar	aksi	Keluar	keuangan/DlgBilingRalan.java:2111	belum diaudit	
 jendela|keuangan/DlgBilingRalan.java|DlgBilingRalan	jendela	DlgBilingRalan	keuangan/DlgBilingRalan.java:1	belum diaudit	
@@ -4166,7 +4166,7 @@ aksi|keuangan/DlgBilingRanap.java|BtnSimpan4	aksi	Simpan	keuangan/DlgBilingRanap
 aksi|keuangan/DlgBilingRanap.java|btnPenjab	aksi	btnPenjab	keuangan/DlgBilingRanap.java:1725	belum diaudit	
 aksi|keuangan/DlgBilingRanap.java|BtnCari	aksi	BtnCari	keuangan/DlgBilingRanap.java:1818	belum diaudit	
 aksi|keuangan/DlgBilingRanap.java|BtnSimpan	aksi	Simpan	keuangan/DlgBilingRanap.java:1861	sebagian	KasirRepository.BayarRanapAsync menagihkan kamar hingga pulang, biaya kamar lain, tindakan, Lab/Radiologi, pemberian obat, dan resep pulang tervalidasi. Fixture MariaDB membandingkan total terhadap rumus Java, serta menguji saldo suspen, jurnal, izin, rollback, dan kuitansi. Deposit, piutang, retur, operasi dan penggunaan operasional bersama Java masih terbuka.
-aksi|keuangan/DlgBilingRanap.java|BtnNota	aksi	 Nota	keuangan/DlgBilingRanap.java:1881	belum diaudit	
+aksi|keuangan/DlgBilingRanap.java|BtnNota	aksi	 Nota	keuangan/DlgBilingRanap.java:1881	sebagian	Cetak ulang Rawat Inap memakai KasirNotaPdf dengan tata letak ringkas nota billing Khanza dan kop instansi; subtotal Tindakan & Penunjang, Obat & BHP, PPN, komponen lain, dan total tagihan tersimpan. Build berhasil; fixture serta cetak manual belum dijalankan.
 aksi|keuangan/DlgBilingRanap.java|BtnView	aksi	Lihat	keuangan/DlgBilingRanap.java:1901	belum diaudit	
 aksi|keuangan/DlgBilingRanap.java|BtnKeluar	aksi	Keluar	keuangan/DlgBilingRanap.java:1921	belum diaudit	
 aksi|keuangan/DlgBilingRanap.java|BtnCariBayar	aksi	BtnCariBayar	keuangan/DlgBilingRanap.java:2119	belum diaudit	
@@ -14668,7 +14668,7 @@ tile|B|btnLabKeslingValidasiPengujianSampel	tile	B > Data Validasi Pengujian Sam
 tile|B|btnLabKeslingRekapPelayanan	tile	B > Rekap Pelayanan Lab Kesling	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|B|btnLabKeslingPembyaranPengujianSampel	tile	B > Pembayaran Pengujian Sampel Lab Kesling	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|B|btnLabKeslingRekapPembayaran	tile	B > Rekap Pembayaran Lab Kesling	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
-tile|C|btnPegawai	tile	C > Petugas	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuCSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|C|btnPegawai	tile	C > Petugas	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|C|btnDokter	tile	C > Dokter	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuCSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|C|btnBarcode	tile	C > Barcode Presensi	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuCSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|C|btnSidikJari	tile	C > Sidik Jari	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuCSpecs.cs. Kesetaraan fungsi belum diaudit.
@@ -14760,7 +14760,7 @@ tile|D|btnPenjualan	tile	D > Penjualan Obat & BHP	LegacyMenuCatalog.cs	layar ter
 tile|D|btnRingkasanPenjualanMedis	tile	D > Ringkasan Penjualan Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnRingkasanBeriObat	tile	D > Ringkasan Beri Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnDaftarPermintaanResep	tile	D > Daftar Resep Dokter	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
-tile|D|btnPiutang	tile	D > Piutang Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDLists.cs. Kesetaraan fungsi belum diaudit.
+tile|D|btnPiutang	tile	D > Piutang Obat & BHP	LegacyMenuCatalog.cs	sebagian	Piutang Obat & BHP menyediakan input pasien, petugas, lokasi, jenis jual, barang, stok/batch, diskon, PPN, ongkir, uang muka, penyimpanan detail, pengurangan stok, riwayat, dan jurnal (`PiutangObatView`, `PiutangObatRepository`). Build berhasil; tes database sintetis, klik manual, database RS dan penggunaan bersama Java belum dijalankan. Riwayat, pembayaran/cicilan dan pembatalan nota tetap di alur Khanza. Lihat AUDIT_PELAYANAN_INTI.md.
 tile|D|btnRingkasanPiutangObat	tile	D > Ringkasan Piutang Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnStokKeluarMedis	tile	D > Stok Keluar Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnRingkasanStokKeluarObat	tile	D > Ringkasan Stok Keluar Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDSpecs.cs. Kesetaraan fungsi belum diaudit.

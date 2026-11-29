@@ -295,6 +295,13 @@ public partial class MainWindow : Window
             case "btnPenggajian": await OpenPageAsync(new Modules.Kepegawaian.PenggajianView()); return;
             case "btnSKPPenilaianPegawai": await OpenPageAsync(new Modules.Kepegawaian.SkpPenilaianView()); return;
             case "btnSKPRekapitulasiPenilaian": await OpenPageAsync(new Modules.Kepegawaian.SkpRekapView()); return;
+            case "btnPegawai":
+            {
+                var v = new Modules.Kepegawaian.PetugasView();
+                v.BackRequested += (_, _) => ShowPage(Page.Menu);
+                await OpenFeatureAsync(v, v.ReloadAsync);
+                return;
+            }
 
             // Our own report screens (kunjungan/pendapatan/penjualan farmasi) have no 1:1 legacy tile; hang the menu here.
             case "btnLaporanBulananIRJ": await OpenLaporanMenuAsync(); return;
@@ -366,6 +373,11 @@ public partial class MainWindow : Window
         if (key == "btnReturJual")
         {
             await OpenPageAsync(new Modules.Farmasi.ReturJualView());
+            return;
+        }
+        if (key == "btnPiutang")
+        {
+            await OpenPageAsync(new Modules.Farmasi.PiutangObatView());
             return;
         }
         if (SimrsGramedika.Data.Farmasi.MenuDLists.Reports.TryGetValue(key, out var listReportD))
