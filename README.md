@@ -37,16 +37,16 @@ Measured on the upstream source snapshot `6da4e15` (2 November 2026) used as the
 
 ### The rewrite so far
 
-Measured at commit `b860cf2` (29 November 2026). Line counts include blank lines and comments.
+Measured at commit `7cc55dd` (29 November 2026). Line counts include blank lines and comments.
 
 | Project | C# files | C# lines | Contents |
 |---|---:|---:|---|
-| `SimrsGramedika.UI` | 124 | 20,861 | Avalonia desktop app, plus 40 AXAML files (3,863 lines) |
-| `SimrsGramedika.Data` | 150 | 27,022 | Repositories, services, screen specifications, journals |
-| `SimrsGramedika.Tests` | 59 | 6,590 | xUnit tests, headless UI tests, database fixtures |
+| `SimrsGramedika.UI` | 127 | 21,104 | Avalonia desktop app, plus 40 AXAML files (3,866 lines) |
+| `SimrsGramedika.Data` | 152 | 27,303 | Repositories, services, screen specifications, journals |
+| `SimrsGramedika.Tests` | 60 | 6,676 | xUnit tests, headless UI tests, database fixtures |
 | `SimrsGramedika.Core` | 13 | 1,911 | Entities, authentication, legacy permission map (partly generated) |
 | `SimrsGramedika.Config` | 2 | 172 | Per-user connection profiles |
-| **Total** | **348** | **56,556** | About 60,400 lines including AXAML |
+| **Total** | **354** | **57,166** | About 61,032 lines including AXAML |
 
 First commit: 3 November 2026. The line counts of the two code bases are not a progress measure: many screens here are generated from
 short specifications, and covering a screen is far less than matching its behaviour.
