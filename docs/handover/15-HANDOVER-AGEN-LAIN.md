@@ -10,7 +10,7 @@ Menulis ulang SIMRS Khanza (Java Swing) menjadi aplikasi C#, .NET 10 dan Avaloni
 
 | Hal | Keadaan |
 |---|---|
-| Commit terakhir | `372617e` batal nota di Kasir, `e8a4ba7` data kelahiran bayi, `66759e7` dokumennya, `87e2b51` handover ini |
+| Commit fitur terakhir | `2df2d19` retur farmasi dan 21 penilaian awal medis spesialis; sebelumnya `4bd9746` pembelian obat dan retur supplier |
 | Push | Sudah di-push bersama handover ini; cek tracker di CI untuk `87e2b51` lulus. Pastikan dengan `git status -sb`. |
 | EXE lokal terbaru | `dist/build-0.3.0-alpha.202611290935-win-x64/SIMRS-Gramedika-0.3.0-alpha.202611290935-win-x64-single.exe`, build Windows self-contained lokal 29 November dari working tree (belum commit), 63.864.379 byte, SHA-256 `5D5DD5DC3E99D56905C3F1CFD209025B44499FAB591C9EABDAC746427256BD2F` |
 | Build lama di `dist/` | `202611280738`, belum diminta dihapus. `202611280241` sudah ada di Recycle Bin (dipindah 28 November 07.42, bukan oleh agen) |
