@@ -1,6 +1,7 @@
 using SimrsGramedika.Config;
 using SimrsGramedika.Core.Auth;
 using SimrsGramedika.Data;
+using SimrsGramedika.Data.Farmasi;
 using SimrsGramedika.Data.Sql;
 
 namespace SimrsGramedika.Tests;
@@ -14,6 +15,94 @@ public sealed class KasirObatLangsungReturTests
             if (!int.TryParse(Environment.GetEnvironmentVariable("SIMRS_OBAT_KASIR_FIXTURE_PORT"), out _))
                 Skip = "Memerlukan skema sintetis simrs_obat_kasir_fixture.";
         }
+    }
+
+    [FixtureFact]
+    public async Task ResepBatchReturSebagianPelunasanDanBatalNotaTerekonsiliasi()
+    {
+        const string rawat = "2026/11/27/000001", resep = "202611270001";
+        var settings = new DatabaseSettings
+        {
+            Host = "127.0.0.1", Database = "simrs_obat_kasir_fixture", User = "root", AktifkanBatchObat = true,
+            Port = int.Parse(Environment.GetEnvironmentVariable("SIMRS_OBAT_KASIR_FIXTURE_PORT")!)
+        };
+        await using var db = await Db.OpenAsync(settings);
+        await ValidasiResepTests.SiapkanAsync(db);
+        await db.ExecAsync("DELETE FROM resep_dokter WHERE kode_brng='OB2'");
+        await db.ExecAsync("DELETE FROM gudangbarang WHERE kode_brng='OB1'");
+        await db.ExecAsync("""
+            INSERT INTO data_batch(no_batch,kode_brng,tgl_beli,tgl_kadaluarsa,asal,no_faktur,dasar,h_beli,ralan,jumlahbeli,sisa)
+            VALUES('B1','OB1',CURRENT_DATE,DATE_ADD(CURRENT_DATE, INTERVAL 1 YEAR),'Penerimaan','F1',850,850,1400,20,20)
+            """);
+        await db.ExecAsync("INSERT INTO gudangbarang(kode_brng,kd_bangsal,stok,no_batch,no_faktur) VALUES('OB1','DPJ',10,'B1','F1')");
+        await db.ExecAsync("INSERT INTO rekening(kd_rek,nm_rek) VALUES('KAS','Kas'),('RTR','Retur')");
+        await db.ExecAsync("INSERT INTO akun_bayar VALUES('Tunai Uji','KAS',0)");
+        await db.ExecAsync("INSERT INTO set_akun(Retur_Dari_pembeli) VALUES('RTR')");
+        await db.ExecAsync("INSERT INTO set_nota(tampilkan_ppnobat_ralan) VALUES('No')");
+        await db.ExecAsync("INSERT INTO petugas(nip,nama,status) VALUES('AP1','Petugas Uji','1')");
+
+        var apoteker = new AuthenticatedUser { UserId = "AP1", Permissions = new HashSet<string> { "beri_obat" } };
+        var petugas = new AuthenticatedUser { UserId = "AP1",
+            Permissions = new HashSet<string> { "billing_ralan", "retur_dari_pembeli", "hapus_nota_salah" } };
+        var farmasi = new ValidasiResepService(settings, apoteker);
+        await using var ctx = SimrsGramedikaDbContextFactory.Create(settings);
+        var kasir = new KasirRepository(ctx);
+        async Task<(long Stok, long Sisa)> StokAsync() =>
+            (await db.CountAsync("SELECT stok FROM gudangbarang WHERE kode_brng='OB1' AND no_batch='B1' AND no_faktur='F1'"),
+             await db.CountAsync("SELECT sisa FROM data_batch WHERE kode_brng='OB1' AND no_batch='B1' AND no_faktur='F1'"));
+        async Task<long[]> SaldoAsync()
+        {
+            var hasil = new List<long>();
+            foreach (var akun in new[] { "KAS", "RTR", "SUS", "PDP", "HPP", "PSD" })
+                hasil.Add(await db.CountAsync("""
+                    SELECT COALESCE(SUM(d.debet-d.kredit),0) FROM detailjurnal d JOIN jurnal j USING(no_jurnal)
+                    WHERE j.no_bukti=@p0 AND d.kd_rek=@p1
+                    """, rawat, akun));
+            return hasil.ToArray();
+        }
+
+        var baris = Assert.Single((await farmasi.RincianAsync(resep)).Baris);
+        Assert.Equal(2800d, await farmasi.ValidasiAsync(resep,
+            [new(baris.Kode, 2, 0, 0, baris.Harga, baris.NoBatch, baris.NoFaktur)]));
+        Assert.Equal((8L, 18L), await StokAsync());
+        var saldoPemberian = await SaldoAsync();
+        Assert.Equal(new long[] { 0, 0, 2800, -2800, 1700, -1700 }, saldoPemberian);
+
+        var obat = Assert.Single(await kasir.DaftarObatBisaDireturAsync(rawat, ranap: false));
+        var nomorRetur = await kasir.NomorReturObatBerikutnyaAsync(rawat);
+        await kasir.SimpanReturObatAsync(rawat, "000001", nomorRetur, DateTime.Today, [new(obat, 1)], false, petugas);
+        Assert.Equal((9L, 19L), await StokAsync());
+        var ditolak = await Assert.ThrowsAsync<InvalidOperationException>(() => farmasi.BatalAsync(resep));
+        Assert.Contains("sudah diretur di Kasir", ditolak.Message);
+        Assert.Equal((9L, 19L), await StokAsync());
+        Assert.Equal(saldoPemberian, await SaldoAsync());
+        await farmasi.SerahkanAsync(resep);
+
+        var tagihan = Assert.IsType<KasirBillItem>(await kasir.GetBillAsync(rawat));
+        Assert.Equal(1950m, tagihan.Total);
+        ctx.ChangeTracker.Clear();
+        var nota = await kasir.BayarRalanAsync(tagihan, "Tunai Uji", petugas);
+        ctx.ChangeTracker.Clear();
+        var kuitansi = Assert.IsType<KasirKuitansi>(await kasir.MuatKuitansiAsync(rawat));
+        Assert.Equal(nota, kuitansi.Tagihan.NoNota);
+        Assert.Equal(1950m, Assert.Single(kuitansi.Pembayaran).Jumlah);
+        Assert.Equal(-850m, Assert.Single(kuitansi.Tagihan.Rincian, x => x.Jenis == "Retur Obat").Total);
+        Assert.Equal(new long[] { 1950, 850, 0, -2800, 850, -850 }, await SaldoAsync());
+        await Assert.ThrowsAsync<InvalidOperationException>(() => kasir.BatalkanReturObatAsync(rawat, nomorRetur, false, petugas));
+
+        var rencana = await kasir.RencanaBatalNotaAsync(rawat, petugas);
+        await kasir.BatalkanNotaAsync(rencana, petugas);
+        ctx.ChangeTracker.Clear();
+        Assert.Null(await kasir.MuatKuitansiAsync(rawat));
+        Assert.Equal(1950m, Assert.IsType<KasirBillItem>(await kasir.GetBillAsync(rawat)).Total);
+        Assert.Equal(saldoPemberian, await SaldoAsync());
+        Assert.Equal((9L, 19L), await StokAsync());
+        Assert.Equal(nomorRetur, Assert.Single(await kasir.DaftarReturObatKunjunganAsync(rawat)).Nomor);
+
+        await kasir.BatalkanReturObatAsync(rawat, nomorRetur, false, petugas);
+        Assert.Equal((8L, 18L), await StokAsync());
+        Assert.Equal(2800m, Assert.IsType<KasirBillItem>(await kasir.GetBillAsync(rawat)).Total);
+        Assert.Equal(saldoPemberian, await SaldoAsync());
     }
 
     [FixtureFact]

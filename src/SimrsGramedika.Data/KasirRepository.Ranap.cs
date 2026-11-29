@@ -147,7 +147,7 @@ public partial class KasirRepository
 
     private async Task<List<KasirRincian>> MuatReturObatRanapAsync(string noRawat, CancellationToken ct) =>
         await db.Database.SqlQuery<KasirRincian>($"""
-            SELECT '{ReturObat}' AS Jenis,b.nama_brng AS Nama,
+            SELECT {ReturObat} AS Jenis,b.nama_brng AS Nama,
                    CAST(x.h_retur AS DECIMAL(20,4)) AS Tarif,
                    CAST(SUM(x.jml_retur)*-1 AS DECIMAL(20,4)) AS Jumlah,
                    CAST(SUM(x.subtotal)*-1 AS DECIMAL(20,4)) AS Total

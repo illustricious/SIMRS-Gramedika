@@ -300,9 +300,17 @@ public sealed class ValidasiResepService(DatabaseSettings settings, Authenticate
         if (baris.Any(b => b.S("status") != status))
             throw new InvalidOperationException("Jenis pemberian obat tidak sama dengan resepnya. Periksa lewat Khanza.");
         foreach (var b in baris)
+        {
+            if (await db.CountAsync("""
+                SELECT COUNT(*) FROM returjual h JOIN detreturjual d ON d.no_retur_jual=h.no_retur_jual
+                WHERE LEFT(h.no_retur_jual,17)=@p0 AND h.kd_bangsal=@p1 AND d.kode_brng=@p2
+                  AND d.no_batch=@p3 AND d.no_faktur=@p4 AND d.jml_retur>0
+                """, resep.NoRawat, b.S("kd_bangsal"), b.S("kode_brng"), b.S("no_batch"), b.S("no_faktur")) > 0)
+                throw new InvalidOperationException($"{b.S("nama_brng")} sudah diretur di Kasir. Batalkan retur sebelum membatalkan validasi resep.");
             if (await db.CountAsync("SELECT COUNT(*) FROM returpasien WHERE no_rawat=@p0 AND kode_brng=@p1",
                     resep.NoRawat, b.S("kode_brng")) > 0)
                 throw new InvalidOperationException($"{b.S("nama_brng")} sudah punya retur obat pada kunjungan ini. Selesaikan lewat Khanza.");
+        }
 
         var petugas = user.KodeLegacy;
         double jual = 0, hpp = 0;
