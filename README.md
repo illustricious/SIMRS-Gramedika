@@ -37,16 +37,16 @@ Measured on the upstream source snapshot `6da4e15` (2 November 2026) used as the
 
 ### The rewrite so far
 
-Measured at commit `ec33aad` (27 November 2026). Line counts include blank lines and comments.
+Measured at commit `b860cf2` (29 November 2026). Line counts include blank lines and comments.
 
 | Project | C# files | C# lines | Contents |
 |---|---:|---:|---|
-| `SimrsGramedika.UI` | 109 | 19,757 | Avalonia desktop app, plus 40 AXAML files (4,124 lines) |
-| `SimrsGramedika.Data` | 129 | 22,363 | Repositories, services, screen specifications, journals |
-| `SimrsGramedika.Tests` | 43 | 4,620 | xUnit tests, headless UI tests, database fixtures |
-| `SimrsGramedika.Core` | 13 | 1,987 | Entities, authentication, legacy permission map (partly generated) |
-| `SimrsGramedika.Config` | 2 | 198 | Per-user connection profiles |
-| **Total** | **296** | **48,925** | About 53,000 lines including AXAML |
+| `SimrsGramedika.UI` | 124 | 20,861 | Avalonia desktop app, plus 40 AXAML files (3,863 lines) |
+| `SimrsGramedika.Data` | 150 | 27,022 | Repositories, services, screen specifications, journals |
+| `SimrsGramedika.Tests` | 59 | 6,590 | xUnit tests, headless UI tests, database fixtures |
+| `SimrsGramedika.Core` | 13 | 1,911 | Entities, authentication, legacy permission map (partly generated) |
+| `SimrsGramedika.Config` | 2 | 172 | Per-user connection profiles |
+| **Total** | **348** | **56,556** | About 60,400 lines including AXAML |
 
 First commit: 3 November 2026. The line counts of the two code bases are not a progress measure: many screens here are generated from
 short specifications, and covering a screen is far less than matching its behaviour.
@@ -74,7 +74,7 @@ each category where they appear.
 | J | ICD masters, visit, diagnosis and operational reports | 96/96 | ([notes](docs/audit/MENU_J_STATUS.md)) |
 | K | Tariffs, finance masters, payables, receivables, journals | 87/87 | Editable tariffs and accounts, manual journal; ledgers read-only ([notes](docs/audit/MENU_K_STATUS.md)) |
 | L | Bridging (BPJS VClaim, Aplicare, PCare, INA-CBG, Ministry of Health, third parties) | 0/183 | Deferred: needs credentials and external test environments |
-| M | Patient records | 255/255 | Clinical records are mostly read-only here ([notes](docs/audit/MENU_M_STATUS.md)) |
+| M | Patient records | 255/255 | 99 medical record forms can be filled; other clinical records are mostly read-only ([notes](docs/audit/MENU_M_STATUS.md)) |
 | N | Blood transfusion unit | 11/11 | Editable references; donations and stock read-only ([notes](docs/audit/MENU_NR_STATUS.md)) |
 | O | Analytics and infographics | 113/113 | Aggregate tables; charts not drawn yet ([notes](docs/audit/MENU_O_STATUS.md)) |
 | P | Letters, consent forms, patient announcements | 45/45 | Editable registers; patient letters read-only ([notes](docs/audit/MENU_P_STATUS.md)) |
@@ -87,15 +87,15 @@ each category where they appear.
 ### 2. Feature parity: the long road
 
 The [feature tracker](docs/tracker/README.md) inventories the Java source and records evidence for every item that has been assessed.
-Status on 27 November 2026:
+Status on 29 November 2026:
 
 | Item type | Total | Complete | Partial | Missing | Deferred | Not yet audited |
 |---|---:|---:|---:|---:|---:|---:|
-| Actions (buttons and controls) | 10,673 | 13 | 300 | 199 | 1 | 10,160 |
-| Popup menu entries | 2,652 | 0 | 161 | 237 | 0 | 2,254 |
-| Windows | 1,294 | 0 | 6 | 0 | 0 | 1,288 |
+| Actions (buttons and controls) | 10,673 | 13 | 658 | 197 | 1 | 9,804 |
+| Popup menu entries | 2,652 | 0 | 172 | 237 | 0 | 2,243 |
+| Windows | 1,294 | 0 | 27 | 0 | 0 | 1,267 |
 
-That is **917 of 14,619 non-tile items assessed (about 6%)**, and only 13 marked complete. "Complete" requires evidence for the whole
+That is **1,305 of 14,619 non-tile items assessed (about 8.9%)**, and 13 marked complete. "Complete" requires evidence for the whole
 flow, so working features often stay "partial". Current numbers are in the [generated summary](docs/tracker/RINGKASAN.md); the
 [chart view](docs/tracker/GRAFIK.html) can be opened locally in a browser.
 
@@ -110,10 +110,10 @@ have limits that are described in the audit documents.
 | Emergency | Registration and triage entry |
 | Outpatient ([audit](docs/tracker/AUDIT_RAWAT_JALAN.md)) | a tabbed visit page like the Java one; SOAPIE notes; doctor notes; doctor and staff procedures with journals; ICD-10/ICD-9 entry; send, edit and cancel prescriptions including compounded ones, lab and radiology requests; write and print the medical resume |
 | Inpatient ([audit](docs/tracker/AUDIT_RAWAT_INAP.md)) | Admission; SOAPIE; procedures with journals, including correction and deletion; obstetric and gynaecology exams; removal of wrongly entered room stays; mother and baby rooming-in with a combined bill; surgery charges with theatre drugs and operative reports; discharge summary and room release; discharge prescriptions from request to validation, handover, and full or partial return |
-| Medical records ([audit](docs/tracker/AUDIT_REKAM_MEDIS.md)) | Fill, edit, delete and print 74 record forms: 40 screenings and risk assessments with their scores (falls, pressure injury, nutrition, mental health, cancer, tuberculosis, pneumonia severity and others); 19 inpatient observation and monitoring sheets (vital signs, obstetric, post partum, newborn, theatre, restraint, ventilator, haemodialysis, fluid balance, blood glucose, dengue follow-up, transfusion reaction, TOLAC, pain intervention, nutrition care), outpatient nursing notes, emergency observation, nutrition screening, adult fall risk, outpatient medical assessment, and admission and discharge criteria checklists for HCU, ICU, NICU, PICU and isolation |
-| Pharmacy | Validate outpatient and inpatient prescriptions including compounded ones, add or substitute drugs, cancel a validation, record outpatient handover; direct sales to registered patients (non-batch stock, one location); stock transfer, stocktake, outgoing stock and requests |
+| Medical records ([audit](docs/tracker/AUDIT_REKAM_MEDIS.md)) | Fill, edit, delete and print 99 forms, including 21 specialty initial medical assessments, 40 screenings and risk assessments, and 19 inpatient observation and monitoring sheets; also outpatient nursing notes, emergency observation, nutrition screening, adult fall risk, outpatient medical assessment, and HCU, ICU, NICU, PICU and isolation checklists. The specialty forms pass fixture and headless screen tests; manual and hospital-database validation remain open |
+| Pharmacy | Validate outpatient and inpatient prescriptions including compounded ones, add or substitute drugs, cancel a validation, record outpatient handover; direct sales to registered patients (non-batch stock, one location); purchase drugs and supplies, return to supplier, and accept limited customer returns for paid non-batch over-the-counter sales. Stock transfer, stocktake, outgoing stock and requests are also available. Customer returns exclude prescription/batch sales, discounts and extra charges |
 | Laboratory and radiology | Record results; post journals on save and reverse them on delete |
-| Cashier ([audit](docs/tracker/AUDIT_PELAYANAN_INTI.md)) | Combined outpatient and inpatient billing and receipt reprint, for one payment account without admin fee; save a bill as a patient receivable with a down payment, record and cancel installments, discounts and write-offs. Deposits, outpatient surgery, returns and adjustments are still settled in Khanza |
+| Cashier ([audit](docs/tracker/AUDIT_PELAYANAN_INTI.md)) | Combined outpatient and inpatient billing and receipt reprint, for one payment account without admin fee; save a bill as a patient receivable with a down payment, record and cancel installments, discounts and write-offs; inpatient deposits, additional and reduced charges, and cancellation of settled or receivable invoices. Outpatient deposits, medicine returns and direct medicine sales still need Khanza |
 | Finance | Manual balanced journal, tariffs and accounts |
 
 Generic report screens can be exported to CSV or printed as a letterhead PDF. A connection profile setting mirrors Khanza's
@@ -129,8 +129,8 @@ Referral letters, sick-leave letters and the outpatient resume carry a QR code i
 
 1. Run the transactions on a safe copy of a real hospital database and compare journals and stock with Khanza Java.
 2. Test concurrent use alongside Java clients.
-3. Close gaps in the core care flows: cashier deposits, adjustments and invoice cancellation; inpatient doctor prescriptions.
-4. Add more medical record forms, one group at a time; continue the per-action audit, then printing and report parity.
+3. Close remaining core workflow gaps: batch pharmacy sales, outpatient deposits, medicine returns and direct sales through Cashier.
+4. Add the next medical record form groups (other assessments, nutrition, pain reassessment, TOLAC and education); continue the per-action audit, then printing and report parity.
 5. Bridging (menu L), once specifications and test credentials are available.
 
 The working list is in [PRIORITAS.md](docs/tracker/PRIORITAS.md) (Indonesian).
@@ -200,10 +200,10 @@ On first start the app asks for the database connection (host, port, user, passw
 
 ### Tests
 
-Latest local run (28 November 2026, 271 tests):
+Latest local run (29 November 2026):
 
-- Without a database: **225 passed, 0 failed, 46 skipped** because they need one.
-- Against synthetic MariaDB databases, all fixture suites run by the script passed (111 tests).
+- Fixture suites against synthetic MariaDB: **87 fixture tests, 1 outpatient support-flow test, and 39 full-schema tests passed**.
+- Without a database: **234 passed, 0 failed, 53 skipped** because they need one.
 
 On Windows, `tools\uji-fixture.ps1` starts a temporary MariaDB and runs those suites and then the whole test project.
 Fixture tests are enabled with `SIMRS_<NAME>_FIXTURE_PORT` and expect empty local databases named `simrs_<name>_fixture`; see the
@@ -221,8 +221,8 @@ GitHub Actions checks that the tracker reports are up to date on each push. Pack
 Pre-built packages for Windows, Linux and macOS (x64 and ARM64) are on the
 [Releases page](https://github.com/illustricious/SIMRS-Gramedika/releases). The newest published pre-release is
 [0.3.0-alpha.202611261200](https://github.com/illustricious/SIMRS-Gramedika/releases/tag/v0.3.0-alpha.202611261200). It is older than
-this source tree and does not include the prescription validation, lab/radiology journals, discharge medicine return or outpatient
-order editing described above.
+this source tree and does not include later prescription validation, lab/radiology journals, discharge medicine return, outpatient
+order editing, pharmacy purchasing and returns, customer returns, or the latest medical record forms described above.
 
 To package it yourself, see [installer/README.md](installer/README.md).
 
