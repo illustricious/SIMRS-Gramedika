@@ -6,7 +6,7 @@ namespace SimrsGramedika.UI.Modules.Farmasi;
 
 /// <summary>
 /// One editable row of the "Input Penjualan" catalog grid — one per active
-/// databarang item, with Jml/Ptg/Tmb/Emb/Tsl/No.Batch/No.Faktur editable
+/// item or batch, with Jml/Ptg/Tmb/Emb/Tsl editable
 /// in-grid like the legacy form (you type a quantity directly into the
 /// catalog row, there's no separate "add item" step). Rows with Jml == 0
 /// are skipped when saving.
@@ -60,8 +60,8 @@ public class PenjualanLine(BarangKatalogItem katalog) : INotifyPropertyChanged
     }
 
     public string? AturanPakai { get; set; }
-    public string? NoBatch { get; set; }
-    public string? NoFaktur { get; set; }
+    public string NoBatch { get; } = katalog.NoBatch;
+    public string NoFaktur { get; } = katalog.NoFaktur;
 
     public decimal Subtotal => Harga * Jml;
     public decimal PtgRp => Math.Round(Subtotal * PtgPercent / 100m, 0);

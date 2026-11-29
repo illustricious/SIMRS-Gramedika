@@ -147,7 +147,7 @@ D	btnStokKeluarMedis	Stok Keluar Medis	DlgPengeluaranApotek	ya	khusus	tulis ada
 D	btnRingkasanStokKeluarObat	Ringkasan Stok Keluar Obat & BHP	InventoryRingkasanStokKeluarBarangMedis	tidak	baca saja	baca ada
 D	btnReturBeli	Retur Ke Suplier	DlgReturBeli	ya	khusus	tulis ada
 D	btnRingkasanReturSuplierObat	Ringkasan Retur Suplier Obat & BHP	InventoryRingkasanReturSuplierBarangMedis	tidak	baca saja	baca ada
-D	btnReturJual	Retur Dari Pembeli	DlgReturJual	ya	baca saja	tulis sebagian
+D	btnReturJual	Retur Dari Pembeli	DlgReturJual	ya	khusus	tulis ada
 D	btnRingkasanReturJualObat	Ringkasan Retur Pembeli Obat & BHP	InventoryRingkasanReturJualBarangMedis	tidak	baca saja	baca ada
 D	btnReturPasien	Retur Obat Ranap	DlgReturObatPasien	ya	baca saja	tulis sebagian
 D	btnReturPiutang	Retur Piutang Pembeli	DlgReturPiutang	ya	baca saja	tulis sebagian
@@ -785,35 +785,35 @@ M	btnPenilaianAwalKeperawatanRanapBayiAnak	Awal Keperawatan Ranap Bayi/Anak	RMPe
 M	btnPenilaianAwalKeperawatanRalanPsikiatri	Awal Keperawatan Ralan Psikiatri	RMPenilaianAwalKeperawatanRalanPsikiatri	ya	baca saja	hanya baca
 M	btnPenilaianAwalKeperawatanRalanGeriatri	Awal Keperawatan Ralan Geriatri	RMPenilaianAwalKeperawatanRalanGeriatri	ya	baca saja	hanya baca
 M	btnPenilaianAwalKeperawatanRanapNeonatus	Awal Keperawatan Ranap Neonatus	RMPenilaianAwalKeperawatanRanapNeonatus	ya	baca saja	hanya baca
-M	btnPenilaianAwalMedisIGD	Awal Medis IGD	RMPenilaianAwalMedisIGD	ya	baca saja	hanya baca
-M	btnPenilaianAwalMedisRalanIGDPsikiatri	Awal Medis IGD Psikiatri	RMPenilaianAwalMedisIGDPsikiatri	ya	baca saja	hanya baca
+M	btnPenilaianAwalMedisIGD	Awal Medis IGD	RMPenilaianAwalMedisIGD	ya	formulir	tulis ada
+M	btnPenilaianAwalMedisRalanIGDPsikiatri	Awal Medis IGD Psikiatri	RMPenilaianAwalMedisIGDPsikiatri	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisRalan	Awal Medis Ralan Umum	RMPenilaianAwalMedisRalanDewasa	ya	formulir	tulis ada
-M	btnPenilaianAwalMedisRanap	Awal Medis Ranap Umum	RMPenilaianAwalMedisRanapDewasa	ya	baca saja	hanya baca
+M	btnPenilaianAwalMedisRanap	Awal Medis Ranap Umum	RMPenilaianAwalMedisRanapDewasa	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisRanapNeonatus	Awal Medis Ranap Neonatus	RMPenilaianAwalMedisRanapNeonatus	ya	baca saja	hanya baca
 M	btnPenilaianBayiBaruLahir	Pengkajian Bayi Baru Lahir	RMPenilaianBayiBaruLahir	ya	baca saja	hanya baca
-M	btnPenilaianAwalMedisRalanBayi	Awal Medis Ralan Bayi/Anak	RMPenilaianAwalMedisRalanAnak	ya	baca saja	hanya baca
-M	btnPenilaianAwalMedisRalanKandungan	Awal Medis Ralan Kandungan	RMPenilaianAwalMedisRalanKandungan	ya	baca saja	hanya baca
-M	btnPenilaianAwalMedisRanapKandungan	Awal Medis Ranap Kandungan	RMPenilaianAwalMedisRanapKandungan	ya	baca saja	hanya baca
-M	btnPenilaianAwalMedisRalanJantung	Awal Medis Ralan Jantung	RMPenilaianAwalMedisRalanJantung	ya	baca saja	hanya baca
-M	btnPenilaianAwalMedisRanapJantung	Awal Medis Ranap Jantung	RMPenilaianAwalMedisRanapJantung	ya	baca saja	hanya baca
-M	btnPenilaianAwalMedisRalanUrologi	Awal Medis Ralan Urologi	RMPenilaianAwalMedisRalanUrologi	ya	baca saja	hanya baca
+M	btnPenilaianAwalMedisRalanBayi	Awal Medis Ralan Bayi/Anak	RMPenilaianAwalMedisRalanAnak	ya	formulir	tulis ada
+M	btnPenilaianAwalMedisRalanKandungan	Awal Medis Ralan Kandungan	RMPenilaianAwalMedisRalanKandungan	ya	formulir	tulis ada
+M	btnPenilaianAwalMedisRanapKandungan	Awal Medis Ranap Kandungan	RMPenilaianAwalMedisRanapKandungan	ya	formulir	tulis ada
+M	btnPenilaianAwalMedisRalanJantung	Awal Medis Ralan Jantung	RMPenilaianAwalMedisRalanJantung	ya	formulir	tulis ada
+M	btnPenilaianAwalMedisRanapJantung	Awal Medis Ranap Jantung	RMPenilaianAwalMedisRanapJantung	ya	formulir	tulis ada
+M	btnPenilaianAwalMedisRalanUrologi	Awal Medis Ralan Urologi	RMPenilaianAwalMedisRalanUrologi	ya	formulir	tulis ada
 M	btnHasilPemeriksaanUSG	Hasil USG Kandungan	RMHasilPemeriksaanUSG	ya	baca saja	hanya baca
 M	btnHasilUSGUrologi	Hasil USG Urologi	RMHasilPemeriksaanUSGUrologi	ya	baca saja	hanya baca
 M	btnHasilUSGGynecologi	Hasil USG Gynecologi	RMHasilPemeriksaanUSGGynecologi	ya	baca saja	hanya baca
 M	btnHasilUSGNeonatus	Hasil USG Neonatus	RMHasilPemeriksaanUSGNeonatus	ya	baca saja	hanya baca
 M	btnHasilUSGAbdomen	Hasil USG Abdomen	RMHasilPemeriksaanUSGAbdomen	ya	baca saja	hanya baca
-M	btnPenilaianAwalMedisRalanTHT	Awal Medis Ralan THT	RMPenilaianAwalMedisRalanTHT	ya	baca saja	hanya baca
-M	btnPenilaianAwalMedisRalanPsikiatri	Awal Medis Ralan Psikiatri	RMPenilaianAwalMedisRalanPsikiatrik	ya	baca saja	hanya baca
-M	btnPenilaianAwalMedisRanapPsikiatri	Awal Medis Ranap Psikiatri	RMPenilaianAwalMedisRanapPsikiatrik	ya	baca saja	hanya baca
-M	btnPenilaianAwalMedisRalanPenyakitDalam	Awal Medis Ralan Penyakit Dalam	RMPenilaianAwalMedisRalanPenyakitDalam	ya	baca saja	hanya baca
-M	btnPenilaianAwalMedisRalanMata	Awal Medis Ralan Mata	RMPenilaianAwalMedisRalanMata	ya	baca saja	hanya baca
-M	btnPenilaianAwalMedisRalanNeurologi	Awal Medis Ralan Neurologi	RMPenilaianAwalMedisRalanNeurologi	ya	baca saja	hanya baca
-M	btnPenilaianAwalMedisRalanOrthopedi	Awal Medis Ralan Orthopedi	RMPenilaianAwalMedisRalanOrthopedi	ya	baca saja	hanya baca
-M	btnPenilaianAwalMedisRalanBedah	Awal Medis Ralan Bedah	RMPenilaianAwalMedisRalanBedah	ya	baca saja	hanya baca
-M	btnPenilaianAwalMedisRalanBedahMulut	Awal Medis Ralan Bedah Mulut	RMPenilaianAwalMedisRalanBedahMulut	ya	baca saja	hanya baca
-M	btnPenilaianAwalMedisRalanGeriatri	Awal Medis Ralan Geriatri	RMPenilaianAwalMedisRalanGeriatri	ya	baca saja	hanya baca
-M	btnPenilaianAwalMedisRalanKulitKelamin	Awal Medis Ralan Kulit & Kelamin	RMPenilaianAwalMedisRalanKulitDanKelamin	ya	baca saja	hanya baca
-M	btnPenilaianAwalMedisRalanParu	Awal Medis Ralan Paru	RMPenilaianAwalMedisRalanParu	ya	baca saja	hanya baca
+M	btnPenilaianAwalMedisRalanTHT	Awal Medis Ralan THT	RMPenilaianAwalMedisRalanTHT	ya	formulir	tulis ada
+M	btnPenilaianAwalMedisRalanPsikiatri	Awal Medis Ralan Psikiatri	RMPenilaianAwalMedisRalanPsikiatrik	ya	formulir	tulis ada
+M	btnPenilaianAwalMedisRanapPsikiatri	Awal Medis Ranap Psikiatri	RMPenilaianAwalMedisRanapPsikiatrik	ya	formulir	tulis ada
+M	btnPenilaianAwalMedisRalanPenyakitDalam	Awal Medis Ralan Penyakit Dalam	RMPenilaianAwalMedisRalanPenyakitDalam	ya	formulir	tulis ada
+M	btnPenilaianAwalMedisRalanMata	Awal Medis Ralan Mata	RMPenilaianAwalMedisRalanMata	ya	formulir	tulis ada
+M	btnPenilaianAwalMedisRalanNeurologi	Awal Medis Ralan Neurologi	RMPenilaianAwalMedisRalanNeurologi	ya	formulir	tulis ada
+M	btnPenilaianAwalMedisRalanOrthopedi	Awal Medis Ralan Orthopedi	RMPenilaianAwalMedisRalanOrthopedi	ya	formulir	tulis ada
+M	btnPenilaianAwalMedisRalanBedah	Awal Medis Ralan Bedah	RMPenilaianAwalMedisRalanBedah	ya	formulir	tulis ada
+M	btnPenilaianAwalMedisRalanBedahMulut	Awal Medis Ralan Bedah Mulut	RMPenilaianAwalMedisRalanBedahMulut	ya	formulir	tulis ada
+M	btnPenilaianAwalMedisRalanGeriatri	Awal Medis Ralan Geriatri	RMPenilaianAwalMedisRalanGeriatri	ya	formulir	tulis ada
+M	btnPenilaianAwalMedisRalanKulitKelamin	Awal Medis Ralan Kulit & Kelamin	RMPenilaianAwalMedisRalanKulitDanKelamin	ya	formulir	tulis ada
+M	btnPenilaianAwalMedisRalanParu	Awal Medis Ralan Paru	RMPenilaianAwalMedisRalanParu	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisRalanRehabMedik	Awal Medis Ralan Fisik & Rehabilitasi	RMPenilaianAwalMedisRalanRehabMedik	ya	baca saja	hanya baca
 M	btnPenilaianAwalMedisHemodialisa	Awal Medis Pasien Hemodialisa	RMPenilaianAwalMedisHemodialisa	ya	baca saja	hanya baca
 M	btnHasilPemeriksaanEKG	Hasil Pemeriksaan EKG	RMHasilPemeriksaanEKG	ya	baca saja	hanya baca

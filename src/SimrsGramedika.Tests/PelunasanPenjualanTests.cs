@@ -170,5 +170,131 @@ public sealed class PelunasanPenjualanTests
         Assert.Equal(1, await sql.CountAsync("SELECT COUNT(*) FROM penjualan"));
         Assert.Equal(4, await sql.CountAsync("SELECT stok FROM gudangbarang"));
         await Assert.ThrowsAsync<InvalidOperationException>(() => kasir.BayarRalanAsync(bill, "Tunai", user));
+
+        await VerifikasiJualBebasBatchAsync(sql, settings);
+    }
+
+    private static async Task VerifikasiJualBebasBatchAsync(Db sql, DatabaseSettings settings)
+    {
+        var batchSettings = new DatabaseSettings
+        {
+            Host = settings.Host, Port = settings.Port, User = settings.User, Database = settings.Database,
+            AktifkanBatchObat = true, PembulatanHargaObat = true
+        };
+        await sql.ExecAsync("UPDATE set_nota SET verifikasi_penjualan_di_kasir='Yes',tampilkan_ppnobat_ralan='No'");
+        await sql.ExecAsync("UPDATE set_akun SET Penjualan_Obat='PEND'");
+        await sql.ExecAsync("INSERT INTO kodesatuan(kode_sat,satuan) VALUES('TAB','Tablet')");
+        await sql.ExecAsync("UPDATE databarang SET kode_sat='TAB' WHERE kode_brng='OB'");
+        await sql.ExecAsync("""
+            INSERT INTO data_batch(no_batch,kode_brng,no_faktur,tgl_beli,tgl_kadaluarsa,asal,jualbebas,dasar,jumlahbeli,sisa)
+            VALUES('B1','OB','F1',CURRENT_DATE,DATE_ADD(CURRENT_DATE, INTERVAL 1 YEAR),'Penerimaan',5101,3100,8,8),
+                  ('B2','OB','F2',CURRENT_DATE,DATE_ADD(CURRENT_DATE, INTERVAL 2 YEAR),'Penerimaan',6000,3500,5,5)
+            """);
+        await sql.ExecAsync("INSERT INTO gudangbarang(kode_brng,kd_bangsal,stok,no_batch,no_faktur) VALUES ('OB','F.A',4,'B1','F1'),('OB','F.A',3,'B2','F2')");
+        var farmasi = new AuthenticatedUser { UserId = "PT", Permissions = new HashSet<string> { PenjualanTunaiService.Izin } };
+        var kasir = new AuthenticatedUser { UserId = "PT", Permissions = new HashSet<string> { PenjualanTunaiService.IzinVerifikasi } };
+        var penjualan = new PenjualanTunaiService(batchSettings, farmasi);
+        var verifikasi = new PenjualanTunaiService(batchSettings, kasir);
+        Assert.True(await penjualan.PerluVerifikasiAsync());
+        await using var context = SimrsGramedikaDbContextFactory.Create(batchSettings);
+        var repo = new FarmasiRepository(context);
+        var katalog = await repo.GetKatalogPenjualanBatchAsync(batchSettings.PembulatanHargaObat);
+        Assert.Collection(katalog,
+            x => Assert.Equal(("B1", "F1", 5200m, 4m), (x.NoBatch, x.NoFaktur, x.Harga, x.Stok)),
+            x => Assert.Equal(("B2", "F2", 6000m, 3m), (x.NoBatch, x.NoFaktur, x.Harga, x.Stok)));
+        var nota = await penjualan.SimpanAsync([new("OB", 2, 5200, 0, 0, "B1", "F1"), new("OB", 1, 6000, 0, 0, "B2", "F2")],
+            "Batch uji", "PT", "RM", "F.A", "", 0, menungguVerifikasi: true);
+        var today = DateOnly.FromDateTime(DateTime.Today);
+        var data = await repo.GetPenjualanAsync(today, today, keyword: nota);
+        Assert.Equal(2, data.Count);
+        Assert.All(data, x => Assert.Equal((PenjualanTunaiService.Menunggu, 16400m), (x.Status, x.TotalNota)));
+        var userRetur = new AuthenticatedUser { UserId = "PT", Permissions = new HashSet<string> { ReturJualRepository.Permission } };
+        var retur = new ReturJualRepository(batchSettings, userRetur);
+        Assert.Empty(await retur.CariNotaAsync(nota));
+        Assert.Empty(await retur.BarangNotaAsync(nota));
+
+        async Task<(long Stok, long Sisa, long Jurnal, long Sadewa)> SaldoAsync() =>
+            (await sql.CountAsync("SELECT SUM(stok) FROM gudangbarang WHERE no_batch IN ('B1','B2')"),
+             await sql.CountAsync("SELECT SUM(sisa) FROM data_batch WHERE no_batch IN ('B1','B2')"),
+             await sql.CountAsync("SELECT COUNT(*) FROM jurnal WHERE no_bukti=@p0", nota),
+             await sql.CountAsync("SELECT COUNT(*) FROM tagihan_sadewa WHERE no_nota=@p0", nota));
+        Assert.Equal((7L, 13L, 0L, 0L), await SaldoAsync());
+        await Assert.ThrowsAsync<InvalidOperationException>(() => penjualan.VerifikasiAsync(nota, "Tunai", 16400));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => verifikasi.VerifikasiAsync(nota, "Tunai", 16399));
+        await sql.ExecAsync("UPDATE gudangbarang SET stok=0 WHERE no_batch='B2' AND no_faktur='F2'");
+        await Assert.ThrowsAsync<InvalidOperationException>(() => verifikasi.VerifikasiAsync(nota, "Tunai", 16400));
+        Assert.Equal((4L, 13L, 0L, 0L), await SaldoAsync());
+        await sql.ExecAsync("UPDATE gudangbarang SET stok=3 WHERE no_batch='B2' AND no_faktur='F2'");
+        await sql.ExecAsync("UPDATE set_akun SET Penjualan_Obat=''");
+        await Assert.ThrowsAsync<InvalidOperationException>(() => verifikasi.VerifikasiAsync(nota, "Tunai", 16400));
+        Assert.Equal((7L, 13L, 0L, 0L), await SaldoAsync());
+        Assert.Equal(PenjualanTunaiService.Menunggu, await sql.StrAsync("SELECT status FROM penjualan WHERE nota_jual=@p0", nota));
+        await sql.ExecAsync("UPDATE set_akun SET Penjualan_Obat='PEND'");
+
+        await verifikasi.VerifikasiAsync(nota, "Tunai", 16400);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => verifikasi.VerifikasiAsync(nota, "Tunai", 16400));
+        Assert.Equal((4L, 10L, 1L, 1L), await SaldoAsync());
+        Assert.Equal("Sudah Dibayar", await sql.StrAsync("SELECT status FROM penjualan WHERE nota_jual=@p0", nota));
+        Assert.Equal(9700, await sql.CountAsync("""
+            SELECT debet FROM detailjurnal JOIN jurnal USING(no_jurnal) WHERE no_bukti=@p0 AND kd_rek='HPP'
+            """, nota));
+        Assert.Equal(2, await sql.CountAsync("SELECT COUNT(*) FROM riwayat_barang_medis WHERE keterangan=@p0 AND no_batch<>''", nota));
+
+        await UjiReturBatchAsync(sql, batchSettings, retur, nota);
+    }
+
+    private static async Task UjiReturBatchAsync(Db sql, DatabaseSettings settings, ReturJualRepository retur, string nota)
+    {
+        Assert.Equal(nota, Assert.Single(await retur.CariNotaAsync(nota)).S("nota_jual"));
+        await sql.ExecAsync("INSERT INTO rekening(kd_rek,nm_rek) VALUES('RTJ','Retur Penjualan')");
+        await sql.ExecAsync("UPDATE set_akun SET Retur_Dari_pembeli='RTJ',Kontra_Retur_Dari_Pembeli='KAS'");
+        var baris = await retur.BarangNotaAsync(nota);
+        Assert.Collection(baris,
+            x => Assert.Equal(("B1", "F1", 2d, 5200d), (x.Batch, x.Faktur, x.Sisa, x.Harga)),
+            x => Assert.Equal(("B2", "F2", 1d, 6000d), (x.Batch, x.Faktur, x.Sisa, x.Harga)));
+
+        const string nomor = "RJ-BATCH-UJI";
+        var hari = DateTime.Today;
+        var a = new ReturJualItem(nota, "OB", "TAB", 5200, 1, "B1", "F1");
+        var b = new ReturJualItem(nota, "OB", "TAB", 6000, 1, "B2", "F2");
+        async Task<(long A, long B, long SisaA, long SisaB)> StokAsync() =>
+            (await sql.CountAsync("SELECT stok FROM gudangbarang WHERE kode_brng='OB' AND kd_bangsal='F.A' AND no_batch='B1' AND no_faktur='F1'"),
+             await sql.CountAsync("SELECT stok FROM gudangbarang WHERE kode_brng='OB' AND kd_bangsal='F.A' AND no_batch='B2' AND no_faktur='F2'"),
+             await sql.CountAsync("SELECT sisa FROM data_batch WHERE kode_brng='OB' AND no_batch='B1' AND no_faktur='F1'"),
+             await sql.CountAsync("SELECT sisa FROM data_batch WHERE kode_brng='OB' AND no_batch='B2' AND no_faktur='F2'"));
+        var awal = await StokAsync();
+        Assert.Equal((2L, 2L, 6L, 4L), awal);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => retur.SimpanAsync(nomor, hari, "PT", nota, [a, b with { Faktur = "F1" }]));
+        Assert.Equal(awal, await StokAsync());
+        Assert.Equal(0, await sql.CountAsync("SELECT COUNT(*) FROM returjual WHERE no_retur_jual=@p0", nomor));
+
+        await retur.SimpanAsync(nomor, hari, "PT", nota, [a, b]);
+        var sesudahRetur = (3L, 3L, 7L, 5L);
+        Assert.Equal(sesudahRetur, await StokAsync());
+        var tersisa = Assert.Single(await retur.BarangNotaAsync(nota));
+        Assert.Equal(("B1", "F1", 1d), (tersisa.Batch, tersisa.Faktur, tersisa.Sisa));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => retur.SimpanAsync(nomor + "2", hari, "PT", nota, [b]));
+        Assert.Equal(11200, await sql.CountAsync("""
+            SELECT SUM(d.debet-d.kredit) FROM detailjurnal d JOIN jurnal j USING(no_jurnal)
+            WHERE j.no_bukti=@p0 AND d.kd_rek='KAS'
+            """, nomor));
+
+        var admin = new ReturJualRepository(settings, new AuthenticatedUser { UserId = "PT", IsAdminUtama = true });
+        await sql.ExecAsync("UPDATE data_batch SET sisa=0 WHERE no_batch='B2' AND no_faktur='F2'");
+        await Assert.ThrowsAsync<InvalidOperationException>(() => admin.HapusAsync(nomor, "PT"));
+        Assert.Equal((3L, 3L, 7L, 0L), await StokAsync());
+        await sql.ExecAsync("UPDATE data_batch SET sisa=5 WHERE no_batch='B2' AND no_faktur='F2'");
+        await admin.HapusAsync(nomor, "PT");
+        Assert.Equal(awal, await StokAsync());
+        Assert.Equal(2, (await retur.BarangNotaAsync(nota)).Count);
+        Assert.Equal(0, await sql.CountAsync("SELECT COUNT(*) FROM returjual WHERE no_retur_jual=@p0", nomor));
+        Assert.Equal(0, await sql.CountAsync("""
+            SELECT SUM(d.debet-d.kredit) FROM detailjurnal d JOIN jurnal j USING(no_jurnal)
+            WHERE j.no_bukti=@p0 AND d.kd_rek='KAS'
+            """, nomor));
+        Assert.Equal(2, await sql.CountAsync("""
+            SELECT COUNT(*) FROM riwayat_barang_medis WHERE posisi='Retur Jual' AND status='Hapus'
+            AND keterangan=@p0 AND no_batch<>'' AND no_faktur<>''
+            """, nomor));
     }
 }

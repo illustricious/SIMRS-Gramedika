@@ -14,6 +14,7 @@ public enum PatientMenuAction
     DataRekamMedis, RiwayatPerawatan, KamarInap, TindakanDanPemeriksaan, BillingPembayaran, Skrining,
     TindakanRawatJalan, PeriksaLaboratorium, PeriksaRadiologi, PermintaanLab, PermintaanRadiologi,
     ResepDokter, PeriksaLaboratoriumPa, PeriksaLaboratoriumMb, Report, CatatanPasien,
+    JadwalOperasi, PermintaanRanap, PemberianObat, NoResep,
 }
 public enum PatientMenuKind { Visit, Registration, Emergency, Patient, Diagnostic, EmergencyTriage }
 
@@ -24,6 +25,7 @@ public record PatientMenuTarget(string NoRawat, string NoRekamMedis, string Nama
 
 public static class PatientContextMenu
 {
+    private static readonly object Placeholder = new();
     public static ContextMenu Attach<T>(DataGrid grid, Func<T, PatientMenuTarget?> getPatient, Action<PatientMenuRequest> execute,
         PatientMenuKind kind = PatientMenuKind.Visit, Action<T>? edit = null, Action<T>? rujukInternal = null,
         Action<T>? rujukMasuk = null, Action<T>? delete = null, Action<T, string>? setStatus = null,
@@ -59,17 +61,23 @@ public static class PatientContextMenu
             // Order dibuka dari daftar registrasi untuk rawat jalan, dan dari daftar mana pun untuk pasien rawat inap.
             var bisaOrder = hasVisit && (patient.IsInpatient || kind == PatientMenuKind.Registration);
 
-            MenuItem Screen(string label, string key) => Entry(label,
-                hasVisit && user is not null && LegacyTilePermissions.CanSeeTile(user, key)
-                    ? () => Run(() => execute(new(patient.NoRawat, patient.NoRekamMedis, patient.NamaPasien, PatientMenuAction.Skrining, key)))
-                    : null);
+            MenuItem Screen(string label, string key)
+            {
+                var form = SimrsGramedika.Data.RekamMedis.FormKlinisKatalog.Cari(key);
+                if (form is null && (!SimrsGramedika.Data.Master.MenuMSpecs.Reports.TryGetValue(key, out var report) || report.VisitSql is null))
+                    return Entry(label);
+                return Entry(label, hasVisit && user is not null &&
+                    (form is not null ? Can(form.Izin) : LegacyTilePermissions.CanSeeTile(user, key))
+                        ? () => Run(() => execute(new(patient.NoRawat, patient.NoRekamMedis, patient.NamaPasien, PatientMenuAction.Skrining, key)))
+                        : null);
+            }
 
             MenuItem PatientReport(string label, string key) => Entry(label,
                 user is not null && LegacyTilePermissions.CanSeeTile(user, key)
                     ? () => Run(() => execute(new(patient.NoRawat, patient.NoRekamMedis, patient.NamaPasien, PatientMenuAction.Report, key)))
                     : null);
 
-            MenuItem ReportLink(string label, string permissionKey, string reportKey) => Entry(label,
+            MenuItem ReportLink(string label, string permissionKey, string reportKey) => !ContextReports.TryGet(reportKey, out var _) ? Entry(label) : Entry(label,
                 user is not null && LegacyTilePermissions.CanSeeTile(user, permissionKey)
                     ? () => Run(() => execute(new(patient.NoRawat, patient.NoRekamMedis, patient.NamaPasien, PatientMenuAction.Report, reportKey)))
                     : null);
@@ -163,12 +171,15 @@ public static class PatientContextMenu
                 ]
                 :
                 [
-                    Group("Data Rekam Medis", [.. (kind is PatientMenuKind.Registration or PatientMenuKind.Emergency ? new[] { ScreeningMenu() } : Array.Empty<MenuItem>()), identity, Entry("Resume Pasien"), history, FormulirMenu()]),
-                    Group("Permintaan", Entry("Jadwal Operasi"),
+                    Group("Data Rekam Medis", [.. (kind is PatientMenuKind.Registration or PatientMenuKind.Emergency ? new[] { ScreeningMenu() } : Array.Empty<MenuItem>()), identity,
+                        kind == PatientMenuKind.Registration ? PatientReport("Resume Pasien", "btnResumePasien") : Entry("Resume Pasien"), history, FormulirMenu()]),
+                    Group("Permintaan", kind == PatientMenuKind.Registration
+                            ? ActionItem("Jadwal Operasi", PatientMenuAction.JadwalOperasi, registrasiRalan && Can("booking_operasi")) : Entry("Jadwal Operasi"),
                         ActionItem("Permintaan Lab", PatientMenuAction.PermintaanLab, bisaOrder && Can("permintaan_lab")),
                         ActionItem("Permintaan Radiologi", PatientMenuAction.PermintaanRadiologi,
                             bisaOrder && Can("permintaan_radiologi")),
-                        Entry("Permintaan Rawat Inap")),
+                        kind == PatientMenuKind.Registration
+                            ? ActionItem("Permintaan Rawat Inap", PatientMenuAction.PermintaanRanap, registrasiRalan && Can("permintaan_ranap")) : Entry("Permintaan Rawat Inap")),
                     ActionItem("Kamar Inap", PatientMenuAction.KamarInap, hasVisit && !patient.IsInpatient && Can("kamar_inap")),
                     Group("Tindakan & Pemeriksaan", [
                         ActionItem(kind == PatientMenuKind.Registration ? "Tindakan Rawat Jalan" : "Pemeriksaan Rawat Jalan",
@@ -186,7 +197,11 @@ public static class PatientContextMenu
                         ActionItem("Periksa Radiologi", PatientMenuAction.PeriksaRadiologi,
                             registrasiRalan && Can("periksa_radiologi")),
                         Entry("Operasi")]),
-                    Group("Obat", Entry("Pemberian Obat"), Entry("No. Resep"),
+                    Group("Obat",
+                        kind == PatientMenuKind.Registration
+                            ? ActionItem("Pemberian Obat dari Resep", PatientMenuAction.PemberianObat, registrasiRalan && Can("beri_obat")) : Entry("Pemberian Obat"),
+                        kind == PatientMenuKind.Registration
+                            ? ActionItem("No. Resep", PatientMenuAction.NoResep, registrasiRalan && Can("resep_obat")) : Entry("No. Resep"),
                         ActionItem("Resep Dokter", PatientMenuAction.ResepDokter, bisaOrder && Can("resep_dokter")),
                         Entry("Copy Resep")),
                     Group("Billing/Pembayaran Pasien", Entry("Billing Parsial"),
@@ -241,13 +256,17 @@ public static class PatientContextMenu
                     .. (kind == PatientMenuKind.Registration ? new[] { SortMenu(grid) } : Array.Empty<MenuItem>()),
                     Group("Hapus & Ubah Data", [.. manageItems, Entry("Hapus Data")]),
                 ];
+            if (kind == PatientMenuKind.Registration)
+                menu.ItemsSource = TanpaPlaceholder(menu.ItemsSource!.Cast<Control>()).ToArray();
             e.Handled = true;
             menu.Open(pointer ? grid : row ?? (Control)grid);
         };
         return menu;
     }
 
-    private static MenuItem Entry(string label, Action? action = null)
+    private static MenuItem Entry(string label) => new() { Header = label, IsEnabled = false, Tag = Placeholder };
+
+    private static MenuItem Entry(string label, Action? action)
     {
         var item = new MenuItem { Header = label, IsEnabled = action is not null };
         if (action is not null) item.Click += (_, _) => action();
@@ -255,6 +274,24 @@ public static class PatientContextMenu
     }
 
     private static MenuItem Group(string label, params MenuItem[] items) => new() { Header = label, ItemsSource = items };
+
+    private static IEnumerable<Control> TanpaPlaceholder(IEnumerable<Control> items)
+    {
+        foreach (var item in items)
+        {
+            if (item is MenuItem entry)
+            {
+                if (ReferenceEquals(entry.Tag, Placeholder)) continue;
+                if (entry.ItemsSource is IEnumerable<MenuItem> children)
+                {
+                    var remaining = TanpaPlaceholder(children).Cast<MenuItem>().ToArray();
+                    if (remaining.Length == 0) continue;
+                    entry.ItemsSource = remaining;
+                }
+            }
+            yield return item;
+        }
+    }
 
     private static MenuItem SortMenu(DataGrid grid)
     {
@@ -267,7 +304,8 @@ public static class PatientContextMenu
         ];
         return Group("Urutkan Data Berdasar", columns.SelectMany(field =>
         {
-            var column = grid.Columns.OfType<DataGridBoundColumn>().FirstOrDefault(c => (c.Binding as Binding)?.Path == field.Property);
+            var column = grid.Columns.OfType<DataGridBoundColumn>().FirstOrDefault(c =>
+                c.SortMemberPath == field.Property || (c.Binding as Binding)?.Path == field.Property);
             return new[]
             {
                 Entry($"{field.Label} Descending", column is null ? null : () => column.Sort(ListSortDirection.Descending)),

@@ -9,6 +9,8 @@ using QuestPDF.Infrastructure;
 using SimrsGramedika.Config;
 using SimrsGramedika.Core.Auth;
 using SimrsGramedika.Data;
+using SimrsGramedika.Data.Farmasi;
+using SimrsGramedika.UI.Modules.Farmasi;
 using SimrsGramedika.UI.Modules.Shared;
 
 namespace SimrsGramedika.UI.Modules.Kasir;
@@ -23,17 +25,36 @@ public partial class KasirView : UserControl
     public KasirView()
     {
         InitializeComponent();
-        PerbaruiTombolPiutang();
+        PerbaruiHakAkses();
     }
 
     public Task ReloadAsync()
     {
-        PerbaruiTombolPiutang();
+        PerbaruiHakAkses();
         return Task.CompletedTask;
     }
 
-    private void PerbaruiTombolPiutang() => this.FindControl<Button>("PiutangButton")!.IsVisible =
-        AppSession.CurrentUser?.HasPermission(PiutangPasienService.Izin) == true;
+    private void PerbaruiHakAkses()
+    {
+        var user = AppSession.CurrentUser;
+        this.FindControl<Button>("PiutangButton")!.IsVisible = user?.HasPermission(PiutangPasienService.Izin) == true;
+        this.FindControl<Button>("PenjualanFarmasiButton")!.IsVisible = user?.HasPermission(PenjualanTunaiService.IzinVerifikasi) == true;
+    }
+
+    private async void OnPenjualanFarmasiClick(object? sender, RoutedEventArgs e)
+    {
+        if (_loading || _paying || TopLevel.GetTopLevel(this) is not Window owner) return;
+        var view = new DataPenjualanView();
+        var window = new Window
+        {
+            Title = "Verifikasi Penjualan Farmasi",
+            Width = 1000, Height = 620, WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            Content = view
+        };
+        view.BackRequested += (_, _) => window.Close();
+        window.Opened += async (_, _) => await view.ReloadAsync();
+        await window.ShowDialog(owner);
+    }
 
     private async void OnPiutangClick(object? sender, RoutedEventArgs e)
     {

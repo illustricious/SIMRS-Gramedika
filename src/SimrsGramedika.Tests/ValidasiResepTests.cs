@@ -124,6 +124,9 @@ public class ValidasiResepTests
 
         var menunggu = Assert.Single(await service.DaftarAsync(DateTime.Today, DateTime.Today, "sintetis", ResepFarmasi.Menunggu));
         Assert.Equal(ResepFarmasi.Menunggu, menunggu.Status);
+        var kemarin = DateTime.Today.AddDays(-1);
+        Assert.Equal(Resep, Assert.Single(await service.DaftarAsync(kemarin, kemarin, noRawat: Rawat)).NoResep);
+        Assert.Empty(await service.DaftarAsync(DateTime.Today, DateTime.Today, noRawat: Rawat + "0"));
         var belum = await Assert.ThrowsAsync<InvalidOperationException>(() => service.SerahkanAsync(Resep));
         Assert.Contains("belum divalidasi", belum.Message);
 

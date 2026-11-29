@@ -120,23 +120,23 @@
                          resize needed to "see everything" on a normal window), while keeping
                          roughly the same relative proportions as before. Still user-resizable. -->
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="No. Reg" Binding="{Binding NoReg}" Width="0.5*" MinWidth="72" />
-                        <DataGridTextColumn Header="No. Rawat" Binding="{Binding NoRawat}" Width="1.1*" MinWidth="148" />
-                        <DataGridTextColumn Header="Tanggal" Binding="{Binding TanggalRegistrasi}" Width="0.75*" MinWidth="95" />
+                        <DataGridTextColumn Header="No. Reg" Binding="{Binding NoReg}" SortMemberPath="NoReg" Width="0.5*" MinWidth="72" />
+                        <DataGridTextColumn Header="No. Rawat" Binding="{Binding NoRawat}" SortMemberPath="NoRawat" Width="1.1*" MinWidth="148" />
+                        <DataGridTextColumn Header="Tanggal" Binding="{Binding TanggalRegistrasi}" SortMemberPath="TanggalRegistrasi" Width="0.75*" MinWidth="95" />
                         <DataGridTextColumn Header="Jam" Binding="{Binding JamRegistrasi}" Width="0.55*" MinWidth="66" />
                         <DataGridTextColumn Header="Kode Dokter" Binding="{Binding KodeDokter}" Width="0.7*" MinWidth="60" />
-                        <DataGridTextColumn Header="Dokter Dituju" Binding="{Binding NamaDokter}" Width="1.3*" MinWidth="140" />
-                        <DataGridTextColumn Header="Nomer RM" Binding="{Binding NoRekamMedis}" Width="0.65*" MinWidth="60" />
+                        <DataGridTextColumn Header="Dokter Dituju" Binding="{Binding NamaDokter}" SortMemberPath="NamaDokter" Width="1.3*" MinWidth="140" />
+                        <DataGridTextColumn Header="Nomer RM" Binding="{Binding NoRekamMedis}" SortMemberPath="NoRekamMedis" Width="0.65*" MinWidth="60" />
                         <DataGridTextColumn Header="Pasien" Binding="{Binding NamaPasien}" FontWeight="SemiBold" Width="1.3*" MinWidth="136" />
                         <DataGridTextColumn Header="J.K." Binding="{Binding JenisKelamin}" Width="0.3*" MinWidth="30" />
                         <DataGridTextColumn Header="Umur" Binding="{Binding Umur}" Width="0.5*" MinWidth="45" />
-                        <DataGridTextColumn Header="Poliklinik" Binding="{Binding NamaPoli}" Width="1.0*" MinWidth="128" />
-                        <DataGridTextColumn Header="Jenis Bayar" Binding="{Binding JenisBayar}" Width="0.8*" MinWidth="70" />
+                        <DataGridTextColumn Header="Poliklinik" Binding="{Binding NamaPoli}" SortMemberPath="NamaPoli" Width="1.0*" MinWidth="128" />
+                        <DataGridTextColumn Header="Jenis Bayar" Binding="{Binding JenisBayar}" SortMemberPath="JenisBayar" Width="0.8*" MinWidth="70" />
                         <DataGridTextColumn Header="Penanggung Jawab" Binding="{Binding PenanggungJawab}" Width="1.0*" MinWidth="90" />
                         <DataGridTextColumn Header="Alamat P.J." Binding="{Binding AlamatPj}" Width="1.0*" MinWidth="90" />
                         <DataGridTextColumn Header="Hubungan P.J." Binding="{Binding HubunganPj}" Width="0.8*" MinWidth="75" />
                         <DataGridTextColumn Header="Biaya Registrasi" Binding="{Binding BiayaReg}" Width="0.7*" MinWidth="70" />
-                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="0.6*" MinWidth="50" />
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" SortMemberPath="Status" Width="0.6*" MinWidth="50" />
                         <DataGridTextColumn Header="No.Telp" Binding="{Binding NoTelpPasien}" Width="0.8*" MinWidth="70" />
                         <DataGridTextColumn Header="Stts Rawat" Binding="{Binding StatusRawat}" Width="0.55*" MinWidth="55" />
                         <DataGridTextColumn Header="Stts Poli" Binding="{Binding StatusPoli}" Width="0.5*" MinWidth="50" />

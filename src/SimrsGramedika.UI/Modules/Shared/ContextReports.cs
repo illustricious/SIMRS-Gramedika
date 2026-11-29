@@ -7,7 +7,12 @@ internal static class ContextReports
 {
     public static bool TryGet(string key, out ReportSpec report)
     {
-        if (MenuMSpecs.Reports.TryGetValue(key, out report!)) return true;
+        if (MenuMSpecs.Reports.TryGetValue(key, out report!))
+        {
+            if (key == "btnResumePasien")
+                report = report with { VisitSql = report.Sql.Replace("r.tgl_registrasi BETWEEN @p1 AND @p2", "x.no_rawat=@p1", StringComparison.Ordinal) };
+            return true;
+        }
         if (MenuJSpecs.Reports.TryGetValue(key, out report!)) return true;
         if (MenuOSpecs.Reports.TryGetValue(key, out report!)) return true;
 

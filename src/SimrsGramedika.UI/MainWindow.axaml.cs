@@ -1326,6 +1326,36 @@ public partial class MainWindow : Window
 
         switch (request.Action)
         {
+            case PatientMenuAction.JadwalOperasi when _user?.HasPermission("booking_operasi") == true &&
+                !request.Ranap && !string.IsNullOrWhiteSpace(request.NoRawat):
+            case PatientMenuAction.PermintaanRanap when _user?.HasPermission("permintaan_ranap") == true &&
+                !request.Ranap && !string.IsNullOrWhiteSpace(request.NoRawat):
+                var spec = request.Action == PatientMenuAction.JadwalOperasi
+                    ? SimrsGramedika.Data.MenuA.MenuASpecs.JadwalOperasi
+                    : SimrsGramedika.Data.MenuA.MenuASpecs.PermintaanRanap;
+                var booking = new Modules.Shared.MasterView(spec, noRawat: request.NoRawat);
+                booking.BackRequested += Back;
+                await OpenFeatureAsync(booking, booking.ReloadAsync);
+                return;
+
+            case PatientMenuAction.PemberianObat when _user?.HasPermission("beri_obat") == true &&
+                !request.Ranap && !string.IsNullOrWhiteSpace(request.NoRawat):
+                var pemberian = new Modules.Farmasi.DaftarResepView(request.NoRawat);
+                pemberian.BackRequested += Back;
+                await OpenFeatureAsync(pemberian, pemberian.ReloadAsync);
+                return;
+
+            case PatientMenuAction.NoResep when _user?.HasPermission("resep_obat") == true &&
+                !request.Ranap && !string.IsNullOrWhiteSpace(request.NoRawat):
+                var noResepView = new Modules.Farmasi.NoResepView(request.NoRawat);
+                noResepView.BackRequested += Back;
+                await OpenFeatureAsync(noResepView, async () =>
+                {
+                    await noResepView.LoadDokterAsync();
+                    await noResepView.ReloadAsync();
+                });
+                return;
+
             case PatientMenuAction.Report when request.TileKey is { } reportKey && _user is { } reportUser &&
                 LegacyTilePermissions.CanSeeTile(reportUser, reportKey) &&
                 Modules.Shared.ContextReports.TryGet(reportKey, out var contextReport):

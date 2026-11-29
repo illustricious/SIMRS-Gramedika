@@ -11,11 +11,19 @@ public record ResepItemLine(string KodeBarang, string? NamaBarang, decimal? Juml
 
 public record PenjualanListItem(
     string NoKeluar, DateOnly Tanggal, string Keterangan,
-    string? NamaBarang, decimal Jumlah, decimal Total);
+    string? NamaBarang, decimal Jumlah, decimal Total)
+{
+    public string Status { get; init; } = "";
+    public decimal TotalNota { get; init; }
+}
 
 /// <summary>One row of the "Input Penjualan" catalog grid — every active databarang row, priced and stocked for one lokasi (see BarangKatalogItem doc / GudangBarang).</summary>
 public record BarangKatalogItem(
-    string KodeBarang, string? NamaBarang, string? Kategori, string Satuan, decimal Harga, decimal Stok);
+    string KodeBarang, string? NamaBarang, string? Kategori, string Satuan, decimal Harga, decimal Stok)
+{
+    public string NoBatch { get; init; } = "";
+    public string NoFaktur { get; init; } = "";
+}
 
 /// <summary>One line of a multi-item sale — see FarmasiRepository.SimpanPenjualanAsync.</summary>
 public record PenjualanLineInput(
@@ -79,6 +87,27 @@ public class FarmasiRepository(SimrsGramedikaDbContext db) : IFarmasiRepository
             .ToList();
     }
 
+    public async Task<IReadOnlyList<BarangKatalogItem>> GetKatalogPenjualanBatchAsync(bool pembulatanHarga,
+        string kodeBangsal = "F.A", CancellationToken ct = default)
+    {
+        var rows = await db.Database.SqlQuery<BarangBatchRow>($"""
+            SELECT b.kode_brng AS KodeBarang,b.nama_brng AS NamaBarang,j.nama AS Kategori,b.kode_sat AS Satuan,
+                   CAST(CASE WHEN {pembulatanHarga} THEN CEILING(x.jualbebas/100)*100 ELSE x.jualbebas END AS DECIMAL(20,4)) AS Harga,
+                   CAST(LEAST(g.stok,x.sisa) AS DECIMAL(20,4)) AS Stok,x.no_batch AS NoBatch,x.no_faktur AS NoFaktur
+            FROM data_batch x JOIN databarang b ON b.kode_brng=x.kode_brng
+            JOIN gudangbarang g ON g.kode_brng=x.kode_brng AND g.no_batch=x.no_batch AND g.no_faktur=x.no_faktur
+            LEFT JOIN jenis j ON j.kdjns=b.kdjns
+            WHERE g.kd_bangsal={kodeBangsal} AND b.status='1' AND g.stok>0 AND x.sisa>0 AND x.jualbebas>0
+                AND x.no_batch<>'' AND x.no_faktur<>''
+            ORDER BY x.tgl_kadaluarsa,b.nama_brng,x.no_batch,x.no_faktur
+            """).ToListAsync(ct);
+        return rows.Select(x => new BarangKatalogItem(x.KodeBarang, x.NamaBarang, x.Kategori, x.Satuan, x.Harga, x.Stok)
+            { NoBatch = x.NoBatch, NoFaktur = x.NoFaktur }).ToList();
+    }
+
+    private sealed record BarangBatchRow(string KodeBarang, string? NamaBarang, string? Kategori, string Satuan,
+        decimal Harga, decimal Stok, string NoBatch, string NoFaktur);
+
     public async Task<IReadOnlyList<ResepListItem>> GetResepDokterAsync(DateOnly fromDate, DateOnly toDate, CancellationToken ct = default)
     {
         var query =
@@ -117,9 +146,11 @@ public class FarmasiRepository(SimrsGramedikaDbContext db) : IFarmasiRepository
         var end = toDate.AddDays(1).ToDateTime(TimeOnly.MinValue);
         var search = $"%{keyword.Trim()}%";
         var rows = await db.Database.SqlQuery<PenjualanRow>($"""
-            SELECT p.nota_jual AS NoKeluar,p.tgl_jual AS Tanggal,COALESCE(p.keterangan,'') AS Keterangan,
+            SELECT p.nota_jual AS NoKeluar,p.tgl_jual AS Tanggal,COALESCE(p.keterangan,'') AS Keterangan,COALESCE(p.status,'') AS Status,
                    b.nama_brng AS NamaBarang,CAST(COALESCE(d.jumlah,0) AS DECIMAL(18,4)) AS Jumlah,
-                   CAST(COALESCE(d.total,0) AS DECIMAL(18,2)) AS Total
+                   CAST(COALESCE(d.total,0) AS DECIMAL(18,2)) AS Total,
+                   CAST(COALESCE((SELECT SUM(x.total) FROM detailjual x WHERE x.nota_jual=p.nota_jual),0)
+                        +COALESCE(p.ongkir,0)+COALESCE(p.ppn,0) AS DECIMAL(20,4)) AS TotalNota
             FROM penjualan p LEFT JOIN detailjual d ON d.nota_jual=p.nota_jual
             LEFT JOIN databarang b ON b.kode_brng=d.kode_brng
             WHERE p.tgl_jual >= {start} AND p.tgl_jual < {end}
@@ -127,7 +158,7 @@ public class FarmasiRepository(SimrsGramedikaDbContext db) : IFarmasiRepository
             ORDER BY p.tgl_jual DESC,p.nota_jual DESC,d.kode_brng
             """).ToListAsync(ct);
         return rows.Select(r => new PenjualanListItem(r.NoKeluar, DateOnly.FromDateTime(r.Tanggal), r.Keterangan,
-            r.NamaBarang, r.Jumlah, r.Total)).ToList();
+            r.NamaBarang, r.Jumlah, r.Total) { Status = r.Status, TotalNota = r.TotalNota }).ToList();
     }
 
     private sealed class PenjualanRow
@@ -135,8 +166,10 @@ public class FarmasiRepository(SimrsGramedikaDbContext db) : IFarmasiRepository
         public string NoKeluar { get; set; } = "";
         public DateTime Tanggal { get; set; }
         public string Keterangan { get; set; } = "";
+        public string Status { get; set; } = "";
         public string? NamaBarang { get; set; }
         public decimal Jumlah { get; set; }
         public decimal Total { get; set; }
+        public decimal TotalNota { get; set; }
     }
 }

@@ -221,7 +221,8 @@ public class MenuCScreensTests
         var menu = PatientContextMenu.Attach<PatientMenuTarget>(grid, row => row, request => openedFor = request, PatientMenuKind.Registration);
         var window = new Window { Width = 640, Height = 480, Content = grid };
         var oldUser = AppSession.CurrentUser;
-        AppSession.CurrentUser = new() { Permissions = new HashSet<string> { "pasien", "tindakan_ralan", "data_resume_pasien", "catatan_observasi_igd" } };
+        AppSession.CurrentUser = new() { Permissions = new HashSet<string>
+            { "pasien", "tindakan_ralan", "data_resume_pasien", "catatan_observasi_igd", "booking_operasi", "permintaan_ranap", "beri_obat" } };
         try
         {
             window.Show();
@@ -241,7 +242,32 @@ public class MenuCScreensTests
             var identity = record.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Identitas Pasien"));
             Assert.True(identity.IsEnabled);
             var billing = menu.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Billing/Pembayaran Pasien"));
-            Assert.False(Assert.IsType<MenuItem>(billing.Items[1]).IsEnabled);
+            var billingTotal = Assert.Single(billing.Items.OfType<MenuItem>());
+            Assert.Equal("Billing Total", billingTotal.Header);
+            Assert.False(billingTotal.IsEnabled);
+            Assert.DoesNotContain(menu.Items.OfType<MenuItem>(), item => Equals(item.Header, "Bridging"));
+            var resume = record.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Resume Pasien"));
+            Assert.True(resume.IsEnabled);
+            resume.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            Assert.Equal(new PatientMenuRequest(second.NoRawat, second.NoRekamMedis, second.NamaPasien,
+                PatientMenuAction.Report, "btnResumePasien"), openedFor);
+            var permintaan = menu.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Permintaan"));
+            foreach (var (label, action) in new[]
+            {
+                ("Jadwal Operasi", PatientMenuAction.JadwalOperasi), ("Permintaan Rawat Inap", PatientMenuAction.PermintaanRanap),
+            })
+            {
+                var pilihan = permintaan.Items.OfType<MenuItem>().Single(item => Equals(item.Header, label));
+                Assert.True(pilihan.IsEnabled);
+                pilihan.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                Assert.Equal(new PatientMenuRequest(second.NoRawat, second.NoRekamMedis, second.NamaPasien, action), openedFor);
+            }
+            var obat = menu.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Obat"));
+            var pemberian = obat.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Pemberian Obat dari Resep"));
+            Assert.True(pemberian.IsEnabled);
+            pemberian.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            Assert.Equal(PatientMenuAction.PemberianObat, openedFor?.Action);
+            Assert.False(obat.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "No. Resep")).IsEnabled);
             // Formulir rekam medis: hanya yang diizinkan aktif, dan permintaannya membawa kunjungan yang diklik.
             var formulir = record.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Formulir Rekam Medis"));
             var kelompok = formulir.Items.OfType<MenuItem>().ToList();
@@ -271,10 +297,13 @@ public class MenuCScreensTests
             Assert.False(menu.IsOpen);
 
             window.RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Dark;
+            AppSession.CurrentUser!.Permissions = new HashSet<string>(AppSession.CurrentUser.Permissions) { "resep_obat" };
             grid.RaiseEvent(new ContextRequestedEventArgs { RoutedEvent = InputElement.ContextRequestedEvent });
             Dispatcher.UIThread.RunJobs();
             Assert.True(menu.IsOpen);
             VerifyPopupStyle(menu, Assert.IsType<MenuItem>(menu.Items[0]), "#0D0D0D", "#242424", "#ABC5FF");
+            var obatDenganIzin = menu.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Obat"));
+            Assert.True(obatDenganIzin.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "No. Resep")).IsEnabled);
             menu.Close();
 
             var visit = new RawatJalanKunjunganView(openedFor!, AppSession.CurrentUser!);

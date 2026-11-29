@@ -63,8 +63,8 @@
                         <DataGridTextColumn Header="Aturan Pakai" Binding="{Binding AturanPakai}" Width="*" MinWidth="100" />
                         <DataGridTextColumn Header="Total(Rp)" Binding="{Binding Total, StringFormat={}{0:N0}}" Width="100" MinWidth="90" IsReadOnly="True" />
                         <DataGridTextColumn Header="Stok" Binding="{Binding Stok, StringFormat={}{0:N0}}" Width="55" MinWidth="50" IsReadOnly="True" />
-                        <DataGridTextColumn Header="No.Batch" Binding="{Binding NoBatch}" Width="80" MinWidth="70" />
-                        <DataGridTextColumn Header="No.Faktur" Binding="{Binding NoFaktur}" Width="80" MinWidth="70" />
+                        <DataGridTextColumn Header="No.Batch" Binding="{Binding NoBatch}" Width="80" MinWidth="70" IsReadOnly="True" />
+                        <DataGridTextColumn Header="No.Faktur" Binding="{Binding NoFaktur}" Width="80" MinWidth="70" IsReadOnly="True" />
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>

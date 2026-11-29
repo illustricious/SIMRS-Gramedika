@@ -20,7 +20,8 @@ public sealed class ReturJualView : PageView
     private readonly DataGrid _notas = Ui.Grid(new Col("nota_jual", "Nota Asal"), new Col("tgl_jual", "Tanggal"),
         new Col("no_rkm_medis", "No. RM"), new Col("nm_pasien", "Pasien"), new Col("nm_bangsal", "Lokasi"), new Col("total", "Total"));
     private readonly DataGrid _sold = Ui.Grid(new Col("kode_brng", "Kode"), new Col("nama_brng", "Barang"),
-        new Col("satuan", "Satuan"), new Col("jumlah", "Terjual"), new Col("sudah_retur", "Sudah retur"),
+        new Col("satuan", "Satuan"), new Col("no_batch", "Batch"), new Col("no_faktur", "Faktur"),
+        new Col("jumlah", "Terjual"), new Col("sudah_retur", "Sudah retur"),
         new Col("sisa", "Sisa"), new Col("h_jual", "Harga", Money: true), new Col("stok", "Stok"));
     private readonly DataGrid _draft = new() { AutoGenerateColumns = false, IsReadOnly = false,
         GridLinesVisibility = DataGridGridLinesVisibility.Horizontal, HeadersVisibility = DataGridHeadersVisibility.Column,
@@ -52,6 +53,8 @@ public sealed class ReturJualView : PageView
         _draft.Height = 180;
         _draft.Columns.Add(new DataGridTextColumn { Header = "Kode", Binding = new Binding(nameof(ReturJualDraft.Kode)), IsReadOnly = true });
         _draft.Columns.Add(new DataGridTextColumn { Header = "Barang", Binding = new Binding(nameof(ReturJualDraft.Nama)), IsReadOnly = true, Width = new DataGridLength(2, DataGridLengthUnitType.Star) });
+        _draft.Columns.Add(new DataGridTextColumn { Header = "Batch", Binding = new Binding(nameof(ReturJualDraft.Batch)), IsReadOnly = true });
+        _draft.Columns.Add(new DataGridTextColumn { Header = "Faktur", Binding = new Binding(nameof(ReturJualDraft.Faktur)), IsReadOnly = true });
         _draft.Columns.Add(new DataGridTextColumn { Header = "Jumlah retur", Binding = new Binding(nameof(ReturJualDraft.Jumlah)) { Mode = BindingMode.TwoWay }, Width = new DataGridLength(120) });
         _draft.Columns.Add(new DataGridTextColumn { Header = "Harga", Binding = new Binding(nameof(ReturJualDraft.Harga)) { StringFormat = "N0" }, IsReadOnly = true });
         _draft.Columns.Add(new DataGridTextColumn { Header = "Subtotal", Binding = new Binding(nameof(ReturJualDraft.Subtotal)) { StringFormat = "N0" }, IsReadOnly = true });
@@ -82,7 +85,7 @@ public sealed class ReturJualView : PageView
         Build("Retur Dari Pembeli", new TabControl
         {
             Items = { new TabItem { Header = "Input Retur", Content = input }, new TabItem { Header = "Daftar Retur", Content = list } },
-        }, "Alur tahap ini menerima Jual Bebas tanpa batch, diskon, atau biaya tambahan.");
+        }, "Retur Jual Bebas memakai batch dan faktur dari nota asal. Berlaku untuk nota lunas tanpa PPN, racikan, diskon, atau biaya tambahan.");
     }
 
     public override async Task ReloadAsync()
@@ -106,7 +109,7 @@ public sealed class ReturJualView : PageView
         {
             _available = await _repo.BarangNotaAsync(row.S("nota_jual"));
             _nota = row; _items.Clear();
-            Ui.FillRows(_sold, _available.Select(x => new GridRow([x.Kode, x.Nama, x.Satuan, x.Terjual.ToString("N2", Ui.Id),
+            Ui.FillRows(_sold, _available.Select(x => new GridRow([x.Kode, x.Nama, x.Satuan, x.Batch, x.Faktur, x.Terjual.ToString("N2", Ui.Id),
                 x.SudahDiretur.ToString("N2", Ui.Id), x.Sisa.ToString("N2", Ui.Id), Ui.Money(x.Harga), x.Stok.ToString("N2", Ui.Id)], x)));
             Ui.Info(StatusText, $"{_available.Count:N0} item masih dapat diretur dari nota {row.S("nota_jual")}.");
         });
@@ -119,7 +122,8 @@ public sealed class ReturJualView : PageView
         {
             var qty = Ui.ParseNumber(_jumlah.Text);
             if (qty <= 0 || qty > line.Sisa) throw new ArgumentException("Jumlah harus positif dan tidak melebihi sisa jumlah pada nota asal.");
-            if (_items.Any(x => x.Kode == line.Kode)) throw new ArgumentException("Barang ini sudah ada di daftar retur.");
+            if (_items.Any(x => x.Kode == line.Kode && x.Batch == line.Batch && x.Faktur == line.Faktur))
+                throw new ArgumentException("Barang dan batch dari faktur ini sudah ada di daftar retur.");
             _items.Add(new ReturJualDraft(line, qty)); HitungTotal(); Ui.Ok(StatusText, "Barang masuk ke daftar retur.");
         }
         catch (Exception ex) { Ui.Err(StatusText, ex.Message); }
@@ -142,7 +146,7 @@ public sealed class ReturJualView : PageView
         await RunAsync(async () =>
         {
             await _repo.SimpanAsync(_noRetur.Text ?? "", _tanggal.Value, AppSession.CurrentUser?.KodeLegacy ?? "", _nota.S("nota_jual"),
-                _items.Select(x => new ReturJualItem(x.Nota, x.Kode, x.KodeSat, x.Harga, x.Jumlah)).ToList());
+                _items.Select(x => new ReturJualItem(x.Nota, x.Kode, x.KodeSat, x.Harga, x.Jumlah, x.Batch, x.Faktur)).ToList());
             _items.Clear(); _nota = null; _available.Clear(); _sold.ItemsSource = null;
             _noRetur.Text = await _repo.NomorBerikutnyaAsync(_tanggal.Value);
             await DaftarAsync();
@@ -181,11 +185,16 @@ public sealed class ReturJualView : PageView
     {
         private double _jumlah;
         public string Nota { get; } public string Kode { get; } public string Nama { get; } public string KodeSat { get; }
+        public string Batch { get; }
+        public string Faktur { get; }
         public double Harga { get; }
         public double Jumlah { get => _jumlah; set { _jumlah = value; PropertyChanged?.Invoke(this, new(nameof(Jumlah))); PropertyChanged?.Invoke(this, new(nameof(Subtotal))); } }
         public double Subtotal => Harga * Jumlah;
         public event PropertyChangedEventHandler? PropertyChanged;
         public ReturJualDraft(ReturJualLine line, double jumlah)
-        { Nota=line.Nota; Kode=line.Kode; Nama=line.Nama; KodeSat=line.KodeSat; Harga=line.Harga; _jumlah=jumlah; }
+        {
+            Nota = line.Nota; Kode = line.Kode; Nama = line.Nama; KodeSat = line.KodeSat;
+            Batch = line.Batch; Faktur = line.Faktur; Harga = line.Harga; _jumlah = jumlah;
+        }
     }
 }

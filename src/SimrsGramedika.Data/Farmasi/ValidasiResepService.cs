@@ -84,7 +84,8 @@ public sealed class ValidasiResepService(DatabaseSettings settings, Authenticate
     public bool BolehValidasi => user.HasPermission(Izin);
 
     /// <summary>Resep yang diresepkan atau divalidasi dalam rentang tanggal, terbaru di atas.</summary>
-    public async Task<IReadOnlyList<ResepFarmasi>> DaftarAsync(DateTime dari, DateTime sampai, string cari = "", string? status = null)
+    public async Task<IReadOnlyList<ResepFarmasi>> DaftarAsync(DateTime dari, DateTime sampai, string cari = "", string? status = null,
+        string? noRawat = null)
     {
         PeriksaLihat();
         await using var db = await Db.OpenAsync(settings);
@@ -98,10 +99,11 @@ public sealed class ValidasiResepService(DatabaseSettings settings, Authenticate
         };
         var rows = await db.QueryAsync($"""
             {SqlResep}
-            WHERE (o.tgl_peresepan BETWEEN @p0 AND @p1 OR o.tgl_perawatan BETWEEN @p0 AND @p1) {syarat}
+            WHERE ((@p3 IS NOT NULL AND o.no_rawat=@p3) OR
+                (@p3 IS NULL AND (o.tgl_peresepan BETWEEN @p0 AND @p1 OR o.tgl_perawatan BETWEEN @p0 AND @p1))) {syarat}
               AND CONCAT_WS(' ',o.no_resep,o.no_rawat,r.no_rkm_medis,p.nm_pasien,d.nm_dokter,pl.nm_poli,pj.png_jawab) LIKE @p2
             ORDER BY o.no_resep DESC LIMIT 500
-            """, dari.Date, sampai.Date, $"%{cari.Trim()}%");
+            """, dari.Date, sampai.Date, $"%{cari.Trim()}%", noRawat);
         return rows.Select(Baca).ToList();
     }
 

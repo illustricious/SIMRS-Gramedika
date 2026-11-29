@@ -16,7 +16,7 @@ Menulis ulang SIMRS Khanza (Java Swing) menjadi aplikasi C#, .NET 10 dan Avaloni
 | Build lama di `dist/` | `202611280738`, belum diminta dihapus. `202611280241` sudah ada di Recycle Bin (dipindah 28 November 07.42, bukan oleh agen) |
 | Release GitHub | Tidak dibuat; pre-release lama tertinggal dari source |
 | Tes | 29 November: fixture 87, alur penunjang 1, skema penuh 40, tanpa database 234 lulus dan 54 dilewati. Retur Jual, retur Kasir dan katalog 99 formulir termasuk. |
-| Peta fungsi | 968 dari 2.202 pasangan tabel-aksi tulis (44%), analisis statis dan batas atas |
+| Peta fungsi | 1.037 dari 2.202 pasangan tabel-aksi tulis (47%) setelah regenerasi, analisis statis dan batas atas |
 | Formulir rekam medis | 99 (21 batch baru belum diuji fixture/UI) |
 
 ### Perubahan lokal setelah handover ini
@@ -32,6 +32,10 @@ Perubahan terbaru menambahkan **obat langsung Kasir** serta **Retur Obat Ralan d
 ### Catatan uji EXE `202611281617`
 
 Dibuka 12 kali dengan folder konfigurasi kosong. Sepuluh kali jendela **Koneksi Database** muncul dan bertahan. Dua kali proses selesai sendiri; kode keluar hanya terekam pada salah satunya, yaitu 0. Log Application Windows tidak memuat catatan galat aplikasi pada rentang uji. Dengan folder konfigurasi kosong, kode awal keluar secara normal bila jendela koneksi ditutup, dan komputernya sedang dipakai, jadi dugaan terkuat jendelanya ditutup dari luar. **Belum terbukti.** Sembilan percobaan terakhir yang diukur (enam build ini, tiga build `202611280738`) semuanya bertahan. Bila pemilik melaporkan aplikasi menutup sendiri, mulai dari `App.axaml.cs`. Login, menu dan database belum diuji pada build ini.
+
+Commit lokal `581bb3c` memperbaiki pelunasan dan pembatalan retur rawat jalan. EXE portabel lokal `202611291255` dari commit itu lulus uji buka sampai Koneksi Database. Sesudahnya, perubahan workspace menambahkan Jual Bebas batch dan verifikasi pembayaran lewat **Kasir → Penjualan Farmasi**. Fixture sintetis lulus (87 fixture, 1 alur penunjang, 41 skema penuh, dan 234 tes tanpa database dengan 55 dilewati). Batas PPN, racikan, diskon, biaya tambahan, dan uji operasional ada di [audit pelayanan inti](../tracker/AUDIT_PELAYANAN_INTI.md).
+
+Workspace juga memuat **Retur Dari Pembeli untuk Jual Bebas batch**. Uji skema penuh mencakup dua batch pada satu nota, salah faktur, batas jumlah per batch, serta rollback ketika pembatalan gagal. Seluruh fixture sintetis lulus kembali dengan jumlah yang sama.
 
 ## Lingkungan
 
@@ -156,7 +160,7 @@ Pembelian langsung, retur beli, retur dari pembeli Farmasi, obat langsung dan re
 | Formulir rekam medis kelompok berikutnya | Penilaian awal medis spesialis sudah lulus fixture dan tes layar headless; berikutnya lain-lain (19), lalu gizi, nyeri ulang, TOLAC dan edukasi. Lihat [log sesi 16](16-SESSION-2026-11-29.md). |
 | Operasi rawat jalan | Operasi baru tersedia untuk rawat inap. |
 | Sisa kelahiran bayi | Buka dari Rawat Inap atau Pasien, cetak daftar, label, templat surat rumah sakit. |
-| Sisa Kasir | Retur bayi rawat gabung, retur setelah nota tersimpan, batal billing parsial; batch dan verifikasi Kasir Farmasi. Retur Ralan yang baru dibuat adalah tambahan di luar Kasir Java, akun perlu direkonsiliasi. |
+| Sisa Kasir dan Farmasi | Retur bayi rawat gabung, retur kunjungan setelah nota tersimpan, dan batal billing parsial. Retur Ralan adalah tambahan di luar Kasir Java, akun perlu direkonsiliasi. |
 | Uji pada salinan database RS | Perlu persetujuan pemilik sistem. Daftar menu yang dipakai harian akan memperjelas prioritas. |
 
 Prioritas lengkap: [PRIORITAS.md](../tracker/PRIORITAS.md) dan [peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md).

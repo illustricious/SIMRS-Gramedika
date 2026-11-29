@@ -29,11 +29,14 @@ public class MasterView : PageView
     private readonly TextBlock _score = new() { FontWeight = FontWeight.Bold, VerticalAlignment = VerticalAlignment.Center };
     private Dictionary<string, object?>? _editingKeys;
     private bool _loading;
+    private readonly string? _noRawat;
 
-    public MasterView(MasterSpec spec, string? initialSearch = null, DateTime? initialFrom = null)
+    public MasterView(MasterSpec spec, string? initialSearch = null, DateTime? initialFrom = null, string? noRawat = null)
     {
         _spec = spec;
-        _cari.Text = initialSearch;
+        _noRawat = noRawat;
+        _cari.Text = noRawat ?? initialSearch;
+        _cari.IsReadOnly = noRawat is not null;
         _grid = Ui.Grid(spec.Display.Select(d => new Col(d.Column, d.Header)).ToArray());
         _grid.SelectionChanged += (_, _) => { if (Ui.Selected<Row>(_grid) is { } r) Edit(r); };
         _cari.KeyDown += async (_, e) => { if (e.Key == Key.Enter) await LoadAsync(); };
@@ -45,6 +48,7 @@ public class MasterView : PageView
         {
             var c = Editor(f);
             c.IsEnabled = editable && !f.AutoKey;
+            if (noRawat is not null && f.Column == "no_rawat") c.IsEnabled = false;
             _editors[f.Column] = c;
             formRows.Add((f.Label + " :", c));
         }
@@ -149,6 +153,7 @@ public class MasterView : PageView
         await RunAsync(LoadLookupsAsync);
         await LoadAsync();
         await NewAsync();
+        if (_noRawat is not null && _input is not null) _input.IsChecked = true;
     }
 
     private async Task LoadLookupsAsync()
@@ -175,6 +180,7 @@ public class MasterView : PageView
     private async Task LoadAsync() => await RunAsync(async () =>
     {
         var rows = await _repo.ListAsync(_spec, _cari.Text, _period?.From, _period?.To);
+        if (_noRawat is not null) rows = rows.Where(row => row.S("no_rawat") == _noRawat).ToList();
         Ui.Fill(_grid, rows);
         Ui.Info(StatusText, $"{rows.Count} data");
     });
@@ -214,6 +220,7 @@ public class MasterView : PageView
         _editingKeys = null;
         foreach (var f in _spec.Fields) SetValue(f, f.DefaultFactory?.Invoke() ?? f.Default);
         InitializeNew();
+        if (_noRawat is not null) SetField("no_rawat", _noRawat);
         _loading = false;
         await RenumberAsync();
         _grid.SelectedItem = null;

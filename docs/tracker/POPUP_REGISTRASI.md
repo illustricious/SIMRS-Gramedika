@@ -169,7 +169,7 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | Transfer Antar Ruang | kurang | 19815 |
 | Edukasi → Asesmen Edukasi Pasien & Keluarga | kurang | 19759 |
 | Edukasi → Pelaksanaan Informasi & Edukasi | kurang | 19760 |
-| Resume Pasien | kurang | 19817 |
+| Resume Pasien | sebagian | 19817 |
 | Riwayat Perawatan | sebagian | 19818 |
 | Deteksi Dini Corona | kurang | 19819 |
 
@@ -177,10 +177,10 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 
 | Pilihan dan jalur submenu | Status | Baris Java |
 |---|---|---:|
-| Jadwal Operasi | kurang | 2484 |
+| Jadwal Operasi | sebagian | 2484 |
 | Pemeriksaan Lab | sebagian | 2500 |
 | Pemeriksaan Radiologi | sebagian | 2516 |
-| Rawat Inap | kurang | 2532 |
+| Rawat Inap | sebagian | 2532 |
 | Informasi Obat | kurang | 2548 |
 | Konsultasi Medik | kurang | 19768 |
 | Konsultasi Perawat | kurang | 19769 |
@@ -207,8 +207,8 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 
 | Pilihan dan jalur submenu | Status | Baris Java |
 |---|---|---:|
-| Pemberian Obat/BHP | kurang | 2700 |
-| Input No.Resep | kurang | 2716 |
+| Pemberian Obat/BHP | sebagian | 2700 |
+| Input No.Resep | sebagian | 2716 |
 | Input Resep Dokter | sebagian | 2732 |
 | Copy Resep Dokter | kurang | 2748 |
 

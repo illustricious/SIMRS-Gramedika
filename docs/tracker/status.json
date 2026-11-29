@@ -141,7 +141,15 @@
   },
   "aksi|simrskhanza/frmUtama.java|btnDataPenjualan": {
     "status": "sebagian",
-    "bukti": "DataPenjualanView dan FarmasiRepository.GetPenjualanAsync menyediakan laporan dengan periode bebas, pencarian kata kunci, total, serta pesan error yang terlihat. Layar masih baca-saja; kesetaraan aksi DlgCariPenjualan.java dan verifikasi pada database uji belum dilakukan."
+    "bukti": "DataPenjualanView menampilkan laporan, total nota dan status bayar, serta menyediakan verifikasi pembayaran Jual Bebas oleh Kasir. Cetak ulang nota dan hapus penjualan masih terbuka."
+  },
+  "popup|inventory/DlgCariPenjualan.java|jPopupMenu1|ppVerif": {
+    "status": "sebagian",
+    "bukti": "Kasir membuka DataPenjualanView dan memilih nota belum dibayar serta akun bayar. PenjualanTunaiService.VerifikasiAsync memposting stok, batch, riwayat, jurnal dan pelunasan dalam satu transaksi. Berlaku untuk Jual Bebas tanpa PPN, diskon, racikan atau biaya tambahan."
+  },
+  "aksi|inventory/DlgCariPenjualan.java|BtnSimpan4": {
+    "status": "sebagian",
+    "bukti": "PenjualanTunaiService.VerifikasiAsync dan PelunasanPenjualanTests mencakup pelunasan Jual Bebas batch, hak Kasir, penolakan pembayaran kurang atau berulang, dan rollback stok jika verifikasi gagal."
   },
   "aksi|simrskhanza/frmUtama.java|btnResepObatDepan": {
     "status": "sebagian",
@@ -149,7 +157,7 @@
   },
   "aksi|inventory/DlgPenjualan.java|BtnSimpan": {
     "status": "sebagian",
-    "bukti": "PenjualanTunaiService menyimpan jual bebas F.A nonbatch tanpa PPN, diskon, atau verifikasi terpisah. PelunasanPenjualanTests menguji nota, stok, riwayat, jurnal dan rollback."
+    "bukti": "InputPenjualanView dan PenjualanTunaiService menyimpan Jual Bebas F.A batch atau nonbatch, dengan pembayaran langsung atau verifikasi Kasir sesuai set_nota. PelunasanPenjualanTests memeriksa nota, stok, riwayat, jurnal dan rollback. PPN, racikan, diskon dan biaya tambahan masih terbuka."
   },
   "aksi|keuangan/DlgBilingRalan.java|BtnSimpan": {
     "status": "sebagian",
@@ -800,8 +808,8 @@
     "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|ppResume": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "Resume Pasien membuka laporan resume rawat jalan untuk no_rawat yang diklik, dengan hak data_resume_pasien dan cetak PDF generik."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|ppRiwayat": {
     "status": "sebagian",
@@ -812,8 +820,8 @@
     "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnPermintaan|MnJadwalOperasi": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Permintaan di Registrasi."
+    "status": "sebagian",
+    "bukti": "Klik kanan Registrasi membuka Jadwal Operasi dengan formulir dan nomor rawat terisi serta hak booking_operasi. Tindakan operasi memiliki alur terpisah."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnPermintaan|MnPermintaanLab": {
     "status": "sebagian",
@@ -824,8 +832,8 @@
     "bukti": "Klik kanan Registrasi membuka OrderRalanView (JenisOrderRalan.Radiologi) dengan hak permintaan_radiologi. Hanya pasien rawat jalan. Klik menu dan simpan dari aplikasi dengan database belum diuji."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnPermintaan|MnPermintaanRanap": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Permintaan di Registrasi."
+    "status": "sebagian",
+    "bukti": "Klik kanan Registrasi membuka Permintaan Rawat Inap dengan formulir dan nomor rawat terisi serta hak permintaan_ranap."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnPermintaan|MnPermintaanInformasiObat": {
     "status": "kurang",
@@ -872,12 +880,12 @@
     "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Tindakan & Pemeriksaan di Registrasi."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnObat|MnPemberianObat": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Obat di Registrasi."
+    "status": "sebagian",
+    "bukti": "Pemberian Obat dari Resep membuka DaftarResepView yang disaring menurut no_rawat dan memerlukan hak beri_obat. Pemberian lepas tanpa resep masih terbuka."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnObat|MnNoResep": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Obat di Registrasi."
+    "status": "sebagian",
+    "bukti": "No. Resep membuka NoResepView dengan nomor rawat terkunci pada kunjungan dan hak resep_obat. Layar menyimpan header dan melihat obat terkait."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnObat|MnResepDOkter": {
     "status": "sebagian",
@@ -4805,7 +4813,7 @@
   },
   "tile|D|btnReturJual": {
     "status": "sebagian",
-    "bukti": "Retur input, daftar, PDF dan pembatalan Admin Utama untuk nota Jual Bebas lunas nonbatch tanpa diskon/biaya tambahan. Simpan menambah stok, riwayat dan jurnal atomik; batal mengurangi stok dan membalik jurnal. Solusi berhasil dibuild, termasuk fixture test; eksekusi fixture berhenti karena sandbox menolak koneksi MariaDB loopback sebelum tes berjalan. Retur batch/resep/diskon/biaya tambahan belum didukung. Lihat AUDIT_PELAYANAN_INTI.md."
+    "bukti": "ReturJualView menyediakan input, daftar, PDF dan pembatalan Admin Utama untuk nota Jual Bebas lunas batch maupun nonbatch. ReturJualRepository membatasi jumlah per barang/batch/faktur; simpan dan pembatalan memperbarui stok, sisa batch, riwayat dan jurnal dalam satu transaksi. PPN, ongkir, resep/racikan, diskon dan biaya tambahan masih terbuka."
   },
   "jendela|rekammedis/RMPenilaianAwalMedisIGD.java|RMPenilaianAwalMedisIGD": {
     "status": "sebagian",

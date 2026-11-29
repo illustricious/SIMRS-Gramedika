@@ -112,9 +112,13 @@ public class DaftarResepView : PageView
     private RincianResep? _rincian;
     private int _muatan;
     private bool _sibuk;
+    private readonly string? _noRawat;
 
-    public DaftarResepView()
+    public DaftarResepView() : this(null) { }
+
+    public DaftarResepView(string? noRawat)
     {
+        _noRawat = noRawat;
         Kolom("Racikan", nameof(BarisResep.Kelompok), 150);
         Kolom("Obat", nameof(BarisResep.Obat), 240);
         Kolom("Resep", nameof(BarisResep.Resep), 70);
@@ -146,7 +150,8 @@ public class DaftarResepView : PageView
         _daftar.SelectionChanged += async (_, _) => await RincianAsync();
         _cari.KeyDown += async (_, e) => { if (e.Key == Key.Enter) await ReloadAsync(); };
 
-        var atas = Ui.Bar(_cari, _periode, _status, Ui.Btn("Tampilkan", async (_, _) => await ReloadAsync()));
+        var atas = Ui.Bar(_cari, noRawat is null ? (Control)_periode : Ui.L($"No. Rawat: {noRawat}"),
+            _status, Ui.Btn("Tampilkan", async (_, _) => await ReloadAsync()));
         var tabelObat = new Panel { Children = { _obat, _diberikan } };
         var body = new Grid { RowDefinitions = new RowDefinitions("Auto,2*,Auto,3*,Auto"), RowSpacing = 6 };
         Control[] isi = [atas, _daftar, _info, tabelObat, Ui.Bar(_tambah, _ganti, _hapus, _validasi, _batal, _serahkan, _total)];
@@ -175,7 +180,7 @@ public class DaftarResepView : PageView
     {
         var status = _status.SelectedItem as string;
         var daftar = await _service.DaftarAsync(_periode.From, _periode.To, _cari.Text ?? "",
-            status == SemuaStatus ? null : status);
+            status == SemuaStatus ? null : status, _noRawat);
         Kosongkan();
         var baris = daftar.Select(r => new GridRow(
         [

@@ -24,14 +24,15 @@ public sealed class NoResepObatRow
 }
 public sealed class NoResepRepository(SimrsGramedikaDbContext db)
 {
-    public Task<List<NoResepRow>> CariAsync(DateTime from, DateTime to, string keyword) =>
+    public Task<List<NoResepRow>> CariAsync(DateTime from, DateTime to, string keyword, string? noRawat = null) =>
         db.Database.SqlQueryRaw<NoResepRow>(@"select r.no_resep NoResep,r.tgl_perawatan Tanggal,r.jam Jam,r.no_rawat NoRawat,
             p.no_rkm_medis NoRm,p.nm_pasien Pasien,d.nm_dokter Dokter
             from resep_obat r join reg_periksa reg on reg.no_rawat=r.no_rawat
             join pasien p on p.no_rkm_medis=reg.no_rkm_medis join dokter d on d.kd_dokter=r.kd_dokter
-            where r.tgl_perawatan between {0} and {1} and (r.no_resep like {2} or r.no_rawat like {2}
+            where r.tgl_perawatan between {0} and {1} and ({3}='' or r.no_rawat={3})
+            and (r.no_resep like {2} or r.no_rawat like {2}
             or p.no_rkm_medis like {2} or p.nm_pasien like {2} or d.nm_dokter like {2})
-            order by r.tgl_perawatan,r.jam", from.Date, to.Date, "%" + keyword + "%").ToListAsync();
+            order by r.tgl_perawatan,r.jam", from.Date, to.Date, "%" + keyword + "%", noRawat ?? "").ToListAsync();
 
     public Task<List<NoResepObatRow>> ObatAsync(NoResepRow r) =>
         db.Database.SqlQueryRaw<NoResepObatRow>(@"select b.nama_brng Obat,o.jml Jumlah,coalesce(o.biaya_obat,0) Harga,

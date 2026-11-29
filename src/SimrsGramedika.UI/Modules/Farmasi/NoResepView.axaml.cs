@@ -10,13 +10,25 @@ namespace SimrsGramedika.UI.Modules.Farmasi;
 public partial class NoResepView : UserControl
 {
     public event EventHandler? BackRequested;
-    public NoResepView()
+    private readonly string? _noRawat;
+    public NoResepView() : this(null) { }
+
+    public NoResepView(string? noRawat)
     {
         InitializeComponent();
+        _noRawat = noRawat;
         this.FindControl<CalendarDatePicker>("TanggalBox")!.SelectedDate = DateTime.Today;
         this.FindControl<CalendarDatePicker>("FromBox")!.SelectedDate = DateTime.Today;
         this.FindControl<CalendarDatePicker>("ToBox")!.SelectedDate = DateTime.Today;
         this.FindControl<TextBox>("JamBox")!.Text = DateTime.Now.ToString("HH:mm:ss");
+        if (noRawat is not null)
+        {
+            var rawat = this.FindControl<TextBox>("RawatBox")!;
+            rawat.Text = noRawat;
+            rawat.IsReadOnly = true;
+            this.FindControl<ComboBox>("StatusBox")!.SelectedIndex = 0;
+            this.FindControl<ComboBox>("StatusBox")!.IsEnabled = false;
+        }
     }
     private void TampilkanPesan(string message) => this.FindControl<TextBlock>("Pesan")!.Text = message;
     public async Task ReloadAsync()
@@ -27,7 +39,7 @@ public partial class NoResepView : UserControl
             var from = this.FindControl<CalendarDatePicker>("FromBox")!.SelectedDate ?? DateTime.Today;
             var to = this.FindControl<CalendarDatePicker>("ToBox")!.SelectedDate ?? DateTime.Today;
             if (from.Date > to.Date) { TampilkanPesan("Periode awal harus sebelum periode akhir."); return; }
-            var rows = await new NoResepRepository(db).CariAsync(from, to, this.FindControl<TextBox>("CariBox")!.Text?.Trim() ?? "");
+            var rows = await new NoResepRepository(db).CariAsync(from, to, this.FindControl<TextBox>("CariBox")!.Text?.Trim() ?? "", _noRawat);
             this.FindControl<DataGrid>("ResepGrid")!.ItemsSource = rows;
             TampilkanPesan($"Record: {rows.Count}");
         }
@@ -55,7 +67,7 @@ public partial class NoResepView : UserControl
     }
     private async void OnSimpan(object? sender, RoutedEventArgs e)
     {
-        var rawat = this.FindControl<TextBox>("RawatBox")!.Text?.Trim() ?? "";
+        var rawat = _noRawat ?? this.FindControl<TextBox>("RawatBox")!.Text?.Trim() ?? "";
         var dokter = this.FindControl<ComboBox>("DokterBox")!.SelectedItem as Dokter;
         var tanggal = this.FindControl<CalendarDatePicker>("TanggalBox")!.SelectedDate;
         if (rawat.Length == 0 || dokter is null || tanggal is null) { TampilkanPesan("Isi nomor rawat, dokter, dan tanggal."); return; }

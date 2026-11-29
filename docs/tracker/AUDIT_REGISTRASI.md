@@ -121,3 +121,8 @@ Masih kurang di klik kanan Registrasi: Data Rekam Medis (133), Surat-Surat selai
 - Cetak memakai isi `rptSuratSakit` ("Cetak Surat Sakit 2") sebagai PDF A5 berkop RS. Belum ada: hapus, daftar, dan empat format lain.
 - **QR tanda tangan** (Surat Rujukan dan Surat Cuti Sakit): teks sama dengan parameter `finger` Java, yaitu nama RS, kabupaten, dokter, ID (SHA-1 `sidikjari` pegawai bila ada, selain itu kode dokter), dan tanggal. Dibuat dengan pustaka QRCoder 1.6.0 (MIT), koreksi galat H. Ini identitas penanda tangan, bukan tanda tangan elektronik tersertifikasi. Pemindaian hasil cetak belum diuji.
 - Fixture memakai tambahan tabel `suratsakit`, `kelurahan`, `kecamatan`, `kabupaten`, `pegawai`, `sidikjari`.
+
+## Menu klik kanan Registrasi
+
+- **Resume Pasien**, **Jadwal Operasi**, **Permintaan Rawat Inap**, **Pemberian Obat dari Resep**, dan **No. Resep** memakai nomor rawat dari baris yang diklik. Resume menggunakan laporan resume rawat jalan. Jadwal dan permintaan mengisi nomor rawat pada form. Pemberian obat membuka validasi resep untuk kunjungan tersebut. No. Resep memakai layar header resep dan rincian obat yang tersedia.
+- Hak akses Khanza dan pembatasan kunjungan tetap dipakai. Entri tanpa aksi tidak ditampilkan di menu Registrasi. Operasi sebagai tindakan, Billing Parsial, Copy Resep, dan Bridging masih terbuka. Pengurutan memakai properti kolom eksplisit agar bekerja dengan binding terkompilasi.

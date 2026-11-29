@@ -15,6 +15,7 @@
             <TextBox Name="NoRawatBox" Width="260" PlaceholderText="contoh: 2026/11/07/000001" KeyDown="OnNoRawatKeyDown" />
             <Button Name="CariButton" Content="Cari Tagihan" Click="OnCariClick" />
             <Button Name="PiutangButton" Content="Piutang Pasien" Click="OnPiutangClick" IsVisible="False" />
+            <Button Name="PenjualanFarmasiButton" Content="Penjualan Farmasi" Click="OnPenjualanFarmasiClick" IsVisible="False" />
         </StackPanel>
 
         <ScrollViewer Grid.Row="2" Margin="0,10,0,0">

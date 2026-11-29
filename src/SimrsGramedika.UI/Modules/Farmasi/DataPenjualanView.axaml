@@ -19,7 +19,9 @@
                 <DataGridTextColumn Header="Tanggal" Binding="{Binding Tanggal}" Width="100" />
                 <DataGridTextColumn Header="Barang" Binding="{Binding NamaBarang}" Width="*" />
                 <DataGridTextColumn Header="Jumlah" Binding="{Binding Jumlah}" Width="80" />
-                <DataGridTextColumn Header="Total" Binding="{Binding Total}" Width="100" />
+                <DataGridTextColumn Header="Total Barang" Binding="{Binding Total}" Width="100" />
+                <DataGridTextColumn Header="Total Nota" Binding="{Binding TotalNota}" Width="105" />
+                <DataGridTextColumn Header="Status Bayar" Binding="{Binding Status}" Width="120" />
                 <DataGridTextColumn Header="Keterangan" Binding="{Binding Keterangan}" Width="200" />
             </DataGrid.Columns>
         </DataGrid>
@@ -34,6 +36,11 @@
                 <TextBlock Text="Kata kunci:" VerticalAlignment="Center" />
                 <TextBox Name="KeywordBox" Width="210" PlaceholderText="Nota, barang, keterangan" KeyDown="OnKeywordKeyDown" />
                 <Button Content="Tampilkan" Click="OnTampilkanClick" Classes="accent" />
+            </WrapPanel>
+            <WrapPanel Name="PanelVerifikasi" Orientation="Horizontal" ItemSpacing="8" IsVisible="False">
+                <ComboBox Name="AkunVerifikasi" MinWidth="170" PlaceholderText="Akun bayar" />
+                <TextBox Name="BayarVerifikasi" Width="150" PlaceholderText="Jumlah diterima" />
+                <Button Name="VerifikasiButton" Content="Verifikasi Pembayaran" Click="OnVerifikasiClick" />
             </WrapPanel>
         
             <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="6">

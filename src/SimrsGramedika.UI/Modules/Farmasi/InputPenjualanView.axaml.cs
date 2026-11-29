@@ -14,6 +14,7 @@ public partial class InputPenjualanView : UserControl
 
     private List<PenjualanLine> _all = new();
     private bool _saving;
+    private bool _menungguVerifikasi;
 
     public InputPenjualanView()
     {
@@ -55,10 +56,19 @@ public partial class InputPenjualanView : UserControl
         await LoadPetugasAsync();
         try
         {
-            using var db = SimrsGramedikaDbContextFactory.Create(DatabaseSettings.Load());
-            var katalog = await new FarmasiRepository(db).GetKatalogPenjualanAsync();
-            if (AppSession.CurrentUser is { } user)
-                this.FindControl<ComboBox>("AkunBayarCombo")!.ItemsSource = await new PenjualanTunaiService(DatabaseSettings.Load(), user).AkunAsync();
+            var settings = DatabaseSettings.Load();
+            using var db = SimrsGramedikaDbContextFactory.Create(settings);
+            var repo = new FarmasiRepository(db);
+            var katalog = settings.AktifkanBatchObat
+                ? await repo.GetKatalogPenjualanBatchAsync(settings.PembulatanHargaObat)
+                : await repo.GetKatalogPenjualanAsync();
+            if (AppSession.CurrentUser is not { } user) return;
+            var service = new PenjualanTunaiService(settings, user);
+            _menungguVerifikasi = await service.PerluVerifikasiAsync();
+            var akun = this.FindControl<ComboBox>("AkunBayarCombo")!;
+            akun.IsEnabled = !_menungguVerifikasi;
+            akun.ItemsSource = _menungguVerifikasi ? null : await service.AkunAsync();
+            this.FindControl<TextBox>("JumlahBayarBox")!.IsEnabled = !_menungguVerifikasi;
             _all = katalog.Select(k => new PenjualanLine(k)).ToList();
             foreach (var line in _all)
                 line.PropertyChanged += (_, _) => RecalculateTotals();
@@ -81,7 +91,9 @@ public partial class InputPenjualanView : UserControl
         if (!string.IsNullOrWhiteSpace(keyword))
             query = query.Where(x =>
                 (x.NamaBarang ?? "").Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
-                x.KodeBarang.Contains(keyword, StringComparison.OrdinalIgnoreCase));
+                x.KodeBarang.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
+                x.NoBatch.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
+                x.NoFaktur.Contains(keyword, StringComparison.OrdinalIgnoreCase));
 
         this.FindControl<DataGrid>("DataGrid")!.ItemsSource = query.ToList();
     }
@@ -138,9 +150,10 @@ public partial class InputPenjualanView : UserControl
         }
 
         var pasien = this.FindControl<TextBox>("PasienBox")!.Text?.Trim() ?? "";
-        if (this.FindControl<ComboBox>("AkunBayarCombo")!.SelectedItem is not string akun || pasien == "")
+        var akun = this.FindControl<ComboBox>("AkunBayarCombo")!.SelectedItem as string ?? "";
+        if (pasien == "" || (!_menungguVerifikasi && akun == ""))
         {
-            ShowStatus("Isi nomor RM dan pilih akun bayar.", isError: true);
+            ShowStatus(_menungguVerifikasi ? "Isi nomor RM." : "Isi nomor RM dan pilih akun bayar.", isError: true);
             return;
         }
         var diterima = ParseDecimal(this.FindControl<TextBox>("JumlahBayarBox")!.Text);
@@ -152,11 +165,12 @@ public partial class InputPenjualanView : UserControl
         {
             var inputs = lines.Select(l => new PenjualanLineInput(
                 l.KodeBarang, l.Jml, l.Harga, l.PtgRp, l.TmbRp + l.EmbRp + l.TslRp, l.NoBatch, l.NoFaktur)).ToList();
-            if (!await Dialogs.ConfirmAsync(this, "Simpan penjualan", $"Catat jual bebas Rp{lines.Sum(l => l.Total):N0} untuk RM {pasien}?")) return;
+            var tujuan = _menungguVerifikasi ? " untuk diverifikasi Kasir" : "";
+            if (!await Dialogs.ConfirmAsync(this, "Simpan penjualan", $"Catat jual bebas Rp{lines.Sum(l => l.Total):N0} untuk RM {pasien}{tujuan}?")) return;
             var noKeluar = await new PenjualanTunaiService(DatabaseSettings.Load(), user)
-                .SimpanAsync(inputs, catatan, petugas.Kode, pasien, "F.A", akun, diterima);
+                .SimpanAsync(inputs, catatan, petugas.Kode, pasien, "F.A", akun, diterima, _menungguVerifikasi);
 
-            ShowStatus($"Transaksi {noKeluar} tersimpan — {lines.Count} jenis barang, total Rp {lines.Sum(l => l.Total):N0}.", isError: false);
+            ShowStatus($"Transaksi {noKeluar} tersimpan{tujuan}. Total Rp {lines.Sum(l => l.Total):N0}.", isError: false);
 
             this.FindControl<TextBox>("PasienBox")!.Text = string.Empty;
             this.FindControl<TextBox>("CatatanBox")!.Text = "Jual bebas";
