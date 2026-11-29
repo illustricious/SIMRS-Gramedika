@@ -81,6 +81,7 @@ $lain = [ordered]@{
     KUNCI = 'KunciTanggalTests'; GABUNG = 'RawatGabungTests'; OPERASI = 'OperasiTests'
     PIUTANG = 'PiutangPasienTests'; BIAYA = 'KasirPenyesuaianTests'; ORDER_RANAP = 'OrderRanapTests'
     BATAL = 'KasirBatalNotaTests'; BAYI = 'KelahiranBayiTests'; PEMBELIAN = 'PembelianTests'; RETUR_BELI = 'ReturBeliTests'
+    PIUTANG_OBAT = 'PiutangObatTests'
     RETUR_JUAL = 'ReturJualTests'
     OBAT_KASIR = 'KasirObatLangsungReturTests'
 }
