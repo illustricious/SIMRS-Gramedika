@@ -24,6 +24,12 @@ public static class DatabaseBackup
         await using var connection = new MySqlConnection(settings.ToConnectionString());
         await connection.OpenAsync(cancellationToken);
         var mariaDb = connection.ServerVersion.Contains("MariaDB", StringComparison.OrdinalIgnoreCase);
+        await using var sslStatus = new MySqlCommand("SHOW SESSION STATUS LIKE 'Ssl_cipher'", connection);
+        await using var sslReader = await sslStatus.ExecuteReaderAsync(cancellationToken);
+        if (!await sslReader.ReadAsync(cancellationToken))
+            throw new IOException("Status TLS koneksi database tidak dapat diperiksa.");
+        var usesTls = !sslReader.IsDBNull(1) && !string.IsNullOrEmpty(sslReader.GetString(1));
+        await sslReader.DisposeAsync();
         await connection.CloseAsync();
 
         var client = mariaDb ? "mariadb-dump" : "mysqldump";
@@ -54,6 +60,13 @@ public static class DatabaseBackup
                 "--skip-lock-tables", "--hex-blob", "--routines", "--events", "--triggers",
             })
                 start.ArgumentList.Add(argument);
+            // Dump opens a second connection. Keep its encryption at least as strong as the
+            // successful application connection; never retry without TLS after a TLS failure.
+            start.ArgumentList.Add(mariaDb
+                ? (usesTls ? "--ssl" : "--skip-ssl")
+                : (usesTls ? "--ssl-mode=REQUIRED" : "--ssl-mode=DISABLED"));
+            if (mariaDb && usesTls)
+                start.ArgumentList.Add("--ssl-verify-server-cert");
             if (!mariaDb)
             {
                 start.Environment["MYSQL_TEST_LOGIN_FILE"] = optionsPath + ".unused";

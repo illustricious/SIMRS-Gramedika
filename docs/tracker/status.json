@@ -5338,5 +5338,53 @@
   "aksi|permintaan/DlgCariPermintaanLabMB.java|BtnSimpan4": {
     "status": "sebagian",
     "bukti": "PermintaanLabListView dan LabPermintaanRepository menyimpan waktu sampel; untuk rawat jalan sinyal antrilabpk/pa/mb dikirim ke papan seperti Java. Fixture sintetis mencakup tiga kategori, rawat inap dan kegagalan sinyal; klik headless PK. Pilihan cetak lanjutan, perangkat nyata dan penggunaan bersama Java belum diuji."
+  },
+  "jendela|rekammedis/RMKonselingFarmasi.java|RMKonselingFarmasi": {
+    "status": "sebagian",
+    "bukti": "Konseling Farmasi: formulir per kunjungan dengan simpan, ubah, hapus dan cetak generik melalui FormKlinisService; validasi, izin, petugas dan batas 48 jam dicocokkan dengan handler Java. Fixture MariaDB sintetis lulus; cetak khusus Java dan uji manual belum setara. Lihat AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMKonselingFarmasi.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "Konseling Farmasi: formulir per kunjungan dengan simpan, ubah, hapus dan cetak generik melalui FormKlinisService; validasi, izin, petugas dan batas 48 jam dicocokkan dengan handler Java. Fixture MariaDB sintetis lulus; cetak khusus Java dan uji manual belum setara. Lihat AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMKonselingFarmasi.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "Konseling Farmasi: formulir per kunjungan dengan simpan, ubah, hapus dan cetak generik melalui FormKlinisService; validasi, izin, petugas dan batas 48 jam dicocokkan dengan handler Java. Fixture MariaDB sintetis lulus; cetak khusus Java dan uji manual belum setara. Lihat AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMKonselingFarmasi.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "Konseling Farmasi: formulir per kunjungan dengan simpan, ubah, hapus dan cetak generik melalui FormKlinisService; validasi, izin, petugas dan batas 48 jam dicocokkan dengan handler Java. Fixture MariaDB sintetis lulus; cetak khusus Java dan uji manual belum setara. Lihat AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMKonselingFarmasi.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "Konseling Farmasi: formulir per kunjungan dengan simpan, ubah, hapus dan cetak generik melalui FormKlinisService; validasi, izin, petugas dan batas 48 jam dicocokkan dengan handler Java. Fixture MariaDB sintetis lulus; cetak khusus Java dan uji manual belum setara. Lihat AUDIT_REKAM_MEDIS.md."
+  },
+  "popup|rekammedis/RMKonselingFarmasi.java|jPopupMenu1|MnKonselingFarmasi": {
+    "status": "sebagian",
+    "bukti": "Konseling Farmasi: formulir per kunjungan dengan simpan, ubah, hapus dan cetak generik melalui FormKlinisService; validasi, izin, petugas dan batas 48 jam dicocokkan dengan handler Java. Fixture MariaDB sintetis lulus; cetak khusus Java dan uji manual belum setara. Lihat AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMDataCatatanKeperawatanRanap.java|RMDataCatatanKeperawatanRanap": {
+    "status": "sebagian",
+    "bukti": "Catatan Keperawatan Rawat Inap: simpan, ubah, hapus dan cetak generik lewat FormKlinisService, termasuk izin, pemilik, batas 48 jam dan waktu registrasi. Fixture MariaDB sintetis lulus, termasuk beberapa catatan per kunjungan. Cetak khusus Java dan uji manual belum setara; lihat AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMDataCatatanKeperawatanRanap.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "Catatan Keperawatan Rawat Inap: simpan, ubah, hapus dan cetak generik lewat FormKlinisService, termasuk izin, pemilik, batas 48 jam dan waktu registrasi. Fixture MariaDB sintetis lulus, termasuk beberapa catatan per kunjungan. Cetak khusus Java dan uji manual belum setara; lihat AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMDataCatatanKeperawatanRanap.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "Catatan Keperawatan Rawat Inap: simpan, ubah, hapus dan cetak generik lewat FormKlinisService, termasuk izin, pemilik, batas 48 jam dan waktu registrasi. Fixture MariaDB sintetis lulus, termasuk beberapa catatan per kunjungan. Cetak khusus Java dan uji manual belum setara; lihat AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMDataCatatanKeperawatanRanap.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "Catatan Keperawatan Rawat Inap: simpan, ubah, hapus dan cetak generik lewat FormKlinisService, termasuk izin, pemilik, batas 48 jam dan waktu registrasi. Fixture MariaDB sintetis lulus, termasuk beberapa catatan per kunjungan. Cetak khusus Java dan uji manual belum setara; lihat AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMDataCatatanKeperawatanRanap.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "Catatan Keperawatan Rawat Inap: simpan, ubah, hapus dan cetak generik lewat FormKlinisService, termasuk izin, pemilik, batas 48 jam dan waktu registrasi. Fixture MariaDB sintetis lulus, termasuk beberapa catatan per kunjungan. Cetak khusus Java dan uji manual belum setara; lihat AUDIT_REKAM_MEDIS.md."
+  },
+  "popup|rekammedis/RMDataCatatanKeperawatanRanap.java|jPopupMenu1|MnCatatanKeperawatanRawatInap": {
+    "status": "sebagian",
+    "bukti": "Catatan Keperawatan Rawat Inap: simpan, ubah, hapus dan cetak generik lewat FormKlinisService, termasuk izin, pemilik, batas 48 jam dan waktu registrasi. Fixture MariaDB sintetis lulus, termasuk beberapa catatan per kunjungan. Cetak khusus Java dan uji manual belum setara; lihat AUDIT_REKAM_MEDIS.md."
   }
 }

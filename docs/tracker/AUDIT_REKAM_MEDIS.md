@@ -196,3 +196,15 @@ Semua formulir hanya menerima satu catatan per kunjungan. Enam belas mengikuti b
 Tiga kandidat tidak dimasukkan karena tidak cocok dengan struktur satu tabel yang didukung: `RMPenilaianAwalMedisHemodialisa` dan `RMPenilaianAwalMedisRalanRehabMedik` memakai kolom tanggal tambahan; `RMPenilaianAwalMedisRanapNeonatus` juga menulis tabel `riwayat_persalinan_pasien`.
 
 Pilihan Kesadaran mengikuti enum DDL. Ada selisih dari layar Java pada lima tabel (Bedah, Kulit dan Kelamin, Neurologi, Orthopedi, Paru): Java menawarkan Somnolen, Sopor, Koma, sedangkan enum tabel hanya menerima Compos Mentis, Apatis, Delirum. Aplikasi membatasi pilihan ke enum DB agar penyimpanan tidak ditolak; nilai Java yang tidak tersedia tidak dipetakan ke nilai lain. Tabel fixture skema penuh sudah memasukkan seluruh 21 tabel; **fixture dan klik UI batch ini belum dijalankan**. Build solusi berhasil. Perilaku formulir belum diverifikasi pada database rumah sakit atau bersamaan dengan klien Java.
+
+# Konseling Farmasi (30 November 2026)
+
+`RMKonselingFarmasi.java` dipadankan dengan formulir klinis per kunjungan `btnKonselingFarmasi`. Diagnosa, obat/dosis/pemakaian, keluhan dan tindak lanjut wajib; alergi opsional dan pilihan pernah konseling mengikuti Java. Simpan, ubah, hapus, hak `konseling_farmasi`, petugas pemilik, batas 48 jam, waktu registrasi dan kunci tanggal memakai mesin formulir bersama. Tabel hanya mengizinkan satu catatan per kunjungan.
+
+Fixture sintetis `FormKlinisTests` mencakup simpan, ubah, hapus, izin, kepemilikan, batas waktu dan PDF generik. Katalog dan kolom juga diperiksa terhadap skema. Cetak memakai PDF generik, bukan templat Jasper khusus Java; daftar dan pencarian lintas kunjungan serta tampilan dan cetak manual masih perlu dibandingkan. Belum diuji pada salinan database RS atau bersama klien Java. Karena itu status tetap sebagian.
+
+# Catatan Keperawatan Rawat Inap (30 November 2026)
+
+`RMDataCatatanKeperawatanRanap.java` dipadankan dengan `btnCatatanKeperawatanRanap`. Catatan disimpan per tanggal dan jam, dengan uraian wajib, hak `catatan_keperawatan_ranap`, petugas pemilik, batas 48 jam, waktu registrasi dan kunci tanggal melalui mesin formulir bersama. Beberapa catatan pada satu kunjungan diuji dengan fixture sintetis, termasuk penghapusan satu catatan tanpa menghapus yang lain.
+
+Uraian dibatasi 1.000 karakter sesuai kolom pada skema Khanza; kontrol Java menerima 2.000 karakter meski kolom hanya 1.000. Cetak memakai PDF generik, belum templat Jasper khusus atau daftar dan pencarian lintas kunjungan yang setara. Klik manual, hasil cetak dan penggunaan bersama klien Java atau salinan database RS belum diuji. Status tetap sebagian.

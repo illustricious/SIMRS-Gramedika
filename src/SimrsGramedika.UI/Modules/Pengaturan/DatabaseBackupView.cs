@@ -33,6 +33,8 @@ public sealed class DatabaseBackupView : PageView
             {
                 Ui.L($"Database aktif: {_settings.Summary}"),
                 Ui.Hint("File SQL berisi data SIMRS. Simpan di folder yang hanya dapat diakses petugas berwenang."),
+                Ui.Hint("Backup mengikuti koneksi database aktif. Jika server belum memakai TLS, data backup melewati jaringan tanpa enkripsi."),
+                Ui.Hint("Untuk tabel MyISAM, hasil backup dapat berubah saat transaksi berjalan. Atur waktu backup dan uji pemulihan secara berkala."),
                 Ui.Bar(_save, _cancel),
             },
         }, "Ekspor struktur dan isi database aktif ke file SQL.");

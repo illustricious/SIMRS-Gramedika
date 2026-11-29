@@ -7,6 +7,36 @@ namespace SimrsGramedika.Tests;
 
 public class DatabaseBackupTests
 {
+    private sealed class BackupFixtureFactAttribute : FactAttribute
+    {
+        public BackupFixtureFactAttribute()
+        {
+            if (!int.TryParse(Environment.GetEnvironmentVariable("SIMRS_REGISTRASI_FIXTURE_PORT"), out _))
+                Skip = "Memerlukan MariaDB fixture sintetis.";
+        }
+    }
+
+    [BackupFixtureFact]
+    public async Task Backup_ExportsSyntheticDatabaseWhenServerHasNoTls()
+    {
+        var settings = new DatabaseSettings
+        {
+            Host = "127.0.0.1",
+            Port = int.Parse(Environment.GetEnvironmentVariable("SIMRS_REGISTRASI_FIXTURE_PORT")!),
+            Database = "simrs_registrasi_fixture",
+            User = "root"
+        };
+        var path = Path.Combine(Path.GetTempPath(), $"simrs-test-backup-{Guid.NewGuid():N}.sql");
+        try
+        {
+            await DatabaseBackup.SaveAsync(new AuthenticatedUser(), settings, path);
+            var sql = await File.ReadAllTextAsync(path);
+            Assert.Contains("CREATE TABLE `pasien`", sql);
+            await Assert.ThrowsAsync<IOException>(() => DatabaseBackup.SaveAsync(new AuthenticatedUser(), settings, path));
+        }
+        finally { File.Delete(path); }
+    }
+
     [Fact]
     public void BackupTile_IsVisibleInMenuUForEmployeesAndAdmins()
     {

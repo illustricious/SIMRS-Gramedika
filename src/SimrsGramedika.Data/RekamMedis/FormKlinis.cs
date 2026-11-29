@@ -110,6 +110,12 @@ public static class FormKlinisKatalog
         [new("uraian", "Uraian", 1000, Wajib: true)])
     { KolomJam = "jam" };
 
+    public static readonly FormKlinis CatatanKeperawatanRanap = new(
+        "btnCatatanKeperawatanRanap", "Catatan Keperawatan Rawat Inap", "catatan_keperawatan_ranap",
+        "catatan_keperawatan_ranap", PemilikForm.Petugas,
+        [new("uraian", "Uraian", 1000, Wajib: true)])
+    { KolomJam = "jam" };
+
     public static readonly FormKlinis ObservasiIgd = new(
         "btnCatatanObservasiIGD", "Catatan Observasi IGD", "catatan_observasi_igd", "catatan_observasi_igd",
         PemilikForm.Petugas,
@@ -221,10 +227,21 @@ public static class FormKlinisKatalog
         ])
     { SatuPerKunjungan = true };
 
+    public static readonly FormKlinis KonselingFarmasi = new(
+        "btnKonselingFarmasi", "Konseling Farmasi", "konseling_farmasi", "konseling_farmasi", PemilikForm.Petugas,
+        [
+            new("diagnosa", "Diagnosa", 40, Wajib: true),
+            new("obat_pemakaian", "Obat / Dosis / Pemakaian", 700, Wajib: true),
+            new("riwayat_alergi", "Riwayat Alergi", 30),
+            new("keluhan", "Keluhan", 300, Wajib: true),
+            new("pernah_datang", "Pernah Konseling", Pilihan: ["Ya", "Tidak"], Awal: "Tidak"),
+            new("tindak_lanjut", "Tindak Lanjut", 400, Wajib: true),
+        ]) { SatuPerKunjungan = true };
+
     public static readonly IReadOnlyList<FormKlinis> Semua =
-        [CatatanKeperawatanRalan, ObservasiIgd, SkriningGizi, RisikoJatuhDewasa, MedisRalan, .. FormKriteriaRuang.Semua,
+        [CatatanKeperawatanRalan, CatatanKeperawatanRanap, ObservasiIgd, SkriningGizi, RisikoJatuhDewasa, MedisRalan, .. FormKriteriaRuang.Semua,
             .. FormObservasi.Semua, .. FormEws.Semua, .. FormPenilaianAwalMedis.Semua,
-            .. FormSkrining.Semua];
+            .. FormSkrining.Semua, KonselingFarmasi];
 
     public static FormKlinis? Cari(string? tile) => Semua.FirstOrDefault(f => f.Tile == tile);
 }

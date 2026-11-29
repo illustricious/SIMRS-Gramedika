@@ -8,6 +8,8 @@ Menulis ulang SIMRS Khanza (Java Swing) menjadi aplikasi C#, .NET 10 dan Avaloni
 
 ## Posisi terbaru sesi 30
 
+Perbaikan backup untuk server tanpa TLS tersedia di workspace; batas dan cara kerjanya di [log sesi 31](31-SESSION-2026-11-30.md). Periksa status Git sebelum melanjutkan.
+
 Source sesi 28–30 dicakup commit terbaru atas permintaan pemilik. EXE portabel lokal baru dan checksum ada di [log sesi 30](30-SESSION-2026-11-30.md); EXE tidak diunggah. Folder `Logo/` tetap lokal. Periksa status push melalui Git.
 
 ## Posisi terbaru sesi 29

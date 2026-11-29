@@ -2,9 +2,9 @@
 
 | Jenis | belum diaudit | layar tersedia | kurang | sebagian | selesai | ditunda | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| popup | 2238 | 0 | 230 | 184 | 0 | 0 | 2652 |
-| aksi | 9783 | 0 | 197 | 679 | 13 | 1 | 10673 |
-| jendela | 1266 | 0 | 0 | 28 | 0 | 0 | 1294 |
+| popup | 2236 | 0 | 230 | 186 | 0 | 0 | 2652 |
+| aksi | 9775 | 0 | 197 | 687 | 13 | 1 | 10673 |
+| jendela | 1264 | 0 | 0 | 30 | 0 | 0 | 1294 |
 | tile | 0 | 1038 | 0 | 3 | 0 | 183 | 1224 |
 
 ## Cakupan layar per menu dashboard

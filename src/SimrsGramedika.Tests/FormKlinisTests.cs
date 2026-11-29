@@ -10,6 +10,20 @@ namespace SimrsGramedika.Tests;
 
 public sealed class FormKlinisTests
 {
+    [Fact]
+    public void KonselingFarmasiMengikutiIsianDanAturanKhanza()
+    {
+        var form = Assert.IsType<FormKlinis>(FormKlinisKatalog.Cari("btnKonselingFarmasi"));
+        Assert.Equal(("konseling_farmasi", "konseling_farmasi", PemilikForm.Petugas),
+            (form.Tabel, form.Izin, form.Pemilik));
+        Assert.True(form.SatuPerKunjungan && form.Batas48Jam && form.CekWaktuRegistrasi && form.IkutKunciTanggal);
+        Assert.Equal(new[] { "diagnosa", "obat_pemakaian", "keluhan", "tindak_lanjut" },
+            form.Isian.Where(i => i.Wajib).Select(i => i.Kolom));
+        var pernah = form.Isian.Single(i => i.Kolom == "pernah_datang");
+        Assert.Equal(new[] { "Ya", "Tidak" }, pernah.Pilihan);
+        Assert.Equal("Tidak", pernah.Awal);
+    }
+
     public sealed class FixtureFactAttribute : FactAttribute
     {
         public FixtureFactAttribute()
@@ -352,6 +366,16 @@ public sealed class FormKlinisTests
             await Assert.ThrowsAsync<InvalidOperationException>(() => Layanan(admin).SimpanAsync(sekarang, "TIDAKADA", isi));
             Assert.Empty((await service.MuatAsync()).Catatan);
         }
+
+        // Catatan ranap memakai kunci tanggal dan jam: satu kunjungan dapat punya beberapa catatan.
+        var ranap = new FormKlinisService(settings, petugas, FormKlinisKatalog.CatatanKeperawatanRanap, "R1");
+        await ranap.SimpanAsync(sekarang, "", new Dictionary<string, string> { ["uraian"] = "Catatan pertama" });
+        await ranap.SimpanAsync(sekarang.AddMinutes(1), "", new Dictionary<string, string> { ["uraian"] = "Catatan kedua" });
+        var catatanRanap = (await ranap.MuatAsync()).Catatan;
+        Assert.Equal(2, catatanRanap.Count);
+        await ranap.HapusAsync(catatanRanap[0]);
+        Assert.Equal("Catatan pertama", Assert.Single((await ranap.MuatAsync()).Catatan).Isi["uraian"]);
+        await ranap.HapusAsync(Assert.Single((await ranap.MuatAsync()).Catatan));
 
         // Dua perubahan bersamaan atas catatan yang sama: hanya satu yang menang.
         var keperawatan = new FormKlinisService(settings, petugas, FormKlinisKatalog.CatatanKeperawatanRalan, "R1");
