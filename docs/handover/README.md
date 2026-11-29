@@ -1,12 +1,12 @@
 # Handover SIMRS Gramedika
 
-Status 28 November 2026. Repo GitHub `illustricious/SIMRS-Gramedika`, branch `master`. Aplikasi desktop C#, .NET 10, dan Avalonia memakai skema MySQL/MariaDB Khanza. Folder `simrs-khanza` berada di samping repo Avalonia dan dipakai sebagai referensi sumber Java.
+Status 29 November 2026. Repo GitHub `illustricious/SIMRS-Gramedika`, branch `master`. Aplikasi desktop C#, .NET 10, dan Avalonia memakai skema MySQL/MariaDB Khanza. Folder `simrs-khanza` berada di samping repo Avalonia dan dipakai sebagai referensi sumber Java.
 
 ## Mulai sesi berikutnya
 
 Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOVER-AGEN-LAIN.md).
 
-1. Buka [log sesi terbaru](15-SESSION-2026-11-28.md) untuk posisi git, progres, pekerjaan berjalan, calon pekerjaan dan prompt pindah sesi. Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
+1. Buka [log sesi terbaru](16-SESSION-2026-11-29.md) untuk posisi git, progres, pekerjaan berjalan, calon pekerjaan dan prompt pindah sesi. Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
 2. Cek `git status --short` dan `git log -5 --oneline`. Commit source, EXE lokal di `dist/`, dan release GitHub adalah tiga hal terpisah.
 3. Jalankan `powershell -ExecutionPolicy Bypass -File tools\uji-fixture.ps1` untuk memastikan keadaan awal ([runbook](01-RUNBOOK.md#skrip-tes-fixture)).
 4. Buka [peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md), [tracker HTML](../tracker/GRAFIK.html) dan [prioritas](../tracker/PRIORITAS.md). Angka 1.041 dari 1.224 adalah cakupan tile yang punya layar, bukan kesetaraan fungsi. Tile Menu L yang ditunda berjumlah 183; pemilik menyiapkan bridging sebagai aplikasi terpisah ([log 12](12-SESSION-2026-11-27.md#bridging-di-aplikasi-terpisah)).
@@ -19,14 +19,15 @@ Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOV
 | [Status Menu](03-MENU-STATUS.md) | Cakupan dashboard dan keterbatasan per menu |
 | [Arsip](04-HISTORY.md) | Catatan kerja awal |
 | [Log 05](05-SESSION-2026-11-22.md) · [Log 06](06-SESSION-2026-11-23.md) · [Log 07](07-SESSION-2026-11-24.md) · [Log 08](08-SESSION-2026-11-24.md) · [Log 09](09-SESSION-2026-11-24.md) · [Log 10](10-SESSION-2026-11-26.md) · [Log 11](11-SESSION-2026-11-27.md) · [Log 12](12-SESSION-2026-11-27.md) · [Log 13](13-SESSION-2026-11-28.md) · [Log 14](14-SESSION-2026-11-28.md) | Riwayat kerja per sesi |
+| [Log 16](16-SESSION-2026-11-29.md) | Penilaian Awal Medis Spesialis |
 | [Handover agen lain](15-HANDOVER-AGEN-LAIN.md) | Posisi, aturan pemilik, lingkungan, uji klik dan pekerjaan berikutnya |
 
-Log terbaru: [Sesi 15 – Pembelian langsung Farmasi](15-SESSION-2026-11-28.md).
+Log terbaru: [Sesi 16 - Penilaian Awal Medis Spesialis](16-SESSION-2026-11-29.md).
 
 ## Posisi terakhir
 
 - Farmasi memvalidasi, membatalkan dan menyerahkan resep, serta meretur obat pulang seluruhnya atau sebagian. Lab dan Radiologi memposting dan membalik jurnal.
-- Halaman Tindakan Rawat Jalan bertab seperti Java, dengan menu klinis di kiri. Tujuh puluh delapan formulir rekam medis bisa diisi, diubah, dihapus dan dicetak, termasuk 19 lembar observasi ([log 12](12-SESSION-2026-11-27.md#lembar-observasi-dan-pemantauan)) dan 40 skrining serta penilaian risiko ([log 14](14-SESSION-2026-11-28.md)).
+- Halaman Tindakan Rawat Jalan bertab seperti Java, dengan menu klinis di kiri. Sembilan puluh sembilan formulir rekam medis bisa diisi, diubah, dihapus dan dicetak; 21 penilaian awal medis spesialis lulus fixture dan tes layar headless, belum diuji manual atau pada database RS ([log 16](16-SESSION-2026-11-29.md)). Kelompok sebelumnya mencakup 19 lembar observasi ([log 12](12-SESSION-2026-11-27.md#lembar-observasi-dan-pemantauan)) dan 40 skrining serta penilaian risiko ([log 14](14-SESSION-2026-11-28.md)).
 - Rawat inap: tindakan bisa diubah dan dihapus dengan jurnal pembalik, pemeriksaan obstetri dan ginekologi bisa diisi, dan ada Hapus Data Salah untuk baris kamar ([log 12](12-SESSION-2026-11-27.md#fitur-rawat-inap)).
 - Rawat gabung ibu dan bayi bisa dibuat dan dilepas, bayi tampil di bawah ibunya, dan Kasir menagih keduanya dalam satu nota ([log 12](12-SESSION-2026-11-27.md#rawat-gabung-ibu-dan-bayi)).
 - Operasi/VK rawat inap bisa diinput dan dihapus beserta obat kamar operasi, laporan dan jurnalnya, dan ikut tagihan rawat inap ([log 12](12-SESSION-2026-11-27.md#operasi-rawat-inap)).
@@ -41,5 +42,5 @@ Log terbaru: [Sesi 15 – Pembelian langsung Farmasi](15-SESSION-2026-11-28.md).
 - Order rawat jalan yang belum diproses bisa dibatalkan; layar laporan generik bisa dicetak PDF berkop.
 - Peta fungsi: paling banyak 44% pasangan tabel-aksi tulis jendela Java punya padanan (968 dari 2.202, tanpa bridging); 254 tile hanya menampilkan data yang di Java bisa diisi. Analisis statis, angka batas atas.
 - Layar Rawat Inap dan menu klinis Rawat Jalan punya tombol pencarian formulir ([log 14](14-SESSION-2026-11-28.md#tombol-formulir)).
-- Tes terakhir: skrip fixture lulus seluruhnya (87 + 1 + 38 fixture; tanpa database 234 lulus, 52 dilewati).
+- Tes terakhir 29 November: skrip fixture lulus (87 fixture, 1 alur penunjang, 39 skema penuh; tanpa database 234 lulus, 53 dilewati).
 - Belum diuji pada database RS, bersama klien Java, atau dengan klik di aplikasi memakai database. EXE lokal terbaru `202611281617` (dari `66759e7`) memuat semua fitur di atas; catatan ujinya di handover 15. Pre-release GitHub tertinggal dari source.

@@ -4802,5 +4802,429 @@
   "aksi|inventory/DlgCariReturBeli.java|BtnPrint": {
     "status": "kurang",
     "bukti": "Cetak retur supplier belum tersedia pada layar baru."
+  },
+  "tile|D|btnReturJual": {
+    "status": "sebagian",
+    "bukti": "Retur input, daftar, PDF dan pembatalan Admin Utama untuk nota Jual Bebas lunas nonbatch tanpa diskon/biaya tambahan. Simpan menambah stok, riwayat dan jurnal atomik; batal mengurangi stok dan membalik jurnal. Solusi berhasil dibuild, termasuk fixture test; eksekusi fixture berhenti karena sandbox menolak koneksi MariaDB loopback sebelum tes berjalan. Retur batch/resep/diskon/biaya tambahan belum didukung. Lihat AUDIT_PELAYANAN_INTI.md."
+  },
+  "jendela|rekammedis/RMPenilaianAwalMedisIGD.java|RMPenilaianAwalMedisIGD": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisIGD: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisIGD.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisIGD: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisIGD.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisIGD: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisIGD.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisIGD: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisIGD.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisIGD: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianAwalMedisIGDPsikiatri.java|RMPenilaianAwalMedisIGDPsikiatri": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisIGDPsikiatri: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisIGDPsikiatri.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisIGDPsikiatri: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisIGDPsikiatri.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisIGDPsikiatri: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisIGDPsikiatri.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisIGDPsikiatri: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisIGDPsikiatri.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisIGDPsikiatri: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianAwalMedisRalanAnak.java|RMPenilaianAwalMedisRalanAnak": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanAnak: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanAnak.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanAnak: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanAnak.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanAnak: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanAnak.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanAnak: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanAnak.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanAnak: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianAwalMedisRalanBedah.java|RMPenilaianAwalMedisRalanBedah": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanBedah: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanBedah.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanBedah: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanBedah.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanBedah: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanBedah.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanBedah: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanBedah.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanBedah: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianAwalMedisRalanBedahMulut.java|RMPenilaianAwalMedisRalanBedahMulut": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanBedahMulut: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanBedahMulut.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanBedahMulut: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanBedahMulut.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanBedahMulut: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanBedahMulut.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanBedahMulut: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanBedahMulut.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanBedahMulut: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianAwalMedisRalanGeriatri.java|RMPenilaianAwalMedisRalanGeriatri": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanGeriatri: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanGeriatri.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanGeriatri: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanGeriatri.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanGeriatri: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanGeriatri.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanGeriatri: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanGeriatri.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanGeriatri: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianAwalMedisRalanJantung.java|RMPenilaianAwalMedisRalanJantung": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanJantung: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanJantung.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanJantung: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanJantung.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanJantung: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanJantung.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanJantung: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanJantung.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanJantung: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianAwalMedisRalanKandungan.java|RMPenilaianAwalMedisRalanKandungan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanKandungan: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanKandungan.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanKandungan: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanKandungan.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanKandungan: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanKandungan.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanKandungan: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanKandungan.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanKandungan: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianAwalMedisRalanKulitDanKelamin.java|RMPenilaianAwalMedisRalanKulitDanKelamin": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanKulitDanKelamin: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanKulitDanKelamin.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanKulitDanKelamin: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanKulitDanKelamin.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanKulitDanKelamin: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanKulitDanKelamin.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanKulitDanKelamin: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanKulitDanKelamin.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanKulitDanKelamin: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianAwalMedisRalanMata.java|RMPenilaianAwalMedisRalanMata": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanMata: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanMata.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanMata: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanMata.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanMata: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanMata.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanMata: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanMata.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanMata: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianAwalMedisRalanNeurologi.java|RMPenilaianAwalMedisRalanNeurologi": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanNeurologi: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanNeurologi.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanNeurologi: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanNeurologi.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanNeurologi: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanNeurologi.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanNeurologi: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanNeurologi.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanNeurologi: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianAwalMedisRalanOrthopedi.java|RMPenilaianAwalMedisRalanOrthopedi": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanOrthopedi: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanOrthopedi.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanOrthopedi: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanOrthopedi.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanOrthopedi: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanOrthopedi.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanOrthopedi: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanOrthopedi.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanOrthopedi: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianAwalMedisRalanParu.java|RMPenilaianAwalMedisRalanParu": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanParu: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanParu.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanParu: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanParu.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanParu: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanParu.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanParu: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanParu.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanParu: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianAwalMedisRalanPenyakitDalam.java|RMPenilaianAwalMedisRalanPenyakitDalam": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanPenyakitDalam: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanPenyakitDalam.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanPenyakitDalam: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanPenyakitDalam.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanPenyakitDalam: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanPenyakitDalam.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanPenyakitDalam: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanPenyakitDalam.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanPenyakitDalam: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianAwalMedisRalanPsikiatrik.java|RMPenilaianAwalMedisRalanPsikiatrik": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanPsikiatrik: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanPsikiatrik.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanPsikiatrik: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanPsikiatrik.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanPsikiatrik: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanPsikiatrik.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanPsikiatrik: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanPsikiatrik.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanPsikiatrik: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianAwalMedisRalanTHT.java|RMPenilaianAwalMedisRalanTHT": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanTHT: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanTHT.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanTHT: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanTHT.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanTHT: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanTHT.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanTHT: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanTHT.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanTHT: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianAwalMedisRalanUrologi.java|RMPenilaianAwalMedisRalanUrologi": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanUrologi: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanUrologi.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanUrologi: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanUrologi.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanUrologi: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanUrologi.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanUrologi: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRalanUrologi.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRalanUrologi: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianAwalMedisRanapDewasa.java|RMPenilaianAwalMedisRanapDewasa": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRanapDewasa: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRanapDewasa.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRanapDewasa: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRanapDewasa.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRanapDewasa: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRanapDewasa.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRanapDewasa: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRanapDewasa.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRanapDewasa: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianAwalMedisRanapJantung.java|RMPenilaianAwalMedisRanapJantung": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRanapJantung: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRanapJantung.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRanapJantung: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRanapJantung.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRanapJantung: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRanapJantung.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRanapJantung: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRanapJantung.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRanapJantung: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianAwalMedisRanapKandungan.java|RMPenilaianAwalMedisRanapKandungan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRanapKandungan: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRanapKandungan.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRanapKandungan: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRanapKandungan.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRanapKandungan: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRanapKandungan.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRanapKandungan: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRanapKandungan.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRanapKandungan: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianAwalMedisRanapPsikiatrik.java|RMPenilaianAwalMedisRanapPsikiatrik": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRanapPsikiatrik: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRanapPsikiatrik.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRanapPsikiatrik: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRanapPsikiatrik.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRanapPsikiatrik: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRanapPsikiatrik.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRanapPsikiatrik: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "aksi|rekammedis/RMPenilaianAwalMedisRanapPsikiatrik.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "RMPenilaianAwalMedisRanapPsikiatrik: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
   }
 }

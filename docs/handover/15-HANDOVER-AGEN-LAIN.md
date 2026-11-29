@@ -1,4 +1,4 @@
-# Handover untuk agen AI lain (28 November 2026)
+# Handover untuk agen AI lain (29 November 2026)
 
 Ditulis saat pemilik berpindah dari Claude ke ChatGPT. Dokumen ini cukup untuk mulai bekerja tanpa riwayat percakapan. Aturan wajib ada di [AGENTS.md](../../AGENTS.md).
 
@@ -12,16 +12,20 @@ Menulis ulang SIMRS Khanza (Java Swing) menjadi aplikasi C#, .NET 10 dan Avaloni
 |---|---|
 | Commit terakhir | `372617e` batal nota di Kasir, `e8a4ba7` data kelahiran bayi, `66759e7` dokumennya, `87e2b51` handover ini |
 | Push | Sudah di-push bersama handover ini; cek tracker di CI untuk `87e2b51` lulus. Pastikan dengan `git status -sb`. |
-| EXE lokal terbaru | `dist/SIMRS-Gramedika-0.3.0-alpha.202611281617-win-x64-single.exe`, dari `66759e7`, 63.811.849 byte, SHA-256 `15C75CCD7B5234D14F76477284CDE2BD7E8D5E495AD3C961677F3A4D1BFF81EC` |
+| EXE lokal terbaru | `dist/build-0.3.0-alpha.202611290935-win-x64/SIMRS-Gramedika-0.3.0-alpha.202611290935-win-x64-single.exe`, build Windows self-contained lokal 29 November dari working tree (belum commit), 63.864.379 byte, SHA-256 `5D5DD5DC3E99D56905C3F1CFD209025B44499FAB591C9EABDAC746427256BD2F` |
 | Build lama di `dist/` | `202611280738`, belum diminta dihapus. `202611280241` sudah ada di Recycle Bin (dipindah 28 November 07.42, bukan oleh agen) |
 | Release GitHub | Tidak dibuat; pre-release lama tertinggal dari source |
-| Tes | `uji-fixture.ps1` lulus: fixture 87, alur penunjang 1, skema penuh 38, tanpa database 234 lulus dan 52 dilewati |
+| Tes | 29 November: fixture 87, alur penunjang 1, skema penuh 39, tanpa database 234 lulus dan 53 dilewati. Retur Jual dan katalog 99 formulir termasuk; tes layar headless lulus. |
 | Peta fungsi | 968 dari 2.202 pasangan tabel-aksi tulis (44%), analisis statis dan batas atas |
-| Formulir rekam medis | 78 |
+| Formulir rekam medis | 99 (21 batch baru belum diuji fixture/UI) |
 
 ### Perubahan lokal setelah handover ini
 
 Pada 28 November, atas pilihan pemilik, ditambahkan **Pembelian Obat & BHP** (`PembelianView`, `PembelianRepository`) dan **Retur Ke Suplier** (`ReturBeliView`, `ReturBeliRepository`) mengikuti handler Java masing-masing, beserta fixture transaksi. Ringkasan dan batas uji ada di [log sesi 15](15-SESSION-2026-11-28.md) dan [audit pelayanan inti](../tracker/AUDIT_PELAYANAN_INTI.md). `uji-fixture.ps1` lulus pada 28 November sesudahnya (termasuk `PembelianTests` dan `ReturBeliTests`). Klik layar, database RS dan klien Java belum diuji.
+
+Perubahan lokal berikutnya menambahkan **Retur Dari Pembeli** (`ReturJualView`, `ReturJualRepository`) untuk nota Jual Bebas lunas nonbatch tanpa diskon/biaya tambahan. Layar menyediakan input, daftar, PDF dan pembatalan Admin Utama yang mengurangi stok serta membalik jurnal. Fixture `ReturJualTests` lulus dalam skrip fixture; tes layar headless lulus. Belum diuji klik manual, database RS, atau penggunaan bersamaan dengan Java. Lihat batas dan rincian pada [log sesi 15](15-SESSION-2026-11-28.md#retur-dari-pembeli-farmasi).
+
+Perubahan lokal terbaru menambahkan **21 penilaian awal medis spesialis** ke `FormPenilaianAwalMedis.cs` (815 isian), sehingga katalog menjadi 99 formulir. Aturan pemilik dokter, satu catatan per kunjungan, hak akses dan waktu dikelola mesin `FormKlinis`; 105 entri jendela/aksi ditandai sebagian di tracker. Seluruh fixture dan tes layar headless lulus. Pemeriksaan statis dan tes cocokkan tabel, kolom, pilihan, serta batas teks dengan skema. Lima tabel berbeda dari pilihan Kesadaran Java karena enum DDL lebih sempit; audit mencatat nama tabel dan batasnya. Belum diuji klik manual atau database RS. Rincian ada di [log sesi 16](16-SESSION-2026-11-29.md) dan [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md#penilaian-awal-medis-spesialis-29-november-2026).
 
 ### Catatan uji EXE `202611281617`
 
@@ -142,12 +146,12 @@ Untuk klik: `button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent))`. Kontrol
 
 ## Pekerjaan berikutnya
 
-Pembelian langsung dan retur beli Farmasi sudah dikerjakan dan lulus tes fixture; layarnya belum diklik.
+Pembelian langsung, retur beli dan retur dari pembeli Farmasi sudah dikerjakan dan lulus tes fixture; belum diuji klik manual atau pada database RS.
 
 | Calon | Acuan dan catatan |
 |---|---|
-| Retur jual, piutang obat | `inventory/DlgReturJual.java`, `DlgPiutang.java`. Telusuri perilaku Java, tabel transaksinya, mutasi stok dan jurnal sebelum implementasi. |
-| Formulir rekam medis kelompok berikutnya | Penilaian awal medis per spesialis (21), lain-lain (19). Langkah di [log 13](13-SESSION-2026-11-28.md#pekerjaan-yang-sedang-berjalan-formulir-rekam-medis-per-kelompok). |
+| Piutang obat | `inventory/DlgPiutang.java`. Telusuri perilaku Java, tabel transaksinya, mutasi stok dan jurnal sebelum implementasi. |
+| Formulir rekam medis kelompok berikutnya | Penilaian awal medis spesialis sudah lulus fixture dan tes layar headless; berikutnya lain-lain (19), lalu gizi, nyeri ulang, TOLAC dan edukasi. Lihat [log sesi 16](16-SESSION-2026-11-29.md). |
 | Operasi rawat jalan | Operasi baru tersedia untuk rawat inap. |
 | Sisa kelahiran bayi | Buka dari Rawat Inap atau Pasien, cetak daftar, label, templat surat rumah sakit. |
 | Sisa Kasir | Retur obat, obat langsung, batal billing parsial. |

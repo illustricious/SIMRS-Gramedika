@@ -177,8 +177,14 @@ public sealed class FormKlinisTests
                     else Assert.Equal(enumDb, isian.Pilihan!);
                     if (isian.Awal is not null) Assert.Contains(isian.Awal, isian.Pilihan!);
                 }
+                else if (tipe == "varchar" && isian.Pilihan is { } pilihan)
+                {
+                    // Beberapa JComboBox Java (mis. Status Nutrisi) disimpan sebagai teks, bukan enum.
+                    Assert.All(pilihan, nilai => Assert.True(nilai.Length <= int.Parse(rinci), $"{form.Tabel}.{isian.Kolom}: {nilai}"));
+                    if (isian.Awal is not null) Assert.Contains(isian.Awal, pilihan);
+                }
                 else Assert.Null(isian.Pilihan);
-                if (tipe == "varchar" && !isian.Otomatis) Assert.InRange(isian.Maks, 1, int.Parse(rinci));
+                if (tipe == "varchar" && !isian.Otomatis && isian.Pilihan is null) Assert.InRange(isian.Maks, 1, int.Parse(rinci));
             }
         }
     }

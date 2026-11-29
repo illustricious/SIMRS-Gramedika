@@ -80,6 +80,7 @@ public static class FormKlinisKatalog
     public const string KriteriaRuang = "Kriteria Ruang Rawat";
     public const string Skrining = "Skrining";
     public const string Risiko = "Risiko Jatuh, Dekubitus & Fungsional";
+    public const string PenilaianAwalMedis = "Penilaian Awal Medis Spesialis";
 
     private static readonly string[] Organ = ["Normal", "Abnormal", "Tidak Diperiksa"];
 
@@ -222,7 +223,7 @@ public static class FormKlinisKatalog
 
     public static readonly IReadOnlyList<FormKlinis> Semua =
         [CatatanKeperawatanRalan, ObservasiIgd, SkriningGizi, RisikoJatuhDewasa, MedisRalan, .. FormKriteriaRuang.Semua,
-            .. FormObservasi.Semua, .. FormEws.Semua,
+            .. FormObservasi.Semua, .. FormEws.Semua, .. FormPenilaianAwalMedis.Semua,
             .. FormSkrining.Semua];
 
     public static FormKlinis? Cari(string? tile) => Semua.FirstOrDefault(f => f.Tile == tile);

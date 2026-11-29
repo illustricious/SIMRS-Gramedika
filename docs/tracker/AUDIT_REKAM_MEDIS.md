@@ -1,4 +1,4 @@
-# Audit formulir rekam medis (28 November 2026)
+# Audit formulir rekam medis (29 November 2026)
 
 ## Mesin formulir
 
@@ -161,3 +161,38 @@ Pencocokan struktur pada 27 November: 171 formulir `rekammedis` tampak hanya men
 Pada 28 November, survei ulang sebelum lembar observasi mencatat 139 jendela satu tabel yang belum ditulis, 117 di antaranya cocok menurut pola tabel; 19 sudah ditambahkan. Kelompok sisa terbesar waktu itu: skrining dan penilaian risiko, lalu penilaian awal medis per spesialis. Sesudah 40 formulir skrining dan risiko, `tools/survei-formulir.py` mencatat 79 jendela satu tabel yang belum ditulis, 57 cocok pola.
 
 Langkah: tambah satu `FormKlinis` pada katalog, tambahkan tabelnya ke fixture, jalankan `FormKlinisTests`, lalu perbarui `status.json`.
+
+
+## Penilaian awal medis spesialis (29 November 2026)
+
+Ditambahkan 21 formulir satu baris per kunjungan ke `Data/RekamMedis/FormPenilaianAwalMedis.cs`, berisi **815 isian**. Label, pilihan, kewajiban isian dan panjang teks mengikuti formulir Java serta batas kolom pada DDL Khanza. Hak akses dokter, penyimpanan, ubah, hapus, daftar dan cetak memakai mesin `FormKlinis` yang sama.
+
+Semua formulir hanya menerima satu catatan per kunjungan. Enam belas mengikuti batas ubah/hapus 48 jam, waktu minimal registrasi dan penguncian tanggal mundur. Lima yang tidak menerapkan aturan waktu tersebut: Rawat Jalan Orthopedi, Paru, Penyakit Dalam, Rawat Inap Dewasa dan Rawat Inap Kandungan.
+
+| Sumber Java | Tabel Khanza |
+|---|---|
+| `RMPenilaianAwalMedisIGD.java` | `penilaian_medis_igd` |
+| `RMPenilaianAwalMedisIGDPsikiatri.java` | `penilaian_medis_ralan_gawat_darurat_psikiatri` |
+| `RMPenilaianAwalMedisRalanAnak.java` | `penilaian_medis_ralan_anak` |
+| `RMPenilaianAwalMedisRalanBedah.java` | `penilaian_medis_ralan_bedah` |
+| `RMPenilaianAwalMedisRalanBedahMulut.java` | `penilaian_medis_ralan_bedah_mulut` |
+| `RMPenilaianAwalMedisRalanGeriatri.java` | `penilaian_medis_ralan_geriatri` |
+| `RMPenilaianAwalMedisRalanJantung.java` | `penilaian_medis_ralan_jantung` |
+| `RMPenilaianAwalMedisRalanKandungan.java` | `penilaian_medis_ralan_kandungan` |
+| `RMPenilaianAwalMedisRalanKulitDanKelamin.java` | `penilaian_medis_ralan_kulitdankelamin` |
+| `RMPenilaianAwalMedisRalanMata.java` | `penilaian_medis_ralan_mata` |
+| `RMPenilaianAwalMedisRalanNeurologi.java` | `penilaian_medis_ralan_neurologi` |
+| `RMPenilaianAwalMedisRalanOrthopedi.java` | `penilaian_medis_ralan_orthopedi` |
+| `RMPenilaianAwalMedisRalanParu.java` | `penilaian_medis_ralan_paru` |
+| `RMPenilaianAwalMedisRalanPenyakitDalam.java` | `penilaian_medis_ralan_penyakit_dalam` |
+| `RMPenilaianAwalMedisRalanPsikiatrik.java` | `penilaian_medis_ralan_psikiatrik` |
+| `RMPenilaianAwalMedisRalanTHT.java` | `penilaian_medis_ralan_tht` |
+| `RMPenilaianAwalMedisRalanUrologi.java` | `penilaian_medis_ralan_urologi` |
+| `RMPenilaianAwalMedisRanapDewasa.java` | `penilaian_medis_ranap` |
+| `RMPenilaianAwalMedisRanapJantung.java` | `penilaian_medis_ranap_jantung` |
+| `RMPenilaianAwalMedisRanapKandungan.java` | `penilaian_medis_ranap_kandungan` |
+| `RMPenilaianAwalMedisRanapPsikiatrik.java` | `penilaian_medis_ranap_psikiatrik` |
+
+Tiga kandidat tidak dimasukkan karena tidak cocok dengan struktur satu tabel yang didukung: `RMPenilaianAwalMedisHemodialisa` dan `RMPenilaianAwalMedisRalanRehabMedik` memakai kolom tanggal tambahan; `RMPenilaianAwalMedisRanapNeonatus` juga menulis tabel `riwayat_persalinan_pasien`.
+
+Pilihan Kesadaran mengikuti enum DDL. Ada selisih dari layar Java pada lima tabel (Bedah, Kulit dan Kelamin, Neurologi, Orthopedi, Paru): Java menawarkan Somnolen, Sopor, Koma, sedangkan enum tabel hanya menerima Compos Mentis, Apatis, Delirum. Aplikasi membatasi pilihan ke enum DB agar penyimpanan tidak ditolak; nilai Java yang tidak tersedia tidak dipetakan ke nilai lain. Tabel fixture skema penuh sudah memasukkan seluruh 21 tabel; **fixture dan klik UI batch ini belum dijalankan**. Build solusi berhasil. Perilaku formulir belum diverifikasi pada database rumah sakit atau bersamaan dengan klien Java.

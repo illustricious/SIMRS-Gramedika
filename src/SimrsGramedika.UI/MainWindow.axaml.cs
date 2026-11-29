@@ -363,6 +363,11 @@ public partial class MainWindow : Window
             await OpenPageAsync(new Modules.Farmasi.ReturBeliView());
             return;
         }
+        if (key == "btnReturJual")
+        {
+            await OpenPageAsync(new Modules.Farmasi.ReturJualView());
+            return;
+        }
         if (SimrsGramedika.Data.Farmasi.MenuDLists.Reports.TryGetValue(key, out var listReportD))
         {
             await OpenPageAsync(new Modules.Shared.ReportView(listReportD));
