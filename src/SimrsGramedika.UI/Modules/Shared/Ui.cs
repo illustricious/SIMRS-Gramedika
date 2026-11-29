@@ -394,6 +394,10 @@ public class FormDialog : Window
                 Saved = true;
                 Close();
             }
+            catch (OperationCanceledException)
+            {
+                ErrorText.Text = "";
+            }
             catch (Exception ex)
             {
                 ErrorText.Text = ex.Message;

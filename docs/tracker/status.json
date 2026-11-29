@@ -5226,5 +5226,17 @@
   "aksi|rekammedis/RMPenilaianAwalMedisRanapPsikiatrik.java|BtnPrint": {
     "status": "sebagian",
     "bukti": "RMPenilaianAwalMedisRanapPsikiatrik: definisi spesialis tersedia di FormPenilaianAwalMedis.cs; simpan, ubah, hapus, cetak, izin dokter, dan aturan waktu memakai FormKlinisService bersama. Solusi berhasil dibuild; fixture dan klik/UI untuk batch ini belum dijalankan. Lihat docs/tracker/AUDIT_REKAM_MEDIS.md."
+  },
+  "popup|keuangan/DlgBilingRalan.java|jPopupMenu1|MnObatLangsung": {
+    "status": "sebagian",
+    "bukti": "Tagihan Obat & BHP Langsung dapat diubah atau dihapus sebelum nota Ralan; masuk ke baris Obat dan jurnal billing. Hak kasir/billing dan kunci kunjungan diperiksa. KasirObatLangsungReturTests lulus pada MariaDB sintetis; klik manual, database RS, dan pemakaian bersama Java belum diuji. Lihat AUDIT_PELAYANAN_INTI.md."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnObatLangsung": {
+    "status": "sebagian",
+    "bukti": "Tagihan Obat & BHP Langsung dapat diubah atau dihapus sebelum nota Ranap; masuk ke baris Obat dan jurnal billing. Hak billing dan kunci kunjungan diperiksa. KasirObatLangsungReturTests lulus pada MariaDB sintetis; klik manual, database RS, dan pemakaian bersama Java belum diuji. Lihat AUDIT_PELAYANAN_INTI.md."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnReturJual": {
+    "status": "sebagian",
+    "bukti": "Retur Obat Ranap dan Ralan memakai batas sisa kumulatif per obat/lokasi/batch/faktur, mengembalikan stok dan mengurangi tagihan sebelum nota. Dokumen dapat dibatalkan sebelum billing bila stok belum terpakai; mutasi balik dicatat sebagai Hapus. Hak retur_dari_pembeli diperiksa. Fixture sintetis lulus; klik manual, database RS dan penggunaan bersama Java belum diuji. Retur Ralan adalah tambahan di luar menu Kasir Java dan perlu rekonsiliasi rekening. Retur bayi gabung dan setelah nota belum ada. Lihat AUDIT_PELAYANAN_INTI.md."
   }
 }

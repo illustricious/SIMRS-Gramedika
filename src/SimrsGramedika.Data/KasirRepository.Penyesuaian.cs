@@ -20,8 +20,9 @@ public partial class KasirRepository
     public static string IzinPenyesuaian(JenisPenyesuaian jenis) =>
         jenis == JenisPenyesuaian.Tambahan ? "tambahan_biaya" : "potongan_biaya";
 
-    /// <summary>Hanya baris potongan yang boleh bernilai negatif pada tagihan.</summary>
-    private static bool NilaiTidakWajar(KasirRincian baris) => baris.Jenis == Potongan ? baris.Total > 0 : baris.Total < 0;
+    /// <summary>Potongan dan retur obat menjadi baris negatif di tagihan Khanza.</summary>
+    private static bool NilaiTidakWajar(KasirRincian baris) =>
+        baris.Jenis is Potongan or ReturObat ? baris.Total > 0 : baris.Total < 0;
 
     public async Task<IReadOnlyList<PenyesuaianBiaya>> DaftarPenyesuaianAsync(
         string noRawat, JenisPenyesuaian jenis, CancellationToken ct = default) =>

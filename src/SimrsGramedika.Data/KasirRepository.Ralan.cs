@@ -52,8 +52,11 @@ public partial class KasirRepository
         var rows = bill.Rincian.ToList();
         rows.AddRange(await MuatRincianTindakanObatAsync(noRawat, false, ct));
         rows.AddRange(await MuatPenunjangAsync(noRawat, false, ct));
+        rows.AddRange(await MuatReturObatRanapAsync(noRawat, ct));
+        var obatLangsung = await MuatTagihanObatLangsungAsync(noRawat, ct);
+        if (obatLangsung > 0) rows.Add(new(Obat, "Obat & BHP", obatLangsung, 1, obatLangsung));
 
-        var obat = rows.Where(r => r.Jenis == Obat).Sum(r => r.Total);
+        var obat = rows.Where(r => r.Jenis == Obat || r.Jenis == ReturObat).Sum(r => r.Total);
         if (obat > 0 && await db.Database.SqlQuery<bool>($"""
             SELECT (tampilkan_ppnobat_ralan='Yes') IS TRUE AS Value FROM set_nota LIMIT 1
             """).FirstOrDefaultAsync(ct))
@@ -77,7 +80,6 @@ public partial class KasirRepository
                 EXISTS(SELECT 1 FROM rawat_inap_drpr WHERE no_rawat={noRawat}) OR
                 EXISTS(SELECT 1 FROM operasi WHERE no_rawat={noRawat}) OR
                 EXISTS(SELECT 1 FROM beri_obat_operasi WHERE no_rawat={noRawat}) OR
-                EXISTS(SELECT 1 FROM tagihan_obat_langsung WHERE no_rawat={noRawat}) OR
                 EXISTS(SELECT 1 FROM returpasien WHERE no_rawat={noRawat}) OR
                 EXISTS(SELECT 1 FROM temporary_tambahan_potongan WHERE no_rawat={noRawat})
             ) AS Value
@@ -128,6 +130,14 @@ public partial class KasirRepository
                 var belumDijurnal = group.Count() == 1 ? item.Biaya - saldo : saldo == 0 ? item.Biaya : 0;
                 TambahKredit(lines, akun.GetValueOrDefault($"{item.Nama}_Ralan", ""), item.Nama, belumDijurnal);
             }
+        }
+        var retur = -bill.Rincian.Where(r => r.Jenis == ReturObat).Sum(r => r.Total);
+        if (retur > 0)
+        {
+            var akunUmum = await JurnalPoster.ReadAkunAsync(conn, tx, "set_akun", ct);
+            TambahDebit(lines, akunUmum.GetValueOrDefault("Retur_Dari_pembeli", ""), "Retur Obat Rawat Jalan", retur);
+            TambahKredit(lines, akun.GetValueOrDefault("HPP_Obat_Rawat_Jalan", ""), "HPP Persediaan Obat Rawat Jalan", retur);
+            TambahDebit(lines, akun.GetValueOrDefault("Persediaan_Obat_Rawat_Jalan", ""), "Persediaan Obat Rawat Jalan", retur);
         }
         return lines;
     }

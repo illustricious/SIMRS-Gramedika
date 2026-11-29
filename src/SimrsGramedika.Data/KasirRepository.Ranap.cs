@@ -17,7 +17,7 @@ public partial class KasirRepository
         foreach (var anak in bayi)
             rows.AddRange((await MuatLayananRanapAsync(anak, ct)).Select(r => r with { Nama = "Bayi · " + r.Nama }));
 
-        var obat = rows.Where(r => r.Jenis == Obat).Sum(r => r.Total);
+        var obat = rows.Where(r => r.Jenis == Obat || r.Jenis == ReturObat).Sum(r => r.Total);
         if (obat > 0 && await db.Database.SqlQuery<bool>($"""
             SELECT (tampilkan_ppnobat_ranap='Yes') IS TRUE AS Value FROM set_nota LIMIT 1
             """).FirstOrDefaultAsync(ct))
@@ -63,6 +63,9 @@ public partial class KasirRepository
         var rows = new List<KasirRincian>();
         rows.AddRange(await MuatRincianTindakanObatAsync(noRawat, true, ct));
         rows.AddRange(await MuatPenunjangAsync(noRawat, true, ct));
+        rows.AddRange(await MuatReturObatRanapAsync(noRawat, ct));
+        var obatLangsung = await MuatTagihanObatLangsungAsync(noRawat, ct);
+        if (obatLangsung > 0) rows.Add(new(Obat, "Obat & BHP", obatLangsung, 1, obatLangsung));
         rows.AddRange(await db.Database.SqlQuery<KasirRincian>($"""
             SELECT 'Resep Pulang' AS Jenis,b.nama_brng AS Nama,CAST(r.harga AS DECIMAL(20,4)) AS Tarif,
                    CAST(SUM(r.jml_barang) AS DECIMAL(20,4)) AS Jumlah,CAST(SUM(r.total) AS DECIMAL(20,4)) AS Total
@@ -132,5 +135,26 @@ public partial class KasirRepository
                 throw new InvalidOperationException($"Saldo suspen {item.Nama} melebihi tagihan. Rekonsiliasi di Keuangan sebelum melunasi.");
             TambahKredit(lines, akun.GetValueOrDefault($"{item.Nama}_Ranap", ""), item.Nama, belumDijurnal);
         }
+
+        var retur = -bill.Rincian.Where(r => r.Jenis == ReturObat).Sum(r => r.Total);
+        if (retur > 0)
+        {
+            TambahDebit(lines, akun.GetValueOrDefault("Retur_Obat_Ranap", ""), "Retur Obat Ranap", retur);
+            TambahKredit(lines, akun.GetValueOrDefault("HPP_Obat_Rawat_Inap", ""), "HPP Persediaan Obat Rawat Inap", retur);
+            TambahDebit(lines, akun.GetValueOrDefault("Persediaan_Obat_Rawat_Inap", ""), "Persediaan Obat Rawat Inap", retur);
+        }
     }
+
+    private async Task<List<KasirRincian>> MuatReturObatRanapAsync(string noRawat, CancellationToken ct) =>
+        await db.Database.SqlQuery<KasirRincian>($"""
+            SELECT '{ReturObat}' AS Jenis,b.nama_brng AS Nama,
+                   CAST(x.h_retur AS DECIMAL(20,4)) AS Tarif,
+                   CAST(SUM(x.jml_retur)*-1 AS DECIMAL(20,4)) AS Jumlah,
+                   CAST(SUM(x.subtotal)*-1 AS DECIMAL(20,4)) AS Total
+            FROM returjual h JOIN detreturjual x ON x.no_retur_jual=h.no_retur_jual
+            JOIN databarang b ON b.kode_brng=x.kode_brng
+            WHERE LEFT(h.no_retur_jual,17)={noRawat}
+            GROUP BY b.kode_brng,b.nama_brng,x.h_retur
+            ORDER BY b.nama_brng,x.h_retur
+            """).ToListAsync(ct);
 }

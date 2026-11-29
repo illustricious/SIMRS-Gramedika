@@ -287,7 +287,6 @@ public partial class KasirRepository(SimrsGramedikaDbContext db) : IKasirReposit
                 EXISTS(SELECT 1 FROM piutang_pasien WHERE no_rawat={noRawat}) OR
                 (EXISTS(SELECT 1 FROM beri_obat_operasi WHERE no_rawat={noRawat}) AND
                     EXISTS(SELECT 1 FROM set_nota WHERE centangobatranap='No')) OR
-                EXISTS(SELECT 1 FROM tagihan_obat_langsung WHERE no_rawat={noRawat}) OR
                 EXISTS(SELECT 1 FROM returpasien WHERE no_rawat={noRawat}) OR
                 EXISTS(SELECT 1 FROM penjualan WHERE LEFT(nota_jual,17)={noRawat}) OR
                 EXISTS(SELECT 1 FROM temporary_tambahan_potongan WHERE no_rawat={noRawat}) OR

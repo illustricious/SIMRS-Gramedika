@@ -92,10 +92,10 @@ Status on 29 November 2026:
 | Item type | Total | Complete | Partial | Missing | Deferred | Not yet audited |
 |---|---:|---:|---:|---:|---:|---:|
 | Actions (buttons and controls) | 10,673 | 13 | 658 | 197 | 1 | 9,804 |
-| Popup menu entries | 2,652 | 0 | 172 | 237 | 0 | 2,243 |
+| Popup menu entries | 2,652 | 0 | 175 | 237 | 0 | 2,240 |
 | Windows | 1,294 | 0 | 27 | 0 | 0 | 1,267 |
 
-That is **1,305 of 14,619 non-tile items assessed (about 8.9%)**, and 13 marked complete. "Complete" requires evidence for the whole
+That is **1,308 of 14,619 non-tile items assessed (about 8.9%)**, and 13 marked complete. "Complete" requires evidence for the whole
 flow, so working features often stay "partial". Current numbers are in the [generated summary](docs/tracker/RINGKASAN.md); the
 [chart view](docs/tracker/GRAFIK.html) can be opened locally in a browser.
 
@@ -113,7 +113,7 @@ have limits that are described in the audit documents.
 | Medical records ([audit](docs/tracker/AUDIT_REKAM_MEDIS.md)) | Fill, edit, delete and print 99 forms, including 21 specialty initial medical assessments, 40 screenings and risk assessments, and 19 inpatient observation and monitoring sheets; also outpatient nursing notes, emergency observation, nutrition screening, adult fall risk, outpatient medical assessment, and HCU, ICU, NICU, PICU and isolation checklists. The specialty forms pass fixture and headless screen tests; manual and hospital-database validation remain open |
 | Pharmacy | Validate outpatient and inpatient prescriptions including compounded ones, add or substitute drugs, cancel a validation, record outpatient handover; direct sales to registered patients (non-batch stock, one location); purchase drugs and supplies, return to supplier, and accept limited customer returns for paid non-batch over-the-counter sales. Stock transfer, stocktake, outgoing stock and requests are also available. Customer returns exclude prescription/batch sales, discounts and extra charges |
 | Laboratory and radiology | Record results; post journals on save and reverse them on delete |
-| Cashier ([audit](docs/tracker/AUDIT_PELAYANAN_INTI.md)) | Combined outpatient and inpatient billing and receipt reprint, for one payment account without admin fee; save a bill as a patient receivable with a down payment, record and cancel installments, discounts and write-offs; inpatient deposits, additional and reduced charges, and cancellation of settled or receivable invoices. Outpatient deposits, medicine returns and direct medicine sales still need Khanza |
+| Cashier ([audit](docs/tracker/AUDIT_PELAYANAN_INTI.md)) | Combined outpatient and inpatient billing and receipt reprint, for one payment account without admin fee; save a bill as a patient receivable with a down payment, record and cancel installments, discounts and write-offs; inpatient deposits, additional and reduced charges, direct medicine charges, and medicine returns/cancellation before billing in both visit types. Outpatient return is an extension because Khanza has no matching cashier action; reconcile its accounts before use. Returns after billing and rooming-in baby returns still need Khanza |
 | Finance | Manual balanced journal, tariffs and accounts |
 
 Generic report screens can be exported to CSV or printed as a letterhead PDF. A connection profile setting mirrors Khanza's
@@ -129,7 +129,7 @@ Referral letters, sick-leave letters and the outpatient resume carry a QR code i
 
 1. Run the transactions on a safe copy of a real hospital database and compare journals and stock with Khanza Java.
 2. Test concurrent use alongside Java clients.
-3. Close remaining core workflow gaps: batch pharmacy sales, outpatient deposits, medicine returns and direct sales through Cashier.
+3. Close remaining core workflow gaps: batch pharmacy sales, outpatient deposits, returns after billing and rooming-in baby returns.
 4. Add the next medical record form groups (other assessments, nutrition, pain reassessment, TOLAC and education); continue the per-action audit, then printing and report parity.
 5. Bridging (menu L), once specifications and test credentials are available.
 

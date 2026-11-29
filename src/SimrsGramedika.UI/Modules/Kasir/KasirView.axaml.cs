@@ -218,9 +218,15 @@ public partial class KasirView : UserControl
         var bisaDiubah = bill is { StatusBayar: "Belum Bayar", RincianTersimpan: false, NoNota: null, NoRawatIbu: null };
         var tambahan = Boleh(JenisPenyesuaian.Tambahan);
         var potongan = Boleh(JenisPenyesuaian.Potongan);
+        var obatLangsung = bisaDiubah && BolehAkses(bill.Ranap);
+        var returObat = bisaDiubah
+            && AppSession.CurrentUser?.HasPermission(SimrsGramedika.Data.Farmasi.ReturJualRepository.Permission) == true;
+        this.FindControl<Button>("ObatLangsungButton")!.IsVisible = obatLangsung;
+        this.FindControl<Button>("ReturObatButton")!.IsVisible = returObat;
+        this.FindControl<Button>("BatalkanReturButton")!.IsVisible = returObat;
         this.FindControl<Button>("TambahanButton")!.IsVisible = tambahan;
         this.FindControl<Button>("PotonganButton")!.IsVisible = potongan;
-        this.FindControl<StackPanel>("PenyesuaianRow")!.IsVisible = bisaDiubah && (tambahan || potongan);
+        this.FindControl<StackPanel>("PenyesuaianRow")!.IsVisible = obatLangsung || returObat || (bisaDiubah && (tambahan || potongan));
 
         static bool Boleh(JenisPenyesuaian jenis) =>
             AppSession.CurrentUser?.HasPermission(KasirRepository.IzinPenyesuaian(jenis)) == true;
@@ -229,6 +235,32 @@ public partial class KasirView : UserControl
     private async void OnTambahanClick(object? sender, RoutedEventArgs e) => await UbahBiayaAsync(JenisPenyesuaian.Tambahan);
 
     private async void OnPotonganClick(object? sender, RoutedEventArgs e) => await UbahBiayaAsync(JenisPenyesuaian.Potongan);
+
+    private async void OnObatLangsungClick(object? sender, RoutedEventArgs e)
+    {
+        if (_loading || _paying || _current is not { } bill || AppSession.CurrentUser is not { } user
+            || TopLevel.GetTopLevel(this) is not Window owner) return;
+        await new TagihanObatLangsungWindow(user, bill.NoRawat, bill.NamaPasien).ShowDialog(owner);
+        await CariAsync(bill.NoRawat);
+    }
+
+    private async void OnReturObatClick(object? sender, RoutedEventArgs e)
+    {
+        if (_loading || _paying || _current is not { NoRawatIbu: null } bill
+            || AppSession.CurrentUser is not { } user || TopLevel.GetTopLevel(this) is not Window owner) return;
+        var dialog = new ReturObatWindow(user, bill.NoRawat, bill.NoRekamMedis, bill.NamaPasien, bill.Ranap);
+        await dialog.ShowDialog(owner);
+        if (dialog.Saved) await CariAsync(bill.NoRawat);
+    }
+
+    private async void OnBatalkanReturClick(object? sender, RoutedEventArgs e)
+    {
+        if (_loading || _paying || _current is not { NoRawatIbu: null } bill
+            || AppSession.CurrentUser is not { } user || TopLevel.GetTopLevel(this) is not Window owner) return;
+        var dialog = new BatalkanReturObatWindow(user, bill.NoRawat, bill.Ranap);
+        await dialog.ShowDialog(owner);
+        if (dialog.Saved) await CariAsync(bill.NoRawat);
+    }
 
     private async Task UbahBiayaAsync(JenisPenyesuaian jenis)
     {

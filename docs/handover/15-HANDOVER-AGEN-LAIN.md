@@ -15,7 +15,7 @@ Menulis ulang SIMRS Khanza (Java Swing) menjadi aplikasi C#, .NET 10 dan Avaloni
 | EXE lokal terbaru | `dist/build-0.3.0-alpha.202611290935-win-x64/SIMRS-Gramedika-0.3.0-alpha.202611290935-win-x64-single.exe`, build Windows self-contained lokal 29 November dari working tree (belum commit), 63.864.379 byte, SHA-256 `5D5DD5DC3E99D56905C3F1CFD209025B44499FAB591C9EABDAC746427256BD2F` |
 | Build lama di `dist/` | `202611280738`, belum diminta dihapus. `202611280241` sudah ada di Recycle Bin (dipindah 28 November 07.42, bukan oleh agen) |
 | Release GitHub | Tidak dibuat; pre-release lama tertinggal dari source |
-| Tes | 29 November: fixture 87, alur penunjang 1, skema penuh 39, tanpa database 234 lulus dan 53 dilewati. Retur Jual dan katalog 99 formulir termasuk; tes layar headless lulus. |
+| Tes | 29 November: fixture 87, alur penunjang 1, skema penuh 40, tanpa database 234 lulus dan 54 dilewati. Retur Jual, retur Kasir dan katalog 99 formulir termasuk. |
 | Peta fungsi | 968 dari 2.202 pasangan tabel-aksi tulis (44%), analisis statis dan batas atas |
 | Formulir rekam medis | 99 (21 batch baru belum diuji fixture/UI) |
 
@@ -26,6 +26,8 @@ Pada 28 November, atas pilihan pemilik, ditambahkan **Pembelian Obat & BHP** (`P
 Perubahan lokal berikutnya menambahkan **Retur Dari Pembeli** (`ReturJualView`, `ReturJualRepository`) untuk nota Jual Bebas lunas nonbatch tanpa diskon/biaya tambahan. Layar menyediakan input, daftar, PDF dan pembatalan Admin Utama yang mengurangi stok serta membalik jurnal. Fixture `ReturJualTests` lulus dalam skrip fixture; tes layar headless lulus. Belum diuji klik manual, database RS, atau penggunaan bersamaan dengan Java. Lihat batas dan rincian pada [log sesi 15](15-SESSION-2026-11-28.md#retur-dari-pembeli-farmasi).
 
 Perubahan lokal terbaru menambahkan **21 penilaian awal medis spesialis** ke `FormPenilaianAwalMedis.cs` (815 isian), sehingga katalog menjadi 99 formulir. Aturan pemilik dokter, satu catatan per kunjungan, hak akses dan waktu dikelola mesin `FormKlinis`; 105 entri jendela/aksi ditandai sebagian di tracker. Seluruh fixture dan tes layar headless lulus. Pemeriksaan statis dan tes cocokkan tabel, kolom, pilihan, serta batas teks dengan skema. Lima tabel berbeda dari pilihan Kesadaran Java karena enum DDL lebih sempit; audit mencatat nama tabel dan batasnya. Belum diuji klik manual atau database RS. Rincian ada di [log sesi 16](16-SESSION-2026-11-29.md) dan [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md#penilaian-awal-medis-spesialis-29-november-2026).
+
+Perubahan lokal terbaru juga menambahkan **Retur Obat Ralan** dan **Pembatalan Retur sebelum Billing**. Retur sekarang bisa dimulai untuk kunjungan Ralan/Ranap sebelum nota, dibatasi sisa kumulatif, mengembalikan stok/batch, dan ditandai `Hapus` pada riwayat saat dibatalkan. Pembatalan ditolak sesudah billing atau jika stok sudah terpakai. Retur Ralan adalah tambahan di luar alur Kasir Java, memakai akun retur pembeli dan akun HPP/persediaan Ralan; rekonsiliasi akun perlu dilakukan sebelum pemakaian operasional. Build Debug dan seluruh fixture sintetis lulus (40 tes skema penuh); belum diuji klik manual, database RS, pelunasan penuh/jurnal, atau penggunaan bersama Java. Perubahan lokal ini belum di-commit atau di-push dan tidak menghasilkan EXE. Rincian ada di [log sesi 18](18-SESSION-2026-11-29.md) dan [audit pelayanan inti](../tracker/AUDIT_PELAYANAN_INTI.md#obat-langsung-dan-retur-obat-di-kasir-29-november-2026).
 
 ### Catatan uji EXE `202611281617`
 
@@ -146,7 +148,7 @@ Untuk klik: `button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent))`. Kontrol
 
 ## Pekerjaan berikutnya
 
-Pembelian langsung, retur beli dan retur dari pembeli Farmasi sudah dikerjakan dan lulus tes fixture; belum diuji klik manual atau pada database RS.
+Pembelian langsung, retur beli, retur dari pembeli Farmasi, obat langsung dan retur obat Ranap Kasir sudah dikerjakan dan lulus tes fixture; belum diuji klik manual atau pada database RS.
 
 | Calon | Acuan dan catatan |
 |---|---|
@@ -154,7 +156,7 @@ Pembelian langsung, retur beli dan retur dari pembeli Farmasi sudah dikerjakan d
 | Formulir rekam medis kelompok berikutnya | Penilaian awal medis spesialis sudah lulus fixture dan tes layar headless; berikutnya lain-lain (19), lalu gizi, nyeri ulang, TOLAC dan edukasi. Lihat [log sesi 16](16-SESSION-2026-11-29.md). |
 | Operasi rawat jalan | Operasi baru tersedia untuk rawat inap. |
 | Sisa kelahiran bayi | Buka dari Rawat Inap atau Pasien, cetak daftar, label, templat surat rumah sakit. |
-| Sisa Kasir | Retur obat, obat langsung, batal billing parsial. |
+| Sisa Kasir | Retur bayi rawat gabung, retur setelah nota tersimpan, batal billing parsial; batch dan verifikasi Kasir Farmasi. Retur Ralan yang baru dibuat adalah tambahan di luar Kasir Java, akun perlu direkonsiliasi. |
 | Uji pada salinan database RS | Perlu persetujuan pemilik sistem. Daftar menu yang dipakai harian akan memperjelas prioritas. |
 
 Prioritas lengkap: [PRIORITAS.md](../tracker/PRIORITAS.md) dan [peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md).
