@@ -27,8 +27,9 @@ public sealed record InputOperasi(DateTime Mulai, DateTime Selesai, string Jenis
 public sealed record CatatanOperasi(DateTime Waktu, string Status, string Paket, double BiayaTindakan, double BiayaObat);
 
 /// <summary>Tagihan operasi/VK rawat inap (DlgTagihanOperasi dan DlgCariTagihanOperasi) beserta jurnalnya.</summary>
-public sealed class OperasiService(DatabaseSettings settings, string noRawat, AuthenticatedUser user)
+public sealed class OperasiService(DatabaseSettings settings, string noRawat, AuthenticatedUser user, bool ranap = true)
 {
+    private string StatusRawat => ranap ? "Ranap" : "Ralan";
     public const string Izin = "operasi";
 
     /// <summary>Urutan mengikuti rincian operasi pada billing rawat inap.</summary>
@@ -169,7 +170,8 @@ public sealed class OperasiService(DatabaseSettings settings, string noRawat, Au
         await using var db = await Db.OpenAsync(settings);
         await db.BeginAsync();
         var visit = await KunjunganBelumDitagihAsync(db);
-        if (visit.S("status_lanjut") != "Ranap") throw new InvalidOperationException("Input operasi di sini hanya untuk pasien rawat inap.");
+        if (visit.S("status_lanjut") != StatusRawat)
+            throw new InvalidOperationException("Jenis rawat kunjungan berubah. Buka ulang dari daftar pasien.");
         if (await db.FirstAsync("""
                 SELECT no_rawat FROM operasi WHERE no_rawat=@p0 AND tgl_operasi=@p1
                 UNION ALL SELECT no_rawat FROM beri_obat_operasi WHERE no_rawat=@p0 AND tanggal=@p1 LIMIT 1
@@ -192,7 +194,7 @@ public sealed class OperasiService(DatabaseSettings settings, string noRawat, Au
             var biaya = Paket(row).Biaya;
             if (biaya.Any(b => !double.IsFinite(b) || b < 0)) throw new InvalidOperationException("Komponen tarif tidak valid.");
             var kolom = new List<string> { "no_rawat", "tgl_operasi", "jenis_anasthesi", "kategori", "kode_paket", "status" };
-            var nilai = new List<object?> { noRawat, mulai, jenis, input.Kategori, pilihan.Kode, "Ranap" };
+            var nilai = new List<object?> { noRawat, mulai, jenis, input.Kategori, pilihan.Kode, StatusRawat };
             for (var i = 0; i < Komponen.Count; i++)
             {
                 var k = Komponen[i];
@@ -226,8 +228,8 @@ public sealed class OperasiService(DatabaseSettings settings, string noRawat, Au
                 throw new InvalidOperationException("Laporan operasi untuk waktu itu sudah ada.", ex);
             }
         }
-        await PostingAsync(db, "Ranap", tindakan, jasaDokter, jasaPetugas, bhp, balik: false,
-            $"OPERASI RAWAT INAP {noRawat}, DIPOSTING OLEH {user.KodeLegacy}");
+        await PostingAsync(db, StatusRawat, tindakan, jasaDokter, jasaPetugas, bhp, balik: false,
+            $"OPERASI RAWAT {(ranap ? "INAP" : "JALAN")} {noRawat}, DIPOSTING OLEH {user.KodeLegacy}");
         await db.CommitAsync();
     }
 
@@ -306,7 +308,7 @@ public sealed class OperasiService(DatabaseSettings settings, string noRawat, Au
     private async Task<(string Sql, string Kelas)> SaringPaketAsync(Db db)
     {
         var aturan = await db.FirstAsync("SELECT cara_bayar_operasi,kelas_operasi FROM set_tarif LIMIT 1");
-        var kelas = await db.StrAsync($"""
+        var kelas = !ranap ? "Rawat Jalan" : await db.StrAsync($"""
             SELECT k.kelas FROM kamar_inap i JOIN kamar k ON k.kd_kamar=i.kd_kamar
             WHERE i.no_rawat={RawatGabungService.PemilikKamar("@p0")} AND i.stts_pulang='-'
             ORDER BY i.tgl_masuk DESC,i.jam_masuk DESC LIMIT 1
@@ -326,6 +328,9 @@ public sealed class OperasiService(DatabaseSettings settings, string noRawat, Au
         var visit = await KunjunganAsync(db, true);
         if (visit.S("stts") == "Batal" || await TagihanKunjungan.SudahDitagihAsync(db, noRawat, kunci: true))
             throw new InvalidOperationException("Registrasi batal atau tagihan sudah disimpan. Periksa di Kasir.");
+        if (!ranap && (visit.S("status_lanjut") != StatusRawat ||
+            await db.CountAsync("SELECT COUNT(*) FROM kamar_inap WHERE no_rawat=@p0", noRawat) > 0))
+            throw new InvalidOperationException("Kunjungan sudah masuk rawat inap. Buka Operasi dari Rawat Inap.");
         return visit;
     }
 

@@ -141,5 +141,40 @@ public sealed class OperasiTests
         await Assert.ThrowsAsync<InvalidOperationException>(() => service.HapusAsync(tersisa));
         await Assert.ThrowsAsync<InvalidOperationException>(() => service.SimpanAsync(input with { Mulai = kedua, Selesai = kedua.AddHours(1) }));
         Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM operasi"));
+
+        const string jalan = "OP/000002";
+        await db.ExecAsync("""
+            INSERT INTO reg_periksa(no_rawat,no_rkm_medis,kd_pj,biaya_reg,stts,status_lanjut,status_bayar,tgl_registrasi)
+            VALUES (@p0,'RM','PJ',0,'Belum','Ralan','Belum Bayar',@p1)
+            """, jalan, kemarin);
+        await db.ExecAsync("UPDATE set_nota SET centangobatralan='Yes',tampilkan_ppnobat_ralan='No'");
+        await db.ExecAsync("""
+            INSERT INTO paket_operasi(kode_paket,nm_perawatan,kategori,operator1,alat,kd_pj,status,kelas)
+            VALUES ('PJ1','Paket Jalan','Operasi',100000,30000,'PJ','1','Rawat Jalan')
+            """);
+        await db.ExecAsync("""
+            INSERT INTO set_akun_ralan(Suspen_Piutang_Operasi_Ralan,Operasi_Ralan,Beban_Jasa_Medik_Dokter_Operasi_Ralan,
+                Utang_Jasa_Medik_Dokter_Operasi_Ralan,HPP_Obat_Operasi_Ralan,Persediaan_Obat_Kamar_Operasi_Ralan)
+            VALUES ('SUS','OPR','BBD','UTD','HPP','STK')
+            """);
+        user.Permissions = new HashSet<string>(user.Permissions) { "billing_ralan" };
+        var operasiJalan = new OperasiService(settings, jalan, user, ranap: false);
+        var paketJalan = Assert.Single(await operasiJalan.CariPaketAsync(""));
+        Assert.Equal("PJ1", paketJalan.Kode);
+        var inputJalan = input with { Paket = [paketJalan] };
+        await operasiJalan.SimpanAsync(inputJalan);
+        var catatanJalan = Assert.Single(await operasiJalan.DaftarAsync());
+        Assert.Equal(("Ralan", 130000d, 10000d), (catatanJalan.Status, catatanJalan.BiayaTindakan, catatanJalan.BiayaObat));
+        await operasiJalan.HapusAsync(catatanJalan);
+        Assert.Empty(await operasiJalan.DaftarAsync());
+        await operasiJalan.SimpanAsync(inputJalan);
+        await using var ctxJalan = SimrsGramedikaDbContextFactory.Create(settings);
+        var kasirJalan = new KasirRepository(ctxJalan);
+        var tagihanJalan = Assert.IsType<KasirBillItem>(await kasirJalan.GetBillAsync(jalan));
+        Assert.Null(tagihanJalan.AlasanBelumBisaBayar);
+        Assert.Equal(140000m, tagihanJalan.Total);
+        await kasirJalan.BayarRalanAsync(tagihanJalan, "Tunai Uji", user);
+        Assert.Equal((0L, -300000L, 400000L), (await Saldo("SUS"), await Saldo("OPR"), await Saldo("KAS")));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => operasiJalan.HapusAsync(catatanJalan));
     }
 }

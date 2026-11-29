@@ -156,6 +156,8 @@ public partial class KasirRepository
             throw new InvalidOperationException("Kunjungan ini punya nota rawat jalan dan rawat inap. Batalkan lewat Khanza.");
         var ranap = inap is not null;
         var nota = (inap ?? jalan)!;
+        if (inap is null && NotaRalanParsial(nota.NoNota))
+            throw new InvalidOperationException(NotaParsialDiKhanza);
         if (!BolehBatalkanNota(user, ranap))
             throw new InvalidOperationException($"Akun tidak memiliki hak billing {(ranap ? "rawat inap" : "rawat jalan")}.");
 

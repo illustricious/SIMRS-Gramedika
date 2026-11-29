@@ -268,6 +268,7 @@ public class MenuCScreensTests
             pemberian.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
             Assert.Equal(PatientMenuAction.PemberianObat, openedFor?.Action);
             Assert.False(obat.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "No. Resep")).IsEnabled);
+            Assert.False(obat.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Copy Resep")).IsEnabled);
             // Formulir rekam medis: hanya yang diizinkan aktif, dan permintaannya membawa kunjungan yang diklik.
             var formulir = record.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Formulir Rekam Medis"));
             var kelompok = formulir.Items.OfType<MenuItem>().ToList();
@@ -297,14 +298,22 @@ public class MenuCScreensTests
             Assert.False(menu.IsOpen);
 
             window.RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Dark;
-            AppSession.CurrentUser!.Permissions = new HashSet<string>(AppSession.CurrentUser.Permissions) { "resep_obat" };
+            var izinAwal = AppSession.CurrentUser!.Permissions;
+            AppSession.CurrentUser.Permissions = new HashSet<string>(izinAwal) { "resep_obat", "resep_dokter" };
+            grid.SelectedItem = second;
             grid.RaiseEvent(new ContextRequestedEventArgs { RoutedEvent = InputElement.ContextRequestedEvent });
             Dispatcher.UIThread.RunJobs();
             Assert.True(menu.IsOpen);
             VerifyPopupStyle(menu, Assert.IsType<MenuItem>(menu.Items[0]), "#0D0D0D", "#242424", "#ABC5FF");
             var obatDenganIzin = menu.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Obat"));
             Assert.True(obatDenganIzin.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "No. Resep")).IsEnabled);
+            var salin = obatDenganIzin.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Copy Resep"));
+            Assert.True(salin.IsEnabled);
+            salin.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            Assert.Equal(new PatientMenuRequest(second.NoRawat, second.NoRekamMedis, second.NamaPasien,
+                PatientMenuAction.CopyResep), openedFor);
             menu.Close();
+            AppSession.CurrentUser.Permissions = izinAwal;
 
             var visit = new RawatJalanKunjunganView(openedFor!, AppSession.CurrentUser!);
             window.Content = visit;

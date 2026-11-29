@@ -14,7 +14,7 @@ public enum PatientMenuAction
     DataRekamMedis, RiwayatPerawatan, KamarInap, TindakanDanPemeriksaan, BillingPembayaran, Skrining,
     TindakanRawatJalan, PeriksaLaboratorium, PeriksaRadiologi, PermintaanLab, PermintaanRadiologi,
     ResepDokter, PeriksaLaboratoriumPa, PeriksaLaboratoriumMb, Report, CatatanPasien,
-    JadwalOperasi, PermintaanRanap, PemberianObat, NoResep,
+    JadwalOperasi, PermintaanRanap, PemberianObat, NoResep, CopyResep, OperasiRalan,
 }
 public enum PatientMenuKind { Visit, Registration, Emergency, Patient, Diagnostic, EmergencyTriage }
 
@@ -196,14 +196,16 @@ public static class PatientContextMenu
                         } : Array.Empty<MenuItem>()),
                         ActionItem("Periksa Radiologi", PatientMenuAction.PeriksaRadiologi,
                             registrasiRalan && Can("periksa_radiologi")),
-                        Entry("Operasi")]),
+                        kind == PatientMenuKind.Registration
+                            ? ActionItem("Operasi", PatientMenuAction.OperasiRalan, registrasiRalan && Can(OperasiService.Izin)) : Entry("Operasi")]),
                     Group("Obat",
                         kind == PatientMenuKind.Registration
                             ? ActionItem("Pemberian Obat dari Resep", PatientMenuAction.PemberianObat, registrasiRalan && Can("beri_obat")) : Entry("Pemberian Obat"),
                         kind == PatientMenuKind.Registration
                             ? ActionItem("No. Resep", PatientMenuAction.NoResep, registrasiRalan && Can("resep_obat")) : Entry("No. Resep"),
                         ActionItem("Resep Dokter", PatientMenuAction.ResepDokter, bisaOrder && Can("resep_dokter")),
-                        Entry("Copy Resep")),
+                        kind == PatientMenuKind.Registration
+                            ? ActionItem("Copy Resep", PatientMenuAction.CopyResep, registrasiRalan && Can("resep_dokter")) : Entry("Copy Resep")),
                     Group("Billing/Pembayaran Pasien", Entry("Billing Parsial"),
                         ActionItem("Billing Total", PatientMenuAction.BillingPembayaran, hasVisit &&
                             (patient.IsInpatient ? Can("billing_ranap") : Can("kasir_ralan") || Can("billing_ralan")))),

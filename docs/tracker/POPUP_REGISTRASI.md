@@ -200,7 +200,7 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | Periksa Laborat PA | sebagian | 2624 |
 | Periksa Laborat MB | sebagian | 2640 |
 | Periksa Radiologi | sebagian | 2656 |
-| Tagihan Operasi/VK | kurang | 2672 |
+| Tagihan Operasi/VK | sebagian | 2672 |
 | Data Operasi | kurang | 19770 |
 
 ### Obat
@@ -210,7 +210,7 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | Pemberian Obat/BHP | sebagian | 2700 |
 | Input No.Resep | sebagian | 2716 |
 | Input Resep Dokter | sebagian | 2732 |
-| Copy Resep Dokter | kurang | 2748 |
+| Copy Resep Dokter | sebagian | 2748 |
 
 ### Billing/Pembayaran Pasien
 

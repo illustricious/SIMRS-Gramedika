@@ -1,9 +1,9 @@
-# Audit peta fungsi (27 November 2026)
+# Audit peta fungsi Khanza → Gramedika
 
 Pemetaan seluruh jendela dan tile Khanza terhadap Gramedika. Angka ada di [PETA_FUNGSI.md](PETA_FUNGSI.md) (dibuat otomatis),
 rincian di [peta-fungsi.tsv](peta-fungsi.tsv) per jendela Java dan [peta-tile.tsv](peta-tile.tsv) per tile.
 
-Angka temuan diperbarui sesudah [fitur rawat inap](../handover/12-SESSION-2026-11-27.md#fitur-rawat-inap), rawat gabung, operasi, resep racikan dokter, piutang pasien, lembar observasi, skrining dan penilaian risiko batal nota serta data kelahiran bayi; hasil cek sampel berlaku untuk peta sebelum perubahan itu.
+Peta diregenerasi 29 November 2026 pada workspace yang sudah memuat Copy Resep. Temuan terkini menggunakan peta hasil regenerasi, tracker aksi dan pemeriksaan jalur kode untuk contoh yang memengaruhi prioritas. Hasil cek sampel yang lebih lama tetap dicatat sebagai riwayat metode.
 
 ## Cara kerja
 
@@ -52,17 +52,38 @@ Tiga contoh yang masih terlalu tinggi di peta, karena dinilai per tabel:
 Perkiraan dari sampel kecil: sekitar 1 dari 5 jendela alur inti yang berstatus "ada" dinilai lebih tinggi dari kenyataan.
 Perlakukan angka "tulis ada" sebagai langit-langit.
 
-## Temuan utama
+## Posisi 29 November 2026
 
-1. **Sepertiga lebih aksi tulis Java punya padanan.** 968 dari 2.202 pasangan tabel-aksi (44%), sebelum dikoreksi ke bawah.
-2. **Sebagian besar yang "lengkap" adalah master.** 179 dari 321 jendela "tulis ada" tercakup layar master satu tabel.
-3. **254 tile hanya menampilkan** data yang di Java bisa diisi; 120 di antaranya Menu M (rekam medis).
-4. **Rekam medis adalah kelompok terbesar yang tersisa:** 83 formulir satu tabel isi dan 36 dengan tabel tambahan. "Satu tabel
-   isi" belum berarti muat di mesin formulir; pemilik ganda, bentuk kunci dan tipe kolom harus dicek per formulir.
-5. **Fungsi inti yang dikonfirmasi tidak ada penulisannya:** pengadaan farmasi, retur beli, retur jual
-   dan piutang obat. Data bayi lahir sudah bisa ditulis sejak 28 November.
-6. Pembelian, pemesanan, pengeluaran dan retur Dapur, Non Medis dan Toko hanya tampil; master barangnya yang bisa diedit.
-7. Tiga berkas Data tidak dipakai antarmuka: `DokterRepository`, `PenunjangRepository`, `RawatJalanRepository`.
+| Ukuran | Hasil | Yang diperiksa |
+|---|---:|---|
+| Tile dashboard di luar Menu L | 1.041 dari 1.041 punya layar | Rute UI. Menu L memuat 183 tile bridging yang ditunda. |
+| Aksi tulis di luar bridging | 1.037 dari 2.202 tercakup (47%) | Pasangan tabel dan operasi tambah, ubah, hapus pada tingkat jendela. Sisa 1.165 pasangan. |
+| Jendela Java yang menulis data | 347 dari 743 punya seluruh padanan tulis; 396 belum lengkap | Dari 396 itu, 146 punya sebagian padanan dan 250 belum punya padanan tulis di jendela tersebut. Sebanyak 155 terhubung dari alur inti Java. |
+| Tile dengan pengisian data di Java | 232 baru menampilkan data di Gramedika | Terbanyak M Rekam Medis 99, K 32, P 31, S 13, lalu D/G masing-masing 11. |
+| Audit eksplisit per kontrol | 2.239 dari 2.652 popup dan 9.803 dari 10.673 aksi belum diaudit | Tracker semua kelompok Java, termasuk bridging. Angka menunjukkan pekerjaan verifikasi. Satu fitur bisa punya beberapa kontrol. |
+
+Dari 347 jendela dengan seluruh padanan tulis, 179 tercakup oleh master generik satu tabel. Dari 396 jendela yang belum lengkap, kategori otomatis mendeteksi 62 formulir rekam medis satu tabel isi, 36 formulir dengan tabel tambahan, 58 transaksi stok, 43 transaksi pembayaran/tagihan/jurnal tanpa stok, 39 surat/persetujuan, 16 restore, dan 142 lainnya. Setiap jendela masuk satu kategori. Jumlah per kategori berbeda dari jumlah per folder karena transaksi stok dan jurnal diklasifikasikan lebih dulu.
+
+### Kelompok dengan sisa terbesar
+
+| Kelompok | Sisa jendela tulis menurut folder | Contoh yang perlu dikerjakan |
+|---|---:|---|
+| Rekam medis | 98 | Preoperasi dan anestesi, pemantauan pascaoperasi, gizi/ADIME, assessment lanjutan, rekonsiliasi obat, transfer antar ruang, serta hasil EKG/ECHO dengan lampiran. Katalog saat ini memuat 99 formulir yang bisa diisi. |
+| Keuangan | 48 | Billing parsial dan pembatalannya, koreksi retur kunjungan setelah nota, serta cabang pembayaran lain. Integrasi bank dikerjakan menurut lingkup yang dipilih. |
+| Surat | 39 | Surat yang memakai templat khusus, dokumen persetujuan, serta alur pengisian sampai cetak. Nomor surat, pihak yang menandatangani, QR dan keluaran cetak perlu dicocokkan per surat. |
+| Farmasi dan persediaan medis (`inventory`) | 34 | Pembuatan Piutang Obat & BHP, telaah dan antrean resep, bukti penyerahan, serta cabang Jual Bebas dengan PPN, diskon, racikan, atau biaya tambahan. Pembelian langsung, retur supplier, dan retur pembeli batch sudah tersedia untuk cakupan yang diaudit. |
+| Layanan utama (`simrskhanza`) | 34 | Operasi rawat jalan, gambar Radiologi, serta aksi klinis dan administratif yang dibuka dari Registrasi/IGD. |
+| Toko, IPSRS/nonmedis, Dapur dan Inventaris | 71 gabungan | Pemesanan, pengadaan, pengeluaran, penjualan atau retur sesuai modul. Fokus pada alur transaksi dan rekonsiliasi stok. Banyak master barang sudah bisa diisi. |
+| Restore dan transfusi darah | 16 dan 8 | Pemulihan data terhapus, donor, penyerahan darah dan pergerakan stok UTD. |
+| Permintaan dan konsultasi | 10 | Permintaan/jawaban konsultasi medik, konsultasi perawat, dan pelayanan informasi obat dari awal sampai selesai. |
+
+### Pemeriksaan jalur penting
+
+- **Billing parsial rawat jalan** muncul sebagai `tulis sebagian` karena beberapa tabel juga dipakai modul lain. Klik kanan Registrasi belum punya jalur billing parsial. Pelunasan total, piutang pasien, cicilan, deposit dan pembatalan nota sudah memiliki jalur tersendiri. Audit juga mencatat nota Ralan buatan Gramedika belum dapat dibatalkan di Khanza karena format baris `No.Nota`. [Audit pelayanan inti](AUDIT_PELAYANAN_INTI.md#batal-nota-di-kasir-28-november-2026)
+- **Operasi** muncul sebagai `tulis ada` pada `DlgTagihanOperasi`. Entri tindakan yang tersambung ke `OperasiWindow` ada di Rawat Inap. Rawat Jalan memiliki Jadwal Operasi dari Registrasi. Input tindakan, obat operasi dan billing operasi Ralan masih terbuka. [Audit rawat jalan](AUDIT_RAWAT_JALAN.md) · [Audit rawat inap](AUDIT_RAWAT_INAP.md)
+- **Piutang Obat & BHP** punya layar daftar. Peta masih menemukan `piutang|tambah` dan `detailpiutang|tambah` belum tercakup. Piutang pasien di Kasir sudah tersedia dan memakai alur tersendiri. [Audit pelayanan inti](AUDIT_PELAYANAN_INTI.md)
+- **Farmasi dan Radiologi** sudah punya alur kerja utama. Cabang yang tersisa mencakup antrean/foto bukti penyerahan resep serta gambar hasil Radiologi. **Copy Resep** dari Registrasi sudah membuat draf untuk pasien yang sama di workspace dan lulus fixture. [Audit Registrasi](AUDIT_REGISTRASI.md) · [Audit pelayanan inti](AUDIT_PELAYANAN_INTI.md)
+- **Laporan dan cetak** perlu audit keluaran tersendiri. Peta menandai 790 jendela non-bridging yang memanggil cetak Jasper. Jumlah ini adalah inventaris jendela dengan cetakan Java. Bandingkan isi, angka, format surat dan keluaran printer untuk laporan prioritas. Peta juga mencatat 148 jendela di folder grafik dengan fokus baca/visualisasi. [Peta fungsi](PETA_FUNGSI.md)
 
 ## Yang tidak dicakup
 
@@ -73,8 +94,7 @@ berguna untuk menentukan prioritas.
 
 ## Saran urutan kerja
 
-1. Daftar menu yang dipakai sehari-hari dari rumah sakit, lalu saring [peta-fungsi.tsv](peta-fungsi.tsv) dengannya.
-2. Uji alur inti pada salinan database RS (perlu persetujuan pemilik sistem).
-3. Celah alur uang dan pasien: batal nota, retur dan penjualan di kasir.
-4. Formulir rekam medis per kelompok lewat mesin formulir.
-5. Transaksi stok non-farmasi.
+1. **Pilot alur harian.** Catat menu yang dipakai per unit, lalu uji Registrasi → layanan → penunjang/Farmasi → Kasir dalam skenario tunai, piutang, koreksi dan batal. Rekonsiliasi nota, jurnal, stok/batch, dan hak akses. Fixture sintetis menjadi baseline. Salinan database RS dan uji dua klien memerlukan persetujuan pemilik sistem.
+2. **Celah transaksi yang menghambat pilot.** Dahulukan Operasi Rawat Jalan atau Billing Parsial menurut pemakaian. Naikkan Piutang Obat & BHP bila Farmasi menjual secara kredit. Audit pembatalan lintas klien sebelum memakai dua aplikasi bergantian.
+3. **Naikkan cakupan dalam batch.** Mulai dari formulir satu tabel yang cocok dengan `FormKlinis`. Pilih kelompok perioperatif, gizi, atau penilaian lanjutan sesuai kebutuhan unit. Kerjakan konsultasi, transfer dan dokumen berlampiran sebagai alur terpisah dengan pemeriksaan tabel anak dan hak akses.
+4. **Lengkapi keluaran dan unit pendukung.** Ambil daftar surat/laporan yang dicetak rutin, lalu uji isi dan printer. Lanjutkan pengadaan, pengeluaran dan retur nonmedis/Toko/Dapur per unit.

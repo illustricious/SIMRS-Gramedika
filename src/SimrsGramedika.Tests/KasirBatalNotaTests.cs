@@ -226,6 +226,13 @@ public sealed class KasirBatalNotaTests
         await kasir.BatalkanNotaAsync(await Rencana(inap), petugas);
         Assert.Equal(("Belum Bayar", "Sudah Bayar"), (await Status(inap), await Status(bayi)));
 
+        await db.ExecAsync("INSERT INTO nota_jalan VALUES (@p0,'2026/01/01/PS0001',@p1,'10:00:00')", belum, kemarin);
+        await db.ExecAsync("UPDATE reg_periksa SET status_bayar='Sudah Bayar' WHERE no_rawat=@p0", belum);
+        var parsial = await Muat(belum);
+        Assert.Equal("Billing Parsial", parsial.StatusBayar);
+        Assert.False(parsial.RincianTersimpan);
+        Assert.Contains("billing parsial", await Ditolak(belum));
+
         Assert.Equal(0, await db.CountAsync(
             "SELECT COUNT(*) FROM (SELECT no_jurnal FROM detailjurnal GROUP BY no_jurnal HAVING SUM(debet)<>SUM(kredit)) x"));
     }

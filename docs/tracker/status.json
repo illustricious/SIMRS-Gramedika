@@ -872,8 +872,8 @@
     "bukti": "Klik kanan Registrasi membuka PeriksaRadiologiFormView berisi kunjungan terpilih dengan hak periksa_radiologi. Hanya pasien rawat jalan. Klik menu dan simpan dari aplikasi dengan database belum diuji."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnTindakan|MnOperasi": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Tindakan & Pemeriksaan di Registrasi."
+    "status": "sebagian",
+    "bukti": "Registrasi membuka OperasiWindow untuk kunjungan rawat jalan dengan hak operasi. OperasiService mencatat tindakan, obat kamar operasi, laporan dan jurnal Ralan; Kasir memasukkannya pada billing total dan merekonsiliasi akun suspen."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnTindakan|MnDataOperasi": {
     "status": "kurang",
@@ -892,8 +892,8 @@
     "bukti": "Klik kanan Registrasi membuka OrderRalanView (JenisOrderRalan.Resep) dengan hak resep_dokter. Resep racikan belum tersedia. Klik menu dan simpan dari aplikasi dengan database belum diuji."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnObat|MnCopyResep": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Obat di Registrasi."
+    "status": "sebagian",
+    "bukti": "Copy Resep membuka pemilih riwayat resep pasien yang sama dan mengisi draf resep rawat jalan (obat biasa dan racikan). Dokter dapat meninjau dan mengubah sebelum mengirim sebagai resep baru. OrderRanapTests memeriksa lingkup pasien, racikan dan simpan draf sebagai resep baru."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnPilihBilling|MnBillingParsial": {
     "status": "kurang",

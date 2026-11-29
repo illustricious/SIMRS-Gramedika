@@ -3,6 +3,7 @@ using Avalonia;
 using Avalonia.Controls;
 using SimrsGramedika.Config;
 using SimrsGramedika.Core.Auth;
+using SimrsGramedika.UI.Controls;
 using SimrsGramedika.UI.Modules.Shared;
 using SimrsGramedika.Data;
 using SimrsGramedika.Data.Sql;
@@ -44,7 +45,8 @@ internal sealed class OrderRalanView : UserControl
             _ => JenisOrderRalan.LabPk
         } : _jenis, _ranap);
 
-    public OrderRalanView(string noRawat, string noRm, AuthenticatedUser user, JenisOrderRalan jenis, bool ranap = false)
+    public OrderRalanView(string noRawat, string noRm, AuthenticatedUser user, JenisOrderRalan jenis, bool ranap = false,
+        bool salinResep = false)
     {
         _ranap = ranap;
         _noRawat = noRawat;
@@ -81,6 +83,7 @@ internal sealed class OrderRalanView : UserControl
             actions.Children.Insert(2, Ui.Btn("Racikan baru", async (_, _) => await JalankanAsync(() => IsiRacikanAsync(null))));
             actions.Children.Insert(3, Ui.Btn("Ubah racikan", async (_, _) => await JalankanAsync(() => IsiRacikanAsync(
                 Ui.Selected<RacikanOrder>(_draf) ?? throw new ArgumentException("Pilih racikan pada draf.")))));
+            if (salinResep) actions.Children.Insert(4, Ui.Btn("Pilih resep asal", async (_, _) => await JalankanAsync(SalinResepAsync)));
         }
         _layout = new Grid { Margin = new Thickness(10), RowSpacing = 6, RowDefinitions = new("Auto,Auto,Auto,*,Auto,*,Auto,*,Auto") };
         var judulRiwayat = Ui.Bar(Ui.Section("Riwayat kunjungan"),
@@ -90,7 +93,27 @@ internal sealed class OrderRalanView : UserControl
             toolbar, input, _hasil, actions, _draf, judulRiwayat, _riwayat, _status];
         for (var i = 0; i < controls.Length; i++) { Grid.SetRow(controls[i], i); _layout.Children.Add(controls[i]); }
         Content = _layout;
-        Loaded += async (_, _) => await JalankanAsync(MuatAsync);
+        Loaded += async (_, _) => await JalankanAsync(async () =>
+        {
+            await MuatAsync();
+            if (salinResep) await SalinResepAsync();
+        });
+    }
+
+    private async Task SalinResepAsync()
+    {
+        if (TopLevel.GetTopLevel(this) is not Window owner) return;
+        var sumber = await SearchPickerDialog.ShowAsync<Row>(owner, "Pilih resep asal dari riwayat pasien", Service.CariResepAsalAsync,
+            row => $"{row.S("tgl_peresepan")} · {row.S("no_resep")} · {row.S("no_rawat")} · {row.S("dokter")}");
+        if (sumber is null) return;
+        if ((_diubah is not null || _baris.Count + _racikan.Count > 0) &&
+            !await Dialogs.ConfirmAsync(this, "Ganti draf resep", "Ganti isi draf dengan resep yang dipilih?")) return;
+        var draf = await Service.SalinResepAsync(sumber.S("no_resep"));
+        SelesaiUbah();
+        _baris.AddRange(draf.Baris);
+        _racikan.AddRange(draf.Racikan);
+        IsiDraf();
+        Ui.Ok(_status, $"Resep {draf.Nomor} disalin ke draf. Periksa obat, jumlah, dan aturan pakai sebelum mengirim.");
     }
 
     private async Task MuatAsync()

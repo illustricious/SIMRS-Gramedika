@@ -48,15 +48,18 @@ internal sealed class OperasiWindow : Window
     private bool _busy;
 
     public OperasiWindow(RawatInapListItem visit, AuthenticatedUser user)
+        : this(visit.NoRawat, visit.NoRekamMedis, visit.NamaPasien, user, true, visit.KodeKamar) { }
+
+    public OperasiWindow(string noRawat, string noRm, string nama, AuthenticatedUser user, bool ranap, string? kamar = null)
     {
-        _service = new(DatabaseSettings.Load(), visit.NoRawat, user);
+        _service = new(DatabaseSettings.Load(), noRawat, user, ranap);
         Title = "Operasi / VK";
         Width = 960;
         Height = 740;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         _paket.SelectionMode = DataGridSelectionMode.Extended;
 
-        var identitas = Ui.Hint($"{visit.NamaPasien} · No. RM {visit.NoRekamMedis} · No. Rawat {visit.NoRawat} · Kamar {visit.KodeKamar}");
+        var identitas = Ui.Hint($"{nama} · No. RM {noRm} · No. Rawat {noRawat}" + (ranap ? $" · Kamar {kamar}" : " · Rawat Jalan"));
         var waktu = Ui.Bar(new TextBlock { Text = "Mulai" }, _tglMulai, _jamMulai, new TextBlock { Text = "Selesai" }, _tglSelesai, _jamSelesai,
             _anestesi, _kategori);
 

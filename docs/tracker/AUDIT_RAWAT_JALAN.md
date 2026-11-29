@@ -155,3 +155,9 @@ Bagian ini menggantikan uraian deretan tombol pada bagian sebelumnya. Registrasi
 - Ditolak bila kunjungan sudah punya billing atau masuk rawat inap, resep sudah divalidasi, sampel sudah diambil, hasil sudah dicatat, ada item yang sudah dibayar, atau pengguna bukan dokter pengirim maupun Admin Utama.
 - Lebih ketat daripada daftar permintaan Khanza: di Java, Admin Utama bisa menghapus order yang sudah diproses, dan penghapusan permintaan tidak memeriksa pengirim.
 - `AlurPenunjangRalanTests` menguji radiologi dan mikrobiologi pada skema tanpa relasi. Resep, PK, PA, order yang ditahan bridging, dan klik di aplikasi belum diuji.
+
+## Operasi Rawat Jalan dan nota Billing Parsial Khanza
+
+- **Registrasi → Tindakan & Pemeriksaan → Operasi** memakai layar operasi bersama dan hak `operasi`. Paket mengikuti kelas Rawat Jalan dan penjamin sesuai `set_tarif`. Simpan mencatat tindakan, obat/BHP kamar operasi, laporan dan jurnal. Hapus sebelum billing membalik jurnal operasi. Obat/BHP operasi mengikuti tabel `beri_obat_operasi` dan akun persediaan operasi.
+- Billing total memasukkan tindakan dan BHP. BHP operasi ikut akun operasi dan berada di luar dasar PPN obat reguler. Bila pengaturan Khanza melepas centang BHP, pelunasan dengan BHP diarahkan ke Khanza. Saat pelunasan, suspen dipakai sejauh saldo yang sudah diposting agar pendapatan tidak dicatat dua kali. Ini perlu rekonsiliasi akun pada lingkungan RS sebelum operasional.
+- Java `DlgBilingParsialRalan` memilih baris per layanan, menyimpan nota dengan akhiran `/PSnnnn`, mengakumulasi pembayaran per akun dan Sadewa, serta mengubah status bayar pada baris tindakan atau permintaan. Pembatalannya mengembalikan status baris dan mengurangi penerimaan sebelumnya. Kasir Gramedika mengenali nomor PS sebagai billing parsial agar tidak tercetak atau dibatalkan lewat jalur pelunasan total. Pembuatan, pembayaran tahap berikutnya, dan pembatalan parsial masih terbuka.

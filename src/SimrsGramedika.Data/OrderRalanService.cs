@@ -249,6 +249,48 @@ public sealed class OrderRalanService(DatabaseSettings settings, string noRawat,
         return draf;
     }
 
+    public async Task<IReadOnlyList<Row>> CariResepAsalAsync(string cari)
+    {
+        PastikanIzinSalin();
+        await using var db = await Db.OpenAsync(settings);
+        return await db.QueryAsync("""
+            SELECT h.no_resep,h.no_rawat,h.tgl_peresepan,COALESCE(d.nm_dokter,h.kd_dokter) dokter
+            FROM resep_obat h JOIN reg_periksa asal ON asal.no_rawat=h.no_rawat
+            JOIN reg_periksa tujuan ON tujuan.no_rawat=@p0 AND tujuan.no_rkm_medis=asal.no_rkm_medis
+            LEFT JOIN dokter d ON d.kd_dokter=h.kd_dokter
+            WHERE tujuan.no_rkm_medis=@p1 AND h.no_rawat<>tujuan.no_rawat AND h.tgl_peresepan>'0000-00-00'
+              AND (EXISTS(SELECT 1 FROM resep_dokter x WHERE x.no_resep=h.no_resep)
+                OR EXISTS(SELECT 1 FROM resep_dokter_racikan x WHERE x.no_resep=h.no_resep))
+              AND CONCAT_WS(' ',h.no_resep,h.no_rawat,h.tgl_peresepan,d.nm_dokter) LIKE @p2
+            ORDER BY h.tgl_peresepan DESC,h.jam_peresepan DESC,h.no_resep DESC LIMIT 100
+            """, noRawat, noRm, $"%{cari.Trim()}%");
+    }
+
+    public async Task<DrafOrderRalan> SalinResepAsync(string nomor)
+    {
+        PastikanIzinSalin();
+        await using var db = await Db.OpenAsync(settings);
+        await db.BeginAsync();
+        await KunciKunjunganAsync(db);
+        var sumber = await db.FirstAsync("""
+            SELECT h.kd_dokter FROM resep_obat h JOIN reg_periksa asal ON asal.no_rawat=h.no_rawat
+            WHERE h.no_resep=@p0 AND asal.no_rkm_medis=@p1 AND h.no_rawat<>@p2
+              AND h.tgl_peresepan>'0000-00-00' FOR UPDATE
+            """, nomor, noRm, noRawat) ?? throw new InvalidOperationException("Resep asal tidak ditemukan pada riwayat pasien ini.");
+        var obat = await BacaObatResepAsync(db, nomor, periksaGanda: true);
+        var racikan = await BacaRacikanAsync(db, nomor, untukUbah: true);
+        if (obat.Count + racikan.Count == 0)
+            throw new InvalidOperationException("Resep asal tidak memiliki obat atau racikan.");
+        await db.CommitAsync();
+        return new(nomor, sumber.S("kd_dokter"), "", "", null, obat) { Racikan = racikan };
+    }
+
+    private void PastikanIzinSalin()
+    {
+        PastikanIzin();
+        if (!Resep || ranap) throw new InvalidOperationException("Copy Resep dari Registrasi tersedia untuk rawat jalan.");
+    }
+
     /// <summary>Mengganti isi order yang belum diproses. Nomor, waktu dan dokter pengirim tetap.</summary>
     public async Task UbahAsync(DrafOrderRalan awal, IReadOnlyList<BarisOrderRalan> baris, string diagnosa, string informasi,
         BahanPaRalan? bahan = null, IReadOnlyList<RacikanOrder>? racikan = null)
@@ -319,15 +361,8 @@ public sealed class OrderRalanService(DatabaseSettings settings, string noRawat,
                 FROM resep_obat WHERE no_resep=@p0 AND no_rawat=@p1 AND status=@p2 AND tgl_peresepan>'0000-00-00' FOR UPDATE
                 """, nomor, noRawat, Status) ?? throw new InvalidOperationException("Resep tidak ditemukan pada kunjungan ini.");
             if (h.D("proses") != 0) throw new InvalidOperationException("Resep sudah divalidasi Farmasi dan tidak bisa diubah atau dibatalkan.");
-            var obat = await db.QueryAsync("""
-                SELECT d.kode_brng,d.jml,d.aturan_pakai,m.nama_brng FROM resep_dokter d
-                LEFT JOIN databarang m ON m.kode_brng=d.kode_brng WHERE d.no_resep=@p0
-                ORDER BY d.kode_brng,d.jml,d.aturan_pakai FOR UPDATE
-                """, nomor);
-            if (untukUbah && obat.Select(r => r.S("kode_brng")).Distinct(StringComparer.OrdinalIgnoreCase).Count() != obat.Count)
-                throw new InvalidOperationException("Resep memuat obat ganda. Ubah lewat Khanza.");
-            draf = new(nomor, h.S("kd_dokter"), "", "", null, obat.Select(r =>
-                new BarisOrderRalan(r.S("kode_brng"), r.S("nama_brng"), (decimal)r.D("jml"), r.S("aturan_pakai"))).ToList())
+            var obat = await BacaObatResepAsync(db, nomor, periksaGanda: untukUbah);
+            draf = new(nomor, h.S("kd_dokter"), "", "", null, obat)
             {
                 Racikan = await BacaRacikanAsync(db, nomor, untukUbah),
             };
@@ -370,6 +405,18 @@ public sealed class OrderRalanService(DatabaseSettings settings, string noRawat,
         if (!user.IsAdminUtama && !user.UserId.Equals(draf.Dokter, StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("Order hanya dapat diubah atau dibatalkan oleh dokter pengirimnya atau Admin Utama.");
         return draf;
+    }
+
+    private static async Task<List<BarisOrderRalan>> BacaObatResepAsync(Db db, string nomor, bool periksaGanda)
+    {
+        var obat = await db.QueryAsync("""
+            SELECT d.kode_brng,d.jml,d.aturan_pakai,m.nama_brng FROM resep_dokter d
+            LEFT JOIN databarang m ON m.kode_brng=d.kode_brng WHERE d.no_resep=@p0
+            ORDER BY d.kode_brng,d.jml,d.aturan_pakai FOR UPDATE
+            """, nomor);
+        if (periksaGanda && obat.Select(r => r.S("kode_brng")).Distinct(StringComparer.OrdinalIgnoreCase).Count() != obat.Count)
+            throw new InvalidOperationException("Resep memuat kode obat ganda. Periksa resep asal di Khanza.");
+        return obat.Select(r => new BarisOrderRalan(r.S("kode_brng"), r.S("nama_brng"), (decimal)r.D("jml"), r.S("aturan_pakai"))).ToList();
     }
 
     private static async Task<List<RacikanOrder>> BacaRacikanAsync(Db db, string nomor, bool untukUbah)

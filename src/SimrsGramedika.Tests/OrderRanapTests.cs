@@ -129,5 +129,35 @@ public sealed class OrderRanapTests
         foreach (var (rawat, rm) in new[] { (ibu, "RM1"), (bayi, "RM2") })
             await Assert.ThrowsAsync<InvalidOperationException>(() => Ranap(rawat, rm, JenisOrderRalan.Resep).SimpanAsync([obat], "", ""));
         await Assert.ThrowsAsync<InvalidOperationException>(() => resep.BatalkanAsync(noResep));
+
+        const string asalRalan = "RJ/000002";
+        await db.ExecAsync("""
+            INSERT INTO reg_periksa(no_rawat,no_rkm_medis,kd_dokter,kd_poli,kd_pj,status_lanjut,stts,status_bayar,tgl_registrasi)
+            VALUES (@p0,'RM3','DR','POL','PJ','Ralan','Sudah','Belum Bayar',CURRENT_DATE)
+            """, asalRalan);
+        await db.ExecAsync("INSERT INTO metode_racik(kd_racik,nm_racik) VALUES ('MX','Racikan Uji')");
+        var racik = new RacikanOrder("Racikan Uji", "MX", "Racikan Uji", 4, "2x1", "Catatan uji",
+            [new BahanRacikan("OB", "Obat Uji", 7, 2, 3, "Uji")]);
+        var sumber = new OrderRalanService(settings, asalRalan, "RM3", dokter, JenisOrderRalan.Resep);
+        var noAsal = await sumber.SimpanAsync([obat], "", "", racikan: [racik]);
+        await db.ExecAsync("UPDATE resep_obat SET tgl_perawatan=CURRENT_DATE WHERE no_resep=@p0", noAsal);
+        var tujuan = new OrderRalanService(settings, jalan, "RM3", dokter, JenisOrderRalan.Resep);
+        Assert.Equal(noAsal, Assert.Single(await tujuan.CariResepAsalAsync("")).S("no_resep"));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => tujuan.SalinResepAsync(noResep));
+        var salinan = await tujuan.SalinResepAsync(noAsal);
+        Assert.Equal(obat, Assert.Single(salinan.Baris));
+        var bahanSalin = Assert.Single(Assert.Single(salinan.Racikan).Bahan);
+        Assert.Equal(("OB", 7m, 2m, 3m, "Uji"), (bahanSalin.Kode, bahanSalin.Jumlah, bahanSalin.P1, bahanSalin.P2, bahanSalin.Kandungan));
+        Assert.Empty(await tujuan.RiwayatAsync());
+        await db.ExecAsync("UPDATE databarang SET status='0' WHERE kode_brng='OB'");
+        await Assert.ThrowsAsync<InvalidOperationException>(() => tujuan.SimpanAsync(salinan.Baris, "", "", racikan: salinan.Racikan));
+        Assert.Empty(await tujuan.RiwayatAsync());
+        await db.ExecAsync("UPDATE databarang SET status='1' WHERE kode_brng='OB'");
+        var nomorSalin = await tujuan.SimpanAsync([obat with { Jumlah = 1 }], "", "", racikan: salinan.Racikan);
+        Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM resep_obat WHERE no_rawat=@p0 AND no_resep=@p1 AND tgl_perawatan='0000-00-00'", jalan, nomorSalin));
+        Assert.Equal(1, await db.CountAsync("SELECT jml FROM resep_dokter WHERE no_resep=@p0", nomorSalin));
+        Assert.Equal(2, await db.CountAsync("SELECT jml FROM resep_dokter WHERE no_resep=@p0", noAsal));
+        Assert.Equal(7, await db.CountAsync("SELECT jml FROM resep_dokter_racikan_detail WHERE no_resep=@p0", nomorSalin));
+        Assert.DoesNotContain(await tujuan.CariResepAsalAsync(""), row => row.S("no_resep") == nomorSalin);
     }
 }

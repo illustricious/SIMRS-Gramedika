@@ -1326,6 +1326,12 @@ public partial class MainWindow : Window
 
         switch (request.Action)
         {
+            case PatientMenuAction.OperasiRalan when _user is { } operatorUser && operatorUser.HasPermission(SimrsGramedika.Data.OperasiService.Izin) &&
+                !request.Ranap && !string.IsNullOrWhiteSpace(request.NoRawat):
+                await new Modules.RawatInap.OperasiWindow(request.NoRawat, request.NoRekamMedis, request.NamaPasien,
+                    operatorUser, ranap: false).ShowDialog(this);
+                return;
+
             case PatientMenuAction.JadwalOperasi when _user?.HasPermission("booking_operasi") == true &&
                 !request.Ranap && !string.IsNullOrWhiteSpace(request.NoRawat):
             case PatientMenuAction.PermintaanRanap when _user?.HasPermission("permintaan_ranap") == true &&
@@ -1457,6 +1463,11 @@ public partial class MainWindow : Window
                 !string.IsNullOrWhiteSpace(request.NoRawat):
                 await ShowRegistrationOrderAsync(request, resepUser, SimrsGramedika.Data.JenisOrderRalan.Resep, "Input Resep Dokter");
                 return;
+
+            case PatientMenuAction.CopyResep when _user is { } salinUser && salinUser.HasPermission("resep_dokter") &&
+                !request.Ranap && !string.IsNullOrWhiteSpace(request.NoRawat):
+                await ShowRegistrationOrderAsync(request, salinUser, SimrsGramedika.Data.JenisOrderRalan.Resep, "Copy Resep", salinResep: true);
+                return;
         }
     }
 
@@ -1469,7 +1480,7 @@ public partial class MainWindow : Window
     }
 
     private Task ShowRegistrationOrderAsync(PatientMenuRequest request, AuthenticatedUser user,
-        SimrsGramedika.Data.JenisOrderRalan jenis, string title)
+        SimrsGramedika.Data.JenisOrderRalan jenis, string title, bool salinResep = false)
     {
         var header = new TextBlock
         {
@@ -1495,7 +1506,7 @@ public partial class MainWindow : Window
                 VerticalContentAlignment = Avalonia.Layout.VerticalAlignment.Stretch,
                 Content = new DockPanel
                 {
-                    Children = { header, new Modules.RawatJalan.OrderRalanView(request.NoRawat, request.NoRekamMedis, user, jenis, request.Ranap) },
+                    Children = { header, new Modules.RawatJalan.OrderRalanView(request.NoRawat, request.NoRekamMedis, user, jenis, request.Ranap, salinResep) },
                 },
             },
         };
