@@ -3,7 +3,6 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Avalonia.Styling;
 using Avalonia.Threading;
 using SimrsGramedika.Core.Auth;
 using SimrsGramedika.UI.Modules.Shared;
@@ -39,8 +38,7 @@ public partial class MainWindow : Window
         Closed += (_, _) => _clockTimer.Stop();
         UpdateClock();
 
-        this.FindControl<ToggleButton>("ThemeToggle")!.Content =
-            Application.Current?.RequestedThemeVariant == ThemeVariant.Dark ? "Mode Terang" : "Mode Gelap";
+        ThemePicker.Content = $"Tema: {Appearance.Name(Application.Current?.RequestedThemeVariant)}";
 
         if (user is not null)
         {
@@ -63,17 +61,13 @@ public partial class MainWindow : Window
         }
     }
 
-    private void OnThemeToggleClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    private void OnThemeClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        if (Application.Current is null) return;
+        if (Application.Current is not { } app || sender is not MenuItem { Tag: string name }) return;
 
-        var goingDark = Application.Current.RequestedThemeVariant != ThemeVariant.Dark;
-        Application.Current.RequestedThemeVariant = goingDark ? ThemeVariant.Dark : ThemeVariant.Light;
-
-        if (sender is ToggleButton toggle)
-        {
-            toggle.Content = goingDark ? "Mode Terang" : "Mode Gelap";
-        }
+        app.RequestedThemeVariant = Appearance.Variant(name);
+        ThemePicker.Content = $"Tema: {name}";
+        Appearance.Save(name);
     }
 
     private void OnMenuShortcutClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)

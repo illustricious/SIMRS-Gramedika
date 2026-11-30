@@ -1,10 +1,11 @@
 <#
-  Builds SIMRS Gramedika packages into dist\ (self-contained: target machines need no .NET):
+  Builds SIMRS Gramedika packages into dist\:
     win   : SIMRS-Gramedika-Setup-<ver>-win-<arch>.exe (Inno Setup) and SIMRS-Gramedika-<ver>-win-<arch>.msi (WiX v5)
     linux : simrs-gramedika_<ver>_<amd64|arm64>.deb and simrs-gramedika-<ver>-linux-<arch>.tar.gz
   for each architecture in -Arch (x64, arm64).
 
-  .rpm, AppImage and macOS .dmg need Linux/macOS tools and are built by .github/workflows/release.yml.
+  GitHub Actions builds the release subset. Use -WindowsFrameworkDependent to bundle the
+  Windows app as one executable with the .NET runtime installed separately.
 
   Needs: .NET SDK 10; for win also Inno Setup 6 (winget install JRSoftware.InnoSetup). WiX comes from NuGet.
   Usage: powershell -ExecutionPolicy Bypass -File installer\build-installers.ps1 [-Version 1.0.0] [-Only all|win|linux] [-Arch x64,arm64]
@@ -17,9 +18,13 @@ param(
     [ValidateSet("all", "win", "linux")][string]$Only = "all",
     [ValidateSet("x64", "arm64")][string[]]$Arch = @("x64", "arm64"),
     [switch]$WindowsSetupOnly,
+    [switch]$WindowsFrameworkDependent,
+    [switch]$LinuxDebOnly,
     [string]$InnoSetupCompiler = ""
 )
 $ErrorActionPreference = "Stop"
+if ($LinuxDebOnly -and $Only -eq "win") { throw "-LinuxDebOnly memerlukan paket Linux." }
+if ($WindowsFrameworkDependent -and $Only -eq "linux") { throw "-WindowsFrameworkDependent memerlukan paket Windows." }
 if ($WindowsSetupOnly -and $Only -ne "win") { throw "-WindowsSetupOnly memerlukan -Only win." }
 $root = Split-Path -Parent $PSScriptRoot
 $proj = Join-Path $root "src/SimrsGramedika.UI/SimrsGramedika.UI.csproj"
@@ -53,7 +58,13 @@ function Publish($rid) {
         Remove-Item -LiteralPath $target -Recurse -Force
     }
     Write-Host "== dotnet publish $rid ($Version)" -ForegroundColor Cyan
-    & $dotnet publish $proj -c Release -r $rid --self-contained true -o $out `
+    $selfContained = "true"
+    $bundleArgs = @()
+    if ($WindowsFrameworkDependent -and $rid.StartsWith("win-")) {
+        $selfContained = "false"
+        $bundleArgs = @("-p:PublishSingleFile=true", "-p:IncludeNativeLibrariesForSelfExtract=true")
+    }
+    & $dotnet publish $proj -c Release -r $rid --self-contained $selfContained -o $out @bundleArgs `
         -p:Version=$Version -p:DebugType=none -p:DebugSymbols=false -m:1 -nr:false -nologo -v q | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "publish $rid gagal" }
     return $out
@@ -91,9 +102,11 @@ if ($Only -in "all", "linux") {
     foreach ($a in $Arch) {
         $linux = Publish "linux-$a"
         $debArch = if ($a -eq "arm64") { "arm64" } else { "amd64" }
-        Write-Host "== .deb + .tar.gz ($a)" -ForegroundColor Cyan
+        Write-Host "== .deb ($a)" -ForegroundColor Cyan
         & $dotnet $builder $linux (Join-Path $PSScriptRoot "linux") (Join-Path $dist "simrs-gramedika_${Version}_$debArch.deb") $Version $debArch
         if ($LASTEXITCODE -ne 0) { throw ".deb $a gagal" }
+        if ($LinuxDebOnly) { continue }
+        Write-Host "== .tar.gz ($a)" -ForegroundColor Cyan
         & $dotnet $builder $linux (Join-Path $PSScriptRoot "linux") (Join-Path $dist "simrs-gramedika-$Version-linux-$a.tar.gz") $Version $debArch
         if ($LASTEXITCODE -ne 0) { throw ".tar.gz $a gagal" }
     }

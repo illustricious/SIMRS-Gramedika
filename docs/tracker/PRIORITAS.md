@@ -1,6 +1,6 @@
 # Prioritas pekerjaan dan progress
 
-Diperbarui 29 November 2026. Angka cakupan layar dan audit terkini tersedia di [ringkasan otomatis](RINGKASAN.md); celah fungsi di seluruh source Java ada di [audit peta fungsi](AUDIT_PETA_FUNGSI.md); posisi dan progres sesi terakhir di [log sesi 18](../handover/18-SESSION-2026-11-29.md).
+Diperbarui 30 November 2026. Angka cakupan layar dan audit terkini tersedia di [ringkasan otomatis](RINGKASAN.md); celah fungsi di seluruh source Java ada di [audit peta fungsi](AUDIT_PETA_FUNGSI.md); posisi dan progres sesi terakhir di [log sesi 39](../handover/39-SESSION-2026-11-30.md).
 
 Laboratorium dan Radiologi memakai palet serta header Registrasi. Panel filter dan tombol aksi juga dirapikan pada layar layanan yang disentuh, termasuk IGD, Farmasi, Rawat Jalan dan Rawat Inap. Uji visual interaktif setelah login masih terbuka.
 

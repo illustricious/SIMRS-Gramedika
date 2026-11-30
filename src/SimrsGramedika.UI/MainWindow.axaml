@@ -31,16 +31,25 @@
                     <Button Classes="shortcut" Content="Informasi" Click="OnTopShortcutClick" />
                     <Button Classes="shortcut" Content="Anjungan &amp; Antrian" Click="OnTopShortcutClick" />
                     <Button Classes="shortcut" Content="Tentang Program" Click="OnTopShortcutClick" />
-                    <Border Width="1" Background="#627B9F" Margin="6,9" />
-                    <ToggleButton Name="ThemeToggle" Classes="shortcut" Content="Mode Gelap"
-                                  Click="OnThemeToggleClick" HorizontalAlignment="Right" />
+                    <Border Width="1" Background="{DynamicResource ShortcutDividerBrush}" Margin="6,9" />
+                    <Button Name="ThemePicker" Classes="shortcut" Content="Tema: Biru"
+                            AutomationProperties.Name="Pilih tema">
+                        <Button.Flyout>
+                            <MenuFlyout>
+                                <MenuItem Header="Biru" Tag="Biru" Click="OnThemeClick" />
+                                <MenuItem Header="Hijau" Tag="Hijau" Click="OnThemeClick" />
+                                <MenuItem Header="Pink" Tag="Pink" Click="OnThemeClick" />
+                                <MenuItem Header="Gelap" Tag="Gelap" Click="OnThemeClick" />
+                            </MenuFlyout>
+                        </Button.Flyout>
+                    </Button>
                 </WrapPanel>
                 <controls:WindowButtons Grid.Column="2" />
             </Grid>
         </Border>
 
         <!-- Row 1: feature shortcuts (direct access, mirrors legacy second toolbar row) -->
-        <Border Grid.Row="1" Background="{DynamicResource ThemePanelBrush}"
+        <Border Grid.Row="1" Background="{DynamicResource ShortcutBarBrush}"
                 BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="0,0,0,1">
             <WrapPanel Name="FeatureShortcuts" Orientation="Horizontal" Margin="12,6" ItemSpacing="3">
                 <Button Name="MenuShortcut" Classes="shortcut2" Tag="Menu Utama" AutomationProperties.Name="Menu Utama" Click="OnMenuShortcutClick">
@@ -165,21 +174,18 @@
     </Grid>
 
     <Window.Styles>
-        <!-- Button and ToggleButton don't share a common styled base in Avalonia's
-             selector grammar, so the "shortcut" look is declared once per type. -->
-        <Style Selector="Button.shortcut, ToggleButton.shortcut">
+        <Style Selector="Button.shortcut">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="Foreground" Value="White" />
             <Setter Property="Padding" Value="9,4" />
-            <!-- Button dan ToggleButton berbeda tinggi dan perataan bawaan; samakan supaya teksnya segaris. -->
             <Setter Property="MinHeight" Value="32" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
             <Setter Property="FontSize" Value="12" />
             <Setter Property="CornerRadius" Value="5" />
         </Style>
-        <Style Selector="Button.shortcut:pointerover /template/ ContentPresenter, ToggleButton.shortcut:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#31588A" />
+        <Style Selector="Button.shortcut:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ShortcutHoverBrush}" />
         </Style>
         <Style Selector="Button.shortcut2">
             <Setter Property="Background" Value="Transparent" />

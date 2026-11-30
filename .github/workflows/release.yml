@@ -22,7 +22,7 @@ env:
 
 jobs:
   windows:
-    name: Windows (exe + msi, x64 + arm64)
+    name: Windows (Setup EXE, x64)
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,29 +30,30 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - name: Resolve version
-        shell: bash
+        shell: pwsh
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
         run: |
-          v="${{ inputs.version }}"
-          if [ "${{ github.ref_type }}" = "tag" ]; then v="${GITHUB_REF_NAME#v}"; fi
-          if [ -z "$v" ]; then v=$(grep -oPm1 '(?<=<Version>)[^<]+' src/SimrsGramedika.UI/SimrsGramedika.UI.csproj); fi
-          case "$v" in *-*) [ "${{ github.ref_type }}" = "tag" ] || v="$v.$(date -u +%Y%m%d%H%M)";; esac
-          echo "VERSION=$v" >> "$GITHUB_ENV"
-          echo "FILEVERSION=0.1.$(date -u +%y%j)" >> "$GITHUB_ENV"
+          $v = $env:REQUESTED_VERSION
+          if ($env:GITHUB_REF_TYPE -eq 'tag') { $v = $env:GITHUB_REF_NAME.Substring(1) }
+          if (!$v) {
+            $v = ([xml](Get-Content src/SimrsGramedika.UI/SimrsGramedika.UI.csproj)).Project.PropertyGroup.Version
+          }
+          "VERSION=$v" >> $env:GITHUB_ENV
       - name: Inno Setup
         shell: pwsh
         run: if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
       - name: Build
         shell: pwsh
-        run: ./installer/build-installers.ps1 -Only win -Version $env:VERSION -FileVersion $env:FILEVERSION
+        run: ./installer/build-installers.ps1 -Only win -Arch x64 -WindowsSetupOnly -WindowsFrameworkDependent -Version $env:VERSION
       - uses: actions/upload-artifact@v4
         with:
           name: windows
-          path: |
-            dist/*.exe
-            dist/*.msi
+          path: dist/SIMRS-Gramedika-Setup-*-win-x64.exe
+          if-no-files-found: error
 
   linux:
-    name: Linux (deb, rpm, tar.gz, AppImage, x64 + arm64)
+    name: Linux (.deb, amd64)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -60,79 +61,24 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - name: Resolve version
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
         run: |
-          v="${{ inputs.version }}"
+          v="$REQUESTED_VERSION"
           if [ "${{ github.ref_type }}" = "tag" ]; then v="${GITHUB_REF_NAME#v}"; fi
           if [ -z "$v" ]; then v=$(grep -oPm1 '(?<=<Version>)[^<]+' src/SimrsGramedika.UI/SimrsGramedika.UI.csproj); fi
-          case "$v" in *-*) [ "${{ github.ref_type }}" = "tag" ] || v="$v.$(date -u +%Y%m%d%H%M)";; esac
           echo "VERSION=$v" >> "$GITHUB_ENV"
-          echo "FILEVERSION=0.1.$(date -u +%y%j)" >> "$GITHUB_ENV"
-      - name: Publish + .deb + .tar.gz
+      - name: Build .deb
         shell: pwsh
-        run: ./installer/build-installers.ps1 -Only linux -Version $env:VERSION
-      - name: Install nfpm and appimagetool
-        run: |
-          echo 'deb [trusted=yes] https://repo.goreleaser.com/apt/ /' | sudo tee /etc/apt/sources.list.d/goreleaser.list
-          sudo apt-get update -qq && sudo apt-get install -y -qq nfpm desktop-file-utils
-          curl -fsSL -o appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
-          chmod +x appimagetool
-      - name: .rpm
-        run: |
-          printf '#!/bin/sh\n# SIMRS Gramedika launcher\nexec /opt/simrs-gramedika/SimrsGramedika.UI "$@"\n' > launcher.sh
-          chmod +x launcher.sh
-          for a in x64 arm64; do
-            [ "$a" = x64 ] && na=amd64 || na=arm64
-            cat > nfpm.yaml <<EOF
-          name: simrs-gramedika
-          arch: $na
-          platform: linux
-          version: $VERSION
-          release: 1
-          maintainer: RSU Gramedika <it@localhost>
-          homepage: https://github.com/${{ github.repository }}
-          description: SIMRS Gramedika, a reimplementation of the SIMRS Khanza hospital information system (Avalonia/.NET).
-          contents:
-            - src: ./publish/linux-$a/
-              dst: /opt/simrs-gramedika
-              type: tree
-            - src: ./launcher.sh
-              dst: /usr/bin/simrs-gramedika
-              file_info: { mode: 0755 }
-            - src: ./installer/linux/simrs-gramedika.desktop
-              dst: /usr/share/applications/simrs-gramedika.desktop
-            - src: ./installer/linux/simrs-gramedika.png
-              dst: /usr/share/icons/hicolor/256x256/apps/simrs-gramedika.png
-          overrides:
-            rpm:
-              recommends: [fontconfig, libicu]
-          EOF
-            nfpm package --packager rpm --config nfpm.yaml --target dist/
-          done
-      - name: AppImage
-        env:
-          APPIMAGE_EXTRACT_AND_RUN: "1"
-        run: |
-          for a in x64 arm64; do
-            [ "$a" = x64 ] && A=x86_64 || A=aarch64
-            D="AppDir-$a"; rm -rf "$D"; mkdir -p "$D/usr/lib/simrs-gramedika"
-            cp -a "publish/linux-$a/." "$D/usr/lib/simrs-gramedika/"
-            cp installer/linux/simrs-gramedika.desktop installer/linux/simrs-gramedika.png "$D/"
-            printf '#!/bin/sh\nHERE="$(dirname "$(readlink -f "$0")")"\nexec "$HERE/usr/lib/simrs-gramedika/SimrsGramedika.UI" "$@"\n' > "$D/AppRun"
-            chmod +x "$D/AppRun"
-            curl -fsSL -o "runtime-$A" "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-$A"
-            ARCH=$A ./appimagetool --no-appstream --runtime-file "runtime-$A" "$D" "dist/SIMRS-Gramedika-$VERSION-linux-$a.AppImage"
-          done
+        run: ./installer/build-installers.ps1 -Only linux -Arch x64 -LinuxDebOnly -Version $env:VERSION
       - uses: actions/upload-artifact@v4
         with:
           name: linux
-          path: |
-            dist/*.deb
-            dist/*.rpm
-            dist/*.tar.gz
-            dist/*.AppImage
+          path: dist/*_amd64.deb
+          if-no-files-found: error
 
   macos:
-    name: macOS (dmg, Apple Silicon + Intel, unsigned)
+    name: macOS (.dmg, Apple Silicon + Intel, ad hoc)
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -140,13 +86,14 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - name: Resolve version
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
         run: |
-          v="${{ inputs.version }}"
+          v="$REQUESTED_VERSION"
           if [ "${{ github.ref_type }}" = "tag" ]; then v="${GITHUB_REF_NAME#v}"; fi
           if [ -z "$v" ]; then v=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/SimrsGramedika.UI/SimrsGramedika.UI.csproj | head -1); fi
-          case "$v" in *-*) [ "${{ github.ref_type }}" = "tag" ] || v="$v.$(date -u +%Y%m%d%H%M)";; esac
           echo "VERSION=$v" >> "$GITHUB_ENV"
-          echo "FILEVERSION=0.1.$(date -u +%y%j)" >> "$GITHUB_ENV"
+          echo "FILEVERSION=${v%%-*}" >> "$GITHUB_ENV"
       - name: Icon
         run: |
           mkdir -p AppIcon.iconset
@@ -178,7 +125,7 @@ jobs:
             <key>CFBundleShortVersionString</key><string>$FILEVERSION</string>
             <key>CFBundleVersion</key><string>$FILEVERSION</string>
             <key>CFBundleGetInfoString</key><string>SIMRS Gramedika $VERSION</string>
-            <key>LSMinimumSystemVersion</key><string>12.0</string>
+            <key>LSMinimumSystemVersion</key><string>15.0</string>
             <key>NSHighResolutionCapable</key><true/>
           </dict></plist>
           EOF
@@ -191,6 +138,7 @@ jobs:
         with:
           name: macos
           path: dist/*.dmg
+          if-no-files-found: error
 
   release:
     name: GitHub Release
@@ -207,6 +155,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           pre=""; case "$GITHUB_REF_NAME" in *-*) pre="--prerelease";; esac
-          gh release create "$GITHUB_REF_NAME" dist/* --repo "${{ github.repository }}" $pre \
-            --title "SIMRS Gramedika ${GITHUB_REF_NAME#v}" \
-            --notes "Early alpha build: not every SIMRS Khanza menu is implemented yet (see the README status table). Installers for Windows (exe/msi), Linux (deb/rpm/AppImage/tar.gz) and macOS (dmg), x64 and ARM64. The macOS build is not notarized: right-click the app and choose Open the first time."
+          (cd dist && sha256sum -- *.exe *.deb *.dmg > SHA256SUMS.txt)
+          cat > release-notes.md <<'EOF'
+          - Windows x64: Setup EXE. Install the [.NET 10 Runtime for Windows x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0#runtime-10.0) separately.
+          - Linux amd64: Debian package (.deb), with .NET included.
+          - macOS: separate Intel (x64) and Apple Silicon (arm64) disk images, with .NET included. These apps are ad-hoc signed and are not notarized.
+
+          This alpha includes Green and Pink themes, simplified database connection settings, and outpatient partial billing with payment and reversal history. Apply [the partial billing migration](https://github.com/illustricious/SIMRS-Gramedika/blob/master/docs/migrations/20261130_billing_parsial.sql) before using partial billing.
+          See the README for feature coverage and limitations.
+          EOF
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" $pre \
+            --verify-tag --title "SIMRS Gramedika ${GITHUB_REF_NAME#v}" --notes-file release-notes.md

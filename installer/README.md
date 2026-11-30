@@ -1,46 +1,30 @@
 # Installers
 
-All packages are self-contained: target machines do not need .NET installed.
+| GitHub Actions package | Architecture | .NET 10 |
+| --- | --- | --- |
+| Windows Setup EXE (Inno Setup) | x64 | [Install Windows x64 Runtime separately](https://dotnet.microsoft.com/en-us/download/dotnet/10.0#runtime-10.0) |
+| Debian/Ubuntu .deb | amd64 | Included |
+| macOS .dmg | Intel x64 and Apple Silicon arm64, one image each | Included |
 
-| Platform | Architectures | Formats | Built by |
-|----------|---------------|---------|----------|
-| Windows 10/11, Server 2016+ | x64, ARM64 | `.exe` (Inno Setup), `.msi` (WiX v5) | `build-installers.ps1` or CI |
-| Debian / Ubuntu / Mint | x64, ARM64 | `.deb` | `build-installers.ps1` or CI |
-| Any Linux | x64, ARM64 | `.tar.gz` (portable) | `build-installers.ps1` or CI |
-| RHEL / Rocky / Alma / Fedora / openSUSE | x64, ARM64 | `.rpm` (nfpm) | CI |
-| Any Linux | x64, ARM64 | `.AppImage` | CI |
-| macOS 12+ | Apple Silicon, Intel | `.dmg` (not notarized) | CI |
+## GitHub Actions
 
-Windows 7/8.1 are not supported (.NET 10 requires Windows 10 or later).
-
-## Local build (Windows)
-
-Requirements: .NET SDK 10 and Inno Setup 6 (`winget install JRSoftware.InnoSetup`). WiX is restored from NuGet.
-
-```powershell
-powershell -ExecutionPolicy Bypass -File installer\build-installers.ps1                 # everything, x64 + arm64
-powershell -ExecutionPolicy Bypass -File installer\build-installers.ps1 -Only win -Arch x64
-powershell -ExecutionPolicy Bypass -File installer\build-installers.ps1 -Only win -Arch x64 -WindowsSetupOnly -FileVersion 0.2.0
-```
-
-Output goes to `dist\` (git-ignored).
-
-## CI build (all platforms)
-
-`.github/workflows/release.yml` builds every format on GitHub-hosted Windows, Linux and macOS runners:
-
-- **Actions → Build installers → Run workflow**: packages are attached to the run as artifacts.
-- **Push a tag** such as `v1.1.0`: the packages are also published as a GitHub Release.
+Use **Actions → Build installers → Run workflow** with a version such as `0.4.0-rc.1` to produce test artifacts. A matching tag such as `v0.4.0-alpha.202611301500` also publishes the packages and SHA-256 checksums as a GitHub Release.
 
 ## Installing
 
-- **Windows**: run the `.exe`, or deploy the `.msi` silently: `msiexec /i SIMRS-Gramedika-<ver>-win-x64.msi /qn`.
-- **Debian/Ubuntu**: `sudo apt install ./simrs-gramedika_<ver>_amd64.deb`
-- **Fedora/RHEL**: `sudo dnf install ./simrs-gramedika-<ver>-1.x86_64.rpm`
-- **AppImage**: `chmod +x SIMRS-Gramedika-*.AppImage && ./SIMRS-Gramedika-*.AppImage`
-- **Portable**: extract the `.tar.gz` and run `./simrs-gramedika/simrs-gramedika`
-- **macOS**: open the `.dmg`, drag the app to Applications, then right-click it and choose **Open** the first time
-  (the build is ad-hoc signed, not notarized). If macOS still refuses: `xattr -cr "/Applications/SIMRS Gramedika.app"`.
+- **Windows**. Install the .NET 10 Runtime for Windows x64, then run the Setup EXE. Setup installs SIMRS Gramedika as a single framework-dependent application EXE.
+- **Debian/Ubuntu**. Run `sudo apt install ./simrs-gramedika_<ver>_amd64.deb`.
+- **macOS**. Choose the DMG for your processor and drag the app into Applications. The CI build is ad-hoc signed and has no Apple notarization.
 
-The database connection is configured on first start and stored per user
-(`%APPDATA%\SimrsGramedika` on Windows, `~/.config/SimrsGramedika` on Linux and macOS). The app reads an existing profile from the former `SimrsKhanza` directory and writes it to the new directory on the next save. Uninstalling keeps both directories.
+Connection profiles and appearance preferences are stored per user under the SIMRS Gramedika configuration directory. Uninstalling keeps these settings.
+
+## Local packaging
+
+Use .NET SDK 10 and Inno Setup 6 for Windows. The script also supports the legacy local MSI and Linux tar.gz build options.
+
+```powershell
+./installer/build-installers.ps1 -Only win -Arch x64 -WindowsSetupOnly -WindowsFrameworkDependent -Version 0.4.0-rc.1
+./installer/build-installers.ps1 -Only linux -Arch x64 -LinuxDebOnly -Version 0.4.0-rc.1
+```
+
+Output goes to `dist/`.

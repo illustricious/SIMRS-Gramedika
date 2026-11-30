@@ -9,10 +9,10 @@
         ExtendClientAreaToDecorationsHint="True"
         Icon="avares://SimrsGramedika.UI/Assets/app.ico"
         RequestedThemeVariant="Light"
-        Background="#F1F5FB">
+        Background="{DynamicResource LoginBackgroundBrush}">
 
     <Grid ColumnDefinitions="57*,43*">
-        <Border Name="PhotoPanel" Background="#152B54" ClipToBounds="True">
+        <Border Name="PhotoPanel" Background="{DynamicResource NavMenuTextBrush}" ClipToBounds="True">
             <Image Source="avares://SimrsGramedika.UI/Assets/login-gramedika.png" Stretch="UniformToFill"
                    AutomationProperties.Name="Foto gedung RS Gramedika 10" />
         </Border>
@@ -46,7 +46,7 @@
 
                         <Button Name="LoginButton" Classes="masuk" Content="Masuk" Margin="0,20,0,0" Click="OnLoginClick" />
 
-                        <Border Height="1" Background="#E2E8F0" Margin="0,22,0,14" />
+                        <Border Height="1" Background="{DynamicResource PopupDividerBrush}" Margin="0,22,0,14" />
 
                         <TextBlock Classes="label" Text="Server / Database" />
                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
@@ -76,7 +76,7 @@
     <Window.Styles>
         <Style Selector="Border.card">
             <Setter Property="Background" Value="White" />
-            <Setter Property="BorderBrush" Value="#DDE5F0" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LoginBorderBrush}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="16" />
             <Setter Property="Padding" Value="34,30" />
@@ -102,15 +102,15 @@
             <Setter Property="CornerRadius" Value="8" />
             <Setter Property="FontSize" Value="14" />
             <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Background" Value="#1E3A8A" />
+            <Setter Property="Background" Value="{DynamicResource ThemeStrongBrush}" />
             <Setter Property="Foreground" Value="White" />
         </Style>
         <Style Selector="Button.masuk:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#2A4BA8" />
+            <Setter Property="Background" Value="{DynamicResource LoginButtonHoverBrush}" />
             <Setter Property="Foreground" Value="White" />
         </Style>
         <Style Selector="Button.masuk:pressed /template/ ContentPresenter">
-            <Setter Property="Background" Value="#152B54" />
+            <Setter Property="Background" Value="{DynamicResource NavMenuTextBrush}" />
             <Setter Property="Foreground" Value="White" />
         </Style>
     </Window.Styles>

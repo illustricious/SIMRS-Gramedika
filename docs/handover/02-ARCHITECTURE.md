@@ -72,7 +72,7 @@ Pengaturan profil koneksi **Izinkan tanggal mundur** (`DatabaseSettings.TanggalM
 
 `Ui` (pembangun kontrol: `Bar`, `Grid`, `Btn`, `Text`, `Number`, `Money`), `PageView` (rangka halaman, `RunAsync`, `StatusText`), `LookupBox` (pencarian kode/nama), `PeriodPicker`, `DataGridHeaderFit` (header kolom tidak terpotong), `PatientContextMenu` (klik kanan baris pasien, dipakai Registrasi/IGD/Ranap/Ralan/Pasien/Lab/Radiologi), `DashboardIcons`, `MenuTileBuilder`.
 
-Tema kompak global di `App.axaml` (Segoe UI 11, header tabel biru). Jendela utama `BorderOnly` dengan tombol caption buatan.
+Tema kompak global di `App.axaml` (Segoe UI 11). Menu **Tema** di bilah atas mengganti Biru, Hijau, Pink, atau Gelap langsung. Pilihan disimpan di `appearance.theme` dalam folder pengaturan lokal. Sebagai penyesuaian dari contoh Khanza, tema Hijau dan Pink memakai gradasi warna muda untuk seluruh baris pintasan dan warna tua untuk header tabel sesuai tata letak Gramedika. Jendela utama `BorderOnly` dengan tombol caption buatan.
 
 ## Kasir dan obat pulang
 

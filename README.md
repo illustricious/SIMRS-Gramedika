@@ -155,7 +155,7 @@ The working list is in [PRIORITAS.md](docs/tracker/PRIORITAS.md) (Indonesian).
 | Database | MySQL / MariaDB through MySqlConnector; Pomelo Entity Framework Core for earlier clinical screens, direct SQL for most newer features |
 | Printing | QuestPDF, QRCoder |
 | Tests | xUnit, Avalonia.Headless with Skia |
-| Packaging | Inno Setup, WiX, nfpm, AppImage, dmg ([installer notes](installer/README.md)) |
+| Packaging | Inno Setup, Debian package, macOS DMG ([installer notes](installer/README.md)) |
 | Tracker tooling | Node.js 22 |
 
 ### Architecture

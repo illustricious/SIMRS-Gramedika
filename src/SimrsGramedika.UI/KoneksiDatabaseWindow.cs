@@ -18,7 +18,7 @@ namespace SimrsGramedika.UI;
 public sealed class KoneksiDatabaseWindow : Window
 {
     private readonly List<DatabaseSettings> _items;
-    private readonly ListBox _list = new() { MinHeight = 200 };
+    private readonly ComboBox _profiles = new() { HorizontalAlignment = HorizontalAlignment.Stretch };
     private readonly TextBox _name = Ui.Text("mis. Server Utama", 40);
     private readonly TextBox _host = Ui.Text("alamat IP / nama server", 100);
     private readonly TextBox _port = Ui.Text("3306", 5);
@@ -45,10 +45,10 @@ public sealed class KoneksiDatabaseWindow : Window
     public KoneksiDatabaseWindow(bool firstRun = false)
     {
         Title = "Koneksi Database — SIMRS Gramedika";
-        Width = 820;
-        Height = 560;
-        MinWidth = 640;
-        MinHeight = 480;
+        Width = 640;
+        Height = 505;
+        MinWidth = 540;
+        MinHeight = 420;
         WindowStartupLocation = firstRun ? WindowStartupLocation.CenterScreen : WindowStartupLocation.CenterOwner;
         try { Icon = new WindowIcon(AssetLoader.Open(new Uri("avares://SimrsGramedika.UI/Assets/app.png"))); }
         catch { /* icon is cosmetic */ }
@@ -58,38 +58,45 @@ public sealed class KoneksiDatabaseWindow : Window
         _items = saved.Items.ToList();
         if (_items.Count == 0) _items.Add(DatabaseSettings.FromEnvironment().With(name: "Server Utama"));
 
-        _test = Ui.Btn("🔌 Tes Koneksi", async (_, _) => await TestAsync());
-        _ambil = Ui.Btn("📋 Ambil daftar", async (_, _) => await AmbilDaftarAsync());
-        _save = Ui.Btn("💾 Simpan & Gunakan", async (_, _) => await SaveAsync());
+        _test = Ui.Btn("Tes Koneksi", async (_, _) => await TestAsync());
+        _ambil = Ui.Btn("Pilih Database", async (_, _) => await AmbilDaftarAsync());
+        _save = Ui.Btn("Simpan & Gunakan", async (_, _) => await SaveAsync());
         _save.Classes.Add("accent");
         var batal = Ui.Btn(firstRun ? "Keluar" : "Batal", (_, _) => Close());
 
-        _list.SelectionChanged += (_, _) =>
+        _profiles.SelectionChanged += (_, _) =>
         {
-            if (_loading || _list.SelectedIndex < 0 || _list.SelectedIndex == _index) return;
+            var selected = _profiles.SelectedIndex;
+            if (_loading || selected < 0 || selected == _index) return;
             if (!Commit(out var err))
             {
                 Ui.Err(_status, err);
                 Reselect(_index);
                 return;
             }
-            Load(_list.SelectedIndex);
+            Load(selected);
         };
         _dbList.SelectionChanged += (_, _) => { if (_dbList.SelectedItem is string s) _db.Text = s; };
         _port.TextChanged += (_, _) => { if (_port.Text is { } t && t.Any(c => !char.IsDigit(c))) _port.Text = new string(t.Where(char.IsDigit).ToArray()); };
 
-        var baru = Ui.Btn("+ Baru", (_, _) => Tambah(DatabaseSettings.FromEnvironment().With(name: UniqueName("Server Baru"))));
-        var dup = Ui.Btn("⧉ Duplikat", (_, _) => { if (Commit(out _)) Tambah(_items[_index].With(name: UniqueName(_items[_index].Name + " (salin)"))); });
-        var hapus = Ui.Btn("🗑 Hapus", (_, _) => Hapus());
+        var baru = Ui.Btn("Tambah", (_, _) => Tambah(DatabaseSettings.FromEnvironment().With(name: UniqueName("Server Baru"))));
+        var dup = Ui.Btn("Duplikat", (_, _) => { if (Commit(out _)) Tambah(_items[_index].With(name: UniqueName(_items[_index].Name + " (salin)"))); });
+        var hapus = Ui.Btn("Hapus", (_, _) => Hapus());
 
-        var left = new DockPanel { Margin = new Thickness(0, 0, 12, 0) };
-        var leftTitle = new TextBlock { Text = "Profil Server", FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 0, 0, 6) };
-        DockPanel.SetDock(leftTitle, Dock.Top);
-        var leftBar = new WrapPanel { Children = { baru, dup, hapus }, Margin = new Thickness(0, 6, 0, 0) };
-        DockPanel.SetDock(leftBar, Dock.Bottom);
-        left.Children.Add(leftTitle);
-        left.Children.Add(leftBar);
-        left.Children.Add(Ui.Box(_list));
+        var profileActions = new Expander
+        {
+            Header = "Kelola profil",
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+            Content = new StackPanel
+            {
+                Spacing = 6,
+                Children =
+                {
+                    Ui.Form(("Nama profil", _name)),
+                    new WrapPanel { Children = { baru, dup, hapus } },
+                },
+            },
+        };
 
         _db.HorizontalAlignment = HorizontalAlignment.Stretch;
         var dbRow = new DockPanel();
@@ -116,32 +123,42 @@ public sealed class KoneksiDatabaseWindow : Window
         _urut.HorizontalAlignment = _base.HorizontalAlignment = HorizontalAlignment.Left;
         _urut.MinWidth = _base.MinWidth = 160;
 
-        var right = new StackPanel
+        var advanced = new Expander
         {
-            Spacing = 4,
+            Header = "Pengaturan lanjutan",
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+            Content = new StackPanel
+            {
+                Spacing = 6,
+                Children =
+                {
+                    new TextBlock { Text = "Farmasi", FontWeight = FontWeight.SemiBold },
+                    _batch,
+                    _bulat,
+                    Ui.Form(("Kolom HPP farmasi", _hpp)),
+                    new TextBlock { Text = "Registrasi", FontWeight = FontWeight.SemiBold },
+                    _mundur,
+                    Ui.Form(("Urutan no. antrean", _urut), ("Dasar no. antrean", _base)),
+                    _kuota,
+                    Ui.Form(("Alamat web Khanza", _web)),
+                    Ui.Hint("Samakan pengaturan ini dengan SIMRS Khanza yang dipakai di server."),
+                },
+            },
+        };
+        var form = new StackPanel
+        {
+            Spacing = 6,
             Children =
             {
                 Ui.Form(
-                    ("Nama Profil", _name),
+                    ("Profil server", _profiles),
                     ("Host / IP Server", _host),
                     ("Port", _port),
-                    ("User", _user),
+                    ("User database", _user),
                     ("Password", passRow),
                     ("Database", dbRow)),
-                Ui.Hint("Sama seperti isian setting/database.xml di SIMRS Khanza lama. Klik 'Ambil daftar' setelah mengisi host, port, user dan password untuk memilih database dari server."),
-                new TextBlock { Text = "Farmasi", FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 12, 0, 0) },
-                _batch,
-                _mundur,
-                _bulat,
-                Ui.Form(("Kolom HPP farmasi", _hpp)),
-                Ui.Hint("Samakan dengan AKTIFKANBATCHOBAT dan HPPFARMASI di Khanza lama supaya pemotongan stok & HPP sama."),
-                new TextBlock { Text = "Registrasi", FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 12, 0, 0) },
-                Ui.Form(("Urutan no. antrean", _urut), ("Dasar no. antrean", _base)),
-                _kuota,
-                Ui.Hint("Samakan dengan URUTNOREG, BASENOREG, dan JADWALDOKTERDIREGISTRASI di Khanza lama supaya nomor antrean tidak bentrok."),
-                new TextBlock { Text = "Aplikasi Web Khanza", FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 12, 0, 0) },
-                Ui.Form(("Alamat web", _web)),
-                Ui.Hint("Folder webapps Khanza (HOSTHYBRIDWEB + HYBRIDWEB), dipakai menu Kepegawaian & Gaji. Kosong = http://<host>/webapps."),
+                profileActions,
+                advanced,
             },
         };
 
@@ -152,8 +169,8 @@ public sealed class KoneksiDatabaseWindow : Window
             {
                 Ui.Title("Koneksi Database"),
                 Ui.Hint(firstRun
-                    ? "Selamat datang di SIMRS Gramedika. Isi dulu koneksi ke database SIMRS Khanza (MySQL/MariaDB), lalu klik Tes Koneksi dan Simpan."
-                    : "Pilih atau ubah server database yang dipakai. Profil disimpan di komputer ini untuk user Windows/Linux yang sedang login."),
+                    ? "Isi koneksi ke server SIMRS Khanza, lalu klik Simpan & Gunakan."
+                    : "Pilih profil atau ubah koneksi ke server SIMRS Khanza."),
             },
         };
         header.Children[0].Margin = new Thickness(0, 0, 0, 4);
@@ -161,11 +178,7 @@ public sealed class KoneksiDatabaseWindow : Window
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Children = { _test, _save, batal } };
         _status.Margin = new Thickness(0, 8);
 
-        var body = new Avalonia.Controls.Grid { ColumnDefinitions = new ColumnDefinitions("220,*") };
-        var scroll = new ScrollViewer { Content = right, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled };
-        Avalonia.Controls.Grid.SetColumn(scroll, 1);
-        body.Children.Add(left);
-        body.Children.Add(scroll);
+        var scroll = new ScrollViewer { Content = form, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled };
 
         var root = new DockPanel { Margin = new Thickness(16) };
         DockPanel.SetDock(header, Dock.Top);
@@ -174,8 +187,8 @@ public sealed class KoneksiDatabaseWindow : Window
         root.Children.Add(header);
         root.Children.Add(buttons);
         root.Children.Add(_status);
-        root.Children.Add(body);
-        Content = root;
+        root.Children.Add(scroll);
+        Content = new ContentControl { Classes = { "biruTegas" }, Content = root };
 
         RefreshList();
         var active = _items.FindIndex(i => i.Name == saved.Active);
@@ -185,14 +198,14 @@ public sealed class KoneksiDatabaseWindow : Window
     private void RefreshList()
     {
         _loading = true;
-        _list.ItemsSource = _items.Select(i => $"{i.Name}\n{i.Summary}").ToList();
+        _profiles.ItemsSource = _items.Select(i => i.Name).ToList();
         _loading = false;
     }
 
     private void Reselect(int i)
     {
         _loading = true;
-        _list.SelectedIndex = i;
+        _profiles.SelectedIndex = i;
         _loading = false;
     }
 

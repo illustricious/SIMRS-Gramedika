@@ -1,6 +1,7 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="SimrsGramedika.UI.App"
+             xmlns:local="using:SimrsGramedika.UI"
              RequestedThemeVariant="Light">
              <!-- Light by default (matches the legacy app's white-background look);
                   toggled to Dark at runtime from MainWindow's theme switch. -->
@@ -12,6 +13,21 @@
             <Thickness x:Key="MenuFlyoutPresenterThemePadding">3</Thickness>
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="BoardOnPrimaryMutedBrush">#C7D2FE</SolidColorBrush>
+                    <SolidColorBrush x:Key="BoardBannerTextBrush">#172554</SolidColorBrush>
+                    <SolidColorBrush x:Key="ShortcutBarBrush">#FFFFFF</SolidColorBrush>
+                    <SolidColorBrush x:Key="ShortcutHoverBrush">#31588A</SolidColorBrush>
+                    <SolidColorBrush x:Key="ShortcutDividerBrush">#627B9F</SolidColorBrush>
+                    <SolidColorBrush x:Key="NavMenuTextBrush">#152B54</SolidColorBrush>
+                    <SolidColorBrush x:Key="NavMenuHoverBrush">#DCE6F5</SolidColorBrush>
+                    <SolidColorBrush x:Key="PopupBorderBrush">#B8C7DD</SolidColorBrush>
+                    <SolidColorBrush x:Key="PopupDividerBrush">#E0E7F0</SolidColorBrush>
+                    <SolidColorBrush x:Key="PopupHoverBrush">#EAF2FF</SolidColorBrush>
+                    <SolidColorBrush x:Key="PopupActiveBrush">#1769E0</SolidColorBrush>
+                    <SolidColorBrush x:Key="LoginBackgroundBrush">#F1F5FB</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeStrongBrush">#1E3A8A</SolidColorBrush>
+                    <SolidColorBrush x:Key="LoginButtonHoverBrush">#2A4BA8</SolidColorBrush>
+                    <SolidColorBrush x:Key="LoginBorderBrush">#DDE5F0</SolidColorBrush>
                     <SolidColorBrush x:Key="TegasPageBrush">#EAF1FC</SolidColorBrush>
                     <SolidColorBrush x:Key="TegasHeadingBrush">#DEE9FA</SolidColorBrush>
                     <SolidColorBrush x:Key="TegasHeadingEdgeBrush">#031C6D</SolidColorBrush>
@@ -44,6 +60,21 @@
                     <StaticResource x:Key="MenuFlyoutSubItemChevronDisabled" ResourceKey="ThemeTextSecondaryBrush" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="BoardOnPrimaryMutedBrush">#C7D2FE</SolidColorBrush>
+                    <SolidColorBrush x:Key="BoardBannerTextBrush">#172554</SolidColorBrush>
+                    <SolidColorBrush x:Key="ShortcutBarBrush">#0D0D0D</SolidColorBrush>
+                    <SolidColorBrush x:Key="ShortcutHoverBrush">#31588A</SolidColorBrush>
+                    <SolidColorBrush x:Key="ShortcutDividerBrush">#627B9F</SolidColorBrush>
+                    <SolidColorBrush x:Key="NavMenuTextBrush">#152B54</SolidColorBrush>
+                    <SolidColorBrush x:Key="NavMenuHoverBrush">#DCE6F5</SolidColorBrush>
+                    <SolidColorBrush x:Key="PopupBorderBrush">#B8C7DD</SolidColorBrush>
+                    <SolidColorBrush x:Key="PopupDividerBrush">#E0E7F0</SolidColorBrush>
+                    <SolidColorBrush x:Key="PopupHoverBrush">#EAF2FF</SolidColorBrush>
+                    <SolidColorBrush x:Key="PopupActiveBrush">#1769E0</SolidColorBrush>
+                    <SolidColorBrush x:Key="LoginBackgroundBrush">#F1F5FB</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeStrongBrush">#1E3A8A</SolidColorBrush>
+                    <SolidColorBrush x:Key="LoginButtonHoverBrush">#2A4BA8</SolidColorBrush>
+                    <SolidColorBrush x:Key="LoginBorderBrush">#DDE5F0</SolidColorBrush>
                     <SolidColorBrush x:Key="TegasPageBrush">#000000</SolidColorBrush>
                     <SolidColorBrush x:Key="TegasHeadingBrush">#191919</SolidColorBrush>
                     <SolidColorBrush x:Key="TegasHeadingEdgeBrush">#8CB0FF</SolidColorBrush>
@@ -67,6 +98,108 @@
                     <SolidColorBrush x:Key="ThemeTextSecondaryBrush">#BDBDBD</SolidColorBrush>
                     <SolidColorBrush x:Key="ThemeOnPrimaryBrush">#FFFFFF</SolidColorBrush>
                     <SolidColorBrush x:Key="ThemeRowAltBrush">#101010</SolidColorBrush>
+                    <StaticResource x:Key="MenuFlyoutPresenterBackground" ResourceKey="ThemePanelBrush" />
+                    <StaticResource x:Key="MenuFlyoutPresenterBorderBrush" ResourceKey="ThemeBorderBrush" />
+                    <StaticResource x:Key="MenuFlyoutSubItemChevron" ResourceKey="ThemeIconBrush" />
+                    <StaticResource x:Key="MenuFlyoutSubItemChevronPointerOver" ResourceKey="ThemeIconBrush" />
+                    <StaticResource x:Key="MenuFlyoutSubItemChevronSubMenuOpened" ResourceKey="ThemeIconBrush" />
+                    <StaticResource x:Key="MenuFlyoutSubItemChevronPressed" ResourceKey="ThemeOnPrimaryBrush" />
+                    <StaticResource x:Key="MenuFlyoutSubItemChevronDisabled" ResourceKey="ThemeTextSecondaryBrush" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="{x:Static local:Appearance.Green}">
+                    <SolidColorBrush x:Key="BoardOnPrimaryMutedBrush">#D9EFDF</SolidColorBrush>
+                    <SolidColorBrush x:Key="BoardBannerTextBrush">#143F2B</SolidColorBrush>
+                    <LinearGradientBrush x:Key="ShortcutBarBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+                        <GradientStop Offset="0" Color="#F1FBF2" />
+                        <GradientStop Offset="1" Color="#CBEACF" />
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="ShortcutHoverBrush">#208157</SolidColorBrush>
+                    <SolidColorBrush x:Key="ShortcutDividerBrush">#8BC4A8</SolidColorBrush>
+                    <SolidColorBrush x:Key="NavMenuTextBrush">#144830</SolidColorBrush>
+                    <SolidColorBrush x:Key="NavMenuHoverBrush">#DAF1DF</SolidColorBrush>
+                    <SolidColorBrush x:Key="PopupBorderBrush">#A7CEB4</SolidColorBrush>
+                    <SolidColorBrush x:Key="PopupDividerBrush">#D6EBDC</SolidColorBrush>
+                    <SolidColorBrush x:Key="PopupHoverBrush">#E5F6E8</SolidColorBrush>
+                    <SolidColorBrush x:Key="PopupActiveBrush">#18764B</SolidColorBrush>
+                    <StaticResource x:Key="TabItemHeaderSelectedPipeFill" ResourceKey="PopupActiveBrush" />
+                    <SolidColorBrush x:Key="LoginBackgroundBrush">#F0F8F1</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeStrongBrush">#176342</SolidColorBrush>
+                    <SolidColorBrush x:Key="LoginButtonHoverBrush">#207C52</SolidColorBrush>
+                    <SolidColorBrush x:Key="LoginBorderBrush">#D6E9DA</SolidColorBrush>
+                    <SolidColorBrush x:Key="TegasPageBrush">#EAF6EC</SolidColorBrush>
+                    <SolidColorBrush x:Key="TegasHeadingBrush">#D9EFDF</SolidColorBrush>
+                    <SolidColorBrush x:Key="TegasHeadingEdgeBrush">#176342</SolidColorBrush>
+                    <SolidColorBrush x:Key="TegasRowAltBrush">#F1FAF3</SolidColorBrush>
+                    <SolidColorBrush x:Key="TegasNavigationBrush">#117148</SolidColorBrush>
+                    <SolidColorBrush x:Key="TegasTableHeaderBrush">#176342</SolidColorBrush>
+                    <SolidColorBrush x:Key="TegasActionBrush">#24764F</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemePrimaryBrush">#176342</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemePrimaryDarkBrush">#124D34</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemePrimaryLightBrush">#32885D</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeAccentBrush">#176342</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeBackgroundBrush">#F5FAF6</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeSurfaceBrush">#EBF6ED</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemePanelBrush">#FFFFFF</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeTableHeaderBrush">#E0F1E4</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeIconBrush">#176342</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeIconBackgroundBrush">#DFF2E4</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeBorderBrush">#C5E0CC</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeButtonBorderBrush">#729780</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeTextBrush">#1C3025</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeTextSecondaryBrush">#4C6656</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeOnPrimaryBrush">#FFFFFF</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeRowAltBrush">#F4FAF5</SolidColorBrush>
+                    <StaticResource x:Key="MenuFlyoutPresenterBackground" ResourceKey="ThemePanelBrush" />
+                    <StaticResource x:Key="MenuFlyoutPresenterBorderBrush" ResourceKey="ThemeBorderBrush" />
+                    <StaticResource x:Key="MenuFlyoutSubItemChevron" ResourceKey="ThemeIconBrush" />
+                    <StaticResource x:Key="MenuFlyoutSubItemChevronPointerOver" ResourceKey="ThemeIconBrush" />
+                    <StaticResource x:Key="MenuFlyoutSubItemChevronSubMenuOpened" ResourceKey="ThemeIconBrush" />
+                    <StaticResource x:Key="MenuFlyoutSubItemChevronPressed" ResourceKey="ThemeOnPrimaryBrush" />
+                    <StaticResource x:Key="MenuFlyoutSubItemChevronDisabled" ResourceKey="ThemeTextSecondaryBrush" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="{x:Static local:Appearance.Pink}">
+                    <SolidColorBrush x:Key="BoardOnPrimaryMutedBrush">#F9D9E9</SolidColorBrush>
+                    <SolidColorBrush x:Key="BoardBannerTextBrush">#61203E</SolidColorBrush>
+                    <LinearGradientBrush x:Key="ShortcutBarBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+                        <GradientStop Offset="0" Color="#FFF5F8" />
+                        <GradientStop Offset="1" Color="#F5D2E1" />
+                    </LinearGradientBrush>
+                    <SolidColorBrush x:Key="ShortcutHoverBrush">#B82A68</SolidColorBrush>
+                    <SolidColorBrush x:Key="ShortcutDividerBrush">#DA88AC</SolidColorBrush>
+                    <SolidColorBrush x:Key="NavMenuTextBrush">#6C2044</SolidColorBrush>
+                    <SolidColorBrush x:Key="NavMenuHoverBrush">#F8DDEA</SolidColorBrush>
+                    <SolidColorBrush x:Key="PopupBorderBrush">#E7AEC7</SolidColorBrush>
+                    <SolidColorBrush x:Key="PopupDividerBrush">#F2D5E0</SolidColorBrush>
+                    <SolidColorBrush x:Key="PopupHoverBrush">#FCEAF1</SolidColorBrush>
+                    <SolidColorBrush x:Key="PopupActiveBrush">#AB215F</SolidColorBrush>
+                    <StaticResource x:Key="TabItemHeaderSelectedPipeFill" ResourceKey="PopupActiveBrush" />
+                    <SolidColorBrush x:Key="LoginBackgroundBrush">#FFF4F8</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeStrongBrush">#9C2359</SolidColorBrush>
+                    <SolidColorBrush x:Key="LoginButtonHoverBrush">#B82A68</SolidColorBrush>
+                    <SolidColorBrush x:Key="LoginBorderBrush">#EED0DD</SolidColorBrush>
+                    <SolidColorBrush x:Key="TegasPageBrush">#FCEDF3</SolidColorBrush>
+                    <SolidColorBrush x:Key="TegasHeadingBrush">#F8DFE9</SolidColorBrush>
+                    <SolidColorBrush x:Key="TegasHeadingEdgeBrush">#9C2359</SolidColorBrush>
+                    <SolidColorBrush x:Key="TegasRowAltBrush">#FFF4F8</SolidColorBrush>
+                    <SolidColorBrush x:Key="TegasNavigationBrush">#A51357</SolidColorBrush>
+                    <SolidColorBrush x:Key="TegasTableHeaderBrush">#9C2359</SolidColorBrush>
+                    <SolidColorBrush x:Key="TegasActionBrush">#AD2A65</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemePrimaryBrush">#9C2359</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemePrimaryDarkBrush">#75183F</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemePrimaryLightBrush">#BF447D</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeAccentBrush">#9C2359</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeBackgroundBrush">#FFFAFC</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeSurfaceBrush">#FCEDF4</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemePanelBrush">#FFFFFF</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeTableHeaderBrush">#F8E2EB</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeIconBrush">#9C2359</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeIconBackgroundBrush">#F9DDE9</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeBorderBrush">#EDC6D8</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeButtonBorderBrush">#B07992</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeTextBrush">#382330</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeTextSecondaryBrush">#715361</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeOnPrimaryBrush">#FFFFFF</SolidColorBrush>
+                    <SolidColorBrush x:Key="ThemeRowAltBrush">#FFF5F9</SolidColorBrush>
                     <StaticResource x:Key="MenuFlyoutPresenterBackground" ResourceKey="ThemePanelBrush" />
                     <StaticResource x:Key="MenuFlyoutPresenterBorderBrush" ResourceKey="ThemeBorderBrush" />
                     <StaticResource x:Key="MenuFlyoutSubItemChevron" ResourceKey="ThemeIconBrush" />
@@ -119,13 +252,13 @@
             <Setter Property="Foreground" Value="White" />
         </Style>
         <Style Selector="Button.caption:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#31588A" />
+            <Setter Property="Background" Value="{DynamicResource ShortcutHoverBrush}" />
         </Style>
         <Style Selector="Button.caption.terang, Button.caption.terang:pointerover">
-            <Setter Property="Foreground" Value="#152B54" />
+            <Setter Property="Foreground" Value="{DynamicResource NavMenuTextBrush}" />
         </Style>
         <Style Selector="Button.caption.terang:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#DCE6F5" />
+            <Setter Property="Background" Value="{DynamicResource NavMenuHoverBrush}" />
         </Style>
         <Style Selector="Button.caption.close:pointerover">
             <Setter Property="Foreground" Value="White" />
@@ -193,7 +326,7 @@
             <Setter Property="FontSize" Value="13" />
             <Setter Property="Background" Value="#FFFFFF" />
             <Setter Property="Foreground" Value="#1B2638" />
-            <Setter Property="BorderBrush" Value="#B8C7DD" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PopupBorderBrush}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="10" />
             <Setter Property="Padding" Value="8" />
@@ -201,7 +334,7 @@
         <Style Selector="CalendarItem">
             <Setter Property="Background" Value="#FFFFFF" />
             <Setter Property="Foreground" Value="#1B2638" />
-            <Setter Property="BorderBrush" Value="#E0E7F0" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PopupDividerBrush}" />
         </Style>
         <Style Selector="CalendarItem /template/ Grid#PART_MonthView TextBlock:nth-child(1)">
             <Setter Property="Foreground" Value="#D71920" />
@@ -221,27 +354,27 @@
             <Setter Property="Foreground" Value="#D71920" />
         </Style>
         <Style Selector="CalendarDayButton:pointerover /template/ Border#Root">
-            <Setter Property="Background" Value="#EAF2FF" />
+            <Setter Property="Background" Value="{DynamicResource PopupHoverBrush}" />
             <Setter Property="CornerRadius" Value="7" />
         </Style>
         <Style Selector="CalendarDayButton /template/ Border#Root, CalendarDayButton /template/ Border#Border">
             <Setter Property="CornerRadius" Value="7" />
         </Style>
         <Style Selector="CalendarDayButton:today /template/ Border#Root">
-            <Setter Property="Background" Value="#EAF2FF" />
+            <Setter Property="Background" Value="{DynamicResource PopupHoverBrush}" />
         </Style>
         <Style Selector="CalendarDayButton:today /template/ Border#Border">
-            <Setter Property="BorderBrush" Value="#1769E0" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PopupActiveBrush}" />
         </Style>
         <Style Selector="CalendarDayButton:today /template/ ContentPresenter#PART_ContentPresenter">
-            <Setter Property="Foreground" Value="#1769E0" />
+            <Setter Property="Foreground" Value="{DynamicResource PopupActiveBrush}" />
             <Setter Property="FontWeight" Value="SemiBold" />
         </Style>
         <Style Selector="CalendarDayButton:selected /template/ Border#Root">
-            <Setter Property="Background" Value="#1769E0" />
+            <Setter Property="Background" Value="{DynamicResource PopupActiveBrush}" />
         </Style>
         <Style Selector="CalendarDayButton:selected /template/ Border#Border">
-            <Setter Property="BorderBrush" Value="#1769E0" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PopupActiveBrush}" />
         </Style>
         <Style Selector="CalendarDayButton:selected /template/ ContentPresenter#PART_ContentPresenter">
             <Setter Property="Foreground" Value="#FFFFFF" />
@@ -250,11 +383,11 @@
         <Style Selector="CalendarButton">
             <Setter Property="MinHeight" Value="32" />
             <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Foreground" Value="#1769E0" />
+            <Setter Property="Foreground" Value="{DynamicResource PopupActiveBrush}" />
             <Setter Property="CornerRadius" Value="6" />
         </Style>
         <Style Selector="CalendarButton:pointerover">
-            <Setter Property="Background" Value="#EAF2FF" />
+            <Setter Property="Background" Value="{DynamicResource PopupHoverBrush}" />
         </Style>
         <Style Selector="ContextMenu, MenuFlyoutPresenter">
             <Setter Property="Background" Value="{DynamicResource ThemePanelBrush}" />

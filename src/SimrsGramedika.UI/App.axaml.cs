@@ -19,6 +19,8 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
+            RequestedThemeVariant = Appearance.Load();
+
             // Same accounts & hak akses as original SIMRS Khanza (`admin` / `user` tables,
             // AES 'nur'/'windi'). Settings are re-read per login so the server picked on
             // the login screen takes effect immediately.
