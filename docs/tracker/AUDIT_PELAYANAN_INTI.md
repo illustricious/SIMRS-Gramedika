@@ -1,5 +1,9 @@
 # Audit awal pelayanan inti — 24 November 2026
 
+## Cetak daftar Piutang Obat — 30 November 2026
+
+Cetak daftar Piutang Obat tersedia sebagai PDF berkop dari hasil pencarian yang ditampilkan, termasuk total sisa setelah cicilan, diskon piutang dan tidak terbayar. Daftar dibatasi 500 nota; periode dan total pada PDF mengacu pada hasil yang dimuat. Cetak ulang nota terpilih memakai rincian dan nilai piutang awal yang tersimpan, bukan sisa setelah cicilan. Khanza mencetak daftar melalui Jasper dan tabel sementara serta nota melalui web; Gramedika menggunakan PDF generik tanpa tabel sementara. Nota Khanza menghitung sisa tanpa menambahkan PPN, sedangkan Gramedika menampilkan sisapiutang tersimpan yang pada transaksi baru mencakup PPN. Cetak aturan pakai belum dipindahkan. Fixture pembacaan nota lulus; hasil PDF dan printer belum diuji manual.
+
 Audit statis terbatas pada jalur berikut, bukan audit seluruh tombol. Sumber pembanding adalah Java di `../simrs-khanza/src` dan kode kerja Avalonia. Status di bawah tidak menyatakan siap produksi. Uji transaksi memakai data sintetis; belum diuji pada salinan database RS.
 
 | Alur | Bukti dan temuan | Pekerjaan berikutnya |

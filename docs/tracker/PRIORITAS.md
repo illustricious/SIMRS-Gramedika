@@ -17,4 +17,6 @@ Laboratorium dan Radiologi memakai palet serta header Registrasi. Panel filter d
 
 Audit antrean dan kesiapan operasional: [AUDIT_ANTREAN.md](AUDIT_ANTREAN.md). Tiket loket, suara angka, dan uji perangkat/Java masih terbuka; panggilan poli dari Kasir sudah ditambahkan. Panggilan validasi dan penyerahan Farmasi sudah terhubung ke Apotek 2 dengan fixture sintetis.
 
+Cetak daftar dan nota Piutang Obat sudah tersedia sebagai PDF; pembatalan nota masih terbuka. Lihat [audit](AUDIT_PELAYANAN_INTI.md#cetak-daftar-piutang-obat--30-november-2026).
+
 Untuk setiap batch: cocokkan handler dan aturan Java, dokumentasikan hak akses dan efek database, implementasikan dan uji alur termasuk kesalahan serta operasi bersamaan yang relevan, lalu perbarui bukti `status.json` dan jalankan `node tools/tracker.mjs`. Status “selesai” mensyaratkan bukti alur, bukan sekadar layar terbuka.

@@ -24,10 +24,8 @@
             <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                 <Border Name="LoginCard" Classes="card" MaxWidth="404" Margin="24,12" VerticalAlignment="Center">
                     <StackPanel>
-                        <Image Source="avares://SimrsGramedika.UI/Assets/app.png" Width="60" Height="60" Stretch="Uniform"
-                               HorizontalAlignment="Center" />
-                        <TextBlock Text="SIMRS Gramedika" FontSize="26" FontWeight="Bold" Foreground="#152B54"
-                                   TextAlignment="Center" TextWrapping="Wrap" Margin="0,12,0,0" />
+                        <Image Source="avares://SimrsGramedika.UI/Assets/logo-login.png" MaxWidth="300" Height="82" Stretch="Uniform"
+                               HorizontalAlignment="Center" AutomationProperties.Name="SIMRS Gramedika" />
                         <TextBlock Text="Masuk dengan akun rumah sakit" FontSize="13" Foreground="#64748B"
                                    TextAlignment="Center" TextWrapping="Wrap" Margin="0,4,0,24" />
 

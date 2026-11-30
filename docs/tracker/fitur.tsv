@@ -1722,7 +1722,7 @@ aksi|inventory/DlgCariPiutang.java|BtnBarang	aksi	BtnBarang	inventory/DlgCariPiu
 aksi|inventory/DlgCariPiutang.java|btnSatuan	aksi	btnSatuan	inventory/DlgCariPiutang.java:406	belum diaudit	
 aksi|inventory/DlgCariPiutang.java|BtnCari	aksi	BtnCari	inventory/DlgCariPiutang.java:449	belum diaudit	
 aksi|inventory/DlgCariPiutang.java|BtnAll	aksi	Semua	inventory/DlgCariPiutang.java:478	belum diaudit	
-aksi|inventory/DlgCariPiutang.java|BtnPrint	aksi	Cetak	inventory/DlgCariPiutang.java:496	belum diaudit	
+aksi|inventory/DlgCariPiutang.java|BtnPrint	aksi	Cetak	inventory/DlgCariPiutang.java:496	sebagian	PiutangObatView mencetak daftar hasil pencarian dan total sisa ke PDF berkop; dibatasi 500 nota. Hasil PDF belum diuji manual.
 aksi|inventory/DlgCariPiutang.java|BtnKeluar	aksi	Keluar	inventory/DlgCariPiutang.java:514	belum diaudit	
 aksi|inventory/DlgCariPiutang.java|btnPasien	aksi	btnPasien	inventory/DlgCariPiutang.java:614	belum diaudit	
 aksi|inventory/DlgCariPiutang.java|BtnPetugas	aksi	BtnPetugas	inventory/DlgCariPiutang.java:627	belum diaudit	
@@ -2163,7 +2163,7 @@ aksi|inventory/DlgPiutang.java|BtnBrg1	aksi	BtnBrg1	inventory/DlgPiutang.java:83
 aksi|inventory/DlgPiutang.java|BtnPasien	aksi	BtnPasien	inventory/DlgPiutang.java:927	sebagian	PiutangObatView mencari pasien dari No.RM/nama dan mewajibkan pilihan hasil sebelum simpan. Build berhasil; klik manual belum diuji.
 aksi|inventory/DlgPiutang.java|BtnPtg	aksi	BtnPtg	inventory/DlgPiutang.java:940	sebagian	Petugas aktif dan lokasi aktif dipilih dari referensi Khanza; petugas awal mengikuti akun login. Build berhasil; klik manual belum diuji.
 aksi|inventory/DlgPiutang.java|BtnGudang	aksi	BtnGudang	inventory/DlgPiutang.java:1025	sebagian	PiutangObatView memuat lokasi aktif, lalu pilihan lokasi membatasi stok barang di layar. Build berhasil; klik manual belum diuji.
-jendela|inventory/DlgPiutang.java|DlgPiutang	jendela	DlgPiutang	inventory/DlgPiutang.java:1	sebagian	Komposer dan daftar nota piutang obat tersedia pada PiutangObatView. Penyimpanan nonbatch, stok, jurnal, rollback dan pencarian diuji fixture sintetis. Cetak, cicilan dan pembatalan belum dipindahkan.
+jendela|inventory/DlgPiutang.java|DlgPiutang	jendela	DlgPiutang	inventory/DlgPiutang.java:1	sebagian	Komposer dan daftar nota piutang obat tersedia pada PiutangObatView. Penyimpanan nonbatch, stok, jurnal, rollback dan pencarian diuji fixture sintetis. Cicilan dan pembatalan cicilan tersedia; PDF daftar dan nota tersedia tetapi belum diuji manual. Pembatalan nota belum tersedia.
 aksi|inventory/DlgProyeksiBeriObat.java|btnBarang	aksi	btnBarang	inventory/DlgProyeksiBeriObat.java:203	belum diaudit	
 aksi|inventory/DlgProyeksiBeriObat.java|BtnCari	aksi	BtnCari	inventory/DlgProyeksiBeriObat.java:246	belum diaudit	
 aksi|inventory/DlgProyeksiBeriObat.java|BtnAll	aksi	Semua	inventory/DlgProyeksiBeriObat.java:275	belum diaudit	
@@ -14760,7 +14760,7 @@ tile|D|btnPenjualan	tile	D > Penjualan Obat & BHP	LegacyMenuCatalog.cs	layar ter
 tile|D|btnRingkasanPenjualanMedis	tile	D > Ringkasan Penjualan Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnRingkasanBeriObat	tile	D > Ringkasan Beri Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnDaftarPermintaanResep	tile	D > Daftar Resep Dokter	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
-tile|D|btnPiutang	tile	D > Piutang Obat & BHP	LegacyMenuCatalog.cs	sebagian	PiutangObatView menyediakan input, daftar, rincian, riwayat, pembayaran dan pembatalan cicilan dengan hak bayar_piutang. BayarPiutangObatService mengunci nota, memeriksa saldo atau pembayaran dan memposting jurnal atau pembalik atomik. Fixture sintetis menguji stok, pembayaran, pembatalan, jurnal, rollback, izin, data usang dan dua pembayaran bersamaan. Pembatalan nota dan cetak belum tersedia; batch, klik manual, database RS dan pemakaian bersama Java belum diuji.
+tile|D|btnPiutang	tile	D > Piutang Obat & BHP	LegacyMenuCatalog.cs	sebagian	PiutangObatView menyediakan input, daftar, rincian, cetak PDF daftar dan nota, riwayat, pembayaran dan pembatalan cicilan dengan hak bayar_piutang. BayarPiutangObatService mengunci nota, memeriksa saldo atau pembayaran dan memposting jurnal atau pembalik atomik. Fixture sintetis menguji stok, pembayaran, pembatalan, jurnal, rollback, izin, data usang dan dua pembayaran bersamaan. Cetak belum diuji manual; pembatalan nota belum tersedia; batch, database RS dan pemakaian bersama Java belum diuji.
 tile|D|btnRingkasanPiutangObat	tile	D > Ringkasan Piutang Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnStokKeluarMedis	tile	D > Stok Keluar Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnRingkasanStokKeluarObat	tile	D > Ringkasan Stok Keluar Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDSpecs.cs. Kesetaraan fungsi belum diaudit.

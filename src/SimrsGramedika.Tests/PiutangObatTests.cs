@@ -46,6 +46,14 @@ public sealed class PiutangObatTests
         Assert.Single(rincian);
         Assert.Equal("OB01", rincian[0].S("kode_brng"));
         Assert.Equal(9000, rincian[0].D("total"));
+        var notaCetak = await repo.HeaderNotaAsync("PD01");
+        Assert.NotNull(notaCetak);
+        Assert.Equal("Pasien Sintetis", notaCetak.S("nm_pasien"));
+        Assert.Equal(900, notaCetak.D("ppn"));
+        Assert.Equal(1000, notaCetak.D("ongkir"));
+        Assert.Equal(2000, notaCetak.D("uangmuka"));
+        Assert.Equal(8900, notaCetak.D("sisapiutang"));
+        Assert.Null(await repo.HeaderNotaAsync("TIDAK ADA"));
         await db.ExecAsync("INSERT INTO bayar_piutang(tgl_bayar,no_rkm_medis,besar_cicilan,catatan,no_rawat,kd_rek,kd_rek_kontra,diskon_piutang,kd_rek_diskon_piutang,tidak_terbayar,kd_rek_tidak_terbayar) VALUES(CURRENT_DATE,'RM01',2000,'Cicilan sintetis','PD01','PIO','KPO',500,'PIO',400,'KPO')");
         var sesudahBayar = Assert.Single(await repo.CariNotaAsync(DateTime.Today, DateTime.Today, "PD01"));
         Assert.Equal(8900, sesudahBayar.D("sisapiutang"));

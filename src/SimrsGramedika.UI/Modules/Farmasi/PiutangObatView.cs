@@ -6,6 +6,7 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using SimrsGramedika.Config;
 using SimrsGramedika.Core.Auth;
+using SimrsGramedika.Data;
 using SimrsGramedika.Data.Farmasi;
 using SimrsGramedika.Data.Sql;
 using SimrsGramedika.UI.Modules.Shared;
@@ -47,6 +48,21 @@ public sealed class PiutangObatView : PageView
         new Col("piutang", "Rekening Piutang"), new Col("cicilan", "Cicilan"), new Col("diskon", "Diskon"),
         new Col("tidak", "Tidak Terbayar"), new Col("catatan", "Catatan"));
     private string _noRm = "", _namaPasien = "";
+    private List<Row> _notaDitampilkan = [];
+    private string _keteranganCetak = "";
+    private static readonly Col[] KolomCetak =
+    [
+        new("nota_piutang", "No. Nota"), new("tgl_piutang", "Tanggal"), new("no_rkm_medis", "No. RM"),
+        new("nm_pasien", "Pasien"), new("petugas", "Petugas"), new("lokasi", "Lokasi"),
+        new("tgltempo", "Jatuh Tempo"), new("uangmuka", "Uang Muka", Money: true),
+        new("sisa_terkini", "Sisa Piutang", Money: true),
+    ];
+    private static readonly Col[] KolomNota =
+    [
+        new("kode_brng", "Kode"), new("nama_brng", "Barang"), new("satuan", "Satuan"),
+        new("h_jual", "Harga", Money: true), new("jumlah", "Jumlah"),
+        new("bsr_dis", "Diskon", Money: true), new("total", "Total", Money: true),
+    ];
 
     public PiutangObatView()
     {
@@ -87,6 +103,8 @@ public sealed class PiutangObatView : PageView
         _cariNota.KeyDown += async (_, e) => { if (e.Key == Key.Enter) await CariNotaAsync(); };
         var daftar = new DockPanel();
         var filter = Ui.Bar(_cariNota, _periode, Ui.Btn("Tampilkan", async (_, _) => await CariNotaAsync()),
+            Ui.Btn("Cetak PDF", async (_, _) => await CetakDaftarAsync()),
+            Ui.Btn("Cetak Nota", async (_, _) => await CetakNotaAsync()),
             Ui.Btn("Bayar Piutang", async (_, _) => await BayarNotaAsync(),
                 AppSession.CurrentUser?.HasPermission(SimrsGramedika.Data.PiutangPasienService.Izin) == true));
         DockPanel.SetDock(filter, Dock.Top); daftar.Children.Add(filter);
@@ -139,11 +157,44 @@ public sealed class PiutangObatView : PageView
     {
         _rincianNota.ItemsSource = null;
         _cicilanNota.ItemsSource = null;
-        var rows = await _repo.CariNotaAsync(_periode.From, _periode.To, _cariNota.Text);
+        var dari = _periode.From; var sampai = _periode.To;
+        var rows = await _repo.CariNotaAsync(dari, sampai, _cariNota.Text);
+        _notaDitampilkan = rows;
+        _keteranganCetak = $"Periode {dari:dd/MM/yyyy} s.d. {sampai:dd/MM/yyyy} (maksimal 500 nota)";
         Ui.FillRows(_daftarNota, rows.Select(r => new GridRow([
             r.S("nota_piutang"), Ui.Fmt(r, new Col("tgl_piutang", "")), r.S("no_rkm_medis"), r.S("nm_pasien"),
             r.S("petugas"), r.S("lokasi"), Ui.Fmt(r, new Col("tgltempo", "")), Ui.Money(r.D("uangmuka")), Ui.Money(r.D("sisa_terkini"))], r)));
         Ui.Info(StatusText, $"{rows.Count:N0} nota ditampilkan (maksimal 500); pilih nota untuk melihat rincian.");
+    }
+
+    private async Task CetakDaftarAsync() => await RunAsync(async () =>
+    {
+        var total = _notaDitampilkan.Sum(r => r.D("sisa_terkini"));
+        var path = ReportPdf.GeneratePdf("Daftar Piutang Obat & BHP", _keteranganCetak, KolomCetak,
+            _notaDitampilkan, [$"Total sisa piutang: Rp {Ui.Money(total)}"], await KopInstansi.MuatAsync(_settings));
+        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = true });
+    }, "PDF daftar piutang dibuat.");
+
+    private async Task CetakNotaAsync()
+    {
+        if (Ui.Selected<Row>(_daftarNota) is not { } selected)
+        { Ui.Err(StatusText, "Pilih nota piutang terlebih dahulu."); return; }
+        await RunAsync(async () =>
+        {
+            var nomor = selected.S("nota_piutang");
+            var header = await _repo.HeaderNotaAsync(nomor)
+                ?? throw new InvalidOperationException("Nota tidak ditemukan. Muat ulang daftar.");
+            var barang = await _repo.RincianNotaAsync(nomor);
+            var keterangan = $"Nota {nomor} | Tanggal {Ui.Fmt(header, new Col("tgl_piutang", ""))} | Jatuh tempo {Ui.Fmt(header, new Col("tgltempo", ""))}\n" +
+                             $"Pasien: {header.S("no_rkm_medis")} - {header.S("nm_pasien")} | Petugas: {header.S("petugas")}";
+            var total = barang.Sum(r => r.D("total"));
+            string Rupiah(double nilai) => $"Rp {Ui.Money(nilai)}";
+            var path = ReportPdf.GeneratePdf("Nota Piutang Obat & BHP", keterangan, KolomNota, barang,
+                [$"Barang: {Rupiah(total)}", $"PPN: {Rupiah(header.D("ppn"))}",
+                 $"Ongkir: {Rupiah(header.D("ongkir"))}", $"Uang muka: {Rupiah(header.D("uangmuka"))}",
+                 $"Piutang awal: {Rupiah(header.D("sisapiutang"))}"], await KopInstansi.MuatAsync(_settings));
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = true });
+        }, "PDF nota piutang dibuat.");
     }
 
     private async Task BayarNotaAsync()

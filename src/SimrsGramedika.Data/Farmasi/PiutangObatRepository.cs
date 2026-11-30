@@ -136,6 +136,16 @@ public sealed class PiutangObatRepository(DatabaseSettings settings)
             """, nota);
     }
 
+    public async Task<Row?> HeaderNotaAsync(string nota)
+    {
+        await using var db = await Db.OpenAsync(settings);
+        return await db.FirstAsync("""
+            SELECT p.nota_piutang,p.tgl_piutang,p.tgltempo,p.no_rkm_medis,p.nm_pasien,
+                   COALESCE(pt.nama,'') petugas,p.ppn,p.ongkir,p.uangmuka,p.sisapiutang
+            FROM piutang p LEFT JOIN petugas pt ON pt.nip=p.nip WHERE p.nota_piutang=@p0
+            """, nota);
+    }
+
     public async Task SimpanAsync(PiutangHeader h, IReadOnlyList<PiutangObatLine> lines, string petugasLog)
     {
         if (h.Nota.Trim().Length is 0 or > 20) throw new ArgumentException("Nomor nota wajib diisi (maksimal 20 karakter).");

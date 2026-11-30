@@ -5257,11 +5257,15 @@
   },
   "tile|D|btnPiutang": {
     "status": "sebagian",
-    "bukti": "PiutangObatView menyediakan input, daftar, rincian, riwayat, pembayaran dan pembatalan cicilan dengan hak bayar_piutang. BayarPiutangObatService mengunci nota, memeriksa saldo atau pembayaran dan memposting jurnal atau pembalik atomik. Fixture sintetis menguji stok, pembayaran, pembatalan, jurnal, rollback, izin, data usang dan dua pembayaran bersamaan. Pembatalan nota dan cetak belum tersedia; batch, klik manual, database RS dan pemakaian bersama Java belum diuji."
+    "bukti": "PiutangObatView menyediakan input, daftar, rincian, cetak PDF daftar dan nota, riwayat, pembayaran dan pembatalan cicilan dengan hak bayar_piutang. BayarPiutangObatService mengunci nota, memeriksa saldo atau pembayaran dan memposting jurnal atau pembalik atomik. Fixture sintetis menguji stok, pembayaran, pembatalan, jurnal, rollback, izin, data usang dan dua pembayaran bersamaan. Cetak belum diuji manual; pembatalan nota belum tersedia; batch, database RS dan pemakaian bersama Java belum diuji."
   },
   "jendela|inventory/DlgPiutang.java|DlgPiutang": {
     "status": "sebagian",
-    "bukti": "Komposer dan daftar nota piutang obat tersedia pada PiutangObatView. Penyimpanan nonbatch, stok, jurnal, rollback dan pencarian diuji fixture sintetis. Cetak, cicilan dan pembatalan belum dipindahkan."
+    "bukti": "Komposer dan daftar nota piutang obat tersedia pada PiutangObatView. Penyimpanan nonbatch, stok, jurnal, rollback dan pencarian diuji fixture sintetis. Cicilan dan pembatalan cicilan tersedia; PDF daftar dan nota tersedia tetapi belum diuji manual. Pembatalan nota belum tersedia."
+  },
+  "aksi|inventory/DlgCariPiutang.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "PiutangObatView mencetak daftar hasil pencarian dan total sisa ke PDF berkop; dibatasi 500 nota. Hasil PDF belum diuji manual."
   },
   "aksi|inventory/DlgPiutang.java|BtnSimpan": {
     "status": "sebagian",
