@@ -15,7 +15,7 @@ public record JurnalLine(string KdRek, string NmRek, double Debet, double Kredit
 /// </summary>
 public static class JurnalPoster
 {
-    public static async Task PostAsync(MySqlConnection conn, MySqlTransaction tx, string noBukti, string keterangan,
+    public static async Task<string?> PostAsync(MySqlConnection conn, MySqlTransaction tx, string noBukti, string keterangan,
         IEnumerable<JurnalLine> lines, CancellationToken ct = default)
     {
         var merged = lines
@@ -23,7 +23,7 @@ public static class JurnalPoster
             .GroupBy(l => l.KdRek)
             .Select(g => new JurnalLine(g.Key, g.First().NmRek, g.Sum(x => x.Debet), g.Sum(x => x.Kredit)))
             .ToList();
-        if (merged.Count == 0) return; // legacy: jml=0 → nothing posted, still success
+        if (merged.Count == 0) return null; // legacy: jml=0 → nothing posted, still success
 
         if (merged.Any(l => string.IsNullOrWhiteSpace(l.KdRek)))
             throw new InvalidOperationException(
@@ -68,6 +68,7 @@ public static class JurnalPoster
             c.Parameters.AddWithValue("@k", l.Kredit);
             await c.ExecuteNonQueryAsync(ct);
         }
+        return noJurnal;
     }
 
     /// <summary>Reads one row of a set_akun* table into a column→kd_rek map.</summary>

@@ -1,0 +1,121 @@
+using SimrsGramedika.Config;
+using SimrsGramedika.Core.Auth;
+using SimrsGramedika.Data.Keuangan;
+using SimrsGramedika.Data.Sql;
+
+namespace SimrsGramedika.Tests;
+
+public sealed class BillingParsialTests
+{
+    public sealed class FixtureFactAttribute : FactAttribute
+    {
+        public FixtureFactAttribute()
+        {
+            if (!int.TryParse(Environment.GetEnvironmentVariable("SIMRS_PARSIAL_FIXTURE_PORT"), out _))
+                Skip = "Memerlukan skema sintetis simrs_parsial_fixture.";
+        }
+    }
+
+    [FixtureFact]
+    public async Task BayarDanBatalkanTindakanSertaRegistrasiSecaraAtomik()
+    {
+        var settings = new DatabaseSettings { Host = "127.0.0.1", Database = "simrs_parsial_fixture", User = "root",
+            Port = int.Parse(Environment.GetEnvironmentVariable("SIMRS_PARSIAL_FIXTURE_PORT")!) };
+        await using var db = await Db.OpenAsync(settings);
+        await db.ExecAsync("SET SESSION sql_mode='', FOREIGN_KEY_CHECKS=0");
+        await db.ExecAsync("DELETE FROM grm_billing_parsial");
+        foreach (var (kode,nama) in new[] { ("KAS","Kas"),("REG","Registrasi"),("SUS","Suspen Tindakan"),("TIN","Tindakan") })
+            await db.ExecAsync("INSERT INTO rekening(kd_rek,nm_rek) VALUES (@p0,@p1) ON DUPLICATE KEY UPDATE nm_rek=VALUES(nm_rek)",kode,nama);
+        await db.ExecAsync("INSERT INTO akun_bayar(nama_bayar,kd_rek,ppn) VALUES ('Tunai Uji','KAS',0) ON DUPLICATE KEY UPDATE kd_rek='KAS',ppn=0");
+
+        var akunCols = await db.QueryAsync("""
+            SELECT COLUMN_NAME FROM information_schema.columns
+            WHERE table_schema=DATABASE() AND table_name='set_akun_ralan' AND IS_NULLABLE='NO'
+            ORDER BY ORDINAL_POSITION
+            """);
+        var columns = akunCols.Select(r => r.S("COLUMN_NAME")).ToArray();
+        var values = columns.Select(c => c switch
+        {
+            "Suspen_Piutang_Tindakan_Ralan" => "SUS",
+            "Tindakan_Ralan" => "TIN",
+            "Registrasi_Ralan" => "REG",
+            _ => "REG",
+        }).Cast<object?>().ToArray();
+        var listColumns = string.Join(',', columns.Select(c => $"`{c}`"));
+        var placeholders = string.Join(',', columns.Select((_, i) => $"@p{i}"));
+        await db.ExecAsync($"INSERT INTO set_akun_ralan({listColumns}) VALUES ({placeholders})", values);
+        // Fixture suite berbagi database; perbarui baris akun yang mungkin sudah ada dari tes sebelumnya.
+        await db.ExecAsync("UPDATE set_akun_ralan SET Registrasi_Ralan='REG',Suspen_Piutang_Tindakan_Ralan='SUS',Tindakan_Ralan='TIN'");
+
+        async Task Kunjungan(string rawat) => await db.ExecAsync("""
+            INSERT INTO reg_periksa(no_reg,no_rawat,tgl_registrasi,jam_reg,kd_dokter,no_rkm_medis,biaya_reg,stts,status_lanjut,kd_pj,status_bayar)
+            VALUES ('001',@p0,'2026-01-01','07:00:00','DR','RMUJI',100,'Sudah','Ralan','PJ','Belum Bayar')
+            """,rawat);
+        await Kunjungan("PARSIAL001");
+        await Kunjungan("PARSIAL002");
+        await db.ExecAsync("INSERT INTO jns_perawatan(kd_jenis_prw,nm_perawatan) VALUES ('PS01','Tindakan Uji')");
+        await db.ExecAsync("""
+            INSERT INTO rawat_jl_dr(no_rawat,kd_jenis_prw,kd_dokter,tgl_perawatan,jam_rawat,material,bhp,tarif_tindakandr,biaya_rawat,stts_bayar)
+            VALUES ('PARSIAL002','PS01','DR','2026-01-01','09:00:00',0,0,100,100,'Belum')
+            """);
+
+        var user = new AuthenticatedUser { UserId = "uji", Permissions = new HashSet<string> { "billing_ralan" } };
+        var service = new BillingParsialTransaksi(settings,user);
+        var reg = new TindakanParsial("Registrasi","REG","","","reg|PARSIAL001",DateTime.Parse("2026-01-01"),
+            TimeSpan.Parse("07:00:00"),"Registrasi poli",100,"Belum");
+
+        // Kegagalan tulis billing harus membatalkan nota, penanda, jurnal, dan sidecar sekaligus.
+        await db.ExecAsync("CREATE TRIGGER grm_uji_billing BEFORE INSERT ON billing FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='uji rollback'");
+        await Assert.ThrowsAnyAsync<Exception>(() => service.BayarAsync("PARSIAL001",reg,"Tunai Uji"));
+        await db.ExecAsync("DROP TRIGGER grm_uji_billing");
+        Assert.Equal((0L,0L,0L,0L),(
+            await db.CountAsync("SELECT COUNT(*) FROM nota_jalan WHERE no_rawat='PARSIAL001'"),
+            await db.CountAsync("SELECT COUNT(*) FROM permintaan_registrasi WHERE no_rawat='PARSIAL001'"),
+            await db.CountAsync("SELECT COUNT(*) FROM jurnal WHERE no_bukti='PARSIAL001'"),
+            await db.CountAsync("SELECT COUNT(*) FROM grm_billing_parsial WHERE no_rawat='PARSIAL001'")));
+
+        var notaReg = await service.BayarAsync("PARSIAL001",reg,"Tunai Uji");
+        Assert.EndsWith("/PS0001",notaReg);
+        Assert.Equal(("Sudah Bayar",1L,100m),(await db.StrAsync("SELECT status_bayar FROM reg_periksa WHERE no_rawat='PARSIAL001'"),
+            await db.CountAsync("SELECT COUNT(*) FROM permintaan_registrasi WHERE no_rawat='PARSIAL001'"),
+            Convert.ToDecimal(await db.ScalarAsync("SELECT jumlah_bayar FROM tagihan_sadewa WHERE no_nota='PARSIAL001'"))));
+        await service.BatalkanAsync("PARSIAL001",reg);
+        Assert.Equal(("Belum Bayar",0L,0L,0L),(await db.StrAsync("SELECT status_bayar FROM reg_periksa WHERE no_rawat='PARSIAL001'"),
+            await db.CountAsync("SELECT COUNT(*) FROM nota_jalan WHERE no_rawat='PARSIAL001'"),
+            await db.CountAsync("SELECT COUNT(*) FROM billing WHERE no_rawat='PARSIAL001'"),
+            await db.CountAsync("SELECT COUNT(*) FROM permintaan_registrasi WHERE no_rawat='PARSIAL001'")));
+
+        // Existing service suspense is reduced by exactly this payment and restored by cancellation.
+        await db.BeginAsync();
+        await JurnalPoster.PostAsync(db.Conn,db.Tx!,"PARSIAL002","TINDAKAN UJI",
+            [new("SUS","Suspen Tindakan",100,0),new("TIN","Tindakan",0,100)]);
+        await db.CommitAsync();
+        var tindakan = new TindakanParsial("Dokter","PS01","DR","","dr|PS01|DR|2026-01-01|09:00:00",
+            DateTime.Parse("2026-01-01"),TimeSpan.Parse("09:00:00"),"Tindakan Uji",100,"Belum");
+        var notaTindakan = await service.BayarAsync("PARSIAL002",tindakan,"Tunai Uji");
+        Assert.EndsWith("/PS0001",notaTindakan);
+        Assert.Equal("Suspen",await db.StrAsync("SELECT stts_bayar FROM rawat_jl_dr WHERE no_rawat='PARSIAL002' AND kd_jenis_prw='PS01' AND kd_dokter='DR'"));
+        var regKedua = reg with { SourceKey = "reg|PARSIAL002" };
+        Assert.Equal(notaTindakan, await service.BayarAsync("PARSIAL002",regKedua,"Tunai Uji"));
+        Assert.Equal(200m,Convert.ToDecimal(await db.ScalarAsync("SELECT jumlah_bayar FROM tagihan_sadewa WHERE no_nota='PARSIAL002'")));
+        await service.BatalkanAsync("PARSIAL002",tindakan);
+        Assert.Equal("Belum",await db.StrAsync("SELECT stts_bayar FROM rawat_jl_dr WHERE no_rawat='PARSIAL002' AND kd_jenis_prw='PS01' AND kd_dokter='DR'"));
+        Assert.Equal(("Sudah Bayar",1L,100m),(
+            await db.StrAsync("SELECT status_bayar FROM reg_periksa WHERE no_rawat='PARSIAL002'"),
+            await db.CountAsync("SELECT COUNT(*) FROM nota_jalan WHERE no_rawat='PARSIAL002'"),
+            Convert.ToDecimal(await db.ScalarAsync("SELECT jumlah_bayar FROM tagihan_sadewa WHERE no_nota='PARSIAL002'"))));
+        Assert.Equal(100m,Convert.ToDecimal(await db.ScalarAsync("""
+            SELECT COALESCE(SUM(d.debet-d.kredit),0) FROM jurnal j JOIN detailjurnal d ON d.no_jurnal=j.no_jurnal
+            WHERE j.no_bukti='PARSIAL002' AND d.kd_rek='SUS'
+            """)));
+        Assert.Equal(100m,Convert.ToDecimal(await db.ScalarAsync("""
+            SELECT COALESCE(SUM(d.debet-d.kredit),0) FROM jurnal j JOIN detailjurnal d ON d.no_jurnal=j.no_jurnal
+            WHERE j.no_bukti='PARSIAL002' AND d.kd_rek='KAS'
+            """)));
+        await service.BatalkanAsync("PARSIAL002",regKedua);
+        Assert.Equal(("Belum Bayar",0L,0L),(
+            await db.StrAsync("SELECT status_bayar FROM reg_periksa WHERE no_rawat='PARSIAL002'"),
+            await db.CountAsync("SELECT COUNT(*) FROM nota_jalan WHERE no_rawat='PARSIAL002'"),
+            await db.CountAsync("SELECT COUNT(*) FROM billing WHERE no_rawat='PARSIAL002'")));
+    }
+}

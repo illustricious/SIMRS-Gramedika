@@ -16,6 +16,7 @@
             <Button Name="CariButton" Content="Cari Tagihan" Click="OnCariClick" />
             <Button Name="PiutangButton" Content="Piutang Pasien" Click="OnPiutangClick" IsVisible="False" />
             <Button Name="PenjualanFarmasiButton" Content="Penjualan Farmasi" Click="OnPenjualanFarmasiClick" IsVisible="False" />
+            <Button Name="ParsialButton" Content="Lihat Tindakan Parsial" Click="OnParsialClick" IsVisible="False" />
         </StackPanel>
 
         <ScrollViewer Grid.Row="2" Margin="0,10,0,0">

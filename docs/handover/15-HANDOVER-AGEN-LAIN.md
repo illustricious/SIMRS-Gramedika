@@ -8,6 +8,12 @@ Menulis ulang SIMRS Khanza (Java Swing) menjadi aplikasi C#, .NET 10 dan Avaloni
 
 ## Posisi terbaru sesi 30
 
+Billing parsial di Kasir kini mendukung daftar dan PDF komponen Ralan, pembayaran satu komponen serta pembatalan pembayaran yang dibuat Gramedika. Migrasi tabel korelasi wajib dipasang; nota parsial buatan Java tetap ditangani Khanza. Seluruh fixture sintetis lulus. Rincian lab PA belum tampil. Lihat [sesi 38](38-SESSION-2026-11-30.md) dan [audit](../tracker/AUDIT_BILLING_PARSIAL.md).
+
+Cetak rincian satu retur pembelian tersedia; lihat [sesi 37](37-SESSION-2026-11-30.md).
+
+Kasir dapat menampilkan tindakan parsial secara baca saja; transaksi parsial belum tersedia. EXE lokal baru dan batasnya di [sesi 36](36-SESSION-2026-11-30.md).
+
 Rincian barang retur pembelian tersedia pada daftar; lihat [sesi 35](35-SESSION-2026-11-30.md).
 
 Daftar retur pembelian dapat dicetak sebagai PDF; billing parsial masih dalam tahap pondasi baca saja. Lihat [sesi 34](34-SESSION-2026-11-30.md).
@@ -212,7 +218,7 @@ Pembelian langsung, retur beli, retur dari pembeli Farmasi, obat langsung dan re
 | Formulir rekam medis kelompok berikutnya | Penilaian awal medis spesialis sudah lulus fixture dan tes layar headless; berikutnya lain-lain (19), lalu gizi, nyeri ulang, TOLAC dan edukasi. Lihat [log sesi 16](16-SESSION-2026-11-29.md). |
 | Operasi rawat jalan | Operasi baru tersedia untuk rawat inap. |
 | Sisa kelahiran bayi | Buka dari Rawat Inap atau Pasien, cetak daftar, label, templat surat rumah sakit. |
-| Sisa Kasir dan Farmasi | Retur bayi rawat gabung, retur kunjungan setelah nota tersimpan, dan batal billing parsial. Retur Ralan adalah tambahan di luar Kasir Java, akun perlu direkonsiliasi. |
+| Sisa Kasir dan Farmasi | Retur bayi rawat gabung, retur kunjungan setelah nota tersimpan, dan interoperabilitas pembatalan nota parsial Java. Retur Ralan adalah tambahan di luar Kasir Java, akun perlu direkonsiliasi. |
 | Uji pada salinan database RS | Perlu persetujuan pemilik sistem. Daftar menu yang dipakai harian akan memperjelas prioritas. |
 
 Prioritas lengkap: [PRIORITAS.md](../tracker/PRIORITAS.md) dan [peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md).

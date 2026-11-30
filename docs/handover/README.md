@@ -27,7 +27,7 @@ Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOV
 | [Log 21](21-SESSION-2026-11-29.md) | Nota Kasir berlayout Khanza dengan subtotal per kelompok |
 | [Handover agen lain](15-HANDOVER-AGEN-LAIN.md) | Posisi, aturan pemilik, lingkungan, uji klik dan pekerjaan berikutnya |
 
-Log terbaru: [Sesi 30 - EXE lokal dan push source](30-SESSION-2026-11-30.md).
+Log terbaru: [Sesi 38 - transaksi billing parsial](38-SESSION-2026-11-30.md). Sesi 36–37 mencatat cetak dan rincian retur pembelian serta pondasi daftar tindakan parsial.
 
 ## Posisi terakhir
 

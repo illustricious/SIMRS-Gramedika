@@ -47,6 +47,12 @@ public sealed class ReturBeliView : PageView
         new("nm_bangsal", "Lokasi"), new("petugas", "Petugas"), new("jumlah_item", "Baris"),
         new("total", "Total", Money: true),
     ];
+    private static readonly Col[] KolomRincianCetak =
+    [
+        new("no_faktur", "Faktur"), new("kode_brng", "Kode"), new("nama_brng", "Barang"),
+        new("no_batch", "Batch"), new("satuan", "Satuan"), new("jml_retur", "Jumlah"),
+        new("h_retur", "Harga", Money: true), new("total", "Total", Money: true),
+    ];
 
     public ReturBeliView()
     {
@@ -85,6 +91,8 @@ public sealed class ReturBeliView : PageView
         var list = new DockPanel();
         var daftarBar = Ui.Bar(_cariDaftar, _period, Ui.Btn("Tampilkan", async (_, _) => await DaftarAsync()),
             Ui.Btn("Cetak PDF", async (_, _) => await CetakAsync(),
+                AppSession.CurrentUser?.HasPermission(ReturBeliRepository.Permission) == true),
+            Ui.Btn("Cetak Rincian", async (_, _) => await CetakRincianAsync(),
                 AppSession.CurrentUser?.HasPermission(ReturBeliRepository.Permission) == true),
             Ui.Btn("Batalkan Retur Terpilih", async (_, _) => await HapusTerpilihAsync(),
                 AppSession.CurrentUser?.HasPermission(ReturBeliRepository.Permission) == true));
@@ -219,6 +227,25 @@ public sealed class ReturBeliView : PageView
             _daftarTampil, [$"Total retur: Rp {Ui.Money(total)}"], await KopInstansi.MuatAsync(DatabaseSettings.Load()));
         System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = true });
     }, "PDF daftar retur dibuat.");
+
+    private async Task CetakRincianAsync()
+    {
+        if (AppSession.CurrentUser?.HasPermission(ReturBeliRepository.Permission) != true)
+        { Ui.Err(StatusText, "Akun ini tidak punya hak retur ke supplier."); return; }
+        if (Ui.Selected<Row>(_daftar) is not { } selected)
+        { Ui.Err(StatusText, "Pilih dokumen retur dari daftar."); return; }
+        await RunAsync(async () =>
+        {
+            var nomor = selected.S("no_retur_beli");
+            var rows = await _repo.RincianAsync(nomor);
+            if (rows.Count == 0) throw new InvalidOperationException("Rincian retur tidak ditemukan. Muat ulang daftar.");
+            var keterangan = $"No. retur: {nomor} | Tanggal: {Ui.Fmt(selected, new Col("tgl_retur", ""))}\n" +
+                             $"Suplier: {selected.S("nama_suplier")} | Lokasi: {selected.S("nm_bangsal")} | Petugas: {selected.S("petugas")}";
+            var path = ReportPdf.GeneratePdf("Rincian Retur Pembelian Farmasi", keterangan, KolomRincianCetak,
+                rows, [$"Total retur: Rp {Ui.Money(rows.Sum(r => r.D("total")))}"], await KopInstansi.MuatAsync(DatabaseSettings.Load()));
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = true });
+        }, "PDF rincian retur dibuat.");
+    }
 
     private async Task HapusTerpilihAsync()
     {

@@ -37,6 +37,15 @@ public partial class KasirView : UserControl
         var user = AppSession.CurrentUser;
         this.FindControl<Button>("PiutangButton")!.IsVisible = user?.HasPermission(PiutangPasienService.Izin) == true;
         this.FindControl<Button>("PenjualanFarmasiButton")!.IsVisible = user?.HasPermission(PenjualanTunaiService.IzinVerifikasi) == true;
+        this.FindControl<Button>("ParsialButton")!.IsVisible = user?.HasPermission("kasir_ralan") == true || user?.HasPermission("billing_ralan") == true;
+    }
+
+    private async void OnParsialClick(object? sender, RoutedEventArgs e)
+    {
+        if (_loading || _paying || _calling || AppSession.CurrentUser is not { } user || TopLevel.GetTopLevel(this) is not Window owner) return;
+        var noRawat = this.FindControl<TextBox>("NoRawatBox")!.Text?.Trim();
+        if (string.IsNullOrWhiteSpace(noRawat)) { Status("Masukkan No. Rawat dulu."); return; }
+        await new BillingParsialWindow(user, noRawat).ShowDialog(owner);
     }
 
     private async void OnPenjualanFarmasiClick(object? sender, RoutedEventArgs e)

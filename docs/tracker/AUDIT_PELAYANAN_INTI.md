@@ -2,7 +2,7 @@
 
 ## Cetak daftar retur pembelian — 30 November 2026
 
-Tab Daftar Retur menampilkan rincian barang dari dokumen terpilih dan menyediakan PDF berkop untuk daftar yang dimuat, dengan total retur. Periode mengacu pada hasil yang dimuat dan daftar dibatasi 3.000 dokumen. Khanza mencetak daftar baris barang melalui Jasper dan tabel sementara; PDF Gramedika merangkum per dokumen dan tidak menggunakan tabel sementara. Cetak rincian per barang dan pemeriksaan manual PDF/printer masih terbuka.
+Tab Daftar Retur menampilkan rincian barang dari dokumen terpilih dan menyediakan PDF berkop untuk daftar yang dimuat serta PDF rincian satu dokumen. Periode daftar mengacu pada hasil yang dimuat dan dibatasi 3.000 dokumen. Khanza mencetak daftar baris barang melalui Jasper dan tabel sementara; PDF daftar Gramedika merangkum per dokumen dan PDF rincian dicetak per dokumen tanpa tabel sementara. Pemeriksaan manual PDF dan printer masih terbuka.
 
 ## Cetak daftar Piutang Obat — 30 November 2026
 
@@ -86,7 +86,7 @@ Berbeda dari Khanza:
 
 Nota rawat jalan yang disimpan aplikasi ini tidak bisa dibatalkan lewat Khanza: `billing.no` kosong, sedangkan Khanza menganggap nota tanpa baris `No.Nota` sebagai billing parsial. Batalkan dari aplikasi ini.
 
-Belum ada: batal billing parsial, pembatasan tanggal pembatalan (Khanza juga tidak membatasinya), dan pencatatan alasan pembatalan.
+Catatan historis bagian ini: batal billing parsial belum ada pada saat audit ini. Pembatalan komponen yang dibayar Gramedika ditambahkan pada 30 November 2026; lihat [audit billing parsial](AUDIT_BILLING_PARSIAL.md). Pembatasan tanggal pembatalan (Khanza juga tidak membatasinya) dan pencatatan alasan pembatalan belum tersedia.
 
 `KasirBatalNotaTests` lulus pada MariaDB sintetis. Bayar lalu batalkan nota rawat jalan diklik lewat tes headless sementara dengan database sementara. Belum diuji: database RS atau salinannya dan bersamaan dengan klien Java.
 

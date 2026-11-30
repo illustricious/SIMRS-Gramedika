@@ -1,18 +1,26 @@
-# Audit awal billing parsial rawat jalan
+# Audit billing parsial rawat jalan — 30 November 2026
 
-Acuan `keuangan/DlgBilingParsialRalan.java` dan `KasirRepository` pada 30 November 2026. Ini catatan penelusuran, bukan fitur yang sudah dapat dipakai.
+Acuan: `keuangan/DlgBilingParsialRalan.java` pada sumber Khanza dan `schema_sik.sql`.
 
-- Java memilih komponen secara individual: tindakan dokter/paramedis, permintaan lab dan detail lab, radiologi, obat dan registrasi. Tindakan yang sudah ada ditandai `Suspen`; permintaan penunjang ditandai `Sudah`; obat dicatat di `permintaan_obat`, dan registrasi di `permintaan_registrasi`. Untuk komponen baru Java juga dapat membuat tindakan dan permintaan.
-- Nota memakai akhiran `/PS` dan disimpan di `nota_jalan`; rincian masuk `billing`, penerimaan ke `detail_nota_jalan`, jurnal dan `tagihan_sadewa` diperbarui, lalu `reg_periksa.status_bayar` menjadi `Sudah Bayar`. Pembatalan memilih komponen dan membalik penanda serta jurnal; nota dan billing dihapus jika jumlahnya habis.
-- Gramedika saat ini menolak nota `/PS` dan mengarahkan pengguna ke Khanza. `KasirRincian` hanya menyimpan nama, nilai dan jenis, bukan identitas baris sumber; memilih baris berdasarkan nama dan nilai dapat mengenai tindakan yang salah atau menggandakan pembayaran. `TagihanKunjungan` menganggap setiap baris billing sebagai tagihan yang sudah dikunci; ini perlu ditinjau untuk input pelayanan lanjutan pada nota parsial.
-- Sebelum membuka transaksi perlu identitas lengkap tiap baris sumber, penghitungan ulang di bawah kunci kunjungan, penanda yang cocok, jurnal per komponen, operasi berulang, pembatalan sebagian, serta interoperabilitas dengan nota `/PS` Java. Fixture harus memeriksa dua transaksi bersamaan, data berubah, rollback dan perhitungan ulang. Jangan mengaktifkan pembayaran memakai agregat rincian yang ada sekarang.
+## Yang tersedia
 
-Belum ada transaksi pembayaran atau pembatalan, layar, tes transaksi, atau uji bersama Java/database rumah sakit. `BillingParsialService.DaftarTindakanAsync` mulai menyediakan pembacaan tindakan dengan kunci lengkap dan pemeriksaan izin; daftar tersebut belum dihubungkan ke layar dan tidak melakukan perubahan data.
+Kasir menampilkan tindakan dokter, paramedis dan gabungan, registrasi, permintaan laboratorium PK/PA/MB, rincian laboratorium PK/MB, radiologi, serta obat Ralan. Daftar menunjukkan status dan nilai yang belum dibayar, serta dapat dicetak sebagai PDF.
 
-## Temuan identitas dan pembatalan
+Komponen berstatus `Belum` dapat dibayar satu per satu dengan akun bayar tanpa biaya admin. Pembayaran mengunci kunjungan, membaca ulang nilai dan status baris sumber memakai kunci lengkap, lalu menulis penanda sumber, nota `/PS`, billing, `detail_nota_jalan`, `tagihan_sadewa`, jurnal, dan catatan korelasi dalam satu transaksi. Pembatalan satu komponen yang dibayar Gramedika membalik penanda, jurnal yang tersimpan, penerimaan dan billing. Ketika seluruh komponen dibatalkan dan total billing nol, nota dihapus dan status kunjungan kembali `Belum Bayar`.
 
-Kunci tindakan dokter adalah `(no_rawat, kd_jenis_prw, kd_dokter, tgl_perawatan, jam_rawat)`; tindakan petugas menggunakan `nip`, dan gabungan menggunakan keduanya. Handler Java pada simpan dan pembatalan mencocokkan tanggal, jam, kunjungan dan jenis, tetapi tidak menyertakan dokter/petugas. Dua tindakan dengan jenis dan waktu sama tetapi petugas berbeda dapat sama-sama terkena. Implementasi Gramedika harus memakai kunci primer lengkap dan memeriksa tepat satu baris yang berubah; ini perbedaan keselamatan dari Java.
+Migrasi tambahan [20261130_billing_parsial.sql](../migrations/20261130_billing_parsial.sql) wajib dipasang sebelum fitur transaksi dipakai. Tabel `grm_billing_parsial` menyimpan kunci sumber, indeks billing dan rincian jurnal untuk pembatalan tepat sasaran. Aplikasi memberi pesan bila migrasi belum ada.
 
-Pembatalan Java memperlakukan tindakan `Suspen` dengan mengembalikannya ke `Belum`, sedangkan tindakan `Sudah` dihapus; ia menambahkan baris billing negatif dan jurnal pembalik. Ia mengurangi saldo `detail_nota_jalan` dan `tagihan_sadewa`, dan baru menghapus nota serta membuka status kunjungan bila jumlah `billing.totalbiaya` menjadi nol. Pembedaan asal tindakan ini perlu dipertahankan, termasuk saat menerima nota yang dibuat Java. Permintaan pemeriksaan memakai kunci `(noorder, kd_jenis_prw)` dan permintaan obat memakai `(tanggal, jam, no_rawat, kode_brng)`.
+## Perbedaan dan batas Khanza
 
-Guard saat ini menyamakan keberadaan baris billing dengan kunjungan tertagih penuh. Mengubah guard secara global hanya berdasarkan akhiran `/PS` belum cukup: setiap layanan perlu memeriksa status pembayaran komponennya agar komponen yang telah dibayar tidak diubah. Selain itu `KasirRepository` mengelompokkan rincian per jenis/nama/tarif, sehingga tidak dapat menjadi sumber pilihan tindakan individual.
+- Kunci tindakan mencakup dokter/petugas serta tanggal dan jam. Handler Java tidak selalu mencocokkan dokter/petugas saat simpan atau batal; dua tindakan sejenis pada waktu sama dapat terkena bersama. Gramedika mengharuskan tepat satu baris sumber berubah.
+- Gramedika hanya membatalkan komponen yang dibayar Gramedika dan tercatat pada tabel korelasi. Nota `/PS` yang berasal dari Java tetap dikelola di Khanza. Ini mencegah pembalikan jurnal tanpa identitas sumber yang lengkap.
+- Pembayaran tindakan dan penunjang memerlukan saldo akun suspense yang cukup pada jurnal kunjungan. Jika belum ada atau tidak cukup, pembayaran ditolak agar tidak mencatat pelunasan tanpa kewajiban yang telah terbentuk. Registrasi langsung mengkredit akun pendapatan registrasi.
+- Rincian lab PA dan pembuatan komponen baru dari dialog billing Java belum tersedia. Akun bayar dengan PPN atau biaya admin belum didukung.
+- Status `Suspen` pada tindakan mengikuti Khanza. Permintaan penunjang menjadi `Sudah`; obat dan registrasi memakai tabel penanda permintaan.
+- Nota parsial Java yang sudah ada, data rumah sakit, dan pemakaian bersamaan klien Java belum diuji. Migrasi perlu diterapkan dan akun suspense perlu direkonsiliasi sebelum penggunaan operasional.
+
+## Bukti uji
+
+Fixture sintetis `BillingParsialTests` memeriksa pembayaran dan pembatalan registrasi serta tindakan, dua komponen pada satu nota dengan pembatalan salah satu komponen, saldo suspense dan akun kas yang kembali setelah batal, serta rollback nota, penanda, jurnal dan tabel korelasi ketika penulisan billing gagal. Pada 30 November 2026, `tools/uji-fixture.ps1` lulus: backup tanpa TLS 3, fixture 89, alur penunjang 1, skema penuh 44, dan tes tanpa database 235 lulus dengan 60 dilewati. Build Debug lulus. Uji klik manual dan penggunaan bersama Java belum dilakukan.
+
+Guard tagihan penuh di modul lain tetap perlu diaudit per layanan sebelum input lanjutan setelah nota parsial. `KasirRepository` mengelompokkan rincian per jenis/nama/tarif, sehingga daftar agregatnya tidak dipakai untuk memilih sumber pembayaran parsial.

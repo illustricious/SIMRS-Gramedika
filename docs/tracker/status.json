@@ -1,4 +1,20 @@
 {
+  "jendela|keuangan/DlgBilingParsialRalan.java|DlgBilingParsialRalan": {
+    "status": "sebagian",
+    "bukti": "Kasir menampilkan komponen Ralan, PDF, bayar dan batal per komponen dengan kunci sumber lengkap dan jurnal atomik (BillingParsialWindow, BillingParsialTransaksi, BillingParsialTests). Fixture sintetis lulus. Rincian lab PA, komponen baru dan nota parsial Java belum didukung; lihat AUDIT_BILLING_PARSIAL.md."
+  },
+  "aksi|keuangan/DlgBilingParsialRalan.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "Bayar satu komponen Ralan tersimpan atomik dengan nota /PS, billing, penerimaan, jurnal dan tabel korelasi. Dua komponen pada satu nota diuji sintetis; akun bayar dengan biaya admin serta komponen baru belum didukung."
+  },
+  "aksi|keuangan/DlgBilingParsialRalan.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "Pembatalan satu pembayaran Gramedika membalik penanda sumber, jurnal dan penerimaan secara atomik. Fixture menguji pembatalan satu dari dua komponen. Pembayaran asal Java belum dapat dibatalkan di Gramedika."
+  },
+  "aksi|keuangan/DlgBilingParsialRalan.java|BtnCari": {
+    "status": "sebagian",
+    "bukti": "Daftar komponen Ralan dapat dimuat ulang di BillingParsialWindow; rincian lab PA belum tersedia. Lihat AUDIT_BILLING_PARSIAL.md."
+  },
   "aksi|rekammedis/RMDataCatatanKeperawatanRalan.java|BtnSimpan": {
     "status": "sebagian",
     "bukti": "Catatan Keperawatan Rawat Jalan: Simpan lewat mesin formulir (FormKlinisService) dengan hak menu, pemilik catatan dan batas waktu mengikuti handler Java. Diuji pada MariaDB sintetis; klik di aplikasi asli dan database RS belum diuji. Lihat AUDIT_REKAM_MEDIS.md."

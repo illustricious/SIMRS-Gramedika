@@ -4033,13 +4033,13 @@ popup|keuangan/DlgBilingParsialRalan.java|PopupObat|ppBersihkanObat	popup	PopupO
 popup|keuangan/DlgBilingParsialRalan.java|PopupObat|ppSemuaObat	popup	PopupObat > Pilih Semua	keuangan/DlgBilingParsialRalan.java:1660	belum diaudit	
 popup|keuangan/DlgBilingParsialRalan.java|PopupObatBayar|ppBersihkanObatBayar	popup	PopupObatBayar > Bersihkan Pilihan	keuangan/DlgBilingParsialRalan.java:1677	belum diaudit	
 popup|keuangan/DlgBilingParsialRalan.java|PopupObatBayar|ppSemuaObatBayar	popup	PopupObatBayar > Pilih Semua	keuangan/DlgBilingParsialRalan.java:1692	belum diaudit	
-aksi|keuangan/DlgBilingParsialRalan.java|BtnCari	aksi	BtnCari	keuangan/DlgBilingParsialRalan.java:1736	belum diaudit	
+aksi|keuangan/DlgBilingParsialRalan.java|BtnCari	aksi	BtnCari	keuangan/DlgBilingParsialRalan.java:1736	sebagian	Daftar komponen Ralan dapat dimuat ulang di BillingParsialWindow; rincian lab PA belum tersedia. Lihat AUDIT_BILLING_PARSIAL.md.
 aksi|keuangan/DlgBilingParsialRalan.java|BtnCariTindakan	aksi	BtnCariTindakan	keuangan/DlgBilingParsialRalan.java:1786	belum diaudit	
 aksi|keuangan/DlgBilingParsialRalan.java|BtnAllTindakan	aksi	BtnAllTindakan	keuangan/DlgBilingParsialRalan.java:1803	belum diaudit	
-aksi|keuangan/DlgBilingParsialRalan.java|BtnHapus	aksi	Hapus	keuangan/DlgBilingParsialRalan.java:1821	belum diaudit	
+aksi|keuangan/DlgBilingParsialRalan.java|BtnHapus	aksi	Hapus	keuangan/DlgBilingParsialRalan.java:1821	sebagian	Pembatalan satu pembayaran Gramedika membalik penanda sumber, jurnal dan penerimaan secara atomik. Fixture menguji pembatalan satu dari dua komponen. Pembayaran asal Java belum dapat dibatalkan di Gramedika.
 aksi|keuangan/DlgBilingParsialRalan.java|BtnKeluar	aksi	Keluar	keuangan/DlgBilingParsialRalan.java:1841	belum diaudit	
 aksi|keuangan/DlgBilingParsialRalan.java|BtnCariBayar	aksi	BtnCariBayar	keuangan/DlgBilingParsialRalan.java:1918	belum diaudit	
-aksi|keuangan/DlgBilingParsialRalan.java|BtnSimpan	aksi	Simpan	keuangan/DlgBilingParsialRalan.java:1950	belum diaudit	
+aksi|keuangan/DlgBilingParsialRalan.java|BtnSimpan	aksi	Simpan	keuangan/DlgBilingParsialRalan.java:1950	sebagian	Bayar satu komponen Ralan tersimpan atomik dengan nota /PS, billing, penerimaan, jurnal dan tabel korelasi. Dua komponen pada satu nota diuji sintetis; akun bayar dengan biaya admin serta komponen baru belum didukung.
 aksi|keuangan/DlgBilingParsialRalan.java|BtnNota	aksi	 Nota	keuangan/DlgBilingParsialRalan.java:1970	belum diaudit	
 aksi|keuangan/DlgBilingParsialRalan.java|BtnSeekDokter	aksi	BtnSeekDokter	keuangan/DlgBilingParsialRalan.java:2037	belum diaudit	
 aksi|keuangan/DlgBilingParsialRalan.java|BtnSeekPetugas	aksi	BtnSeekPetugas	keuangan/DlgBilingParsialRalan.java:2101	belum diaudit	
@@ -4047,7 +4047,7 @@ aksi|keuangan/DlgBilingParsialRalan.java|BtnSeekPetugas2	aksi	BtnSeekPetugas2	ke
 aksi|keuangan/DlgBilingParsialRalan.java|BtnSeekDokter2	aksi	BtnSeekDokter2	keuangan/DlgBilingParsialRalan.java:2212	belum diaudit	
 aksi|keuangan/DlgBilingParsialRalan.java|BtnSeekDokter1	aksi	BtnSeekDokter1	keuangan/DlgBilingParsialRalan.java:2294	belum diaudit	
 aksi|keuangan/DlgBilingParsialRalan.java|BtnSeekDokter3	aksi	BtnSeekDokter3	keuangan/DlgBilingParsialRalan.java:2335	belum diaudit	
-jendela|keuangan/DlgBilingParsialRalan.java|DlgBilingParsialRalan	jendela	DlgBilingParsialRalan	keuangan/DlgBilingParsialRalan.java:1	belum diaudit	
+jendela|keuangan/DlgBilingParsialRalan.java|DlgBilingParsialRalan	jendela	DlgBilingParsialRalan	keuangan/DlgBilingParsialRalan.java:1	sebagian	Kasir menampilkan komponen Ralan, PDF, bayar dan batal per komponen dengan kunci sumber lengkap dan jurnal atomik (BillingParsialWindow, BillingParsialTransaksi, BillingParsialTests). Fixture sintetis lulus. Rincian lab PA, komponen baru dan nota parsial Java belum didukung; lihat AUDIT_BILLING_PARSIAL.md.
 popup|keuangan/DlgBilingRalan.java|jPopupMenu1|MnInputTindakan	popup	jPopupMenu1 > Input Tindakan Ralan	keuangan/DlgBilingRalan.java:636	belum diaudit	
 popup|keuangan/DlgBilingRalan.java|jPopupMenu1|MnInputObat	popup	jPopupMenu1 > Input Obat/Barang/Alkes	keuangan/DlgBilingRalan.java:652	belum diaudit	
 popup|keuangan/DlgBilingRalan.java|jPopupMenu1|MnPeriksaLab	popup	jPopupMenu1 > Input Periksa Lab PK	keuangan/DlgBilingRalan.java:668	belum diaudit	

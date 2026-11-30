@@ -80,7 +80,7 @@ $lain = [ordered]@{
     RANAP = 'BillingRanapTests'; RUJUKAN = 'RujukanInternalTests'; TINDAKAN_RANAP = 'TindakanRanapInputTests'
     KUNCI = 'KunciTanggalTests'; GABUNG = 'RawatGabungTests'; OPERASI = 'OperasiTests'
     PIUTANG = 'PiutangPasienTests'; BIAYA = 'KasirPenyesuaianTests'; ORDER_RANAP = 'OrderRanapTests'
-    BATAL = 'KasirBatalNotaTests'; BAYI = 'KelahiranBayiTests'; PEMBELIAN = 'PembelianTests'; RETUR_BELI = 'ReturBeliTests'
+    BATAL = 'KasirBatalNotaTests'; PARSIAL = 'BillingParsialTests'; BAYI = 'KelahiranBayiTests'; PEMBELIAN = 'PembelianTests'; RETUR_BELI = 'ReturBeliTests'
     PIUTANG_OBAT = 'PiutangObatTests'
     RETUR_JUAL = 'ReturJualTests'
     OBAT_KASIR = 'KasirObatLangsungReturTests'
@@ -94,6 +94,7 @@ $sqlLain = ''
 foreach ($n in $lain.Keys) {
     $db = "simrs_$($n.ToLower())_fixture"
     $sqlLain += "DROP DATABASE IF EXISTS $db;`nCREATE DATABASE $db;`nUSE $db;`nSET FOREIGN_KEY_CHECKS=0;`n" + $ddlPenuh
+    if ($n -eq 'PARSIAL') { $sqlLain += (Get-Content 'docs/migrations/20261130_billing_parsial.sql' -Raw -Encoding UTF8) + "`n" }
 }
 
 $server = $null
