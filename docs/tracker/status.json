@@ -4816,8 +4816,8 @@
     "bukti": "Batalkan retur: stok dan batch dikembalikan, jurnal asal dibalik (ReturBeliRepository). Tes fixture lulus pada MariaDB sintetis; layar belum diklik, database RS belum diuji. Lihat AUDIT_PELAYANAN_INTI.md."
   },
   "aksi|inventory/DlgCariReturBeli.java|BtnPrint": {
-    "status": "kurang",
-    "bukti": "Cetak retur supplier belum tersedia pada layar baru."
+    "status": "sebagian",
+    "bukti": "ReturBeliView mencetak PDF daftar retur per dokumen dan total hasil yang dimuat. Khanza mencetak rincian barang; hasil PDF dan printer belum diuji manual."
   },
   "tile|D|btnReturJual": {
     "status": "sebagian",

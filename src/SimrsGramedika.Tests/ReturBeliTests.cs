@@ -74,6 +74,12 @@ public sealed class ReturBeliTests
         var nonbatch = Assert.Single(await repo.BarangTersediaAsync(invoice));
         nonbatch.JumlahRetur = 2;
         await repo.SimpanAsync(new(retur, nip, DateTime.Today), [nonbatch], nip);
+        var detailRetur = Assert.Single(await repo.RincianAsync(retur));
+        Assert.Equal(invoice, detailRetur.S("no_faktur"));
+        Assert.Equal(barang, detailRetur.S("kode_brng"));
+        Assert.Equal(2, detailRetur.D("jml_retur"));
+        Assert.Equal(2000, detailRetur.D("total"));
+        Assert.Empty(await repo.RincianAsync("TIDAK ADA"));
         Assert.Equal((6d, 2000d, 2000d, "Retur Beli", 8d, 6d), (
             Convert.ToDouble(await db.ScalarAsync("SELECT stok FROM gudangbarang WHERE kode_brng=@p0 AND kd_bangsal=@p1 AND no_batch='' AND no_faktur=''", barang, bangsal)),
             Convert.ToDouble(await db.ScalarAsync("SELECT total FROM detreturbeli WHERE no_retur_beli=@p0", retur)),

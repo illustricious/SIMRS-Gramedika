@@ -8,6 +8,10 @@ Menulis ulang SIMRS Khanza (Java Swing) menjadi aplikasi C#, .NET 10 dan Avaloni
 
 ## Posisi terbaru sesi 30
 
+Rincian barang retur pembelian tersedia pada daftar; lihat [sesi 35](35-SESSION-2026-11-30.md).
+
+Daftar retur pembelian dapat dicetak sebagai PDF; billing parsial masih dalam tahap pondasi baca saja. Lihat [sesi 34](34-SESSION-2026-11-30.md).
+
 Logo lengkap dipakai pada halaman login; cetak ulang nota Piutang Obat tersedia sebagai PDF. Lihat [log sesi 33](33-SESSION-2026-11-30.md).
 
 Daftar Piutang Obat memiliki cetak PDF hasil pencarian; batasnya dicatat di [audit pelayanan inti](../tracker/AUDIT_PELAYANAN_INTI.md#cetak-daftar-piutang-obat--30-november-2026). Periksa status Git dan hasil tes sebelum melanjutkan.

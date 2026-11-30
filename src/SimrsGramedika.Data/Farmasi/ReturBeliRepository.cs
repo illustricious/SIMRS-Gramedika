@@ -122,6 +122,18 @@ public sealed class ReturBeliRepository(DatabaseSettings settings)
             """, from.Date, to.Date, $"%{cari?.Trim()}%");
     }
 
+    public async Task<List<Row>> RincianAsync(string noRetur)
+    {
+        await using var db = await Db.OpenAsync(settings);
+        return await db.QueryAsync("""
+            SELECT d.no_faktur,d.kode_brng,COALESCE(b.nama_brng,'') nama_brng,d.no_batch,
+                   COALESCE(s.satuan,d.kode_sat,'') satuan,d.jml_retur,d.h_retur,d.total
+            FROM detreturbeli d LEFT JOIN databarang b ON b.kode_brng=d.kode_brng
+                 LEFT JOIN kodesatuan s ON s.kode_sat=d.kode_sat
+            WHERE d.no_retur_beli=@p0 ORDER BY d.no_faktur,d.kode_brng,d.no_batch
+            """, noRetur);
+    }
+
     public async Task SimpanAsync(ReturBeliHeader header, IReadOnlyList<ReturBeliLine> lines, string petugasKode)
     {
         var no = header.NoRetur.Trim();

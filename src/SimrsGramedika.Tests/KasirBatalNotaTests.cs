@@ -2,6 +2,7 @@ using SimrsGramedika.Config;
 using SimrsGramedika.Core.Auth;
 using SimrsGramedika.Data;
 using SimrsGramedika.Data.Sql;
+using SimrsGramedika.Data.Keuangan;
 
 namespace SimrsGramedika.Tests;
 
@@ -14,6 +15,29 @@ public sealed class KasirBatalNotaTests
             if (!int.TryParse(Environment.GetEnvironmentVariable("SIMRS_BATAL_FIXTURE_PORT"), out _))
                 Skip = "Memerlukan skema sintetis simrs_batal_fixture.";
         }
+    }
+
+    [FixtureFact]
+    public async Task DaftarTindakanParsialMempertahankanIdentitasPetugas()
+    {
+        var settings = new DatabaseSettings { Host = "127.0.0.1", Database = "simrs_batal_fixture", User = "root",
+            Port = int.Parse(Environment.GetEnvironmentVariable("SIMRS_BATAL_FIXTURE_PORT")!) };
+        var tanpaIzin = new BillingParsialService(settings, new AuthenticatedUser());
+        await Assert.ThrowsAsync<InvalidOperationException>(() => tanpaIzin.DaftarTindakanAsync("PARTIAL"));
+        await using var db = await Db.OpenAsync(settings);
+        await db.ExecAsync("SET SESSION sql_mode='', FOREIGN_KEY_CHECKS=0");
+        await db.ExecAsync("INSERT INTO jns_perawatan(kd_jenis_prw,nm_perawatan) VALUES ('PS01','Tindakan Sintetis')");
+        await db.ExecAsync("""
+            INSERT INTO rawat_jl_dr(no_rawat,kd_jenis_prw,kd_dokter,tgl_perawatan,jam_rawat,material,bhp,tarif_tindakandr,biaya_rawat,stts_bayar)
+            VALUES ('PARTIAL','PS01','D1','2026-01-01','09:00:00',0,0,100,100,'Belum'),
+                   ('PARTIAL','PS01','D2','2026-01-01','09:00:00',0,0,100,100,'Suspen')
+            """);
+        var service = new BillingParsialService(settings, new AuthenticatedUser { Permissions = new HashSet<string> { "billing_ralan" } });
+        var tindakan = await service.DaftarTindakanAsync("PARTIAL");
+        Assert.Equal(2, tindakan.Count);
+        Assert.Contains(tindakan, t => t.Dokter == "D1" && t.Status == "Belum" && t.Biaya == 100);
+        Assert.Contains(tindakan, t => t.Dokter == "D2" && t.Status == "Suspen" && t.Jam == TimeSpan.FromHours(9));
+        Assert.Empty(await service.DaftarTindakanAsync("LAIN"));
     }
 
     [FixtureFact]

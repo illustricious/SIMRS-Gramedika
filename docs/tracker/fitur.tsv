@@ -1730,7 +1730,7 @@ jendela|inventory/DlgCariPiutang.java|DlgCariPiutang	jendela	DlgCariPiutang	inve
 popup|inventory/DlgCariReturBeli.java|jPopupMenu1|ppHapus	popup	jPopupMenu1 > Hapus Retur	inventory/DlgCariReturBeli.java:184	sebagian	Batalkan retur: stok dan batch dikembalikan, jurnal asal dibalik (ReturBeliRepository). Tes fixture lulus pada MariaDB sintetis; layar belum diklik, database RS belum diuji. Lihat AUDIT_PELAYANAN_INTI.md.
 aksi|inventory/DlgCariReturBeli.java|BtnCari	aksi	BtnCari	inventory/DlgCariReturBeli.java:249	belum diaudit	
 aksi|inventory/DlgCariReturBeli.java|BtnAll	aksi	Semua	inventory/DlgCariReturBeli.java:278	belum diaudit	
-aksi|inventory/DlgCariReturBeli.java|BtnPrint	aksi	Cetak	inventory/DlgCariReturBeli.java:296	kurang	Cetak retur supplier belum tersedia pada layar baru.
+aksi|inventory/DlgCariReturBeli.java|BtnPrint	aksi	Cetak	inventory/DlgCariReturBeli.java:296	sebagian	ReturBeliView mencetak PDF daftar retur per dokumen dan total hasil yang dimuat. Khanza mencetak rincian barang; hasil PDF dan printer belum diuji manual.
 aksi|inventory/DlgCariReturBeli.java|BtnKeluar	aksi	Keluar	inventory/DlgCariReturBeli.java:314	belum diaudit	
 aksi|inventory/DlgCariReturBeli.java|btnSatuan	aksi	btnSatuan	inventory/DlgCariReturBeli.java:363	belum diaudit	
 aksi|inventory/DlgCariReturBeli.java|btnBarang	aksi	btnBarang	inventory/DlgCariReturBeli.java:398	belum diaudit	

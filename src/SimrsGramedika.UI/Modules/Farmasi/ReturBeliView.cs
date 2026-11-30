@@ -5,6 +5,7 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using SimrsGramedika.Config;
 using SimrsGramedika.Core.Auth;
+using SimrsGramedika.Data;
 using SimrsGramedika.Data.Farmasi;
 using SimrsGramedika.Data.Sql;
 using SimrsGramedika.UI.Modules.Shared;
@@ -32,8 +33,20 @@ public sealed class ReturBeliView : PageView
     private readonly DataGrid _daftar = Ui.Grid(new Col("no_retur_beli", "No.Retur"), new Col("tgl_retur", "Tanggal"),
         new Col("nama_suplier", "Suplier"), new Col("nm_bangsal", "Lokasi"), new Col("petugas", "Petugas"),
         new Col("jumlah_item", "Baris"), new Col("total", "Total"));
+    private readonly DataGrid _rincian = Ui.Grid(new Col("no_faktur", "Faktur"), new Col("kode_brng", "Kode"),
+        new Col("nama_brng", "Barang"), new Col("no_batch", "Batch"), new Col("satuan", "Satuan"),
+        new Col("jml_retur", "Jumlah"), new Col("h_retur", "Harga", Money: true), new Col("total", "Total", Money: true));
+    private int _versiPilihan;
     private readonly TextBlock _total = new() { FontWeight = Avalonia.Media.FontWeight.Bold, VerticalAlignment = VerticalAlignment.Center };
     private Row? _selectedInvoice;
+    private List<Row> _daftarTampil = [];
+    private string _periodeTampil = "";
+    private static readonly Col[] KolomCetak =
+    [
+        new("no_retur_beli", "No. Retur"), new("tgl_retur", "Tanggal"), new("nama_suplier", "Suplier"),
+        new("nm_bangsal", "Lokasi"), new("petugas", "Petugas"), new("jumlah_item", "Baris"),
+        new("total", "Total", Money: true),
+    ];
 
     public ReturBeliView()
     {
@@ -44,6 +57,7 @@ public sealed class ReturBeliView : PageView
         _faktur.DoubleTapped += async (_, _) => await PilihFakturAsync();
         _cariFaktur.KeyDown += async (_, e) => { if (e.Key == Key.Enter) await CariFakturAsync(); };
         _cariDaftar.KeyDown += async (_, e) => { if (e.Key == Key.Enter) await DaftarAsync(); };
+        _daftar.SelectionChanged += async (_, _) => await MuatRincianAsync();
 
         var noRetur = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Children =
             { _noRetur, Ui.Btn("Nomor otomatis", async (_, _) => await NomorOtomatisAsync()) } };
@@ -70,11 +84,15 @@ public sealed class ReturBeliView : PageView
 
         var list = new DockPanel();
         var daftarBar = Ui.Bar(_cariDaftar, _period, Ui.Btn("Tampilkan", async (_, _) => await DaftarAsync()),
+            Ui.Btn("Cetak PDF", async (_, _) => await CetakAsync(),
+                AppSession.CurrentUser?.HasPermission(ReturBeliRepository.Permission) == true),
             Ui.Btn("Batalkan Retur Terpilih", async (_, _) => await HapusTerpilihAsync(),
                 AppSession.CurrentUser?.HasPermission(ReturBeliRepository.Permission) == true));
         DockPanel.SetDock(daftarBar, Dock.Top);
         list.Children.Add(daftarBar);
-        list.Children.Add(_daftar);
+        _daftar.Height = 240;
+        DockPanel.SetDock(_daftar, Dock.Top); list.Children.Add(_daftar);
+        list.Children.Add(_rincian);
         Build("Retur Pembelian Farmasi", new TabControl
         {
             Items = { new TabItem { Header = "Input Retur", Content = form }, new TabItem { Header = "Daftar Retur", Content = list } },
@@ -171,10 +189,36 @@ public sealed class ReturBeliView : PageView
 
     private async Task DaftarAsync() => await RunAsync(async () =>
     {
-        var rows = await _repo.DaftarAsync(_period.From, _period.To, _cariDaftar.Text);
+        _versiPilihan++; _rincian.ItemsSource = null;
+        var dari = _period.From; var sampai = _period.To;
+        var rows = await _repo.DaftarAsync(dari, sampai, _cariDaftar.Text);
+        _daftarTampil = rows;
+        _periodeTampil = $"Periode {dari:dd/MM/yyyy} s.d. {sampai:dd/MM/yyyy} (maksimal 3000 dokumen)";
         Ui.FillRows(_daftar, rows.Select(r => new GridRow([r.S("no_retur_beli"), r.S("tgl_retur"), r.S("nama_suplier"),
             r.S("nm_bangsal"), r.S("petugas"), r.S("jumlah_item"), Ui.Money(r.D("total"))], r)));
     });
+
+    private async Task MuatRincianAsync()
+    {
+        var versi = ++_versiPilihan;
+        _rincian.ItemsSource = null;
+        if (Ui.Selected<Row>(_daftar) is not { } selected) return;
+        await RunAsync(async () =>
+        {
+            var rows = await _repo.RincianAsync(selected.S("no_retur_beli"));
+            if (versi == _versiPilihan) Ui.Fill(_rincian, rows);
+        });
+    }
+
+    private async Task CetakAsync() => await RunAsync(async () =>
+    {
+        if (AppSession.CurrentUser?.HasPermission(ReturBeliRepository.Permission) != true)
+            throw new InvalidOperationException("Akun ini tidak punya hak retur ke supplier.");
+        var total = _daftarTampil.Sum(r => r.D("total"));
+        var path = ReportPdf.GeneratePdf("Daftar Retur Pembelian Farmasi", _periodeTampil, KolomCetak,
+            _daftarTampil, [$"Total retur: Rp {Ui.Money(total)}"], await KopInstansi.MuatAsync(DatabaseSettings.Load()));
+        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = true });
+    }, "PDF daftar retur dibuat.");
 
     private async Task HapusTerpilihAsync()
     {
