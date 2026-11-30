@@ -6,7 +6,7 @@ Status 29 November 2026. Repo GitHub `illustricious/SIMRS-Gramedika`, branch `ma
 
 Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOVER-AGEN-LAIN.md).
 
-1. Buka [log sesi terbaru](39-SESSION-2026-11-30.md) untuk posisi git, progres, pekerjaan berjalan, calon pekerjaan dan prompt pindah sesi. Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
+1. Buka [log sesi terbaru](40-SESSION-2026-11-30.md) untuk posisi git, progres, pekerjaan berjalan, calon pekerjaan dan prompt pindah sesi. Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
 2. Cek `git status --short` dan `git log -5 --oneline`. Commit source, EXE lokal di `dist/`, dan release GitHub adalah tiga hal terpisah.
 3. Jalankan `powershell -ExecutionPolicy Bypass -File tools\uji-fixture.ps1` untuk memastikan keadaan awal ([runbook](01-RUNBOOK.md#skrip-tes-fixture)).
 4. Buka [peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md), [tracker HTML](../tracker/GRAFIK.html) dan [prioritas](../tracker/PRIORITAS.md). Angka 1.041 dari 1.224 adalah cakupan tile yang punya layar, bukan kesetaraan fungsi. Tile Menu L yang ditunda berjumlah 183; pemilik menyiapkan bridging sebagai aplikasi terpisah ([log 12](12-SESSION-2026-11-27.md#bridging-di-aplikasi-terpisah)).
@@ -27,7 +27,7 @@ Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOV
 | [Log 21](21-SESSION-2026-11-29.md) | Nota Kasir berlayout Khanza dengan subtotal per kelompok |
 | [Handover agen lain](15-HANDOVER-AGEN-LAIN.md) | Posisi, aturan pemilik, lingkungan, uji klik dan pekerjaan berikutnya |
 
-Log terbaru: [Sesi 38 - transaksi billing parsial, riwayat, dan penomoran nota serentak](38-SESSION-2026-11-30.md). Sesi 36–37 mencatat cetak dan rincian retur pembelian serta pondasi daftar tindakan parsial.
+Log terbaru: [Sesi 40 - formulir Pengkajian Pasien Terminal dan Uji Fungsi/Prosedur KFR](40-SESSION-2026-11-30.md). Sesi 38–39 mencatat billing parsial dan persiapan installer lintas platform.
 
 ## Posisi terakhir
 
@@ -47,7 +47,7 @@ Log terbaru: [Sesi 38 - transaksi billing parsial, riwayat, dan penomoran nota s
 - Cek "kunjungan sudah ditagih" disatukan di `TagihanKunjungan` dan mengikuti Khanza (hanya baris `billing`).
 - Pengaturan tanggal mundur Khanza tersedia pada profil koneksi.
 - Order rawat jalan yang belum diproses bisa dibatalkan; layar laporan generik bisa dicetak PDF berkop.
-- Peta fungsi: paling banyak 44% pasangan tabel-aksi tulis jendela Java punya padanan (968 dari 2.202, tanpa bridging); 254 tile hanya menampilkan data yang di Java bisa diisi. Analisis statis, angka batas atas.
+- Peta fungsi: analisis statis menunjukkan 1.079 dari 2.202 pasangan tabel-aksi tulis (49%), 496 dari 980 tabel (51%), dan 356 dari 743 jendela Java (48%) punya semua padanan tulis. Angka batas atas, bukan jaminan setara alur. Cakupan tile 1.041 dari 1.224; 183 tile Menu L ditunda.
 - Layar Rawat Inap dan menu klinis Rawat Jalan punya tombol pencarian formulir ([log 14](14-SESSION-2026-11-28.md#tombol-formulir)).
-- Tes terakhir 29 November: skrip fixture lulus (87 fixture, 1 alur penunjang, 40 skema penuh; tanpa database 234 lulus, 54 dilewati).
+- Tes terakhir 30 November: fixture lulus (backup 3, fixture 91, alur penunjang 1, skema penuh 44; tanpa database 237 lulus, 60 dilewati).
 - Belum diuji pada database RS, bersama klien Java, atau dengan klik di aplikasi memakai database. EXE lokal terbaru `202611281617` (dari `66759e7`) memuat semua fitur di atas; catatan ujinya di handover 15. Pre-release GitHub tertinggal dari source.

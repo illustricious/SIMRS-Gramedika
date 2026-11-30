@@ -24,6 +24,33 @@ public sealed class FormKlinisTests
         Assert.Equal("Tidak", pernah.Awal);
     }
 
+    [Fact]
+    public void PenilaianPasienTerminalMengikutiIsianDanAturanKhanza()
+    {
+        var form = Assert.IsType<FormKlinis>(FormKlinisKatalog.Cari("btnPenilaianPasienTerminal"));
+        Assert.Equal(("penilaian_pasien_terminal", "penilaian_pasien_terminal", PemilikForm.Petugas),
+            (form.Tabel, form.Izin, form.Pemilik));
+        Assert.True(form.SatuPerKunjungan);
+        Assert.False(form.Batas48Jam || form.CekWaktuRegistrasi || form.IkutKunciTanggal);
+        Assert.Equal(new[] { "diagnosa", "rps", "rpd", "td", "nadi", "suhu", "spo2", "skala_nyeri", "kebutuhan_spiritual_pasien" },
+            form.Isian.Where(i => i.Wajib).Select(i => i.Kolom));
+        Assert.Equal(new[] { "Sedang", "Jelek", "Sangat Jelek" }, form.Isian.Single(i => i.Kolom == "keadaan_umum").Pilihan);
+        Assert.Equal("10", form.Isian.Single(i => i.Kolom == "skala_nyeri").Pilihan![^1]);
+    }
+
+    [Fact]
+    public void UjiFungsiKfrMengikutiIsianDanAturanKhanza()
+    {
+        var form = Assert.IsType<FormKlinis>(FormKlinisKatalog.Cari("btnUjiFungsiKFR"));
+        Assert.Equal(("uji_fungsi_kfr", "uji_fungsi_kfr", PemilikForm.Dokter),
+            (form.Tabel, form.Izin, form.Pemilik));
+        Assert.True(form.SatuPerKunjungan);
+        Assert.False(form.Batas48Jam || form.CekWaktuRegistrasi || form.IkutKunciTanggal);
+        Assert.Equal(new[] { "diagnosis_fungsional", "diagnosis_medis", "hasil_didapat", "kesimpulan", "rekomedasi" },
+            form.Isian.Where(i => i.Wajib).Select(i => i.Kolom));
+        Assert.Equal(new[] { 50, 50, 100, 100, 100 }, form.Isian.Select(i => i.Maks));
+    }
+
     public sealed class FixtureFactAttribute : FactAttribute
     {
         public FixtureFactAttribute()

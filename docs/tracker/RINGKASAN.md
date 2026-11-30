@@ -2,7 +2,7 @@
 
 | Jenis | belum diaudit | layar tersedia | kurang | sebagian | selesai | ditunda | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| popup | 2236 | 0 | 230 | 186 | 0 | 0 | 2652 |
+| popup | 2236 | 0 | 228 | 188 | 0 | 0 | 2652 |
 | aksi | 9771 | 0 | 196 | 692 | 13 | 1 | 10673 |
 | jendela | 1263 | 0 | 0 | 31 | 0 | 0 | 1294 |
 | tile | 0 | 1038 | 0 | 3 | 0 | 183 | 1224 |

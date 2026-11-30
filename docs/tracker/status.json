@@ -664,9 +664,10 @@
     "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnPenilaianLain|MnPenilaianPasienTerminal": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu menampilkan Pengkajian Lain-lain pada Registrasi dan meneruskan btnPenilaianPasienTerminal ke FormKlinis; akses hak dan klik diuji headless. Form dapat simpan/ubah/hapus lewat mesin FormKlinis dan fixture sintetis. Klik manual belum diuji."
   },
+  "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRehabMedik|MnUjiFungsiKFR":{"status":"sebagian","bukti":"PatientContextMenu menyediakan RM Rehab Medik pada Registrasi dan meneruskan btnUjiFungsiKFR; form dokter dapat simpan/ubah/hapus lewat mesin FormKlinis. Klik menu headless dan fixture MariaDB sintetis lulus; klik manual dan cetak Jasper belum diuji."},
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnPenilaianLain|MnPenilaianKorbanKekerasan": {
     "status": "kurang",
     "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."

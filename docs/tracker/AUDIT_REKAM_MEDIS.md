@@ -210,3 +210,15 @@ Fixture sintetis `FormKlinisTests` mencakup simpan, ubah, hapus, izin, kepemilik
 `RMDataCatatanKeperawatanRanap.java` dipadankan dengan `btnCatatanKeperawatanRanap`. Catatan disimpan per tanggal dan jam, dengan uraian wajib, hak `catatan_keperawatan_ranap`, petugas pemilik, batas 48 jam, waktu registrasi dan kunci tanggal melalui mesin formulir bersama. Beberapa catatan pada satu kunjungan diuji dengan fixture sintetis, termasuk penghapusan satu catatan tanpa menghapus yang lain.
 
 Uraian dibatasi 1.000 karakter sesuai kolom pada skema Khanza; kontrol Java menerima 2.000 karakter meski kolom hanya 1.000. Cetak memakai PDF generik, belum templat Jasper khusus atau daftar dan pencarian lintas kunjungan yang setara. Klik manual, hasil cetak dan penggunaan bersama klien Java atau salinan database RS belum diuji. Status tetap sebagian.
+
+## Pengkajian pasien terminal (30 November 2026)
+
+`RMPenilaianPasienTerminal.java` tersedia sebagai formulir yang dapat diisi dari klik kanan pasien pada Registrasi → Data Rekam Medis → Pengkajian Lain-lain → Pengkajian Pasien Terminal. Formulir menyimpan satu catatan per kunjungan ke `penilaian_pasien_terminal`, dengan hak `penilaian_pasien_terminal` dan pemilik petugas (`nip`). Field wajib dan pilihan mengikuti Java serta enum DDL. Mesin `FormKlinis` menangani validasi, simpan, ubah, hapus dan cetak.
+
+Java tidak menerapkan batas 48 jam, kunci tanggal mundur atau waktu minimal registrasi pada handler form ini; definisi baru mengikuti perilaku tersebut. Klik menu dan routing diuji headless, serta fixture FormKlinis menguji siklus data memakai MariaDB sintetis. Klik manual, cetak dibandingkan dengan Jasper, penggunaan bersama klien Java dan database rumah sakit belum diuji.
+
+## Uji Fungsi/Prosedur KFR (30 November 2026)
+
+`RMUjiFungsiKFR.java` kini tersedia dari klik kanan Registrasi → Data Rekam Medis → RM Rehab Medik → Uji Fungsi/Prosedur KFR dan tile Menu M. Form menyimpan satu catatan per kunjungan ke `uji_fungsi_kfr`, dengan hak `uji_fungsi_kfr` dan pemilik dokter (`kd_dokter`). Lima uraian wajib serta batas kolom 50/100 karakter mengikuti Java dan DDL. Java tidak membatasi jam registrasi, tanggal mundur atau waktu ubah/hapus; definisi mengikuti perilaku tersebut.
+
+Fixture FormKlinis menguji operasi tulis dengan MariaDB sintetis; routing menu dan izin diuji headless. Cetak Jasper khusus Java, klik manual, database rumah sakit dan penggunaan bersamaan dengan klien Java belum diuji.

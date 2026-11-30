@@ -115,7 +115,7 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | RM Rehab Medik → Pengkajian Terapi Wicara | kurang | 19763 |
 | RM Rehab Medik → Penatalaksanaan Terapi Okupasi | kurang | 19764 |
 | RM Rehab Medik → Layanan Kedokteran Fisik & Rehabilitasi | kurang | 19765 |
-| RM Rehab Medik → Uji Fungsi/Prosedur KFR | kurang | 19766 |
+| RM Rehab Medik → Uji Fungsi/Prosedur KFR | sebagian | 19766 |
 | Risiko Jatuh & Fungsional → Pengkajian Lanjutan Risiko Jatuh Dewasa | kurang | 19608 |
 | Risiko Jatuh & Fungsional → Pengkajian Lanjutan Risiko Jatuh Anak | kurang | 19609 |
 | Risiko Jatuh & Fungsional → Pengkajian Lanjutan Risiko Jatuh Lansia | kurang | 19610 |
@@ -127,7 +127,7 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | Pengkajian Lain-lain → Pengkajian Tambahan Bunuh Diri | kurang | 19684 |
 | Pengkajian Lain-lain → Pengkajian Tambahan Perilaku Kekerasan | kurang | 19685 |
 | Pengkajian Lain-lain → Pengkajian Tambahan Melarikan Diri | kurang | 19686 |
-| Pengkajian Lain-lain → Pengkajian Pasien Terminal | kurang | 19687 |
+| Pengkajian Lain-lain → Pengkajian Pasien Terminal | sebagian | 19687 |
 | Pengkajian Lain-lain → Pengkajian Korban Kekerasan | kurang | 19688 |
 | Pengkajian Lain-lain → Pengkajian Pasien Penyakit Menular | kurang | 19689 |
 | Pengkajian Lain-lain → Pengkajian Pasien Imunitas Rendah | kurang | 19690 |
