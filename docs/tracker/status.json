@@ -189,7 +189,7 @@
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMSkrining|MnSkriningMerokokUsiaSekolahRemaja": {
     "status": "sebagian",
-    "bukti": "PatientContextMenu.Screen, MainWindow.HandlePatientMenuAsync dan ReportRepository.RunForVisitAsync — laporan skrining baca-saja untuk nomor rawat terpilih; input dan ubah belum tersedia."
+    "bukti": "PatientContextMenu.Screen membuka FormKlinisView dari nomor rawat terpilih; FormSkrining.MerokokUsiaSekolah memetakan isian dan pilihan master_sekolah ke tabel Khanza. Fixture sintetis simpan/ubah/hapus dan lookup lulus; klik manual belum dijalankan."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMSkrining|MnSkriningKekerasanPadaWanita": {
     "status": "sebagian",
@@ -269,7 +269,7 @@
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMSkrining|MnSkriningInstrumen|MnSkriningInstrumenMentalEmosional": {
     "status": "sebagian",
-    "bukti": "PatientContextMenu.Screen, MainWindow.HandlePatientMenuAsync dan ReportRepository.RunForVisitAsync — laporan skrining baca-saja untuk nomor rawat terpilih; input dan ubah belum tersedia."
+    "bukti": "PatientContextMenu.Screen membuka FormKlinisView untuk kunjungan terpilih; FormSkrining.MentalEmosional mengikuti layar Java yang menyimpan pada skrining_instrumen_acrs. Fixture sintetis umum lulus; klik manual belum dijalankan."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMSkrining|MnSkriningInstrumen|MnSkriningInstrumenAMT": {
     "status": "sebagian",
@@ -1581,7 +1581,7 @@
   },
   "popup|simrskhanza/DlgIGD.java|jPopupMenu1|MnDataRM|MnRMSkrining|MnSkriningMerokokUsiaSekolahRemaja": {
     "status": "sebagian",
-    "bukti": "PatientContextMenu.Screen, MainWindow.HandlePatientMenuAsync dan ReportRepository.RunForVisitAsync — laporan skrining baca-saja untuk nomor rawat terpilih; input dan ubah belum tersedia."
+    "bukti": "PatientContextMenu.Screen membuka FormKlinisView dari nomor rawat terpilih; FormSkrining.MerokokUsiaSekolah memetakan isian dan pilihan master_sekolah ke tabel Khanza. Fixture sintetis simpan/ubah/hapus dan lookup lulus; klik manual belum dijalankan."
   },
   "popup|simrskhanza/DlgIGD.java|jPopupMenu1|MnDataRM|MnRMSkrining|MnSkriningKekerasanPadaWanita": {
     "status": "sebagian",
@@ -1661,7 +1661,7 @@
   },
   "popup|simrskhanza/DlgIGD.java|jPopupMenu1|MnDataRM|MnRMSkrining|MnSkriningInstrumen|MnSkriningInstrumenMentalEmosional": {
     "status": "sebagian",
-    "bukti": "PatientContextMenu.Screen, MainWindow.HandlePatientMenuAsync dan ReportRepository.RunForVisitAsync — laporan skrining baca-saja untuk nomor rawat terpilih; input dan ubah belum tersedia."
+    "bukti": "PatientContextMenu.Screen membuka FormKlinisView untuk kunjungan terpilih; FormSkrining.MentalEmosional mengikuti layar Java yang menyimpan pada skrining_instrumen_acrs. Fixture sintetis umum lulus; klik manual belum dijalankan."
   },
   "popup|simrskhanza/DlgIGD.java|jPopupMenu1|MnDataRM|MnRMSkrining|MnSkriningInstrumen|MnSkriningInstrumenAMT": {
     "status": "sebagian",

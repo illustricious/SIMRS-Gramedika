@@ -64,10 +64,8 @@ public static class PatientContextMenu
             MenuItem Screen(string label, string key)
             {
                 var form = SimrsGramedika.Data.RekamMedis.FormKlinisKatalog.Cari(key);
-                if (form is null && (!SimrsGramedika.Data.Master.MenuMSpecs.Reports.TryGetValue(key, out var report) || report.VisitSql is null))
-                    return Entry(label);
-                return Entry(label, hasVisit && user is not null &&
-                    (form is not null ? Can(form.Izin) : LegacyTilePermissions.CanSeeTile(user, key))
+                if (form is null) return Entry(label);
+                return Entry(label, hasVisit && Can(form.Izin)
                         ? () => Run(() => execute(new(patient.NoRawat, patient.NoRekamMedis, patient.NamaPasien, PatientMenuAction.Skrining, key)))
                         : null);
             }

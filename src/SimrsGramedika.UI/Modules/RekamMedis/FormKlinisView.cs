@@ -95,6 +95,8 @@ public sealed class FormKlinisView : PageView
     public override async Task ReloadAsync() => await JalankanAsync(async () =>
     {
         _akun = await _service.PemilikAkunAsync();
+        foreach (var f in _form.Isian.Where(f => f.LookupSql is not null))
+            ((LookupBox)_editors[f.Kolom]).SetItems(await _service.LookupAsync(f.LookupSql!));
         await MuatAsync();
         _siap = true;
     });
@@ -164,7 +166,11 @@ public sealed class FormKlinisView : PageView
     private Control Buat(IsianKlinis f)
     {
         Control kontrol;
-        if (f.Pilihan is not null)
+        if (f.LookupSql is not null)
+        {
+            kontrol = new LookupBox { PlaceholderText = $"Cari {f.Label.ToLowerInvariant()}" };
+        }
+        else if (f.Pilihan is not null)
         {
             var pilihan = new ComboBox { MinWidth = 160, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch };
             pilihan.SelectionChanged += (_, _) => Hitung();
@@ -189,6 +195,7 @@ public sealed class FormKlinisView : PageView
 
     private Dictionary<string, string> BacaIsian() => _form.Isian.ToDictionary(f => f.Kolom, f => _editors[f.Kolom] switch
     {
+        LookupBox l => l.Kode,
         ComboBox c => c.SelectedItem as string ?? "",
         TextBox t => t.Text ?? "",
         _ => "",
@@ -196,7 +203,8 @@ public sealed class FormKlinisView : PageView
 
     private void Atur(IsianKlinis f, string nilai)
     {
-        if (_editors[f.Kolom] is ComboBox c)
+        if (_editors[f.Kolom] is LookupBox l) l.Kode = nilai;
+        else if (_editors[f.Kolom] is ComboBox c)
         {
             // Nilai tersimpan di luar daftar tetap ditampilkan agar tidak berubah diam-diam.
             var daftar = f.Pilihan!.ToList();

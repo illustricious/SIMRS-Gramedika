@@ -154,7 +154,12 @@ public sealed class FormKlinisTests
     public void SetiapFormulirTerhubungKeDaftarDanHakTile()
     {
         Assert.Equal(FormKlinisKatalog.Semua.Count, FormKlinisKatalog.Semua.Select(f => f.Tile).Distinct().Count());
-        Assert.Equal(FormKlinisKatalog.Semua.Count, FormKlinisKatalog.Semua.Select(f => f.Tabel).Distinct().Count());
+        Assert.Equal(FormKlinisKatalog.Semua.Count - 1, FormKlinisKatalog.Semua.Select(f => f.Tabel).Distinct().Count());
+        Assert.Equal(FormKlinisKatalog.Cari("btnSkriningInstrumenACRS")!.Tabel,
+            FormKlinisKatalog.Cari("btnSkriningInstrumenMentalEmosional")!.Tabel);
+        var merokok = Assert.IsType<FormKlinis>(FormKlinisKatalog.Cari("btnSkriningMerokokUsiaSekolah"));
+        Assert.Equal("skrining_perilaku_merokok_sekolah_remaja", merokok.Tabel);
+        Assert.NotNull(merokok.Isian.Single(i => i.Kolom == "kd_sekolah").LookupSql);
         foreach (var form in FormKlinisKatalog.Semua)
         {
             Assert.True(SimrsGramedika.Data.Master.MenuMSpecs.Reports.TryGetValue(form.Tile, out var daftar), form.Tile);
@@ -278,6 +283,7 @@ public sealed class FormKlinisTests
         await db.ExecAsync("INSERT INTO petugas(nip,nama) VALUES ('P1','Petugas Satu'),('P2','Petugas Dua')");
         await db.ExecAsync("INSERT INTO dokter(kd_dokter,nm_dokter) VALUES ('D1','Dokter Satu')");
         await db.ExecAsync("INSERT INTO pegawai(nik,nama) VALUES ('P1','Pegawai Satu'),('P2','Pegawai Dua')");
+        await db.ExecAsync("INSERT INTO master_sekolah(kd_sekolah,nm_sekolah) VALUES ('S1','Sekolah Uji')");
 
         var sekarang = (DateTime)(await db.ScalarAsync("SELECT NOW()"))!;
         sekarang = sekarang.AddTicks(-(sekarang.Ticks % TimeSpan.TicksPerSecond));
@@ -295,9 +301,14 @@ public sealed class FormKlinisTests
             var bukan = form.Pemilik == PemilikForm.Dokter ? petugas : dokter;
             FormKlinisService Layanan(AuthenticatedUser u) => new(settings, u, form, "R1");
             var service = Layanan(akun);
+            if (form.Isian.FirstOrDefault(i => i.LookupSql is not null) is { } lookup)
+            {
+                var pilihan = await service.LookupAsync(lookup.LookupSql!);
+                Assert.Contains(("S1", "Sekolah Uji"), pilihan);
+            }
             // Tinggi badan 1 cm membuat IMT tidak muat di kolomnya, jadi diberi nilai wajar.
             var isi = form.Isian.Where(i => !i.Otomatis).ToDictionary(i => i.Kolom,
-                i => i.Pilihan?[^1] ?? (i.Kolom == "tinggi_badan" ? "100" : i.Maks > 0 ? "1" : ""));
+                i => i.LookupSql is not null ? "S1" : i.Pilihan?[^1] ?? (i.Kolom == "tinggi_badan" ? "100" : i.Maks > 0 ? "1" : ""));
             if (form.Periksa is not null)
                 Assert.Null(form.Periksa(Hitungan(form, isi)));
 
@@ -331,7 +342,7 @@ public sealed class FormKlinisTests
 
             // Bukan pemilik ditolak, termasuk bila ia berhak atas menunya.
             // Formulir tanpa isian teks diubah lewat pilihan pertamanya.
-            var kolomUbah = form.Isian.FirstOrDefault(i => i is { Otomatis: false, Pilihan: null }) ?? form.Isian.First(i => !i.Otomatis);
+            var kolomUbah = form.Isian.FirstOrDefault(i => i is { Otomatis: false, Pilihan: null, LookupSql: null }) ?? form.Isian.First(i => !i.Otomatis);
             var nilaiBaru = kolomUbah.Pilihan?[0] ?? "2";
             var baru = new Dictionary<string, string>(isi) { [kolomUbah.Kolom] = nilaiBaru };
             await Assert.ThrowsAsync<InvalidOperationException>(() => Layanan(lain).UbahAsync(catatan, sekarang, "", baru));

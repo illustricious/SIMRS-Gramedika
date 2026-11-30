@@ -1382,14 +1382,6 @@ public partial class MainWindow : Window
                 await new Modules.Pasien.CatatanPasienWindow(request, _user).ShowDialog(this);
                 return;
 
-            case PatientMenuAction.Skrining when request.TileKey is { } key && _user is not null &&
-                !string.IsNullOrWhiteSpace(request.NoRawat) && LegacyTilePermissions.CanSeeTile(_user, key) &&
-                SimrsGramedika.Data.Master.MenuMSpecs.Reports.TryGetValue(key, out var report) && report.VisitSql is not null:
-                var screening = new Modules.Shared.ReportView(report, request.NoRawat);
-                screening.BackRequested += Back;
-                await OpenFeatureAsync(screening, screening.ReloadAsync);
-                return;
-
             case PatientMenuAction.DataRekamMedis when _user?.HasPermission("pasien") == true:
                 var pasien = new Modules.Pasien.PasienView();
                 pasien.BackRequested += Back;

@@ -55,7 +55,7 @@ Perbedaan khusus kelompok ini:
 
 ## Skrining dan penilaian risiko (28 November 2026)
 
-Empat puluh formulir di `Data/RekamMedis/FormSkrining.cs`: 7 penilaian risiko dan fungsional, serta 33 skrining. Klik kanan pasien mengelompokkannya ke **Skrining** dan **Risiko Jatuh, Dekubitus & Fungsional**.
+Empat puluh dua formulir di `Data/RekamMedis/FormSkrining.cs`: 7 penilaian risiko dan fungsional, serta 35 skrining. Klik kanan pasien mengelompokkannya ke **Skrining** dan **Risiko Jatuh, Dekubitus & Fungsional**.
 
 Aturan waktu mengikuti handler tiap jendela:
 
@@ -104,6 +104,8 @@ Isian "usulan" (misalnya kesimpulan CURB-65, SRQ, ACRS, AMT, ESAT, TBC, TOLAC, h
 | Skrining Risiko Kanker Paru | `RMSkriningRisikoKankerParu.java` |
 | Skrining Risiko Kanker Payudara | `RMSkriningRisikoKankerPayudara.java` |
 | Skrining Risiko Kanker Serviks | `RMSkriningRisikoKankerServiks.java` |
+| Skrining Merokok Usia Sekolah & Remaja | `RMSkriningMerokokUsiaSekolahRemaja.java` |
+| Skrining Instrumen Mental Emosional Anak | `RMSkriningInstrumenMentalEmosional.java` |
 | Skrining Instrumen SRQ | `RMSkriningSRQ.java` |
 | Skrining TBC | `RMSkriningTBC.java` |
 | Skrining TOLAC (Poli Kebidanan) | `RMSkriningTOLAC.java` |
@@ -118,11 +120,11 @@ Perbedaan dari Khanza pada kelompok ini:
 - Skrining yang menghitung IMT, hipertensi dan anemia menolak simpan bila angka yang dibutuhkan kosong atau tidak masuk akal; Khanza menyimpannya.
 - Mengikuti Khanza apa adanya, perlu dikonfirmasi pengguna klinis: pada TBC dengan kontak erat, satu gejala dijawab Tidak sudah menghasilkan "Kontak Erat"; ejaan "Risikio Berat" (nutrisi anak) dan "?70" (interpretasi PSI) mengikuti enum tabel; Java menulis "11,9 - 11 g/dl'" dengan tanda petik, di sini nilai enumnya.
 
-Belum ditambahkan:
+Catatan tambahan:
 
-- Skrining Perilaku Merokok Usia Sekolah: perlu pemilih master sekolah.
-- Skrining Mental Emosional: layar Java menulis ke tabel `skrining_instrumen_acrs`, sama dengan ACRS.
-- MPP Form B: punya kolom tanggal tambahan.
+- **Skrining Merokok Usia Sekolah:** form input klik kanan memuat pemilih `master_sekolah` dan menyimpan kode sekolah ke `skrining_perilaku_merokok_sekolah_remaja`. Fixture sintetis mencakup lookup, simpan, ubah dan hapus; klik manual belum dijalankan.
+- **Mental Emosional:** form input memakai data dan tabel `skrining_instrumen_acrs`, sama seperti layar Java; izin menu tetap `skrining_instrumen_mental_emosional`. Fixture sintetis umum lulus; klik manual belum dijalankan.
+- MPP Form B belum ditambahkan karena punya kolom tanggal tambahan.
 
 ## Peringatan dini / EWS (28 November 2026)
 

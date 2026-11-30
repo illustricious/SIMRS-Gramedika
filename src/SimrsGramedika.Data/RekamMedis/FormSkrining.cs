@@ -14,8 +14,9 @@ internal static class FormSkrining
     private static IsianKlinis T(string kolom, string label, int maks, bool wajib = false, string? bagian = null) =>
         new(kolom, label, maks, Wajib: wajib, Bagian: bagian);
 
-    private static IsianKlinis P(string kolom, string label, string[] pilihan, string? awal = null, string? bagian = null) =>
-        new(kolom, label, Pilihan: pilihan, Bagian: bagian, Awal: awal);
+    private static IsianKlinis P(string kolom, string label, string[] pilihan, string? awal = null, string? bagian = null,
+        bool kosongSebagaiNull = true) =>
+        new(kolom, label, Pilihan: pilihan, Bagian: bagian, Awal: awal, KosongSebagaiNull: kosongSebagaiNull);
 
     /// <summary>Kolom hitungan.</summary>
     private static IsianKlinis H(string kolom, string label, string? bagian = null) =>
@@ -726,6 +727,51 @@ internal static class FormSkrining
         SatuPerKunjungan = true,
         Usul = isi => int.TryParse(Teks(isi, "nilai_total_acrs"), out var n)
             ? Satu("kesimpulan", n >= 13 ? "Anak Kemungkinan Dengan GPPH" : "Kondisi Normal") : [],
+    };
+
+    // Khanza membuka formulir yang sama dan menyimpan ke skrining_instrumen_acrs untuk
+    // menu Mental Emosional; hanya nama menu dan hak aksesnya yang berbeda.
+    private static FormKlinis MentalEmosional => Acrs with
+    {
+        Tile = "btnSkriningInstrumenMentalEmosional",
+        Judul = "Skrining Instrumen Mental Emosional Anak",
+        Izin = "skrining_instrumen_mental_emosional",
+    };
+
+    private static FormKlinis MerokokUsiaSekolah => Buat(
+        "btnSkriningMerokokUsiaSekolah", "Skrining Merokok Usia Sekolah & Remaja",
+        "skrining_perilaku_merokok_sekolah_remaja", "skrining_perilaku_merokok_sekolah_remaja",
+        [
+            P("kelas", "Kelas", [.. Enumerable.Range(1, 12).Select(x => x.ToString(CultureInfo.InvariantCulture))], bagian: "I. Perilaku Merokok"),
+            new("kd_sekolah", "Asal Sekolah", Maks: 5, LookupSql: "SELECT kd_sekolah AS kode, COALESCE(nm_sekolah,kd_sekolah) AS nama FROM master_sekolah ORDER BY nm_sekolah,kd_sekolah"),
+            P("apakah_anda_merokok", "Apakah Anda merokok?", ["Ya, Setiap Hari", "Ya, Kadang-kadang", "Pernah Mencoba Walau Hanya 1 Hisapan", "Tidak Merokok/Tidak Pernah Mencoba"]),
+            T("jumlah_batang_rokok", "Jumlah Batang Rokok", 4),
+            P("jumlah_batang_rokok_hariminggu", "Satuan", ["Batang/Hari", "Batang/Minggu", ""], kosongSebagaiNull: false),
+            P("jenis_rokok_yang_digunakan", "Jenis Rokok", ["Rokok Konvensional : Rokok Filter/Putih, Kretek, Tingwe, dll", "Rokok Elektronik : Vape, IQOS, dll", "Keduanya", "Lainnya", ""], kosongSebagaiNull: false),
+            T("jenis_rokok_yang_digunakan_keterangan", "Keterangan Jenis Rokok", 40),
+            T("usia_mulai_merokok", "Usia Mulai Merokok", 3),
+            P("alasan_mulai_merokok", "Alasan Mulai Merokok", ["Ikut-ikutan Teman", "Pengaruh Keluarga", "Rasa Ingin Tahu", "Terpaksa Oleh Teman/Lingkungan", "Mengisi Waktu Luang", "Menghilangkan Stress", "Lainnya", ""], kosongSebagaiNull: false),
+            T("alasan_mulai_merokok_keterangan", "Keterangan Alasan", 40),
+            T("sudah_berapa_lama_merokok", "Lama Merokok", 5),
+            P("bagaimana_biasanya_mendapatkan_rokok", "Cara Mendapatkan Rokok", ["Beli Batangan", "Beli Bungkusan", "Dapat Dari Teman/Saudara/Keluarga", "Lainnya", ""], kosongSebagaiNull: false),
+            T("bagaimana_biasanya_mendapatkan_rokok_keterangan", "Keterangan Cara Mendapatkan", 40),
+            P("keinginan_berhenti_merokok", "Ingin Berhenti Merokok?", ["Ya", "Tidak", ""], kosongSebagaiNull: false),
+            P("alasan_utama_berhenti_merokok", "Alasan Berhenti", ["Kondisi Kesehatan", "Motivasi Diri Sendiri", "Disarankan Orangtua/Guru/Teman", "Tidak Mampu Beli/Mahal", "Lainnya", ""], kosongSebagaiNull: false),
+            T("alasan_utama_berhenti_merokok_keterangan", "Keterangan Alasan Berhenti", 40),
+            P("tahu_dampak_kesehatan_merokok", "Tahu Dampak Kesehatan?", ["Ya", "Tidak"], bagian: "II. Pengetahuan Tentang Rokok"),
+            P("dampak_kesehatan_dari_merokok_yang_diketahui", "Dampak yang Diketahui", ["Kecanduan", "Batuk", "Gigi Kuning & Mulut Berbau", "Sistem Pernapasan Terganggu", ""], kosongSebagaiNull: false),
+            P("tahu_merokok_pintu_masuk_narkoba", "Tahu Merokok Pintu Masuk Narkoba?", ["Ya", "Tidak"]),
+            P("melihat_orang_merokok_di_sekolah", "Melihat Orang Merokok di Sekolah?", ["Ya", "Tidak"], bagian: "III. Sumber Paparan Perilaku Merokok"),
+            P("orang_yang_paling_sering_merokok_disekolah", "Orang yang Paling Sering Dilihat", ["Teman/Kakak Kelas", "Guru/Kepala Sekolah", "Satpam/Supir/Penjaga Kantin", "Lainnya", ""], kosongSebagaiNull: false),
+            T("orang_yang_paling_sering_merokok_disekolah_keterangan", "Keterangan", 40),
+            P("ada_anggota_keluarga_di_rumah_yang_merokok", "Anggota Keluarga Merokok?", ["Ya", "Tidak"]),
+            P("teman_dekat_banyakyang_merokok", "Teman Dekat Merokok?", ["Ya", "Tidak"]),
+            P("dilakukan_pemeriksaan_kadar_co_pernapasan", "Pemeriksaan CO Pernapasan", ["Ya", "Tidak, Alat & BMHP Tidak Tersedia", "Tidak, BMHP Tidak Tersedia"], bagian: "IV. Pemeriksaan Kadar CO Pernapasan"),
+            T("hasil_pemeriksaan_co_pernapasan", "Hasil CO Pernapasan (ppm)", 5),
+        ]) with
+    {
+        SatuPerKunjungan = true,
+        KolomPemilikKhusus = "nip",
     };
 
     private static FormKlinis Amt => Buat(
@@ -1758,9 +1804,9 @@ internal static class FormSkrining
         GiziKehamilan, LanjutanRisikoJatuhAnak, LanjutanRisikoJatuhGeriatri, LanjutanRisikoJatuhLansia, LanjutanRisikoJatuhPsikiatri, LanjutanFungsional,
         Dekubitus, RisikoJatuhNeonatus, AdiksiNikotin, Anemia, CURB65, DiabetesMelitus,
         Frailty, Hipertensi, IndraPendengaran, Acrs, Amt, Esat,
-        Sdq, KankerKolorektal, Kekerasan, GigiBalita, GigiDewasa, GigiLansia,
+        Sdq, MentalEmosional, KankerKolorektal, Kekerasan, GigiBalita, GigiDewasa, GigiLansia,
         GigiRemaja, KesehatanPenglihatan, Mpp, NutrisiAnak, NutrisiDewasa, NutrisiLansia,
         Obesitas, Puma, Psi, KankerParu, KankerPayudara, KankerServiks,
-        Srq, Tbc, Tolac, Thalassemia,
+        Srq, Tbc, Tolac, Thalassemia, MerokokUsiaSekolah,
     ];
 }

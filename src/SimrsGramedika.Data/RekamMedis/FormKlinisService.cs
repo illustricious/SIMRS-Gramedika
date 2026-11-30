@@ -66,6 +66,14 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
             $"%{kata.Trim()}%");
     }
 
+    /// <summary>Memuat pilihan lookup statis yang didefinisikan oleh formulir.</summary>
+    public async Task<List<(string Kode, string Nama)>> LookupAsync(string sql)
+    {
+        PastikanIzin();
+        await using var db = await Db.OpenAsync(settings);
+        return (await db.QueryAsync(sql)).Select(r => (r.S("kode"), r.S("nama"))).ToList();
+    }
+
     /// <summary>Akun ini tidak boleh memilih tanggal dan jam catatan.</summary>
     public bool TanggalTerkunci => form.IkutKunciTanggal && KunciTanggal.Aktif(settings, user.IsAdminUtama);
 
@@ -106,7 +114,8 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
             kolom.Add(isian.Kolom);
             var teks = nilai[isian.Kolom];
             // Pilihan dan angka hitungan yang kosong disimpan NULL; teks kosong tetap string kosong seperti Khanza.
-            args.Add(teks.Length == 0 && (isian.Pilihan is not null || isian.Otomatis) ? null : teks);
+            args.Add(teks.Length == 0 && isian.KosongSebagaiNull &&
+                (isian.Pilihan is not null || isian.Otomatis || isian.LookupSql is not null) ? null : teks);
         }
 
         try
