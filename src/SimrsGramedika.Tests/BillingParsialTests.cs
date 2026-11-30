@@ -117,5 +117,14 @@ public sealed class BillingParsialTests
             await db.StrAsync("SELECT status_bayar FROM reg_periksa WHERE no_rawat='PARSIAL002'"),
             await db.CountAsync("SELECT COUNT(*) FROM nota_jalan WHERE no_rawat='PARSIAL002'"),
             await db.CountAsync("SELECT COUNT(*) FROM billing WHERE no_rawat='PARSIAL002'")));
+
+        // Dua kunjungan berbeda dapat memperoleh nomor /PS secara bersamaan tanpa bentrok.
+        await Kunjungan("PARSIAL003");
+        await Kunjungan("PARSIAL004");
+        var nomor = await Task.WhenAll(
+            service.BayarAsync("PARSIAL003", reg with { SourceKey = "reg|PARSIAL003" }, "Tunai Uji"),
+            service.BayarAsync("PARSIAL004", reg with { SourceKey = "reg|PARSIAL004" }, "Tunai Uji"));
+        Assert.NotEqual(nomor[0], nomor[1]);
+        Assert.Equal(2L, await db.CountAsync("SELECT COUNT(*) FROM nota_jalan WHERE no_rawat IN ('PARSIAL003','PARSIAL004')"));
     }
 }

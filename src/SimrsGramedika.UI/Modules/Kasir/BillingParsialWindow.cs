@@ -21,6 +21,7 @@ internal sealed class BillingParsialWindow : Window
     private readonly BillingParsialTransaksi _transaksi;
     private readonly string _noRawat;
     private IReadOnlyList<TindakanParsial> _rows = [];
+    private HashSet<string> _pembayaranAktif = [];
     private readonly ComboBox _akunBayar = new() { MinWidth = 220, PlaceholderText = "Pilih akun pembayaran" };
     private readonly Button _bayar = Ui.Btn("Bayar Komponen", async (s, _) =>
     {
@@ -48,6 +49,7 @@ internal sealed class BillingParsialWindow : Window
         atas.Children.Add(Ui.Bar(new TextBlock { Text = "Akun bayar" }, _akunBayar, _bayar, _batalkan));
         DockPanel.SetDock(atas, Dock.Top); layout.Children.Add(atas);
         var bawah = Ui.Bar(_status, Ui.Btn("Muat Ulang", async (_, _) => await MuatAsync()),
+            Ui.Btn("Riwayat", async (_, _) => await TampilkanRiwayatAsync()),
             Ui.Btn("Cetak PDF", async (_, _) => await CetakAsync()),
             Ui.Btn("Tutup", (_, _) => Close()));
         DockPanel.SetDock(bawah, Dock.Bottom); layout.Children.Add(bawah);
@@ -65,6 +67,8 @@ internal sealed class BillingParsialWindow : Window
             _akunBayar.ItemsSource = akun;
             if (_akunBayar.SelectedIndex < 0 && akun.Count > 0) _akunBayar.SelectedIndex = 0;
             var rows = await _service.DaftarTindakanAsync(_noRawat);
+            _pembayaranAktif = (await _transaksi.RiwayatAsync(_noRawat))
+                .Where(r => r.Status == "Aktif").Select(r => r.SourceKey).ToHashSet(StringComparer.Ordinal);
             _rows = rows;
             Ui.FillRows(_grid, rows.Select(r => new GridRow([r.Jenis, r.Kode, r.Nama, r.Dokter, r.Petugas,
                 r.Tanggal?.ToString("dd/MM/yyyy") ?? "", r.Jam?.ToString(@"hh\:mm\:ss") ?? "",
@@ -81,7 +85,8 @@ internal sealed class BillingParsialWindow : Window
     {
         var selected = Ui.Selected<TindakanParsial>(_grid);
         _bayar.IsEnabled = selected?.Status == "Belum" && _akunBayar.SelectedItem is string;
-        _batalkan.IsEnabled = selected?.Status is "Suspen" or "Sudah";
+        _batalkan.IsEnabled = selected?.Status is "Suspen" or "Sudah"
+            && _pembayaranAktif.Contains(selected.SourceKey);
     }
 
     private async Task BayarAsync()
@@ -134,6 +139,31 @@ internal sealed class BillingParsialWindow : Window
                 await KopInstansi.MuatAsync(DatabaseSettings.Load()));
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = true });
             Ui.Info(_status, "PDF daftar komponen dibuat.");
+        }
+        catch (Exception ex) { Ui.Err(_status, ex.Message); }
+    }
+
+    private async Task TampilkanRiwayatAsync()
+    {
+        try
+        {
+            var rows = await _transaksi.RiwayatAsync(_noRawat);
+            var grid = Ui.Grid(new("waktu", "Waktu bayar", 150), new("layanan", "Layanan", 220),
+                new("akun", "Akun bayar", 150), new("jumlah", "Jumlah", 130),
+                new("status", "Status", 100), new("petugas", "Petugas", 110),
+                new("batal", "Waktu batal", 150), new("pembatal", "Dibatalkan oleh", 130));
+            Ui.FillRows(grid, rows.Select(r => new GridRow([
+                r.Waktu.ToString("dd/MM/yyyy HH:mm"), r.NamaLayanan, r.NamaBayar,
+                Ui.Money((double)r.Jumlah), r.Status, r.Petugas,
+                r.WaktuBatal?.ToString("dd/MM/yyyy HH:mm") ?? "", r.PetugasBatal
+            ], r)));
+            var dialog = new Window
+            {
+                Title = $"Riwayat Billing Parsial · {_noRawat}", Width = 1120, Height = 440,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                Content = new DockPanel { Margin = new Thickness(14), Children = { grid } },
+            };
+            await dialog.ShowDialog(this);
         }
         catch (Exception ex) { Ui.Err(_status, ex.Message); }
     }

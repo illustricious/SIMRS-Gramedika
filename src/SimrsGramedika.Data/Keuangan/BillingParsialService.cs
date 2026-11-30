@@ -10,7 +10,7 @@ public sealed record TindakanParsial(string Jenis, string Kode, string Dokter, s
 
 public sealed class BillingParsialService(DatabaseSettings settings, AuthenticatedUser user)
 {
-    /// <summary>Hanya membaca komponen tersimpan; belum melakukan pembayaran atau pembatalan.</summary>
+    /// <summary>Membaca komponen tersimpan; transaksi pembayaran dikelola BillingParsialTransaksi.</summary>
     public async Task<IReadOnlyList<TindakanParsial>> DaftarTindakanAsync(string noRawat)
     {
         if (!user.HasPermission("kasir_ralan") && !user.HasPermission("billing_ralan"))

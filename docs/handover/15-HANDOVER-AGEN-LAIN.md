@@ -8,7 +8,9 @@ Menulis ulang SIMRS Khanza (Java Swing) menjadi aplikasi C#, .NET 10 dan Avaloni
 
 ## Posisi terbaru sesi 30
 
-Billing parsial di Kasir kini mendukung daftar dan PDF komponen Ralan, pembayaran satu komponen serta pembatalan pembayaran yang dibuat Gramedika. Migrasi tabel korelasi wajib dipasang; nota parsial buatan Java tetap ditangani Khanza. Seluruh fixture sintetis lulus. Rincian lab PA belum tampil. Lihat [sesi 38](38-SESSION-2026-11-30.md) dan [audit](../tracker/AUDIT_BILLING_PARSIAL.md).
+Billing parsial di Kasir kini mendukung daftar dan PDF komponen Ralan, pembayaran satu komponen, pembatalan pembayaran Gramedika, serta riwayat bayar/batal. Tombol batal hanya aktif untuk pembayaran Gramedika yang masih aktif. Nomor nota `/PS` diseri-kan antar klien Gramedika; fixture membayar dua kunjungan serentak dan seluruh suite sintetis lulus (3 backup, 89 fixture, 1 alur penunjang, 44 skema penuh, 235 tanpa database; 60 dilewati). Migrasi `docs/migrations/20261130_billing_parsial.sql` wajib dipasang sebelum transaksi. Nota parsial buatan Java tetap ditangani Khanza; rincian lab PA dan komponen baru dari dialog billing belum tersedia. Build Debug lulus dengan peringatan lama; UI belum diklik manual, database RS dan penggunaan bersama Java belum diuji. Lihat [sesi 38](38-SESSION-2026-11-30.md) dan [audit](../tracker/AUDIT_BILLING_PARSIAL.md).
+
+Commit pembayaran parsial awal `d22d5ca`; perubahan riwayat dan penomoran nota menyusul pada commit berikutnya. Periksa `git log -2` dan `git status -sb` saat memulai sesi baru. Repo terakhir berada 3 commit di depan `origin/master` sebelum commit lanjutan; belum ada push. Folder `Logo/` tetap lokal dan EXE tidak di-commit.
 
 Cetak rincian satu retur pembelian tersedia; lihat [sesi 37](37-SESSION-2026-11-30.md).
 

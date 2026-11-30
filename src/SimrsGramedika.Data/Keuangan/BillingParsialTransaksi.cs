@@ -5,6 +5,9 @@ using SimrsGramedika.Data.Sql;
 
 namespace SimrsGramedika.Data.Keuangan;
 
+public sealed record RiwayatPembayaranParsial(string SourceKey, DateTime Waktu, string NamaLayanan, string NamaBayar,
+    decimal Jumlah, string Status, string Petugas, DateTime? WaktuBatal, string PetugasBatal);
+
 /// <summary>Payment and exact reversal for Gramedika-created partial outpatient billing rows.</summary>
 public sealed class BillingParsialTransaksi(DatabaseSettings settings, AuthenticatedUser user)
 {
@@ -22,6 +25,23 @@ public sealed class BillingParsialTransaksi(DatabaseSettings settings, Authentic
         return (await db.QueryAsync("""
             SELECT nama_bayar FROM akun_bayar WHERE COALESCE(ppn,0)=0 AND COALESCE(kd_rek,'')<>'' ORDER BY nama_bayar
             """)).Select(r => r.S("nama_bayar")).ToArray();
+    }
+
+    public async Task<IReadOnlyList<RiwayatPembayaranParsial>> RiwayatAsync(string noRawat)
+    {
+        PastikanIzin();
+        if (string.IsNullOrWhiteSpace(noRawat)) throw new ArgumentException("No. Rawat wajib diisi.", nameof(noRawat));
+        await using var db = await Db.OpenAsync(settings);
+        await PastikanMigrasiAsync(db);
+        var rows = await db.QueryAsync("""
+            SELECT source_key,waktu_buat,nama_layanan,nama_bayar,jumlah,status,petugas_buat,waktu_batal,petugas_batal
+            FROM grm_billing_parsial WHERE no_rawat=@p0 ORDER BY id DESC
+            """, noRawat);
+        return rows.Select(r => new RiwayatPembayaranParsial(r.S("source_key"),
+            Convert.ToDateTime(r["waktu_buat"]), r.S("nama_layanan"), r.S("nama_bayar"),
+            Convert.ToDecimal(r["jumlah"]), r.S("status"), r.S("petugas_buat"),
+            r["waktu_batal"] is null or DBNull ? null : Convert.ToDateTime(r["waktu_batal"]),
+            r.S("petugas_batal"))).ToArray();
     }
 
     public async Task<string> BayarAsync(string noRawat, TindakanParsial dipilih, string akunBayar)
@@ -81,7 +101,7 @@ public sealed class BillingParsialTransaksi(DatabaseSettings settings, Authentic
             }
 
             var now = Convert.ToDateTime(await db.ScalarAsync("SELECT NOW()"));
-            var noNota = notaLama.Length > 0 ? notaLama : await BuatNomorNotaAsync(db, now);
+            var noNota = notaLama;
             var noIndex = checked((int)await db.CountAsync("""
                 SELECT COALESCE(MAX(noindex),-1)+1 FROM billing WHERE no_rawat=@p0 FOR UPDATE
                 """, noRawat));
@@ -91,8 +111,13 @@ public sealed class BillingParsialTransaksi(DatabaseSettings settings, Authentic
 
             await TandaiTerbayarAsync(db, noRawat, komponen);
             if (notaLama.Length == 0)
-                await db.ExecAsync("INSERT INTO nota_jalan(no_rawat,no_nota,tanggal,jam) VALUES (@p0,@p1,@p2,@p3)",
-                    noRawat, noNota, now.Date, now.TimeOfDay);
+                await db.WithNamedLockAsync($"simrs.nota.jalan.ps.{db.Conn.Database}.{now:yyyyMMdd}",
+                    "Nomor nota parsial sedang dibuat oleh pengguna lain. Coba lagi.", async () =>
+                {
+                    noNota = await BuatNomorNotaAsync(db, now);
+                    await db.ExecAsync("INSERT INTO nota_jalan(no_rawat,no_nota,tanggal,jam) VALUES (@p0,@p1,@p2,@p3)",
+                        noRawat, noNota, now.Date, now.TimeOfDay);
+                });
             await db.ExecAsync("""
                 INSERT INTO billing(noindex,no_rawat,tgl_byr,no,nm_perawatan,pemisah,biaya,jumlah,tambahan,totalbiaya,status)
                 VALUES (@p0,@p1,@p2,@p3,@p4,':',@p5,@p6,0,@p7,@p8)
