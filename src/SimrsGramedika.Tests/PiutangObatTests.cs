@@ -110,5 +110,16 @@ public sealed class PiutangObatTests
         Assert.Equal(8, await db.CountAsync("SELECT stok FROM gudangbarang WHERE kode_brng='OB01'"));
         Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM piutang WHERE nota_piutang='PD02'"));
         Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM detailpiutang WHERE nota_piutang='PD02'"));
+        var pembatal = new AuthenticatedUser { UserId = "uji", Permissions = new HashSet<string> { "piutang_obat" } };
+        await Assert.ThrowsAsync<InvalidOperationException>(() => repo.BatalkanNotaAsync("PD01", new AuthenticatedUser()));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => repo.BatalkanNotaAsync("PD01", pembatal));
+        Assert.Equal(8, await db.CountAsync("SELECT stok FROM gudangbarang WHERE kode_brng='OB01'"));
+        await db.ExecAsync("DELETE FROM bayar_piutang WHERE no_rawat='PD01'");
+        await repo.BatalkanNotaAsync("PD01", pembatal);
+        Assert.Equal(10, await db.CountAsync("SELECT stok FROM gudangbarang WHERE kode_brng='OB01'"));
+        Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM piutang WHERE nota_piutang='PD01'"));
+        Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM detailpiutang WHERE nota_piutang='PD01'"));
+        Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM riwayat_barang_medis WHERE kode_brng='OB01' AND posisi='Piutang' AND status='Hapus'"));
+        Assert.Equal(8900, await db.CountAsync("SELECT kredit FROM detailjurnal WHERE kd_rek='PIO' AND no_jurnal=(SELECT no_jurnal FROM jurnal WHERE no_bukti='PD01' AND keterangan LIKE 'BATAL PIUTANG OBAT%')"));
     }
 }

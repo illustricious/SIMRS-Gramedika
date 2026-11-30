@@ -5,6 +5,9 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
 using SimrsGramedika.Core.Auth;
+using SimrsGramedika.Config;
+using SimrsGramedika.Data.Kepegawaian;
+using SimrsGramedika.Data.Master;
 using SimrsGramedika.UI.Modules.Shared;
 
 namespace SimrsGramedika.UI;
@@ -1144,15 +1147,11 @@ public partial class MainWindow : Window
         switch (label)
         {
             case "Presensi Pegawai":
-                var category = this.FindControl<ComboBox>("MenuCategoryCombo")!;
-                if (category.ItemsSource is not null)
-                    category.SelectedIndex = Array.FindIndex(LegacyMenuCatalog.Categories,
-                        name => name.StartsWith("[C]", StringComparison.Ordinal));
-                ShowPage(Page.Menu);
+                if (sender is Control presensiAnchor) ShowPresensiMenu(presensiAnchor);
                 return;
 
             case "Informasi":
-                _ = OpenInformasiAsync();
+                if (sender is Control informasiAnchor) ShowInformasiMenu(informasiAnchor);
                 return;
 
             case "Tentang Program":
@@ -1169,6 +1168,96 @@ public partial class MainWindow : Window
         }
 
         _ = ShowNotImplementedAsync(label);
+    }
+
+    private void ShowPresensiMenu(Control anchor)
+    {
+        var menu = new ContextMenu();
+        menu.Items.Add(TopbarItem("Presensi Pegawai", () => _ = OpenKhanzaWebAsync("Presensi Pegawai", "presensi")));
+        menu.Items.Add(TopbarItem("Belum Datang", () => _ = OpenPageAsync(new ReportView(PresensiTopbarSpecs.BelumDatang))));
+        menu.Items.Add(TopbarItem("Sudah Pulang", () => _ = OpenPageAsync(new ReportView(PresensiTopbarSpecs.SudahPulang))));
+        var bulanan = MenuCSpecs.Masters["btnRekapBulanan"];
+        var bulananItem = TopbarItem("Rekap Bulanan", () => _ = OpenPageAsync(new ReportView(
+            new ReportSpec("Rekap Bulanan", bulanan.ListSql, bulanan.Display, ReportPeriod.Month))));
+        bulananItem.IsEnabled = _user is not null && LegacyTilePermissions.CanSeeTile(_user, "btnRekapBulanan");
+        menu.Items.Add(bulananItem);
+        var kehadiran = TopbarItem("Rekap Kehadiran", () => OnLegacyTileClick("btnRekapPresensi", "Rekap Kehadiran"));
+        kehadiran.IsEnabled = _user is not null && LegacyTilePermissions.CanSeeTile(_user, "btnRekapPresensi");
+        menu.Items.Add(kehadiran);
+        var pegawai = _user is { IsAdminUtama: false } user ? user.UserId : "";
+        var cuti = TopbarItem("Pengajuan Cuti", () => _ = OpenPageAsync(new MasterView(PresensiTopbarSpecs.PengajuanSendiri(pegawai))));
+        cuti.IsEnabled = !string.IsNullOrWhiteSpace(pegawai);
+        menu.Items.Add(cuti);
+        OpenTopbarMenu(anchor, menu);
+    }
+
+    private void ShowInformasiMenu(Control anchor)
+    {
+        var menu = new ContextMenu();
+        var labels = new[] { "Pasien Kamar Inap", "Telusur Kunjungan Pasien", "Penggunaan Kamar Inap", "Ketersediaan Stok Darah UTD" };
+        for (var i = 0; i < labels.Length; i++)
+        {
+            var index = i;
+            menu.Items.Add(TopbarItem(labels[i], () => _ = OpenInformasiAsync(index)));
+        }
+        menu.Items.Add(new Separator());
+        var tarif = new MenuItem { Header = "Tarif" };
+        foreach (var (label, spec) in new[]
+                 {
+                     ("Kamar", MenuKSpecs.Masters["btnKamar"]),
+                     ("Laboratorium", MenuKSpecs.Masters["btnTarifLab"]),
+                     ("Radiologi", MenuKExtraSpecs.Masters["btnTarifRadiologi"]),
+                     ("Operasi & VK", MenuKExtraSpecs.Masters["btnPaketOperasi"]),
+                     ("Rawat Jalan", MenuKSpecs.Masters["btnTindakanRalan"]),
+                     ("Rawat Inap", MenuKSpecs.Masters["btnTindakanRanap"]),
+                 })
+            tarif.Items.Add(TopbarItem(label, () => _ = OpenTopbarReportAsync(label, spec)));
+        menu.Items.Add(tarif);
+
+        var dashboard = new MenuItem { Header = "Dashboard" };
+        dashboard.Items.Add(TopbarItem("Jadwal Praktek Dokter", () => _ = OpenMenuAInformasiAsync(true)));
+        foreach (var (label, path) in new[] { ("Info Bed 1", "bed3.php"), ("Info Bed 2", "bed4.php"),
+                     ("Info Jadwal Dokter", "jadwaldokter2.php"), ("Info Bed & Jadwal Dokter", "bed5.php"),
+                     ("Jadwal Operasi", "jadwaloperasi.php"), ("Info Pasien Mobile JKN", "antrianmobilejkn.php") })
+            dashboard.Items.Add(TopbarItem(label, () => _ = OpenKhanzaWebAsync(label, path)));
+        menu.Items.Add(dashboard);
+        menu.Items.Add(new Separator());
+        menu.Items.Add(TopbarItem("Koleksi Penelitian", () => _ = OpenTopbarReportAsync(
+            "Koleksi Penelitian", MenuQSpecs.Masters["btnPenelitianPerpustakaan"])));
+        menu.Items.Add(TopbarItem("Cari Koleksi Ebook", () => _ = OpenPageAsync(new ReportView(MenuQSpecs.Reports["btnCariEbook"]))));
+        menu.Items.Add(TopbarItem("Cari Inventaris Perpustakaan", () => _ = OpenPageAsync(new ReportView(MenuQSpecs.Reports["btnCariInventarisPerpustakaan"]))));
+        OpenTopbarMenu(anchor, menu);
+    }
+
+    private Task OpenTopbarReportAsync(string title, MasterSpec spec) =>
+        OpenPageAsync(new ReportView(new ReportSpec(title, spec.ListSql, spec.Display, ReportPeriod.None)));
+
+    private async Task OpenKhanzaWebAsync(string title, string path)
+    {
+        try
+        {
+            if (!Uri.TryCreate(DatabaseSettings.Load().WebBase + "/" + path, UriKind.Absolute, out var url)
+                || url.Scheme is not ("http" or "https") || !await Launcher.LaunchUriAsync(url))
+                await Dialogs.InfoAsync(this, title, "Alamat web Khanza tidak dapat dibuka. Periksa URL Web di Pengaturan.");
+        }
+        catch (Exception ex)
+        {
+            await Dialogs.InfoAsync(this, title, $"Gagal membuka web Khanza. {ex.Message}");
+        }
+    }
+
+    private static MenuItem TopbarItem(string label, Action action)
+    {
+        var item = new MenuItem { Header = label };
+        item.Click += (_, _) => action();
+        return item;
+    }
+
+    private static void OpenTopbarMenu(Control anchor, ContextMenu menu)
+    {
+        menu.Placement = PlacementMode.BottomEdgeAlignedLeft;
+        anchor.ContextMenu = menu;
+        menu.Open(anchor);
     }
 
     /// <summary>Legacy "Program" menu: Ganti Password, Hak Akses Saya, Log Out, Keluar.</summary>
@@ -1255,9 +1344,9 @@ public partial class MainWindow : Window
         var menu = new ContextMenu();
         menu.Items.Add(Item("Anjungan Registrasi Mandiri", () => Pending("Anjungan Registrasi Mandiri")));
         menu.Items.Add(new Separator());
-        menu.Items.Add(Item("Cetak Antrian Loket", () => Pending("Cetak Antrian Loket")));
+        menu.Items.Add(Item("Cetak Antrian Loket", Modules.Antrian.AntrianBoards.OpenTiketLoket));
         menu.Items.Add(Item("Antrian Loket", Modules.Antrian.AntrianBoards.OpenLoket));
-        menu.Items.Add(Item("Antrian Loket 2", () => Pending("Antrian Loket 2")));
+        menu.Items.Add(Item("Antrian Loket 2", Modules.Antrian.AntrianBoards.OpenLoket2));
         menu.Items.Add(Item("Antrian Unit/Poliklinik", () => Pending("Antrian Unit/Poliklinik")));
         menu.Items.Add(Item("Antrian Unit/Poliklinik 2", () => Board(SimrsGramedika.Data.AntrianBoardKind.JadwalPoli)));
         menu.Items.Add(apotek);
@@ -1266,10 +1355,10 @@ public partial class MainWindow : Window
         menu.Items.Add(new Separator());
         menu.Items.Add(Item("Verifikasi Digital Klaim", () => Pending("Verifikasi Digital Klaim")));
 
-        menu.Open(anchor);
+        OpenTopbarMenu(anchor, menu);
     }
 
-    private async System.Threading.Tasks.Task OpenInformasiAsync()
+    private async System.Threading.Tasks.Task OpenInformasiAsync(int tab = 0)
     {
         var pageHost = this.FindControl<ContentControl>("PageHost")!;
 
@@ -1281,6 +1370,7 @@ public partial class MainWindow : Window
         }
 
         ShowPage(Page.Feature);
+        view.FindControl<TabControl>("InformasiTabs")!.SelectedIndex = tab;
         await view.ReloadAsync();
     }
 

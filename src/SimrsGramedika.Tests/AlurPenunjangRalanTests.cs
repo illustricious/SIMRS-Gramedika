@@ -213,6 +213,27 @@ public sealed class AlurPenunjangRalanTests
         Assert.Equal("Info baru", await db.StrAsync("SELECT informasi_tambahan FROM permintaan_radiologi WHERE noorder=@p0", noRad));
         drafRad = await rad.MuatOrderAsync(noRad);
 
+        // Penghapusan dari unit penunjang harus menunggu transaksi billing pada kunjungan yang sama.
+        foreach (var hapus in new Func<Task>[]
+                 {
+                     () => labRepo.DeleteAsync(LabCategory.PK, noPk, true),
+                     () => radRepo.DeleteAsync(noRad, true),
+                 })
+        {
+            await db.BeginAsync();
+            await db.FirstAsync("SELECT no_rawat FROM reg_periksa WHERE no_rawat=@p0 FOR UPDATE", rawat);
+            var tugasHapus = hapus();
+            await Task.Delay(300);
+            Assert.False(tugasHapus.IsCompleted);
+            await db.ExecAsync("INSERT INTO billing(noindex,no_rawat,`no`,nm_perawatan,pemisah,biaya,jumlah,tambahan,totalbiaya) VALUES (1,@p0,'','Uji','',0,1,0,0)", rawat);
+            await db.CommitAsync();
+            var gagalHapus = await Assert.ThrowsAsync<InvalidOperationException>(() => tugasHapus);
+            Assert.Contains("billing", gagalHapus.Message);
+            await db.ExecAsync("DELETE FROM billing WHERE no_rawat=@p0", rawat);
+        }
+        Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM permintaan_lab WHERE noorder=@p0", noPk));
+        Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM permintaan_radiologi WHERE noorder=@p0", noRad));
+
         await db.ExecAsync("INSERT INTO billing(noindex,no_rawat,`no`,nm_perawatan,pemisah,biaya,jumlah,tambahan,totalbiaya) VALUES (1,@p0,'','Uji','',0,1,0,0)", rawat);
         await Assert.ThrowsAsync<InvalidOperationException>(() => rad.UbahAsync(drafRad, drafRad.Baris, "Uji", ""));
         await Assert.ThrowsAsync<InvalidOperationException>(() => lab.SimpanAsync([pk], "Diagnosis uji", ""));
@@ -234,6 +255,22 @@ public sealed class AlurPenunjangRalanTests
         await mb.BatalkanAsync(noMb);
         Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM permintaan_detail_permintaan_labmb WHERE noorder=@p0", noMb));
         Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM permintaan_labmb WHERE noorder=@p0", noMb));
+        // Penghapusan dari unit penunjang menghormati sampel dan pembayaran, lalu menghapus detail bersama header.
+        await db.ExecAsync("UPDATE permintaan_labpa SET tgl_sampel=CURRENT_DATE WHERE noorder=@p0", noPa);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => labRepo.DeleteAsync(LabCategory.PA, noPa, false));
+        await db.ExecAsync("UPDATE permintaan_pemeriksaan_labpa SET stts_bayar='Sudah' WHERE noorder=@p0", noPa);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => labRepo.DeleteAsync(LabCategory.PA, noPa, true));
+        await db.ExecAsync("UPDATE permintaan_pemeriksaan_labpa SET stts_bayar='Belum' WHERE noorder=@p0", noPa);
+        await labRepo.DeleteAsync(LabCategory.PA, noPa, true);
+        Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM permintaan_labpa WHERE noorder=@p0", noPa));
+        Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM permintaan_pemeriksaan_labpa WHERE noorder=@p0", noPa));
+        var noRadBaru = await rad.SimpanAsync([new("RAD", "")], "Uji", "");
+        await db.ExecAsync("UPDATE permintaan_pemeriksaan_radiologi SET stts_bayar='Sudah' WHERE noorder=@p0", noRadBaru);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => radRepo.DeleteAsync(noRadBaru, true));
+        await db.ExecAsync("UPDATE permintaan_pemeriksaan_radiologi SET stts_bayar='Belum' WHERE noorder=@p0", noRadBaru);
+        await radRepo.DeleteAsync(noRadBaru, false);
+        Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM permintaan_radiologi WHERE noorder=@p0", noRadBaru));
+        Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM permintaan_pemeriksaan_radiologi WHERE noorder=@p0", noRadBaru));
         var wrongPatient = new OrderRalanService(settings, rawat, "RM-LAIN", user, JenisOrderRalan.Resep);
         await Assert.ThrowsAsync<InvalidOperationException>(() => wrongPatient.SimpanAsync([obat with { Jumlah = 1, Aturan = "Uji" }], "", ""));
     }

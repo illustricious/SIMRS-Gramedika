@@ -49,6 +49,7 @@ internal sealed class BillingParsialWindow : Window
         atas.Children.Add(Ui.Bar(new TextBlock { Text = "Akun bayar" }, _akunBayar, _bayar, _batalkan));
         DockPanel.SetDock(atas, Dock.Top); layout.Children.Add(atas);
         var bawah = Ui.Bar(_status, Ui.Btn("Muat Ulang", async (_, _) => await MuatAsync()),
+            Ui.Btn("Rincian Tarif PA", async (_, _) => await TampilkanRincianPaAsync()),
             Ui.Btn("Riwayat", async (_, _) => await TampilkanRiwayatAsync()),
             Ui.Btn("Cetak PDF", async (_, _) => await CetakAsync()),
             Ui.Btn("Tutup", (_, _) => Close()));
@@ -160,6 +161,33 @@ internal sealed class BillingParsialWindow : Window
             var dialog = new Window
             {
                 Title = $"Riwayat Billing Parsial · {_noRawat}", Width = 1120, Height = 440,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                Content = new DockPanel { Margin = new Thickness(14), Children = { grid } },
+            };
+            await dialog.ShowDialog(this);
+        }
+        catch (Exception ex) { Ui.Err(_status, ex.Message); }
+    }
+
+    private async Task TampilkanRincianPaAsync()
+    {
+        var selected = Ui.Selected<TindakanParsial>(_grid);
+        if (selected is null || !selected.SourceKey.StartsWith("labpa|", StringComparison.Ordinal))
+        { Ui.Err(_status, "Pilih baris pemeriksaan Laboratorium PA."); return; }
+        try
+        {
+            var r = await _service.RincianLabPaAsync(_noRawat, selected.SourceKey);
+            var grid = Ui.Grid(new("komponen", "Bagian tarif", 250), new("nilai", "Rupiah", 160));
+            var parts = new (string Nama, decimal Nilai)[]
+            {
+                ("Bagian RS", r.BagianRs), ("BHP", r.Bhp), ("Perujuk", r.Perujuk),
+                ("Dokter", r.Dokter), ("Petugas", r.Petugas), ("KSO", r.Kso),
+                ("Manajemen", r.Manajemen), ("Total tarif", r.Total),
+            };
+            Ui.FillRows(grid, parts.Select(p => new GridRow([p.Nama, Ui.Money((double)p.Nilai)], p)));
+            var dialog = new Window
+            {
+                Title = $"Rincian Tarif PA · {r.Nama}", Width = 470, Height = 400,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner,
                 Content = new DockPanel { Margin = new Thickness(14), Children = { grid } },
             };

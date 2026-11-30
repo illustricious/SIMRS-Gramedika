@@ -3,6 +3,7 @@ using System.Runtime.CompilerServices;
 using SimrsGramedika.Config;
 using SimrsGramedika.Data.Keuangan;
 using SimrsGramedika.Data.Sql;
+using SimrsGramedika.Core.Auth;
 
 namespace SimrsGramedika.Data.Farmasi;
 
@@ -46,6 +47,58 @@ public sealed record PiutangHeader(string Nota, DateTime Tanggal, DateTime Tempo
 /// <summary>Composer and atomic write path from legacy inventory/DlgPiutang.</summary>
 public sealed class PiutangObatRepository(DatabaseSettings settings)
 {
+    public async Task BatalkanNotaAsync(string nota, AuthenticatedUser user)
+    {
+        if (!user.HasPermission("piutang_obat")) throw new InvalidOperationException("Akun tidak memiliki hak Piutang Obat.");
+        if (string.IsNullOrWhiteSpace(nota)) throw new ArgumentException("Pilih nota piutang.", nameof(nota));
+        await using var db = await Db.OpenAsync(settings);
+        await db.BeginAsync();
+        try
+        {
+            var header = await db.FirstAsync("SELECT kd_bangsal,sisapiutang FROM piutang WHERE nota_piutang=@p0 FOR UPDATE", nota)
+                ?? throw new InvalidOperationException("Nota piutang tidak ditemukan.");
+            if (await db.CountAsync("SELECT COUNT(*) FROM bayar_piutang WHERE no_rawat=@p0", nota) != 0)
+                throw new InvalidOperationException("Nota sudah memiliki cicilan. Batalkan cicilannya dahulu.");
+            var details = await db.QueryAsync("SELECT kode_brng,jumlah,no_batch,no_faktur FROM detailpiutang WHERE nota_piutang=@p0 FOR UPDATE", nota);
+            if (details.Count == 0) throw new InvalidOperationException("Rincian nota kosong; pembatalan ditolak.");
+            var lokasi = header.S("kd_bangsal");
+            var now = Convert.ToDateTime(await db.ScalarAsync("SELECT NOW()"));
+            foreach (var d in details)
+            {
+                var kode = d.S("kode_brng"); var batch = d.S("no_batch"); var faktur = d.S("no_faktur");
+                var jumlah = Convert.ToDecimal(d["jumlah"] ?? 0m);
+                if (jumlah <= 0) throw new InvalidOperationException("Jumlah rincian nota tidak valid.");
+                var stock = await db.FirstAsync("SELECT stok FROM gudangbarang WHERE kode_brng=@p0 AND kd_bangsal=@p1 AND no_batch=@p2 AND no_faktur=@p3 FOR UPDATE", kode, lokasi, batch, faktur)
+                    ?? throw new InvalidOperationException("Baris stok asal tidak ditemukan; pembatalan ditolak.");
+                var awal = Convert.ToDecimal(stock["stok"] ?? 0m);
+                if (batch.Length > 0 || faktur.Length > 0)
+                {
+                    var changed = await db.ExecAsync("UPDATE data_batch SET sisa=sisa+@p0 WHERE kode_brng=@p1 AND no_batch=@p2 AND no_faktur=@p3", jumlah, kode, batch, faktur);
+                    if (changed != 1) throw new InvalidOperationException("Batch asal tidak ditemukan; pembatalan ditolak.");
+                }
+                if (await db.ExecAsync("UPDATE gudangbarang SET stok=stok+@p0 WHERE kode_brng=@p1 AND kd_bangsal=@p2 AND no_batch=@p3 AND no_faktur=@p4", jumlah, kode, lokasi, batch, faktur) != 1)
+                    throw new InvalidOperationException("Stok asal berubah; pembatalan ditolak.");
+                await db.ExecAsync("INSERT INTO riwayat_barang_medis(kode_brng,stok_awal,masuk,keluar,stok_akhir,posisi,tanggal,jam,petugas,kd_bangsal,status,no_batch,no_faktur,keterangan) VALUES(@p0,@p1,@p2,0,@p3,'Piutang',@p4,@p5,@p6,@p7,'Hapus',@p8,@p9,@p10)",
+                    kode, awal, jumlah, awal + jumlah, now.Date, now.TimeOfDay, user.KodeLegacy, lokasi, batch, faktur, nota);
+            }
+            var sisa = Convert.ToDouble(header["sisapiutang"] ?? 0d);
+            var asal = await db.QueryAsync("""
+                SELECT d.kd_rek,d.debet,d.kredit FROM jurnal j JOIN detailjurnal d ON d.no_jurnal=j.no_jurnal
+                WHERE j.no_bukti=@p0 AND j.keterangan LIKE 'PIUTANG DI %' FOR UPDATE
+                """, nota);
+            if (asal.Count != 2 || asal.Sum(r => Convert.ToDouble(r["debet"] ?? 0d)) != sisa ||
+                asal.Sum(r => Convert.ToDouble(r["kredit"] ?? 0d)) != sisa)
+                throw new InvalidOperationException("Jurnal awal tidak cocok; pembatalan ditolak.");
+            await JurnalPoster.PostAsync(db.Conn, db.Tx!, nota, $"BATAL PIUTANG OBAT, OLEH {user.KodeLegacy}",
+                asal.Select(r => new JurnalLine(r.S("kd_rek"), "Pembalik piutang obat",
+                    Convert.ToDouble(r["kredit"] ?? 0d), Convert.ToDouble(r["debet"] ?? 0d))).ToArray());
+            if (await db.ExecAsync("DELETE FROM piutang WHERE nota_piutang=@p0", nota) != 1)
+                throw new InvalidOperationException("Nota berubah; pembatalan ditolak.");
+            await db.CommitAsync();
+        }
+        catch { await db.DisposeTxAsync(); throw; }
+    }
+
     private bool Batch => settings.AktifkanBatchObat;
     private static readonly IReadOnlyDictionary<string, string> HargaKolom = new Dictionary<string, string>
     {

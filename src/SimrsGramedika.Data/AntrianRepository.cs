@@ -1,4 +1,6 @@
 using Microsoft.EntityFrameworkCore;
+using SimrsGramedika.Config;
+using SimrsGramedika.Data.Sql;
 
 // EF1002: the only interpolated parts are constant table names picked from AntrianBoardKind;
 // every runtime value goes through {n} parameters.
@@ -65,6 +67,46 @@ public class AntrianFlagRaw
 
 /// <summary>The single "now calling" row of antriloket (loket int, antrian int).</summary>
 public record AntrianLoketCall(int Loket, int Antrian);
+
+public sealed class AntrianLoket2Repository(DatabaseSettings settings)
+{
+    public async Task<(AntrianLoketCall? Panggilan, int NomorBerikutnya)> BacaAsync(int loket)
+    {
+        await using var db = await Db.OpenAsync(settings);
+        var row = (await db.FirstAsync("""
+            SELECT MAX(CASE WHEN loket=@p0 THEN antrian END) AS panggilan,
+                   COALESCE(MAX(antrian),0) AS terbesar
+            FROM antriloket
+            """, loket))!;
+        var panggilan = row["panggilan"] is { } nomor ? new AntrianLoketCall(loket, Convert.ToInt32(nomor)) : null;
+        var terbesar = (int)row.D("terbesar");
+        return (panggilan, terbesar == int.MaxValue ? terbesar : terbesar + 1);
+    }
+
+    public async Task PanggilAsync(int loket, int nomor)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(loket);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(nomor);
+        await using var db = await Db.OpenAsync(settings);
+        // MyISAM has no transactions or unique index on loket in the Khanza schema.
+        await db.ExecAsync("LOCK TABLES antriloket WRITE");
+        try
+        {
+            if (await db.FirstAsync("SELECT loket FROM antriloket WHERE loket=@p0 LIMIT 1", loket) is null)
+                await db.ExecAsync("INSERT INTO antriloket(loket,antrian) VALUES (@p0,@p1)", loket, nomor);
+            else
+                await db.ExecAsync("UPDATE antriloket SET antrian=@p1 WHERE loket=@p0", loket, nomor);
+        }
+        finally { await db.ExecAsync("UNLOCK TABLES"); }
+    }
+
+    public async Task StopAsync(int loket)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(loket);
+        await using var db = await Db.OpenAsync(settings);
+        await db.ExecAsync("DELETE FROM antriloket WHERE loket=@p0", loket);
+    }
+}
 
 public interface IAntrianRepository
 {

@@ -112,10 +112,60 @@ public class MenuCScreensTests
             catch (Exception ex) { errors.Add($"Patient context menu: {ex}"); }
             try { VerifyRegistrasiPatientPicker(); }
             catch (Exception ex) { errors.Add($"Registrasi patient picker: {ex}"); }
+            try { VerifyTopbarMenus(); }
+            catch (Exception ex) { errors.Add($"Topbar: {ex}"); }
         });
         thread.Start();
         thread.Join();
         Assert.True(errors.Count == 0, string.Join("\n", errors));
+    }
+
+    private static void VerifyTopbarMenus()
+    {
+        var userAwal = AppSession.CurrentUser;
+        var window = new SimrsGramedika.UI.MainWindow(new AuthenticatedUser { UserId = "UJI" });
+        window.Show();
+        try
+        {
+            Dispatcher.UIThread.RunJobs();
+            var titleBar = window.FindControl<Border>("TitleBar")!;
+            foreach (var button in titleBar.GetVisualDescendants().OfType<Button>().Where(b => b.Classes.Contains("shortcut")))
+            {
+                var center = button.TranslatePoint(new Point(0, button.Bounds.Height / 2), titleBar)!.Value;
+                Assert.InRange(Math.Abs(center.Y - (titleBar.Bounds.Height - titleBar.BorderThickness.Bottom) / 2), 0, 1);
+            }
+
+            ContextMenu Buka(string label)
+            {
+                var tombol = window.GetVisualDescendants().OfType<Button>().Single(b => Equals(b.Content, label));
+                tombol.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Dispatcher.UIThread.RunJobs();
+                var menu = Assert.IsType<ContextMenu>(tombol.ContextMenu);
+                Assert.True(menu.IsOpen);
+                return menu;
+            }
+
+            var presensi = Buka("Presensi Pegawai");
+            Assert.Equal(new[] { "Presensi Pegawai", "Belum Datang", "Sudah Pulang", "Rekap Bulanan", "Rekap Kehadiran", "Pengajuan Cuti" },
+                presensi.Items.OfType<MenuItem>().Select(i => i.Header?.ToString()));
+            Assert.True(presensi.Items.OfType<MenuItem>().Last().IsEnabled);
+            presensi.Close();
+            var informasi = Buka("Informasi");
+            Assert.Equal(6, informasi.Items.OfType<MenuItem>().Single(i => Equals(i.Header, "Tarif")).Items.Count);
+            Assert.Equal(7, informasi.Items.OfType<MenuItem>().Single(i => Equals(i.Header, "Dashboard")).Items.Count);
+            informasi.Close();
+            var antrean = Buka("Anjungan & Antrian");
+            Assert.Contains(antrean.Items.OfType<MenuItem>(), i => Equals(i.Header, "Antrian Loket 2") && i.IsEnabled);
+            Assert.Contains(antrean.Items.OfType<MenuItem>(), i => Equals(i.Header, "Cetak Antrian Loket") && i.IsEnabled);
+            antrean.Close();
+            Assert.IsType<StackPanel>(new SimrsGramedika.UI.Modules.Antrian.AntrianLoket2Window().Content);
+            Assert.IsType<StackPanel>(new SimrsGramedika.UI.Modules.Antrian.TiketLoketWindow().Content);
+        }
+        finally
+        {
+            window.Close();
+            AppSession.CurrentUser = userAwal;
+        }
     }
 
     private static void VerifyRegistrasiPatientPicker()
@@ -320,7 +370,7 @@ public class MenuCScreensTests
             grid.RaiseEvent(new ContextRequestedEventArgs { RoutedEvent = InputElement.ContextRequestedEvent });
             Dispatcher.UIThread.RunJobs();
             Assert.True(menu.IsOpen);
-            VerifyPopupStyle(menu, Assert.IsType<MenuItem>(menu.Items[0]), "#0D0D0D", "#242424", "#ABC5FF");
+            VerifyPopupStyle(menu, Assert.IsType<MenuItem>(menu.Items[0]), "#222E3B", "#2B3D53", "#9AC0F0");
             var obatDenganIzin = menu.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Obat"));
             Assert.True(obatDenganIzin.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "No. Resep")).IsEnabled);
             var salin = obatDenganIzin.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Copy Resep"));

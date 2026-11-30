@@ -1,4 +1,28 @@
 {
+  "aksi|simrskhanza/frmUtama.java|MnRekapHadir9": {
+    "status": "sebagian",
+    "bukti": "TiketLoketWindow dan TiketLoketRepository menerbitkan tiket harian pada antriloketcetak, membuka PDF 80 mm, dan mencetak ulang tiket terakhir. Printer fisik belum diuji."
+  },
+  "aksi|simrskhanza/frmUtama.java|MnRekapHadir10": {
+    "status": "sebagian",
+    "bukti": "AntrianLoket2Window dan AntrianLoket2Repository melayani panggil, ulangi, stop dan display per loket. Bel tersedia. Suara angka dan mode player Java masih terbuka."
+  },
+  "aksi|simrskhanza/frmUtama.java|MnBelumDatang": {
+    "status": "sebagian",
+    "bukti": "PresensiTopbarSpecs.BelumDatang dan ReportView memakai aturan temporary_presensi Khanza dan pencarian teks."
+  },
+  "aksi|simrskhanza/frmUtama.java|MnSudahPulang": {
+    "status": "sebagian",
+    "bukti": "PresensiTopbarSpecs.SudahPulang dan ReportView membaca rekap hari ini dan menyediakan pencarian teks."
+  },
+  "aksi|simrskhanza/frmUtama.java|MnPengajuanCutiPegawai": {
+    "status": "sebagian",
+    "bukti": "PresensiTopbarSpecs.PengajuanSendiri membatasi daftar dan tindakan pada NIK akun, mengunci pengajuan sebelum perubahan dan menolak perubahan yang sudah disetujui."
+  },
+  "aksi|simrskhanza/frmUtama.java|MnRekapBulanan1": {
+    "status": "sebagian",
+    "bukti": "Konteks Informasi di MainWindow membuka tab Pasien Kamar Inap pada InformasiView."
+  },
   "jendela|keuangan/DlgBilingParsialRalan.java|DlgBilingParsialRalan": {
     "status": "sebagian",
     "bukti": "Kasir menampilkan komponen Ralan, PDF, bayar dan batal per komponen dengan kunci sumber lengkap dan jurnal atomik (BillingParsialWindow, BillingParsialTransaksi, BillingParsialTests). Fixture sintetis lulus. Rincian lab PA, komponen baru dan nota parsial Java belum didukung; lihat AUDIT_BILLING_PARSIAL.md."

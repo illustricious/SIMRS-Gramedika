@@ -37,6 +37,7 @@ public record MasterSpec(
     string? TotalColumn = null, string[]? TotalOf = null)
 {
     public PeriodFilter Period { get; init; }
+    public object?[] ListParameters { get; init; } = [];
 
     /// <summary>Date-based numbering: prefix is a composite format over the date (e.g. "PC{0:yyyyMMdd}"); AutoKeySql gets the date as @p0.</summary>
     public string? AutoKeyPrefix { get; init; }
@@ -68,9 +69,9 @@ public class MasterRepository(DatabaseSettings settings)
     {
         await using var db = await Db.OpenAsync(settings);
         return spec.Period == PeriodFilter.None
-            ? await db.QueryAsync(spec.ListSql, $"%{cari?.Trim()}%")
-            : await db.QueryAsync(spec.ListSql, $"%{cari?.Trim()}%",
-                (from ?? DateTime.Today).Date, (to ?? DateTime.Today).Date.AddDays(1).AddSeconds(-1));
+            ? await db.QueryAsync(spec.ListSql, [$"%{cari?.Trim()}%", .. spec.ListParameters])
+            : await db.QueryAsync(spec.ListSql, [$"%{cari?.Trim()}%",
+                (from ?? DateTime.Today).Date, (to ?? DateTime.Today).Date.AddDays(1).AddSeconds(-1), .. spec.ListParameters]);
     }
 
     public async Task<List<(string Kode, string Nama)>> LookupAsync(string sql)

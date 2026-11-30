@@ -22,7 +22,7 @@
             <TextBlock Classes="pageTitle" Text="Informasi" />
         </Border>
 
-        <TabControl Grid.Row="1">
+        <TabControl Grid.Row="1" Name="InformasiTabs">
             <TabItem Header="Pasien Kamar Inap">
                 <DataGrid Name="KamarInapGrid" Margin="0,8" AutoGenerateColumns="False" IsReadOnly="True"
                           CanUserResizeColumns="True" GridLinesVisibility="All" HeadersVisibility="Column"

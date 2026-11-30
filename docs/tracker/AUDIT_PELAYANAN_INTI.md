@@ -4,6 +4,10 @@
 
 Tab Daftar Retur menampilkan rincian barang dari dokumen terpilih dan menyediakan PDF berkop untuk daftar yang dimuat serta PDF rincian satu dokumen. Periode daftar mengacu pada hasil yang dimuat dan dibatasi 3.000 dokumen. Khanza mencetak daftar baris barang melalui Jasper dan tabel sementara; PDF daftar Gramedika merangkum per dokumen dan PDF rincian dicetak per dokumen tanpa tabel sementara. Pemeriksaan manual PDF dan printer masih terbuka.
 
+## Pembatalan nota Piutang Obat — 30 November 2026
+
+Daftar Piutang Obat menyediakan pembatalan nota bagi pemegang hak `piutang_obat`. Pembatalan menolak nota yang masih memiliki cicilan; cicilan harus dibatalkan dahulu. Dalam satu transaksi, stok gudang dan sisa batch dikembalikan, riwayat `Hapus` ditulis, jurnal awal dibalik menggunakan rekening dan nilai pada jurnal asal, lalu header beserta detail nota dihapus. Baris stok atau jurnal asal yang hilang menyebabkan rollback. Berbeda dari handler `DlgCariPiutang.java`, pembalikan memakai rekening jurnal asal, bukan pengaturan akun terkini, dan menolak cicilan aktif agar piutang yang sudah dibayar tidak hilang. Belum diuji dengan klien Java atau data RS.
+
 ## Cetak daftar Piutang Obat — 30 November 2026
 
 Cetak daftar Piutang Obat tersedia sebagai PDF berkop dari hasil pencarian yang ditampilkan, termasuk total sisa setelah cicilan, diskon piutang dan tidak terbayar. Daftar dibatasi 500 nota; periode dan total pada PDF mengacu pada hasil yang dimuat. Cetak ulang nota terpilih memakai rincian dan nilai piutang awal yang tersimpan, bukan sisa setelah cicilan. Khanza mencetak daftar melalui Jasper dan tabel sementara serta nota melalui web; Gramedika menggunakan PDF generik tanpa tabel sementara. Nota Khanza menghitung sisa tanpa menambahkan PPN, sedangkan Gramedika menampilkan sisapiutang tersimpan yang pada transaksi baru mencakup PPN. Cetak aturan pakai belum dipindahkan. Fixture pembacaan nota lulus; hasil PDF dan printer belum diuji manual.

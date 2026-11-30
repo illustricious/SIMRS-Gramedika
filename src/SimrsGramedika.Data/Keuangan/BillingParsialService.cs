@@ -8,8 +8,35 @@ namespace SimrsGramedika.Data.Keuangan;
 public sealed record TindakanParsial(string Jenis, string Kode, string Dokter, string Petugas, string SourceKey,
     DateTime? Tanggal, TimeSpan? Jam, string Nama, decimal Biaya, string Status);
 
+public sealed record RincianTarifLabPa(string Nama, decimal BagianRs, decimal Bhp, decimal Perujuk,
+    decimal Dokter, decimal Petugas, decimal Kso, decimal Manajemen, decimal Total);
+
 public sealed class BillingParsialService(DatabaseSettings settings, AuthenticatedUser user)
 {
+    /// <summary>Rincian tarif satu pemeriksaan PA; hasil klinis PA bukan komponen tagihan tersendiri.</summary>
+    public async Task<RincianTarifLabPa> RincianLabPaAsync(string noRawat, string sourceKey)
+    {
+        if (!user.HasPermission("kasir_ralan") && !user.HasPermission("billing_ralan"))
+            throw new InvalidOperationException("Akun tidak memiliki hak billing rawat jalan.");
+        var key = sourceKey.Split('|');
+        if (key.Length != 3 || key[0] != "labpa")
+            throw new ArgumentException("Pilih pemeriksaan Laboratorium PA.", nameof(sourceKey));
+        await using var db = await Db.OpenAsync(settings);
+        var row = await db.FirstAsync("""
+            SELECT j.nm_perawatan,j.bagian_rs,j.bhp,j.tarif_perujuk,j.tarif_tindakan_dokter,
+                   j.tarif_tindakan_petugas,j.kso,j.menejemen,j.total_byr
+            FROM permintaan_pemeriksaan_labpa p
+            JOIN permintaan_labpa r ON r.noorder=p.noorder
+            JOIN jns_perawatan_lab j ON j.kd_jenis_prw=p.kd_jenis_prw
+            WHERE r.no_rawat=@p0 AND r.status='ralan' AND p.noorder=@p1 AND p.kd_jenis_prw=@p2
+            """, noRawat, key[1], key[2])
+            ?? throw new InvalidOperationException("Pemeriksaan PA tidak ditemukan. Muat ulang daftar.");
+        decimal Nilai(string kolom) => Convert.ToDecimal(row[kolom] ?? 0m);
+        return new(row.S("nm_perawatan"), Nilai("bagian_rs"), Nilai("bhp"), Nilai("tarif_perujuk"),
+            Nilai("tarif_tindakan_dokter"), Nilai("tarif_tindakan_petugas"), Nilai("kso"),
+            Nilai("menejemen"), Nilai("total_byr"));
+    }
+
     /// <summary>Membaca komponen tersimpan; transaksi pembayaran dikelola BillingParsialTransaksi.</summary>
     public async Task<IReadOnlyList<TindakanParsial>> DaftarTindakanAsync(string noRawat)
     {

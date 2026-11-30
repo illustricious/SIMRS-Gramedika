@@ -14,6 +14,7 @@ public static class Appearance
 
     internal static ThemeVariant Variant(string? name) => name switch
     {
+        "Gramedika" or "Biru" => ThemeVariant.Light,
         "Hijau" => Green,
         "Pink" => Pink,
         "Gelap" => ThemeVariant.Dark,
@@ -21,7 +22,7 @@ public static class Appearance
     };
 
     internal static string Name(ThemeVariant? variant) =>
-        variant == Green ? "Hijau" : variant == Pink ? "Pink" : variant == ThemeVariant.Dark ? "Gelap" : "Biru";
+        variant == Green ? "Hijau" : variant == Pink ? "Pink" : variant == ThemeVariant.Dark ? "Gelap" : "Gramedika";
 
     internal static ThemeVariant Load()
     {

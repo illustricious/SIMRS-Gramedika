@@ -1,6 +1,8 @@
 using SimrsGramedika.Config;
 using SimrsGramedika.Core.Auth;
 using SimrsGramedika.Data;
+using SimrsGramedika.Data.Kepegawaian;
+using SimrsGramedika.Data.Master;
 using SimrsGramedika.Data.Sql;
 
 namespace SimrsGramedika.Tests;
@@ -25,6 +27,97 @@ public class NomorAntreanTests
             if (!int.TryParse(Environment.GetEnvironmentVariable("SIMRS_ANTREAN_FIXTURE_PORT"), out _))
                 Skip = "Memerlukan skema kosong simrs_antrean_fixture pada MariaDB lokal.";
         }
+    }
+
+    [FixtureFact]
+    public async Task TiketLoketBerurutanPerHariWalauDicetakBersamaan()
+    {
+        var settings = new DatabaseSettings
+        {
+            Host = "127.0.0.1", Port = int.Parse(Environment.GetEnvironmentVariable("SIMRS_ANTREAN_FIXTURE_PORT")!),
+            Database = "simrs_antrean_fixture", User = "root",
+            Password = Environment.GetEnvironmentVariable("SIMRS_ANTREAN_FIXTURE_PASSWORD") ?? "",
+        };
+        await using var db = await Db.OpenAsync(settings);
+        await db.ExecAsync("INSERT INTO antriloketcetak VALUES (CURRENT_DATE-INTERVAL 1 DAY,'10:00:00','999')");
+        var repo = new TiketLoketRepository(settings);
+        Assert.Equal("001", (await repo.PratinjauAsync()).Nomor);
+        var tiket = await Task.WhenAll(Enumerable.Range(0, 4).Select(_ => repo.AmbilAsync()));
+        Assert.Equal(new[] { "001", "002", "003", "004" }, tiket.Select(x => x.Nomor).Order().ToArray());
+        Assert.Equal(4, await db.CountAsync("SELECT COUNT(*) FROM antriloketcetak WHERE tanggal=CURRENT_DATE"));
+        Assert.Equal("005", (await repo.PratinjauAsync()).Nomor);
+        var pdf = SimrsGramedika.UI.Modules.Antrian.TiketLoketWindow.GeneratePdf(tiket[0],
+            new KopInstansi("RS Uji", "Alamat Sintetis", "", "", null));
+        try { Assert.True(new FileInfo(pdf).Length > 1000); }
+        finally { File.Delete(pdf); }
+    }
+
+    [FixtureFact]
+    public async Task Loket2MemisahkanPanggilanAntarloket()
+    {
+        var settings = new DatabaseSettings
+        {
+            Host = "127.0.0.1", Port = int.Parse(Environment.GetEnvironmentVariable("SIMRS_ANTREAN_FIXTURE_PORT")!),
+            Database = "simrs_antrean_fixture", User = "root",
+            Password = Environment.GetEnvironmentVariable("SIMRS_ANTREAN_FIXTURE_PASSWORD") ?? "",
+        };
+        var repo = new AntrianLoket2Repository(settings);
+        Assert.Equal((null, 1), await repo.BacaAsync(1));
+        await Task.WhenAll(repo.PanggilAsync(1, 3), repo.PanggilAsync(2, 4));
+        Assert.Equal((new AntrianLoketCall(1, 3), 5), await repo.BacaAsync(1));
+        Assert.Equal((new AntrianLoketCall(2, 4), 5), await repo.BacaAsync(2));
+        await Task.WhenAll(repo.PanggilAsync(1, 5), repo.PanggilAsync(1, 5));
+        await using var db = await Db.OpenAsync(settings);
+        Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM antriloket WHERE loket=1 AND antrian=5"));
+        await repo.StopAsync(1);
+        Assert.Equal((null, 5), await repo.BacaAsync(1));
+        Assert.Equal((new AntrianLoketCall(2, 4), 5), await repo.BacaAsync(2));
+    }
+
+    [FixtureFact]
+    public async Task PresensiTopbarMembatasiCutiKePegawaiYangLogin()
+    {
+        var settings = new DatabaseSettings
+        {
+            Host = "127.0.0.1", Port = int.Parse(Environment.GetEnvironmentVariable("SIMRS_ANTREAN_FIXTURE_PORT")!),
+            Database = "simrs_antrean_fixture", User = "root",
+            Password = Environment.GetEnvironmentVariable("SIMRS_ANTREAN_FIXTURE_PASSWORD") ?? "",
+        };
+        await using var db = await Db.OpenAsync(settings);
+        await db.ExecAsync("SET SESSION sql_mode='', FOREIGN_KEY_CHECKS=0");
+        await db.ExecAsync("INSERT INTO departemen(dep_id,nama) VALUES ('UJI','Unit Uji')");
+        await db.ExecAsync("""
+            INSERT INTO pegawai(nik,nama,departemen,stts_aktif) VALUES
+            ('PEG1','Pegawai Satu','UJI','AKTIF'),('PEG2','Pegawai Dua','UJI','AKTIF')
+            """);
+        await db.ExecAsync("""
+            INSERT INTO rekap_presensi(id,shift,jam_datang,jam_pulang,status,keterlambatan,durasi,keterangan,photo)
+            SELECT id,'Pagi',CURRENT_DATE+INTERVAL 7 HOUR,CURRENT_DATE+INTERVAL 15 HOUR,'Tepat Waktu','0','08:00','',''
+            FROM pegawai WHERE nik='PEG1'
+            """);
+        var reports = new ReportRepository(settings);
+        var pulang = PresensiTopbarSpecs.SudahPulang;
+        Assert.Equal("PEG1", Assert.Single(await reports.RunAsync(pulang, "Satu", default, default, 0)).S("nik"));
+        var belum = PresensiTopbarSpecs.BelumDatang;
+        Assert.Equal("PEG2", Assert.Single(await reports.RunAsync(belum, "Dua", default, default, 0)).S("nik"));
+
+        var repo = new MasterRepository(settings);
+        var sendiri = PresensiTopbarSpecs.PengajuanSendiri("PEG1");
+        var lain = PresensiTopbarSpecs.PengajuanSendiri("PEG2");
+        var hari = DateTime.Today;
+        var isian = new Dictionary<string, object?>
+        {
+            ["tanggal"] = hari, ["tanggal_awal"] = hari, ["tanggal_akhir"] = hari.AddDays(1),
+            ["urgensi"] = "Tahunan", ["alamat"] = "Alamat Uji", ["jumlah"] = 1L,
+            ["kepentingan"] = "Uji", ["nik_pj"] = "PEG2",
+        };
+        var nomor = await repo.SaveAsync(sendiri, isian, null);
+        var kunci = new Dictionary<string, object?> { ["no_pengajuan"] = nomor };
+        Assert.Empty(await repo.ListAsync(lain, null, hari, hari));
+        Assert.Equal("Proses Pengajuan", Assert.Single(await repo.ListAsync(sendiri, null, hari, hari)).S("status"));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => repo.DeleteAsync(lain, kunci));
+        await db.ExecAsync("UPDATE pengajuan_cuti SET status='Disetujui' WHERE no_pengajuan=@p0", nomor);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => repo.DeleteAsync(sendiri, kunci));
     }
 
     [FixtureFact]

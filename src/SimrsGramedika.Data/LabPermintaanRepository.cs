@@ -197,15 +197,23 @@ public class LabPermintaanRepository(SimrsGramedikaDbContext db) : ILabPermintaa
     {
         var (hdr, pem, det) = Tables(category);
 
-        var sampel = (await db.Database.SqlQueryRaw<string>(
-            $"select if(tgl_sampel='0000-00-00','',date_format(tgl_sampel,'%Y-%m-%d')) AS Value from {hdr} where noorder={{0}}",
+        var noRawat = (await db.Database.SqlQueryRaw<string>(
+            $"select no_rawat AS Value from {hdr} where noorder={{0}}",
             noOrder).ToListAsync(ct)).FirstOrDefault()
             ?? throw new InvalidOperationException($"Permintaan '{noOrder}' tidak ditemukan.");
 
+        await using var tx = await db.Database.BeginTransactionAsync(ct);
+        var kunjungan = (await db.Database.SqlQueryRaw<string>(
+            "select no_rawat AS Value from reg_periksa where no_rawat={0} for update", noRawat).ToListAsync(ct)).FirstOrDefault()
+            ?? throw new InvalidOperationException("Kunjungan tidak ditemukan.");
+        var sampel = (await db.Database.SqlQueryRaw<string>(
+            $"select if(tgl_sampel='0000-00-00','',date_format(tgl_sampel,'%Y-%m-%d')) AS Value from {hdr} where noorder={{0}} and no_rawat={{1}} for update",
+            noOrder, kunjungan).ToListAsync(ct)).FirstOrDefault()
+            ?? throw new InvalidOperationException("Permintaan laboratorium tidak ditemukan atau kunjungannya berubah.");
         if (sampel.Length > 0 && !bypassSampelCheck)
             throw new InvalidOperationException("Maaf, sudah dilakukan pengambilan sampel.");
-
-        await using var tx = await db.Database.BeginTransactionAsync(ct);
+        if (await Keuangan.TagihanKunjungan.SudahDitagihAsync(db, noRawat, ct))
+            throw new InvalidOperationException("Kunjungan sudah memiliki billing; permintaan laboratorium tidak boleh dihapus.");
 
         long paid = (await db.Database.SqlQueryRaw<long>($"select count(*) AS Value from {pem} where stts_bayar='Sudah' and noorder={{0}}", noOrder).ToListAsync(ct)).First();
         if (det is not null)

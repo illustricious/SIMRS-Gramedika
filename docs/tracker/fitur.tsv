@@ -13112,12 +13112,12 @@ aksi|simrskhanza/frmUtama.java|MnLogin	aksi	Log In	simrskhanza/frmUtama.java:758
 aksi|simrskhanza/frmUtama.java|MnGantiPassword	aksi	Ubah Password	simrskhanza/frmUtama.java:7598	belum diaudit	
 aksi|simrskhanza/frmUtama.java|MenuKeluar	aksi	Keluar	simrskhanza/frmUtama.java:7617	belum diaudit	
 aksi|simrskhanza/frmUtama.java|MnBelumDatang1	aksi	Presensi Pegawai	simrskhanza/frmUtama.java:7644	belum diaudit	
-aksi|simrskhanza/frmUtama.java|MnBelumDatang	aksi	Belum Datang	simrskhanza/frmUtama.java:7656	belum diaudit	
-aksi|simrskhanza/frmUtama.java|MnSudahPulang	aksi	Sudah Pulang	simrskhanza/frmUtama.java:7668	belum diaudit	
+aksi|simrskhanza/frmUtama.java|MnBelumDatang	aksi	Belum Datang	simrskhanza/frmUtama.java:7656	sebagian	PresensiTopbarSpecs.BelumDatang dan ReportView memakai aturan temporary_presensi Khanza dan pencarian teks.
+aksi|simrskhanza/frmUtama.java|MnSudahPulang	aksi	Sudah Pulang	simrskhanza/frmUtama.java:7668	sebagian	PresensiTopbarSpecs.SudahPulang dan ReportView membaca rekap hari ini dan menyediakan pencarian teks.
 aksi|simrskhanza/frmUtama.java|MnRekapBulanan	aksi	Rekap Bulanan	simrskhanza/frmUtama.java:7680	belum diaudit	
 aksi|simrskhanza/frmUtama.java|MnRekapHadir	aksi	Rekap Kehadiran	simrskhanza/frmUtama.java:7692	belum diaudit	
-aksi|simrskhanza/frmUtama.java|MnPengajuanCutiPegawai	aksi	Pengajuan Cuti	simrskhanza/frmUtama.java:7705	belum diaudit	
-aksi|simrskhanza/frmUtama.java|MnRekapBulanan1	aksi	Pasien Kamar Inap	simrskhanza/frmUtama.java:7731	belum diaudit	
+aksi|simrskhanza/frmUtama.java|MnPengajuanCutiPegawai	aksi	Pengajuan Cuti	simrskhanza/frmUtama.java:7705	sebagian	PresensiTopbarSpecs.PengajuanSendiri membatasi daftar dan tindakan pada NIK akun, mengunci pengajuan sebelum perubahan dan menolak perubahan yang sudah disetujui.
+aksi|simrskhanza/frmUtama.java|MnRekapBulanan1	aksi	Pasien Kamar Inap	simrskhanza/frmUtama.java:7731	sebagian	Konteks Informasi di MainWindow membuka tab Pasien Kamar Inap pada InformasiView.
 aksi|simrskhanza/frmUtama.java|MnRekapBulanan3	aksi	Telusur Kunjungan Pasien	simrskhanza/frmUtama.java:7743	belum diaudit	
 aksi|simrskhanza/frmUtama.java|MnRekapBulanan2	aksi	Penggunaan Kamar Inap	simrskhanza/frmUtama.java:7755	belum diaudit	
 aksi|simrskhanza/frmUtama.java|MnRekapBulanan4	aksi	Ketersediaan Stok Darah UTD	simrskhanza/frmUtama.java:7767	belum diaudit	
@@ -13138,9 +13138,9 @@ aksi|simrskhanza/frmUtama.java|MnKoleksiPenelitian	aksi	Koleksi Penelitian	simrs
 aksi|simrskhanza/frmUtama.java|MnCariEbook	aksi	Cari Koleksi Ebook	simrskhanza/frmUtama.java:7985	belum diaudit	
 aksi|simrskhanza/frmUtama.java|MnCariInventarisPerpustakaan	aksi	Cari Inventaris Perpustakaan	simrskhanza/frmUtama.java:7997	belum diaudit	
 aksi|simrskhanza/frmUtama.java|MnAnjungan	aksi	Anjungan Registrasi Mandiri	simrskhanza/frmUtama.java:8023	belum diaudit	
-aksi|simrskhanza/frmUtama.java|MnRekapHadir9	aksi	Cetak Antrian Loket	simrskhanza/frmUtama.java:8042	belum diaudit	
+aksi|simrskhanza/frmUtama.java|MnRekapHadir9	aksi	Cetak Antrian Loket	simrskhanza/frmUtama.java:8042	sebagian	TiketLoketWindow dan TiketLoketRepository menerbitkan tiket harian pada antriloketcetak, membuka PDF 80 mm, dan mencetak ulang tiket terakhir. Printer fisik belum diuji.
 aksi|simrskhanza/frmUtama.java|MnRekapHadir3	aksi	Antrian Loket	simrskhanza/frmUtama.java:8054	belum diaudit	
-aksi|simrskhanza/frmUtama.java|MnRekapHadir10	aksi	Antrian Loket 2	simrskhanza/frmUtama.java:8066	belum diaudit	
+aksi|simrskhanza/frmUtama.java|MnRekapHadir10	aksi	Antrian Loket 2	simrskhanza/frmUtama.java:8066	sebagian	AntrianLoket2Window dan AntrianLoket2Repository melayani panggil, ulangi, stop dan display per loket. Bel tersedia. Suara angka dan mode player Java masih terbuka.
 aksi|simrskhanza/frmUtama.java|MnRekapHadir4	aksi	Antrian Unit/Poliklinik	simrskhanza/frmUtama.java:8078	belum diaudit	
 aksi|simrskhanza/frmUtama.java|MnInfoBed4	aksi	Antrian Unit/Poliklinik 2	simrskhanza/frmUtama.java:8090	belum diaudit	
 aksi|simrskhanza/frmUtama.java|MnRekapHadir5	aksi	Apotek 1	simrskhanza/frmUtama.java:8112	belum diaudit	
@@ -14676,10 +14676,10 @@ tile|C|btnJamPresensi	tile	C > Jam Presensi	LegacyMenuCatalog.cs	layar tersedia	
 tile|C|btnJadwalPegawai	tile	C > Jadwal Pegawai	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuCSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|C|btnJadwalTambahan	tile	C > Jadwal Tambahan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuCSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|C|btnRekapHarian	tile	C > Presensi Harian	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuCSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|C|btnRekapBulanan	tile	C > Presensi Bulanan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuCSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|C|btnRekapBulanan	tile	C > Presensi Bulanan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|C|btnTemporaryPresensi	tile	C > Temporary Presensi	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuCSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|C|btnPengajuanCuti	tile	C > Pengajuan Cuti	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuCSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|C|btnRekapPresensi	tile	C > Rekap Kehadiran	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuCSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|C|btnRekapPresensi	tile	C > Rekap Kehadiran	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|C|btnRekapPresensi2	tile	C > Rekap Kehadiran 2	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuCSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|C|btnPenggajian	tile	C > Kepegawaian & Gaji	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|C|btnMasterBerkasPegawai	tile	C > Master Berkas Pegawai	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuCSpecs.cs. Kesetaraan fungsi belum diaudit.
@@ -15051,12 +15051,12 @@ tile|J|btnLaporanTahunanPenolakanAnjuranMedis	tile	J > Laporan Tahunan Penolakan
 tile|J|btnPemeriksaanFisikRalanPerPenyakit	tile	J > Pemeriksaan Fisik Ralan Per Penyakit	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuJSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|J|btnDataSasaranUsiaProduktif	tile	J > Data Sasaran Usia Produktif	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuJSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|J|btnDataSasaranUsiaLansia	tile	J > Data Sasaran Usia Lansia	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuJSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnKamar	tile	K > Kamar	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnTindakanRalan	tile	K > Tarif Ralan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnTindakanRanap	tile	K > Tarif Ranap	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnTarifLab	tile	K > Tarif Lab	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnTarifRadiologi	tile	K > Tarif Radiologi	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKExtraSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnPaketOperasi	tile	K > Tarif Operasi/VK	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKExtraSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnKamar	tile	K > Kamar	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnTindakanRalan	tile	K > Tarif Ralan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnTindakanRanap	tile	K > Tarif Ranap	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnTarifLab	tile	K > Tarif Lab	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnTarifRadiologi	tile	K > Tarif Radiologi	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnPaketOperasi	tile	K > Tarif Operasi/VK	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnTarifUtd	tile	K > Tarif UTD	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKExtraSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnSetTarifOnline	tile	K > Set Tarif Online	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKExtraSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnCaraBayar	tile	K > Asuransi/Askes/Jenis Bayar	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
@@ -15758,9 +15758,9 @@ tile|Q|btnAnggotaPerpustakaan	tile	Q > Anggota Perpustakaan	LegacyMenuCatalog.cs
 tile|Q|btnPeminjamanPerpustakaan	tile	Q > Peminjaman Koleksi Perpustakaan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuQSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|Q|btnBayarDendaPerpustakaan	tile	Q > Bayar Denda Perpustakaan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuQSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|Q|btnEbookPerpustakaan	tile	Q > Data Koleksi Ebook	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuQSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|Q|btnPenelitianPerpustakaan	tile	Q > Koleksi Penelitian	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuQSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|Q|btnCariEbook	tile	Q > Cari Koleksi Ebook	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuQSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|Q|btnCariInventarisPerpustakaan	tile	Q > Cari Inventaris Perpustakaan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuQSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|Q|btnPenelitianPerpustakaan	tile	Q > Koleksi Penelitian	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|Q|btnCariEbook	tile	Q > Cari Koleksi Ebook	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|Q|btnCariInventarisPerpustakaan	tile	Q > Cari Inventaris Perpustakaan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|R|btnPCRAICRAJenisAktivitasProyek	tile	R > Jenis Aktivitas Proyek PCRA	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuNRSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|R|btnPCRAICRALokasiKelompokRisiko	tile	R > Lokasi & Kelompok Risiko Area PCRA	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuNRSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|R|btnPCRAICRAKelasRisikoPencegahan	tile	R > Kelas Risiko/Kelas Pencegahan PCRA	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuNRSpecs.cs. Kesetaraan fungsi belum diaudit.

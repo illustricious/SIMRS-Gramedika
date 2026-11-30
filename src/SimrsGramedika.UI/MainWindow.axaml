@@ -23,6 +23,7 @@
             <Grid ColumnDefinitions="Auto,*,Auto">
                 <!-- Tombol tetap menerima klik; area kosong di sekitarnya menjadi bilah judul. -->
                 <WrapPanel Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Left"
+                           VerticalAlignment="Center"
                            WindowDecorationProperties.ElementRole="User">
                     <Image Source="avares://SimrsGramedika.UI/Assets/app.png" Width="28" Height="28" Margin="14,0,8,0"
                            VerticalAlignment="Center" />
@@ -32,11 +33,11 @@
                     <Button Classes="shortcut" Content="Anjungan &amp; Antrian" Click="OnTopShortcutClick" />
                     <Button Classes="shortcut" Content="Tentang Program" Click="OnTopShortcutClick" />
                     <Border Width="1" Background="{DynamicResource ShortcutDividerBrush}" Margin="6,9" />
-                    <Button Name="ThemePicker" Classes="shortcut" Content="Tema: Biru"
+                    <Button Name="ThemePicker" Classes="shortcut" Content="Tema: Gramedika"
                             AutomationProperties.Name="Pilih tema">
                         <Button.Flyout>
                             <MenuFlyout>
-                                <MenuItem Header="Biru" Tag="Biru" Click="OnThemeClick" />
+                                <MenuItem Header="Gramedika" Tag="Gramedika" Click="OnThemeClick" />
                                 <MenuItem Header="Hijau" Tag="Hijau" Click="OnThemeClick" />
                                 <MenuItem Header="Pink" Tag="Pink" Click="OnThemeClick" />
                                 <MenuItem Header="Gelap" Tag="Gelap" Click="OnThemeClick" />
@@ -44,7 +45,7 @@
                         </Button.Flyout>
                     </Button>
                 </WrapPanel>
-                <controls:WindowButtons Grid.Column="2" />
+                <controls:WindowButtons Grid.Column="2" VerticalAlignment="Center" />
             </Grid>
         </Border>
 
@@ -116,7 +117,7 @@
                         <TextBlock Text="Rawat Jalan" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
-                <Border Width="1" Height="20" Margin="4,0" VerticalAlignment="Center" Background="{DynamicResource ThemeBorderBrush}" />
+                <Border Width="1" Height="20" Margin="4,0" VerticalAlignment="Center" Background="{DynamicResource ShortcutBarDividerBrush}" />
                 <Button Classes="shortcut2 logout" Tag="Keluar" AutomationProperties.Name="Keluar" Click="OnExitClick">
                     <StackPanel Orientation="Horizontal" Spacing="7">
                         <Path Width="15" Height="15" Stretch="Uniform" StrokeThickness="1.6"
@@ -189,24 +190,25 @@
         </Style>
         <Style Selector="Button.shortcut2">
             <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Foreground" Value="{DynamicResource ThemeTextBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource ShortcutBarTextBrush}" />
             <Setter Property="Padding" Value="10,5" />
             <Setter Property="FontSize" Value="12" />
             <Setter Property="FontWeight" Value="Medium" />
             <Setter Property="CornerRadius" Value="5" />
         </Style>
         <Style Selector="Button.shortcut2.logout">
-            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource ShortcutBarTextBrush}" />
         </Style>
         <Style Selector="Button.shortcut2.current">
             <Setter Property="BorderThickness" Value="0,0,0,2" />
-            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccentBrush}" />
-            <Setter Property="Background" Value="{DynamicResource ThemeIconBackgroundBrush}" />
-            <Setter Property="Foreground" Value="{DynamicResource ThemeIconBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ShortcutBarDividerBrush}" />
+            <Setter Property="Background" Value="{DynamicResource ShortcutBarHoverBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource ShortcutBarTextBrush}" />
             <Setter Property="FontWeight" Value="SemiBold" />
         </Style>
         <Style Selector="Button.shortcut2:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="{DynamicResource ThemeIconBackgroundBrush}" />
+            <Setter Property="Background" Value="{DynamicResource ShortcutBarHoverBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource ShortcutBarTextBrush}" />
         </Style>
         <Style Selector="TextBlock.menuSectionLabel">
             <Setter Property="Foreground" Value="{DynamicResource ThemeTextBrush}" />

@@ -31,6 +31,24 @@ public static class AntrianBoards
                 () => new AntrianBoardWindow(AntrianBoardKind.PoliDokter, kdPoli, kdDokter));
 
     private static AntrianLoketWindow? _loket;
+    private static AntrianLoket2Window? _loket2;
+    private static TiketLoketWindow? _tiketLoket;
+
+    public static void OpenTiketLoket()
+    {
+        if (_tiketLoket is not null) { _tiketLoket.Activate(); return; }
+        _tiketLoket = new TiketLoketWindow();
+        _tiketLoket.Closed += (_, _) => _tiketLoket = null;
+        _tiketLoket.Show();
+    }
+
+    public static void OpenLoket2()
+    {
+        if (_loket2 is not null) { _loket2.Activate(); return; }
+        _loket2 = new AntrianLoket2Window();
+        _loket2.Closed += (_, _) => _loket2 = null;
+        _loket2.Show();
+    }
 
     /// <summary>Native "Antrian Loket" (legacy antrianloket.jar): operator panel + display in one window.</summary>
     public static void OpenLoket()

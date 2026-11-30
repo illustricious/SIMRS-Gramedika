@@ -24,7 +24,7 @@ public sealed class BillingParsialTests
         await using var db = await Db.OpenAsync(settings);
         await db.ExecAsync("SET SESSION sql_mode='', FOREIGN_KEY_CHECKS=0");
         await db.ExecAsync("DELETE FROM grm_billing_parsial");
-        foreach (var (kode,nama) in new[] { ("KAS","Kas"),("REG","Registrasi"),("SUS","Suspen Tindakan"),("TIN","Tindakan") })
+        foreach (var (kode,nama) in new[] { ("KAS","Kas"),("REG","Registrasi"),("SUS","Suspen Tindakan"),("TIN","Tindakan"),("SUL","Suspen Laboratorium"),("LAB","Laboratorium") })
             await db.ExecAsync("INSERT INTO rekening(kd_rek,nm_rek) VALUES (@p0,@p1) ON DUPLICATE KEY UPDATE nm_rek=VALUES(nm_rek)",kode,nama);
         await db.ExecAsync("INSERT INTO akun_bayar(nama_bayar,kd_rek,ppn) VALUES ('Tunai Uji','KAS',0) ON DUPLICATE KEY UPDATE kd_rek='KAS',ppn=0");
 
@@ -38,6 +38,8 @@ public sealed class BillingParsialTests
         {
             "Suspen_Piutang_Tindakan_Ralan" => "SUS",
             "Tindakan_Ralan" => "TIN",
+            "Suspen_Piutang_Laborat_Ralan" => "SUL",
+            "Laborat_Ralan" => "LAB",
             "Registrasi_Ralan" => "REG",
             _ => "REG",
         }).Cast<object?>().ToArray();
@@ -46,6 +48,7 @@ public sealed class BillingParsialTests
         await db.ExecAsync($"INSERT INTO set_akun_ralan({listColumns}) VALUES ({placeholders})", values);
         // Fixture suite berbagi database; perbarui baris akun yang mungkin sudah ada dari tes sebelumnya.
         await db.ExecAsync("UPDATE set_akun_ralan SET Registrasi_Ralan='REG',Suspen_Piutang_Tindakan_Ralan='SUS',Tindakan_Ralan='TIN'");
+        await db.ExecAsync("UPDATE set_akun_ralan SET Suspen_Piutang_Laborat_Ralan='SUL',Laborat_Ralan='LAB'");
 
         async Task Kunjungan(string rawat) => await db.ExecAsync("""
             INSERT INTO reg_periksa(no_reg,no_rawat,tgl_registrasi,jam_reg,kd_dokter,no_rkm_medis,biaya_reg,stts,status_lanjut,kd_pj,status_bayar)
@@ -126,5 +129,36 @@ public sealed class BillingParsialTests
             service.BayarAsync("PARSIAL004", reg with { SourceKey = "reg|PARSIAL004" }, "Tunai Uji"));
         Assert.NotEqual(nomor[0], nomor[1]);
         Assert.Equal(2L, await db.CountAsync("SELECT COUNT(*) FROM nota_jalan WHERE no_rawat IN ('PARSIAL003','PARSIAL004')"));
+
+        await db.ExecAsync("""
+            INSERT INTO jns_perawatan_lab(kd_jenis_prw,nm_perawatan,bagian_rs,bhp,tarif_perujuk,
+                tarif_tindakan_dokter,tarif_tindakan_petugas,kso,menejemen,total_byr,kd_pj,status,kelas,kategori)
+            VALUES ('PAUJI','PA Sintetis',40,10,5,20,10,5,10,100,'PJ','1','Rawat Jalan','PA')
+            """);
+        await db.ExecAsync("""
+            INSERT INTO permintaan_labpa(noorder,no_rawat,tgl_permintaan,jam_permintaan,tgl_sampel,jam_sampel,
+                tgl_hasil,jam_hasil,dokter_perujuk,status,informasi_tambahan,diagnosa_klinis)
+            VALUES ('PAORDER001','PARSIAL003','2026-01-01','10:00:00','2026-01-01','10:00:00',
+                '2026-01-01','10:00:00','DR','ralan','','')
+            """);
+        await db.ExecAsync("INSERT INTO permintaan_pemeriksaan_labpa(noorder,kd_jenis_prw,stts_bayar) VALUES ('PAORDER001','PAUJI','Belum')");
+        var pa = new BillingParsialService(settings, user);
+        var rincian = await pa.RincianLabPaAsync("PARSIAL003", "labpa|PAORDER001|PAUJI");
+        Assert.Equal(100m, rincian.Total);
+        Assert.Equal(40m, rincian.BagianRs);
+        Assert.Equal(10m, rincian.Bhp);
+        Assert.Contains(await pa.DaftarTindakanAsync("PARSIAL003"), r => r.SourceKey == "labpa|PAORDER001|PAUJI" && r.Biaya == 100m);
+        await db.BeginAsync();
+        await JurnalPoster.PostAsync(db.Conn, db.Tx!, "PARSIAL003", "LAB PA UJI",
+            [new("SUL", "Suspen PA", 100, 0), new("LAB", "Pendapatan PA", 0, 100)]);
+        await db.CommitAsync();
+        var paDipilih = (await pa.DaftarTindakanAsync("PARSIAL003"))
+            .Single(r => r.SourceKey == "labpa|PAORDER001|PAUJI");
+        Assert.Equal(nomor[0], await service.BayarAsync("PARSIAL003", paDipilih, "Tunai Uji"));
+        Assert.Equal("Sudah", await db.StrAsync("SELECT stts_bayar FROM permintaan_pemeriksaan_labpa WHERE noorder='PAORDER001' AND kd_jenis_prw='PAUJI'"));
+        Assert.Equal(200m, Convert.ToDecimal(await db.ScalarAsync("SELECT jumlah_bayar FROM tagihan_sadewa WHERE no_nota='PARSIAL003'")));
+        await service.BatalkanAsync("PARSIAL003", paDipilih);
+        Assert.Equal("Belum", await db.StrAsync("SELECT stts_bayar FROM permintaan_pemeriksaan_labpa WHERE noorder='PAORDER001' AND kd_jenis_prw='PAUJI'"));
+        Assert.Equal(100m, Convert.ToDecimal(await db.ScalarAsync("SELECT jumlah_bayar FROM tagihan_sadewa WHERE no_nota='PARSIAL003'")));
     }
 }

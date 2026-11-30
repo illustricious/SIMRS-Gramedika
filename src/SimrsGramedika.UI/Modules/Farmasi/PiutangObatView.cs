@@ -105,6 +105,8 @@ public sealed class PiutangObatView : PageView
         var filter = Ui.Bar(_cariNota, _periode, Ui.Btn("Tampilkan", async (_, _) => await CariNotaAsync()),
             Ui.Btn("Cetak PDF", async (_, _) => await CetakDaftarAsync()),
             Ui.Btn("Cetak Nota", async (_, _) => await CetakNotaAsync()),
+            Ui.Btn("Batalkan Nota", async (_, _) => await BatalkanNotaAsync(),
+                AppSession.CurrentUser?.HasPermission("piutang_obat") == true),
             Ui.Btn("Bayar Piutang", async (_, _) => await BayarNotaAsync(),
                 AppSession.CurrentUser?.HasPermission(SimrsGramedika.Data.PiutangPasienService.Izin) == true));
         DockPanel.SetDock(filter, Dock.Top); daftar.Children.Add(filter);
@@ -228,6 +230,20 @@ public sealed class PiutangObatView : PageView
             try { await CariNotaCoreAsync(); }
             catch (Exception ex) { throw new InvalidOperationException("Cicilan sudah dibatalkan, tetapi daftar gagal dimuat ulang. Gunakan Tampilkan.", ex); }
         }, "Cicilan dibatalkan; pilih nota untuk melihat saldo dan riwayat terbaru.");
+    }
+
+    private async Task BatalkanNotaAsync()
+    {
+        if (Ui.Selected<Row>(_daftarNota) is not { } selected || AppSession.CurrentUser is not { } user)
+        { Ui.Err(StatusText, "Pilih nota piutang yang akan dibatalkan."); return; }
+        var nomor = selected.S("nota_piutang");
+        if (!await Dialogs.ConfirmAsync(this, "Batalkan Nota Piutang",
+                $"Batalkan nota {nomor}? Stok akan dikembalikan dan jurnal dibalik. Cicilan harus dibatalkan terlebih dahulu.")) return;
+        await RunAsync(async () =>
+        {
+            await _repo.BatalkanNotaAsync(nomor, user);
+            await CariNotaCoreAsync();
+        }, "Nota piutang dibatalkan; stok dikembalikan dan jurnal dibalik.");
     }
 
     private async Task MuatRincianAsync()

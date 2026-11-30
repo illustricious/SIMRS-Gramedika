@@ -829,7 +829,7 @@ M	btnPenilaianTambahanGeriatri	Pengkajian Tambahan Pasien Geriatri	RMPenilaianTa
 M	btnPenilaianTambahanBunuhDiri	Pengkajian Tambahan Bunuh Diri	RMPenilaianTambahanBunuhDiri	ya	baca saja	hanya baca
 M	btnPenilaianTambahanPerilakuKekerasan	Pengkajian Tambahan Perilaku Kekerasan	RMPenilaianTambahanPerilakuKekerasan	ya	baca saja	hanya baca
 M	btnPenilaianTambahanMelarikanDiri	Pengkajian Tambahan Melarikan Diri	RMPenilaianTambahanMelarikanDiri	ya	baca saja	hanya baca
-M	btnPenilaianPasienTerminal	Pengkajian Pasien Terminal	RMPenilaianPasienTerminal	ya	baca saja	hanya baca
+M	btnPenilaianPasienTerminal	Pengkajian Pasien Terminal	RMPenilaianPasienTerminal	ya	formulir	tulis ada
 M	btnPenilaianKorbanKekerasan	Pengkajian Korban Kekerasan	RMPenilaianKorbanKekerasan	ya	baca saja	hanya baca
 M	btnPenilaianPasienPenyakitMenular	Pengkajian Pasien Penyakit Menular	RMPenilaianPasienPenyakitMenular	ya	baca saja	hanya baca
 M	btnPenilaianPasienImunitasRendah	Pengkajian Pasien Imunitas Rendah	RMPenilaianPasienImunitasRendah	ya	baca saja	hanya baca
@@ -905,7 +905,7 @@ M	btnIntervensiNyeriNonFarmakologi	Intervensi Nyeri Non Farmakologi	RMDataInterv
 M	btnPenilaianRisikoDekubitus	Pengkajian Risiko Dekubitus	RMPenilaianRisikoDekubitus	ya	formulir	tulis ada
 M	btnLayananKedokteranFisikRehabilitasi	Layanan Kedokteran Fisik & Rehabilitasi	RMLayananKedokteranFisikRehabilitasi	ya	baca saja	tulis sebagian
 M	btnLayananProgramKFR	Layanan Program KFR	RMLayananProgramKFR	ya	baca saja	tulis sebagian
-M	btnUjiFungsiKFR	Uji Fungsi/Prosedur KFR	RMUjiFungsiKFR	ya	baca saja	hanya baca
+M	btnUjiFungsiKFR	Uji Fungsi/Prosedur KFR	RMUjiFungsiKFR	ya	formulir	tulis ada
 M	btnDokumentasiTindakanESWL	Dokumentasi Tindakan ESWL	RMHasilTindakanESWL	ya	baca saja	hanya baca
 M	btnMasterKesimpulanAnjuranMCU	Master Kesimpulan & Anjuran MCU	RMMasterKesimpulanAnjuranMCU	ya	master	tulis sebagian
 M	btnPenilaianMCU	Pengkajian MCU	RMMCU	ya	baca saja	hanya baca
@@ -923,7 +923,7 @@ M	btnSkriningMPPFormA	Evaluasi Awal Manajer Pelayanan Pasien	RMSkriningMPPFormA	
 M	btnSkriningMPPFormB	Catatan Implementasi Manajer Pelayanan Pasien	RMSkriningMPPFormB	ya	baca saja	hanya baca
 M	btnEdukasiPasienKeluargaRJ	Edukasi Pasien & Keluarga Rawat Jalan	RMEdukasiPasienKeluargaRawatJalan	ya	baca saja	hanya baca
 M	btnPelaksanaanInformasiEdukasi	Pelaksanaan Informasi & Edukasi	RMPelaksanaanInformasiEdukasi	ya	baca saja	hanya baca
-M	btnSkriningMerokokUsiaSekolah	Skrining Merokok Usia Sekolah & Remaja	RMSkriningMerokokUsiaSekolahRemaja	ya	baca saja	hanya baca
+M	btnSkriningMerokokUsiaSekolah	Skrining Merokok Usia Sekolah & Remaja	RMSkriningMerokokUsiaSekolahRemaja	ya	formulir	tulis ada
 M	btnSkriningKekerasanPadaPerempuan	Skrining Kekerasan Pada Perempuan	RMSkriningKekerasanPadaPerempuan	ya	formulir	tulis ada
 M	btnSkriningObesitas	Skrining Obesitas	RMSkriningObesitas	ya	formulir	tulis ada
 M	btnSkriningRisikoKankerPayudara	Skrining Risiko Kanker Payudara	RMSkriningRisikoKankerPayudara	ya	formulir	tulis ada
@@ -944,7 +944,7 @@ M	btnSkriningThalassemia	Skrining Thalassemia	RMSkriningTalasemia	ya	formulir	tu
 M	btnSkriningInstrumenSDQ	Skrining Instrumen SDQ	RMSkriningInstrumenSDQ	ya	formulir	tulis ada
 M	btnSkriningInstrumenSRQ	Skrining Instrumen SRQ	RMSkriningSRQ	ya	formulir	tulis ada
 M	btnSkriningInstrumenACRS	Skrining Instrumen ACRS	RMSkriningInstrumenACRS	ya	formulir	tulis ada
-M	btnSkriningInstrumenMentalEmosional	Skrining Instrumen Mental Emosional Anak	RMSkriningInstrumenMentalEmosional	ya	baca saja	tulis ada
+M	btnSkriningInstrumenMentalEmosional	Skrining Instrumen Mental Emosional Anak	RMSkriningInstrumenMentalEmosional	ya	formulir	tulis ada
 M	btnSkriningInstrumenAMT	Skrining Instrumen AMT	RMSkriningInstrumenAMT	ya	formulir	tulis ada
 M	btnSkriningInstrumenESAT	Skrining Instrumen ESAT	RMSkriningInstrumenESAT	ya	formulir	tulis ada
 M	btnSkriningPneumoniaSeverityIndex	Skrining Pneumonia Severity Index	RMSkriningPneumoniaSeverityIndex	ya	formulir	tulis ada
