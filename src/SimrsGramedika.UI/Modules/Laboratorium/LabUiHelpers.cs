@@ -19,7 +19,7 @@ internal static class LabUi
         var owner = TopLevel.GetTopLevel(from) as Window;
         var yes = new Button { Content = "Ya", MinWidth = 70, HorizontalContentAlignment = HorizontalAlignment.Center };
         var no = new Button { Content = "Tidak", MinWidth = 70, HorizontalContentAlignment = HorizontalAlignment.Center };
-        var dialog = new Window
+        var dialog = new GramedikaWindow
         {
             Title = "Konfirmasi", Width = 420, SizeToContent = SizeToContent.Height, CanResize = false,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,

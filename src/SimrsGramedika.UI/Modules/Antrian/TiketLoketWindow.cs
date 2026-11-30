@@ -10,7 +10,7 @@ using SimrsGramedika.Data;
 
 namespace SimrsGramedika.UI.Modules.Antrian;
 
-public sealed class TiketLoketWindow : Window
+public sealed class TiketLoketWindow : GramedikaWindow
 {
     private readonly DatabaseSettings _settings;
     private readonly TiketLoketRepository _repo;

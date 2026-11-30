@@ -8,7 +8,7 @@ using SimrsGramedika.UI.Modules.Shared;
 
 namespace SimrsGramedika.UI.Modules.Kasir;
 
-internal sealed class TagihanObatLangsungWindow : Window
+internal sealed class TagihanObatLangsungWindow : GramedikaWindow
 {
     private readonly string _noRawat;
     private readonly AuthenticatedUser _user;

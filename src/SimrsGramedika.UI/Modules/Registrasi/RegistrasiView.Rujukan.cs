@@ -70,7 +70,7 @@ public partial class RegistrasiView
             form.Children.Add(status);
             var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { simpan, batal } };
             form.Children.Add(actions);
-            var dialog = new Window
+            var dialog = new GramedikaWindow
             {
                 Title = "Rujukan Masuk",
                 Width = 500,
@@ -184,7 +184,7 @@ public partial class RegistrasiView
             var simpan = new Button { Content = "Simpan", IsEnabled = false };
             var batal = new Button { Content = "Batal" };
             var status = new TextBlock { TextWrapping = TextWrapping.Wrap };
-            var dialog = new Window
+            var dialog = new GramedikaWindow
             {
                 Title = "Rujukan Internal Poli",
                 Width = 460,

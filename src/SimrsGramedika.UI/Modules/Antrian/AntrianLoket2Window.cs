@@ -8,7 +8,7 @@ using SimrsGramedika.Data;
 
 namespace SimrsGramedika.UI.Modules.Antrian;
 
-public sealed class AntrianLoket2Window : Window
+public sealed class AntrianLoket2Window : GramedikaWindow
 {
     private readonly ComboBox _loket = new() { ItemsSource = Enumerable.Range(1, 9).ToArray(), SelectedIndex = 0 };
     private readonly TextBox _nomor = new() { Text = "1" };
@@ -20,7 +20,7 @@ public sealed class AntrianLoket2Window : Window
     private AntrianLoketCall? _tampil;
     private int? _saran;
     private bool _sibuk;
-    private Window? _display;
+    private GramedikaWindow? _display;
 
     public AntrianLoket2Window() : this(() => new AntrianLoket2Repository(DatabaseSettings.Load())) { }
 
@@ -131,7 +131,7 @@ public sealed class AntrianLoket2Window : Window
     {
         _tampil = panggilan;
         _papan.Text = panggilan?.Antrian.ToString() ?? "—";
-        if (_display?.Content is StackPanel panel)
+        if (_display?.BodyContent is StackPanel panel)
         {
             ((TextBlock)panel.Children[0]).Text = $"Loket {Loket}";
             ((TextBlock)panel.Children[1]).Text = _papan.Text;
@@ -151,7 +151,7 @@ public sealed class AntrianLoket2Window : Window
                 new TextBlock { FontSize = 160, HorizontalAlignment = HorizontalAlignment.Center },
             }
         };
-        var window = new Window { Title = "Display Antrian Loket 2", Width = 760, Height = 520, Content = panel };
+        var window = new GramedikaWindow { Title = "Display Antrian Loket 2", Width = 760, Height = 520, Content = panel };
         window.KeyDown += (_, e) =>
         {
             if (e.Key == Key.F11) window.WindowState = window.WindowState == WindowState.FullScreen ? WindowState.Normal : WindowState.FullScreen;

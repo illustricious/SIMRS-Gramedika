@@ -304,7 +304,7 @@ public partial class RawatInapView : UserControl
             root.Children.Add(pasien);
             root.Children.Add(actions);
             root.Children.Add(grid);
-            var dialog = new Window
+            var dialog = new GramedikaWindow
             {
                 Title = title, Width = 840, Height = 420, WindowStartupLocation = WindowStartupLocation.CenterOwner,
                 Content = root,

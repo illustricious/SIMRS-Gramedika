@@ -11,7 +11,7 @@ using SkiaSharp;
 
 namespace SimrsGramedika.UI.Modules.Registrasi.Labels;
 
-internal sealed class PatientLabelPreview : Window
+internal sealed class PatientLabelPreview : GramedikaWindow
 {
     private static readonly int[] ZoomLevels = [25, 50, 75, 100, 125, 150, 200, 300, 400];
     private bool _printing;

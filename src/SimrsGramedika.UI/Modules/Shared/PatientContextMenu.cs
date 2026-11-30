@@ -5,6 +5,7 @@ using Avalonia.Input;
 using Avalonia.VisualTree;
 using SimrsGramedika.Core.Auth;
 using SimrsGramedika.Data;
+using SimrsGramedika.Data.Master;
 using SimrsGramedika.UI.Modules.Registrasi.Labels;
 
 namespace SimrsGramedika.UI.Modules.Shared;
@@ -14,7 +15,7 @@ public enum PatientMenuAction
     DataRekamMedis, RiwayatPerawatan, KamarInap, TindakanDanPemeriksaan, BillingPembayaran, Skrining,
     TindakanRawatJalan, PeriksaLaboratorium, PeriksaRadiologi, PermintaanLab, PermintaanRadiologi,
     ResepDokter, PeriksaLaboratoriumPa, PeriksaLaboratoriumMb, Report, CatatanPasien,
-    JadwalOperasi, PermintaanRanap, PemberianObat, NoResep, CopyResep, OperasiRalan,
+    JadwalOperasi, PermintaanRanap, PemberianObat, NoResep, CopyResep, OperasiRalan, SepBpjs, SuratKontrolBpjs, RujukanKeluarBpjs,
 }
 public enum PatientMenuKind { Visit, Registration, Emergency, Patient, Diagnostic, EmergencyTriage }
 
@@ -214,6 +215,12 @@ public static class PatientContextMenu
                     Group("Billing/Pembayaran Pasien", Entry("Billing Parsial"),
                         ActionItem("Billing Total", PatientMenuAction.BillingPembayaran, hasVisit &&
                             (patient.IsInpatient ? Can("billing_ranap") : Can("kasir_ralan") || Can("billing_ralan")))),
+                    .. (kind == PatientMenuKind.Registration
+                        ? new[] { Group("Bridging",
+                            ActionItem("SEP BPJS", PatientMenuAction.SepBpjs, hasVisit && Can(SepBpjsReport.Izin)),
+                            ActionItem("Surat Kontrol BPJS", PatientMenuAction.SuratKontrolBpjs, hasVisit && Can(SepBpjsReport.IzinKontrol)),
+                            ActionItem("Rujukan Keluar BPJS", PatientMenuAction.RujukanKeluarBpjs, hasVisit && Can(SepBpjsReport.IzinRujukan))) }
+                        : Array.Empty<MenuItem>()),
                     new Separator(),
                     Group("Laporan",
                         ReportLink("Kunjungan Rawat Jalan", "btnKunjunganRalan", "btnKunjunganRalan"),

@@ -9,7 +9,7 @@ using SimrsGramedika.UI.Modules.Shared;
 
 namespace SimrsGramedika.UI.Modules.Kasir;
 
-internal sealed class BillingParsialWindow : Window
+internal sealed class BillingParsialWindow : GramedikaWindow
 {
     private static readonly Col[] KolomCetak =
     [
@@ -158,7 +158,7 @@ internal sealed class BillingParsialWindow : Window
                 Ui.Money((double)r.Jumlah), r.Status, r.Petugas,
                 r.WaktuBatal?.ToString("dd/MM/yyyy HH:mm") ?? "", r.PetugasBatal
             ], r)));
-            var dialog = new Window
+            var dialog = new GramedikaWindow
             {
                 Title = $"Riwayat Billing Parsial · {_noRawat}", Width = 1120, Height = 440,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner,
@@ -185,7 +185,7 @@ internal sealed class BillingParsialWindow : Window
                 ("Manajemen", r.Manajemen), ("Total tarif", r.Total),
             };
             Ui.FillRows(grid, parts.Select(p => new GridRow([p.Nama, Ui.Money((double)p.Nilai)], p)));
-            var dialog = new Window
+            var dialog = new GramedikaWindow
             {
                 Title = $"Rincian Tarif PA · {r.Nama}", Width = 470, Height = 400,
                 WindowStartupLocation = WindowStartupLocation.CenterOwner,

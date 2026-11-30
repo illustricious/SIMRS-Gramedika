@@ -8,7 +8,7 @@ using SimrsGramedika.UI.Modules.Shared;
 
 namespace SimrsGramedika.UI.Modules.Pasien;
 
-internal sealed class CatatanPasienWindow : Window
+internal sealed class CatatanPasienWindow : GramedikaWindow
 {
     private readonly PatientMenuRequest _patient;
     private readonly AuthenticatedUser _user;

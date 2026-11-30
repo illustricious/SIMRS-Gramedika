@@ -7,7 +7,7 @@ using SimrsGramedika.UI.Modules.Shared;
 
 namespace SimrsGramedika.UI.Modules.Pasien;
 
-internal sealed class PatientHistoryWindow : Window
+internal sealed class PatientHistoryWindow : GramedikaWindow
 {
     private readonly DataGrid _grid = Ui.Grid(
         new("no_rawat", "No. Rawat", 150), new("tanggal", "Tanggal", 100),

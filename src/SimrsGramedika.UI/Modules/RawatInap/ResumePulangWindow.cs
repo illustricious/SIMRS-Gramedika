@@ -12,7 +12,7 @@ using SimrsGramedika.UI.Modules.Shared;
 
 namespace SimrsGramedika.UI.Modules.RawatInap;
 
-internal sealed class ResumePulangWindow : Window
+internal sealed class ResumePulangWindow : GramedikaWindow
 {
     public ResumePulangWindow(RawatInapListItem visit, AuthenticatedUser user)
     {

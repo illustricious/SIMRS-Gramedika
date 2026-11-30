@@ -370,7 +370,7 @@ public abstract class PageView : UserControl
 }
 
 /// <summary>Base for small code-built modal dialogs with OK/Batal and an error line.</summary>
-public class FormDialog : Window
+public class FormDialog : GramedikaWindow
 {
     protected readonly TextBlock ErrorText = new() { TextWrapping = TextWrapping.Wrap, Foreground = Brush.Parse("#DC2626") };
     private readonly Button _ok;

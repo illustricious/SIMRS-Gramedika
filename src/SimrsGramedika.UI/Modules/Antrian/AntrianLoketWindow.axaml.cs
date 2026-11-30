@@ -7,7 +7,7 @@ using SimrsGramedika.Data;
 
 namespace SimrsGramedika.UI.Modules.Antrian;
 
-public partial class AntrianLoketWindow : Window
+public partial class AntrianLoketWindow : GramedikaWindow
 {
     private readonly DispatcherTimer _poll = new() { Interval = TimeSpan.FromSeconds(5) };
     private AntrianLoketCall? _last;

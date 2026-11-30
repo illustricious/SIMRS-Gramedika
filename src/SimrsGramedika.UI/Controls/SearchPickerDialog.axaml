@@ -1,4 +1,4 @@
-<Window xmlns="https://github.com/avaloniaui"
+<chrome:GramedikaWindow xmlns:chrome="using:SimrsGramedika.UI.Controls" xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="SimrsGramedika.UI.Controls.SearchPickerDialog"
         Title="Cari Data"
@@ -30,4 +30,4 @@
             <Button Name="CancelButton" Content="Batal" Click="OnCancelClick" />
         </StackPanel>
     </Grid>
-</Window>
+</chrome:GramedikaWindow>

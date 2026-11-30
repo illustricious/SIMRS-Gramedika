@@ -9,7 +9,7 @@ using SimrsGramedika.UI.Modules.Shared;
 
 namespace SimrsGramedika.UI.Modules.Farmasi;
 
-internal sealed class BayarPiutangObatWindow : Window
+internal sealed class BayarPiutangObatWindow : GramedikaWindow
 {
     private readonly BayarPiutangObatService _service;
     private readonly PiutangPasienService _akunService;

@@ -12,7 +12,7 @@ using SimrsGramedika.Data.Pengaturan;
 
 namespace SimrsGramedika.UI.Modules.Antrian;
 
-public partial class AntrianBoardWindow : Window
+public partial class AntrianBoardWindow : GramedikaWindow
 {
     private static readonly CultureInfo Id = new("id-ID");
 

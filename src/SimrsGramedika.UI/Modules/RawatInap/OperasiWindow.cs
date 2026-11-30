@@ -9,7 +9,7 @@ using SimrsGramedika.UI.Modules.Shared;
 
 namespace SimrsGramedika.UI.Modules.RawatInap;
 
-internal sealed class OperasiWindow : Window
+internal sealed class OperasiWindow : GramedikaWindow
 {
     private static readonly PegawaiPilihan Kosong = new("-", "(tidak ada)");
 

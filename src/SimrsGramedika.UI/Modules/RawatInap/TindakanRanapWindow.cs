@@ -8,7 +8,7 @@ using SimrsGramedika.UI.Modules.Shared;
 
 namespace SimrsGramedika.UI.Modules.RawatInap;
 
-internal sealed class TindakanRanapWindow : Window
+internal sealed class TindakanRanapWindow : GramedikaWindow
 {
     private static readonly string[] NamaJenis = ["Dokter", "Petugas", "Dokter dan petugas"];
 

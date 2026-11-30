@@ -34,7 +34,7 @@ public static class Dialogs
         return result;
     }
 
-    private static Window Build(string title, string message, Control buttons) => new()
+    private static GramedikaWindow Build(string title, string message, Control buttons) => new()
     {
         Title = title,
         Width = 400,

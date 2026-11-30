@@ -9,7 +9,7 @@ using SimrsGramedika.UI.Modules.Shared;
 namespace SimrsGramedika.UI.Modules.Kasir;
 
 /// <summary>Daftar piutang pasien, pembayaran per akun piutang dan pembatalannya.</summary>
-internal sealed class PiutangWindow : Window
+internal sealed class PiutangWindow : GramedikaWindow
 {
     private readonly PiutangPasienService _service;
     private readonly TextBox _cari = new() { PlaceholderText = "No. Rawat, No. RM, atau nama", Width = 280 };

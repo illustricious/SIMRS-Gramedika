@@ -52,7 +52,7 @@ public partial class KasirView : UserControl
     {
         if (_loading || _paying || TopLevel.GetTopLevel(this) is not Window owner) return;
         var view = new DataPenjualanView();
-        var window = new Window
+        var window = new GramedikaWindow
         {
             Title = "Verifikasi Penjualan Farmasi",
             Width = 1000, Height = 620, WindowStartupLocation = WindowStartupLocation.CenterOwner,

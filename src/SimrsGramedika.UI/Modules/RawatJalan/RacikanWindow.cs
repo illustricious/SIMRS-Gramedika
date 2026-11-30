@@ -7,7 +7,7 @@ using SimrsGramedika.UI.Modules.Shared;
 namespace SimrsGramedika.UI.Modules.RawatJalan;
 
 /// <summary>Mengisi satu racikan resep dokter. Hasilnya RacikanOrder, atau null bila dibatalkan.</summary>
-internal sealed class RacikanWindow : Window
+internal sealed class RacikanWindow : GramedikaWindow
 {
     private readonly OrderRalanService _service;
     private readonly TextBox _nama = new() { PlaceholderText = "Nama racikan", MaxLength = 100, Width = 220 };

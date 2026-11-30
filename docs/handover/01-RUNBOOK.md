@@ -6,6 +6,8 @@ Semua perintah dari folder repo `SimrsGramedika`. Prasyarat: .NET SDK 10, Window
 
 Aplikasi membaca koneksi dari pengaturan tersimpan per pengguna: `%APPDATA%\SimrsGramedika\database.settings.json` (Linux/macOS: `~/.config/SimrsGramedika`). Pengaturan lama di folder `SimrsKhanza` otomatis dibaca jika belum ada file baru; penyimpanan berikutnya menulis ke folder baru dan membiarkan file lama tetap utuh. Pengaturan diatur lewat layar **Pengaturan** (khusus admin) atau jendela koneksi saat login pertama. Host/IP bebas, termasuk server database RS.
 
+Di jendela **Koneksi Database**, pilih **Impor database.xml** untuk mengisi draf profil dari berkas Java Properties Khanza. Aplikasi membaca kolom koneksi dan pilihan yang didukung. Periksa isian, lalu pilih **Simpan & Gunakan**. Pemetaan meliputi alamat web, opsi farmasi, tanggal mundur dan nomor registrasi. Kredensial bridging dari XML tidak diimpor.
+
 Untuk pengembangan, `DatabaseSettings.Load()` juga membaca variabel lingkungan `SIMRS_DB_HOST`, `SIMRS_DB_PORT`, `SIMRS_DB_NAME`, `SIMRS_DB_USER`, `SIMRS_DB_PASSWORD`. Pengaturan tersimpan didahulukan. Akun dev dan data dummy lama dicatat di [04-HISTORY.md](04-HISTORY.md) (bagian "MULAI DARI SINI"). Jangan arahkan pengembangan ke database produksi.
 
 Login memakai akun Khanza (`user`/`petugas`). Hak akses menentukan tile yang tampil.

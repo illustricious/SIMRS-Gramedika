@@ -231,7 +231,7 @@ public class StokTransaksiView : PageView
             new Col("petugas", "Petugas"), new Col("item", "Item"));
         Ui.Fill(grid, list);
         Row? chosen = null;
-        var win = new Window { Title = "Pilih Permintaan", Width = 720, Height = 420, WindowStartupLocation = WindowStartupLocation.CenterOwner };
+        var win = new GramedikaWindow { Title = "Pilih Permintaan", Width = 720, Height = 420, WindowStartupLocation = WindowStartupLocation.CenterOwner };
         var ok = Ui.Btn("Ambil", (_, _) => { chosen = Ui.Selected<Row>(grid); win.Close(); });
         grid.DoubleTapped += (_, _) => { chosen = Ui.Selected<Row>(grid); win.Close(); };
         var root = new DockPanel { Margin = new Thickness(12) };

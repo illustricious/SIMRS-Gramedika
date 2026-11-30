@@ -114,10 +114,33 @@ public class MenuCScreensTests
             catch (Exception ex) { errors.Add($"Registrasi patient picker: {ex}"); }
             try { VerifyTopbarMenus(); }
             catch (Exception ex) { errors.Add($"Topbar: {ex}"); }
+            try { VerifySecondaryChrome(); }
+            catch (Exception ex) { errors.Add($"Bilah judul dialog: {ex}"); }
         });
         thread.Start();
         thread.Join();
         Assert.True(errors.Count == 0, string.Join("\n", errors));
+    }
+
+    private static void VerifySecondaryChrome()
+    {
+        var owner = new Window { Width = 600, Height = 480 };
+        owner.Show();
+        try
+        {
+            var picker = new SimrsGramedika.UI.Controls.SearchPickerDialog();
+            var original = picker.Content;
+            var modal = picker.ShowDialog(owner);
+            Dispatcher.UIThread.RunJobs();
+            Assert.Same(original, picker.BodyContent);
+            Assert.NotNull(picker.FindControl<ListBox>("ResultsList"));
+            var chrome = picker.GetVisualDescendants().OfType<SimrsGramedika.UI.Controls.WindowButtons>().Single();
+            var close = chrome.Children.OfType<Button>().Single(b => b.Name == "CloseButton");
+            close.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Dispatcher.UIThread.RunJobs();
+            Assert.True(modal.IsCompletedSuccessfully);
+        }
+        finally { owner.Close(); }
     }
 
     private static void VerifyTopbarMenus()
@@ -292,6 +315,9 @@ public class MenuCScreensTests
             VerifyPopupStyle(menu, record, "#FFFFFF", "#E8F0FC", "#123F8D");
             var identity = record.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Identitas Pasien"));
             Assert.True(identity.IsEnabled);
+            var bridging = menu.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Bridging"));
+            Assert.Equal(3, bridging.Items.Count);
+            Assert.All(bridging.Items.OfType<MenuItem>(), item => Assert.False(item.IsEnabled));
             var pengkajianLain = record.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Pengkajian Lain-lain"));
             var terminal = Assert.Single(pengkajianLain.Items.OfType<MenuItem>());
             Assert.True(terminal.IsEnabled);
@@ -308,7 +334,6 @@ public class MenuCScreensTests
             var billingTotal = Assert.Single(billing.Items.OfType<MenuItem>());
             Assert.Equal("Billing Total", billingTotal.Header);
             Assert.False(billingTotal.IsEnabled);
-            Assert.DoesNotContain(menu.Items.OfType<MenuItem>(), item => Equals(item.Header, "Bridging"));
             var resume = record.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Resume Pasien"));
             Assert.True(resume.IsEnabled);
             resume.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
@@ -365,12 +390,18 @@ public class MenuCScreensTests
 
             window.RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Dark;
             var izinAwal = AppSession.CurrentUser!.Permissions;
-            AppSession.CurrentUser.Permissions = new HashSet<string>(izinAwal) { "resep_obat", "resep_dokter" };
+            AppSession.CurrentUser.Permissions = new HashSet<string>(izinAwal) { "resep_obat", "resep_dokter", "bpjs_sep" };
             grid.SelectedItem = second;
             grid.RaiseEvent(new ContextRequestedEventArgs { RoutedEvent = InputElement.ContextRequestedEvent });
             Dispatcher.UIThread.RunJobs();
             Assert.True(menu.IsOpen);
             VerifyPopupStyle(menu, Assert.IsType<MenuItem>(menu.Items[0]), "#222E3B", "#2B3D53", "#9AC0F0");
+            var sep = menu.Items.OfType<MenuItem>().Single(i => Equals(i.Header, "Bridging"))
+                .Items.OfType<MenuItem>().Single(i => Equals(i.Header, "SEP BPJS"));
+            Assert.True(sep.IsEnabled);
+            sep.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            Assert.Equal(new PatientMenuRequest(second.NoRawat, second.NoRekamMedis, second.NamaPasien,
+                PatientMenuAction.SepBpjs), openedFor);
             var obatDenganIzin = menu.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Obat"));
             Assert.True(obatDenganIzin.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "No. Resep")).IsEnabled);
             var salin = obatDenganIzin.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Copy Resep"));

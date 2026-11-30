@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform;
+using Avalonia.Platform.Storage;
 using SimrsGramedika.Config;
 using SimrsGramedika.Data.Sql;
 using SimrsGramedika.UI.Modules.Shared;
@@ -15,7 +16,7 @@ namespace SimrsGramedika.UI;
 /// screen on first run, and from the login screen's ⚙ button any time after.
 /// Replaces legacy setting/database.xml.
 /// </summary>
-public sealed class KoneksiDatabaseWindow : Window
+public sealed class KoneksiDatabaseWindow : GramedikaWindow
 {
     private readonly List<DatabaseSettings> _items;
     private readonly ComboBox _profiles = new() { HorizontalAlignment = HorizontalAlignment.Stretch };
@@ -36,6 +37,7 @@ public sealed class KoneksiDatabaseWindow : Window
     private readonly CheckBox _kuota = new() { Content = "Batasi registrasi sesuai kuota jadwal dokter (kecuali Admin Utama)" };
     private readonly TextBlock _status = Ui.Status();
     private readonly Button _test, _save, _ambil;
+    private readonly Button _impor;
     private int _index = -1;
     private bool _loading;
 
@@ -60,6 +62,7 @@ public sealed class KoneksiDatabaseWindow : Window
 
         _test = Ui.Btn("Tes Koneksi", async (_, _) => await TestAsync());
         _ambil = Ui.Btn("Pilih Database", async (_, _) => await AmbilDaftarAsync());
+        _impor = Ui.Btn("Impor database.xml", async (_, _) => await ImporAsync());
         _save = Ui.Btn("Simpan & Gunakan", async (_, _) => await SaveAsync());
         _save.Classes.Add("accent");
         var batal = Ui.Btn(firstRun ? "Keluar" : "Batal", (_, _) => Close());
@@ -175,7 +178,7 @@ public sealed class KoneksiDatabaseWindow : Window
         };
         header.Children[0].Margin = new Thickness(0, 0, 0, 4);
 
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Children = { _test, _save, batal } };
+        var buttons = new WrapPanel { HorizontalAlignment = HorizontalAlignment.Right, Children = { _impor, _test, _save, batal } };
         _status.Margin = new Thickness(0, 8);
 
         var scroll = new ScrollViewer { Content = form, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled };
@@ -281,6 +284,31 @@ public sealed class KoneksiDatabaseWindow : Window
         _name.SelectAll();
     }
 
+    private async Task ImporAsync()
+    {
+        _impor.IsEnabled = false;
+        try
+        {
+            var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+            {
+                Title = "Pilih database.xml Khanza",
+                AllowMultiple = false,
+                FileTypeFilter = [new FilePickerFileType("XML Khanza") { Patterns = ["*.xml"] }],
+            });
+            if (files.Count == 0) return;
+            await using var stream = await files[0].OpenReadAsync();
+            var imported = KhanzaDatabaseXml.Read(stream);
+            if (_index >= 0 && ReadForm(out _) is { } current) _items[_index] = current;
+            _items.Add(imported.With(name: UniqueName(imported.Name)));
+            RefreshList();
+            Load(_items.Count - 1);
+            Ui.Ok(_status, "Profil dibaca. Periksa isian lalu klik Simpan & Gunakan.");
+        }
+        catch (InvalidDataException ex) { Ui.Err(_status, ex.Message); }
+        catch (Exception) { Ui.Err(_status, "Berkas tidak dapat dibuka. Periksa izin dan pilih kembali database.xml."); }
+        finally { _impor.IsEnabled = true; }
+    }
+
     private void Hapus()
     {
         if (_items.Count <= 1) { Ui.Err(_status, "Minimal harus ada satu profil."); return; }
@@ -299,10 +327,10 @@ public sealed class KoneksiDatabaseWindow : Window
 
     private async Task<T?> BusyAsync<T>(string msg, Func<Task<T>> work)
     {
-        _test.IsEnabled = _save.IsEnabled = _ambil.IsEnabled = false;
+        _test.IsEnabled = _save.IsEnabled = _ambil.IsEnabled = _impor.IsEnabled = false;
         Ui.Info(_status, msg);
         try { return await work(); }
-        finally { _test.IsEnabled = _save.IsEnabled = _ambil.IsEnabled = true; }
+        finally { _test.IsEnabled = _save.IsEnabled = _ambil.IsEnabled = _impor.IsEnabled = true; }
     }
 
     private async Task<KoneksiDatabase.HasilTes?> TestAsync()

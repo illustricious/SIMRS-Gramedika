@@ -1292,7 +1292,7 @@ public partial class MainWindow : Window
             if (tiles.Count > 0) lines.Add($"{LegacyMenuCatalog.Categories[c]}  ({tiles.Count})\n   " + string.Join(", ", tiles));
         }
         var total = LegacyMenuCatalog.Tiles.Sum(t => t.Count(x => LegacyTilePermissions.CanSeeTile(_user, x.Key)));
-        var win = new Window
+        var win = new GramedikaWindow
         {
             Title = "Hak Akses Saya",
             Width = 760, Height = 560,
@@ -1458,6 +1458,18 @@ public partial class MainWindow : Window
                 });
                 return;
 
+            case PatientMenuAction.SepBpjs when _user?.HasPermission(SepBpjsReport.Izin) == true &&
+                !string.IsNullOrWhiteSpace(request.NoRawat):
+                await OpenPageAsync(new ReportView(SepBpjsReport.Kunjungan, visit: request.NoRawat));
+                return;
+            case PatientMenuAction.SuratKontrolBpjs when _user?.HasPermission(SepBpjsReport.IzinKontrol) == true &&
+                !string.IsNullOrWhiteSpace(request.NoRawat):
+                await OpenPageAsync(new ReportView(SepBpjsReport.SuratKontrol, visit: request.NoRawat));
+                return;
+            case PatientMenuAction.RujukanKeluarBpjs when _user?.HasPermission(SepBpjsReport.IzinRujukan) == true &&
+                !string.IsNullOrWhiteSpace(request.NoRawat):
+                await OpenPageAsync(new ReportView(SepBpjsReport.RujukanKeluar, visit: request.NoRawat));
+                return;
             case PatientMenuAction.Report when request.TileKey is { } reportKey && _user is { } reportUser &&
                 LegacyTilePermissions.CanSeeTile(reportUser, reportKey) &&
                 Modules.Shared.ContextReports.TryGet(reportKey, out var contextReport):
@@ -1579,7 +1591,7 @@ public partial class MainWindow : Window
             TextWrapping = Avalonia.Media.TextWrapping.Wrap,
         };
         DockPanel.SetDock(header, Dock.Top);
-        var window = new Window
+        var window = new GramedikaWindow
         {
             Title = request.Ranap ? $"{title} Rawat Inap" : title,
             Width = 980,
@@ -1603,7 +1615,7 @@ public partial class MainWindow : Window
 
     private async System.Threading.Tasks.Task ShowNotImplementedAsync(string label)
     {
-        var dialog = new Window
+        var dialog = new GramedikaWindow
         {
             Width = 320,
             Height = 140,

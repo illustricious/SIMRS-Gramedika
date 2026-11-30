@@ -14,7 +14,7 @@ using SimrsGramedika.UI.Modules.Shared;
 
 namespace SimrsGramedika.UI.Modules.RawatInap;
 
-internal sealed class PemeriksaanRanapWindow : Window
+internal sealed class PemeriksaanRanapWindow : GramedikaWindow
 {
     private readonly PemeriksaanRanapService _service;
     private readonly RawatInapListItem _visit;

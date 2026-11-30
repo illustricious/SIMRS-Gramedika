@@ -8,7 +8,7 @@ using SimrsGramedika.UI.Modules.Shared;
 namespace SimrsGramedika.UI.Modules.Pasien;
 
 /// <summary>Dialog pendaftaran pasien baru dari Registrasi. Hasil dialog: No. RM, atau null bila dibatalkan.</summary>
-internal sealed class PasienBaruWindow : Window
+internal sealed class PasienBaruWindow : GramedikaWindow
 {
     private readonly PasienBaruService _service;
 

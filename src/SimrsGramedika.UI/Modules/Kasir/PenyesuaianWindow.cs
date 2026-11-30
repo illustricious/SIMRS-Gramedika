@@ -9,7 +9,7 @@ using SimrsGramedika.UI.Modules.Shared;
 namespace SimrsGramedika.UI.Modules.Kasir;
 
 /// <summary>Tambahan atau potongan biaya satu kunjungan; setiap perubahan langsung disimpan.</summary>
-internal sealed class PenyesuaianWindow : Window
+internal sealed class PenyesuaianWindow : GramedikaWindow
 {
     private readonly AuthenticatedUser _user;
     private readonly string _noRawat;

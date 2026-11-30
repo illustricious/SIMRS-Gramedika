@@ -309,7 +309,7 @@ public class LabKeslingStageView : PageView
         grid.Height = 320;
         Ui.Fill(grid, rows);
         Row? chosen = null;
-        var win = new Window { Title = title, Width = 760, SizeToContent = SizeToContent.Height, WindowStartupLocation = WindowStartupLocation.CenterOwner };
+        var win = new GramedikaWindow { Title = title, Width = 760, SizeToContent = SizeToContent.Height, WindowStartupLocation = WindowStartupLocation.CenterOwner };
         var ok = new Button { Content = "Pilih", MinWidth = 90 };
         var cancel = new Button { Content = "Batal", MinWidth = 90 };
         ok.Click += (_, _) => { chosen = Ui.Selected<Row>(grid); if (chosen is not null) win.Close(); };

@@ -6,7 +6,7 @@ using SimrsGramedika.UI.Modules.Shared;
 
 namespace SimrsGramedika.UI.Modules.RawatInap;
 
-internal sealed class ObgynRanapWindow : Window
+internal sealed class ObgynRanapWindow : GramedikaWindow
 {
     public ObgynRanapWindow(RawatInapListItem visit, AuthenticatedUser user)
     {

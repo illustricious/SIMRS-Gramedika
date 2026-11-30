@@ -234,7 +234,7 @@ internal sealed class OrderRalanView : UserControl
                 foreach (var template in templates)
                     pilihan.Children.Add(new CheckBox { Content = template.S("pemeriksaan"), Tag = (int)template.D("id_template") });
                 var panel = new StackPanel { Margin = new Thickness(12), Spacing = 8 };
-                var dialog = new Window { Title = row.Nama, Width = 495, Height = 440,
+                var dialog = new GramedikaWindow { Title = row.Nama, Width = 495, Height = 440,
                     WindowStartupLocation = WindowStartupLocation.CenterOwner, Content = panel };
                 panel.Children.Add(Ui.Hint("Centang rincian pemeriksaan yang diminta."));
                 panel.Children.Add(new ScrollViewer { Content = pilihan, MaxHeight = 290 });
@@ -306,7 +306,7 @@ internal sealed class OrderRalanView : UserControl
         Tambah("Tanggal PA sebelumnya", tanggal);
         var nomor = Field("Nomor PA sebelumnya", _bahanPa?.NomorSebelumnya, 20);
         var diagnosis = Field("Diagnosis PA sebelumnya", _bahanPa?.DiagnosisSebelumnya, 100);
-        var dialog = new Window { Title = "Bahan Patologi Anatomi", Width = 480, Height = 600,
+        var dialog = new GramedikaWindow { Title = "Bahan Patologi Anatomi", Width = 480, Height = 600,
             WindowStartupLocation = WindowStartupLocation.CenterOwner, Content = new ScrollViewer { Content = form } };
         form.Children.Add(Ui.Bar(Ui.Btn("Gunakan", (_, _) => dialog.Close(true)), Ui.Btn("Batal", (_, _) => dialog.Close(false))));
         if (!await dialog.ShowDialog<bool>(owner)) return false;

@@ -1,4 +1,4 @@
-<Window xmlns="https://github.com/avaloniaui"
+<chrome:GramedikaWindow xmlns:chrome="using:SimrsGramedika.UI.Controls" xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:data="using:SimrsGramedika.Data"
         x:Class="SimrsGramedika.UI.Modules.Antrian.AntrianBoardWindow"
@@ -73,4 +73,4 @@
             </Grid>
         </Border>
     </Grid>
-</Window>
+</chrome:GramedikaWindow>

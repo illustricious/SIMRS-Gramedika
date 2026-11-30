@@ -53,6 +53,12 @@ public sealed class WindowButtons : StackPanel
     public static void UbahUkuran(Window window) =>
         window.WindowState = window.WindowState == WindowState.Normal ? WindowState.Maximized : WindowState.Normal;
 
+    internal void AturDialog(bool punyaPemilik, bool bisaKecilkan, bool bisaMaksimalkan)
+    {
+        _kecilkan.IsVisible = !punyaPemilik && bisaKecilkan;
+        _ukuran.IsVisible = bisaMaksimalkan;
+    }
+
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {
         base.OnAttachedToVisualTree(e);

@@ -9,7 +9,7 @@ namespace SimrsGramedika.UI.Controls;
 /// exposes a generic static <see cref="ShowAsync{T}"/> entry point — callers
 /// never see the object-typing.
 /// </summary>
-public partial class SearchPickerDialog : Window
+public partial class SearchPickerDialog : GramedikaWindow
 {
     private Func<string, Task<IReadOnlyList<object>>>? _search;
     private Func<object, string>? _display;

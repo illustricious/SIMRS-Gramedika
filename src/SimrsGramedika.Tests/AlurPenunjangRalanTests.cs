@@ -44,6 +44,22 @@ public sealed class AlurPenunjangRalanTests
         await db.ExecAsync("INSERT INTO template_laboratorium(id_template,kd_jenis_prw,Pemeriksaan) VALUES (1,'PK','Rincian 1'),(2,'PK','Rincian 2'),(3,'MB','Rincian MB')");
         await db.ExecAsync("INSERT INTO penyakit(kd_penyakit,nm_penyakit,validcode) VALUES ('A00','Diagnosis Uji','1'),('B00','Diagnosis Tambahan','1')");
         await db.ExecAsync("INSERT INTO diagnosa_pasien(no_rawat,kd_penyakit,status,prioritas) VALUES ('RALAN-UJI','A00','Ralan',1)");
+        await db.ExecAsync("""
+            INSERT INTO bridging_sep(no_sep,no_rawat,tglsep,jnspelayanan,nama_pasien)
+            VALUES ('SEP-UJI',@p0,CURRENT_DATE,'2','Pasien Uji'),
+                   ('SEP-LAIN','RAWAT-LAIN',CURRENT_DATE,'1','Pasien Lain')
+            """, rawat);
+        var laporan = new SimrsGramedika.Data.Master.ReportRepository(settings);
+        var sep = SimrsGramedika.Data.Master.SepBpjsReport.Kunjungan;
+        var sepUji = Assert.Single(await laporan.RunForVisitAsync(sep, rawat, "SEP"));
+        Assert.Equal(("SEP-UJI", "Rawat Jalan"), (sepUji.S("no_sep"), sepUji.S("layanan")));
+        Assert.Empty(await laporan.RunForVisitAsync(sep, rawat, "SEP-LAIN"));
+        await db.ExecAsync("INSERT INTO bridging_surat_kontrol_bpjs(no_sep,tgl_surat,no_surat) VALUES ('SEP-UJI',CURRENT_DATE,'K-UJI'),('SEP-LAIN',CURRENT_DATE,'K-LAIN')");
+        await db.ExecAsync("INSERT INTO bridging_rujukan_bpjs(no_sep,tglRencanaKunjungan,no_rujukan) VALUES ('SEP-UJI',CURRENT_DATE,'R-UJI'),('SEP-LAIN',CURRENT_DATE,'R-LAIN')");
+        Assert.Equal("K-UJI", Assert.Single(await laporan.RunForVisitAsync(
+            SimrsGramedika.Data.Master.SepBpjsReport.SuratKontrol, rawat, "")).S("no_surat"));
+        Assert.Equal("R-UJI", Assert.Single(await laporan.RunForVisitAsync(
+            SimrsGramedika.Data.Master.SepBpjsReport.RujukanKeluar, rawat, "")).S("no_rujukan"));
         var user = new AuthenticatedUser { UserId = "AUTH", Permissions = new HashSet<string> { "resep_dokter", "permintaan_lab", "permintaan_radiologi", "data_resume_pasien" } };
         var denied = new AuthenticatedUser { UserId = "AUTH" };
         await Assert.ThrowsAsync<InvalidOperationException>(() => new OrderRalanService(settings, rawat, rm, denied, JenisOrderRalan.Resep).CariAsync(""));

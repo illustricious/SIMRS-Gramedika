@@ -9,7 +9,7 @@ using SimrsGramedika.Data.Auth;
 namespace SimrsGramedika.UI.Modules.Akun;
 
 /// <summary>Legacy frmUtama MnGantiPassword: the logged-in account changes its own password.</summary>
-public class GantiPasswordWindow : Window
+public class GantiPasswordWindow : GramedikaWindow
 {
     public GantiPasswordWindow(AuthenticatedUser user)
     {
