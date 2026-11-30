@@ -1,5 +1,7 @@
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Input;
 using Avalonia.Markup.Xaml;
 using SimrsGramedika.Config;
 using SimrsGramedika.Core.Auth;
@@ -13,6 +15,14 @@ public partial class App : Application
     {
         AvaloniaXamlLoader.Load(this);
         Modules.Shared.DataGridHeaderFit.Register();
+        if (OperatingSystem.IsMacOS())
+        {
+            var menu = new NativeMenu();
+            var quit = new NativeMenuItem("Keluar SIMRS Gramedika") { Gesture = new KeyGesture(Key.Q, KeyModifiers.Meta) };
+            quit.Click += (_, _) => (ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Shutdown();
+            menu.Items.Add(quit);
+            NativeMenu.SetMenu(this, menu);
+        }
     }
 
     public override void OnFrameworkInitializationCompleted()

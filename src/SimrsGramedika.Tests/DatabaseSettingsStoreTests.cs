@@ -20,6 +20,24 @@ public sealed class DatabaseSettingsStoreTests : IDisposable
     }
 
     [Fact]
+    public void WindowsMengenkripsiProfilDanMemigrasikanJsonLama()
+    {
+        if (!OperatingSystem.IsWindows()) return;
+        Directory.CreateDirectory(_dir);
+        const string kataSandi = "sandi-sintetis-uji";
+        File.WriteAllText(DatabaseSettingsStore.FilePath,
+            """{"Host":"localhost","Database":"sik","User":"uji","Password":"sandi-sintetis-uji"}""");
+        Assert.Equal(kataSandi, DatabaseSettingsStore.TryLoad()?.Password);
+        var encrypted = File.ReadAllText(DatabaseSettingsStore.FilePath);
+        Assert.StartsWith("SIMRS-DPAPI-1:", encrypted);
+        Assert.DoesNotContain(kataSandi, encrypted);
+        Assert.Equal(kataSandi, DatabaseSettingsStore.TryLoad()?.Password);
+        DatabaseSettingsStore.Save(new DatabaseSettings { Name = "Kedua", Password = "sandi-lain" });
+        Assert.Equal("Kedua", DatabaseSettingsStore.TryLoad()?.Name);
+        Assert.DoesNotContain("sandi-lain", File.ReadAllText(DatabaseSettingsStore.FilePath));
+    }
+
+    [Fact]
     public void NothingSaved_ReturnsNull()
     {
         Assert.False(DatabaseSettingsStore.HasSaved);

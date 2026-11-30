@@ -24,6 +24,12 @@ public partial class LoginWindow : Window
     {
         _authService = authService;
         InitializeComponent();
+        if (OperatingSystem.IsMacOS())
+        {
+            WindowDecorations = WindowDecorations.Full;
+            ExtendClientAreaToDecorationsHint = false;
+            LoginWindowButtons.IsVisible = false;
+        }
         LoadServers();
         SizeChanged += (_, e) => UpdateLayoutForWidth(e.NewSize.Width);
         Opened += (_, _) => this.FindControl<TextBox>("UserIdBox")!.Focus();

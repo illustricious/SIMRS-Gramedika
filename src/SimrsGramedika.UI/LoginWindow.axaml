@@ -69,7 +69,7 @@
         <!-- Bilah judul: Windows menangani geser, snap ke tepi/pojok, dan klik dua kali. -->
         <Border Name="DragArea" Grid.ColumnSpan="2" Height="36" VerticalAlignment="Top" Background="Transparent"
                 WindowDecorationProperties.ElementRole="TitleBar" />
-        <controls:WindowButtons Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Right" VerticalAlignment="Top"
+        <controls:WindowButtons Name="LoginWindowButtons" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Right" VerticalAlignment="Top"
                                 Height="36" Terang="True" />
     </Grid>
 

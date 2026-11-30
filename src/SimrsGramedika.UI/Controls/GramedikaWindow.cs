@@ -19,8 +19,11 @@ public class GramedikaWindow : Window
 
     public GramedikaWindow()
     {
-        WindowDecorations = WindowDecorations.BorderOnly;
-        ExtendClientAreaToDecorationsHint = true;
+        if (!OperatingSystem.IsMacOS())
+        {
+            WindowDecorations = WindowDecorations.BorderOnly;
+            ExtendClientAreaToDecorationsHint = true;
+        }
         Ui.Themed(this, BackgroundProperty, "ThemeBackgroundBrush");
     }
 
@@ -29,7 +32,7 @@ public class GramedikaWindow : Window
 
     protected override void OnOpened(EventArgs e)
     {
-        if (_titleBar is null) TambahBilahJudul();
+        if (!OperatingSystem.IsMacOS() && _titleBar is null) TambahBilahJudul();
         base.OnOpened(e);
     }
 

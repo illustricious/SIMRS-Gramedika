@@ -6,6 +6,10 @@ Ditulis saat pemilik berpindah dari Claude ke ChatGPT. Dokumen ini cukup untuk m
 
 Menulis ulang SIMRS Khanza (Java Swing) menjadi aplikasi C#, .NET 10 dan Avalonia, memakai database Khanza yang sama sehingga bisa berdampingan dengan klien Java. Targetnya fungsi yang setara, bukan hanya layar. Bridging (BPJS, Satu Sehat, dan sejenisnya, Menu L) ditunda di repo ini; pemilik menyiapkannya sebagai aplikasi terpisah ([log 12](12-SESSION-2026-11-27.md#bridging-di-aplikasi-terpisah)).
 
+## Posisi terbaru sesi 45
+
+Profil Windows terenkripsi dengan DPAPI, metadata publisher Windows menjadi `illustricious`, dan macOS memperoleh bilah judul serta menu sistem. Lihat [sesi 45](45-SESSION-2026-11-30.md) untuk hasil tes, EXE lokal, dan batas verifikasi.
+
 ## Posisi terbaru sesi 41
 
 Penghapusan permintaan Lab dan Radiologi kini memakai kunci kunjungan dan memeriksa ulang billing dalam transaksi. Uji dua koneksi sintetis lulus; lihat [log sesi 41](41-SESSION-2026-11-30.md). Perubahan lokal lain tetap ada; periksa `git status -sb` sebelum bekerja.

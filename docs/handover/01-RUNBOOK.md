@@ -4,9 +4,11 @@ Semua perintah dari folder repo `SimrsGramedika`. Prasyarat: .NET SDK 10, Window
 
 ## Koneksi database
 
-Aplikasi membaca koneksi dari pengaturan tersimpan per pengguna: `%APPDATA%\SimrsGramedika\database.settings.json` (Linux/macOS: `~/.config/SimrsGramedika`). Pengaturan lama di folder `SimrsKhanza` otomatis dibaca jika belum ada file baru; penyimpanan berikutnya menulis ke folder baru dan membiarkan file lama tetap utuh. Pengaturan diatur lewat layar **Pengaturan** (khusus admin) atau jendela koneksi saat login pertama. Host/IP bebas, termasuk server database RS.
+Aplikasi menyimpan profil koneksi dan tema di folder data pengguna `SimrsGramedika`. Di Windows lokasinya `%APPDATA%\SimrsGramedika`, dan `database.settings.json` dienkripsi oleh DPAPI untuk akun Windows yang menyimpan. Profil teks lama di folder tersebut dimigrasikan saat dibaca. Di Linux dan macOS, profil disimpan sebagai JSON dengan izin baca dan tulis untuk pemilik. Hapus atau ubah nama folder `SimrsGramedika` saat aplikasi tertutup untuk mereset pengaturan lokal. Untuk lingkungan uji, `SIMRS_CONFIG_DIR` dapat mengganti lokasi tersebut.
 
 Di jendela **Koneksi Database**, pilih **Impor database.xml** untuk mengisi draf profil dari berkas Java Properties Khanza. Aplikasi membaca kolom koneksi dan pilihan yang didukung. Periksa isian, lalu pilih **Simpan & Gunakan**. Pemetaan meliputi alamat web, opsi farmasi, tanggal mundur dan nomor registrasi. Kredensial bridging dari XML tidak diimpor.
+
+Di macOS, menu Program, Presensi, Informasi, Anjungan & Antrian, Bantuan dan Tema berada pada menu bar sistem. Jendela memakai kontrol native macOS. Baris pintasan layanan tetap berada di dalam aplikasi.
 
 Untuk pengembangan, `DatabaseSettings.Load()` juga membaca variabel lingkungan `SIMRS_DB_HOST`, `SIMRS_DB_PORT`, `SIMRS_DB_NAME`, `SIMRS_DB_USER`, `SIMRS_DB_PASSWORD`. Pengaturan tersimpan didahulukan. Akun dev dan data dummy lama dicatat di [04-HISTORY.md](04-HISTORY.md) (bagian "MULAI DARI SINI"). Jangan arahkan pengembangan ke database produksi.
 

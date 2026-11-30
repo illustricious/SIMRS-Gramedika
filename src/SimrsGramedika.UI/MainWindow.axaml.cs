@@ -25,8 +25,15 @@ public partial class MainWindow : Window
     public MainWindow(AuthenticatedUser? user)
     {
         InitializeComponent();
+        if (OperatingSystem.IsMacOS())
+        {
+            WindowDecorations = WindowDecorations.Full;
+            ExtendClientAreaToDecorationsHint = false;
+            TitleBar.IsVisible = false;
+        }
         _user = user;
         AppSession.CurrentUser = user;
+        if (OperatingSystem.IsMacOS()) NativeMenu.SetMenu(this, BuildMacMenu());
 
         var loginLabel = this.FindControl<TextBlock>("LoggedInUserText");
         if (loginLabel is not null)
@@ -66,11 +73,59 @@ public partial class MainWindow : Window
 
     private void OnThemeClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        if (Application.Current is not { } app || sender is not MenuItem { Tag: string name }) return;
+        if (sender is MenuItem { Tag: string name }) ApplyTheme(name);
+    }
 
+    private void ApplyTheme(string name)
+    {
+        if (Application.Current is not { } app) return;
         app.RequestedThemeVariant = Appearance.Variant(name);
         ThemePicker.Content = $"Tema: {name}";
         Appearance.Save(name);
+    }
+
+    internal NativeMenu BuildMacMenu()
+    {
+        var bar = new NativeMenu();
+        void Add(string title, ContextMenu menu) => bar.Items.Add(new NativeMenuItem(title) { Menu = ToNative(menu.Items) });
+        Add("Program", BuildProgramMenu());
+        Add("Presensi Pegawai", BuildPresensiMenu());
+        Add("Informasi", BuildInformasiMenu());
+        Add("Anjungan & Antrian", BuildAntrianMenu());
+        var about = new NativeMenuItem("Tentang Program");
+        about.Click += (_, _) => OpenAbout();
+        var help = new NativeMenu();
+        help.Items.Add(about);
+        bar.Items.Add(new NativeMenuItem("Bantuan") { Menu = help });
+        var themes = new NativeMenu();
+        foreach (var name in new[] { "Gramedika", "Hijau", "Pink", "Gelap" })
+        {
+            var theme = new NativeMenuItem(name);
+            theme.Click += (_, _) => ApplyTheme(name);
+            themes.Items.Add(theme);
+        }
+        bar.Items.Add(new NativeMenuItem("Tema") { Menu = themes });
+        return bar;
+    }
+
+    private static NativeMenu ToNative(IEnumerable<object?> items)
+    {
+        var menu = new NativeMenu();
+        foreach (var entry in items)
+        {
+            if (entry is Separator) menu.Items.Add(new NativeMenuItemSeparator());
+            else if (entry is MenuItem item)
+            {
+                var title = item.Header?.ToString() ?? "";
+                if (title.Contains(' ') && title.Split(' ', 2)[0].Any(c => c > 127))
+                    title = title.Split(' ', 2)[1];
+                var native = new NativeMenuItem(title) { IsEnabled = item.IsEnabled };
+                if (item.Items.Count > 0) native.Menu = ToNative(item.Items);
+                else native.Click += (_, _) => item.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(MenuItem.ClickEvent));
+                menu.Items.Add(native);
+            }
+        }
+        return menu;
     }
 
     private void OnMenuShortcutClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
@@ -1170,7 +1225,9 @@ public partial class MainWindow : Window
         _ = ShowNotImplementedAsync(label);
     }
 
-    private void ShowPresensiMenu(Control anchor)
+    private void ShowPresensiMenu(Control anchor) => OpenTopbarMenu(anchor, BuildPresensiMenu());
+
+    private ContextMenu BuildPresensiMenu()
     {
         var menu = new ContextMenu();
         menu.Items.Add(TopbarItem("Presensi Pegawai", () => _ = OpenKhanzaWebAsync("Presensi Pegawai", "presensi")));
@@ -1188,10 +1245,12 @@ public partial class MainWindow : Window
         var cuti = TopbarItem("Pengajuan Cuti", () => _ = OpenPageAsync(new MasterView(PresensiTopbarSpecs.PengajuanSendiri(pegawai))));
         cuti.IsEnabled = !string.IsNullOrWhiteSpace(pegawai);
         menu.Items.Add(cuti);
-        OpenTopbarMenu(anchor, menu);
+        return menu;
     }
 
-    private void ShowInformasiMenu(Control anchor)
+    private void ShowInformasiMenu(Control anchor) => OpenTopbarMenu(anchor, BuildInformasiMenu());
+
+    private ContextMenu BuildInformasiMenu()
     {
         var menu = new ContextMenu();
         var labels = new[] { "Pasien Kamar Inap", "Telusur Kunjungan Pasien", "Penggunaan Kamar Inap", "Ketersediaan Stok Darah UTD" };
@@ -1226,7 +1285,7 @@ public partial class MainWindow : Window
             "Koleksi Penelitian", MenuQSpecs.Masters["btnPenelitianPerpustakaan"])));
         menu.Items.Add(TopbarItem("Cari Koleksi Ebook", () => _ = OpenPageAsync(new ReportView(MenuQSpecs.Reports["btnCariEbook"]))));
         menu.Items.Add(TopbarItem("Cari Inventaris Perpustakaan", () => _ = OpenPageAsync(new ReportView(MenuQSpecs.Reports["btnCariInventarisPerpustakaan"]))));
-        OpenTopbarMenu(anchor, menu);
+        return menu;
     }
 
     private Task OpenTopbarReportAsync(string title, MasterSpec spec) =>
@@ -1261,7 +1320,9 @@ public partial class MainWindow : Window
     }
 
     /// <summary>Legacy "Program" menu: Ganti Password, Hak Akses Saya, Log Out, Keluar.</summary>
-    private void ShowProgramMenu(Control anchor)
+    private void ShowProgramMenu(Control anchor) => OpenTopbarMenu(anchor, BuildProgramMenu());
+
+    private ContextMenu BuildProgramMenu()
     {
         MenuItem Item(string header, Action action)
         {
@@ -1279,7 +1340,7 @@ public partial class MainWindow : Window
         menu.Items.Add(new Separator());
         menu.Items.Add(Item("↩ Log Out", () => OnExitClick(null, new Avalonia.Interactivity.RoutedEventArgs())));
         menu.Items.Add(Item("✕ Keluar Aplikasi", Close));
-        menu.Open(anchor);
+        return menu;
     }
 
     private async System.Threading.Tasks.Task ShowHakAksesSayaAsync()
@@ -1318,7 +1379,9 @@ public partial class MainWindow : Window
     }
 
     /// <summary>Mirrors the legacy "Anjungan & Antrian" dropdown; entries without a native version yet say so.</summary>
-    private void ShowAntrianMenu(Control anchor)
+    private void ShowAntrianMenu(Control anchor) => OpenTopbarMenu(anchor, BuildAntrianMenu());
+
+    private ContextMenu BuildAntrianMenu()
     {
         MenuItem Item(string header, Action action)
         {
@@ -1355,7 +1418,7 @@ public partial class MainWindow : Window
         menu.Items.Add(new Separator());
         menu.Items.Add(Item("Verifikasi Digital Klaim", () => Pending("Verifikasi Digital Klaim")));
 
-        OpenTopbarMenu(anchor, menu);
+        return menu;
     }
 
     private async System.Threading.Tasks.Task OpenInformasiAsync(int tab = 0)

@@ -1,8 +1,10 @@
 # Prioritas pekerjaan dan progress
 
-Diperbarui 30 November 2026. Angka cakupan layar dan audit terkini tersedia di [ringkasan otomatis](RINGKASAN.md); celah fungsi di seluruh source Java ada di [audit peta fungsi](AUDIT_PETA_FUNGSI.md); posisi dan progres sesi terakhir di [log sesi 40](../handover/40-SESSION-2026-11-30.md).
+Diperbarui 30 November 2026. Cakupan layar tersedia di [ringkasan otomatis](RINGKASAN.md), dan celah fungsi ada di [audit peta fungsi](AUDIT_PETA_FUNGSI.md). Lihat [log sesi 45](../handover/45-SESSION-2026-11-30.md) untuk posisi terakhir.
 
 Laboratorium dan Radiologi memakai palet serta header Registrasi. Panel filter dan tombol aksi juga dirapikan pada layar layanan yang disentuh, termasuk IGD, Farmasi, Rawat Jalan dan Rawat Inap. Uji visual interaktif setelah login masih terbuka.
+
+Profil koneksi Windows sudah memakai DPAPI dan publisher installer menjadi `illustricious`. Menu native macOS tersedia di kode dan telah diuji strukturnya. Uji menu serta dekorasi jendela pada perangkat Mac masih terbuka. Registrasi menampilkan SEP, surat kontrol, dan rujukan keluar BPJS yang sudah tersimpan pada kunjungan terpilih.
 
 | Urutan | Pekerjaan | Kondisi sekarang dan kriteria selesai |
 |---|---|---|

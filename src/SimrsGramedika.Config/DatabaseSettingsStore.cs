@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
@@ -6,8 +8,7 @@ namespace SimrsGramedika.Config;
 /// <summary>
 /// Saved connection profiles + which one is active. Stored under the user's profile
 /// (%APPDATA%\SimrsGramedika on Windows, ~/.config/SimrsGramedika on Linux), never in the
-/// install folder or the repo. If the new file is absent, the prior SimrsKhanza settings
-/// file is read in place; the next save writes to the new location and leaves the old file intact.
+/// install folder or the repo. Windows protects the file with user-scoped DPAPI.
 /// Files written by older builds (a single settings object) are read as one profile named "Default".
 /// </summary>
 public static class DatabaseSettingsStore
@@ -18,9 +19,7 @@ public static class DatabaseSettingsStore
     private static readonly string DefaultFilePath = Path.Combine(
         ConfigDirectoryOverride ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SimrsGramedika"),
         "database.settings.json");
-    private static readonly string? LegacyFilePath = ConfigDirectoryOverride is null
-        ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SimrsKhanza", "database.settings.json")
-        : null;
+    private const string WindowsEnvelope = "SIMRS-DPAPI-1:";
 
     /// <summary>Settings file; SIMRS_CONFIG_DIR overrides the folder (portable installs, testing).</summary>
     public static string FilePath { get; set; } = DefaultFilePath;
@@ -40,17 +39,27 @@ public static class DatabaseSettingsStore
     {
         try
         {
-            var sourcePath = File.Exists(FilePath) ? FilePath : IsDefaultPath() ? LegacyFilePath : null;
-            if (sourcePath is null || !File.Exists(sourcePath)) return new Profiles();
-            var node = JsonNode.Parse(File.ReadAllText(sourcePath));
+            if (!File.Exists(FilePath)) return new Profiles();
+            var contents = File.ReadAllText(FilePath);
+            var encrypted = contents.StartsWith(WindowsEnvelope, StringComparison.Ordinal);
+            if (encrypted && !OperatingSystem.IsWindows()) return new Profiles();
+            var node = JsonNode.Parse(encrypted && OperatingSystem.IsWindows() ? Unprotect(contents) : contents);
+            Profiles profiles;
             if (node is JsonObject obj && obj.ContainsKey("Host"))
             {
                 var single = node.Deserialize<DatabaseSettings>();
-                return single is null ? new Profiles() : new Profiles { Active = single.Name, Items = [single] };
+                profiles = single is null ? new Profiles() : new Profiles { Active = single.Name, Items = [single] };
             }
-            var p = node.Deserialize<Profiles>() ?? new Profiles();
-            p.Items = p.Items.Where(i => !string.IsNullOrWhiteSpace(i.Name)).ToList();
-            return p;
+            else profiles = node.Deserialize<Profiles>() ?? new Profiles();
+            profiles.Items = profiles.Items.Where(i => !string.IsNullOrWhiteSpace(i.Name)).ToList();
+            if (OperatingSystem.IsWindows() && !encrypted && profiles.Items.Count > 0)
+            {
+                try { SaveAll(profiles); }
+                catch (IOException) { /* Read-only profile can still be used. */ }
+                catch (UnauthorizedAccessException) { /* Preserve original on failure. */ }
+                catch (CryptographicException) { /* Preserve original on failure. */ }
+            }
+            return profiles;
         }
         catch
         {
@@ -58,8 +67,13 @@ public static class DatabaseSettingsStore
         }
     }
 
-    private static bool IsDefaultPath() => string.Equals(Path.GetFullPath(FilePath), Path.GetFullPath(DefaultFilePath),
-        OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    private static string Unprotect(string contents)
+    {
+        var plain = ProtectedData.Unprotect(Convert.FromBase64String(contents[WindowsEnvelope.Length..]), null, DataProtectionScope.CurrentUser);
+        try { return Encoding.UTF8.GetString(plain); }
+        finally { CryptographicOperations.ZeroMemory(plain); }
+    }
 
     /// <summary>The active profile (or the first one), null when nothing is saved.</summary>
     public static DatabaseSettings? TryLoad()
@@ -72,13 +86,31 @@ public static class DatabaseSettingsStore
     {
         var dir = Path.GetDirectoryName(FilePath)!;
         Directory.CreateDirectory(dir);
-        File.WriteAllText(FilePath, JsonSerializer.Serialize(profiles, Json));
-        // The file holds a database password: keep it readable by this user only on Linux/macOS.
-        if (!OperatingSystem.IsWindows())
+        var temporary = Path.Combine(dir, $".settings-{Guid.NewGuid():N}.tmp");
+        try
         {
-            try { File.SetUnixFileMode(FilePath, UnixFileMode.UserRead | UnixFileMode.UserWrite); }
-            catch { /* filesystem without unix permissions */ }
+            if (OperatingSystem.IsWindows())
+            {
+                var plain = JsonSerializer.SerializeToUtf8Bytes(profiles, Json);
+                try
+                {
+                    var cipher = ProtectedData.Protect(plain, null, DataProtectionScope.CurrentUser);
+                    File.WriteAllText(temporary, WindowsEnvelope + Convert.ToBase64String(cipher));
+                }
+                finally { CryptographicOperations.ZeroMemory(plain); }
+            }
+            else
+            {
+                using var stream = new FileStream(temporary, new FileStreamOptions
+                {
+                    Mode = FileMode.CreateNew, Access = FileAccess.Write,
+                    UnixCreateMode = UnixFileMode.UserRead | UnixFileMode.UserWrite,
+                });
+                JsonSerializer.Serialize(stream, profiles, Json);
+            }
+            File.Move(temporary, FilePath, overwrite: true);
         }
+        finally { if (File.Exists(temporary)) File.Delete(temporary); }
     }
 
     /// <summary>Adds or replaces the profile with the same name and makes it active.</summary>

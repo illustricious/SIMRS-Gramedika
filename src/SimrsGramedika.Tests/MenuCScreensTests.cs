@@ -134,6 +134,14 @@ public class MenuCScreensTests
             Dispatcher.UIThread.RunJobs();
             Assert.Same(original, picker.BodyContent);
             Assert.NotNull(picker.FindControl<ListBox>("ResultsList"));
+            if (OperatingSystem.IsMacOS())
+            {
+                Assert.Empty(picker.GetVisualDescendants().OfType<SimrsGramedika.UI.Controls.WindowButtons>());
+                picker.Close();
+                Dispatcher.UIThread.RunJobs();
+                Assert.True(modal.IsCompletedSuccessfully);
+                return;
+            }
             var chrome = picker.GetVisualDescendants().OfType<SimrsGramedika.UI.Controls.WindowButtons>().Single();
             var close = chrome.Children.OfType<Button>().Single(b => b.Name == "CloseButton");
             close.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -151,6 +159,12 @@ public class MenuCScreensTests
         try
         {
             Dispatcher.UIThread.RunJobs();
+            var native = window.BuildMacMenu();
+            Assert.Equal(new[] { "Program", "Presensi Pegawai", "Informasi", "Anjungan & Antrian", "Bantuan", "Tema" },
+                native.Items.OfType<NativeMenuItem>().Select(i => i.Header));
+            Assert.Contains(native.Items.OfType<NativeMenuItem>().Single(i => i.Header == "Anjungan & Antrian")
+                .Menu!.Items.OfType<NativeMenuItem>(), i => i.Header == "Cetak Antrian Loket");
+            if (OperatingSystem.IsMacOS()) return;
             var titleBar = window.FindControl<Border>("TitleBar")!;
             foreach (var button in titleBar.GetVisualDescendants().OfType<Button>().Where(b => b.Classes.Contains("shortcut")))
             {

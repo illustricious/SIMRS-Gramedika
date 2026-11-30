@@ -6,7 +6,7 @@ Status 29 November 2026. Repo GitHub `illustricious/SIMRS-Gramedika`, branch `ma
 
 Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOVER-AGEN-LAIN.md).
 
-1. Buka [log sesi terbaru](44-SESSION-2026-11-30.md), [sesi 43](43-SESSION-2026-11-30.md), dan [sesi 42](42-SESSION-2026-11-30.md) untuk progres. Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
+1. Buka [log sesi terbaru](45-SESSION-2026-11-30.md), [sesi 44](44-SESSION-2026-11-30.md), dan [sesi 43](43-SESSION-2026-11-30.md) untuk progres. Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
 2. Cek `git status --short` dan `git log -5 --oneline`. Commit source, EXE lokal di `dist/`, dan release GitHub adalah tiga hal terpisah.
 3. Jalankan `powershell -ExecutionPolicy Bypass -File tools\uji-fixture.ps1` untuk memastikan keadaan awal ([runbook](01-RUNBOOK.md#skrip-tes-fixture)).
 4. Buka [peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md), [tracker HTML](../tracker/GRAFIK.html) dan [prioritas](../tracker/PRIORITAS.md). Angka 1.041 dari 1.224 adalah cakupan tile yang punya layar, bukan kesetaraan fungsi. Tile Menu L yang ditunda berjumlah 183; pemilik menyiapkan bridging sebagai aplikasi terpisah ([log 12](12-SESSION-2026-11-27.md#bridging-di-aplikasi-terpisah)).
@@ -49,5 +49,5 @@ Log terbaru: [Sesi 40 - formulir Pengkajian Pasien Terminal dan Uji Fungsi/Prose
 - Order rawat jalan yang belum diproses bisa dibatalkan; layar laporan generik bisa dicetak PDF berkop.
 - Peta fungsi: analisis statis menunjukkan 1.085 dari 2.202 pasangan tabel-aksi tulis (49%), 498 dari 980 tabel (51%), dan 358 dari 743 jendela Java (48%) punya semua padanan tulis. Angka batas atas, bukan jaminan setara alur. Cakupan tile 1.041 dari 1.224; 183 tile Menu L ditunda.
 - Layar Rawat Inap dan menu klinis Rawat Jalan punya tombol pencarian formulir ([log 14](14-SESSION-2026-11-28.md#tombol-formulir)).
-- Tes terakhir 30 November: fixture lulus (backup 3, fixture 91, alur penunjang 1, skema penuh 44; tanpa database 237 lulus, 60 dilewati).
+- Tes fixture terakhir 30 November lulus (backup 3, fixture 91, alur penunjang 1, skema penuh 47, tanpa database 239 lulus dan 63 dilewati). Sesi 45 mencatat 240 tes tanpa database lulus dan 63 dilewati.
 - Belum diuji pada database RS, bersama klien Java, atau dengan klik di aplikasi memakai database. EXE lokal terbaru `202611281617` (dari `66759e7`) memuat semua fitur di atas; catatan ujinya di handover 15. Pre-release GitHub tertinggal dari source.
