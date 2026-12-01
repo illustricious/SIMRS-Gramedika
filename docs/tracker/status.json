@@ -1,4 +1,8 @@
 {
+  "popup|simrskhanza/DlgKamarInap.java|jPopupMenu1|MnGabungkanRanap": {
+    "status": "sebagian",
+    "bukti": "RawatGabungService.GabungKunjunganAsync dan RanapGabungWindow menggabungkan dua kunjungan aktif, menutup kamar bayi dan mengalihkan segmennya ke kunjungan ibu. Lihat AUDIT_RAWAT_INAP.md."
+  },
   "aksi|simrskhanza/frmUtama.java|MnRekapHadir9": {
     "status": "sebagian",
     "bukti": "TiketLoketWindow dan TiketLoketRepository menerbitkan tiket harian pada antriloketcetak, membuka PDF 80 mm, dan mencetak ulang tiket terakhir. Printer fisik belum diuji."
@@ -25,7 +29,7 @@
   },
   "jendela|keuangan/DlgBilingParsialRalan.java|DlgBilingParsialRalan": {
     "status": "sebagian",
-    "bukti": "Kasir menampilkan komponen Ralan, PDF, bayar dan batal per komponen dengan kunci sumber lengkap dan jurnal atomik (BillingParsialWindow, BillingParsialTransaksi, BillingParsialTests). Fixture sintetis lulus. Rincian lab PA, komponen baru dan nota parsial Java belum didukung; lihat AUDIT_BILLING_PARSIAL.md."
+    "bukti": "Kasir menampilkan komponen Ralan, PDF, bayar dan batal per komponen dengan kunci sumber lengkap. Nota /PS Khanza yang saldo penerimaannya cocok dapat dilanjutkan tanpa PPN. Pembayaran lama tetap dibatalkan di Khanza. Lihat AUDIT_BILLING_PARSIAL.md."
   },
   "aksi|keuangan/DlgBilingParsialRalan.java|BtnSimpan": {
     "status": "sebagian",
@@ -628,12 +632,16 @@
     "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRehabMedik|MnPenilaianTerapiWicara": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — membuka Pengkajian Terapi Wicara untuk kunjungan terpilih sesuai hak akses."
+  },
+  "jendela|rekammedis/RMPenilaianTerapiWicara.java|RMPenilaianTerapiWicara": {
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — 59 isian, simpan, ubah, hapus dan PDF per kunjungan; layout Jasper dan penggunaan bersama Khanza belum diverifikasi."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRehabMedik|MnPenatalaksanaanTerapiOkupasi": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu membuka FormKlinis dari pasien yang dipilih dengan hak akses; MenuCScreensTests menguji navigasi headless. FormLainLain dan fixture FormKlinisTests mencakup isian dan transaksi sintetis; cetak dan UI manual belum diuji."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRehabMedik|MnLayananKedokteranFisikRehabilitasi": {
     "status": "kurang",
@@ -945,8 +953,8 @@
     "bukti": "Copy Resep membuka pemilih riwayat resep pasien yang sama dan mengisi draf resep rawat jalan (obat biasa dan racikan). Dokter dapat meninjau dan mengubah sebelum mengirim sebagai resep baru. OrderRanapTests memeriksa lingkup pasien, racikan dan simpan draf sebagai resep baru."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnPilihBilling|MnBillingParsial": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Billing/Pembayaran Pasien di Registrasi."
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.UI/MainWindow.axaml.cs — membuka billing parsial untuk kunjungan terpilih setelah cek hak, aktivasi, penjamin dan riwayat rawat inap. Jika ada tunggakan, tawarkan piutang belum lunas tertua. Uji operasional dengan Khanza masih terbuka."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnPilihBilling|MnBilling": {
     "status": "sebagian",
@@ -1893,8 +1901,8 @@
     "bukti": "src/SimrsGramedika.UI/Modules/RawatJalan/RawatJalanView.axaml.cs LoadQueueAsync + src/SimrsGramedika.Data/RawatJalanService.cs AntrianAsync: rentang tanggal dan kata kunci (no. rawat, reg, RM, pasien, poli, dokter). Dicocokkan dengan perilaku Java secara umum, bukan kolom per kolom."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnTambahTindakan": {
-    "status": "kurang",
-    "bukti": "DlgRawatJalan.java:7223 membuka master DlgJnsPerawatanRalan dengan izin tarif_ralan. Input tindakan kunjungan sudah ada di TindakanRalanInputView dengan izin tindakan_ralan; pintasan dari kunjungan ke master tarif belum tersedia."
+    "status": "sebagian",
+    "bukti": "RawatJalanKunjunganView membuka MasterView tarif Ralan dengan izin tarif_ralan; MenuCScreensTests memeriksa hak tombol. Master generik belum diaudit seluruhnya terhadap DlgJnsPerawatanRalan dan belum diuji manual."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnSeekDokter": {
     "status": "sebagian",
@@ -2390,7 +2398,7 @@
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnPenatalaksanaanTerapiOkupasi": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnPenatalaksanaanTerapiOkupasi baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "FormLainLain.PenatalaksanaanTerapiOkupasi dan FormKlinisService menyediakan input, ubah, hapus dan cetak; RawatJalanKunjunganView membuka formulir dari kunjungan. Fixture sintetis FormKlinisTests menguji validasi, hak akses dan transaksi; uji manual belum dilakukan."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnPenilaianPsikolog": {
     "status": "sebagian",
@@ -5294,7 +5302,7 @@
   },
   "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnReturJual": {
     "status": "sebagian",
-    "bukti": "Retur Obat Ranap dan Ralan memakai batas sisa kumulatif per obat/lokasi/batch/faktur, mengembalikan stok dan mengurangi tagihan sebelum nota. Dokumen dapat dibatalkan sebelum billing bila stok belum terpakai; mutasi balik dicatat sebagai Hapus. Hak retur_dari_pembeli diperiksa. Fixture sintetis lulus; klik manual, database RS dan penggunaan bersama Java belum diuji. Retur Ralan adalah tambahan di luar menu Kasir Java dan perlu rekonsiliasi rekening. Retur bayi gabung dan setelah nota belum ada. Lihat AUDIT_PELAYANAN_INTI.md."
+    "bukti": "Retur Ranap dan Ralan membatasi sisa per obat, lokasi, batch dan faktur. Kasir dapat membalik nota lunas tanpa piutang atau deposit sekaligus menyimpan retur, lalu membuka tagihan untuk pelunasan ulang. Retur bayi rawat gabung masih terbuka. Lihat AUDIT_PELAYANAN_INTI.md."
   },
   "tile|D|btnPiutang": {
     "status": "sebagian",

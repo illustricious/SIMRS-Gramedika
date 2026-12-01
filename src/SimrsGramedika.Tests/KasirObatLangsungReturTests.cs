@@ -103,6 +103,20 @@ public sealed class KasirObatLangsungReturTests
         Assert.Equal((8L, 18L), await StokAsync());
         Assert.Equal(2800m, Assert.IsType<KasirBillItem>(await kasir.GetBillAsync(rawat)).Total);
         Assert.Equal(saldoPemberian, await SaldoAsync());
+
+        var baru = Assert.IsType<KasirBillItem>(await kasir.GetBillAsync(rawat));
+        var notaUntukRetur = await kasir.BayarRalanAsync(baru, "Tunai Uji", petugas);
+        var rencanaRetur = await kasir.RencanaBatalNotaAsync(rawat, petugas);
+        var nomorKoreksi = await kasir.NomorReturObatBerikutnyaAsync(rawat);
+        await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            kasir.KoreksiNotaDanReturObatAsync(rencanaRetur, nomorKoreksi, DateTime.Today, [new(obat, 3)], petugas));
+        Assert.Equal(notaUntukRetur, (await kasir.MuatKuitansiAsync(rawat))!.Tagihan.NoNota);
+        Assert.Equal((8L, 18L), await StokAsync());
+        await kasir.KoreksiNotaDanReturObatAsync(rencanaRetur, nomorKoreksi, DateTime.Today, [new(obat, 1)], petugas);
+        Assert.Null(await kasir.MuatKuitansiAsync(rawat));
+        Assert.Equal((9L, 19L), await StokAsync());
+        Assert.Equal(saldoPemberian, await SaldoAsync());
+        Assert.Equal(1950m, Assert.IsType<KasirBillItem>(await kasir.GetBillAsync(rawat)).Total);
     }
 
     [FixtureFact]

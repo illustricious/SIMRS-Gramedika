@@ -18,10 +18,10 @@ public static class Dialogs
         await Show(win, from);
     }
 
-    public static async Task<bool> ConfirmAsync(Control from, string title, string message)
+    public static async Task<bool> ConfirmAsync(Control from, string title, string message, string negativeLabel = "Batal")
     {
         var yes = new Button { Content = "Ya", MinWidth = 80 };
-        var no = new Button { Content = "Batal", MinWidth = 80 };
+        var no = new Button { Content = negativeLabel, MinWidth = 80 };
         var win = Build(title, message, new StackPanel
         {
             Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right,

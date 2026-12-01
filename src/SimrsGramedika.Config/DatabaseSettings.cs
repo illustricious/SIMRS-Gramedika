@@ -1,4 +1,4 @@
-﻿using System.Text.Json.Serialization;
+using System.Text.Json.Serialization;
 
 namespace SimrsGramedika.Config;
 
@@ -18,8 +18,14 @@ public class DatabaseSettings
     public string User { get; init; } = "root";
     public string Password { get; init; } = "";
 
+    /// <summary>Properti tambahan database.xml, termasuk konfigurasi integrasi. Jangan tampilkan pada log.</summary>
+    public Dictionary<string, string> KhanzaProperties { get; init; } = new(StringComparer.Ordinal);
+
     /// <summary>Legacy database.xml AKTIFKANBATCHOBAT: obat/BHP dipotong per no_batch/no_faktur.</summary>
     public bool AktifkanBatchObat { get; init; }
+
+    /// <summary>Legacy database.xml AKTIFKANBILLINGPARSIAL; bawaan nonaktif.</summary>
+    public bool AktifkanBillingParsial { get; init; }
 
     /// <summary>Legacy database.xml TANGGALMUNDUR: false mengunci tanggal dan jam bagi selain Admin Utama.</summary>
     public bool TanggalMundur { get; init; } = true;
@@ -73,10 +79,11 @@ public class DatabaseSettings
 
     public DatabaseSettings With(string? name = null, bool? batch = null, string? hpp = null, string? web = null) => new()
     {
+        KhanzaProperties = new(KhanzaProperties, StringComparer.Ordinal),
         Name = name ?? Name, Host = Host, Port = Port, Database = Database, User = User, Password = Password,
         AktifkanBatchObat = batch ?? AktifkanBatchObat, HppFarmasi = hpp ?? HppFarmasi, WebUrl = web ?? WebUrl,
         UrutNoReg = UrutNoReg, BaseNoReg = BaseNoReg, JadwalDokterDiRegistrasi = JadwalDokterDiRegistrasi,
-        PembulatanHargaObat = PembulatanHargaObat, TanggalMundur = TanggalMundur,
+        PembulatanHargaObat = PembulatanHargaObat, TanggalMundur = TanggalMundur, AktifkanBillingParsial = AktifkanBillingParsial,
     };
 
     /// <summary>

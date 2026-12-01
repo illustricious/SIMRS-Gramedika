@@ -112,8 +112,8 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | RM Unit Perawatan Khusus → Check List Kriteria Masuk PICU | sebagian | 19821 |
 | RM Unit Perawatan Khusus → Check List Kriteria Masuk Isolasi | sebagian | 19822 |
 | RM Rehab Medik → Pengkajian Awal Fisioterapi | kurang | 19762 |
-| RM Rehab Medik → Pengkajian Terapi Wicara | kurang | 19763 |
-| RM Rehab Medik → Penatalaksanaan Terapi Okupasi | kurang | 19764 |
+| RM Rehab Medik → Pengkajian Terapi Wicara | sebagian | 19763 |
+| RM Rehab Medik → Penatalaksanaan Terapi Okupasi | sebagian | 19764 |
 | RM Rehab Medik → Layanan Kedokteran Fisik & Rehabilitasi | kurang | 19765 |
 | RM Rehab Medik → Uji Fungsi/Prosedur KFR | sebagian | 19766 |
 | Risiko Jatuh & Fungsional → Pengkajian Lanjutan Risiko Jatuh Dewasa | kurang | 19608 |
@@ -216,7 +216,7 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 
 | Pilihan dan jalur submenu | Status | Baris Java |
 |---|---|---:|
-| Billing Parsial | kurang | 2776 |
+| Billing Parsial | sebagian | 2776 |
 | Billing Total | sebagian | 2792 |
 
 ### Laporan

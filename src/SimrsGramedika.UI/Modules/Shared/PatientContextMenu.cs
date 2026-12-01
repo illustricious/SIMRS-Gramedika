@@ -5,6 +5,7 @@ using Avalonia.Input;
 using Avalonia.VisualTree;
 using SimrsGramedika.Core.Auth;
 using SimrsGramedika.Data;
+using SimrsGramedika.Data.Keuangan;
 using SimrsGramedika.Data.Master;
 using SimrsGramedika.UI.Modules.Registrasi.Labels;
 
@@ -12,7 +13,7 @@ namespace SimrsGramedika.UI.Modules.Shared;
 
 public enum PatientMenuAction
 {
-    DataRekamMedis, RiwayatPerawatan, KamarInap, TindakanDanPemeriksaan, BillingPembayaran, Skrining,
+    DataRekamMedis, RiwayatPerawatan, KamarInap, TindakanDanPemeriksaan, BillingPembayaran, BillingParsial, Skrining,
     TindakanRawatJalan, PeriksaLaboratorium, PeriksaRadiologi, PermintaanLab, PermintaanRadiologi,
     ResepDokter, PeriksaLaboratoriumPa, PeriksaLaboratoriumMb, Report, CatatanPasien,
     JadwalOperasi, PermintaanRanap, PemberianObat, NoResep, CopyResep, OperasiRalan, SepBpjs, SuratKontrolBpjs, RujukanKeluarBpjs,
@@ -137,7 +138,9 @@ public static class PatientContextMenu
                 Screen("Pengkajian Pasien Terminal", "btnPenilaianPasienTerminal"));
 
             MenuItem RehabilitasiMenu() => Group("RM Rehab Medik",
-                Screen("Uji Fungsi/Prosedur KFR", "btnUjiFungsiKFR"));
+                Screen("Uji Fungsi/Prosedur KFR", "btnUjiFungsiKFR"),
+                Screen("Pengkajian Terapi Wicara", "btnPenilaianTerapiWicara"),
+                Screen("Penatalaksanaan Terapi Okupasi", "btnPenatalaksanaanTerapiOkupasi"));
 
             var history = ActionItem("Riwayat Perawatan", PatientMenuAction.RiwayatPerawatan, Can("resume_pasien"));
             var identity = ActionItem("Identitas Pasien", PatientMenuAction.DataRekamMedis, Can("pasien"));
@@ -212,7 +215,8 @@ public static class PatientContextMenu
                         ActionItem("Resep Dokter", PatientMenuAction.ResepDokter, bisaOrder && Can("resep_dokter")),
                         kind == PatientMenuKind.Registration
                             ? ActionItem("Copy Resep", PatientMenuAction.CopyResep, registrasiRalan && Can("resep_dokter")) : Entry("Copy Resep")),
-                    Group("Billing/Pembayaran Pasien", Entry("Billing Parsial"),
+                    Group("Billing/Pembayaran Pasien", ActionItem("Billing Parsial", PatientMenuAction.BillingParsial,
+                            registrasiRalan && user is not null && BillingParsialTransaksi.BolehBukaDariRegistrasi(user)),
                         ActionItem("Billing Total", PatientMenuAction.BillingPembayaran, hasVisit &&
                             (patient.IsInpatient ? Can("billing_ranap") : Can("kasir_ralan") || Can("billing_ralan")))),
                     .. (kind == PatientMenuKind.Registration

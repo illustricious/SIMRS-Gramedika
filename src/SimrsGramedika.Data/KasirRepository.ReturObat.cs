@@ -56,6 +56,25 @@ public partial class KasirRepository
     public async Task SimpanReturObatAsync(string noRawat, string noRm, string nomor, DateTime tanggal,
         IReadOnlyList<ReturObatRanapInput> input, bool ranap, AuthenticatedUser user, CancellationToken ct = default)
     {
+        await using var tx = await db.Database.BeginTransactionAsync(ct);
+        await SimpanReturObatDalamTransaksiAsync(noRawat, noRm, nomor, tanggal, input, ranap, user, ct);
+        await tx.CommitAsync(ct);
+    }
+
+    public async Task KoreksiNotaDanReturObatAsync(RencanaBatalNota nota, string nomor, DateTime tanggal,
+        IReadOnlyList<ReturObatRanapInput> input, AuthenticatedUser user, CancellationToken ct = default)
+    {
+        if (nota.Piutang || nota.Deposit != 0 || nota.PengembalianDeposit != 0)
+            throw new InvalidOperationException("Koreksi retur ini hanya untuk nota pelunasan tanpa piutang atau deposit.");
+        await using var tx = await db.Database.BeginTransactionAsync(ct);
+        await BatalkanNotaDalamTransaksiAsync(nota, user, ct);
+        await SimpanReturObatDalamTransaksiAsync(nota.NoRawat, nota.NoRekamMedis, nomor, tanggal, input, nota.Ranap, user, ct);
+        await tx.CommitAsync(ct);
+    }
+
+    private async Task SimpanReturObatDalamTransaksiAsync(string noRawat, string noRm, string nomor, DateTime tanggal,
+        IReadOnlyList<ReturObatRanapInput> input, bool ranap, AuthenticatedUser user, CancellationToken ct)
+    {
         if (!user.HasPermission(ReturJualRepository.Permission))
             throw new InvalidOperationException("Akun tidak memiliki hak retur dari pembeli.");
         if (input.Count == 0) throw new ArgumentException("Tambahkan obat yang akan diretur.");
@@ -69,7 +88,6 @@ public partial class KasirRepository
         if (nomor.Length > 20 || !nomor.StartsWith(noRawat, StringComparison.Ordinal))
             throw new ArgumentException("Nomor retur tidak cocok dengan kunjungan.");
 
-        await using var tx = await db.Database.BeginTransactionAsync(ct);
         var reg = await KunjunganRanap.KunciAsync(db, noRawat, ct);
         var statusKunjungan = ranap ? SimrsGramedika.Core.Entities.StatusLanjut.RawatInap : SimrsGramedika.Core.Entities.StatusLanjut.RawatJalan;
         if (reg.StatusLanjut != statusKunjungan || reg.Status == SimrsGramedika.Core.Entities.StatusRegistrasi.Batal)
@@ -137,7 +155,6 @@ public partial class KasirRepository
                     {user.KodeLegacy},{lokasi},'Simpan',{asal.NoBatch},{asal.NoFaktur},{$"{nomor} {noRawat}"})
                 """, ct);
         }
-        await tx.CommitAsync(ct);
     }
 
     public async Task<IReadOnlyList<ReturObatDokumen>> DaftarReturObatKunjunganAsync(string noRawat,

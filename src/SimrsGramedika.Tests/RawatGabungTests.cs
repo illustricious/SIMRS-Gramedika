@@ -163,6 +163,21 @@ public sealed class RawatGabungTests
         Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM ranap_gabung"));
         Assert.Equal("Ralan", await db.StrAsync("SELECT status_lanjut FROM reg_periksa WHERE no_rawat=@p0", anak));
         Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM rawat_inap_dr WHERE no_rawat=@p0", anak));
+
+        await db.ExecAsync("DELETE FROM nota_inap WHERE no_rawat=@p0", ibu);
+        await db.ExecAsync("UPDATE reg_periksa SET status_bayar='Belum Bayar' WHERE no_rawat=@p0", ibu);
+        await db.ExecAsync("UPDATE reg_periksa SET status_lanjut='Ranap',status_bayar='Belum Bayar' WHERE no_rawat=@p0", anak);
+        await db.ExecAsync("UPDATE kamar SET status='ISI' WHERE kd_kamar IN ('KM','KM2')");
+        await db.ExecAsync("UPDATE kamar_inap SET stts_pulang='-' WHERE no_rawat=@p0", ibu);
+        await db.ExecAsync("INSERT INTO kamar_inap(no_rawat,kd_kamar,tgl_masuk,jam_masuk,stts_pulang,trf_kamar) VALUES (@p0,'KM2',@p1,'08:00:00','-',100000)", anak, kemarin);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => service.GabungKunjunganAsync(ibu, anak));
+        Assert.Equal("ISI", await db.StrAsync("SELECT status FROM kamar WHERE kd_kamar='KM2'"));
+        await db.ExecAsync("UPDATE kamar_inap SET jam_masuk='09:00:00' WHERE no_rawat=@p0", anak);
+        await service.GabungKunjunganAsync(ibu, anak);
+        Assert.Equal(anak, Assert.Single(await service.DaftarAsync(ibu)).NoRawat);
+        Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM kamar_inap WHERE no_rawat=@p0 AND kd_kamar='KM2' AND stts_pulang='Pindah Kamar' AND ttl_biaya>0", ibu));
+        Assert.Equal("KOSONG", await db.StrAsync("SELECT status FROM kamar WHERE kd_kamar='KM2'"));
+        Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM rawat_inap_dr WHERE no_rawat=@p0", anak));
     }
 
     /// <summary>Query yang mencari kamar lewat ibu harus tetap sah di MariaDB dan menemukan kamar bayi.</summary>

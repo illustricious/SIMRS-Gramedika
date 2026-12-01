@@ -28,10 +28,11 @@ internal sealed class PiutangWindow : GramedikaWindow
     private readonly TextBox _catatan = new() { PlaceholderText = "Keterangan pembayaran", MaxLength = 100, Width = 280 };
     private readonly TextBlock _status = Ui.Status();
     private readonly Grid _layout;
+    private readonly string? _batasKunjungan;
     private string _rawat = "";
     private bool _busy;
 
-    public PiutangWindow(AuthenticatedUser user, string? noRawat = null)
+    public PiutangWindow(AuthenticatedUser user, string? noRawat = null, bool batasiKunjungan = false)
     {
         _service = new(DatabaseSettings.Load(), user);
         Title = "Piutang Pasien";
@@ -39,6 +40,8 @@ internal sealed class PiutangWindow : GramedikaWindow
         Height = 760;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         _cari.Text = noRawat ?? "";
+        _batasKunjungan = batasiKunjungan ? noRawat : null;
+        _cari.IsReadOnly = _batasKunjungan is not null;
         if (noRawat is not null) _belumLunas.IsChecked = false;
 
         _layout = new Grid
@@ -98,7 +101,7 @@ internal sealed class PiutangWindow : GramedikaWindow
 
     private async Task CariAsync()
     {
-        var rows = await _service.DaftarAsync(_cari.Text ?? "", _belumLunas.IsChecked == true);
+        var rows = await _service.DaftarAsync(_cari.Text ?? "", _belumLunas.IsChecked == true, _batasKunjungan);
         Ui.FillRows(_daftar, rows.Select(p => new GridRow([p.NoRawat, p.NoRekamMedis, p.Nama, Tanggal(p.Tanggal), Angka(p.Total),
             Angka(p.UangMuka), Angka(p.Sisa), p.Status], p)));
         _rawat = "";

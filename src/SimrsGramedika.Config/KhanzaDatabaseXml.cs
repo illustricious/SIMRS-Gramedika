@@ -11,8 +11,30 @@ public static class KhanzaDatabaseXml
     private static readonly HashSet<string> Supported = new(StringComparer.Ordinal)
     {
         "HOST", "PORT", "DATABASE", "USER", "PAS", "HOSTHYBRIDWEB", "PORTWEB", "HYBRIDWEB",
-        "AKTIFKANBATCHOBAT", "PEMBULATANHARGAOBAT", "TANGGALMUNDUR", "HPPFARMASI",
+        "AKTIFKANBATCHOBAT", "AKTIFKANBILLINGPARSIAL", "PEMBULATANHARGAOBAT", "TANGGALMUNDUR", "HPPFARMASI",
         "URUTNOREG", "BASENOREG", "JADWALDOKTERDIREGISTRASI",
+    };
+
+    // Kolom yang didekripsi Khanza (koneksiDB.java pada sumber acuan).
+    private static readonly HashSet<string> Encrypted = new(StringComparer.Ordinal)
+    {
+        "AKTIFKANTRACKSQL", "APIKEYSERTISIGN", "CLIENTIDSATUSEHAT", "CONSIDAPIAPLICARE", "CONSIDAPIAPOTEKBPJS",
+        "CONSIDAPIBPJS", "CONSIDAPIICARE", "CONSIDAPIMEDQLAB", "CONSIDAPIMOBILEJKN", "CONSIDAPIPCARE",
+        "CONSIDAPISMARTCLAIM", "CONSIDMOBILEJKNFKTP", "DATABASE", "HOST", "HOSTHYBRIDWEB",
+        "IDCORONA", "IDSATUSEHAT", "IDSIRS", "IDSISRUTE", "IDSITT",
+        "KEYSOFTMEDIX", "KEYWSLICA", "KODEPPKAPOTEKBPJS", "KUNCIDOKTERRANAP", "PAS",
+        "PASHYBRIDWEB", "PASSAPIESIGN", "PASSCORONA", "PASSDUKCAPIL", "PASSDUKCAPILJAKARTA",
+        "PASSMOBILEJKNFKTP", "PASSORTHANC", "PASSPCARE", "PASSSIRS", "PASSSISRUTE",
+        "PASSSITT", "PORT", "PORTORTHANC", "PRODUCTSOFTMEDIX", "SECRETKEYAPIAPLICARE",
+        "SECRETKEYAPIAPOTEKBPJS", "SECRETKEYAPIBPJS", "SECRETKEYAPIICARE", "SECRETKEYAPIMEDQLAB", "SECRETKEYAPIMOBILEJKN",
+        "SECRETKEYAPIPCARE", "SECRETKEYAPISMARTCLAIM", "SECRETKEYMOBILEJKNFKTP", "SECRETKEYSATUSEHAT", "SFTPFILEESIGNFOLDER",
+        "SFTPFILEESIGNHOST", "SFTPFILEESIGNPAS", "SFTPFILEESIGNPORT", "SFTPFILEESIGNUSER", "SFTPMANDIRIHOST",
+        "SFTPMANDIRIPAS", "SFTPMANDIRIPATHACK", "SFTPMANDIRIPATHMT940", "SFTPMANDIRIPATHPEMBAYARANPAJAK", "SFTPMANDIRIPATHPEMBAYARANPIHAKKETIGA",
+        "SFTPMANDIRIPATHPEMBAYARANVIRTUALACCOUNT", "SFTPMANDIRIPORT", "SFTPMANDIRIUSER", "TOKENINHEALTH", "USER",
+        "USERDUKCAPIL", "USERDUKCAPILJAKARTA", "USERHYBRIDWEB", "USERIDSOFTMEDIX", "USERKEYAPIAPLICARE",
+        "USERKEYAPIAPOTEKBPJS", "USERKEYAPIBPJS", "USERKEYAPIICARE", "USERKEYAPIMOBILEJKN", "USERKEYAPIPCARE",
+        "USERKEYAPISMARTCLAIM", "USERKEYMOBILEJKNFKTP", "USERMOBILEJKNFKTP", "USERNAMEAPIESIGN", "USERORTHANC",
+        "USERPCARE", "VERSIONSOFTMEDIX",
     };
 
     public static DatabaseSettings Read(Stream stream)
@@ -35,16 +57,16 @@ public static class KhanzaDatabaseXml
 
         var fields = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var el in root.Elements("entry"))
-            if ((string?)el.Attribute("key") is { } key && Supported.Contains(key))
+            if ((string?)el.Attribute("key") is { } key)
                 fields[key] = el.Value;
 
         string Value(string key) => fields.GetValueOrDefault(key, "");
         bool Active(string key) => Value(key).Trim().ToLowerInvariant() is "yes" or "true" or "aktif" or "1";
         var cipher = !TryPort(Value("PORT"), out _);
-        string Connection(string key)
+        string Connection(string key, bool tryEncrypted = false)
         {
             var raw = Value(key);
-            if (!cipher || raw.Length == 0) return raw;
+            if (raw.Length == 0 || (!cipher && !tryEncrypted)) return raw;
             try
             {
                 // Compatibility with the public Khanza EnkripsiAES implementation.
@@ -56,6 +78,7 @@ public static class KhanzaDatabaseXml
             }
             catch (Exception ex) when (ex is CryptographicException or FormatException or DecoderFallbackException)
             {
+                if (!cipher && tryEncrypted) return raw;
                 throw new InvalidDataException($"Kolom {key} tidak dapat dibaca dalam format Khanza.");
             }
         }
@@ -79,10 +102,15 @@ public static class KhanzaDatabaseXml
                 webPath.Length == 0 ? "webapps" : webPath).Uri.AbsoluteUri.TrimEnd('/');
         }
 
+        var extra = fields.Where(pair => !Supported.Contains(pair.Key))
+            .ToDictionary(pair => pair.Key, pair => Encrypted.Contains(pair.Key) ? Connection(pair.Key, tryEncrypted: true) : pair.Value, StringComparer.Ordinal);
+
         return new DatabaseSettings
         {
+            KhanzaProperties = extra,
             Name = "Impor Khanza", Host = host, Port = port, Database = db, User = user, Password = Connection("PAS"),
             WebUrl = web, AktifkanBatchObat = Active("AKTIFKANBATCHOBAT"), PembulatanHargaObat = Active("PEMBULATANHARGAOBAT"),
+            AktifkanBillingParsial = Active("AKTIFKANBILLINGPARSIAL"),
             TanggalMundur = Value("TANGGALMUNDUR").Trim().ToLowerInvariant() is not ("no" or "false" or "0"),
             HppFarmasi = Value("HPPFARMASI").Trim().ToLowerInvariant() == "h_beli" ? "h_beli" : "dasar",
             UrutNoReg = Value("URUTNOREG").Trim().ToLowerInvariant() switch { "poli" => "poli", "dokter + poli" => "dokter + poli", _ => "dokter" },

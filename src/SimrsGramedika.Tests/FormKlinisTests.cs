@@ -51,6 +51,18 @@ public sealed class FormKlinisTests
         Assert.Equal(new[] { 50, 50, 100, 100, 100 }, form.Isian.Select(i => i.Maks));
     }
 
+    [Fact]
+    public void TerapiOkupasiMengikutiAturanKhanza()
+    {
+        var form = Assert.IsType<FormKlinis>(FormKlinisKatalog.Cari("btnPenatalaksanaanTerapiOkupasi"));
+        Assert.Equal(("penatalaksanaan_terapi_okupasi", "penatalaksanaan_terapi_okupasi", PemilikForm.Petugas),
+            (form.Tabel, form.Izin, form.Pemilik));
+        Assert.True(form.SatuPerKunjungan && form.Batas48Jam && form.CekWaktuRegistrasi && form.IkutKunciTanggal);
+        Assert.Equal(new[] { "keluhan_utama", "anamnesa_general", "tanda_vital", "pemeriksaan_okupasi_terapi", "diagnosa_terapi_okupasi", "rencana_intervensi" },
+            form.Isian.Where(i => i.Wajib).Select(i => i.Kolom));
+        Assert.Equal(new[] { "Pediatri", "Dewasa", "Geriatri", "Psikososial", "-" }, form.Isian.Single(i => i.Kolom == "spesialisasi").Pilihan);
+    }
+
     public sealed class FixtureFactAttribute : FactAttribute
     {
         public FixtureFactAttribute()

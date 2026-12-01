@@ -144,3 +144,7 @@ Berbeda dari Khanza:
 Belum ada: bridging Dukcapil, cetak daftar, grafik, label informasi bayi, kartu berobat dari layar ini, dan tiga templat Surat Keterangan Lahir Khanza (surat di sini susunan sendiri, tanpa QR). Layar ini belum dibuka dari Rawat Inap atau Pasien.
 
 `KelahiranBayiTests` lulus pada MariaDB sintetis. Simpan, ubah dan hapus diklik lewat tes headless sementara dengan database sementara; surat hanya dilihat sebagai gambar. Belum diuji: printer, database RS atau salinannya, dan bersamaan dengan klien Java.
+
+## Penggabungan kunjungan yang sudah ada (1 Desember 2026)
+
+Dari Rawat Gabung Ibu dan Bayi, masukkan No. Rawat bayi yang sudah memiliki kamar aktif. Gramedika memeriksa kedua registrasi dan tagihan, menolak konflik waktu masuk, menutup segmen aktif bayi sebagai Pindah Kamar dan memindahkan riwayat segmen ke ibu seperti Khanza. Durasi dan biaya segmen aktif dihitung saat ditutup. Kamar bayi dikosongkan jika tidak lagi ditempati. Transaksi klinis tetap memakai No. Rawat bayi. Ketika gabungan dilepas, segmen yang sudah dipindah tetap berada pada kunjungan ibu.

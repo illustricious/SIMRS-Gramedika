@@ -20,6 +20,7 @@ internal sealed class BillingParsialWindow : GramedikaWindow
     private readonly BillingParsialService _service;
     private readonly BillingParsialTransaksi _transaksi;
     private readonly string _noRawat;
+    private readonly bool _bolehBayar, _bolehBatal;
     private IReadOnlyList<TindakanParsial> _rows = [];
     private HashSet<string> _pembayaranAktif = [];
     private readonly ComboBox _akunBayar = new() { MinWidth = 220, PlaceholderText = "Pilih akun pembayaran" };
@@ -41,6 +42,8 @@ internal sealed class BillingParsialWindow : GramedikaWindow
         _service = new(DatabaseSettings.Load(), user);
         _transaksi = new(DatabaseSettings.Load(), user);
         _noRawat = noRawat;
+        _bolehBayar = user.HasPermission("billing_parsial") && DatabaseSettings.Load().AktifkanBillingParsial;
+        _bolehBatal = user.HasPermission("hapus_nota_salah");
         Title = "Komponen Billing Parsial";
         Width = 1050; Height = 550; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         var layout = new DockPanel { Margin = new Thickness(14) };
@@ -85,8 +88,8 @@ internal sealed class BillingParsialWindow : GramedikaWindow
     private void AturAksi()
     {
         var selected = Ui.Selected<TindakanParsial>(_grid);
-        _bayar.IsEnabled = selected?.Status == "Belum" && _akunBayar.SelectedItem is string;
-        _batalkan.IsEnabled = selected?.Status is "Suspen" or "Sudah"
+        _bayar.IsEnabled = _bolehBayar && selected?.Status == "Belum" && _akunBayar.SelectedItem is string;
+        _batalkan.IsEnabled = _bolehBatal && selected?.Status is ("Suspen" or "Sudah")
             && _pembayaranAktif.Contains(selected.SourceKey);
     }
 

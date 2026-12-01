@@ -53,6 +53,7 @@ public sealed class RawatJalanKunjunganView : UserControl
         var header = new DockPanel();
         var tombol = Ui.Bar(
             Ui.Btn("Menu Kiri", (_, _) => ToggleMenu()),
+            Ui.Btn("Master Tarif Ralan", async (_, _) => await BukaTarifAsync(), user.HasPermission("tarif_ralan")),
             Ui.Btn("Kembali ke Registrasi", (_, _) => BackRequested?.Invoke(this, EventArgs.Empty)));
         DockPanel.SetDock(tombol, Dock.Right);
         header.Children.Add(tombol);
@@ -186,6 +187,15 @@ public sealed class RawatJalanKunjunganView : UserControl
         _judulMenu.Text = judul;
         _panel.Content = view;
         _isi.Content = _panelMenu;
+    }
+
+    private async Task BukaTarifAsync()
+    {
+        if (!_ready || !_user.HasPermission("tarif_ralan")) return;
+        var master = new MasterView(MenuKSpecs.Masters["btnTindakanRalan"]);
+        master.BackRequested += (_, _) => TampilkanTab();
+        TampilkanMenu("Master Tarif Ralan", master);
+        await master.ReloadAsync();
     }
 
     private async Task BukaLaporanAsync(string judul, ReportSpec spec)

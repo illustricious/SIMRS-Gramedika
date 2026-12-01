@@ -6,6 +6,7 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using SimrsGramedika.Core.Auth;
 using SimrsGramedika.Config;
+using SimrsGramedika.Data.Keuangan;
 using SimrsGramedika.Data.Kepegawaian;
 using SimrsGramedika.Data.Master;
 using SimrsGramedika.UI.Modules.Shared;
@@ -1461,6 +1462,38 @@ public partial class MainWindow : Window
     }
 
 
+    private async Task BukaBillingParsialRegistrasiAsync(AuthenticatedUser user, string noRawat)
+    {
+        try
+        {
+            var transaksi = new BillingParsialTransaksi(DatabaseSettings.Load(), user);
+            var tunggakan = await transaksi.PeriksaPembukaanRegistrasiAsync(noRawat);
+            if (tunggakan is not null)
+            {
+                if (user.HasPermission(SimrsGramedika.Data.PiutangPasienService.Izin))
+                {
+                    if (await Dialogs.ConfirmAsync(this, "Tunggakan Pasien",
+                        "Pasien masih memiliki tunggakan. Bayar piutang tertua sekarang?", "Lanjut Billing Parsial"))
+                    {
+                        await new Modules.Kasir.PiutangWindow(user, tunggakan, batasiKunjungan: true).ShowDialog(this);
+                        return;
+                    }
+                }
+                else
+                {
+                    await Dialogs.InfoAsync(this, "Tunggakan Pasien",
+                        "Pasien masih memiliki tunggakan. Pembayaran tunggakan memerlukan hak Bayar Piutang.");
+                }
+            }
+
+            await new Modules.Kasir.BillingParsialWindow(user, noRawat).ShowDialog(this);
+        }
+        catch (Exception ex)
+        {
+            await Dialogs.InfoAsync(this, "Billing Parsial", ex.Message);
+        }
+    }
+
     private async Task HandlePatientMenuAsync(PatientMenuRequest request)
     {
         var host = this.FindControl<ContentControl>("PageHost")!;
@@ -1581,6 +1614,11 @@ public partial class MainWindow : Window
                 ralan.BackRequested += Back;
                 ralan.PatientMenuRequested += async (_, next) => await HandlePatientMenuAsync(next);
                 await OpenFeatureAsync(ralan, () => ralan.SelectVisitAsync(request.NoRawat));
+                return;
+
+            case PatientMenuAction.BillingParsial when _user is { } parsialUser && !request.Ranap &&
+                !string.IsNullOrWhiteSpace(request.NoRawat):
+                await BukaBillingParsialRegistrasiAsync(parsialUser, request.NoRawat);
                 return;
 
             case PatientMenuAction.BillingPembayaran:

@@ -265,14 +265,18 @@ public partial class KasirView : UserControl
         var tambahan = Boleh(JenisPenyesuaian.Tambahan);
         var potongan = Boleh(JenisPenyesuaian.Potongan);
         var obatLangsung = bisaDiubah && BolehAkses(bill.Ranap);
-        var returObat = bisaDiubah
-            && AppSession.CurrentUser?.HasPermission(SimrsGramedika.Data.Farmasi.ReturJualRepository.Permission) == true;
+        var hakRetur = AppSession.CurrentUser?.HasPermission(SimrsGramedika.Data.Farmasi.ReturJualRepository.Permission) == true;
+        var koreksiRetur = hakRetur && bill is { NoNota.Length: > 0, StatusBayar: "Sudah Bayar", NoRawatIbu: null, StatusPiutang: null }
+            && AppSession.CurrentUser is { } petugas && KasirRepository.BolehBatalkanNota(petugas, bill.Ranap);
+        var returObat = bisaDiubah && hakRetur;
         this.FindControl<Button>("ObatLangsungButton")!.IsVisible = obatLangsung;
-        this.FindControl<Button>("ReturObatButton")!.IsVisible = returObat;
+        var tombolRetur = this.FindControl<Button>("ReturObatButton")!;
+        tombolRetur.IsVisible = returObat || koreksiRetur;
+        tombolRetur.Content = koreksiRetur ? "Koreksi Nota dan Retur Obat" : "Retur Obat";
         this.FindControl<Button>("BatalkanReturButton")!.IsVisible = returObat;
         this.FindControl<Button>("TambahanButton")!.IsVisible = tambahan;
         this.FindControl<Button>("PotonganButton")!.IsVisible = potongan;
-        this.FindControl<StackPanel>("PenyesuaianRow")!.IsVisible = obatLangsung || returObat || (bisaDiubah && (tambahan || potongan));
+        this.FindControl<StackPanel>("PenyesuaianRow")!.IsVisible = obatLangsung || returObat || koreksiRetur || (bisaDiubah && (tambahan || potongan));
 
         static bool Boleh(JenisPenyesuaian jenis) =>
             AppSession.CurrentUser?.HasPermission(KasirRepository.IzinPenyesuaian(jenis)) == true;
@@ -294,9 +298,27 @@ public partial class KasirView : UserControl
     {
         if (_loading || _paying || _current is not { NoRawatIbu: null } bill
             || AppSession.CurrentUser is not { } user || TopLevel.GetTopLevel(this) is not Window owner) return;
-        var dialog = new ReturObatWindow(user, bill.NoRawat, bill.NoRekamMedis, bill.NamaPasien, bill.Ranap);
-        await dialog.ShowDialog(owner);
-        if (dialog.Saved) await CariAsync(bill.NoRawat);
+        _paying = true;
+        try
+        {
+            RencanaBatalNota? nota = null;
+            if (bill.NoNota is { Length: > 0 } nomor)
+            {
+                using var db = SimrsGramedikaDbContextFactory.Create(DatabaseSettings.Load());
+                nota = await new KasirRepository(db).RencanaBatalNotaAsync(bill.NoRawat, user);
+                if (nota.NoNota != nomor || nota.Ranap != bill.Ranap)
+                    throw new InvalidOperationException("Nota berubah. Muat ulang tagihan.");
+                if (nota.Piutang || nota.Deposit != 0 || nota.PengembalianDeposit != 0)
+                    throw new InvalidOperationException("Koreksi retur ini hanya untuk nota pelunasan tanpa piutang atau deposit.");
+            }
+            var dialog = new ReturObatWindow(user, bill.NoRawat, bill.NoRekamMedis, bill.NamaPasien, bill.Ranap, nota);
+            await dialog.ShowDialog(owner);
+            if (!dialog.Saved) return;
+        }
+        catch (Exception ex) { Status(ex.Message); return; }
+        finally { _paying = false; }
+        await CariAsync(bill.NoRawat);
+        if (bill.NoNota is not null) Status("Nota dibatalkan dan retur tersimpan. Tagihan siap dihitung ulang.");
     }
 
     private async void OnBatalkanReturClick(object? sender, RoutedEventArgs e)

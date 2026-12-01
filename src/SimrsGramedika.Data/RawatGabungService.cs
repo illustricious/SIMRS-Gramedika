@@ -112,6 +112,74 @@ public sealed class RawatGabungService(DatabaseSettings settings, AuthenticatedU
         }
     }
 
+    public async Task<string> NamaKunjunganAsync(string noRawat)
+    {
+        PastikanIzin();
+        await using var db = await Db.OpenAsync(settings);
+        var pasien = await db.FirstAsync("""
+            SELECT p.nm_pasien,r.no_rkm_medis FROM reg_periksa r JOIN pasien p ON p.no_rkm_medis=r.no_rkm_medis
+            WHERE r.no_rawat=@p0 AND r.status_lanjut='Ranap' AND r.stts<>'Batal'
+            """, noRawat) ?? throw new InvalidOperationException("Kunjungan rawat inap bayi tidak ditemukan.");
+        return $"{pasien.S("nm_pasien")} (No. RM {pasien.S("no_rkm_medis")})";
+    }
+
+    public async Task GabungKunjunganAsync(string noRawatIbu, string noRawatBayi)
+    {
+        PastikanIzin();
+        if (string.IsNullOrWhiteSpace(noRawatBayi) || noRawatIbu.Equals(noRawatBayi, StringComparison.OrdinalIgnoreCase))
+            throw new ArgumentException("Isi No. Rawat bayi yang berbeda dari ibu.");
+        await using var db = await Db.OpenAsync(settings);
+        await db.BeginAsync();
+        var ibu = await KunciIbuAsync(db, noRawatIbu);
+        var bayi = await KunciIbuAsync(db, noRawatBayi);
+        if (ibu.S("no_rkm_medis") == bayi.S("no_rkm_medis"))
+            throw new InvalidOperationException("Pasien bayi tidak boleh sama dengan ibunya.");
+        if (await db.FirstAsync("""
+                SELECT no_rawat FROM ranap_gabung
+                WHERE no_rawat IN (@p0,@p1) OR no_rawat2 IN (@p0,@p1) LIMIT 1 FOR UPDATE
+                """, noRawatIbu, noRawatBayi) is not null)
+            throw new InvalidOperationException("Salah satu kunjungan sudah terhubung rawat gabung.");
+        if (ibu.S("status_bayar") == "Sudah Bayar" || bayi.S("status_bayar") == "Sudah Bayar" ||
+            await db.CountAsync("""
+                SELECT (EXISTS(SELECT 1 FROM nota_jalan WHERE no_rawat IN (@p0,@p1)) OR
+                        EXISTS(SELECT 1 FROM nota_inap WHERE no_rawat IN (@p0,@p1)))
+                """, noRawatIbu, noRawatBayi) != 0)
+            throw new InvalidOperationException("Salah satu kunjungan sudah memiliki nota.");
+        var kamarIbu = await db.QueryAsync("SELECT kd_kamar FROM kamar_inap WHERE no_rawat=@p0 AND stts_pulang='-' FOR UPDATE", noRawatIbu);
+        var kamarBayi = await db.QueryAsync("""
+            SELECT kd_kamar,tgl_masuk,jam_masuk,COALESCE(trf_kamar,0) tarif,NOW() sekarang
+            FROM kamar_inap WHERE no_rawat=@p0 AND stts_pulang='-' FOR UPDATE
+            """, noRawatBayi);
+        if (kamarIbu.Count != 1 || kamarBayi.Count != 1)
+            throw new InvalidOperationException("Ibu dan bayi harus masing-masing memiliki satu kamar aktif.");
+        var kamar = kamarBayi[0];
+        var kode = kamar.S("kd_kamar");
+        if (kode == kamarIbu[0].S("kd_kamar") ||
+            await db.FirstAsync("SELECT kd_kamar FROM kamar WHERE kd_kamar=@p0 AND status='ISI' FOR UPDATE", kode) is null)
+            throw new InvalidOperationException("Status kamar bayi perlu diperiksa sebelum penggabungan.");
+        if (await db.FirstAsync("""
+                SELECT b.no_rawat FROM kamar_inap b JOIN kamar_inap i
+                    ON b.tgl_masuk=i.tgl_masuk AND b.jam_masuk=i.jam_masuk
+                WHERE b.no_rawat=@p0 AND i.no_rawat=@p1 LIMIT 1 FOR UPDATE
+                """, noRawatBayi, noRawatIbu) is not null)
+            throw new InvalidOperationException("Segmen kamar ibu dan bayi memiliki waktu masuk yang sama.");
+        var aturan = await db.FirstAsync("SELECT lamajam,hariawal FROM set_jam_minimal LIMIT 1");
+        var sekarang = kamar.Dt("sekarang")!.Value;
+        var masuk = kamar.Dt("tgl_masuk")!.Value.Add((TimeSpan)kamar["jam_masuk"]!);
+        var lama = AturanLamaRawat.HitungHari(masuk, sekarang, (int)(aturan?.D("lamajam") ?? 0), aturan?.S("hariawal") == "Yes");
+        await db.ExecAsync("""
+            UPDATE kamar_inap SET stts_pulang='Pindah Kamar',tgl_keluar=@p1,jam_keluar=@p2,lama=@p3,ttl_biaya=@p4
+            WHERE no_rawat=@p0 AND stts_pulang='-'
+            """, noRawatBayi, sekarang.Date, sekarang.TimeOfDay, lama, lama * kamar.D("tarif"));
+        await db.ExecAsync("UPDATE kamar_inap SET no_rawat=@p1 WHERE no_rawat=@p0", noRawatBayi, noRawatIbu);
+        await db.ExecAsync("""
+            UPDATE kamar SET status='KOSONG' WHERE kd_kamar=@p0
+            AND NOT EXISTS(SELECT 1 FROM kamar_inap WHERE kd_kamar=@p0 AND stts_pulang='-')
+            """, kode);
+        await db.ExecAsync("INSERT INTO ranap_gabung(no_rawat,no_rawat2) VALUES(@p0,@p1)", noRawatIbu, noRawatBayi);
+        await db.CommitAsync();
+    }
+
     /// <summary>Lepas rawat gabung: registrasi bayi menjadi rawat jalan dan hubungan dihapus. Transaksi bayi tidak dihapus.</summary>
     public async Task LepasAsync(string noRawatIbu, string noRawatBayi)
     {
@@ -129,7 +197,7 @@ public sealed class RawatGabungService(DatabaseSettings settings, AuthenticatedU
     private static async Task<Row> KunciIbuAsync(Db db, string noRawat)
     {
         var ibu = await db.FirstAsync(
-                "SELECT no_rkm_medis,tgl_registrasi,stts,status_lanjut FROM reg_periksa WHERE no_rawat=@p0 FOR UPDATE", noRawat)
+                "SELECT no_rkm_medis,tgl_registrasi,stts,status_lanjut,status_bayar FROM reg_periksa WHERE no_rawat=@p0 FOR UPDATE", noRawat)
             ?? throw new InvalidOperationException("Kunjungan ibu tidak ditemukan.");
         if (ibu.S("status_lanjut") != "Ranap" || ibu.S("stts") == "Batal")
             throw new InvalidOperationException("Kunjungan ibu bukan rawat inap yang aktif.");

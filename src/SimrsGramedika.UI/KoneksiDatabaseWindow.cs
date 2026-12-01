@@ -28,6 +28,7 @@ public sealed class KoneksiDatabaseWindow : GramedikaWindow
     private readonly TextBox _db = Ui.Text("nama database, mis. sik", 64);
     private readonly ComboBox _dbList = new() { MinWidth = 150, IsVisible = false, PlaceholderText = "pilih database" };
     private readonly CheckBox _batch = new() { Content = "Aktifkan batch obat (stok dipotong per No.Batch/No.Faktur)" };
+    private readonly CheckBox _parsial = new() { Content = "Aktifkan billing parsial rawat jalan" };
     private readonly CheckBox _mundur = new() { Content = "Izinkan tanggal mundur (bila mati, hanya Admin Utama yang memilih tanggal & jam)" };
     private readonly CheckBox _bulat = new() { Content = "Bulatkan harga obat ke atas per Rp100" };
     private readonly ComboBox _hpp = Ui.Choice(["dasar", "h_beli"]);
@@ -141,6 +142,7 @@ public sealed class KoneksiDatabaseWindow : GramedikaWindow
                     Ui.Form(("Kolom HPP farmasi", _hpp)),
                     new TextBlock { Text = "Registrasi", FontWeight = FontWeight.SemiBold },
                     _mundur,
+                    _parsial,
                     Ui.Form(("Urutan no. antrean", _urut), ("Dasar no. antrean", _base)),
                     _kuota,
                     Ui.Form(("Alamat web Khanza", _web)),
@@ -225,6 +227,7 @@ public sealed class KoneksiDatabaseWindow : GramedikaWindow
         _batch.IsChecked = s.AktifkanBatchObat;
         _bulat.IsChecked = s.PembulatanHargaObat;
         _mundur.IsChecked = s.TanggalMundur;
+        _parsial.IsChecked = s.AktifkanBillingParsial;
         _hpp.SelectedIndex = s.HppColumn == "h_beli" ? 1 : 0;
         _web.Text = s.WebUrl;
         _urut.SelectedItem = s.UrutNoReg is "poli" or "dokter + poli" ? s.UrutNoReg : "dokter";
@@ -250,11 +253,13 @@ public sealed class KoneksiDatabaseWindow : GramedikaWindow
         if (db.Length == 0) { error = "Nama database wajib diisi."; return null; }
         return new DatabaseSettings
         {
+            KhanzaProperties = _index >= 0 ? new(_items[_index].KhanzaProperties, StringComparer.Ordinal) : new(),
             Name = name, Host = host, Port = port, Database = db,
             User = (_user.Text ?? "").Trim(), Password = _pass.Text ?? "",
             AktifkanBatchObat = _batch.IsChecked == true,
             PembulatanHargaObat = _bulat.IsChecked == true,
             TanggalMundur = _mundur.IsChecked == true,
+            AktifkanBillingParsial = _parsial.IsChecked == true,
             HppFarmasi = _hpp.SelectedIndex == 1 ? "h_beli" : "dasar",
             WebUrl = (_web.Text ?? "").Trim(),
             UrutNoReg = _urut.SelectedItem as string ?? "dokter",
@@ -302,7 +307,7 @@ public sealed class KoneksiDatabaseWindow : GramedikaWindow
             _items.Add(imported.With(name: UniqueName(imported.Name)));
             RefreshList();
             Load(_items.Count - 1);
-            Ui.Ok(_status, "Profil dibaca. Periksa isian lalu klik Simpan & Gunakan.");
+            Ui.Ok(_status, "Profil dan konfigurasi tambahan dibaca. Periksa isian lalu klik Simpan & Gunakan.");
         }
         catch (InvalidDataException ex) { Ui.Err(_status, ex.Message); }
         catch (Exception) { Ui.Err(_status, "Berkas tidak dapat dibuka. Periksa izin dan pilih kembali database.xml."); }

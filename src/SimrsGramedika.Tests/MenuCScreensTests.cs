@@ -310,7 +310,7 @@ public class MenuCScreensTests
         var window = new Window { Width = 640, Height = 480, Content = grid };
         var oldUser = AppSession.CurrentUser;
         AppSession.CurrentUser = new() { Permissions = new HashSet<string>
-            { "pasien", "tindakan_ralan", "data_resume_pasien", "catatan_observasi_igd", "penilaian_pasien_terminal", "uji_fungsi_kfr", "booking_operasi", "permintaan_ranap", "beri_obat" } };
+            { "pasien", "tindakan_ralan", "data_resume_pasien", "catatan_observasi_igd", "penilaian_pasien_terminal", "uji_fungsi_kfr", "penatalaksanaan_terapi_okupasi", "penilaian_terapi_wicara", "booking_operasi", "permintaan_ranap", "beri_obat", "billing_ralan", "billing_parsial" } };
         try
         {
             window.Show();
@@ -339,15 +339,29 @@ public class MenuCScreensTests
             Assert.Equal(new PatientMenuRequest(second.NoRawat, second.NoRekamMedis, second.NamaPasien,
                 PatientMenuAction.Skrining, "btnPenilaianPasienTerminal"), openedFor);
             var rehab = record.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "RM Rehab Medik"));
-            var ujiKfr = Assert.Single(rehab.Items.OfType<MenuItem>());
+            var ujiKfr = rehab.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Uji Fungsi/Prosedur KFR"));
             Assert.True(ujiKfr.IsEnabled);
             ujiKfr.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
             Assert.Equal(new PatientMenuRequest(second.NoRawat, second.NoRekamMedis, second.NamaPasien,
                 PatientMenuAction.Skrining, "btnUjiFungsiKFR"), openedFor);
+            var okupasi = rehab.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Penatalaksanaan Terapi Okupasi"));
+            Assert.True(okupasi.IsEnabled);
+            okupasi.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            Assert.Equal(new PatientMenuRequest(second.NoRawat, second.NoRekamMedis, second.NamaPasien,
+                PatientMenuAction.Skrining, "btnPenatalaksanaanTerapiOkupasi"), openedFor);
+            var wicara = rehab.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Pengkajian Terapi Wicara"));
+            Assert.True(wicara.IsEnabled);
+            wicara.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            Assert.Equal(new PatientMenuRequest(second.NoRawat, second.NoRekamMedis, second.NamaPasien,
+                PatientMenuAction.Skrining, "btnPenilaianTerapiWicara"), openedFor);
             var billing = menu.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Billing/Pembayaran Pasien"));
-            var billingTotal = Assert.Single(billing.Items.OfType<MenuItem>());
-            Assert.Equal("Billing Total", billingTotal.Header);
-            Assert.False(billingTotal.IsEnabled);
+            var billingTotal = billing.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Billing Total"));
+            Assert.True(billingTotal.IsEnabled);
+            var billingParsial = billing.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Billing Parsial"));
+            Assert.True(billingParsial.IsEnabled);
+            billingParsial.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            Assert.Equal(new PatientMenuRequest(second.NoRawat, second.NoRekamMedis, second.NamaPasien,
+                PatientMenuAction.BillingParsial), openedFor);
             var resume = record.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Resume Pasien"));
             Assert.True(resume.IsEnabled);
             resume.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
@@ -379,7 +393,7 @@ public class MenuCScreensTests
             var isian = kelompok.SelectMany(i => i.Items.OfType<MenuItem>()).ToList();
             Assert.Equal(perKelompok.SelectMany(g => g).Select(f => f.Judul), isian.Select(i => (string)i.Header!));
             var enabledForms = isian.Where(i => i.IsEnabled).ToList();
-            Assert.Equal(new[] { "Catatan Observasi IGD", "Pengkajian Pasien Terminal", "Uji Fungsi/Prosedur KFR" },
+            Assert.Equal(new[] { "Catatan Observasi IGD", "Penatalaksanaan Terapi Okupasi", "Pengkajian Pasien Terminal", "Pengkajian Terapi Wicara", "Uji Fungsi/Prosedur KFR" },
                 enabledForms.Select(i => (string)i.Header!).OrderBy(label => label));
             var observasi = Assert.Single(enabledForms, i => Equals(i.Header, "Catatan Observasi IGD"));
             observasi.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
@@ -434,6 +448,15 @@ public class MenuCScreensTests
             Assert.DoesNotContain(labels, t => t?.StartsWith("Input Resep") == true);
             Assert.Contains("Resume Pasien", labels);
             Assert.Contains("Observasi IGD", labels); // formulir aktif, bukan "Belum tersedia"
+            var tarif = visit.GetVisualDescendants().OfType<Button>().Single(b => Equals(b.Content, "Master Tarif Ralan"));
+            Assert.False(tarif.IsEnabled); // tanpa hak tarif_ralan
+            var tarifUser = new AuthenticatedUser { Permissions = new HashSet<string> { "tarif_ralan" } };
+            var visitTarif = new RawatJalanKunjunganView(openedFor!, tarifUser);
+            window.Content = visitTarif;
+            Dispatcher.UIThread.RunJobs();
+            Assert.True(visitTarif.GetVisualDescendants().OfType<Button>().Single(b => Equals(b.Content, "Master Tarif Ralan")).IsEnabled);
+            window.Content = visit;
+            Dispatcher.UIThread.RunJobs();
             Assert.DoesNotContain("Riwayat Pasien", labels);
             // Delapan tab seperti DlgRawatJalan, dibuka pada Pemeriksaan.
             var tab = visit.GetVisualDescendants().OfType<TabControl>().First();

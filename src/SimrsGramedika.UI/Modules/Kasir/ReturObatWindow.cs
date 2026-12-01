@@ -14,6 +14,7 @@ internal sealed class ReturObatWindow : FormDialog
     private readonly string _noRawat;
     private readonly string _noRm;
     private readonly bool _ranap;
+    private readonly RencanaBatalNota? _nota;
     private readonly ComboBox _obat = new() { MinWidth = 420 };
     private readonly TextBox _jumlah = new() { Width = 110, Text = "1" };
     private readonly ListBox _draf = new() { MinHeight = 100, MaxHeight = 180 };
@@ -21,13 +22,14 @@ internal sealed class ReturObatWindow : FormDialog
     private readonly List<ReturObatRanapItem> _tersedia = [];
     private readonly List<ReturObatRanapInput> _isi = [];
 
-    public ReturObatWindow(AuthenticatedUser user, string noRawat, string noRm, string pasien, bool ranap)
+    public ReturObatWindow(AuthenticatedUser user, string noRawat, string noRm, string pasien, bool ranap, RencanaBatalNota? nota = null)
         : base(ranap ? "Retur Obat Rawat Inap" : "Retur Obat Rawat Jalan", 720)
     {
         _user = user;
         _noRawat = noRawat;
         _noRm = noRm;
         _ranap = ranap;
+        _nota = nota;
         var tambah = Ui.Btn("Tambah", (_, _) => Tambah());
         var hapus = Ui.Btn("Hapus dari draf", (_, _) => Hapus());
         SetBody(new StackPanel { Spacing = 10, Children =
@@ -88,12 +90,18 @@ internal sealed class ReturObatWindow : FormDialog
     protected override async Task OnSaveAsync()
     {
         if (_isi.Count == 0) throw new InvalidOperationException("Tambahkan obat yang akan diretur.");
-        if (!await Dialogs.ConfirmAsync(this, "Simpan Retur Obat", $"Simpan retur {_isi.Count} baris dengan nilai HPP Rp {Ui.Money((double)_isi.Sum(x => x.Jumlah * x.Barang.HargaBeli))}? Stok akan bertambah dan tagihan Rawat Inap berkurang."))
+        var pesan = $"Simpan retur {_isi.Count} baris dengan nilai HPP Rp {Ui.Money((double)_isi.Sum(x => x.Jumlah * x.Barang.HargaBeli))}? Stok akan bertambah dan tagihan berkurang.";
+        if (_nota is { } nota)
+            pesan += $" Nota {nota.NoNota} dibatalkan dan jurnal dibalik. Selesaikan uang Rp {Ui.Money((double)nota.Tunai)} yang sudah diterima dengan pasien, lalu lunasi ulang tagihan.";
+        if (!await Dialogs.ConfirmAsync(this, "Simpan Retur Obat", pesan))
             throw new OperationCanceledException("Penyimpanan dibatalkan.");
         using var db = SimrsGramedikaDbContextFactory.Create(DatabaseSettings.Load());
         var repo = new KasirRepository(db);
         var nomor = await repo.NomorReturObatBerikutnyaAsync(_noRawat);
-        await repo.SimpanReturObatAsync(_noRawat, _noRm, nomor, DateTime.Today, _isi, _ranap, _user);
+        if (_nota is null)
+            await repo.SimpanReturObatAsync(_noRawat, _noRm, nomor, DateTime.Today, _isi, _ranap, _user);
+        else
+            await repo.KoreksiNotaDanReturObatAsync(_nota, nomor, DateTime.Today, _isi, _user);
     }
 }
 

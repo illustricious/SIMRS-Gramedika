@@ -6,7 +6,7 @@ Status 29 November 2026. Repo GitHub `illustricious/SIMRS-Gramedika`, branch `ma
 
 Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOVER-AGEN-LAIN.md).
 
-1. Buka [log sesi terbaru](45-SESSION-2026-11-30.md), [sesi 44](44-SESSION-2026-11-30.md), dan [sesi 43](43-SESSION-2026-11-30.md) untuk progres. Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
+1. Buka [log sesi terbaru](49-SESSION-2026-12-01.md), [sesi 48](48-SESSION-2026-12-01.md), dan [sesi 47](47-SESSION-2026-12-01.md) untuk progres. Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
 2. Cek `git status --short` dan `git log -5 --oneline`. Commit source, EXE lokal di `dist/`, dan release GitHub adalah tiga hal terpisah.
 3. Jalankan `powershell -ExecutionPolicy Bypass -File tools\uji-fixture.ps1` untuk memastikan keadaan awal ([runbook](01-RUNBOOK.md#skrip-tes-fixture)).
 4. Buka [peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md), [tracker HTML](../tracker/GRAFIK.html) dan [prioritas](../tracker/PRIORITAS.md). Angka 1.041 dari 1.224 adalah cakupan tile yang punya layar, bukan kesetaraan fungsi. Tile Menu L yang ditunda berjumlah 183; pemilik menyiapkan bridging sebagai aplikasi terpisah ([log 12](12-SESSION-2026-11-27.md#bridging-di-aplikasi-terpisah)).
@@ -27,7 +27,7 @@ Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOV
 | [Log 21](21-SESSION-2026-11-29.md) | Nota Kasir berlayout Khanza dengan subtotal per kelompok |
 | [Handover agen lain](15-HANDOVER-AGEN-LAIN.md) | Posisi, aturan pemilik, lingkungan, uji klik dan pekerjaan berikutnya |
 
-Log terbaru: [Sesi 40 - formulir Pengkajian Pasien Terminal dan Uji Fungsi/Prosedur KFR](40-SESSION-2026-11-30.md). Sesi 38–39 mencatat billing parsial dan persiapan installer lintas platform.
+Sesi 38–39 mencatat billing parsial dan persiapan installer lintas platform.
 
 ## Posisi terakhir
 

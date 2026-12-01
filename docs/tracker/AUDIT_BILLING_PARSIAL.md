@@ -19,11 +19,11 @@ Migrasi tambahan [20261130_billing_parsial.sql](../migrations/20261130_billing_p
 ## Perbedaan dan batas Khanza
 
 - Kunci tindakan mencakup dokter/petugas serta tanggal dan jam. Handler Java tidak selalu mencocokkan dokter/petugas saat simpan atau batal; dua tindakan sejenis pada waktu sama dapat terkena bersama. Gramedika mengharuskan tepat satu baris sumber berubah.
-- Gramedika hanya membatalkan komponen yang dibayar Gramedika dan tercatat pada tabel korelasi. Nota `/PS` yang berasal dari Java tetap dikelola di Khanza. Ini mencegah pembalikan jurnal tanpa identitas sumber yang lengkap.
+- Gramedika hanya membatalkan komponen yang dibayar Gramedika dan tercatat pada tabel korelasi. Pembatalan komponen yang dibayar Java tetap dikelola di Khanza. Ini mencegah pembalikan jurnal tanpa identitas sumber yang lengkap.
 - Pembayaran tindakan dan penunjang memerlukan saldo akun suspense yang cukup pada jurnal kunjungan. Jika belum ada atau tidak cukup, pembayaran ditolak agar tidak mencatat pelunasan tanpa kewajiban yang telah terbentuk. Registrasi langsung mengkredit akun pendapatan registrasi.
 - Skema PA tidak memiliki tabel rincian item bertarif seperti PK/MB. `detail_periksa_labpa` menyimpan uraian hasil klinis, sehingga tidak dibuat sebagai komponen tagihan tambahan. Query PA pada `DlgBilingParsialRalan.java` merujuk tabel permintaan PK pada beberapa join; Gramedika memakai `permintaan_labpa` dan `permintaan_pemeriksaan_labpa` sesuai relasi skema. Pembuatan komponen baru dari dialog billing Java belum tersedia. Akun bayar dengan PPN atau biaya admin belum didukung.
 - Status `Suspen` pada tindakan mengikuti Khanza. Permintaan penunjang menjadi `Sudah`; obat dan registrasi memakai tabel penanda permintaan.
-- Nota parsial Java yang sudah ada, data rumah sakit, dan pemakaian bersamaan klien Java belum diuji. Migrasi perlu diterapkan dan akun suspense perlu direkonsiliasi sebelum penggunaan operasional.
+- Data rumah sakit dan pemakaian bersamaan klien Java belum diuji. Migrasi perlu diterapkan dan akun suspense perlu direkonsiliasi sebelum penggunaan operasional.
 
 ## Bukti uji
 
@@ -32,3 +32,23 @@ Fixture sintetis `BillingParsialTests` memeriksa pembayaran dan pembatalan regis
 Guard tagihan penuh di modul lain tetap perlu diaudit per layanan sebelum input lanjutan setelah nota parsial. `KasirRepository` mengelompokkan rincian per jenis/nama/tarif, sehingga daftar agregatnya tidak dipakai untuk memilih sumber pembayaran parsial.
 
 Penghapusan permintaan dari layar Laboratorium dan Radiologi kini mengunci `reg_periksa` dan permintaan, membaca ulang status sampel, lalu menolak bila sudah ada billing. Fixture alur penunjang memakai dua koneksi: penghapusan menunggu kunci kunjungan dan ditolak ketika billing disimpan oleh transaksi lain. Perlindungan ini mengikuti urutan kunci Gramedika; transaksi bersamaan dari klien Java belum diuji.
+
+## Celah hak akses dan penjamin (1 Desember 2026)
+
+Audit `DlgReg.java` menemukan pintasan Billing Parsial Java mensyaratkan hak `billing_parsial`, pengaturan `AKTIFKANBILLINGPARSIAL=yes`, serta penjamin kunjungan dalam `set_input_parsial`; Java juga menolak pasien yang pernah masuk kamar inap dari jalur ini dan menawarkan pemeriksaan piutang lama. Jalur Kasir Gramedika saat ini memeriksa `billing_ralan` atau `kasir_ralan`, dan kesetaraan pemeriksaan penjamin/pengaturan belum tersedia. Jangan anggap hak dan kelayakan jalur parsial sudah setara Khanza. Pintasan Registrasi tetap nonaktif sampai aturan tersebut dirancang dan diuji bersama transaksi dan profil konfigurasi.
+
+Pembayaran baru kini juga mensyaratkan `billing_parsial` di samping hak billing/kasir yang sudah ada, memeriksa `set_input_parsial` setelah mengunci kunjungan, dan menolak kunjungan yang memiliki riwayat `kamar_inap`. Ini lebih ketat daripada pintasan Java karena juga mensyaratkan hak billing/kasir. Pemeriksaan aktivasi `AKTIFKANBILLINGPARSIAL`, hak `hapus_nota_salah` untuk pembatalan, penawaran piutang lama, serta uji operasional masih terbuka. Pembatalan pembayaran lama tidak terhalang perubahan penjamin.
+
+Pengaturan profil `Aktifkan billing parsial rawat jalan` kini bawaan mati dan diimpor dari `AKTIFKANBILLINGPARSIAL`; pembayaran baru ditolak saat mati. Pembatalan memerlukan `hapus_nota_salah` dan tetap tersedia ketika aktivasi dimatikan, agar pembayaran Gramedika yang sudah ada dapat dibalik. Tombol mengikuti hak tersebut. Pemeriksaan piutang lama dan pintasan Registrasi masih terbuka. Pengaturan berlaku per profil komputer dan harus diselaraskan dengan konfigurasi Khanza.
+
+## Pintasan dari Registrasi (1 Desember 2026)
+
+Klik kanan kunjungan Rawat Jalan lalu pilih **Billing/Pembayaran Pasien → Billing Parsial**. Gramedika memeriksa ulang hak, aktivasi, kunjungan aktif, penjamin, dan riwayat kamar sebelum membuka dialog. Kelayakan penjamin diperiksa sebelum penawaran tunggakan. Transaksi membacanya kembali setelah mengunci kunjungan.
+
+Seperti Khanza, penawaran memakai piutang `Belum Lunas` tertua dari nomor RM kunjungan tersebut dan pengguna bisa langsung melanjutkan billing parsial. Pembayaran tunggakan membuka dialog Piutang Pasien pada nomor rawat piutang tersebut dan memerlukan `bayar_piutang`. Pengguna tanpa hak itu diberi informasi dan dapat melanjutkan billing parsial. Hak akses billing tambahan Gramedika tetap berlaku.
+
+`BillingParsialTests` memeriksa aktivasi, izin, penjamin, riwayat kamar, pemilihan piutang tertua, serta pembatasan dialog ke nomor rawat piutang yang cocok persis. `MenuCScreensTests` menguji aksi menu dan konteks baris yang diklik. Dialog belum diuji manual.
+
+## Kelanjutan nota Khanza (1 Desember 2026)
+
+Nota /PS buatan Khanza dapat menerima komponen baru bila rincian penerimaan tanpa PPN cocok dengan total Sadewa dan billing masih ada. Nomor nota dipertahankan. Korelasi sumber dan jurnal disimpan untuk pembayaran baru. Pembatalan hanya berlaku pada komponen yang dibayar Gramedika. Pembatalan komponen Gramedika mempertahankan penerimaan dan nota lama. Jangan mengedit nota yang sama secara bersamaan di kedua klien sebelum alur lintas klien diverifikasi.

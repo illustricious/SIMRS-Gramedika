@@ -11,7 +11,7 @@ public partial class KasirRepository
     private const string Obat = "Obat";
     private const string PpnObat = "PPN Obat";
     private const string RalanDokterParamedis = "Ralan Dokter Paramedis";
-    private const string NotaParsialDiKhanza = "Ini nota billing parsial. Lanjutkan pembayaran atau pembatalan melalui Kasir Khanza.";
+    private const string NotaParsialDiKhanza = "Ini nota billing parsial. Buka Billing Parsial untuk melanjutkan pembayaran atau membatalkan komponen Gramedika.";
 
     private static bool NotaRalanParsial(string nota) =>
         nota.Length >= 7 && nota.AsSpan(nota.Length - 7, 3).SequenceEqual("/PS") &&

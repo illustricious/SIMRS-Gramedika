@@ -6,6 +6,22 @@ Ditulis saat pemilik berpindah dari Claude ke ChatGPT. Dokumen ini cukup untuk m
 
 Menulis ulang SIMRS Khanza (Java Swing) menjadi aplikasi C#, .NET 10 dan Avalonia, memakai database Khanza yang sama sehingga bisa berdampingan dengan klien Java. Targetnya fungsi yang setara, bukan hanya layar. Bridging (BPJS, Satu Sehat, dan sejenisnya, Menu L) ditunda di repo ini; pemilik menyiapkannya sebagai aplikasi terpisah ([log 12](12-SESSION-2026-11-27.md#bridging-di-aplikasi-terpisah)).
 
+## Posisi terbaru sesi 49
+
+Koreksi nota dengan retur obat, kelanjutan nota parsial Khanza yang memenuhi syarat, dan penggabungan kunjungan rawat inap aktif tersedia. Lihat [sesi 49](49-SESSION-2026-12-01.md).
+
+## Posisi terbaru sesi 48
+
+Pengkajian Terapi Wicara tersedia sebagai formulir per kunjungan. Peta fungsi mencatat 1.091 dari 2.202 pasangan tabel dan aksi tulis (50%), hasil analisis statis dan batas atas. Lihat [sesi 48](48-SESSION-2026-12-01.md).
+
+## Posisi terbaru sesi 47
+
+Registrasi dapat membuka Billing Parsial setelah pemeriksaan kelayakan dan penawaran pembayaran tunggakan. Lihat [sesi 47](47-SESSION-2026-12-01.md).
+
+## Posisi terbaru sesi 46
+
+Formulir Penatalaksanaan Terapi Okupasi ditambahkan; lihat [sesi 46](46-SESSION-2026-12-01.md). Peta fungsi terbaru mencatat 1.088 dari 2.202 pasangan tabel-aksi tulis (49%); ini analisis statis dan batas atas. Periksa status Git sebelum melanjutkan.
+
 ## Posisi terbaru sesi 45
 
 Profil Windows terenkripsi dengan DPAPI, metadata publisher Windows menjadi `illustricious`, dan macOS memperoleh bilah judul serta menu sistem. Lihat [sesi 45](45-SESSION-2026-11-30.md) untuk hasil tes, EXE lokal, dan batas verifikasi.

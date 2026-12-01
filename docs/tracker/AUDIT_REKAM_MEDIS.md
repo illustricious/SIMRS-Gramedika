@@ -222,3 +222,13 @@ Java tidak menerapkan batas 48 jam, kunci tanggal mundur atau waktu minimal regi
 `RMUjiFungsiKFR.java` kini tersedia dari klik kanan Registrasi → Data Rekam Medis → RM Rehab Medik → Uji Fungsi/Prosedur KFR dan tile Menu M. Form menyimpan satu catatan per kunjungan ke `uji_fungsi_kfr`, dengan hak `uji_fungsi_kfr` dan pemilik dokter (`kd_dokter`). Lima uraian wajib serta batas kolom 50/100 karakter mengikuti Java dan DDL. Java tidak membatasi jam registrasi, tanggal mundur atau waktu ubah/hapus; definisi mengikuti perilaku tersebut.
 
 Fixture FormKlinis menguji operasi tulis dengan MariaDB sintetis; routing menu dan izin diuji headless. Cetak Jasper khusus Java, klik manual, database rumah sakit dan penggunaan bersamaan dengan klien Java belum diuji.
+
+## Penatalaksanaan terapi okupasi (1 Desember 2026)
+
+Formulir `penatalaksanaan_terapi_okupasi` tersedia melalui katalog formulir dan area kerja Rawat Jalan. Mengikuti `RMPenatalaksanaanTerapiOkupasi.java`: satu catatan per kunjungan, petugas pemilik, enam isian wajib, pemeriksaan tanggal registrasi, batas perubahan/penghapusan 48 jam dan pengaturan tanggal mundur; Admin Utama mendapat pengecualian sebagaimana mesin formulir. Pilihan dan panjang kolom mengikuti skema. Fixture sintetis menguji simpan, ubah, hapus, validasi dan hak akses melalui mesin bersama. Tata letak dan cetak belum diuji manual; database rumah sakit dan penggunaan bersama Java belum diuji. Menu Rehab Medik pada klik kanan Registrasi juga membuka formulir untuk pasien terpilih; navigasi diuji headless.
+
+## Pengkajian Terapi Wicara (1 Desember 2026)
+
+`RMPenilaianTerapiWicara.java` dipadankan dengan formulir satu catatan per kunjungan. Ada 59 isian, dengan Diagnosa Terapi Wicara, Diagnosa Medis, dan Anamnesa wajib. Hak `penilaian_terapi_wicara` dan kepemilikan petugas dipakai untuk simpan, ubah, dan hapus. Waktu dapat dipilih seperti di handler Java, tanpa pemeriksaan waktu registrasi atau batas perubahan 48 jam.
+
+Pilihan nada memakai enum Khanza, termasuk nilai lama `Nada` agar catatan yang menyimpannya tetap dapat dibuka. Isian baru memakai bawaan `Resonansi` dari Java. Formulir tersedia dari Registrasi, area kerja Rawat Jalan, dan daftar Menu M. Cetak memakai PDF formulir bersama. Uji manual, perbandingan hasil cetak Jasper, database RS, dan pemakaian bersama Java masih terbuka.

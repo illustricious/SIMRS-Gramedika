@@ -32,9 +32,11 @@ public sealed class DatabaseSettingsStoreTests : IDisposable
         Assert.StartsWith("SIMRS-DPAPI-1:", encrypted);
         Assert.DoesNotContain(kataSandi, encrypted);
         Assert.Equal(kataSandi, DatabaseSettingsStore.TryLoad()?.Password);
-        DatabaseSettingsStore.Save(new DatabaseSettings { Name = "Kedua", Password = "sandi-lain" });
+        DatabaseSettingsStore.Save(new DatabaseSettings { Name = "Kedua", Password = "sandi-lain", KhanzaProperties = new() { ["SECRETKEYAPIBPJS"] = "kunci-sintetis" } });
         Assert.Equal("Kedua", DatabaseSettingsStore.TryLoad()?.Name);
         Assert.DoesNotContain("sandi-lain", File.ReadAllText(DatabaseSettingsStore.FilePath));
+        Assert.DoesNotContain("kunci-sintetis", File.ReadAllText(DatabaseSettingsStore.FilePath));
+        Assert.Equal("kunci-sintetis", DatabaseSettingsStore.TryLoad()!.KhanzaProperties["SECRETKEYAPIBPJS"]);
     }
 
     [Fact]

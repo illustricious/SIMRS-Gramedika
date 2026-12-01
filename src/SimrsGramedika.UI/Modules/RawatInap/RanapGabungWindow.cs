@@ -15,6 +15,7 @@ internal sealed class RanapGabungWindow : GramedikaWindow
         new("nama", "Nama", 300), new("transaksi", "Transaksi", 100));
     private readonly DataGrid _pasien = Ui.Grid(new("rm", "No. RM", 120), new("nama", "Nama pasien", 340), new("lahir", "Tgl. lahir", 120));
     private readonly TextBox _cari = new() { PlaceholderText = "Cari No. RM atau nama bayi", Width = 280 };
+    private readonly TextBox _noRawatBayi = new() { PlaceholderText = "No. Rawat bayi", Width = 175, MaxLength = 17 };
     private readonly TextBlock _status = Ui.Status();
     private readonly Grid _layout;
     private bool _busy;
@@ -28,7 +29,7 @@ internal sealed class RanapGabungWindow : GramedikaWindow
         Height = 620;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         var identitas = Ui.Hint($"Ibu: {ibu.NamaPasien} · No. RM {ibu.NoRekamMedis} · No. Rawat {ibu.NoRawat} · Kamar {ibu.KodeKamar}");
-        _layout = new Grid { Margin = new Thickness(14), RowSpacing = 8, RowDefinitions = new("Auto,Auto,Auto,110,Auto,Auto,Auto,*,Auto,Auto,Auto") };
+        _layout = new Grid { Margin = new Thickness(14), RowSpacing = 8, RowDefinitions = new("Auto,Auto,Auto,110,Auto,Auto,Auto,*,Auto,Auto,Auto,Auto") };
         Control[] controls =
         [
             Ui.Title(Title), identitas, Ui.Section("Bayi yang digabung"), _bayi,
@@ -36,6 +37,7 @@ internal sealed class RanapGabungWindow : GramedikaWindow
             Ui.Section("Gabungkan bayi (daftarkan dulu sebagai pasien bila belum ada)"),
             Ui.Bar(_cari, Ui.Btn("Cari", async (_, _) => await JalankanAsync(CariAsync))), _pasien,
             Ui.Bar(Ui.Btn("Gabungkan Pasien Terpilih", async (_, _) => await JalankanAsync(GabungAsync)), Ui.Btn("Tutup", (_, _) => Close())),
+            Ui.Bar(_noRawatBayi, Ui.Btn("Gabungkan Kunjungan yang Sudah Ada", async (_, _) => await JalankanAsync(GabungKunjunganAsync))),
             Ui.Hint("Bayi memakai kamar ibu dan tagihannya digabung ke tagihan ibu."), _status,
         ];
         for (var index = 0; index < controls.Length; index++)
@@ -72,14 +74,26 @@ internal sealed class RanapGabungWindow : GramedikaWindow
         Ui.Ok(_status, $"Bayi digabung dengan No. Rawat {noRawat}.");
     }
 
+    private async Task GabungKunjunganAsync()
+    {
+        var noRawat = _noRawatBayi.Text?.Trim();
+        if (string.IsNullOrEmpty(noRawat)) throw new ArgumentException("Isi No. Rawat bayi.");
+        var nama = await _service.NamaKunjunganAsync(noRawat);
+        if (!await Dialogs.ConfirmAsync(this, "Gabungkan Kunjungan",
+            $"Gabungkan {nama}, No. Rawat {noRawat}, ke kunjungan {_ibu.NamaPasien} ({_ibu.NoRawat})? Segmen kamar bayi dipindah ke kunjungan ibu.")) return;
+        await _service.GabungKunjunganAsync(_ibu.NoRawat, noRawat);
+        _noRawatBayi.Text = "";
+        await MuatAsync();
+        Ui.Ok(_status, $"Kunjungan {noRawat} digabung.");
+    }
+
     private async Task LepasAsync()
     {
         var bayi = Ui.Selected<BayiGabung>(_bayi) ?? throw new ArgumentException("Pilih bayi yang akan dilepas.");
         var peringatan = bayi.JumlahTransaksi == 0 ? ""
-            : $" Bayi sudah punya {bayi.JumlahTransaksi} transaksi: sesudah dilepas transaksi itu tidak ikut tagihan ibu, " +
-              "sedangkan registrasinya tetap bertanda Sudah Bayar.";
+            : $" Bayi sudah punya {bayi.JumlahTransaksi} transaksi. Sesudah dilepas transaksi bayi tidak ikut tagihan ibu.";
         if (!await Dialogs.ConfirmAsync(this, "Lepas rawat gabung",
-                $"Lepas {bayi.Nama} ({bayi.NoRawat})? Registrasi bayi menjadi rawat jalan.{peringatan}")) return;
+                $"Lepas {bayi.Nama} ({bayi.NoRawat})? Registrasi bayi menjadi rawat jalan. Segmen kamar yang sudah dipindahkan tetap milik kunjungan ibu.{peringatan}")) return;
         await _service.LepasAsync(_ibu.NoRawat, bayi.NoRawat);
         await MuatAsync();
         Ui.Ok(_status, "Rawat gabung dilepas.");

@@ -59,6 +59,14 @@ public partial class KasirRepository
     public async Task BatalkanNotaAsync(RencanaBatalNota dilihat, AuthenticatedUser user, CancellationToken ct = default)
     {
         await using var tx = await db.Database.BeginTransactionAsync(ct);
+        await BatalkanNotaDalamTransaksiAsync(dilihat, user, ct);
+        await tx.CommitAsync(ct);
+        db.ChangeTracker.Clear();
+    }
+
+    private async Task BatalkanNotaDalamTransaksiAsync(RencanaBatalNota dilihat, AuthenticatedUser user, CancellationToken ct)
+    {
+        var tx = db.Database.CurrentTransaction ?? throw new InvalidOperationException("Transaksi pembatalan nota belum dibuka.");
         var (rencana, bayi) = await SusunBatalNotaAsync(dilihat.NoRawat, user, ct);
         if (rencana != dilihat) throw new InvalidOperationException("Nota berubah. Muat ulang tagihan sebelum membatalkan.");
         var rawat = rencana.NoRawat;
@@ -121,7 +129,6 @@ public partial class KasirRepository
                 UPDATE reg_periksa SET status_bayar='Belum Bayar'
                 WHERE no_rawat={kunjungan} AND NOT EXISTS(SELECT 1 FROM billing WHERE billing.no_rawat={kunjungan})
                 """, ct);
-        await tx.CommitAsync(ct);
         db.ChangeTracker.Clear();
     }
 

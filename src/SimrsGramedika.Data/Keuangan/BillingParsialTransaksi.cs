@@ -17,6 +17,22 @@ public sealed class BillingParsialTransaksi(DatabaseSettings settings, Authentic
     private sealed record BillingSidecar(long Id, string NoNota, string SourceKind, string BillingStatus,
         int NoIndex, DateTime TanggalBayar, string NamaBayar, decimal Jumlah, string NamaLayanan, string JurnalJson);
 
+    public static bool BolehBukaDariRegistrasi(AuthenticatedUser user) =>
+        user.HasPermission("billing_parsial") && BolehAksesBilling(user);
+
+    public async Task<string?> PeriksaPembukaanRegistrasiAsync(string noRawat)
+    {
+        PastikanPembayaranDiizinkan();
+        await using var db = await Db.OpenAsync(settings);
+        var visit = await BacaKunjunganAsync(db, noRawat, kunci: false);
+        await PastikanKunjunganLayakAsync(db, visit);
+        return (await db.FirstAsync("""
+            SELECT no_rawat FROM piutang_pasien
+            WHERE no_rkm_medis=@p0 AND status='Belum Lunas'
+            ORDER BY tgl_piutang ASC, no_rawat ASC LIMIT 1
+            """, visit.S("no_rkm_medis")))?.S("no_rawat");
+    }
+
     public async Task<IReadOnlyList<string>> AkunBayarAsync()
     {
         PastikanIzin();
@@ -46,7 +62,7 @@ public sealed class BillingParsialTransaksi(DatabaseSettings settings, Authentic
 
     public async Task<string> BayarAsync(string noRawat, TindakanParsial dipilih, string akunBayar)
     {
-        PastikanIzin();
+        PastikanPembayaranDiizinkan();
         if (string.IsNullOrWhiteSpace(noRawat) || string.IsNullOrWhiteSpace(dipilih.SourceKey))
             throw new ArgumentException("Kunjungan dan identitas komponen wajib diisi.");
         if (string.IsNullOrWhiteSpace(akunBayar)) throw new ArgumentException("Pilih akun pembayaran.");
@@ -57,10 +73,16 @@ public sealed class BillingParsialTransaksi(DatabaseSettings settings, Authentic
         try
         {
             var visit = await KunciKunjunganAsync(db, noRawat);
+            await PastikanKunjunganLayakAsync(db, visit);
             var notaLama = await db.StrAsync("SELECT COALESCE(no_nota,'') FROM nota_jalan WHERE no_rawat=@p0", noRawat);
-            if (notaLama.Length > 0 && (!NomorParsial(notaLama) ||
-                await db.CountAsync("SELECT COUNT(*) FROM grm_billing_parsial WHERE no_rawat=@p0", noRawat) == 0))
-                throw new InvalidOperationException("Nota ini bukan billing parsial yang dikelola Gramedika. Lanjutkan di Kasir Khanza.");
+            if (notaLama.Length > 0)
+            {
+                // Kunci nota yang ada saja. Mengunci celah nomor rawat tanpa nota membuat dua penerbitan baru saling menunggu.
+                var notaTerkunci = await db.FirstAsync("SELECT no_nota FROM nota_jalan WHERE no_rawat=@p0 FOR UPDATE", noRawat);
+                if (notaTerkunci?.S("no_nota") != notaLama)
+                    throw new InvalidOperationException("Nota parsial berubah. Muat ulang daftar.");
+                await PastikanNotaParsialBisaDilanjutkanAsync(db, noRawat, notaLama);
+            }
 
             var komponen = await BacaKomponenAsync(db, noRawat, dipilih.SourceKey, forUpdate: true);
             if (komponen.Status != "Belum")
@@ -150,6 +172,8 @@ public sealed class BillingParsialTransaksi(DatabaseSettings settings, Authentic
     public async Task BatalkanAsync(string noRawat, TindakanParsial dipilih)
     {
         PastikanIzin();
+        if (!user.HasPermission("hapus_nota_salah"))
+            throw new UnauthorizedAccessException("Akun tidak memiliki hak hapus nota salah.");
         await using var db = await Db.OpenAsync(settings);
         await PastikanMigrasiAsync(db);
         await db.BeginAsync();
@@ -202,7 +226,8 @@ public sealed class BillingParsialTransaksi(DatabaseSettings settings, Authentic
 
             var tersisa = await db.CountAsync("SELECT COUNT(*) FROM grm_billing_parsial WHERE no_rawat=@p0 AND status='Aktif'", noRawat);
             var totalBilling = Convert.ToDecimal(await db.ScalarAsync("SELECT COALESCE(SUM(totalbiaya),0) FROM billing WHERE no_rawat=@p0", noRawat) ?? 0m);
-            if (tersisa == 0 && totalBilling == 0)
+            var masihDibayar = await db.CountAsync("SELECT COUNT(*) FROM detail_nota_jalan WHERE no_rawat=@p0", noRawat) > 0;
+            if (tersisa == 0 && totalBilling == 0 && !masihDibayar)
             {
                 await db.ExecAsync("DELETE FROM billing WHERE no_rawat=@p0", noRawat);
                 await db.ExecAsync("DELETE FROM detail_nota_jalan WHERE no_rawat=@p0", noRawat);
@@ -310,15 +335,25 @@ public sealed class BillingParsialTransaksi(DatabaseSettings settings, Authentic
             Convert.ToDecimal(row["nilai"] ?? 0m), Convert.ToDecimal(row["jumlah"] ?? 1m), income, suspense);
     }
 
-    private static async Task<Row> KunciKunjunganAsync(Db db, string noRawat)
+    private static Task<Row> KunciKunjunganAsync(Db db, string noRawat) => BacaKunjunganAsync(db, noRawat, kunci: true);
+
+    private static async Task<Row> BacaKunjunganAsync(Db db, string noRawat, bool kunci)
     {
-        var row = await db.FirstAsync("""
-            SELECT no_rawat,status_lanjut,stts,status_bayar,no_rkm_medis,almt_pj,COALESCE(biaya_reg,0) biaya_reg
-            FROM reg_periksa WHERE no_rawat=@p0 FOR UPDATE
+        var row = await db.FirstAsync($"""
+            SELECT no_rawat,status_lanjut,stts,status_bayar,no_rkm_medis,almt_pj,kd_pj,COALESCE(biaya_reg,0) biaya_reg
+            FROM reg_periksa WHERE no_rawat=@p0 {(kunci ? "FOR UPDATE" : "")}
             """, noRawat) ?? throw new InvalidOperationException("No. Rawat tidak ditemukan.");
         if (row.S("status_lanjut") != "Ralan" || row.S("stts") == "Batal")
             throw new InvalidOperationException("Billing parsial hanya untuk kunjungan rawat jalan aktif.");
         return row;
+    }
+
+    private static async Task PastikanKunjunganLayakAsync(Db db, Row visit)
+    {
+        if (await db.CountAsync("SELECT COUNT(*) FROM kamar_inap WHERE no_rawat=@p0", visit.S("no_rawat")) > 0)
+            throw new InvalidOperationException("Kunjungan pernah masuk rawat inap. Gunakan billing rawat inap.");
+        if (await db.CountAsync("SELECT COUNT(*) FROM set_input_parsial WHERE kd_pj=@p0", visit.S("kd_pj")) == 0)
+            throw new InvalidOperationException("Penjamin kunjungan tidak diizinkan untuk billing parsial.");
     }
 
     private async Task TandaiTerbayarAsync(Db db, string rawat, Komponen c)
@@ -396,6 +431,25 @@ public sealed class BillingParsialTransaksi(DatabaseSettings settings, Authentic
                 """,rawat,amount,now,user.KodeLegacy);
     }
 
+    private static async Task PastikanNotaParsialBisaDilanjutkanAsync(Db db, string noRawat, string nota)
+    {
+        if (!NomorParsial(nota))
+            throw new InvalidOperationException("Kunjungan sudah memiliki nota pelunasan.");
+        var bayar = await db.QueryAsync("""
+            SELECT besar_bayar,besarppn FROM detail_nota_jalan WHERE no_rawat=@p0 FOR UPDATE
+            """, noRawat);
+        var ringkasan = await db.FirstAsync("""
+            SELECT jumlah_tagihan,jumlah_bayar FROM tagihan_sadewa
+            WHERE no_nota=@p0 AND status='Sudah' AND jenis_bayar='Pelunasan' FOR UPDATE
+            """, noRawat);
+        var total = bayar.Sum(row => Convert.ToDecimal(row["besar_bayar"] ?? 0));
+        if (total <= 0 || bayar.Any(row => row.D("besarppn") != 0) || ringkasan is null ||
+            Convert.ToDecimal(ringkasan["jumlah_tagihan"]) != total ||
+            Convert.ToDecimal(ringkasan["jumlah_bayar"]) != total ||
+            await db.FirstAsync("SELECT no_rawat FROM billing WHERE no_rawat=@p0 LIMIT 1 FOR UPDATE", noRawat) is null)
+            throw new InvalidOperationException("Rincian nota parsial tidak cocok atau memiliki PPN. Lanjutkan di Khanza.");
+    }
+
     private async Task PastikanMigrasiAsync(Db db)
     {
         if (await db.CountAsync("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='grm_billing_parsial'") == 0)
@@ -404,8 +458,20 @@ public sealed class BillingParsialTransaksi(DatabaseSettings settings, Authentic
 
     private void PastikanIzin()
     {
-        if (!user.HasPermission(Izin) && !user.HasPermission("kasir_ralan"))
+        if (!BolehAksesBilling(user))
             throw new InvalidOperationException("Akun tidak memiliki hak billing rawat jalan.");
+    }
+
+    private static bool BolehAksesBilling(AuthenticatedUser akun) =>
+        akun.HasPermission(Izin) || akun.HasPermission("kasir_ralan");
+
+    private void PastikanPembayaranDiizinkan()
+    {
+        PastikanIzin();
+        if (!user.HasPermission("billing_parsial"))
+            throw new UnauthorizedAccessException("Akun tidak memiliki hak billing parsial.");
+        if (!settings.AktifkanBillingParsial)
+            throw new InvalidOperationException("Billing parsial belum diaktifkan pada profil koneksi.");
     }
 
     private static bool NomorParsial(string nomor) => nomor.Length >= 7 && nomor.AsSpan(nomor.Length-7,3).SequenceEqual("/PS") && nomor.AsSpan(nomor.Length-4).IndexOfAnyExceptInRange('0','9')<0;

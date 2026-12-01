@@ -29,7 +29,7 @@ public sealed class PiutangPasienService(DatabaseSettings settings, Authenticate
     private const string SudahDibayar =
         "COALESCE((SELECT SUM(b.besar_cicilan+b.diskon_piutang+b.tidak_terbayar) FROM bayar_piutang b WHERE b.no_rawat=p.no_rawat),0)";
 
-    public async Task<IReadOnlyList<PiutangPasien>> DaftarAsync(string pencarian, bool belumLunas)
+    public async Task<IReadOnlyList<PiutangPasien>> DaftarAsync(string pencarian, bool belumLunas, string? noRawat = null)
     {
         PastikanIzin();
         await using var db = await Db.OpenAsync(settings);
@@ -38,9 +38,10 @@ public sealed class PiutangPasienService(DatabaseSettings settings, Authenticate
                    p.sisapiutang-{SudahDibayar} sisa,p.status
             FROM piutang_pasien p LEFT JOIN pasien s ON s.no_rkm_medis=p.no_rkm_medis
             WHERE (p.no_rawat LIKE @p0 OR p.no_rkm_medis LIKE @p0 OR s.nm_pasien LIKE @p0)
+                  AND (@p1 IS NULL OR p.no_rawat=@p1)
                   {(belumLunas ? "AND p.status='Belum Lunas'" : "")}
             ORDER BY p.tgl_piutang DESC,p.no_rawat DESC LIMIT 500
-            """, "%" + pencarian.Trim() + "%");
+            """, "%" + pencarian.Trim() + "%", noRawat);
         return rows.Select(r => new PiutangPasien(r.S("no_rawat"), r.S("no_rkm_medis"), r.S("nm_pasien"), r.Dt("tgl_piutang"),
             Uang(r, "totalpiutang"), Uang(r, "uangmuka"), Uang(r, "sisa"), r.S("status"))).ToList();
     }

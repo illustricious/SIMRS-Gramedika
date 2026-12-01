@@ -16,10 +16,10 @@ public class KhanzaDatabaseXmlTests
                 Entry("DATABASE", Encode("sik_uji")), Entry("USER", Encode("contoh")),
                 Entry("PAS", Encode(" contoh;uji ")), Entry("HOSTHYBRIDWEB", Encode("web.example.test")),
                 Entry("PORTWEB", "8080"), Entry("HYBRIDWEB", "/webapps/"),
-                Entry("AKTIFKANBATCHOBAT", "yes"), Entry("TANGGALMUNDUR", "no"),
+                Entry("AKTIFKANBATCHOBAT", "yes"), Entry("AKTIFKANBILLINGPARSIAL", "yes"), Entry("TANGGALMUNDUR", "no"),
                 Entry("HPPFARMASI", "h_beli"), Entry("URUTNOREG", "dokter + poli"),
                 Entry("BASENOREG", "booking"), Entry("JADWALDOKTERDIREGISTRASI", "aktif"),
-                Entry("SECRETKEYAPIBPJS", "diabaikan")));
+                Entry("SECRETKEYAPIBPJS", Encode("rahasia-sintetis")), Entry("CONSIDAPIBPJS", Encode("123-sintetis")), Entry("URLAPIBPJS", "https://example.test"), Entry("LAINNYA", "contoh")));
         using var stream = new MemoryStream();
         doc.Save(stream);
         stream.Position = 0;
@@ -27,6 +27,13 @@ public class KhanzaDatabaseXmlTests
         Assert.Equal(("db.example.test", 3307, "sik_uji", "contoh", " contoh;uji "),
             (data.Host, data.Port, data.Database, data.User, data.Password));
         Assert.Equal("http://web.example.test:8080/webapps", data.WebUrl);
+        Assert.Equal("rahasia-sintetis", data.KhanzaProperties["SECRETKEYAPIBPJS"]);
+        Assert.Equal("123-sintetis", data.KhanzaProperties["CONSIDAPIBPJS"]);
+        Assert.Equal("https://example.test", data.KhanzaProperties["URLAPIBPJS"]);
+        Assert.Equal("contoh", data.With(name: "Salinan").KhanzaProperties["LAINNYA"]);
+        Assert.True(data.AktifkanBillingParsial);
+        Assert.True(data.With(name: "Salinan").AktifkanBillingParsial);
+        Assert.False(new DatabaseSettings().AktifkanBillingParsial);
         Assert.Equal((true, false, "h_beli", "dokter + poli", "booking", true),
             (data.AktifkanBatchObat, data.TanggalMundur, data.HppColumn, data.UrutNoReg, data.BaseNoReg, data.JadwalDokterDiRegistrasi));
 
@@ -42,9 +49,13 @@ public class KhanzaDatabaseXmlTests
     public void TerimaVarianPolosDanTolakPortRusakTanpaMembocorkanNilai()
     {
         var doc = new XElement("properties", Entry("HOST", "localhost"), Entry("PORT", "3306"),
-            Entry("USER", "uji"), Entry("DATABASE", "sik"), Entry("PAS", ""));
+            Entry("USER", "uji"), Entry("DATABASE", "sik"), Entry("PAS", ""),
+            Entry("SECRETKEYAPIBPJS", Encode("rahasia-campuran")), Entry("CONSIDAPIBPJS", "plain-id"));
         using var plain = new MemoryStream(Encoding.UTF8.GetBytes(doc.ToString()));
-        Assert.Empty(KhanzaDatabaseXml.Read(plain).Password);
+        var imported = KhanzaDatabaseXml.Read(plain);
+        Assert.Empty(imported.Password);
+        Assert.Equal("rahasia-campuran", imported.KhanzaProperties["SECRETKEYAPIBPJS"]);
+        Assert.Equal("plain-id", imported.KhanzaProperties["CONSIDAPIBPJS"]);
         doc.Elements("entry").Single(e => (string?)e.Attribute("key") == "PORT").Value = "rusak";
         using var invalid = new MemoryStream(Encoding.UTF8.GetBytes(doc.ToString()));
         Assert.DoesNotContain("rusak", Assert.Throws<InvalidDataException>(() => KhanzaDatabaseXml.Read(invalid)).Message);
