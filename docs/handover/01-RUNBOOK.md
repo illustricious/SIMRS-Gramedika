@@ -10,6 +10,8 @@ Di jendela **Koneksi Database**, aktifkan **billing parsial rawat jalan** pada p
 
 Di macOS, menu Program, Presensi, Informasi, Anjungan & Antrian, Bantuan dan Tema berada pada menu bar sistem. Jendela memakai kontrol native macOS. Baris pintasan layanan tetap berada di dalam aplikasi.
 
+Pilihan tema Biru, Hijau, Pink, dan Gelap tersedia di kanan atas layar login. Tema langsung diterapkan dan disimpan untuk layar utama serta pembukaan berikutnya. Pada jendela sempit, foto disembunyikan dan pemilih tema tetap tersedia.
+
 Untuk pengembangan, `DatabaseSettings.Load()` juga membaca variabel lingkungan `SIMRS_DB_HOST`, `SIMRS_DB_PORT`, `SIMRS_DB_NAME`, `SIMRS_DB_USER`, `SIMRS_DB_PASSWORD`. Pengaturan tersimpan didahulukan. Akun dev dan data dummy lama dicatat di [04-HISTORY.md](04-HISTORY.md) (bagian "MULAI DARI SINI"). Jangan arahkan pengembangan ke database produksi.
 
 Login memakai akun Khanza (`user`/`petugas`). Hak akses menentukan tile yang tampil.

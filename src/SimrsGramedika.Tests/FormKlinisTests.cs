@@ -227,6 +227,7 @@ public sealed class FormKlinisTests
             foreach (var isian in form.Isian)
             {
                 var (tipe, rinci) = kolom[isian.Kolom];
+                Assert.Equal(tipe == "date", isian.Tanggal);
                 if (tipe == "enum" && !isian.Otomatis)
                 {
                     var enumDb = Enum(rinci);
@@ -347,7 +348,8 @@ public sealed class FormKlinisTests
             }
             // Tinggi badan 1 cm membuat IMT tidak muat di kolomnya, jadi diberi nilai wajar.
             var isi = form.Isian.Where(i => !i.Otomatis).ToDictionary(i => i.Kolom,
-                i => i.LookupSql is not null ? "S1" : i.Pilihan?[^1] ?? (i.Kolom == "tinggi_badan" ? "100" : i.Maks > 0 ? "1" : ""));
+                i => i.Tanggal ? "2026-01-15" : i.LookupSql is not null ? "S1" :
+                    i.Pilihan?[^1] ?? (i.Kolom == "tinggi_badan" ? "100" : i.Maks > 0 ? "1" : ""));
             if (form.Periksa is not null)
                 Assert.Null(form.Periksa(Hitungan(form, isi)));
 
@@ -363,6 +365,9 @@ public sealed class FormKlinisTests
             if (form.Isian.FirstOrDefault(i => i.Pilihan is not null) is { } pilih)
                 await Assert.ThrowsAsync<ArgumentException>(() => service.SimpanAsync(sekarang, "",
                     new Dictionary<string, string>(isi) { [pilih.Kolom] = "Di luar daftar" }));
+            if (form.Isian.FirstOrDefault(i => i.Tanggal) is { } tanggal)
+                await Assert.ThrowsAsync<ArgumentException>(() => service.SimpanAsync(sekarang, "",
+                    new Dictionary<string, string>(isi) { [tanggal.Kolom] = "2026-02-30" }));
             var sebelumRegistrasi = sekarang.AddDays(-6);
             if (form.CekWaktuRegistrasi)
                 await Assert.ThrowsAsync<InvalidOperationException>(() => service.SimpanAsync(sebelumRegistrasi, "", isi));

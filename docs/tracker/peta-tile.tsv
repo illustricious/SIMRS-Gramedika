@@ -865,8 +865,8 @@ M	btnHemodialisa	Hemodialisa	RMHemodialisa	ya	baca saja	hanya baca
 M	btnFisioterapi	Awal Fisioterapi	RMPenilaianFisioterapi	ya	baca saja	hanya baca
 M	btnPenilaianTerapiWicara	Pengkajian Terapi Wicara	RMPenilaianTerapiWicara	ya	formulir	tulis ada
 M	btnPenatalaksanaanTerapiOkupasi	Penatalaksanaan Terapi Okupasi	RMPenatalaksanaanTerapiOkupasi	ya	formulir	tulis ada
-M	btnPenilaianPsikologi	Pengkajian Psikologi	RMPenilaianPsikologi	ya	baca saja	hanya baca
-M	btnPenilaianPsikologiKlinis	Pengkajian Psikologi Klinis	RMPenilaianPsikologiKlinis	ya	baca saja	hanya baca
+M	btnPenilaianPsikologi	Pengkajian Psikologi	RMPenilaianPsikologi	ya	formulir	tulis ada
+M	btnPenilaianPsikologiKlinis	Pengkajian Psikologi Klinis	RMPenilaianPsikologiKlinis	ya	formulir	tulis ada
 M	btnPenilaianPreInduksi	Pengkajian Pre Induksi	RMPenilaianPreInduksi	ya	baca saja	hanya baca
 M	btnChecklistPreOperasi	Check List Pre Operasi	RMChecklistPreOperasi	ya	baca saja	hanya baca
 M	btnSignInSebelumAnestesi	Sign-In Sebelum Anestesi	RMSignInSebelumAnastesi	ya	baca saja	hanya baca

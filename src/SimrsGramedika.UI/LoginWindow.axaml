@@ -8,26 +8,46 @@
         WindowDecorations="BorderOnly"
         ExtendClientAreaToDecorationsHint="True"
         Icon="avares://SimrsGramedika.UI/Assets/app.ico"
-        RequestedThemeVariant="Light"
         Background="{DynamicResource LoginBackgroundBrush}">
 
     <Grid ColumnDefinitions="57*,43*">
-        <Border Name="PhotoPanel" Background="{DynamicResource NavMenuTextBrush}" ClipToBounds="True">
-            <Image Source="avares://SimrsGramedika.UI/Assets/login-gramedika.png" Stretch="UniformToFill"
-                   AutomationProperties.Name="Foto gedung RS Gramedika 10" />
+        <Border Name="PhotoPanel" Background="{DynamicResource ThemeStrongBrush}" ClipToBounds="True">
+            <Grid>
+                <Image Source="avares://SimrsGramedika.UI/Assets/login-gramedika.png" Stretch="UniformToFill"
+                       AutomationProperties.Name="Foto gedung RSU Gramedika 10" />
+                <Border Background="{DynamicResource ThemeStrongBrush}" Opacity="0.20" IsHitTestVisible="False" />
+                <Border IsHitTestVisible="False">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0%,22%" EndPoint="0%,100%">
+                            <GradientStop Color="#00091020" Offset="0" />
+                            <GradientStop Color="#33091020" Offset="0.55" />
+                            <GradientStop Color="#EE091020" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+                <StackPanel VerticalAlignment="Bottom" Margin="36,0,32,40" Spacing="12">
+                    <Border Width="40" Height="4" HorizontalAlignment="Left" CornerRadius="2"
+                            Background="{DynamicResource LoginButtonHoverBrush}" />
+                    <TextBlock Text="RSU Gramedika 10" FontSize="36" FontWeight="Bold" Foreground="White" TextWrapping="Wrap" />
+                </StackPanel>
+            </Grid>
         </Border>
 
-        <Grid Name="FormSide" Grid.Column="1" RowDefinitions="Auto,*,Auto">
-            <!-- Ruang untuk bilah jendela di atas, agar kartu tidak tertutup tombol. -->
-            <Border Height="36" />
+        <Grid Name="FormSide" Grid.Column="1" RowDefinitions="Auto,Auto,*,Auto">
+            <Border Name="CaptionSpace" Height="36" />
+            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right"
+                        VerticalAlignment="Center" Margin="12,6,20,0" Spacing="8">
+                <TextBlock Text="Tema" VerticalAlignment="Center" Foreground="{DynamicResource ThemeTextSecondaryBrush}" />
+                <ComboBox Name="LoginThemeBox" MinWidth="110" AutomationProperties.Name="Tema aplikasi" />
+            </StackPanel>
 
-            <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+            <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
                 <Border Name="LoginCard" Classes="card" MaxWidth="404" Margin="24,12" VerticalAlignment="Center">
                     <StackPanel>
-                        <Image Source="avares://SimrsGramedika.UI/Assets/logo-login.png" MaxWidth="300" Height="82" Stretch="Uniform"
-                               HorizontalAlignment="Center" AutomationProperties.Name="SIMRS Gramedika" />
-                        <TextBlock Text="Masuk dengan akun rumah sakit" FontSize="13" Foreground="#64748B"
-                                   TextAlignment="Center" TextWrapping="Wrap" Margin="0,4,0,24" />
+                        <Border Background="#FFFFFF" CornerRadius="8" Padding="10,7" HorizontalAlignment="Center" Margin="0,0,0,22">
+                            <Image Source="avares://SimrsGramedika.UI/Assets/logo-login.png" MaxWidth="260" Height="64" Stretch="Uniform"
+                                   AutomationProperties.Name="SIMRS Gramedika" />
+                        </Border>
 
                         <TextBlock Classes="label" Text="User ID" />
                         <TextBox Name="UserIdBox" Classes="isian" PlaceholderText="Masukkan User ID"
@@ -57,12 +77,12 @@
                                     AutomationProperties.Name="Atur koneksi database"
                                     ToolTip.Tip="Atur koneksi database (host, port, database)" Click="OnKoneksiClick" />
                         </Grid>
-                        <TextBlock Name="ServerInfo" FontSize="11" Foreground="#64748B" TextWrapping="Wrap" Margin="0,7,0,0" />
+                        <TextBlock Name="ServerInfo" FontSize="11" Foreground="{DynamicResource ThemeTextSecondaryBrush}" TextWrapping="Wrap" Margin="0,7,0,0" />
                     </StackPanel>
                 </Border>
             </ScrollViewer>
 
-            <TextBlock Grid.Row="2" Name="VersionText" FontSize="11" Foreground="#64748B" TextAlignment="Center"
+            <TextBlock Grid.Row="3" Name="VersionText" FontSize="11" Foreground="{DynamicResource ThemeTextSecondaryBrush}" TextAlignment="Center"
                        Margin="16,4,16,14" />
         </Grid>
 
@@ -75,7 +95,7 @@
 
     <Window.Styles>
         <Style Selector="Border.card">
-            <Setter Property="Background" Value="White" />
+            <Setter Property="Background" Value="{DynamicResource ThemePanelBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource LoginBorderBrush}" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="16" />
@@ -85,7 +105,7 @@
         <Style Selector="TextBlock.label">
             <Setter Property="FontSize" Value="12" />
             <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Foreground" Value="#334155" />
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextBrush}" />
             <Setter Property="Margin" Value="0,0,0,5" />
         </Style>
         <Style Selector="TextBox.isian">
@@ -93,6 +113,7 @@
             <Setter Property="Padding" Value="12,6" />
             <Setter Property="CornerRadius" Value="8" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="PlaceholderForeground" Value="{DynamicResource ThemeTextSecondaryBrush}" />
         </Style>
         <Style Selector="Button.masuk">
             <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -110,7 +131,7 @@
             <Setter Property="Foreground" Value="White" />
         </Style>
         <Style Selector="Button.masuk:pressed /template/ ContentPresenter">
-            <Setter Property="Background" Value="{DynamicResource NavMenuTextBrush}" />
+            <Setter Property="Background" Value="{DynamicResource LoginButtonHoverBrush}" />
             <Setter Property="Foreground" Value="White" />
         </Style>
     </Window.Styles>

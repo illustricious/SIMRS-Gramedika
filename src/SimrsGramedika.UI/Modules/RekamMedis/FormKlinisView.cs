@@ -176,6 +176,10 @@ public sealed class FormKlinisView : PageView
             pilihan.SelectionChanged += (_, _) => Hitung();
             kontrol = pilihan;
         }
+        else if (f.Tanggal)
+        {
+            kontrol = new CalendarDatePicker { SelectedDateFormat = CalendarDatePickerFormat.Custom, CustomDateFormatString = "dd/MM/yyyy" };
+        }
         else
         {
             var teks = new TextBox
@@ -197,6 +201,7 @@ public sealed class FormKlinisView : PageView
     {
         LookupBox l => l.Kode,
         ComboBox c => c.SelectedItem as string ?? "",
+        CalendarDatePicker p => p.SelectedDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? "",
         TextBox t => t.Text ?? "",
         _ => "",
     });
@@ -204,6 +209,9 @@ public sealed class FormKlinisView : PageView
     private void Atur(IsianKlinis f, string nilai)
     {
         if (_editors[f.Kolom] is LookupBox l) l.Kode = nilai;
+        else if (_editors[f.Kolom] is CalendarDatePicker p)
+            p.SelectedDate = DateTime.TryParseExact(nilai, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var tanggal)
+                ? tanggal : null;
         else if (_editors[f.Kolom] is ComboBox c)
         {
             // Nilai tersimpan di luar daftar tetap ditampilkan agar tidak berubah diam-diam.
@@ -269,7 +277,8 @@ public sealed class FormKlinisView : PageView
     {
         _grid.SelectedItem = null;
         _mengisi = true;
-        foreach (var f in _form.Isian) Atur(f, f.Awal ?? f.Pilihan?[0] ?? "");
+        foreach (var f in _form.Isian)
+            Atur(f, f.Tanggal ? DateTime.Today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) : f.Awal ?? f.Pilihan?[0] ?? "");
         _mengisi = false;
         _usul = new();
         AturWaktu(DateTime.Now);

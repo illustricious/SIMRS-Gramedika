@@ -492,12 +492,20 @@
     "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMRawatJalan|MnPenilaianPsikolog": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — Pengkajian Lain-lain membuka formulir Pengkajian Psikologi pada baris kunjungan yang dipilih sesuai hak akses."
+  },
+  "jendela|rekammedis/RMPenilaianPsikologi.java|RMPenilaianPsikologi": {
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — 16 isian, simpan, ubah, hapus dan PDF per kunjungan. Templat Jasper dan penggunaan bersama Khanza belum diuji."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMRawatJalan|MnPenilaianPsikologKlinis": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — Pengkajian Lain-lain membuka formulir Pengkajian Psikologi Klinis untuk kunjungan terpilih sesuai hak akses."
+  },
+  "jendela|rekammedis/RMPenilaianPsikologiKlinis.java|RMPenilaianPsikologiKlinis": {
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — 50 isian termasuk tanggal psikotes, simpan, ubah, hapus dan PDF. Templat Jasper dan penggunaan bersama Khanza belum diuji."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMIGD|MnDataTriaseIGD": {
     "status": "kurang",

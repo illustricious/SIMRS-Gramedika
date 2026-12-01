@@ -132,7 +132,7 @@
                     <SolidColorBrush x:Key="PopupHoverBrush">#E5F6E8</SolidColorBrush>
                     <SolidColorBrush x:Key="PopupActiveBrush">#18764B</SolidColorBrush>
                     <StaticResource x:Key="TabItemHeaderSelectedPipeFill" ResourceKey="PopupActiveBrush" />
-                    <SolidColorBrush x:Key="LoginBackgroundBrush">#FFFFFF</SolidColorBrush>
+                    <SolidColorBrush x:Key="LoginBackgroundBrush">#EAF5ED</SolidColorBrush>
                     <SolidColorBrush x:Key="ThemeStrongBrush">#176342</SolidColorBrush>
                     <SolidColorBrush x:Key="LoginButtonHoverBrush">#207C52</SolidColorBrush>
                     <SolidColorBrush x:Key="LoginBorderBrush">#D6E9DA</SolidColorBrush>
@@ -186,7 +186,7 @@
                     <SolidColorBrush x:Key="PopupHoverBrush">#FCEAF1</SolidColorBrush>
                     <SolidColorBrush x:Key="PopupActiveBrush">#AB215F</SolidColorBrush>
                     <StaticResource x:Key="TabItemHeaderSelectedPipeFill" ResourceKey="PopupActiveBrush" />
-                    <SolidColorBrush x:Key="LoginBackgroundBrush">#FFFFFF</SolidColorBrush>
+                    <SolidColorBrush x:Key="LoginBackgroundBrush">#FAEDF3</SolidColorBrush>
                     <SolidColorBrush x:Key="ThemeStrongBrush">#9C2359</SolidColorBrush>
                     <SolidColorBrush x:Key="LoginButtonHoverBrush">#B82A68</SolidColorBrush>
                     <SolidColorBrush x:Key="LoginBorderBrush">#EED0DD</SolidColorBrush>

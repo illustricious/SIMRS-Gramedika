@@ -113,6 +113,11 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
         {
             kolom.Add(isian.Kolom);
             var teks = nilai[isian.Kolom];
+            if (isian.Tanggal)
+            {
+                args.Add(teks.Length == 0 ? null : DateOnly.ParseExact(teks, "yyyy-MM-dd", CultureInfo.InvariantCulture));
+                continue;
+            }
             // Pilihan dan angka hitungan yang kosong disimpan NULL; teks kosong tetap string kosong seperti Khanza.
             args.Add(teks.Length == 0 && isian.KosongSebagaiNull &&
                 (isian.Pilihan is not null || isian.Otomatis || isian.LookupSql is not null) ? null : teks);
@@ -190,6 +195,10 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
             if (isian.Wajib && teks.Length == 0) throw new ArgumentException($"{isian.Label} wajib diisi.");
             if (isian.Maks > 0 && teks.Length > isian.Maks)
                 throw new ArgumentException($"{isian.Label} maksimum {isian.Maks} karakter.");
+            if (isian.Tanggal && teks.Length > 0 &&
+                (!DateOnly.TryParseExact(teks, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var tanggal) ||
+                    tanggal.Year < 1000))
+                throw new ArgumentException($"{isian.Label} tidak valid.");
             // Nilai lama di luar daftar (misalnya dari versi Khanza lain) boleh dipertahankan, tidak boleh dibuat baru.
             if (isian.Pilihan is { } pilihan && !pilihan.Contains(teks) && lama?.Isi.GetValueOrDefault(isian.Kolom) != teks)
                 throw new ArgumentException($"Pilih {isian.Label} dari daftar.");
@@ -228,7 +237,9 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
         var waktu = row.Dt(form.KolomTanggal) ?? throw new InvalidOperationException("Tanggal catatan tidak terbaca.");
         if (form.KolomJam is { } jam && row[jam] is TimeSpan t) waktu = waktu.Date + t;
         return new(waktu, row.S(form.KolomPemilik), row.S("nama_pemilik"),
-            form.Isian.ToDictionary(i => i.Kolom, i => Convert.ToString(row[i.Kolom], CultureInfo.InvariantCulture) ?? ""));
+            form.Isian.ToDictionary(i => i.Kolom, i => i.Tanggal
+                ? row.Dt(i.Kolom)?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? ""
+                : Convert.ToString(row[i.Kolom], CultureInfo.InvariantCulture) ?? ""));
     }
 
     private async Task<KunjunganKlinis> KunjunganAsync(Db db)

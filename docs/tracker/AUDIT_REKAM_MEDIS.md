@@ -232,3 +232,15 @@ Formulir `penatalaksanaan_terapi_okupasi` tersedia melalui katalog formulir dan 
 `RMPenilaianTerapiWicara.java` dipadankan dengan formulir satu catatan per kunjungan. Ada 59 isian, dengan Diagnosa Terapi Wicara, Diagnosa Medis, dan Anamnesa wajib. Hak `penilaian_terapi_wicara` dan kepemilikan petugas dipakai untuk simpan, ubah, dan hapus. Waktu dapat dipilih seperti di handler Java, tanpa pemeriksaan waktu registrasi atau batas perubahan 48 jam.
 
 Pilihan nada memakai enum Khanza, termasuk nilai lama `Nada` agar catatan yang menyimpannya tetap dapat dibuka. Isian baru memakai bawaan `Resonansi` dari Java. Formulir tersedia dari Registrasi, area kerja Rawat Jalan, dan daftar Menu M. Cetak memakai PDF formulir bersama. Uji manual, perbandingan hasil cetak Jasper, database RS, dan pemakaian bersama Java masih terbuka.
+
+## Pengkajian Psikologi (1 Desember 2026)
+
+Formulir `RMPenilaianPsikologi.java` tersedia di Menu M, area kerja Rawat Jalan, dan klik kanan Registrasi → Data Rekam Medis → Pengkajian Lain-lain. Enam belas isian tersimpan sebagai satu catatan per kunjungan dengan hak `penilaian_psikologi` dan pemilik petugas. Lima uraian wajib, batas ubah/hapus 48 jam, pemeriksaan waktu registrasi, dan kunci tanggal mengikuti handler Java.
+
+Pilihan mengikuti enum database agar catatan lama dengan nilai `Tegas` tetap terbaca. Pilihan spasi dari Java dihilangkan karena tidak diterima skema. Ciri yang Menyolok menerima maksimal 500 karakter sesuai kolom, sedangkan Java menerima hingga 1.000. Cetak memakai PDF formulir bersama. Uji manual, Jasper, database RS, dan klien Java belum dilakukan.
+
+## Pengkajian Psikologi Klinis (1 Desember 2026)
+
+Formulir `RMPenilaianPsikologiKlinis.java` menyediakan 50 isian per kunjungan dan tersedia dari Registrasi → Data Rekam Medis → Pengkajian Lain-lain, area kerja Rawat Jalan, dan Menu M. Hak `penilaian_psikologi_klinis`, kepemilikan petugas, empat uraian wajib, batas 48 jam, pemeriksaan waktu registrasi, serta kunci tanggal catatan mengikuti Java.
+
+Tanggal pelaksanaan psikotes memiliki kalender tersendiri dan memakai hari ini pada draf baru seperti di Java. Kolom tanggal opsional tetap dapat memuat catatan lama yang kosong. Pilihan tujuan mengikuti enum database sehingga spasi dari Java tidak ditawarkan. Cetak memakai PDF formulir bersama.

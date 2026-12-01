@@ -135,7 +135,9 @@ public static class PatientContextMenu
                     Screen("Skrining TOLAC", "btnSkriningTOLAC"));
 
             MenuItem PenilaianLainMenu() => Group("Pengkajian Lain-lain",
-                Screen("Pengkajian Pasien Terminal", "btnPenilaianPasienTerminal"));
+                Screen("Pengkajian Pasien Terminal", "btnPenilaianPasienTerminal"),
+                Screen("Pengkajian Psikologi", "btnPenilaianPsikologi"),
+                Screen("Pengkajian Psikologi Klinis", "btnPenilaianPsikologiKlinis"));
 
             MenuItem RehabilitasiMenu() => Group("RM Rehab Medik",
                 Screen("Uji Fungsi/Prosedur KFR", "btnUjiFungsiKFR"),

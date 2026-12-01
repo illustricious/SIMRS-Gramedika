@@ -77,8 +77,8 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | RM Rawat Jalan → Hasil Endoskopi → Hasil Endoskopi Hidung | kurang | 19657 |
 | RM Rawat Jalan → Hasil Endoskopi → Hasil Endoskopi Telinga | kurang | 19658 |
 | RM Rawat Jalan → Dokumentasi Tindakan ESWL | kurang | 19660 |
-| RM Rawat Jalan → Pengkajian Psikologi | kurang | 19661 |
-| RM Rawat Jalan → Pengkajian Psikologi Klinis | kurang | 19662 |
+| RM Rawat Jalan → Pengkajian Psikologi | sebagian | 19661 |
+| RM Rawat Jalan → Pengkajian Psikologi Klinis | sebagian | 19662 |
 | RM Gawat Darurat → Triase Gawat Darurat | kurang | 1608 |
 | RM Gawat Darurat → Pengkajian Awal Keperawatan IGD | kurang | 1624 |
 | RM Gawat Darurat → Pengkajian Awal Medis IGD | kurang | 1640 |

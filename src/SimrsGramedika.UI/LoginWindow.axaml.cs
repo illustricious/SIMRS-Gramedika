@@ -1,7 +1,9 @@
 using System.Reflection;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Styling;
 using SimrsGramedika.Config;
 using SimrsGramedika.Core.Auth;
 using SimrsGramedika.Data.Auth;
@@ -29,17 +31,40 @@ public partial class LoginWindow : Window
             WindowDecorations = WindowDecorations.Full;
             ExtendClientAreaToDecorationsHint = false;
             LoginWindowButtons.IsVisible = false;
+            CaptionSpace.IsVisible = false;
         }
+        LoadThemes();
         LoadServers();
         SizeChanged += (_, e) => UpdateLayoutForWidth(e.NewSize.Width);
         Opened += (_, _) => this.FindControl<TextBox>("UserIdBox")!.Focus();
         var versi = typeof(LoginWindow).Assembly
             .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0];
         this.FindControl<TextBlock>("VersionText")!.Text = $"RSU Gramedika  •  versi {versi}";
-        KeyDown += (_, e) =>
+        UserIdBox.KeyDown += OnCredentialsKeyDown;
+        PasswordBox.KeyDown += OnCredentialsKeyDown;
+    }
+
+    private void LoadThemes()
+    {
+        LoginThemeBox.ItemsSource = new[] { "Biru", "Hijau", "Pink", "Gelap" };
+        var theme = Application.Current?.RequestedThemeVariant ?? ThemeVariant.Light;
+        var name = Appearance.Name(theme);
+        LoginThemeBox.SelectedItem = name == "Gramedika" ? "Biru" : name;
+        LoginWindowButtons.Terang = theme != ThemeVariant.Dark;
+        LoginThemeBox.SelectionChanged += (_, _) =>
         {
-            if (e.Key == Key.Enter) OnLoginClick(this, new RoutedEventArgs());
+            if (LoginThemeBox.SelectedItem is not string selected || Application.Current is not { } app) return;
+            app.RequestedThemeVariant = Appearance.Variant(selected);
+            LoginWindowButtons.Terang = app.RequestedThemeVariant != ThemeVariant.Dark;
+            Appearance.Save(selected);
         };
+    }
+
+    private void OnCredentialsKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter) return;
+        e.Handled = true;
+        OnLoginClick(this, e);
     }
 
     /// <summary>Fills the server picker from the saved profiles (or the environment fallback).</summary>
@@ -67,7 +92,7 @@ public partial class LoginWindow : Window
     }
 
     private void UpdateServerInfo()
-        => this.FindControl<TextBlock>("ServerInfo")!.Text = "Terhubung ke: " + DatabaseSettings.Load().Summary;
+        => this.FindControl<TextBlock>("ServerInfo")!.Text = "Server dipilih: " + DatabaseSettings.Load().Summary;
 
     private void OnServerChanged(object? sender, SelectionChangedEventArgs e)
     {
