@@ -556,8 +556,12 @@
     "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMOperasi|MnPenilaianPreInduksi": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu.cs — submenu RM Operasi membuka Pengkajian Pre Induksi pada kunjungan terpilih sesuai hak akses."
+  },
+  "jendela|rekammedis/RMPenilaianPreInduksi.java|RMPenilaianPreInduksi": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.cs — 41 isian dengan simpan, ubah, hapus, dan PDF per waktu pemeriksaan. Jasper dan pemakaian bersama klien Java belum diuji."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMOperasi|MnChecklistPreOperasi": {
     "status": "kurang",
@@ -580,8 +584,12 @@
     "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMOperasi|MnPenilaianPreOp": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu.cs — RM Operasi membuka Pengkajian Pre Operasi pada kunjungan terpilih sesuai hak akses."
+  },
+  "jendela|rekammedis/RMPenilaianPreOperasi.java|RMPenilaianPreOperasi": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.cs — simpan, ubah, hapus dan PDF untuk tujuh isian, dengan pemilik dokter dan kunci waktu pemeriksaan."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMOperasi|MnCatatanAnastesiSedasi": {
     "status": "kurang",
@@ -2214,7 +2222,7 @@
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnPenilaianPreOperasi": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnPenilaianPreOperasi baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "RawatJalanKunjunganView membuka formulir Pengkajian Pre Operasi untuk kunjungan terpilih melalui katalog FormKlinis."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnPenilaianPreAnestesi": {
     "status": "sebagian",
@@ -2362,7 +2370,7 @@
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnPenilaianPreInduksi": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnPenilaianPreInduksi baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "RawatJalanKunjunganView membuka formulir Pengkajian Pre Induksi untuk kunjungan terpilih melalui katalog FormKlinis."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnHasilPemeriksaanUSGUrologi": {
     "status": "sebagian",

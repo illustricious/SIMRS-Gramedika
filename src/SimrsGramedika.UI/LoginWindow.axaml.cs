@@ -1,5 +1,4 @@
 using System.Reflection;
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -33,7 +32,9 @@ public partial class LoginWindow : Window
             LoginWindowButtons.IsVisible = false;
             CaptionSpace.IsVisible = false;
         }
-        LoadThemes();
+        void UpdateCaptionTheme() => LoginWindowButtons.Terang = ActualThemeVariant != ThemeVariant.Dark;
+        ActualThemeVariantChanged += (_, _) => UpdateCaptionTheme();
+        UpdateCaptionTheme();
         LoadServers();
         SizeChanged += (_, e) => UpdateLayoutForWidth(e.NewSize.Width);
         Opened += (_, _) => this.FindControl<TextBox>("UserIdBox")!.Focus();
@@ -42,22 +43,6 @@ public partial class LoginWindow : Window
         this.FindControl<TextBlock>("VersionText")!.Text = $"RSU Gramedika  •  versi {versi}";
         UserIdBox.KeyDown += OnCredentialsKeyDown;
         PasswordBox.KeyDown += OnCredentialsKeyDown;
-    }
-
-    private void LoadThemes()
-    {
-        LoginThemeBox.ItemsSource = new[] { "Biru", "Hijau", "Pink", "Gelap" };
-        var theme = Application.Current?.RequestedThemeVariant ?? ThemeVariant.Light;
-        var name = Appearance.Name(theme);
-        LoginThemeBox.SelectedItem = name == "Gramedika" ? "Biru" : name;
-        LoginWindowButtons.Terang = theme != ThemeVariant.Dark;
-        LoginThemeBox.SelectionChanged += (_, _) =>
-        {
-            if (LoginThemeBox.SelectedItem is not string selected || Application.Current is not { } app) return;
-            app.RequestedThemeVariant = Appearance.Variant(selected);
-            LoginWindowButtons.Terang = app.RequestedThemeVariant != ThemeVariant.Dark;
-            Appearance.Save(selected);
-        };
     }
 
     private void OnCredentialsKeyDown(object? sender, KeyEventArgs e)

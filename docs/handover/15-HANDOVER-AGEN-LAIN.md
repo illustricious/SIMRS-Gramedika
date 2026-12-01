@@ -6,6 +6,14 @@ Ditulis saat pemilik berpindah dari Claude ke ChatGPT. Dokumen ini cukup untuk m
 
 Menulis ulang SIMRS Khanza (Java Swing) menjadi aplikasi C#, .NET 10 dan Avalonia, memakai database Khanza yang sama sehingga bisa berdampingan dengan klien Java. Targetnya fungsi yang setara, bukan hanya layar. Bridging (BPJS, Satu Sehat, dan sejenisnya, Menu L) ditunda di repo ini; pemilik menyiapkannya sebagai aplikasi terpisah ([log 12](12-SESSION-2026-11-27.md#bridging-di-aplikasi-terpisah)).
 
+## Posisi terbaru sesi 53
+
+Pengkajian Pre Operasi dan Pre Induksi tersedia sebagai formulir dokter per waktu pemeriksaan. Tema dipilih dari menu utama setelah login. Peta fungsi mencatat 1.103 dari 2.202 pasangan tabel dan aksi tulis (50%), hasil analisis statis dan batas atas. Tes sintetis lulus. EXE Windows portabel lokal `0.4.0-alpha.202612011043` lulus uji buka sampai login. Lihat [sesi 53](53-SESSION-2026-12-01.md) untuk checksum dan pekerjaan terbuka.
+
+## Posisi terbaru sesi 52
+
+Pengkajian Pre Induksi tersedia dan pemilihan tema dikembalikan ke menu utama setelah login. Peta fungsi mencatat 1.100 dari 2.202 pasangan tabel dan aksi tulis (50%), hasil analisis statis dan batas atas. Lihat [sesi 52](52-SESSION-2026-12-01.md).
+
 ## Posisi terbaru sesi 51
 
 Pengkajian Psikologi Klinis dan kalender tanggal psikotes tersedia. Peta fungsi mencatat 1.097 dari 2.202 pasangan tabel dan aksi tulis (50%), hasil analisis statis dan batas atas. Lihat [sesi 51](51-SESSION-2026-12-01.md).

@@ -223,6 +223,72 @@ internal static class FormLainLain
             new("evaluasi", "Evaluasi", 1000),
         ]) { SatuPerKunjungan = true };
 
+    public static readonly FormKlinis PenilaianPreInduksi = new(
+        "btnPenilaianPreInduksi", "Pengkajian Pre Induksi", "penilaian_pre_induksi",
+        "penilaian_pre_induksi", PemilikForm.Dokter,
+        [
+            new("tensi", "Tekanan Darah (mmHg)", 8, Bagian: "Tanda Vital"),
+            new("nadi", "Nadi (x/menit)", 5),
+            new("rr", "RR (x/menit)", 5),
+            new("suhu", "Suhu (°C)", 5),
+            new("ekg", "EKG", 50),
+            new("lain_lain", "Lain-lain", 50),
+            new("asesmen", "Asesmen", Pilihan: ["Sesuai Asesmen Pre Sedasi/Anestesi", "Tidak Sesuai Asesmen Pre Sedasi/Anestesi"], Bagian: "Asesmen dan Persiapan"),
+            new("perencanaan", "Perencanaan", 300, Wajib: true),
+            new("infus_perifier", "Infus Perifer, Tempat dan Ukuran", 300, Wajib: true),
+            new("cvc", "CVC", 70),
+            new("posisi", "Posisi", Pilihan: ["Supine", "Lithotomi", "Lateral", "Prone", "Perlindungan Mata", "Kanan", "Kiri", "Lain-lain"]),
+            new("premedikasi", "Premedikasi", Pilihan: ["Oral", "IM", "IV"]),
+            new("premedikasi_keterangan", "Keterangan Premedikasi", 50),
+            new("induksi", "Induksi", Pilihan: ["Intravena", "Inhalasi"]),
+            new("induksi_keterangan", "Keterangan Induksi", 70),
+            new("face_mask_no", "No. Face Mask", 20, Bagian: "Tatalaksana Jalan Napas"),
+            new("nasopharing_no", "No. Nasopharing", 20),
+            new("ett_no", "No. ETT", 20),
+            new("ett_jenis", "Jenis ETT", 20),
+            new("ett_viksasi", "Fiksasi ETT", 25),
+            new("lma_no", "No. LMA", 20),
+            new("lma_jenis", "Jenis LMA", 20),
+            new("tracheostomi", "Trakeostomi", 60),
+            new("bronchoscopi_fiberoptik", "Bronkoskopi Fiberoptik", 60),
+            new("glidescopi", "Glideskopi", 60),
+            new("lain_lain_tatalaksana", "Tatalaksana Lain-lain", 100),
+            new("intubasi_sesudah_tidur", "Intubasi Sesudah Tidur", Pilihan: ["Ya", "Tidak"], Bagian: "Intubasi dan Ventilasi", Awal: "Tidak"),
+            new("intubasi_oral", "Intubasi Oral", Pilihan: ["Ya", "Tidak"], Awal: "Tidak"),
+            new("intubasi_tracheostomi", "Intubasi Trakeostomi", Pilihan: ["Ya", "Tidak"], Awal: "Tidak"),
+            new("intubasi_keterangan", "Keterangan Intubasi", 200),
+            new("sulit_ventilasi", "Sulit Ventilasi", 100),
+            new("sulit_intubasi", "Sulit Intubasi", 100),
+            new("ventilasi", "Ventilasi", 100),
+            new("teknik_regional_jenis", "Jenis Teknik Regional", 100, Bagian: "Teknik Regional"),
+            new("teknik_regional_lokasi", "Lokasi", 40),
+            new("teknik_regional_jenis_jarum", "Jenis Jarum", 30),
+            new("teknik_regional_kateter", "Kateter", Pilihan: ["Ya", "Tidak"], Awal: "Tidak"),
+            new("teknik_regional_kateter_viksasi", "Fiksasi Kateter", 40),
+            new("teknik_regional_obat_obatan", "Obat-obatan", 400, Wajib: true),
+            new("teknik_regional_komplikasi", "Komplikasi", 200),
+            new("teknik_regional_hasil", "Hasil", 100, Wajib: true),
+        ])
+    {
+        Batas48Jam = false,
+        IkutKunciTanggal = false,
+        CekWaktuRegistrasi = false,
+    };
+
+    public static readonly FormKlinis PenilaianPreOperasi = new(
+        "btnPenilaianPreOperasi", "Pengkajian Pre Operasi", "penilaian_pre_operasi",
+        "penilaian_pre_operasi", PemilikForm.Dokter,
+        [
+            new("ringkasan_klinik", "Ringkasan Klinik", 500, Wajib: true),
+            new("pemeriksaan_fisik", "Pemeriksaan Fisik", 500),
+            new("pemeriksaan_diagnostik", "Pemeriksaan Diagnostik", 500),
+            new("diagnosa_pre_operasi", "Diagnosa Pre Operasi", 500, Wajib: true),
+            new("rencana_tindakan_bedah", "Rencana Tindakan Bedah", 500),
+            new("hal_hal_yang_perludi_persiapkan", "Hal yang Perlu Dipersiapkan", 500),
+            new("terapi_pre_operasi", "Terapi Pre Operasi", 500),
+        ]);
+
     public static IReadOnlyList<FormKlinis> Semua =>
-        [PenilaianPasienTerminal, UjiFungsiKfr, PenatalaksanaanTerapiOkupasi, PenilaianTerapiWicara, PenilaianPsikologi, PenilaianPsikologiKlinis];
+        [PenilaianPasienTerminal, UjiFungsiKfr, PenatalaksanaanTerapiOkupasi, PenilaianTerapiWicara,
+            PenilaianPsikologi, PenilaianPsikologiKlinis, PenilaianPreInduksi, PenilaianPreOperasi];
 }

@@ -784,7 +784,8 @@ public static class MenuMSpecs
             ("diagnosa_psikologis", "Diagnosis Psikologis"), ("rencana_intervensi", "Rencana Intervensi"), ("evaluasi", "Evaluasi")),
         ["btnPenilaianPreInduksi"] = NursingAssessment("Pengkajian Pre Induksi", "penilaian_pre_induksi",
             ("tensi", "Tensi"), ("nadi", "Nadi"), ("rr", "Pernapasan"), ("suhu", "Suhu"), ("asesmen", "Asesmen"),
-            ("perencanaan", "Perencanaan"), ("posisi", "Posisi"), ("premedikasi", "Premedikasi"), ("induksi", "Induksi")),
+            ("perencanaan", "Perencanaan"), ("posisi", "Posisi"), ("premedikasi", "Premedikasi"), ("induksi", "Induksi"))
+            with { Hint = "Pilih kunjungan untuk mengisi atau mengubah pengkajian." },
         ["btnChecklistPreOperasi"] = NursingAssessment("Check List Pre Operasi", "checklist_pre_operasi",
             ("sncn", "SNCN"), ("tindakan", "Tindakan"), ("identitas", "Identitas"), ("surat_ijin_bedah", "Izin Bedah"),
             ("surat_ijin_anestesi", "Izin Anestesi"), ("surat_ijin_transfusi", "Izin Transfusi"), ("penandaan_area_operasi", "Penandaan Area"), ("keadaan_umum", "Keadaan Umum")),
@@ -806,7 +807,8 @@ public static class MenuMSpecs
             ("drain", "Drain"), ("jaringan_pa", "Jaringan PA")),
         ["btnPenilaianPreOperasi"] = NursingAssessment("Pengkajian Pre Operasi", "penilaian_pre_operasi",
             ("ringkasan_klinik", "Ringkasan Klinik"), ("pemeriksaan_fisik", "Pemeriksaan Fisik"), ("pemeriksaan_diagnostik", "Pemeriksaan Diagnostik"),
-            ("diagnosa_pre_operasi", "Diagnosis Pre Operasi"), ("rencana_tindakan_bedah", "Rencana Tindakan Bedah"), ("terapi_pre_operasi", "Terapi Pre Operasi")),
+            ("diagnosa_pre_operasi", "Diagnosis Pre Operasi"), ("rencana_tindakan_bedah", "Rencana Tindakan Bedah"), ("terapi_pre_operasi", "Terapi Pre Operasi"))
+            with { Hint = "Pilih kunjungan untuk mengisi atau mengubah pengkajian." },
         ["btnPenilaianPreAnastesi"] = NursingAssessment("Pengkajian Pre Anestesi", "penilaian_pre_anestesi",
             ("tanggal_operasi", "Tanggal Operasi"), ("diagnosa", "Diagnosis"), ("rencana_tindakan", "Rencana Tindakan"),
             ("td", "Tensi"), ("nadi", "Nadi"), ("suhu", "Suhu"), ("asa", "ASA"), ("puasa", "Puasa"), ("rencana_anestesi", "Rencana Anestesi")),

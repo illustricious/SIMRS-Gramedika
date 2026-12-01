@@ -91,13 +91,13 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | RM Gawat Darurat → Pemantauan EWS Neonatus | kurang | 1767 |
 | RM Gawat Darurat → Penilaian GRACE Score | kurang | 19824 |
 | RM Gawat Darurat → Penilaian BISHOP Score | kurang | 19825 |
-| RM Operasi → Pengkajian Pre Induksi | kurang | 19592 |
+| RM Operasi → Pengkajian Pre Induksi | sebagian | 19592 |
 | RM Operasi → Check List Pre Operasi | kurang | 19593 |
 | RM Operasi → Sign-In Sebelum Anestesi | kurang | 19594 |
 | RM Operasi → Time-Out Sebelum Insisi | kurang | 19595 |
 | RM Operasi → Sign-Out Sebelum Menutup Luka | kurang | 19596 |
 | RM Operasi → Check List Post Operasi | kurang | 19597 |
-| RM Operasi → Pengkajian Pre Operasi | kurang | 19598 |
+| RM Operasi → Pengkajian Pre Operasi | sebagian | 19598 |
 | RM Operasi → Catatan Anestesi-Sedasi | kurang | 19599 |
 | RM Operasi → Pengkajian Pre Anestesi | kurang | 19600 |
 | RM Operasi → Check List Kesiapan Anestesi | kurang | 19601 |

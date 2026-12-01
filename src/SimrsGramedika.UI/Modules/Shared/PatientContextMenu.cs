@@ -144,6 +144,10 @@ public static class PatientContextMenu
                 Screen("Pengkajian Terapi Wicara", "btnPenilaianTerapiWicara"),
                 Screen("Penatalaksanaan Terapi Okupasi", "btnPenatalaksanaanTerapiOkupasi"));
 
+            MenuItem OperasiMenu() => Group("RM Operasi",
+                Screen("Pengkajian Pre Induksi", "btnPenilaianPreInduksi"),
+                Screen("Pengkajian Pre Operasi", "btnPenilaianPreOperasi"));
+
             var history = ActionItem("Riwayat Perawatan", PatientMenuAction.RiwayatPerawatan, Can("resume_pasien"));
             var identity = ActionItem("Identitas Pasien", PatientMenuAction.DataRekamMedis, Can("pasien"));
             var manageItems = new List<MenuItem>
@@ -182,7 +186,7 @@ public static class PatientContextMenu
                 :
                 [
                     Group("Data Rekam Medis", [.. (kind is PatientMenuKind.Registration or PatientMenuKind.Emergency
-                            ? new[] { ScreeningMenu(), PenilaianLainMenu(), RehabilitasiMenu() } : Array.Empty<MenuItem>()), identity,
+                            ? new[] { ScreeningMenu(), PenilaianLainMenu(), RehabilitasiMenu(), OperasiMenu() } : Array.Empty<MenuItem>()), identity,
                         kind == PatientMenuKind.Registration ? PatientReport("Resume Pasien", "btnResumePasien") : Entry("Resume Pasien"), history, FormulirMenu()]),
                     Group("Permintaan", kind == PatientMenuKind.Registration
                             ? ActionItem("Jadwal Operasi", PatientMenuAction.JadwalOperasi, registrasiRalan && Can("booking_operasi")) : Entry("Jadwal Operasi"),

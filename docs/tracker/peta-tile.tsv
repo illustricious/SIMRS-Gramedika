@@ -867,13 +867,13 @@ M	btnPenilaianTerapiWicara	Pengkajian Terapi Wicara	RMPenilaianTerapiWicara	ya	f
 M	btnPenatalaksanaanTerapiOkupasi	Penatalaksanaan Terapi Okupasi	RMPenatalaksanaanTerapiOkupasi	ya	formulir	tulis ada
 M	btnPenilaianPsikologi	Pengkajian Psikologi	RMPenilaianPsikologi	ya	formulir	tulis ada
 M	btnPenilaianPsikologiKlinis	Pengkajian Psikologi Klinis	RMPenilaianPsikologiKlinis	ya	formulir	tulis ada
-M	btnPenilaianPreInduksi	Pengkajian Pre Induksi	RMPenilaianPreInduksi	ya	baca saja	hanya baca
+M	btnPenilaianPreInduksi	Pengkajian Pre Induksi	RMPenilaianPreInduksi	ya	formulir	tulis ada
 M	btnChecklistPreOperasi	Check List Pre Operasi	RMChecklistPreOperasi	ya	baca saja	hanya baca
 M	btnSignInSebelumAnestesi	Sign-In Sebelum Anestesi	RMSignInSebelumAnastesi	ya	baca saja	hanya baca
 M	btnTimeOutSebelumInsisi	Time-Out Sebelum Insisi	RMTimeOutSebelumInsisi	ya	baca saja	hanya baca
 M	btnSignOutSebelumMenutupLuka	Sign-Out Sebelum Menutup Luka	RMSignOutSebelumMenutupLuka	ya	baca saja	hanya baca
 M	btnChecklistPostOperasi	Check List Post Operasi	RMChecklistPostOperasi	ya	baca saja	hanya baca
-M	btnPenilaianPreOperasi	Pengkajian Pre Operasi	RMPenilaianPreOperasi	ya	baca saja	hanya baca
+M	btnPenilaianPreOperasi	Pengkajian Pre Operasi	RMPenilaianPreOperasi	ya	formulir	tulis ada
 M	btnPenilaianPreAnastesi	Pengkajian Pre Anestesi	RMPenilaianPreAnastesi	ya	baca saja	hanya baca
 M	btnChecklistKesiapanAnestesi	Check List Kesiapan Anestesi	RMChecklistKesiapanAnestesi	ya	baca saja	hanya baca
 M	btnCatatanAnastesiSedasi	Catatan Anestesi-Sedasi	RMCatatanAnastesiSedasi	ya	baca saja	hanya baca

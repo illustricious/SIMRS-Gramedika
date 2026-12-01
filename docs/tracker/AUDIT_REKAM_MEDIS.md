@@ -244,3 +244,13 @@ Pilihan mengikuti enum database agar catatan lama dengan nilai `Tegas` tetap ter
 Formulir `RMPenilaianPsikologiKlinis.java` menyediakan 50 isian per kunjungan dan tersedia dari Registrasi → Data Rekam Medis → Pengkajian Lain-lain, area kerja Rawat Jalan, dan Menu M. Hak `penilaian_psikologi_klinis`, kepemilikan petugas, empat uraian wajib, batas 48 jam, pemeriksaan waktu registrasi, serta kunci tanggal catatan mengikuti Java.
 
 Tanggal pelaksanaan psikotes memiliki kalender tersendiri dan memakai hari ini pada draf baru seperti di Java. Kolom tanggal opsional tetap dapat memuat catatan lama yang kosong. Pilihan tujuan mengikuti enum database sehingga spasi dari Java tidak ditawarkan. Cetak memakai PDF formulir bersama.
+
+## Pengkajian Pre Induksi (1 Desember 2026)
+
+Formulir `RMPenilaianPreInduksi.java` menyediakan 41 isian dengan kunci nomor rawat dan waktu pemeriksaan. Hak `penilaian_pre_induksi` dan kepemilikan dokter berlaku. Perencanaan, infus perifer, obat-obatan teknik regional, dan hasil wajib. Pilihan dan batas teks mengikuti skema. Empat pilihan Ya/Tidak dibuka pada Tidak seperti di Java. Handler Java tidak membatasi tanggal registrasi, tanggal mundur, atau waktu ubah/hapus 48 jam.
+
+Tersedia dari Registrasi → Data Rekam Medis → RM Operasi, area kerja Rawat Jalan, pemilih formulir Rawat Inap, dan daftar Menu M. Cetak menggunakan PDF formulir bersama. Cetak Jasper dan penggunaan bersama Khanza belum diuji.
+
+## Pengkajian Pre Operasi (1 Desember 2026)
+
+RMPenilaianPreOperasi.java dipadankan dengan tujuh isian pada penilaian_pre_operasi. Ringkasan Klinik dan Diagnosa Pre Operasi wajib. Nomor rawat dan waktu pemeriksaan membedakan catatan. Hak penilaian_pre_operasi, kepemilikan dokter, batas ubah/hapus 48 jam, waktu minimal registrasi dan kunci tanggal mengikuti Java. Cetak memakai PDF formulir bersama. Klik manual, perbandingan Jasper, dan penggunaan bersama klien Java belum diuji.

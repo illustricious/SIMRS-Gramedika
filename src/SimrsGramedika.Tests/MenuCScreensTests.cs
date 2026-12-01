@@ -157,9 +157,6 @@ public class MenuCScreensTests
     {
         var app = Application.Current!;
         var previousTheme = app.RequestedThemeVariant;
-        var previousPath = SimrsGramedika.Config.DatabaseSettingsStore.FilePath;
-        var folder = Directory.CreateTempSubdirectory("simrs-login-");
-        SimrsGramedika.Config.DatabaseSettingsStore.FilePath = Path.Combine(folder.FullName, "database.settings.json");
         try
         {
             app.RequestedThemeVariant = SimrsGramedika.UI.Appearance.Green;
@@ -168,25 +165,31 @@ public class MenuCScreensTests
             try
             {
                 Dispatcher.UIThread.RunJobs();
-                var tema = login.FindControl<ComboBox>("LoginThemeBox")!;
                 var foto = login.FindControl<Border>("PhotoPanel")!;
-                Assert.Equal("Hijau", tema.SelectedItem);
+                var serverPicker = Assert.Single(login.GetVisualDescendants().OfType<ComboBox>());
+                Assert.Equal("ServerBox", serverPicker.Name);
                 Assert.True(foto.IsVisible);
                 Assert.Equal(SimrsGramedika.UI.Appearance.Green, login.ActualThemeVariant);
 
-                foreach (var (name, color) in new[] { ("Biru", "#F1F5FB"), ("Hijau", "#EAF5ED"), ("Pink", "#FAEDF3"), ("Gelap", "#121A25") })
+                foreach (var (name, theme, color) in new[]
                 {
-                    tema.SelectedItem = name;
+                    ("Biru", Avalonia.Styling.ThemeVariant.Light, "#F1F5FB"),
+                    ("Hijau", SimrsGramedika.UI.Appearance.Green, "#EAF5ED"),
+                    ("Pink", SimrsGramedika.UI.Appearance.Pink, "#FAEDF3"),
+                    ("Gelap", Avalonia.Styling.ThemeVariant.Dark, "#121A25"),
+                })
+                {
+                    app.RequestedThemeVariant = theme;
                     Dispatcher.UIThread.RunJobs();
                     var brush = Assert.IsAssignableFrom<Avalonia.Media.ISolidColorBrush>(login.Background);
                     Assert.Equal(Avalonia.Media.Color.Parse(color), brush.Color);
+                    Assert.Equal(name != "Gelap", login.FindControl<SimrsGramedika.UI.Controls.WindowButtons>("LoginWindowButtons")!.Terang);
                     AmbilGambar(login, name);
                 }
-                Assert.Equal("Gelap", File.ReadAllText(Path.Combine(folder.FullName, "appearance.theme")));
                 login.Width = 390;
                 Dispatcher.UIThread.RunJobs();
                 Assert.False(foto.IsVisible);
-                Assert.True(tema.IsVisible);
+                Assert.True(serverPicker.IsVisible);
                 Assert.Equal(2, Grid.GetColumnSpan(login.FindControl<Grid>("FormSide")!));
                 AmbilGambar(login, "Ringkas");
             }
@@ -195,9 +198,6 @@ public class MenuCScreensTests
         finally
         {
             app.RequestedThemeVariant = previousTheme;
-            SimrsGramedika.Config.DatabaseSettingsStore.FilePath = previousPath;
-            File.Delete(Path.Combine(folder.FullName, "appearance.theme"));
-            folder.Delete();
         }
 
         static void AmbilGambar(Window window, string nama)
@@ -478,12 +478,23 @@ public class MenuCScreensTests
 
             window.RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Dark;
             var izinAwal = AppSession.CurrentUser!.Permissions;
-            AppSession.CurrentUser.Permissions = new HashSet<string>(izinAwal) { "resep_obat", "resep_dokter", "bpjs_sep", "penilaian_psikologi", "penilaian_psikologi_klinis" };
+            AppSession.CurrentUser.Permissions = new HashSet<string>(izinAwal)
+                { "resep_obat", "resep_dokter", "bpjs_sep", "penilaian_psikologi", "penilaian_psikologi_klinis", "penilaian_pre_induksi", "penilaian_pre_operasi" };
             grid.SelectedItem = second;
             grid.RaiseEvent(new ContextRequestedEventArgs { RoutedEvent = InputElement.ContextRequestedEvent });
             Dispatcher.UIThread.RunJobs();
             Assert.True(menu.IsOpen);
             VerifyPopupStyle(menu, Assert.IsType<MenuItem>(menu.Items[0]), "#222E3B", "#2B3D53", "#9AC0F0");
+            var operasi = Assert.IsType<MenuItem>(menu.Items[0]).Items.OfType<MenuItem>()
+                .Single(item => Equals(item.Header, "RM Operasi"));
+            foreach (var (label, tile) in new[] { ("Pengkajian Pre Induksi", "btnPenilaianPreInduksi"), ("Pengkajian Pre Operasi", "btnPenilaianPreOperasi") })
+            {
+                var pilihanOperasi = operasi.Items.OfType<MenuItem>().Single(item => Equals(item.Header, label));
+                Assert.True(pilihanOperasi.IsEnabled);
+                pilihanOperasi.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+                Assert.Equal(new PatientMenuRequest(second.NoRawat, second.NoRekamMedis, second.NamaPasien,
+                    PatientMenuAction.Skrining, tile), openedFor);
+            }
             var psikologiBerizin = Assert.IsType<MenuItem>(menu.Items[0]).Items.OfType<MenuItem>()
                 .Single(item => Equals(item.Header, "Pengkajian Lain-lain")).Items.OfType<MenuItem>()
                 .Single(item => Equals(item.Header, "Pengkajian Psikologi"));
