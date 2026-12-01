@@ -215,5 +215,18 @@ public class NomorAntreanTests
             Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM mutasi_berkas WHERE no_rawat=@p0 AND status='Sudah Diterima'", rawatPanggil));
         }
         finally { await db.ExecAsync("RENAME TABLE antripoli_uji_simpan TO antripoli"); }
+
+        // Dua operator pada poli yang sama tidak boleh memanggil pasien yang sama.
+        var rawatUnit = (await db.QueryAsync("SELECT no_rawat FROM reg_periksa WHERE kd_dokter='D1' AND kd_poli='P1' ORDER BY no_rawat LIMIT 2")).Select(r => r.S("no_rawat")).ToArray();
+        Assert.Equal(2, rawatUnit.Length);
+        await db.ExecAsync("UPDATE reg_periksa SET tgl_registrasi=CURRENT_DATE, stts='Belum',jam_reg='08:00:00' WHERE no_rawat IN (@p0,@p1)", rawatUnit[0], rawatUnit[1]);
+        var unit = new AntreanUnitRepository(Atur());
+        var dipanggil = await Task.WhenAll(unit.PanggilAsync("P1", "D1"), unit.PanggilAsync("P1", "D1"));
+        Assert.Equal(rawatUnit.Order(), dipanggil.Select(p => p.NoRawat).Order());
+        Assert.Equal(2, await db.CountAsync("SELECT COUNT(*) FROM reg_periksa WHERE no_rawat IN (@p0,@p1) AND stts='Sudah'", rawatUnit[0], rawatUnit[1]));
+        await unit.KembalikanAsync(dipanggil[0], "P1", "D1");
+        Assert.Contains((await unit.DaftarAsync("P1", "D1")), p => p.NoRawat == dipanggil[0].NoRawat);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => unit.KembalikanAsync(dipanggil[0], "P1", "D1"));
+
     }
 }

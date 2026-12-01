@@ -146,7 +146,8 @@ public static class PatientContextMenu
 
             MenuItem OperasiMenu() => Group("RM Operasi",
                 Screen("Pengkajian Pre Induksi", "btnPenilaianPreInduksi"),
-                Screen("Pengkajian Pre Operasi", "btnPenilaianPreOperasi"));
+                Screen("Pengkajian Pre Operasi", "btnPenilaianPreOperasi"),
+                Screen("Check List Pre Operasi", "btnChecklistPreOperasi"));
 
             var history = ActionItem("Riwayat Perawatan", PatientMenuAction.RiwayatPerawatan, Can("resume_pasien"));
             var identity = ActionItem("Identitas Pasien", PatientMenuAction.DataRekamMedis, Can("pasien"));

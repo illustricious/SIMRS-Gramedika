@@ -79,6 +79,8 @@ public partial class AntrianBoardWindow : GramedikaWindow
     private async System.Threading.Tasks.Task LoadAsync()
     {
         if (!_ready || _loading) return;
+        using var aktivitas = AntrianBoards.MulaiAktivitas();
+        if (aktivitas is null) return;
         _loading = true;
         try
         {

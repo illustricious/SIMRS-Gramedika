@@ -35,6 +35,8 @@ public partial class AntrianLoketWindow : GramedikaWindow
     private async System.Threading.Tasks.Task PollAsync()
     {
         if (!_ready || _busy) return;
+        using var aktivitas = AntrianBoards.MulaiAktivitas();
+        if (aktivitas is null) return;
         _busy = true;
         try
         {
@@ -71,6 +73,8 @@ public partial class AntrianLoketWindow : GramedikaWindow
 
     private async void OnAntriClick(object? sender, RoutedEventArgs e)
     {
+        using var aktivitas = AntrianBoards.MulaiAktivitas();
+        if (aktivitas is null) return;
         var status = this.FindControl<TextBlock>("StatusText")!;
         if (!int.TryParse(this.FindControl<TextBox>("NomorBox")!.Text, out var antrian) || antrian < 0)
         {
@@ -96,6 +100,8 @@ public partial class AntrianLoketWindow : GramedikaWindow
 
     private async void OnStopClick(object? sender, RoutedEventArgs e)
     {
+        using var aktivitas = AntrianBoards.MulaiAktivitas();
+        if (aktivitas is null) return;
         var status = this.FindControl<TextBlock>("StatusText")!;
         try
         {

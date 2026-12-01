@@ -68,6 +68,9 @@ public sealed record FormKlinis(string Tile, string Judul, string Tabel, string 
     /// <summary>Diisi bila nama kolom pemilik tidak mengikuti jenis pemiliknya.</summary>
     public string? KolomPemilikKhusus { get; init; }
 
+    /// <summary>Formulir dengan dua petugas yang dapat dipilih dan berhak mengubah catatan.</summary>
+    public string? KolomPemilikKedua { get; init; }
+
     public string KolomPemilik => KolomPemilikKhusus
         ?? Pemilik switch { PemilikForm.Dokter => "kd_dokter", PemilikForm.Pegawai => "nik", _ => "nip" };
     public string SebutanPemilik => Pemilik switch { PemilikForm.Dokter => "dokter", PemilikForm.Pegawai => "pegawai", _ => "petugas" };

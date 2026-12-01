@@ -1411,7 +1411,7 @@ public partial class MainWindow : Window
         menu.Items.Add(Item("Cetak Antrian Loket", Modules.Antrian.AntrianBoards.OpenTiketLoket));
         menu.Items.Add(Item("Antrian Loket", Modules.Antrian.AntrianBoards.OpenLoket));
         menu.Items.Add(Item("Antrian Loket 2", Modules.Antrian.AntrianBoards.OpenLoket2));
-        menu.Items.Add(Item("Antrian Unit/Poliklinik", () => Pending("Antrian Unit/Poliklinik")));
+        menu.Items.Add(Item("Antrian Unit/Poliklinik", () => SimrsGramedika.UI.Modules.Antrian.AntrianBoards.OpenUnit()));
         menu.Items.Add(Item("Antrian Unit/Poliklinik 2", () => Board(SimrsGramedika.Data.AntrianBoardKind.JadwalPoli)));
         menu.Items.Add(apotek);
         menu.Items.Add(laborat);

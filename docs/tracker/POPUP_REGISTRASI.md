@@ -92,7 +92,7 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | RM Gawat Darurat → Penilaian GRACE Score | kurang | 19824 |
 | RM Gawat Darurat → Penilaian BISHOP Score | kurang | 19825 |
 | RM Operasi → Pengkajian Pre Induksi | sebagian | 19592 |
-| RM Operasi → Check List Pre Operasi | kurang | 19593 |
+| RM Operasi → Check List Pre Operasi | sebagian | 19593 |
 | RM Operasi → Sign-In Sebelum Anestesi | kurang | 19594 |
 | RM Operasi → Time-Out Sebelum Insisi | kurang | 19595 |
 | RM Operasi → Sign-Out Sebelum Menutup Luka | kurang | 19596 |

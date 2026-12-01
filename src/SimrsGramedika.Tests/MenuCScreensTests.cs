@@ -50,6 +50,9 @@ public class MenuCScreensTests
                 .Append(("D_btnReturJual", (PageView)new SimrsGramedika.UI.Modules.Farmasi.ReturJualView()))
                 .Append(("D_btnPiutang", (PageView)new SimrsGramedika.UI.Modules.Farmasi.PiutangObatView()))
                 .Append(("M_btnLahir", (PageView)new SimrsGramedika.UI.Modules.RekamMedis.KelahiranBayiView()))
+                .Append(("M_ChecklistPreOperasi", (PageView)new SimrsGramedika.UI.Modules.RekamMedis.FormKlinisView(
+                    SimrsGramedika.Data.RekamMedis.FormKlinisKatalog.Cari("btnChecklistPreOperasi")!, "R1",
+                    new AuthenticatedUser { IsAdminUtama = true })))
                 .Append(("D_btnPermintaanStokObatPasien", (PageView)new SimrsGramedika.UI.Modules.Farmasi.PermintaanStokPasienView()))
                 .Concat(SimrsGramedika.Data.Farmasi.MenuDLists.Masters.Select(kv => ("D_" + kv.Key, (PageView)new MasterView(kv.Value))))
                 .Concat(SimrsGramedika.Data.Farmasi.MenuDLists.Reports.Select(kv => ("D_" + kv.Key, (PageView)new ReportView(kv.Value))))
@@ -114,6 +117,8 @@ public class MenuCScreensTests
             catch (Exception ex) { errors.Add($"Registrasi patient picker: {ex}"); }
             try { VerifyTopbarMenus(); }
             catch (Exception ex) { errors.Add($"Topbar: {ex}"); }
+            try { VerifyLogoutAntrean(); }
+            catch (Exception ex) { errors.Add($"Logout antrean: {ex}"); }
             try { VerifySecondaryChrome(); }
             catch (Exception ex) { errors.Add($"Bilah judul dialog: {ex}"); }
             try { VerifyLoginTheme(); }
@@ -122,6 +127,39 @@ public class MenuCScreensTests
         thread.Start();
         thread.Join();
         Assert.True(errors.Count == 0, string.Join("\n", errors));
+    }
+
+    private static void VerifyLogoutAntrean()
+    {
+        var papan = new Window();
+        var operatorWindow = new Window();
+        papan.Show(); operatorWindow.Show();
+        SimrsGramedika.UI.Modules.Antrian.AntrianBoards.MulaiSesi();
+        var aktivitas = SimrsGramedika.UI.Modules.Antrian.AntrianBoards.MulaiAktivitas();
+        Assert.NotNull(aktivitas);
+        try
+        {
+            var logout = SimrsGramedika.UI.Modules.Antrian.AntrianBoards.TungguDanTutupAsync([papan, operatorWindow]);
+            Assert.False(logout.IsCompleted);
+            Assert.False(papan.IsEnabled);
+            Assert.False(operatorWindow.IsEnabled);
+            Assert.Null(SimrsGramedika.UI.Modules.Antrian.AntrianBoards.MulaiAktivitas());
+            aktivitas.Dispose();
+            var batas = DateTime.UtcNow.AddSeconds(5);
+            while (!logout.IsCompleted && DateTime.UtcNow < batas) { Dispatcher.UIThread.RunJobs(); Thread.Sleep(10); }
+            Assert.True(logout.IsCompletedSuccessfully);
+            Assert.False(papan.IsVisible);
+            Assert.False(operatorWindow.IsVisible);
+            SimrsGramedika.UI.Modules.Antrian.AntrianBoards.MulaiSesi();
+            using var setelahLogin = SimrsGramedika.UI.Modules.Antrian.AntrianBoards.MulaiAktivitas();
+            Assert.NotNull(setelahLogin);
+        }
+        finally
+        {
+            aktivitas.Dispose();
+            papan.Close(); operatorWindow.Close();
+            SimrsGramedika.UI.Modules.Antrian.AntrianBoards.MulaiSesi();
+        }
     }
 
     private static void VerifySecondaryChrome()
@@ -254,6 +292,7 @@ public class MenuCScreensTests
             Assert.Contains(antrean.Items.OfType<MenuItem>(), i => Equals(i.Header, "Cetak Antrian Loket") && i.IsEnabled);
             antrean.Close();
             Assert.IsType<StackPanel>(new SimrsGramedika.UI.Modules.Antrian.AntrianLoket2Window().Content);
+            Assert.IsType<Grid>(new SimrsGramedika.UI.Modules.Antrian.AntreanUnitWindow().Content);
             Assert.IsType<StackPanel>(new SimrsGramedika.UI.Modules.Antrian.TiketLoketWindow().Content);
         }
         finally
@@ -479,7 +518,7 @@ public class MenuCScreensTests
             window.RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Dark;
             var izinAwal = AppSession.CurrentUser!.Permissions;
             AppSession.CurrentUser.Permissions = new HashSet<string>(izinAwal)
-                { "resep_obat", "resep_dokter", "bpjs_sep", "penilaian_psikologi", "penilaian_psikologi_klinis", "penilaian_pre_induksi", "penilaian_pre_operasi" };
+                { "resep_obat", "resep_dokter", "bpjs_sep", "penilaian_psikologi", "penilaian_psikologi_klinis", "penilaian_pre_induksi", "penilaian_pre_operasi", "checklist_pre_operasi" };
             grid.SelectedItem = second;
             grid.RaiseEvent(new ContextRequestedEventArgs { RoutedEvent = InputElement.ContextRequestedEvent });
             Dispatcher.UIThread.RunJobs();
@@ -487,7 +526,7 @@ public class MenuCScreensTests
             VerifyPopupStyle(menu, Assert.IsType<MenuItem>(menu.Items[0]), "#222E3B", "#2B3D53", "#9AC0F0");
             var operasi = Assert.IsType<MenuItem>(menu.Items[0]).Items.OfType<MenuItem>()
                 .Single(item => Equals(item.Header, "RM Operasi"));
-            foreach (var (label, tile) in new[] { ("Pengkajian Pre Induksi", "btnPenilaianPreInduksi"), ("Pengkajian Pre Operasi", "btnPenilaianPreOperasi") })
+            foreach (var (label, tile) in new[] { ("Pengkajian Pre Induksi", "btnPenilaianPreInduksi"), ("Pengkajian Pre Operasi", "btnPenilaianPreOperasi"), ("Check List Pre Operasi", "btnChecklistPreOperasi") })
             {
                 var pilihanOperasi = operasi.Items.OfType<MenuItem>().Single(item => Equals(item.Header, label));
                 Assert.True(pilihanOperasi.IsEnabled);

@@ -564,8 +564,8 @@
     "bukti": "FormLainLain.cs — 41 isian dengan simpan, ubah, hapus, dan PDF per waktu pemeriksaan. Jasper dan pemakaian bersama klien Java belum diuji."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMOperasi|MnChecklistPreOperasi": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu.cs membuka Check List Pre Operasi pada kunjungan terpilih sesuai hak akses."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMOperasi|MnSignInSebelumAnestesi": {
     "status": "kurang",
@@ -664,8 +664,8 @@
     "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRehabMedik|MnUjiFungsiKFR": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu menyediakan RM Rehab Medik pada Registrasi dan meneruskan btnUjiFungsiKFR; form dokter dapat simpan/ubah/hapus lewat mesin FormKlinis. Klik menu headless dan fixture MariaDB sintetis lulus; klik manual dan cetak Jasper belum diuji."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMRisikoJatuh|MnPenilaianRisikoJatuhDewasa": {
     "status": "kurang",
@@ -715,7 +715,6 @@
     "status": "sebagian",
     "bukti": "PatientContextMenu menampilkan Pengkajian Lain-lain pada Registrasi dan meneruskan btnPenilaianPasienTerminal ke FormKlinis; akses hak dan klik diuji headless. Form dapat simpan/ubah/hapus lewat mesin FormKlinis dan fixture sintetis. Klik manual belum diuji."
   },
-  "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRehabMedik|MnUjiFungsiKFR":{"status":"sebagian","bukti":"PatientContextMenu menyediakan RM Rehab Medik pada Registrasi dan meneruskan btnUjiFungsiKFR; form dokter dapat simpan/ubah/hapus lewat mesin FormKlinis. Klik menu headless dan fixture MariaDB sintetis lulus; klik manual dan cetak Jasper belum diuji."},
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnPenilaianLain|MnPenilaianKorbanKekerasan": {
     "status": "kurang",
     "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
@@ -2202,7 +2201,7 @@
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnChecklistPreOperasi": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnChecklistPreOperasi baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "RawatJalanKunjunganView membuka formulir Check List Pre Operasi melalui katalog FormKlinis."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnSignInSebelumAnestesi": {
     "status": "sebagian",
@@ -5455,5 +5454,13 @@
   "popup|rekammedis/RMDataCatatanKeperawatanRanap.java|jPopupMenu1|MnCatatanKeperawatanRawatInap": {
     "status": "sebagian",
     "bukti": "Catatan Keperawatan Rawat Inap: simpan, ubah, hapus dan cetak generik lewat FormKlinisService, termasuk izin, pemilik, batas 48 jam dan waktu registrasi. Fixture MariaDB sintetis lulus, termasuk beberapa catatan per kunjungan. Cetak khusus Java dan uji manual belum setara; lihat AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMChecklistPreOperasi.java|RMChecklistPreOperasi": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.cs dan FormKlinisService.cs menyediakan simpan, ubah, hapus dan PDF dengan dua petugas; templat Jasper dan integrasi operasional belum diuji."
+  },
+  "aksi|simrskhanza/frmUtama.java|MnRekapHadir4": {
+    "status": "sebagian",
+    "bukti": "AntreanUnitWindow dan AntreanUnitRepository menyediakan tiga unit, panggil, ulang, batal dan display. Suara angka, teks berjalan dan uji operasional masih terbuka."
   }
 }

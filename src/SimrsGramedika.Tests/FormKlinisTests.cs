@@ -335,7 +335,7 @@ public sealed class FormKlinisTests
         var tanpaHak = new AuthenticatedUser { UserId = "P1" };
         var kop = new KopInstansi("RS UJI", "Jalan Uji", "000", "", null) { Kota = "Kota Uji" };
 
-        foreach (var form in FormKlinisKatalog.Semua)
+        foreach (var form in FormKlinisKatalog.Semua.Where(f => f.KolomPemilikKedua is null))
         {
             var akun = form.Pemilik == PemilikForm.Dokter ? dokter : petugas;
             var bukan = form.Pemilik == PemilikForm.Dokter ? petugas : dokter;
@@ -421,6 +421,34 @@ public sealed class FormKlinisTests
             await Assert.ThrowsAsync<InvalidOperationException>(() => Layanan(admin).SimpanAsync(sekarang, "TIDAKADA", isi));
             Assert.Empty((await service.MuatAsync()).Catatan);
         }
+
+        // Checklist memakai dua petugas yang keduanya berhak mengubah atau menghapus.
+        var checklist = FormKlinisKatalog.Cari("btnChecklistPreOperasi")!;
+        FormKlinisService Checklist(AuthenticatedUser u) => new(settings, u, checklist, "R1");
+        var checklistIsi = checklist.Isian.ToDictionary(i => i.Kolom, i =>
+            i.Kolom == "nip_perawat_ok" ? "P2" : i.LookupSql is not null ? "D1" : i.Pilihan?[0] ?? "uji");
+        await Assert.ThrowsAsync<UnauthorizedAccessException>(() => Checklist(tanpaHak).SimpanAsync(sekarang, "P1", checklistIsi));
+        await Assert.ThrowsAsync<ArgumentException>(() => Checklist(petugas).SimpanAsync(sekarang, "P1", new Dictionary<string, string>(checklistIsi) { ["tindakan"] = "" }));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => Checklist(petugas).SimpanAsync(sekarang.AddDays(-6), "P1", checklistIsi));
+        await Checklist(petugas).SimpanAsync(sekarang, "P1", checklistIsi);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => Checklist(petugas).SimpanAsync(sekarang, "P1", checklistIsi));
+        var c1 = Assert.Single((await Checklist(petugas).MuatAsync()).Catatan);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => Checklist(dokter).HapusAsync(c1));
+        checklistIsi["tindakan"] = "Perubahan perawat OK";
+        await Checklist(lain).UbahAsync(c1, sekarang, "P1", checklistIsi);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => Checklist(petugas).HapusAsync(c1));
+        var c2 = Assert.Single((await Checklist(petugas).MuatAsync()).Catatan);
+        Assert.Equal("P2", c2.Isi["nip_perawat_ok"]);
+        var checklistPdf = FormKlinisReport.GeneratePdf(checklist, await Checklist(lain).CetakAsync(c2), kop);
+        Assert.True(new FileInfo(checklistPdf).Length > 1000);
+        File.Delete(checklistPdf);
+        await Checklist(petugas).HapusAsync(c2);
+        await Checklist(petugas).SimpanAsync(sekarang.AddMinutes(1), "P1", checklistIsi);
+        await Checklist(lain).HapusAsync(Assert.Single((await Checklist(lain).MuatAsync()).Catatan));
+        await Checklist(petugas).SimpanAsync(sekarang.AddDays(-3), "P1", checklistIsi);
+        var cLama = Assert.Single((await Checklist(petugas).MuatAsync()).Catatan);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => Checklist(lain).HapusAsync(cLama));
+        await Checklist(admin).HapusAsync(cLama);
 
         // Catatan ranap memakai kunci tanggal dan jam: satu kunjungan dapat punya beberapa catatan.
         var ranap = new FormKlinisService(settings, petugas, FormKlinisKatalog.CatatanKeperawatanRanap, "R1");

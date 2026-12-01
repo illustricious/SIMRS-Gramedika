@@ -62,6 +62,8 @@ public sealed class TiketLoketWindow : GramedikaWindow
 
     private async Task JalankanAsync(Func<Task> aksi)
     {
+        using var aktivitas = AntrianBoards.MulaiAktivitas();
+        if (aktivitas is null) return;
         _ambil.IsEnabled = _ulang.IsEnabled = false;
         _status.Text = "";
         try { await aksi(); }

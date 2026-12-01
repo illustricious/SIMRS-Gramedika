@@ -6,6 +6,22 @@ Ditulis saat pemilik berpindah dari Claude ke ChatGPT. Dokumen ini cukup untuk m
 
 Menulis ulang SIMRS Khanza (Java Swing) menjadi aplikasi C#, .NET 10 dan Avalonia, memakai database Khanza yang sama sehingga bisa berdampingan dengan klien Java. Targetnya fungsi yang setara, bukan hanya layar. Bridging (BPJS, Satu Sehat, dan sejenisnya, Menu L) ditunda di repo ini; pemilik menyiapkannya sebagai aplikasi terpisah ([log 12](12-SESSION-2026-11-27.md#bridging-di-aplikasi-terpisah)).
 
+## Posisi terbaru sesi 57
+
+Build framework-dependent Windows x64 0.4.5 alpha dan installer ringkas sudah disiapkan; keduanya membutuhkan .NET 10 Runtime. Periksa status Git dan Release; ukuran, checksum dan batas uji di [sesi 57](57-SESSION-2026-12-01.md).
+
+## Posisi terbaru sesi 56
+
+Logout sekarang menutup jendela antrean setelah aktivitas yang berjalan selesai. EXE lokal 0.4.5-alpha.202612011135 dibuat sebelum perbaikan ini. Lihat [sesi 56](56-SESSION-2026-12-01.md).
+
+## Posisi terbaru sesi 55
+
+Antrian Unit/Poliklinik 1 menyediakan tiga pasangan poli–dokter, pemanggilan, pembatalan dan display; batas serta perbedaan dari Java dicatat pada [audit antrean](../tracker/AUDIT_ANTREAN.md#antrian-unitpoliklinik-1-1-desember-2026). Judul dan tipografi dashboard mengikuti gaya halaman lain. EXE single-file lokal `0.4.5-alpha.202612011135` lulus uji buka sampai Login; checksum dan batas uji di [sesi 55](55-SESSION-2026-12-01.md).
+
+## Posisi terbaru sesi 54
+
+Check List Pre Operasi mendukung dua petugas, dengan hak ubah/hapus untuk salah satu petugas dan cetak PDF bersama. Peta fungsi mencatat 1.106 dari 2.202 pasangan tabel dan aksi tulis (50%), hasil analisis statis dan batas atas. Lihat [sesi 54](54-SESSION-2026-12-01.md) dan periksa status Git sebelum melanjutkan.
+
 ## Posisi terbaru sesi 53
 
 Pengkajian Pre Operasi dan Pre Induksi tersedia sebagai formulir dokter per waktu pemeriksaan. Tema dipilih dari menu utama setelah login. Peta fungsi mencatat 1.103 dari 2.202 pasangan tabel dan aksi tulis (50%), hasil analisis statis dan batas atas. Tes sintetis lulus. EXE Windows portabel lokal `0.4.0-alpha.202612011043` lulus uji buka sampai login. Lihat [sesi 53](53-SESSION-2026-12-01.md) untuk checksum dan pekerjaan terbuka.

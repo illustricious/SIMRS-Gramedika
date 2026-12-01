@@ -132,11 +132,14 @@
         <!-- Shared dashboard and feature area. -->
         <Grid Grid.Row="2" Name="ContentHost" Background="{DynamicResource ThemeBackgroundBrush}">
 
-            <Grid Name="MenuPanel" IsVisible="False" RowDefinitions="Auto,Auto,*" Margin="24,20">
-                <StackPanel Spacing="3" Margin="0,0,0,16">
+            <ContentControl Classes="biruTegas">
+            <Grid Name="MenuPanel" IsVisible="False" RowDefinitions="Auto,Auto,*" Margin="16,12" RowSpacing="6">
+                <Border Classes="tegasHeading">
+                <StackPanel Spacing="1">
                     <TextBlock Text="Menu Utama" Classes="pageTitle" />
                     <TextBlock Text="Pilih kategori untuk membuka menu" Classes="pageSubtitle" />
                 </StackPanel>
+                </Border>
                 <Grid Grid.Row="1" ColumnDefinitions="Auto,2*,3*,Auto" ColumnSpacing="12" Margin="0,0,0,12">
                     <TextBlock Text="Kategori" Classes="pageSubtitle menuSectionLabel" VerticalAlignment="Center" />
                     <ComboBox Grid.Column="1" Name="MenuCategoryCombo" HorizontalAlignment="Stretch" Height="38"
@@ -155,6 +158,8 @@
                 <TextBlock Grid.Row="2" Name="EmptyMenuText" Classes="pageSubtitle" VerticalAlignment="Top" Margin="0,24,0,0"
                            IsVisible="False" />
             </Grid>
+
+            </ContentControl>
 
             <!-- Feature page host — single-window navigation: clicking a feature
                  shortcut (e.g. "Registrasi") swaps content in here instead of

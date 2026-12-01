@@ -254,3 +254,9 @@ Tersedia dari Registrasi → Data Rekam Medis → RM Operasi, area kerja Rawat J
 ## Pengkajian Pre Operasi (1 Desember 2026)
 
 RMPenilaianPreOperasi.java dipadankan dengan tujuh isian pada penilaian_pre_operasi. Ringkasan Klinik dan Diagnosa Pre Operasi wajib. Nomor rawat dan waktu pemeriksaan membedakan catatan. Hak penilaian_pre_operasi, kepemilikan dokter, batas ubah/hapus 48 jam, waktu minimal registrasi dan kunci tanggal mengikuti Java. Cetak memakai PDF formulir bersama. Klik manual, perbandingan Jasper, dan penggunaan bersama klien Java belum diuji.
+
+## Check List Pre Operasi (1 Desember 2026)
+
+`RMChecklistPreOperasi.java` dipadankan dengan tabel `checklist_pre_operasi`, berkunci nomor rawat dan waktu. SN/CN, tindakan, dokter bedah dan dokter anestesi wajib; kedua petugas dipilih dari daftar. Hak `checklist_pre_operasi`, pemeriksaan waktu registrasi, kunci tanggal dan batas 48 jam berlaku. Admin Utama atau salah satu dari dua petugas tersimpan dapat mengubah dan menghapus catatan. Data lama diperiksa sebelum diubah untuk mencegah penimpaan perubahan pengguna lain.
+
+Formulir tersedia dari klik kanan Registrasi → RM Operasi, area kerja Rawat Jalan, pemilih formulir Rawat Inap dan daftar Menu M. Cetak memakai formulir PDF bersama dengan identitas dan QR kedua petugas, bukan templat Jasper; nilai pilihan dokter dan petugas kedua ditampilkan sebagai kode. Berbeda dari Java, kedua petugas wajib dipilih sebelum simpan; ini menghindari referensi petugas kosong. Klik manual, hasil cetak Jasper, database RS dan pemakaian bersamaan dengan Java belum diuji.

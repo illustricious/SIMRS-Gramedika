@@ -27,11 +27,13 @@ public sealed record CatatanKlinis(DateTime Waktu, string Pemilik, string NamaPe
         Isi.Count == lain.Isi.Count && Isi.All(x => lain.Isi.TryGetValue(x.Key, out var v) && v == x.Value);
 }
 
-public sealed record CetakKlinis(KunjunganKlinis Kunjungan, CatatanKlinis Catatan, string IdPemilik);
+public sealed record CetakKlinis(KunjunganKlinis Kunjungan, CatatanKlinis Catatan, string IdPemilik,
+    string? NamaPemilikKedua = null, string? IdPemilikKedua = null);
 
 /// <summary>
 /// Aturan bersama formulir rekam medis Khanza: hak menu untuk semua aksi; selain Admin Utama pemilik catatan adalah
 /// akun yang login, hanya pemilik yang boleh mengubah atau menghapus, dengan batas waktu bila formulirnya memintanya.
+/// Formulir dua petugas mengizinkan pemilihan keduanya dan memeriksa salah satu petugas tersimpan.
 /// </summary>
 public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUser user, FormKlinis form, string noRawat)
 {
@@ -47,11 +49,11 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
         return (kunjungan, rows.Select(Baca).ToList());
     }
 
-    /// <summary>Pemilik catatan untuk akun yang login; null untuk Admin Utama, yang memilih sendiri.</summary>
+    /// <summary>Pemilik akun atau null bila pemilik harus dipilih sendiri.</summary>
     public async Task<(string Kode, string Nama)?> PemilikAkunAsync()
     {
         PastikanIzin();
-        if (user.IsAdminUtama) return null;
+        if (user.IsAdminUtama || form.KolomPemilikKedua is not null) return null;
         await using var db = await Db.OpenAsync(settings);
         return (user.UserId, await NamaPemilikAsync(db, user.UserId));
     }
@@ -87,7 +89,7 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
     {
         PastikanIzin();
         waktu = waktu.AddTicks(-(waktu.Ticks % TimeSpan.TicksPerSecond));
-        pemilik = (user.IsAdminUtama ? pemilik : user.UserId).Trim();
+        pemilik = (user.IsAdminUtama || form.KolomPemilikKedua is not null ? pemilik : user.UserId).Trim();
 
         await using var db = await Db.OpenAsync(settings);
         await db.BeginAsync();
@@ -164,7 +166,10 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
         var row = await db.FirstAsync($"{Pilih} WHERE {syarat}", kunci)
             ?? throw new InvalidOperationException("Catatan sudah tidak ada. Muat ulang daftar.");
         var terbaru = Baca(row);
-        return new(await KunjunganAsync(db), terbaru, await TandaTanganSurat.IdAsync(db, terbaru.Pemilik));
+        var kodeKedua = form.KolomPemilikKedua is { } kolom ? terbaru.Isi.GetValueOrDefault(kolom, "") : "";
+        var namaKedua = kodeKedua.Length > 0 ? await NamaPemilikAsync(db, kodeKedua) : null;
+        var idKedua = kodeKedua.Length > 0 ? await TandaTanganSurat.IdAsync(db, kodeKedua) : null;
+        return new(await KunjunganAsync(db), terbaru, await TandaTanganSurat.IdAsync(db, terbaru.Pemilik), namaKedua, idKedua);
     }
 
     /// <summary>Mengunci baris tersimpan, memastikan belum berubah, lalu memeriksa hak ubah/hapus pada data itu.</summary>
@@ -176,7 +181,8 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
             throw new InvalidOperationException("Catatan sudah diubah atau dihapus. Muat ulang daftar.");
         if (user.IsAdminUtama) return;
         var tersimpan = Baca(row);
-        if (!tersimpan.Pemilik.Equals(user.UserId, StringComparison.OrdinalIgnoreCase))
+        if (!tersimpan.Pemilik.Equals(user.UserId, StringComparison.OrdinalIgnoreCase) &&
+            !(form.KolomPemilikKedua is { } kedua && tersimpan.Isi.GetValueOrDefault(kedua, "").Equals(user.UserId, StringComparison.OrdinalIgnoreCase)))
             throw new InvalidOperationException($"Hanya bisa diubah atau dihapus oleh {form.SebutanPemilik} yang bersangkutan.");
         var sekarang = (DateTime)(await db.ScalarAsync("SELECT NOW()"))!;
         if (form.Batas48Jam && sekarang - tersimpan.Waktu > Batas)

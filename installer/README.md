@@ -28,3 +28,7 @@ Use .NET SDK 10 and Inno Setup 6 for Windows. The script also supports the legac
 ```
 
 Output goes to `dist/`.
+
+## Windows 0.4.5 alpha
+
+The Windows x64 release provides a compressed Setup EXE. It is framework-dependent and requires the .NET 10 Runtime for Windows x64 installed separately. A single-file portable build was also produced locally but is not included in this release.

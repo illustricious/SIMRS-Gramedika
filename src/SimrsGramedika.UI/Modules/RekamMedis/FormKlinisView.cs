@@ -47,7 +47,8 @@ public sealed class FormKlinisView : PageView
         _kolomDaftar = form.DaftarLengkap ? form.Isian : form.Isian
             .Where(i => i.Kolom.Contains("total") || i.Kolom is "hasil_skrining" or "keputusan" or "indikasi_isolasi")
             .Concat(form.Isian.Where(i => !i.Otomatis)).Distinct().Take(6).ToArray();
-        var sebutan = char.ToUpperInvariant(form.SebutanPemilik[0]) + form.SebutanPemilik[1..];
+        var sebutan = form.KolomPemilikKedua is null
+            ? char.ToUpperInvariant(form.SebutanPemilik[0]) + form.SebutanPemilik[1..] : "Petugas Ruangan";
         _grid = Ui.Grid([new("waktu", "Waktu", 145), new("pemilik", sebutan, 160),
             .. _kolomDaftar.Select(i => new Col(i.Kolom, i.Label, 150))]);
         _grid.SelectionChanged += (_, _) => { if (Ui.Selected<CatatanKlinis>(_grid) is { } c) Tampilkan(c); };
@@ -61,7 +62,7 @@ public sealed class FormKlinisView : PageView
         var kepala = Ui.Bar(Ui.L("Tanggal"), _tanggal, Ui.L("Jam"), _jam, sekarang, Ui.L($"{sebutan} :"), _pemilikNama);
         if (form.TanggalSaja)
             foreach (var jam in kepala.Children.SkipWhile(c => c != _tanggal).Skip(1).Take(2).ToArray()) jam.IsVisible = false;
-        if (user.IsAdminUtama)
+        if (user.IsAdminUtama || form.KolomPemilikKedua is not null)
             kepala.Children.Add(Ui.Btn($"Pilih {sebutan}", async (_, _) => await JalankanAsync(PilihPemilikAsync)));
         isi.Children.Add(kepala);
         SusunIsian(isi);

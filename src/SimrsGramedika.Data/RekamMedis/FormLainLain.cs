@@ -288,7 +288,38 @@ internal static class FormLainLain
             new("terapi_pre_operasi", "Terapi Pre Operasi", 500),
         ]);
 
+    public static readonly FormKlinis ChecklistPreOperasi = new(
+        "btnChecklistPreOperasi", "Check List Pre Operasi", "checklist_pre_operasi",
+        "checklist_pre_operasi", PemilikForm.Petugas,
+        [
+            new("sncn", "SN/CN", 25, Wajib: true),
+            new("tindakan", "Tindakan", 50, Wajib: true),
+            new("kd_dokter_bedah", "Dokter Bedah", 20, Wajib: true, LookupSql: "SELECT kd_dokter AS kode,nm_dokter AS nama FROM dokter ORDER BY nm_dokter"),
+            new("kd_dokter_anestesi", "Dokter Anestesi", 20, Wajib: true, LookupSql: "SELECT kd_dokter AS kode,nm_dokter AS nama FROM dokter ORDER BY nm_dokter"),
+            new("identitas", "Identitas", Pilihan: ["Ya", "Tidak"], Bagian: "Persiapan"),
+            new("surat_ijin_bedah", "Surat Izin Bedah", Pilihan: ["Ada", "Tidak Ada"]),
+            new("surat_ijin_anestesi", "Surat Izin Anestesi", Pilihan: ["Ada", "Tidak Ada"]),
+            new("surat_ijin_transfusi", "Surat Izin Transfusi", Pilihan: ["Ada", "Tidak Ada", "Tidak Diperlukan"]),
+            new("penandaan_area_operasi", "Penandaan Area Operasi", Pilihan: ["Ada", "Tidak Ada", "Tidak Diperlukan"]),
+            new("keadaan_umum", "Keadaan Umum", Pilihan: ["Baik", "Sedang", "Lemah"]),
+            new("pemeriksaan_penunjang_rontgen", "Rontgen", Pilihan: ["Ada", "Tidak Ada", "Tidak Diperlukan"], Bagian: "Pemeriksaan Penunjang"),
+            new("keterangan_pemeriksaan_penunjang_rontgen", "Keterangan Rontgen", 20),
+            new("pemeriksaan_penunjang_ekg", "EKG", Pilihan: ["Ada", "Tidak Ada", "Tidak Diperlukan"]),
+            new("keterangan_pemeriksaan_penunjang_ekg", "Keterangan EKG", 20),
+            new("pemeriksaan_penunjang_usg", "USG", Pilihan: ["Ada", "Tidak Ada", "Tidak Diperlukan"]),
+            new("keterangan_pemeriksaan_penunjang_usg", "Keterangan USG", 20),
+            new("pemeriksaan_penunjang_ctscan", "CT Scan", Pilihan: ["Ada", "Tidak Ada", "Tidak Diperlukan"]),
+            new("keterangan_pemeriksaan_penunjang_ctscan", "Keterangan CT Scan", 20),
+            new("pemeriksaan_penunjang_mri", "MRI", Pilihan: ["Ada", "Tidak Ada", "Tidak Diperlukan"]),
+            new("keterangan_pemeriksaan_penunjang_mri", "Keterangan MRI", 20),
+            new("persiapan_darah", "Persiapan Darah", Pilihan: ["Ada", "Tidak Ada", "Tidak Diperlukan"]),
+            new("keterangan_persiapan_darah", "Keterangan Persiapan Darah", 20),
+            new("perlengkapan_khusus", "Perlengkapan Khusus", Pilihan: ["Ada", "Tidak Ada", "Tidak Diperlukan"]),
+            new("nip_perawat_ok", "Perawat OK", 20, Wajib: true, LookupSql: "SELECT nip AS kode,nama FROM petugas ORDER BY nama", Bagian: "Petugas"),
+        ])
+    { KolomPemilikKhusus = "nip_petugas_ruangan", KolomPemilikKedua = "nip_perawat_ok" };
+
     public static IReadOnlyList<FormKlinis> Semua =>
         [PenilaianPasienTerminal, UjiFungsiKfr, PenatalaksanaanTerapiOkupasi, PenilaianTerapiWicara,
-            PenilaianPsikologi, PenilaianPsikologiKlinis, PenilaianPreInduksi, PenilaianPreOperasi];
+            PenilaianPsikologi, PenilaianPsikologiKlinis, PenilaianPreInduksi, PenilaianPreOperasi, ChecklistPreOperasi];
 }

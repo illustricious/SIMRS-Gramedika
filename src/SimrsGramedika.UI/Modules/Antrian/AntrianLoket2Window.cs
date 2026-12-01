@@ -77,6 +77,8 @@ public sealed class AntrianLoket2Window : GramedikaWindow
     private async Task JalankanAsync(Func<Task> aksi, bool tampilkanGalat = true)
     {
         if (_sibuk) return;
+        using var aktivitas = AntrianBoards.MulaiAktivitas();
+        if (aktivitas is null) return;
         _sibuk = true;
         _loket.IsEnabled = false;
         try { await aksi(); }

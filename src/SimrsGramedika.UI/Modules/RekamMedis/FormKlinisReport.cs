@@ -29,7 +29,8 @@ public static class FormKlinisReport
         var waktu = catatan.Waktu.ToString(form.TanggalSaja ? "dd-MM-yyyy" : "dd-MM-yyyy HH:mm:ss", CultureInfo.InvariantCulture);
         var qr = KodeQr.Png(TandaTanganSurat.Teks(kop.Nama, kop.Kota, catatan.NamaPemilik, cetak.IdPemilik,
             Tanggal(catatan.Waktu)));
-        var sebutan = char.ToUpperInvariant(form.SebutanPemilik[0]) + form.SebutanPemilik[1..];
+        var sebutan = form.KolomPemilikKedua is null
+            ? char.ToUpperInvariant(form.SebutanPemilik[0]) + form.SebutanPemilik[1..] : "Petugas Ruangan";
 
         return Document.Create(container => container.Page(page =>
         {
@@ -87,11 +88,25 @@ public static class FormKlinisReport
                 if (form.Keterangan?.Invoke(catatan.Isi) is { Length: > 0 } keterangan)
                     col.Item().PaddingTop(8).Text(keterangan).Bold();
 
-                col.Item().PaddingTop(18).ShowEntire().AlignRight().Width(190).Column(ttd =>
+                col.Item().PaddingTop(18).ShowEntire().Row(row =>
                 {
-                    ttd.Item().AlignCenter().Text($"{sebutan},");
-                    ttd.Item().PaddingVertical(4).AlignCenter().Width(66).Image(qr);
-                    ttd.Item().AlignCenter().Text($"( {catatan.NamaPemilik} )");
+                    void TandaTangan(IContainer container, string label, string nama, byte[] gambar) => container.Column(ttd =>
+                    {
+                        ttd.Item().AlignCenter().Text($"{label},");
+                        ttd.Item().PaddingVertical(4).AlignCenter().Width(66).Image(gambar);
+                        ttd.Item().AlignCenter().Text($"( {nama} )");
+                    });
+                    if (cetak.NamaPemilikKedua is { } namaKedua && cetak.IdPemilikKedua is { } idKedua)
+                    {
+                        TandaTangan(row.RelativeItem(), sebutan, catatan.NamaPemilik, qr);
+                        var qrKedua = KodeQr.Png(TandaTanganSurat.Teks(kop.Nama, kop.Kota, namaKedua, idKedua, Tanggal(catatan.Waktu)));
+                        TandaTangan(row.RelativeItem(), "Perawat OK", namaKedua, qrKedua);
+                    }
+                    else
+                    {
+                        row.RelativeItem();
+                        TandaTangan(row.ConstantItem(190), sebutan, catatan.NamaPemilik, qr);
+                    }
                 });
             });
         }));

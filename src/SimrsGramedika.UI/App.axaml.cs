@@ -72,11 +72,18 @@ public partial class App : Application
         };
         login.LoginSucceeded += user =>
         {
+            Modules.Antrian.AntrianBoards.MulaiSesi();
             var main = new MainWindow(user);
             // "Keluar" returns to the login window: the new login window must become
             // MainWindow before the old one closes, or closing it would end the app.
-            main.LogoutRequested += (_, _) =>
+            var sedangLogout = false;
+            main.LogoutRequested += async (_, _) =>
             {
+                if (sedangLogout) return;
+                sedangLogout = true;
+                main.Title = "Keluar — menunggu proses antrean selesai";
+                main.IsEnabled = false;
+                await Modules.Antrian.AntrianBoards.TutupSemuaAsync();
                 AppSession.CurrentUser = null;
                 ShowLogin(desktop, authService, show: true);
                 main.Close();
