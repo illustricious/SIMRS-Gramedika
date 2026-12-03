@@ -3,6 +3,99 @@ namespace SimrsGramedika.Data.RekamMedis;
 /// <summary>Formulir rekam medis lain yang mengikuti pola satu tabel per kunjungan.</summary>
 internal static class FormLainLain
 {
+    public static readonly FormKlinis PenilaianUlangNyeri = new(
+        "btnPenilaianUlangNyeri", "Pengkajian Ulang Nyeri", "penilaian_ulang_nyeri",
+        "penilaian_ulang_nyeri", PemilikForm.Petugas,
+        [
+            new("nyeri", "Jenis Nyeri", Pilihan: ["Tidak Ada Nyeri", "Nyeri Akut", "Nyeri Kronis"], Wajib: true, KosongSebagaiNull: false),
+            new("provokes", "Faktor Pencetus", Pilihan: ["Proses Penyakit", "Benturan", "Lain-lain", "-"], Wajib: true, KosongSebagaiNull: false),
+            new("ket_provokes", "Keterangan Pencetus", 40, Wajib: true, KosongSebagaiNull: false),
+            new("quality", "Kualitas Nyeri", Pilihan: ["Seperti Tertusuk", "Berdenyut", "Teriris", "Tertindih", "Tertiban", "Lain-lain", "-"], Wajib: true, KosongSebagaiNull: false),
+            new("ket_quality", "Keterangan Kualitas", 50, Wajib: true, KosongSebagaiNull: false),
+            new("lokasi", "Lokasi Nyeri", 50, Wajib: true, KosongSebagaiNull: false),
+            new("menyebar", "Nyeri Menyebar", Pilihan: ["Tidak", "Ya"], Wajib: true, KosongSebagaiNull: false),
+            new("skala_nyeri", "Skala Nyeri", Pilihan: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], Wajib: true, KosongSebagaiNull: false),
+            new("durasi", "Waktu / Durasi", 25, Wajib: true, KosongSebagaiNull: false),
+            new("nyeri_hilang", "Cara Mengurangi Nyeri", Pilihan: ["Istirahat", "Medengar Musik", "Minum Obat", "-"], Wajib: true, KosongSebagaiNull: false),
+            new("ket_nyeri", "Keterangan", 40, Wajib: true, KosongSebagaiNull: false),
+        ])
+    {
+        Batas48Jam = false,
+        IkutKunciTanggal = false,
+        CekWaktuRegistrasi = false,
+        Kelompok = FormKlinisKatalog.Pengkajian,
+        DaftarLengkap = true,
+    };
+
+    public static readonly FormKlinis EdukasiPasienKeluargaRalan = new(
+        "btnEdukasiPasienKeluargaRJ", "Edukasi Pasien & Keluarga Rawat Jalan", "edukasi_pasien_keluarga_rj",
+        "edukasi_pasien_keluarga_rj", PemilikForm.Petugas,
+        [
+            new("bicara", "Komunikasi Bicara", Pilihan: ["Normal", "Gangguan Bicara"]),
+            new("keterangan_bicara", "Keterangan Bicara", 50),
+            new("bahasa_sehari", "Bahasa Sehari-hari", 50),
+            new("perlu_penerjemah", "Perlu Penerjemah", Pilihan: ["Ya", "Tidak"]),
+            new("keterangan_penerjemah", "Keterangan Penerjemah", 50),
+            new("bahasa_isyarat", "Bahasa Isyarat", Pilihan: ["Ya", "Tidak"]),
+            new("cara_belajar", "Cara Belajar", Pilihan: ["Menulis", "Audio-Visual/Gambar", "Diskusi", "Simulasi"]),
+            new("hambatan_belajar", "Hambatan Belajar", Pilihan: ["Tidak Ada", "Takut/Gelisah", "Tidak Tertarik", "Nyeri Tidak Nyaman", "Buta Huruf", "Gangguan Kognitif", "Lain-lain"]),
+            new("keterangan_hambatan_belajar", "Keterangan Hambatan Belajar", 50),
+            new("kemampuan_belajar", "Kemampuan Belajar", Pilihan: ["Mampu Menerima Informasi", "Tidak Mampu Menerima Informasi"]),
+            new("keterangan_kemampuan_belajar", "Keterangan Kemampuan Belajar", 50),
+            new("penyakitnya_merupakan", "Makna Penyakit Menurut Pasien", Pilihan: ["Ujian/Cobaan", "Kutukan", "Lain-lain"], Wajib: true, KosongSebagaiNull: false),
+            new("keterangan_penyakitnya_merupakan", "Keterangan Makna Penyakit", 50, Wajib: true, KosongSebagaiNull: false),
+            new("keputusan_memilih_layanan", "Pengambil Keputusan Memilih Layanan", Pilihan: ["Sendiri", "Keluarga", "Lain-lain"], Wajib: true, KosongSebagaiNull: false),
+            new("keterangan_keputusan_memilih_layanan", "Keterangan Keputusan", 50, Wajib: true, KosongSebagaiNull: false),
+            new("keyakinan_terhadap_terapi", "Keyakinan terhadap Terapi", Pilihan: ["Pasrah", "Yakin Sembuh Jika Kontrol Teratur", "Yakin Sembuh Jika Minum Obat Teratur", "Lain-lain"], Wajib: true, KosongSebagaiNull: false),
+            new("keterangan_keyakinan_terhadap_terapi", "Keterangan Keyakinan", 50, Wajib: true, KosongSebagaiNull: false),
+            new("aspek_keyakinan_dipertimbangkan", "Aspek Keyakinan Dipertimbangkan", Pilihan: ["Ada", "Tidak"], Wajib: true, KosongSebagaiNull: false),
+            new("keterangan_aspek_keyakinan_dipertimbangkan", "Keterangan Aspek Keyakinan", 50, Wajib: true, KosongSebagaiNull: false),
+            new("kesediaan_menerima_informasi", "Kesediaan Menerima Informasi", Pilihan: ["Ya", "Tidak"], Wajib: true, KosongSebagaiNull: false),
+            new("topik_edukasi_penyakit", "Edukasi Penyakit", Pilihan: ["Ya", "Tidak"], Wajib: true, KosongSebagaiNull: false),
+            new("topik_edukasi_rencana_tindakan", "Edukasi Rencana Tindakan", Pilihan: ["Ya", "Tidak"], Wajib: true, KosongSebagaiNull: false),
+            new("topik_edukasi_pengobatan", "Edukasi Pengobatan", Pilihan: ["Ya", "Tidak"], Wajib: true, KosongSebagaiNull: false),
+            new("topik_edukasi_hasil_layanan", "Edukasi Hasil Layanan", Pilihan: ["Ya", "Tidak"], Wajib: true, KosongSebagaiNull: false),
+        ])
+    {
+        SatuPerKunjungan = true,
+        Kelompok = FormKlinisKatalog.Pengkajian,
+        DaftarLengkap = true,
+        Usul = isi => string.IsNullOrWhiteSpace(isi.GetValueOrDefault(FormKlinis.KunciBahasa))
+            ? new Dictionary<string, string>()
+            : new Dictionary<string, string> { ["bahasa_sehari"] = isi[FormKlinis.KunciBahasa] },
+    };
+
+    public static readonly FormKlinis PengkajianPaskaOperasi = new(
+        "btnCatatanPengkajianPaskaOperasi", "Catatan Pengkajian Paska Operasi", "catatan_pengkajian_paska_operasi",
+        "catatan_pengkajian_paska_operasi", PemilikForm.Dokter,
+        [new("rawat_paska_operasi", "Rawat Paska Operasi/Tindakan", 250, Wajib: true),
+         new("cairan", "Cairan", 500), new("antibiotika", "Antibiotika", 500),
+         new("analgetika", "Analgetika", 500), new("medikamentosa_lain", "Medikamentosa Lain", 500),
+         new("diet", "Diet", 500), new("pemeriksaan_laborat", "Pemeriksaan Laboratorium", 500),
+         new("tranfusi", "Transfusi", 250), new("lainlain", "Lain-lain", 500)]);
+    public static readonly FormKlinis CatatanMpp = new(
+        "btnSkriningMPPFormB", "Catatan Implementasi Manajer Pelayanan Pasien", "mpp_evaluasi_catatan",
+        "mpp_skrining", PemilikForm.Pegawai,
+        [new("masalah", "Masalah MPP", 500, Wajib: true),
+         new("tinjut", "Tindak Lanjut MPP", 500, Wajib: true),
+         new("evaluasi", "Evaluasi MPP", 500, Wajib: true)])
+    {
+        KolomTanggal = "tgl_implementasi", KolomPemilikKhusus = "nip",
+        Batas48Jam = false, IkutKunciTanggal = false, CekWaktuRegistrasi = false,
+    };
+    public static readonly FormKlinis EvaluasiAwalMpp = new(
+        "btnSkriningMPPFormA", "Evaluasi Awal Manajer Pelayanan Pasien", "mpp_evaluasi",
+        "mpp_skrining", PemilikForm.Petugas,
+        [new("kd_dokter", "Dokter DPJP", 20, Wajib: true, LookupSql: "SELECT kd_dokter AS kode,nm_dokter AS nama FROM dokter ORDER BY nm_dokter"),
+         new("kd_konsulan", "Dokter Konsulan", 20, Wajib: true, LookupSql: "SELECT kd_dokter AS kode,nm_dokter AS nama FROM dokter ORDER BY nm_dokter"),
+         new("diagnosis", "Diagnosis", 150, Wajib: true, Bagian: "Evaluasi Awal"),
+         new("kelompok", "Kelompok Risiko", 150, Wajib: true),
+         new("assesmen", "Asesmen", 250, Wajib: true),
+         new("identifikasi", "Identifikasi", 250, Wajib: true),
+         new("rencana", "Rencana", 2000, Wajib: true)])
+    {
+        Batas48Jam = false, IkutKunciTanggal = false, CekWaktuRegistrasi = false, DaftarLengkap = true,
+    };
     public static readonly FormKlinis PenilaianPasienTerminal = new(
         "btnPenilaianPasienTerminal", "Pengkajian Pasien Terminal", "penilaian_pasien_terminal",
         "penilaian_pasien_terminal", PemilikForm.Petugas,
@@ -319,7 +412,54 @@ internal static class FormLainLain
         ])
     { KolomPemilikKhusus = "nip_petugas_ruangan", KolomPemilikKedua = "nip_perawat_ok" };
 
+    public static readonly FormKlinis HasilPersalinanTolac = new(
+        "btnHasilPersalinanTOLAC", "Resume Hasil Persalinan TOLAC", "hasil_persalinan_tolac",
+        "hasil_persalinan_tolac", PemilikForm.Dokter,
+        [
+            new("awitan_persalinan", "Awitan Persalinan", Pilihan: ["Spontan", "Induksi"], Bagian: "Persalinan"),
+            new("augmentasi", "Augmentasi", Pilihan: ["Tidak", "Ya"]),
+            new("ctg_kontinu", "CTG Kontinu", Pilihan: ["Ya", "Tidak"]),
+            new("cara_persalinan", "Cara Persalinan", Pilihan: ["VBAC Berhasil", "Gagal TOLAC - SC Ulang"]),
+            new("indikasi_gagal", "Indikasi Gagal TOLAC", 255),
+            new("lama_kala2_menit", "Lama Kala II (menit)", 3),
+            new("ruptur_uteri", "Ruptur Uteri", Pilihan: ["Tidak Ada", "Dehisensi", "Ruptur Komplit"], Bagian: "Luaran Maternal"),
+            new("jumlah_perdarahan_ml", "Jumlah Perdarahan (mL)", 5),
+            new("transfusi", "Transfusi", Pilihan: ["Tidak", "Ya"]),
+            new("histerektomi", "Histerektomi", Pilihan: ["Tidak", "Ya"]),
+            new("komplikasi_lain", "Komplikasi Lain", 255),
+            new("luaran_perinatal", "Luaran Perinatal", Pilihan: ["Hidup", "Lahir Mati", "Meninggal Neonatal"], Bagian: "Luaran Perinatal"),
+            new("bb_lahir_gram", "Berat Badan Lahir (gram)", 4),
+            new("apgar_1", "APGAR 1 Menit", 2),
+            new("apgar_5", "APGAR 5 Menit", 2),
+            new("hie", "HIE", Pilihan: ["Tidak", "Ya"]),
+            new("masuk_nicu", "Masuk NICU", Pilihan: ["Tidak", "Ya"]),
+            new("keterangan", "Keterangan", 200),
+        ])
+    {
+        SatuPerKunjungan = true,
+        DaftarLengkap = true,
+        Kelompok = FormKlinisKatalog.Observasi,
+        Periksa = isi =>
+        {
+            if (isi["cara_persalinan"] == "Gagal TOLAC - SC Ulang" && isi["indikasi_gagal"].Length == 0)
+                return "Indikasi Gagal TOLAC wajib diisi.";
+            if (isi["luaran_perinatal"] == "Hidup" &&
+                (isi["bb_lahir_gram"].Length == 0 || isi["apgar_1"].Length == 0 || isi["apgar_5"].Length == 0))
+                return "Berat badan lahir, APGAR 1 menit, dan APGAR 5 menit wajib diisi untuk luaran Hidup.";
+            foreach (var kolom in new[] { "lama_kala2_menit", "jumlah_perdarahan_ml", "bb_lahir_gram" })
+                if (isi[kolom].Any(c => !char.IsAsciiDigit(c)))
+                    return "Lama kala II, jumlah perdarahan, dan berat badan lahir hanya boleh berisi angka.";
+            foreach (var kolom in new[] { "apgar_1", "apgar_5" })
+                if (isi[kolom].Length > 0 && (isi[kolom].Any(c => !char.IsAsciiDigit(c)) ||
+                    !int.TryParse(isi[kolom], out var skor) || skor > 10))
+                    return "Nilai APGAR harus antara 0 dan 10.";
+            return null;
+        },
+    };
+
     public static IReadOnlyList<FormKlinis> Semua =>
         [PenilaianPasienTerminal, UjiFungsiKfr, PenatalaksanaanTerapiOkupasi, PenilaianTerapiWicara,
-            PenilaianPsikologi, PenilaianPsikologiKlinis, PenilaianPreInduksi, PenilaianPreOperasi, ChecklistPreOperasi];
+            PenilaianPsikologi, PenilaianPsikologiKlinis, PenilaianPreInduksi, PenilaianPreOperasi, ChecklistPreOperasi,
+            CatatanMpp, EvaluasiAwalMpp, PengkajianPaskaOperasi, EdukasiPasienKeluargaRalan, PenilaianUlangNyeri,
+            HasilPersalinanTolac];
 }

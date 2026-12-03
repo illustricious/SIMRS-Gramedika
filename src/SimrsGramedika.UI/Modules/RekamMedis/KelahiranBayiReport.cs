@@ -71,4 +71,46 @@ internal static class KelahiranBayiReport
             });
         }));
     }
+
+    public static string GenerateDaftarPdf(IReadOnlyList<BarisKelahiran> rows, KopInstansi kop, DateOnly dari, DateOnly sampai)
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"SimrsGramedika_Daftar_Kelahiran_{Guid.NewGuid():N}.pdf");
+        QuestPDF.Settings.License = LicenseType.Community;
+        var id = CultureInfo.GetCultureInfo("id-ID");
+        Document.Create(container => container.Page(page =>
+        {
+            page.Size(PageSizes.A4.Landscape());
+            page.Margin(28);
+            page.DefaultTextStyle(x => x.FontSize(8));
+            page.Header().Element(c => RegistrasiReport.Kop(c, kop));
+            page.Content().PaddingTop(12).Column(col =>
+            {
+                col.Item().AlignCenter().Text("DAFTAR KELAHIRAN BAYI").FontSize(12).Bold();
+                col.Item().AlignCenter().Text($"Periode {dari.ToString("d MMMM yyyy", id)} s.d. {sampai.ToString("d MMMM yyyy", id)} | {rows.Count} data");
+                col.Item().PaddingTop(10).Table(table =>
+                {
+                    table.ColumnsDefinition(c =>
+                    {
+                        c.ConstantColumn(22); c.ConstantColumn(58); c.ConstantColumn(58); c.RelativeColumn(1.4f);
+                        c.ConstantColumn(70); c.RelativeColumn(1.2f); c.ConstantColumn(38); c.ConstantColumn(45);
+                        c.ConstantColumn(45); c.RelativeColumn(1.2f); c.ConstantColumn(75);
+                    });
+                    table.Header(header =>
+                    {
+                        foreach (var label in new[] { "No", "Tgl Lahir", "Jam", "No. RM", "Nama Bayi", "Nama Ibu", "JK", "BB", "PB", "No. SKL", "Penolong" })
+                            header.Cell().Background(QuestPDF.Helpers.Colors.Grey.Lighten3).Padding(3).Text(label).Bold();
+                    });
+                    for (var i = 0; i < rows.Count; i++)
+                    {
+                        var r = rows[i];
+                        var values = new[] { (i + 1).ToString(), r.TanggalLahir?.ToString("dd/MM/yyyy") ?? "", r.JamLahir,
+                            r.NoRekamMedis, r.Nama, r.NamaIbu, r.JenisKelamin, r.BeratBadan, r.PanjangBadan, r.NoSkl, r.Penolong };
+                        foreach (var value in values) table.Cell().BorderBottom(0.5f).BorderColor(QuestPDF.Helpers.Colors.Grey.Lighten2).Padding(3).Text(value);
+                    }
+                });
+            });
+            page.Footer().AlignRight().Text(text => text.Span("SIMRS Gramedika | Daftar dibatasi maksimal 500 data"));
+        })).GeneratePdf(path);
+        return path;
+    }
 }

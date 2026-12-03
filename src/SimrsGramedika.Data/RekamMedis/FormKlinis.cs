@@ -42,7 +42,7 @@ public sealed record FormKlinis(string Tile, string Judul, string Tabel, string 
     /// Data kunjungan yang ikut dibaca <see cref="Hitung"/> dan <see cref="Usul"/> tetapi tidak disimpan: jenis kelamin
     /// ("L"/"P"), umur saat daftar dan satuannya ("Th", "Bl", "Hr").
     /// </summary>
-    public const string KunciJk = "@jk", KunciUmur = "@umur", KunciSatuanUmur = "@sttsumur";
+    public const string KunciJk = "@jk", KunciUmur = "@umur", KunciSatuanUmur = "@sttsumur", KunciBahasa = "@bahasa";
 
     /// <summary>Mengisi kolom otomatis (skor) dari isian lain.</summary>
     public Action<IDictionary<string, string>>? Hitung { get; init; }

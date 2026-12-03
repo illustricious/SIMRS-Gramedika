@@ -124,7 +124,15 @@ Catatan tambahan:
 
 - **Skrining Merokok Usia Sekolah:** form input klik kanan memuat pemilih `master_sekolah` dan menyimpan kode sekolah ke `skrining_perilaku_merokok_sekolah_remaja`. Fixture sintetis mencakup lookup, simpan, ubah dan hapus; klik manual belum dijalankan.
 - **Mental Emosional:** form input memakai data dan tabel `skrining_instrumen_acrs`, sama seperti layar Java; izin menu tetap `skrining_instrumen_mental_emosional`. Fixture sintetis umum lulus; klik manual belum dijalankan.
-- MPP Form B belum ditambahkan karena punya kolom tanggal tambahan.
+- MPP Form B tersedia sejak 2 Desember; rincian dan batas ada di [sesi 61](../handover/61-SESSION-2026-12-02.md).
+
+## Catatan Pengkajian Paska Operasi (2 Desember 2026)
+
+Sembilan isian tersedia melalui mesin formulir dengan pemilik dokter dan hak `catatan_pengkajian_paska_operasi`. Fixture sintetis lulus; PDF generik belum dibandingkan dengan cetakan Java dan uji manual belum dilakukan. Lihat [sesi 63](../handover/63-SESSION-2026-12-02.md).
+
+## Master Sekolah (2 Desember 2026)
+
+Master Sekolah dapat dibuka dari skrining merokok usia sekolah. Pencarian, tambah, ubah, hapus sekolah yang tidak dipakai, saran kode dan pemilihan tersedia di kode. Untuk mencegah hilangnya catatan karena foreign key `ON DELETE CASCADE`, penghapusan sekolah yang dipakai ditolak; ini berbeda dari Java. Fixture sintetis lulus; uji klik manual belum dilakukan. Rincian di [sesi 60](../handover/60-SESSION-2026-12-02.md).
 
 ## Peringatan dini / EWS (28 November 2026)
 
@@ -260,3 +268,23 @@ RMPenilaianPreOperasi.java dipadankan dengan tujuh isian pada penilaian_pre_oper
 `RMChecklistPreOperasi.java` dipadankan dengan tabel `checklist_pre_operasi`, berkunci nomor rawat dan waktu. SN/CN, tindakan, dokter bedah dan dokter anestesi wajib; kedua petugas dipilih dari daftar. Hak `checklist_pre_operasi`, pemeriksaan waktu registrasi, kunci tanggal dan batas 48 jam berlaku. Admin Utama atau salah satu dari dua petugas tersimpan dapat mengubah dan menghapus catatan. Data lama diperiksa sebelum diubah untuk mencegah penimpaan perubahan pengguna lain.
 
 Formulir tersedia dari klik kanan Registrasi → RM Operasi, area kerja Rawat Jalan, pemilih formulir Rawat Inap dan daftar Menu M. Cetak memakai formulir PDF bersama dengan identitas dan QR kedua petugas, bukan templat Jasper; nilai pilihan dokter dan petugas kedua ditampilkan sebagai kode. Berbeda dari Java, kedua petugas wajib dipilih sebelum simpan; ini menghindari referensi petugas kosong. Klik manual, hasil cetak Jasper, database RS dan pemakaian bersamaan dengan Java belum diuji.
+
+## Edukasi Pasien & Keluarga Rawat Jalan (3 Desember 2026)
+
+Tile `btnEdukasiPasienKeluargaRJ` memakai formulir satu catatan per kunjungan pada `edukasi_pasien_keluarga_rj`. Definisi mencakup kolom klinis, pilihan enum mengikuti DDL dan handler Java, kolom wajib mengikuti batas `NOT NULL`, serta bahasa sehari-hari dapat dipilih dari `bahasa_pasien`. Petugas menjadi pemilik; penyimpanan mengikuti pemeriksaan waktu registrasi, tanggal mundur, dan batas ubah/hapus 48 jam dari Java.
+
+Form memakai layar dan PDF generik `FormKlinis`, bukan daftar multi-kunjungan serta cetak Jasper Java. Java mengisi bahasa sehari-hari dari data demografi pasien dan menampilkan informasinya baca-saja; di form generik bahasa dipilih dari master karena mesin formulir belum menyediakan nilai awal baca-saja dari data pasien. Fixture formklinis telah ditambah tabel formulir dan master bahasa; tes belum dijalankan pada sesi ini. Uji klik manual, cetak, database RS dan penggunaan bersama klien Java belum dilakukan.
+
+## Pengkajian Ulang Nyeri (3 Desember 2026)
+
+Tile `btnPenilaianUlangNyeri` menyimpan catatan berulang berdasarkan kunjungan dan waktu ke `penilaian_ulang_nyeri`. Sebelas isian wajib, enum termasuk nilai ejaan lama `Tertiban` dan `Medengar Musik`, serta batas teks mengikuti DDL dan pilihan Java. Petugas menjadi pemilik; Java tidak membatasi tanggal mundur, waktu registrasi, atau umur ubah/hapus, sehingga aturan formulir disetel sama.
+
+Form memakai mesin `FormKlinis`, bukan daftar multi-kunjungan dan Jasper `rptFormulirPenilaianUlangNyeri`. Data dan tabel fixture sudah terdaftar; tes belum dijalankan pada sesi ini. Klik manual, cetak Jasper, salinan database rumah sakit dan penggunaan bersama Java belum diuji.
+
+## Resume Hasil Persalinan TOLAC — 3 Desember 2026
+
+Tile Menu M membuka daftar resume dan formulir untuk kunjungan terpilih. Rawat Jalan membuka formulir di area kerja, sedangkan menu klik kanan pasien di Registrasi dan Rawat Inap menempatkannya di Observasi & Pemantauan.
+
+Formulir mengikuti `RMHasilPersalinanTOLAC.java` dengan satu resume per kunjungan, hak dokter pemilik atau Admin Utama, batas ubah/hapus 48 jam, pemeriksaan waktu registrasi dan pengaturan tanggal mundur. Simpan dan ubah mewajibkan indikasi bila TOLAC gagal serta berat lahir dan dua nilai APGAR bila luaran Hidup. Isian angka diperiksa sebelum penyimpanan, dengan APGAR 0–10 sesuai Java.
+
+Gramedika memakai cetak PDF satu resume dari formulir per kunjungan. Khanza juga punya laporan daftar dan templat Jasper khusus.

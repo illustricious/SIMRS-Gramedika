@@ -83,6 +83,12 @@ public static class FormKlinisReport
                         table.Cell().BorderBottom(0.4f).BorderColor(Colors.Grey.Lighten2).PaddingVertical(2).PaddingRight(6).Text(isian.Label);
                         table.Cell().BorderBottom(0.4f).BorderColor(Colors.Grey.Lighten2).PaddingVertical(2).Text(nilai.Length == 0 ? "-" : nilai);
                     }
+                    if (form.Tabel == "mpp_evaluasi")
+                    {
+                        table.Cell().BorderBottom(0.4f).BorderColor(Colors.Grey.Lighten2).PaddingVertical(2).PaddingRight(6).Text("Kode Masalah MPP");
+                        var masalah = string.Join(", ", catatan.MasalahMpp);
+                        table.Cell().BorderBottom(0.4f).BorderColor(Colors.Grey.Lighten2).PaddingVertical(2).Text(masalah.Length == 0 ? "-" : masalah);
+                    }
                 });
 
                 if (form.Keterangan?.Invoke(catatan.Isi) is { Length: > 0 } keterangan)

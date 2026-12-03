@@ -6,6 +6,16 @@ namespace SimrsGramedika.Data.Master;
 /// </summary>
 public static class MenuMSpecs
 {
+    /// <summary>Master pilihan masalah yang dipakai Evaluasi Awal Manajer Pelayanan Pasien.</summary>
+    public static readonly MasterSpec MasalahMpp = new("Master Masalah MPP", "master_masalah_mpp",
+        [Key("kode_masalah", "Kode Masalah", 3), new("nama_masalah", "Nama Masalah", MaxLen: 100)],
+        "SELECT kode_masalah,nama_masalah FROM master_masalah_mpp WHERE CONCAT_WS(' ',kode_masalah,nama_masalah) LIKE @p0 ORDER BY kode_masalah",
+        [("kode_masalah", "Kode Masalah"), ("nama_masalah", "Nama Masalah")])
+    {
+        CanDelete = false,
+        Hint = "Kode dibatasi 3 karakter dan nama 100 karakter, mengikuti Khanza. Penghapusan dinonaktifkan karena dump skema mengaitkan rincian MPP ke master keperawatan.",
+    };
+
     private static MasterField Key(string column, string label, int length) =>
         new(column, label, MaxLen: length, Key: true, Required: true);
 

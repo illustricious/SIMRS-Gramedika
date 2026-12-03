@@ -584,6 +584,18 @@ public partial class MainWindow : Window
         {
             var daftar = new Modules.Shared.ReportView(reportM);
             if (FormKlinisUntuk(key) is { } formulir) PasangFormulir(daftar, formulir);
+            if (key == "btnSkriningMPPFormA")
+                daftar.TambahAksi("Kelola Master Masalah MPP", async _ =>
+                {
+                    var master = new Modules.Shared.MasterView(SimrsGramedika.Data.Master.MenuMSpecs.MasalahMpp);
+                    master.BackRequested += async (_, _) =>
+                    {
+                        this.FindControl<ContentControl>("PageHost")!.Content = daftar;
+                        ShowPage(Page.Feature);
+                        await daftar.ReloadAsync();
+                    };
+                    await OpenFeatureAsync(master, master.ReloadAsync);
+                });
             await OpenPageAsync(daftar);
             return;
         }

@@ -9,6 +9,8 @@ namespace SimrsGramedika.Data.RekamMedis;
 public sealed record KunjunganKlinis(string NoRawat, string NoRekamMedis, string Pasien, string JenisKelamin,
     DateTime? TanggalLahir, string Umur, DateTime Registrasi)
 {
+    public string BahasaPasien { get; init; } = "";
+
     /// <summary>Menambahkan jenis kelamin dan umur untuk rumus formulir.</summary>
     public void IsiKonteks(IDictionary<string, string> isi)
     {
@@ -16,6 +18,7 @@ public sealed record KunjunganKlinis(string NoRawat, string NoRekamMedis, string
         isi[FormKlinis.KunciJk] = JenisKelamin == "Perempuan" ? "P" : "L";
         isi[FormKlinis.KunciUmur] = umur[0];
         isi[FormKlinis.KunciSatuanUmur] = umur.Length > 1 ? umur[1] : "";
+        isi[FormKlinis.KunciBahasa] = BahasaPasien;
     }
 }
 
@@ -23,8 +26,10 @@ public sealed record KunjunganKlinis(string NoRawat, string NoRekamMedis, string
 public sealed record CatatanKlinis(DateTime Waktu, string Pemilik, string NamaPemilik,
     IReadOnlyDictionary<string, string> Isi)
 {
+    public IReadOnlyList<string> MasalahMpp { get; init; } = [];
     internal bool SamaDengan(CatatanKlinis lain) => Waktu == lain.Waktu && Pemilik == lain.Pemilik &&
-        Isi.Count == lain.Isi.Count && Isi.All(x => lain.Isi.TryGetValue(x.Key, out var v) && v == x.Value);
+        Isi.Count == lain.Isi.Count && Isi.All(x => lain.Isi.TryGetValue(x.Key, out var v) && v == x.Value) &&
+        MasalahMpp.SequenceEqual(lain.MasalahMpp);
 }
 
 public sealed record CetakKlinis(KunjunganKlinis Kunjungan, CatatanKlinis Catatan, string IdPemilik,
@@ -76,16 +81,26 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
         return (await db.QueryAsync(sql)).Select(r => (r.S("kode"), r.S("nama"))).ToList();
     }
 
+    public async Task<List<(string Kode, string Nama)>> MasalahMppAsync()
+    {
+        PastikanIzin();
+        if (form.Tabel != "mpp_evaluasi") return [];
+        await using var db = await Db.OpenAsync(settings);
+        return (await db.QueryAsync("SELECT kode_masalah AS kode,nama_masalah AS nama FROM master_masalah_mpp ORDER BY kode_masalah"))
+            .Select(r => (r.S("kode"), r.S("nama"))).ToList();
+    }
+
     /// <summary>Akun ini tidak boleh memilih tanggal dan jam catatan.</summary>
     public bool TanggalTerkunci => form.IkutKunciTanggal && KunciTanggal.Aktif(settings, user.IsAdminUtama);
 
-    public Task SimpanAsync(DateTime waktu, string pemilik, IReadOnlyDictionary<string, string> isi) =>
-        TulisAsync(null, waktu, pemilik, isi);
+    public Task SimpanAsync(DateTime waktu, string pemilik, IReadOnlyDictionary<string, string> isi,
+        IReadOnlyCollection<string>? masalahMpp = null) => TulisAsync(null, waktu, pemilik, isi, masalahMpp);
 
-    public Task UbahAsync(CatatanKlinis lama, DateTime waktu, string pemilik, IReadOnlyDictionary<string, string> isi) =>
-        TulisAsync(lama, waktu, pemilik, isi);
+    public Task UbahAsync(CatatanKlinis lama, DateTime waktu, string pemilik, IReadOnlyDictionary<string, string> isi,
+        IReadOnlyCollection<string>? masalahMpp = null) => TulisAsync(lama, waktu, pemilik, isi, masalahMpp);
 
-    private async Task TulisAsync(CatatanKlinis? lama, DateTime waktu, string pemilik, IReadOnlyDictionary<string, string> isi)
+    private async Task TulisAsync(CatatanKlinis? lama, DateTime waktu, string pemilik, IReadOnlyDictionary<string, string> isi,
+        IReadOnlyCollection<string>? masalahMpp)
     {
         PastikanIzin();
         waktu = waktu.AddTicks(-(waktu.Ticks % TimeSpan.TicksPerSecond));
@@ -144,7 +159,24 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
                 : form.TanggalSaja ? "Sudah ada catatan pada tanggal tersebut. Ganti tanggalnya."
                 : "Sudah ada catatan pada waktu tersebut. Ganti jamnya.", ex);
         }
+        if (form.Tabel == "mpp_evaluasi") await SimpanMasalahMppAsync(db, lama?.Waktu ?? waktu, waktu, masalahMpp ?? []);
         await db.CommitAsync();
+    }
+
+    private async Task SimpanMasalahMppAsync(Db db, DateTime waktuLama, DateTime waktuBaru, IReadOnlyCollection<string> kode)
+    {
+        await db.ExecAsync("DELETE FROM mpp_evaluasi_masalah WHERE no_rawat=@p0 AND tanggal=@p1", noRawat, waktuLama);
+        foreach (var item in kode.Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            try
+            {
+                await db.ExecAsync("INSERT INTO mpp_evaluasi_masalah (no_rawat,tanggal,kode_masalah) VALUES (@p0,@p1,@p2)", noRawat, waktuBaru, item);
+            }
+            catch (MySqlException ex) when (ex.Number == 1452)
+            {
+                throw new InvalidOperationException("Skema mpp_evaluasi_masalah tidak cocok dengan Master Masalah MPP. Penyimpanan dibatalkan; periksa foreign key kode_masalah sebelum melanjutkan.", ex);
+            }
+        }
     }
 
     public async Task HapusAsync(CatatanKlinis lama)
@@ -154,6 +186,8 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
         await db.BeginAsync();
         await KunciAsync(db, lama);
         var (syarat, kunci) = Kunci(lama, 0);
+        if (form.Tabel == "mpp_evaluasi")
+            await db.ExecAsync("DELETE FROM mpp_evaluasi_masalah WHERE no_rawat=@p0 AND tanggal=@p1", noRawat, lama.Waktu);
         await db.ExecAsync($"DELETE FROM {form.Tabel} WHERE {syarat}", kunci);
         await db.CommitAsync();
     }
@@ -218,7 +252,10 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
         get
         {
             var (tabel, kode, nama) = TabelPemilik;
-            return $"SELECT s.*,m.{nama} AS nama_pemilik FROM {form.Tabel} s LEFT JOIN {tabel} m ON m.{kode}=s.{form.KolomPemilik}";
+            var masalah = form.Tabel == "mpp_evaluasi"
+                ? ",(SELECT GROUP_CONCAT(x.kode_masalah ORDER BY x.kode_masalah SEPARATOR ',') FROM mpp_evaluasi_masalah x WHERE x.no_rawat=s.no_rawat AND x.tanggal=s.tanggal) AS __masalah_mpp"
+                : "";
+            return $"SELECT s.*,m.{nama} AS nama_pemilik{masalah} FROM {form.Tabel} s LEFT JOIN {tabel} m ON m.{kode}=s.{form.KolomPemilik}";
         }
     }
 
@@ -245,18 +282,26 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
         return new(waktu, row.S(form.KolomPemilik), row.S("nama_pemilik"),
             form.Isian.ToDictionary(i => i.Kolom, i => i.Tanggal
                 ? row.Dt(i.Kolom)?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? ""
-                : Convert.ToString(row[i.Kolom], CultureInfo.InvariantCulture) ?? ""));
+                : Convert.ToString(row[i.Kolom], CultureInfo.InvariantCulture) ?? ""))
+        {
+            MasalahMpp = form.Tabel == "mpp_evaluasi" && row.S("__masalah_mpp").Length > 0
+                ? row.S("__masalah_mpp").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                : [],
+        };
     }
 
     private async Task<KunjunganKlinis> KunjunganAsync(Db db)
     {
         var r = await db.FirstAsync("""
-            SELECT r.no_rkm_medis,p.nm_pasien,p.jk,p.tgl_lahir,r.umurdaftar,r.sttsumur,r.tgl_registrasi,r.jam_reg
-            FROM reg_periksa r JOIN pasien p ON p.no_rkm_medis=r.no_rkm_medis WHERE r.no_rawat=@p0
+            SELECT r.no_rkm_medis,p.nm_pasien,p.jk,p.tgl_lahir,r.umurdaftar,r.sttsumur,r.tgl_registrasi,r.jam_reg,
+                   COALESCE(b.nama_bahasa,'') bahasa_pasien
+            FROM reg_periksa r JOIN pasien p ON p.no_rkm_medis=r.no_rkm_medis
+            LEFT JOIN bahasa_pasien b ON b.id=p.bahasa_pasien WHERE r.no_rawat=@p0
             """, noRawat) ?? throw new InvalidOperationException("Kunjungan tidak ditemukan.");
         var registrasi = (r.Dt("tgl_registrasi") ?? DateTime.MinValue).Date + (r["jam_reg"] is TimeSpan jam ? jam : TimeSpan.Zero);
         return new(noRawat, r.S("no_rkm_medis"), r.S("nm_pasien"), r.S("jk") == "P" ? "Perempuan" : "Laki-Laki",
-            r.Dt("tgl_lahir"), $"{r.S("umurdaftar")} {r.S("sttsumur")}".Trim(), registrasi);
+            r.Dt("tgl_lahir"), $"{r.S("umurdaftar")} {r.S("sttsumur")}".Trim(), registrasi)
+            { BahasaPasien = r.S("bahasa_pasien") };
     }
 
     private async Task<string> NamaPemilikAsync(Db db, string kode)

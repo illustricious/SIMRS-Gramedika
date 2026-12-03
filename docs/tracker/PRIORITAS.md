@@ -1,6 +1,6 @@
 # Prioritas pekerjaan dan progress
 
-Diperbarui 30 November 2026. Cakupan layar tersedia di [ringkasan otomatis](RINGKASAN.md), dan celah fungsi ada di [audit peta fungsi](AUDIT_PETA_FUNGSI.md). Lihat [log sesi 45](../handover/45-SESSION-2026-11-30.md) untuk posisi terakhir.
+Diperbarui 3 Desember 2026. Cakupan layar tersedia di [ringkasan otomatis](RINGKASAN.md), dan celah fungsi ada di [audit peta fungsi](AUDIT_PETA_FUNGSI.md). Lihat [sesi 65](../handover/65-SESSION-2026-12-03.md) untuk posisi terakhir.
 
 Laboratorium dan Radiologi memakai palet serta header Registrasi. Panel filter dan tombol aksi juga dirapikan pada layar layanan yang disentuh, termasuk IGD, Farmasi, Rawat Jalan dan Rawat Inap. Uji visual interaktif setelah login masih terbuka.
 
@@ -24,3 +24,8 @@ Cetak daftar dan nota Piutang Obat sudah tersedia sebagai PDF. Pembatalan nota t
 Untuk setiap batch: cocokkan handler dan aturan Java, dokumentasikan hak akses dan efek database, implementasikan dan uji alur termasuk kesalahan serta operasi bersamaan yang relevan, lalu perbarui bukti `status.json` dan jalankan `node tools/tracker.mjs`. Status “selesai” mensyaratkan bukti alur, bukan sekadar layar terbuka.
 
 Registrasi membuka Billing Parsial dengan pemeriksaan kelayakan dan penawaran pembayaran tunggakan. Uji operasional alur tersebut masih terbuka. [Audit billing parsial](AUDIT_BILLING_PARSIAL.md#pintasan-dari-registrasi-1-desember-2026)
+
+Perkembangan 3 Desember: Edukasi Pasien & Keluarga Rawat Jalan ditambahkan sebagai formulir per kunjungan. Uji fixture belum dijalankan pada sesi ini; rincian perbedaan dari Java dan batas yang belum diperiksa ada di [audit rekam medis](AUDIT_REKAM_MEDIS.md#edukasi-pasien--keluarga-rawat-jalan-3-desember-2026).
+
+
+Perkembangan 3 Desember: Pengkajian Ulang Nyeri kini bisa diisi berkali-kali per kunjungan. Tes belum dijalankan; batas implementasi tercatat pada [audit rekam medis](AUDIT_REKAM_MEDIS.md#pengkajian-ulang-nyeri-3-desember-2026).

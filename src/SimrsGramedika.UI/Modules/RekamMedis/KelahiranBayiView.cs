@@ -47,7 +47,7 @@ public sealed class KelahiranBayiView : PageView
     private readonly ComboBox[,] _apgar = new ComboBox[3, 5];
     private readonly TextBlock[] _totalApgar = [new(), new(), new()];
 
-    private readonly Button _pilihBayi, _simpan, _hapus, _cetak;
+    private readonly Button _pilihBayi, _simpan, _hapus, _cetak, _cetakDaftar;
     private readonly List<Control> _identitas;
     private KelahiranBayi? _dilihat;
     private string _noRmDipilih = "";
@@ -65,6 +65,7 @@ public sealed class KelahiranBayiView : PageView
         _hapus = Ui.Btn("Hapus", async (_, _) => await HapusAsync());
         _hapus.Name = "HapusButton";
         _cetak = Ui.Btn("Cetak Surat Keterangan Lahir", async (_, _) => await CetakAsync());
+        _cetakDaftar = Ui.Btn("Cetak Daftar", async (_, _) => await CetakDaftarAsync());
         var pilihIbu = Ui.Btn("Pilih Ibu…", async (_, _) => await PilihIbuAsync());
         var pilihPenolong = Ui.Btn("Pilih Penolong…", async (_, _) => await PilihPenolongAsync());
 
@@ -131,7 +132,8 @@ public sealed class KelahiranBayiView : PageView
 
         var kiri = new Grid { RowDefinitions = new RowDefinitions("Auto,*"), RowSpacing = 6 };
         var saringan = Ui.Bar(_cari, Ui.L("Lahir"), _dari, Ui.L("s.d."), _sampai,
-            Ui.Btn("Tampilkan", async (_, _) => await ReloadAsync()));
+            Ui.Btn("Tampilkan", async (_, _) => await ReloadAsync()), _cetakDaftar,
+            Ui.Btn("Grafik", async (_, _) => await GrafikAsync()));
         _cari.MinWidth = 300;
         _cari.KeyDown += async (_, e) => { if (e.Key == Avalonia.Input.Key.Enter) await ReloadAsync(); };
         Grid.SetRow(_daftar, 1);
@@ -351,6 +353,27 @@ public sealed class KelahiranBayiView : PageView
         Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
         Ui.Ok(StatusText, "Surat Keterangan Lahir dibuka dari data yang tersimpan.");
     });
+
+    private Task CetakDaftarAsync() => JalankanAsync(async () =>
+    {
+        var dari = DateOnly.FromDateTime(_dari.SelectedDate ?? DateTime.Today.AddDays(-30));
+        var sampai = DateOnly.FromDateTime(_sampai.SelectedDate ?? DateTime.Today);
+        if (dari > sampai) throw new ArgumentException("Tanggal awal tidak boleh melewati tanggal akhir.");
+        var rows = await Layanan().DaftarAsync(_cari.Text ?? "", dari, sampai);
+        if (rows.Count == 0) throw new InvalidOperationException("Tidak ada data kelahiran untuk dicetak pada filter ini.");
+        var path = KelahiranBayiReport.GenerateDaftarPdf(rows, await KopInstansi.MuatAsync(DatabaseSettings.Load()), dari, sampai);
+        Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
+        Ui.Ok(StatusText, $"Daftar {rows.Count} kelahiran dibuka sebagai PDF.");
+    });
+
+    private async Task GrafikAsync()
+    {
+        if (TopLevel.GetTopLevel(this) is not Window owner) return;
+        var dari = DateOnly.FromDateTime(_dari.SelectedDate ?? DateTime.Today.AddDays(-30));
+        var sampai = DateOnly.FromDateTime(_sampai.SelectedDate ?? DateTime.Today);
+        if (dari > sampai) { Ui.Err(StatusText, "Tanggal awal grafik tidak boleh melewati tanggal akhir."); return; }
+        await new KelahiranGrafikWindow(Layanan(), dari, sampai).ShowDialog(owner);
+    }
 
     private async Task PilihBayiAsync()
     {

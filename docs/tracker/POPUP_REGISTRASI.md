@@ -152,7 +152,7 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | Catatan & Monitoring → Observasi → Monitoring Selama TOLAC | kurang | 19710 |
 | Catatan & Monitoring → Observasi → Observasi Bayi | kurang | 19711 |
 | Catatan & Monitoring → Observasi → Observasi Hemodialisa | kurang | 19712 |
-| Catatan & Monitoring → Resume Hasil Persalinan TOLAC | kurang | 19714 |
+| Catatan & Monitoring → Resume Hasil Persalinan TOLAC | sebagian | 19714 |
 | Catatan & Monitoring → Catatan Cairan Hemodialisa | kurang | 19715 |
 | Catatan & Monitoring → Check List Pemberian Fibrinolistik | kurang | 19716 |
 | Catatan & Monitoring → Laporan Reaksi Tranfusi | kurang | 19717 |

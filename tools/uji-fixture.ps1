@@ -5,7 +5,7 @@
 #
 # MariaDB portabel (folder berisi bin\mariadbd.exe). Tanpa -MariaDb, skrip mengekstrak
 # dist\mariadb-test-11.4.8.zip ke folder TEMP. Server hanya mendengar di 127.0.0.1, memakai
-# data baru setiap kali, dan dimatikan serta dihapus setelah selesai.
+# data baru di dist setiap kali, dan dimatikan serta dihapus setelah selesai.
 param(
     [string]$MariaDb = '',
     [int]$Port = 33177
@@ -30,7 +30,7 @@ if (-not (Test-Path "$bin\mariadbd.exe")) { throw "bin\mariadbd.exe tidak ada di
 try { $cek = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, $Port); $cek.Start(); $cek.Stop() }
 catch { throw "Port $Port sedang dipakai. Matikan prosesnya atau pilih -Port lain." }
 
-$kerja = Join-Path $env:TEMP ('simrs-fixture-' + [guid]::NewGuid().ToString('N'))
+$kerja = Join-Path (Join-Path $repo 'dist') ('fixture-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force "$kerja\config" | Out-Null
 
 $schema = Get-Content docs\audit\schema_sik.sql -Raw -Encoding UTF8
@@ -61,9 +61,10 @@ $sql += New-SqlFixture simrs_resep_fixture ('pasien dokter poliklinik penjab reg
 $sql += New-SqlFixture simrs_penunjang_fixture ('pasien reg_periksa kamar_inap kamar billing periksa_lab detail_periksa_lab detail_periksa_labpa detail_periksa_labpa_gambar saran_kesan_lab periksa_radiologi hasil_radiologi gambar_radiologi beri_bhp_radiologi permintaan_lab permintaan_pemeriksaan_lab permintaan_detail_permintaan_lab permintaan_labpa permintaan_pemeriksaan_labpa permintaan_radiologi permintaan_pemeriksaan_radiologi antrilabpk2 antrilabpa2 antriradiologi2 set_akun_ralan set_akun_ranap rekening jurnal detailjurnal' -split ' ') -TanpaRelasi
 $sql += New-SqlFixture simrs_resep_pulang_fixture ('pasien dokter bangsal kamar reg_periksa kamar_inap databarang data_batch gudangbarang permintaan_resep_pulang detail_permintaan_resep_pulang resep_pulang riwayat_barang_medis billing set_harga_obat_ranap' -split ' ') -TanpaRelasi
 $sql += ((Get-Content docs\migrations\20261125_serah_resep_pulang.sql -Raw -Encoding UTF8) -replace $relasi, '') + "`n"
-$sql += New-SqlFixture simrs_formklinis_fixture ('konseling_farmasi catatan_keperawatan_ranap pasien reg_periksa petugas dokter pegawai sidikjari setting master_sekolah skrining_perilaku_merokok_sekolah_remaja catatan_keperawatan_ralan catatan_observasi_igd skrining_gizi penilaian_lanjutan_resiko_jatuh_dewasa penilaian_medis_ralan penilaian_medis_igd penilaian_medis_ralan_gawat_darurat_psikiatri penilaian_medis_ralan_anak penilaian_medis_ralan_bedah penilaian_medis_ralan_bedah_mulut penilaian_medis_ralan_geriatri penilaian_medis_ralan_jantung penilaian_medis_ralan_kandungan penilaian_medis_ralan_kulitdankelamin penilaian_medis_ralan_mata penilaian_medis_ralan_neurologi penilaian_medis_ralan_orthopedi penilaian_medis_ralan_paru penilaian_medis_ralan_penyakit_dalam penilaian_medis_ralan_psikiatrik penilaian_medis_ralan_tht penilaian_medis_ralan_urologi penilaian_medis_ranap penilaian_medis_ranap_jantung penilaian_medis_ranap_kandungan penilaian_medis_ranap_psikiatrik checklist_kriteria_masuk_hcu checklist_kriteria_keluar_hcu checklist_kriteria_masuk_icu checklist_kriteria_keluar_icu checklist_kriteria_masuk_nicu checklist_kriteria_keluar_nicu checklist_kriteria_masuk_picu checklist_kriteria_keluar_picu checklist_kriteria_masuk_isolasi checklist_kriteria_keluar_isolasi catatan_observasi_ranap catatan_observasi_ranap_kebidanan catatan_observasi_ranap_postpartum catatan_observasi_bayi catatan_observasi_chbp catatan_observasi_induksi_persalinan catatan_observasi_ruang_ok catatan_observasi_restrain_nonfarma catatan_observasi_ventilator catatan_observasi_hemodialisa catatan_cairan_hemodialisa catatan_keseimbangan_cairan catatan_cek_gds follow_up_dbd pemantauan_pews_dewasa pemantauan_pews_anak pemantauan_ews_neonatus pemantauan_meows_obstetri monitoring_reaksi_tranfusi monitoring_tolac intervensi_nyeri_farmakologi intervensi_nyeri_nonfarmakologi monitoring_asuhan_gizi skrining_gizi_kehamilan penilaian_lanjutan_resiko_jatuh_anak penilaian_lanjutan_resiko_jatuh_geriatri penilaian_lanjutan_resiko_jatuh_lansia penilaian_lanjutan_resiko_jatuh_psikiatri penilaian_lanjutan_skrining_fungsional penilaian_risiko_dekubitus penilaian_risiko_jatuh_neonatus skrining_adiksi_nikotin skrining_anemia skrining_curb65 skrining_diabetes_melitus skrining_frailty_syndrome skrining_hipertensi skrining_indra_pendengaran skrining_instrumen_acrs skrining_instrumen_amt skrining_instrumen_esat skrining_instrumen_sdq skrining_kanker_kolorektal skrining_kekerasan_pada_perempuan skrining_kesehatan_gigi_mulut_balita skrining_kesehatan_gigi_mulut_dewasa skrining_kesehatan_gigi_mulut_lansia skrining_kesehatan_gigi_mulut_remaja skrining_kesehatan_penglihatan mpp_skrining skrining_nutrisi_anak skrining_nutrisi_dewasa skrining_nutrisi_lansia skrining_obesitas skrining_puma skrining_pneumonia_severity_index skrining_risiko_kanker_paru skrining_risiko_kanker_payudara skrining_risiko_kanker_serviks skrining_instrumen_srq skrining_tbc skrining_tolac skrining_thalassemia penilaian_pasien_terminal uji_fungsi_kfr penatalaksanaan_terapi_okupasi penilaian_terapi_wicara penilaian_psikologi penilaian_psikologi_klinis penilaian_pre_induksi penilaian_pre_operasi checklist_pre_operasi' -split ' ') -TanpaRelasi
+$sql += New-SqlFixture simrs_formklinis_fixture ('konseling_farmasi catatan_keperawatan_ranap pasien reg_periksa petugas dokter pegawai sidikjari setting master_sekolah bahasa_pasien edukasi_pasien_keluarga_rj penilaian_ulang_nyeri hasil_persalinan_tolac mpp_evaluasi mpp_evaluasi_masalah catatan_pengkajian_paska_operasi mpp_evaluasi_catatan skrining_perilaku_merokok_sekolah_remaja catatan_keperawatan_ralan catatan_observasi_igd skrining_gizi penilaian_lanjutan_resiko_jatuh_dewasa penilaian_medis_ralan penilaian_medis_igd penilaian_medis_ralan_gawat_darurat_psikiatri penilaian_medis_ralan_anak penilaian_medis_ralan_bedah penilaian_medis_ralan_bedah_mulut penilaian_medis_ralan_geriatri penilaian_medis_ralan_jantung penilaian_medis_ralan_kandungan penilaian_medis_ralan_kulitdankelamin penilaian_medis_ralan_mata penilaian_medis_ralan_neurologi penilaian_medis_ralan_orthopedi penilaian_medis_ralan_paru penilaian_medis_ralan_penyakit_dalam penilaian_medis_ralan_psikiatrik penilaian_medis_ralan_tht penilaian_medis_ralan_urologi penilaian_medis_ranap penilaian_medis_ranap_jantung penilaian_medis_ranap_kandungan penilaian_medis_ranap_psikiatrik checklist_kriteria_masuk_hcu checklist_kriteria_keluar_hcu checklist_kriteria_masuk_icu checklist_kriteria_keluar_icu checklist_kriteria_masuk_nicu checklist_kriteria_keluar_nicu checklist_kriteria_masuk_picu checklist_kriteria_keluar_picu checklist_kriteria_masuk_isolasi checklist_kriteria_keluar_isolasi catatan_observasi_ranap catatan_observasi_ranap_kebidanan catatan_observasi_ranap_postpartum catatan_observasi_bayi catatan_observasi_chbp catatan_observasi_induksi_persalinan catatan_observasi_ruang_ok catatan_observasi_restrain_nonfarma catatan_observasi_ventilator catatan_observasi_hemodialisa catatan_cairan_hemodialisa catatan_keseimbangan_cairan catatan_cek_gds follow_up_dbd pemantauan_pews_dewasa pemantauan_pews_anak pemantauan_ews_neonatus pemantauan_meows_obstetri monitoring_reaksi_tranfusi monitoring_tolac intervensi_nyeri_farmakologi intervensi_nyeri_nonfarmakologi monitoring_asuhan_gizi skrining_gizi_kehamilan penilaian_lanjutan_resiko_jatuh_anak penilaian_lanjutan_resiko_jatuh_geriatri penilaian_lanjutan_resiko_jatuh_lansia penilaian_lanjutan_resiko_jatuh_psikiatri penilaian_lanjutan_skrining_fungsional penilaian_risiko_dekubitus penilaian_risiko_jatuh_neonatus skrining_adiksi_nikotin skrining_anemia skrining_curb65 skrining_diabetes_melitus skrining_frailty_syndrome skrining_hipertensi skrining_indra_pendengaran skrining_instrumen_acrs skrining_instrumen_amt skrining_instrumen_esat skrining_instrumen_sdq skrining_kanker_kolorektal skrining_kekerasan_pada_perempuan skrining_kesehatan_gigi_mulut_balita skrining_kesehatan_gigi_mulut_dewasa skrining_kesehatan_gigi_mulut_lansia skrining_kesehatan_gigi_mulut_remaja skrining_kesehatan_penglihatan mpp_skrining skrining_nutrisi_anak skrining_nutrisi_dewasa skrining_nutrisi_lansia skrining_obesitas skrining_puma skrining_pneumonia_severity_index skrining_risiko_kanker_paru skrining_risiko_kanker_payudara skrining_risiko_kanker_serviks skrining_instrumen_srq skrining_tbc skrining_tolac skrining_thalassemia penilaian_pasien_terminal uji_fungsi_kfr penatalaksanaan_terapi_okupasi penilaian_terapi_wicara penilaian_psikologi penilaian_psikologi_klinis penilaian_pre_induksi penilaian_pre_operasi checklist_pre_operasi' -split ' ') -TanpaRelasi
 
 $sql += New-SqlFixture simrs_tagihan_fixture ('billing nota_inap' -split ' ') -TanpaRelasi
+$sql += New-SqlFixture simrs_sekolah_fixture ('master_sekolah skrining_perilaku_merokok_sekolah_remaja' -split ' ')
 
 # AlurPenunjangRalanTests memakai nama database yang sama dengan tes jurnal, tetapi butuh skema penuh yang masih kosong.
 $penuh = "DROP DATABASE IF EXISTS simrs_penunjang_fixture;`nCREATE DATABASE simrs_penunjang_fixture;`nUSE simrs_penunjang_fixture;`nSET FOREIGN_KEY_CHECKS=0;`n"
@@ -90,13 +91,6 @@ $ddlPenuh = ''
 foreach ($c in [regex]::Matches($schema, '(?s)CREATE TABLE `\w+` \(.*?ENGINE=[^;]*;')) {
     if ($tabelPenuh.Add([regex]::Match($c.Value, 'CREATE TABLE `(\w+)`').Groups[1].Value)) { $ddlPenuh += $c.Value + "`n" }
 }
-$sqlLain = ''
-foreach ($n in $lain.Keys) {
-    $db = "simrs_$($n.ToLower())_fixture"
-    $sqlLain += "DROP DATABASE IF EXISTS $db;`nCREATE DATABASE $db;`nUSE $db;`nSET FOREIGN_KEY_CHECKS=0;`n" + $ddlPenuh
-    if ($n -eq 'PARSIAL') { $sqlLain += (Get-Content 'docs/migrations/20261130_billing_parsial.sql' -Raw -Encoding UTF8) + "`n" }
-}
-
 $server = $null
 $gagal = @()
 $configLama = $env:SIMRS_CONFIG_DIR
@@ -122,7 +116,7 @@ try {
     $proyek = 'src\SimrsGramedika.Tests\SimrsGramedika.Tests.csproj'
     $saring = ' error |\[FAIL\]|Failed |Error Message|Expected|Actual|Exception|Passed!|Failed!|at Simrs'
 
-    foreach ($n in 'REGISTRASI', 'RESEP', 'PENUNJANG', 'RESEP_PULANG', 'FORMKLINIS', 'TAGIHAN') { Set-Item "Env:SIMRS_${n}_FIXTURE_PORT" "$Port" }
+    foreach ($n in 'REGISTRASI', 'RESEP', 'PENUNJANG', 'RESEP_PULANG', 'FORMKLINIS', 'TAGIHAN', 'SEKOLAH') { Set-Item "Env:SIMRS_${n}_FIXTURE_PORT" "$Port" }
     $pathLama = $env:PATH
     try {
         $env:PATH = "$bin;$pathLama"
@@ -131,7 +125,7 @@ try {
         if ($LASTEXITCODE -ne 0) { $gagal += 'backup' }
     }
     finally { $env:PATH = $pathLama }
-    $kelas = 'RegistrasiMenuTests', 'ValidasiResepTests', 'JurnalPenunjangTests', 'ResepPulangTests', 'FormKlinisTests', 'TagihanKunjunganTests'
+    $kelas = 'RegistrasiMenuTests', 'ValidasiResepTests', 'JurnalPenunjangTests', 'ResepPulangTests', 'FormKlinisTests', 'TagihanKunjunganTests', 'MasterSekolahTests'
     '== fixture'
     dotnet test $proyek @umum --filter (($kelas | ForEach-Object { "FullyQualifiedName~$_" }) -join '|') | Select-String $saring
     if ($LASTEXITCODE -ne 0) { $gagal += 'fixture' }
@@ -143,7 +137,12 @@ try {
 
     '== fixture skema penuh'
     Get-ChildItem Env:SIMRS_*_FIXTURE_PORT | ForEach-Object { Remove-Item "Env:$($_.Name)" }
-    Import-Sql $sqlLain 'lain'
+    foreach ($n in $lain.Keys) {
+        $db = "simrs_$($n.ToLower())_fixture"
+        $sqlDb = "DROP DATABASE IF EXISTS $db;`nCREATE DATABASE $db;`nUSE $db;`nSET FOREIGN_KEY_CHECKS=0;`n" + $ddlPenuh
+        if ($n -eq 'PARSIAL') { $sqlDb += (Get-Content 'docs/migrations/20261130_billing_parsial.sql' -Raw -Encoding UTF8) + "`n" }
+        Import-Sql $sqlDb "skema-$n"
+    }
     foreach ($n in $lain.Keys) { Set-Item "Env:SIMRS_${n}_FIXTURE_PORT" "$Port" }
     dotnet test $proyek @umum --filter (($lain.Values | ForEach-Object { "FullyQualifiedName~$_" }) -join '|') | Select-String $saring
     if ($LASTEXITCODE -ne 0) { $gagal += 'skema-penuh' }
@@ -161,7 +160,7 @@ finally {
         & "$bin\mariadb-admin.exe" --no-defaults --host=127.0.0.1 "--port=$Port" --user=root shutdown 2>$null
         if (-not $server.WaitForExit(15000)) { $server.Kill() }
     }
-    # Remove-Item di PowerShell 5.1 gagal pada nama pendek TEMP seperti "NAMA~1".
+    # Hanya direktori sementara bernama acak untuk eksekusi ini yang dihapus.
     try { [IO.Directory]::Delete($kerja, $true) } catch { "Folder sementara belum terhapus: $kerja" }
 }
 

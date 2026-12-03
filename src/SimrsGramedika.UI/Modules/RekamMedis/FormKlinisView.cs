@@ -27,11 +27,17 @@ public sealed class FormKlinisView : PageView
     private readonly TextBlock _pemilikNama = new() { VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
     private readonly TextBlock _pasien = new() { FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _keterangan = new() { TextWrapping = TextWrapping.Wrap };
+    private readonly StackPanel? _pilihanMasalahMpp;
+    private readonly TextBox? _cariMasalahMpp;
+    private readonly Dictionary<string, CheckBox> _cekMasalahMpp = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<string> _masalahMppTerpilih = new(StringComparer.OrdinalIgnoreCase);
+    private List<(string Kode, string Nama)> _daftarMasalahMpp = [];
     private readonly DataGrid _grid;
     private readonly IsianKlinis[] _kolomDaftar;
     private readonly WrapPanel _commands;
     private (string Kode, string Nama)? _akun;
     private KunjunganKlinis? _kunjungan;
+    private IReadOnlyList<CatatanKlinis> _catatan = [];
     private Dictionary<string, string> _usul = new();
     private string _pemilik = "";
     private bool _mengisi, _sibuk, _siap;
@@ -50,7 +56,8 @@ public sealed class FormKlinisView : PageView
         var sebutan = form.KolomPemilikKedua is null
             ? char.ToUpperInvariant(form.SebutanPemilik[0]) + form.SebutanPemilik[1..] : "Petugas Ruangan";
         _grid = Ui.Grid([new("waktu", "Waktu", 145), new("pemilik", sebutan, 160),
-            .. _kolomDaftar.Select(i => new Col(i.Kolom, i.Label, 150))]);
+            .. _kolomDaftar.Select(i => new Col(i.Kolom, i.Label, 150)),
+            .. (form.Tabel == "mpp_evaluasi" ? new[] { new Col("masalah_mpp", "Masalah MPP", 200) } : Array.Empty<Col>())]);
         _grid.SelectionChanged += (_, _) => { if (Ui.Selected<CatatanKlinis>(_grid) is { } c) Tampilkan(c); };
 
         var isi = new StackPanel { Spacing = 8, Margin = new Thickness(0, 0, 24, 0) };
@@ -66,6 +73,15 @@ public sealed class FormKlinisView : PageView
             kepala.Children.Add(Ui.Btn($"Pilih {sebutan}", async (_, _) => await JalankanAsync(PilihPemilikAsync)));
         isi.Children.Add(kepala);
         SusunIsian(isi);
+        if (form.Tabel == "mpp_evaluasi")
+        {
+            isi.Children.Add(Ui.Section("Masalah MPP Teridentifikasi"));
+            _cariMasalahMpp = Ui.Text("Cari kode atau nama masalah MPP");
+            _cariMasalahMpp.TextChanged += (_, _) => TampilkanPilihanMasalahMpp();
+            isi.Children.Add(_cariMasalahMpp);
+            _pilihanMasalahMpp = new StackPanel { Spacing = 2 };
+            isi.Children.Add(new ScrollViewer { Content = _pilihanMasalahMpp, MaxHeight = 180, VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto });
+        }
 
         var (panel, toggle) = Ui.InputPanel(new ScrollViewer { Content = isi, MaxHeight = 390 });
         toggle.IsChecked = true;
@@ -84,6 +100,12 @@ public sealed class FormKlinisView : PageView
             Ui.Btn("Ubah", async (_, _) => await JalankanAsync(UbahAsync)),
             Ui.Btn("Hapus", async (_, _) => await JalankanAsync(HapusAsync)),
             Ui.Btn("Cetak", async (_, _) => await JalankanAsync(CetakAsync)));
+        if (form.Tile is "btnPenilaianUlangNyeri" or "btnEdukasiPasienKeluargaRJ")
+            _commands.Children.Add(Ui.Btn("Cetak Daftar", async (_, _) => await JalankanAsync(CetakDaftarAsync)));
+        if (form.Tabel == "skrining_perilaku_merokok_sekolah_remaja")
+            _commands.Children.Add(Ui.Btn("Master Sekolah", async (_, _) => await JalankanAsync(BukaMasterSekolahAsync)));
+        if (form.Tabel == "mpp_evaluasi")
+            _commands.Children.Add(Ui.Btn("Kelola Master Masalah MPP", async (_, _) => await JalankanAsync(BukaMasterMasalahMppAsync)));
         _commands.Margin = default;
         _commands.IsEnabled = false;
         Build(form.Judul, body, null, _commands);
@@ -93,11 +115,45 @@ public sealed class FormKlinisView : PageView
     /// <summary>Data kunjungan sudah dimuat; sebelum itu perintah dinonaktifkan.</summary>
     public bool Siap => _siap;
 
+    private async Task BukaMasterSekolahAsync()
+    {
+        if (TopLevel.GetTopLevel(this) is not Window owner) return;
+        var view = new MasterSekolahView(_settings);
+        var dialog = new Window { Title = "Master Sekolah", Width = 850, Height = 600, Content = view, WindowStartupLocation = WindowStartupLocation.CenterOwner };
+        view.BackRequested += (_, _) => dialog.Close();
+        string? pilihan = null;
+        view.SekolahDipilih += kode => { pilihan = kode; dialog.Close(); };
+        await view.ReloadAsync();
+        await dialog.ShowDialog(owner);
+        var field = _form.Isian.First(f => f.Kolom == "kd_sekolah");
+        var lookup = (LookupBox)_editors[field.Kolom];
+        var kode = lookup.Kode;
+        lookup.SetItems(await _service.LookupAsync(field.LookupSql!));
+        lookup.Kode = pilihan ?? kode;
+    }
+
+    private async Task BukaMasterMasalahMppAsync()
+    {
+        if (TopLevel.GetTopLevel(this) is not Window owner) return;
+        var view = new MasterView(SimrsGramedika.Data.Master.MenuMSpecs.MasalahMpp, settings: _settings);
+        var dialog = new Window { Title = "Master Masalah MPP", Width = 760, Height = 560, Content = view, WindowStartupLocation = WindowStartupLocation.CenterOwner };
+        view.BackRequested += (_, _) => dialog.Close();
+        await view.ReloadAsync();
+        await dialog.ShowDialog(owner);
+        _daftarMasalahMpp = await _service.MasalahMppAsync();
+        TampilkanPilihanMasalahMpp();
+    }
+
     public override async Task ReloadAsync() => await JalankanAsync(async () =>
     {
         _akun = await _service.PemilikAkunAsync();
         foreach (var f in _form.Isian.Where(f => f.LookupSql is not null))
             ((LookupBox)_editors[f.Kolom]).SetItems(await _service.LookupAsync(f.LookupSql!));
+        if (_form.Tabel == "mpp_evaluasi")
+        {
+            _daftarMasalahMpp = await _service.MasalahMppAsync();
+            TampilkanPilihanMasalahMpp();
+        }
         await MuatAsync();
         _siap = true;
     });
@@ -284,6 +340,7 @@ public sealed class FormKlinisView : PageView
         _usul = new();
         AturWaktu(DateTime.Now);
         AturPemilik(_akun?.Kode ?? "", _akun?.Nama ?? "");
+        AturMasalahMpp([]);
         Hitung();
     }
 
@@ -296,17 +353,52 @@ public sealed class FormKlinisView : PageView
         _usul = _form.Usul?.Invoke(NilaiHitung()) ?? new();
         AturWaktu(catatan.Waktu);
         AturPemilik(catatan.Pemilik, catatan.NamaPemilik);
+        AturMasalahMpp(catatan.MasalahMpp);
         _keterangan.Text = _form.Keterangan?.Invoke(catatan.Isi) ?? "";
     }
+
+    private void TampilkanPilihanMasalahMpp()
+    {
+        if (_pilihanMasalahMpp is null) return;
+        _cekMasalahMpp.Clear();
+        _pilihanMasalahMpp.Children.Clear();
+        var kata = (_cariMasalahMpp?.Text ?? "").Trim();
+        foreach (var (kode, nama) in _daftarMasalahMpp.Where(x => kata.Length == 0 ||
+                     x.Kode.Contains(kata, StringComparison.OrdinalIgnoreCase) || x.Nama.Contains(kata, StringComparison.OrdinalIgnoreCase)))
+        {
+            var cek = new CheckBox { Content = $"{kode} — {nama}", Tag = kode, IsChecked = _masalahMppTerpilih.Contains(kode) };
+            cek.IsCheckedChanged += (_, _) =>
+            {
+                if (cek.IsChecked == true) _masalahMppTerpilih.Add(kode);
+                else _masalahMppTerpilih.Remove(kode);
+            };
+            _cekMasalahMpp[kode] = cek;
+            _pilihanMasalahMpp.Children.Add(cek);
+        }
+        if (_pilihanMasalahMpp.Children.Count == 0)
+            _pilihanMasalahMpp.Children.Add(new TextBlock { Text = kata.Length == 0 ? "Master masalah MPP belum memiliki data." : "Tidak ada masalah yang cocok." });
+    }
+
+    private void AturMasalahMpp(IEnumerable<string> kodeTerpilih)
+    {
+        if (_pilihanMasalahMpp is null) return;
+        _masalahMppTerpilih.Clear();
+        _masalahMppTerpilih.UnionWith(kodeTerpilih);
+        TampilkanPilihanMasalahMpp();
+    }
+
+    private string[] MasalahMppTerpilih() => _masalahMppTerpilih.ToArray();
 
     private async Task MuatAsync()
     {
         var (kunjungan, catatan) = await _service.MuatAsync();
         _kunjungan = kunjungan;
+        _catatan = catatan;
         _pasien.Text = $"{kunjungan.Pasien} · RM {kunjungan.NoRekamMedis} · No. Rawat {_noRawat}";
         Ui.FillRows(_grid, catatan.Select(c => new GridRow(
             [c.Waktu.ToString(_form.TanggalSaja ? "dd-MM-yyyy" : "dd-MM-yyyy HH:mm:ss", CultureInfo.InvariantCulture), c.NamaPemilik,
-             .. _kolomDaftar.Select(f => c.Isi.GetValueOrDefault(f.Kolom, ""))], c)));
+             .. _kolomDaftar.Select(f => c.Isi.GetValueOrDefault(f.Kolom, "")),
+             .. (_form.Tabel == "mpp_evaluasi" ? new[] { string.Join(", ", c.MasalahMpp) } : Array.Empty<string>())], c)));
         Kosongkan();
         if (_form.SatuPerKunjungan && catatan.Count == 1)
             _grid.SelectedItem = _grid.ItemsSource!.Cast<GridRow>().First();
@@ -325,7 +417,7 @@ public sealed class FormKlinisView : PageView
 
     private async Task SimpanAsync()
     {
-        await _service.SimpanAsync(BacaWaktu(), _pemilik, BacaIsian());
+        await _service.SimpanAsync(BacaWaktu(), _pemilik, BacaIsian(), MasalahMppTerpilih());
         await SelesaiAsync("Catatan tersimpan.");
     }
 
@@ -337,7 +429,7 @@ public sealed class FormKlinisView : PageView
         var pemilik = _pemilik;
         if (!await Dialogs.ConfirmAsync(this, "Ubah catatan",
                 $"Ganti catatan {lama.Waktu:dd-MM-yyyy HH:mm:ss} oleh {lama.NamaPemilik}?")) return;
-        await _service.UbahAsync(lama, waktu, pemilik, isi);
+        await _service.UbahAsync(lama, waktu, pemilik, isi, MasalahMppTerpilih());
         await SelesaiAsync("Perubahan tersimpan.");
     }
 
@@ -366,6 +458,15 @@ public sealed class FormKlinisView : PageView
         var path = FormKlinisReport.GeneratePdf(_form, cetak, await KopInstansi.MuatAsync(_settings));
         System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = true });
         Ui.Ok(StatusText, "Cetakan dibuka.");
+    }
+
+    private async Task CetakDaftarAsync()
+    {
+        if (_kunjungan is null) throw new InvalidOperationException("Data kunjungan belum dimuat.");
+        if (_catatan.Count == 0) throw new InvalidOperationException("Tidak ada catatan untuk dicetak.");
+        var path = FormKlinisDaftarReport.GeneratePdf(_form, _kunjungan, _catatan, await KopInstansi.MuatAsync(_settings));
+        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = true });
+        Ui.Ok(StatusText, $"Daftar {_catatan.Count:N0} catatan dibuka sebagai PDF.");
     }
 
     /// <summary>Satu perintah dalam satu waktu; pesan aturan ditampilkan apa adanya.</summary>

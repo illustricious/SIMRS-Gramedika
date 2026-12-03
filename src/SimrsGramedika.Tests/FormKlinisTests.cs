@@ -10,6 +10,51 @@ namespace SimrsGramedika.Tests;
 
 public sealed class FormKlinisTests
 {
+    [Theory]
+    [InlineData("Gagal TOLAC - SC Ulang", "", "Hidup", "3000", "8", "9", "Indikasi")]
+    [InlineData("VBAC Berhasil", "", "Hidup", "", "8", "9", "wajib diisi")]
+    [InlineData("VBAC Berhasil", "", "Hidup", "3000", "", "9", "wajib diisi")]
+    [InlineData("VBAC Berhasil", "", "Hidup", "3000", "8", "", "wajib diisi")]
+    [InlineData("VBAC Berhasil", "", "Hidup", "3000", "8", "11", "0 dan 10")]
+    [InlineData("VBAC Berhasil", "", "Hidup", "3kg", "8", "9", "angka")]
+    [InlineData("VBAC Berhasil", "", "Hidup", "3000", "0", "10", null)]
+    [InlineData("Gagal TOLAC - SC Ulang", "Catatan uji", "Lahir Mati", "", "", "", null)]
+    public void ResumeTolacMemvalidasiHasilPersalinan(string cara, string indikasi, string luaran,
+        string berat, string apgarSatu, string apgarLima, string? pesan)
+    {
+        var form = Assert.IsType<FormKlinis>(FormKlinisKatalog.Cari("btnHasilPersalinanTOLAC"));
+        var isi = form.Isian.ToDictionary(i => i.Kolom, _ => "");
+        isi["cara_persalinan"] = cara;
+        isi["indikasi_gagal"] = indikasi;
+        isi["luaran_perinatal"] = luaran;
+        isi["bb_lahir_gram"] = berat;
+        isi["apgar_1"] = apgarSatu;
+        isi["apgar_5"] = apgarLima;
+
+        var hasil = form.Periksa!(isi);
+        if (pesan is null) Assert.Null(hasil);
+        else Assert.Contains(pesan, hasil);
+    }
+
+    [Fact]
+    public void PengkajianPaskaOperasiMengikutiAturanKhanza()
+    {
+        var form = Assert.IsType<FormKlinis>(FormKlinisKatalog.Cari("btnCatatanPengkajianPaskaOperasi"));
+        Assert.Equal(("catatan_pengkajian_paska_operasi", "catatan_pengkajian_paska_operasi", PemilikForm.Dokter),
+            (form.Tabel, form.Izin, form.Pemilik));
+        Assert.True(form.Batas48Jam && form.IkutKunciTanggal && form.CekWaktuRegistrasi);
+        Assert.Equal("rawat_paska_operasi", Assert.Single(form.Isian.Where(i => i.Wajib)).Kolom);
+        Assert.Equal(9, form.Isian.Length);
+    }
+    [Fact]
+    public void CatatanMppMengikutiStrukturDanHakKhanza()
+    {
+        var form = Assert.IsType<FormKlinis>(FormKlinisKatalog.Cari("btnSkriningMPPFormB"));
+        Assert.Equal(("mpp_evaluasi_catatan", "mpp_skrining", PemilikForm.Pegawai, "nip", "tgl_implementasi"),
+            (form.Tabel, form.Izin, form.Pemilik, form.KolomPemilik, form.KolomTanggal));
+        Assert.False(form.SatuPerKunjungan || form.Batas48Jam || form.CekWaktuRegistrasi || form.IkutKunciTanggal);
+        Assert.Equal(new[] { "masalah", "tinjut", "evaluasi" }, form.Isian.Where(i => i.Wajib).Select(i => i.Kolom));
+    }
     [Fact]
     public void KonselingFarmasiMengikutiIsianDanAturanKhanza()
     {
@@ -341,14 +386,15 @@ public sealed class FormKlinisTests
             var bukan = form.Pemilik == PemilikForm.Dokter ? petugas : dokter;
             FormKlinisService Layanan(AuthenticatedUser u) => new(settings, u, form, "R1");
             var service = Layanan(akun);
-            if (form.Isian.FirstOrDefault(i => i.LookupSql is not null) is { } lookup)
+            static bool LookupDokter(IsianKlinis i) => i.LookupSql?.Contains("FROM dokter", StringComparison.OrdinalIgnoreCase) == true;
+            foreach (var lookup in form.Isian.Where(i => i.LookupSql is not null))
             {
                 var pilihan = await service.LookupAsync(lookup.LookupSql!);
-                Assert.Contains(("S1", "Sekolah Uji"), pilihan);
+                Assert.Contains(LookupDokter(lookup) ? ("D1", "Dokter Satu") : ("S1", "Sekolah Uji"), pilihan);
             }
             // Tinggi badan 1 cm membuat IMT tidak muat di kolomnya, jadi diberi nilai wajar.
             var isi = form.Isian.Where(i => !i.Otomatis).ToDictionary(i => i.Kolom,
-                i => i.Tanggal ? "2026-01-15" : i.LookupSql is not null ? "S1" :
+                i => i.Tanggal ? "2026-01-15" : i.LookupSql is not null ? (LookupDokter(i) ? "D1" : "S1") :
                     i.Pilihan?[^1] ?? (i.Kolom == "tinggi_badan" ? "100" : i.Maks > 0 ? "1" : ""));
             if (form.Periksa is not null)
                 Assert.Null(form.Periksa(Hitungan(form, isi)));

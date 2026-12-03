@@ -18,7 +18,7 @@ namespace SimrsGramedika.UI.Modules.Shared;
 public class MasterView : PageView
 {
     private readonly MasterSpec _spec;
-    private readonly MasterRepository _repo = new(DatabaseSettings.Load());
+    private readonly MasterRepository _repo;
     private readonly DataGrid _grid;
     private readonly TextBox _cari = Ui.Text("Cari...");
     private readonly PeriodPicker? _period;
@@ -31,9 +31,10 @@ public class MasterView : PageView
     private bool _loading;
     private readonly string? _noRawat;
 
-    public MasterView(MasterSpec spec, string? initialSearch = null, DateTime? initialFrom = null, string? noRawat = null)
+    public MasterView(MasterSpec spec, string? initialSearch = null, DateTime? initialFrom = null, string? noRawat = null, DatabaseSettings? settings = null)
     {
         _spec = spec;
+        _repo = new(settings ?? DatabaseSettings.Load());
         _noRawat = noRawat;
         _cari.Text = noRawat ?? initialSearch;
         _cari.IsReadOnly = noRawat is not null;
@@ -230,7 +231,7 @@ public class MasterView : PageView
 
     private async Task RenumberAsync()
     {
-        foreach (var f in _spec.Fields.Where(f => f.AutoKey))
+        foreach (var f in _spec.Fields.Where(f => f.AutoKey || f.SuggestKey))
         {
             var date = _spec.AutoKeyDateField is { } df ? _editors[df] switch
             {

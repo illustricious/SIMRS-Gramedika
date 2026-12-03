@@ -6,6 +6,50 @@ Ditulis saat pemilik berpindah dari Claude ke ChatGPT. Dokumen ini cukup untuk m
 
 Menulis ulang SIMRS Khanza (Java Swing) menjadi aplikasi C#, .NET 10 dan Avalonia, memakai database Khanza yang sama sehingga bisa berdampingan dengan klien Java. Targetnya fungsi yang setara, bukan hanya layar. Bridging (BPJS, Satu Sehat, dan sejenisnya, Menu L) ditunda di repo ini; pemilik menyiapkannya sebagai aplikasi terpisah ([log 12](12-SESSION-2026-11-27.md#bridging-di-aplikasi-terpisah)).
 
+## Posisi sesi 69
+
+Resume Hasil Persalinan TOLAC dapat diisi per kunjungan, diubah dan dihapus oleh dokter pemilik atau Admin Utama, serta dicetak sebagai PDF satu resume. Jalurnya tersedia di Menu M, area kerja Rawat Jalan dan menu klik kanan pasien. Lihat [sesi 69](69-SESSION-2026-12-03.md).
+
+## Posisi sesi 66
+
+Sesi 66 melanjutkan lima tile berstatus sebagian. Piutang Obat sudah memiliki pembatalan nota dan dukungan batch; bukti tracker diperbarui karena keterangannya tertinggal. Retur Dari Pembeli tetap membatasi variasi yang belum punya aturan nilai retur aman. Kelahiran Bayi kini mencetak daftar PDF dan menyediakan enam grafik terfilter periode/jenis kelamin; bridging Dukcapil masih terbuka. Form Edukasi menarik saran bahasa dari profil pasien; Pengkajian Ulang Nyeri dan Edukasi menampilkan seluruh isian pada daftar. Solusi berhasil dibuild; fixture/UI belum dijalankan. Lokasi `database.xml` yang disebut pemilik berisi konfigurasi Khanza terenkripsi, bukan spesifikasi Dukcapil; tidak dibuka atau dipakai. Lihat [sesi 66](66-SESSION-2026-12-03.md).
+
+## Posisi sesi 67 (sebelum form A)
+
+Audit peta menunjukkan 1.120/2.202 pasangan tabel dan aksi tulis (51%). Ditambahkan tambah/ubah Master Masalah MPP yang dapat dibuka dari daftar Evaluasi Awal MPP; penghapusan ditahan karena foreign key di dump skema mengarah ke master keperawatan, bukan master MPP. Form Evaluasi Awal MPP sendiri masih belum direplikasi dan tetap jadi celah fitur berikutnya. Dukcapil ditunda; konfigurasi terenkripsi tidak dibuka. Rincian dan hasil build di [sesi 67](67-SESSION-2026-12-03.md).
+
+## Posisi terbaru sesi 68
+
+Evaluasi Awal MPP kini memakai formulir klinis untuk induk dan daftar masalah terpilih, termasuk pencarian master, ubah/hapus sesuai pemilik, daftar dan cetak kode masalah. Parent dan detail disimpan dalam satu transaksi. Build berhasil (0 error, 8 warning); fixture dan UI belum diuji. Ketidakcocokan foreign key dalam dump schema masih membatasi verifikasi simpan detail. Lihat [sesi 68](68-SESSION-2026-12-03.md).
+
+## Posisi terbaru sesi 65
+
+Sesi 65 menambahkan Pengkajian Ulang Nyeri sebagai catatan berulang per kunjungan dengan hak petugas, seluruh pilihan dan validasi wajib. Handler Java tidak memberlakukan kunci tanggal, waktu registrasi atau batas 48 jam; aturan itu dimatikan. Tes/build belum dijalankan; daftar dan PDF Jasper khusus belum setara. Lihat [sesi 65](65-SESSION-2026-12-03.md).
+
+Sesi 64 menambahkan Edukasi Pasien & Keluarga Rawat Jalan ke katalog `FormKlinis`; fixture memuat tabel dan master bahasa. Tes belum dijalankan. Perbedaan utama: bahasa harus dipilih dari lookup, sedangkan Java mengambilnya dari profil pasien; daftar/cetak Jasper belum disamakan. Rincian di [sesi 64](64-SESSION-2026-12-03.md).
+
+Catatan Pengkajian Paska Operasi dapat diisi menggunakan mesin formulir; fixture awal 95 lulus. Commit yang diminta gagal karena `.git` tidak dapat ditulis. Lihat [sesi 63](63-SESSION-2026-12-02.md).
+
+## Posisi terbaru sesi 62
+
+Skrip fixture memakai direktori kerja yang lebih pendek dan impor terpisah per database; seluruh suite lulus. Rincian di [sesi 62](62-SESSION-2026-12-02.md).
+
+## Posisi terbaru sesi 61
+
+Catatan Implementasi MPP Form B kini memakai mesin formulir klinis; 93 tes fixture lulus. Impor skema penuh gagal dan masih perlu diagnosis. Rincian di [sesi 61](61-SESSION-2026-12-02.md).
+
+## Posisi terbaru sesi 60
+
+Master Sekolah mulai tersedia melalui formulir skrining merokok. Tes layar dan regenerasi peta fungsi belum selesai; batas fitur dan perbedaan Java ada di [sesi 60](60-SESSION-2026-12-02.md).
+
+## Posisi terbaru sesi 59
+
+Skrip installer memakai ikon shortcut berkas terpisah per versi; mode ekspor SQL opsional untuk Khanza Sanitize tersedia dan diuji pada data serta skema sintetis. Installer lokal `0.4.5-alpha.202612011504` sudah dibuat dan uji buka sampai Login lulus. Lihat [sesi 59](59-SESSION-2026-12-01.md) dan [audit backup](../tracker/AUDIT_BACKUP.md).
+
+## Posisi terbaru sesi 58
+
+Backup Database menyediakan ekspor kunjungan parsial berdasarkan tanggal registrasi. Ekspor ini bukan backup penuh dan tidak memuat data master. Installer lokal `0.4.5-alpha.202612011442` sudah dibuat; hasil tes, checksum dan perbandingan `../sik.sql` ada di [sesi 58](58-SESSION-2026-12-01.md) dan [audit backup](../tracker/AUDIT_BACKUP.md).
+
 ## Posisi terbaru sesi 57
 
 Build framework-dependent Windows x64 0.4.5 alpha dan installer ringkas sudah disiapkan; keduanya membutuhkan .NET 10 Runtime. Periksa status Git dan Release; ukuran, checksum dan batas uji di [sesi 57](57-SESSION-2026-12-01.md).

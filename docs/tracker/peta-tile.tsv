@@ -880,7 +880,7 @@ M	btnCatatanAnastesiSedasi	Catatan Anestesi-Sedasi	RMCatatanAnastesiSedasi	ya	ba
 M	btnSkorAldrettePascaAnestesi	Skor Aldrette Pasca Anestesi	RMMonitoringAldrettePascaAnestesi	ya	baca saja	hanya baca
 M	btnSkorStewardPascaAnestesi	Skor Steward Pasca Anestesi	RMMonitoringStewardPascaAnestesi	ya	baca saja	hanya baca
 M	btnSkorBromagePascaAnestesi	Skor Bromage Pasca Anestesi	RMMonitoringBromagePascaAnestesi	ya	baca saja	hanya baca
-M	btnCatatanPengkajianPaskaOperasi	Catatan Pengkajian Paska Operasi	RMCatatanPengkajianPaskaOperasi	ya	baca saja	hanya baca
+M	btnCatatanPengkajianPaskaOperasi	Catatan Pengkajian Paska Operasi	RMCatatanPengkajianPaskaOperasi	ya	formulir	tulis ada
 M	btnChecklistKriteriaMasukHCU	Check List Kriteria Masuk HCU	RMChecklistKriteriaMasukHCU	ya	formulir	tulis ada
 M	btnChecklistKriteriaKeluarHCU	Check List Kriteria Keluar HCU	RMChecklistKriteriaKeluarHCU	ya	formulir	tulis ada
 M	btnChecklistKriteriaMasukNICU	Check List Kriteria Masuk NICU	RMChecklistKriteriaMasukNICU	ya	formulir	tulis ada
@@ -899,7 +899,7 @@ M	btnPenilaianRisikoJatuhGeriatri	Pengkajian Lanjutan Risiko Jatuh Geriatri	RMPe
 M	btnPenilaianRisikoJatuhNeonatus	Pengkajian Lanjutan Risiko Jatuh Neonatus	RMPenilaianRisikoJatuhNeonatus	ya	formulir	tulis ada
 M	btnPenilaianRisikoJatuhPsikiatri	Pengkajian Lanjutan Risiko Jatuh Psikiatri	RMPenilaianLanjutanRisikoJatuhPsikiatri	ya	formulir	tulis ada
 M	btnPenilaianLanjutanSkriningFungsional	Pengkajian Lanjutan Skrining Fungsional	RMPenilaianLanjutanSkriningFungsional	ya	formulir	tulis ada
-M	btnPenilaianUlangNyeri	Pengkajian Ulang Nyeri	RMPenilaianUlangNyeri	ya	baca saja	hanya baca
+M	btnPenilaianUlangNyeri	Pengkajian Ulang Nyeri	RMPenilaianUlangNyeri	ya	formulir	tulis ada
 M	btnIntervensiNyeriFarmakologi	Intervensi Nyeri Farmakologi	RMDataIntervensiNyeriFarmakologi	ya	formulir	tulis ada
 M	btnIntervensiNyeriNonFarmakologi	Intervensi Nyeri Non Farmakologi	RMDataIntervensiNyeriNonFarmakologi	ya	formulir	tulis ada
 M	btnPenilaianRisikoDekubitus	Pengkajian Risiko Dekubitus	RMPenilaianRisikoDekubitus	ya	formulir	tulis ada
@@ -919,9 +919,9 @@ M	btnCatatanCekGDS	Catatan Cek GDS	RMDataCatatanCekGDS	ya	formulir	tulis ada
 M	btnRekonsiliasiObat	Rekonsiliasi Obat	RMCariRekonsiliasiObat	ya	baca saja	hanya baca
 M	btnChecklistPemberianFibrinolitik	Check List Pemberian Fibrinolitik	RMChecklistPemberianFibrinolitik	ya	baca saja	hanya baca
 M	btnSkriningManagerPelayananPasien	Skrining Manajer Pelayanan Pasien	RMSkriningMPP	ya	formulir	tulis ada
-M	btnSkriningMPPFormA	Evaluasi Awal Manajer Pelayanan Pasien	RMSkriningMPPFormA	ya	baca saja	hanya baca
-M	btnSkriningMPPFormB	Catatan Implementasi Manajer Pelayanan Pasien	RMSkriningMPPFormB	ya	baca saja	hanya baca
-M	btnEdukasiPasienKeluargaRJ	Edukasi Pasien & Keluarga Rawat Jalan	RMEdukasiPasienKeluargaRawatJalan	ya	baca saja	hanya baca
+M	btnSkriningMPPFormA	Evaluasi Awal Manajer Pelayanan Pasien	RMSkriningMPPFormA	ya	formulir	tulis ada
+M	btnSkriningMPPFormB	Catatan Implementasi Manajer Pelayanan Pasien	RMSkriningMPPFormB	ya	formulir	tulis ada
+M	btnEdukasiPasienKeluargaRJ	Edukasi Pasien & Keluarga Rawat Jalan	RMEdukasiPasienKeluargaRawatJalan	ya	formulir	tulis ada
 M	btnPelaksanaanInformasiEdukasi	Pelaksanaan Informasi & Edukasi	RMPelaksanaanInformasiEdukasi	ya	baca saja	hanya baca
 M	btnSkriningMerokokUsiaSekolah	Skrining Merokok Usia Sekolah & Remaja	RMSkriningMerokokUsiaSekolahRemaja	ya	formulir	tulis ada
 M	btnSkriningKekerasanPadaPerempuan	Skrining Kekerasan Pada Perempuan	RMSkriningKekerasanPadaPerempuan	ya	formulir	tulis ada
@@ -955,7 +955,7 @@ M	btnSkriningFrailtySyndrome	Skrining Frailty Syndrome	RMSkriningFrailtySyndrome
 M	btnSkriningTOLAC	Skrining TOLAC	RMSkriningTOLAC	ya	formulir	tulis ada
 M	btnAdmisiSkoringTOLAC	Admisi & Skoring TOLAC	RMAdmisiSkoringTOLAC	ya	baca saja	hanya baca
 M	btnMonitoringTOLAC	Monitoring Selama TOLAC	RMDataMonitoringTOLAC	ya	formulir	tulis ada
-M	btnHasilPersalinanTOLAC	Resume Hasil Persalinan TOLAC	RMHasilPersalinanTOLAC	ya	baca saja	hanya baca
+M	btnHasilPersalinanTOLAC	Resume Hasil Persalinan TOLAC	RMHasilPersalinanTOLAC	ya	formulir	tulis ada
 M	btnLaporanTindakan	Laporan Tindakan Medis	RMLaporanTindakan	ya	baca saja	hanya baca
 N	btnPengambilanUTD2	Pengambilan BHP Medis	DlgCariPengambilanUTD	ya	baca saja	tulis sebagian
 N	btnUTDMedisRusak	BHP Medis Rusak	UTDMedisRusak	ya	baca saja	hanya baca

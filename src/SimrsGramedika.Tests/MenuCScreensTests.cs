@@ -49,7 +49,27 @@ public class MenuCScreensTests
                 .Append(("D_btnReturBeli", (PageView)new SimrsGramedika.UI.Modules.Farmasi.ReturBeliView()))
                 .Append(("D_btnReturJual", (PageView)new SimrsGramedika.UI.Modules.Farmasi.ReturJualView()))
                 .Append(("D_btnPiutang", (PageView)new SimrsGramedika.UI.Modules.Farmasi.PiutangObatView()))
+                .Append(("U_DatabaseBackup", (PageView)new SimrsGramedika.UI.Modules.Pengaturan.DatabaseBackupView()))
                 .Append(("M_btnLahir", (PageView)new SimrsGramedika.UI.Modules.RekamMedis.KelahiranBayiView()))
+                .Append(("M_MasterSekolah", (PageView)new SimrsGramedika.UI.Modules.RekamMedis.MasterSekolahView(new SimrsGramedika.Config.DatabaseSettings())))
+                .Append(("M_SkriningMerokokSekolah", (PageView)new SimrsGramedika.UI.Modules.RekamMedis.FormKlinisView(
+                    SimrsGramedika.Data.RekamMedis.FormKlinisKatalog.Cari("btnSkriningMerokokUsiaSekolah")!, "R1",
+                    new AuthenticatedUser { IsAdminUtama = true })))
+                .Append(("M_CatatanMpp", (PageView)new SimrsGramedika.UI.Modules.RekamMedis.FormKlinisView(
+                    SimrsGramedika.Data.RekamMedis.FormKlinisKatalog.Cari("btnSkriningMPPFormB")!, "R1",
+                    new AuthenticatedUser { IsAdminUtama = true })))
+                .Append(("M_PengkajianPaskaOperasi", (PageView)new SimrsGramedika.UI.Modules.RekamMedis.FormKlinisView(
+                    SimrsGramedika.Data.RekamMedis.FormKlinisKatalog.Cari("btnCatatanPengkajianPaskaOperasi")!, "R1",
+                    new AuthenticatedUser { IsAdminUtama = true })))
+                .Append(("M_EdukasiPasienKeluargaRJ", (PageView)new SimrsGramedika.UI.Modules.RekamMedis.FormKlinisView(
+                    SimrsGramedika.Data.RekamMedis.FormKlinisKatalog.Cari("btnEdukasiPasienKeluargaRJ")!, "R1",
+                    new AuthenticatedUser { IsAdminUtama = true })))
+                .Append(("M_PenilaianUlangNyeri", (PageView)new SimrsGramedika.UI.Modules.RekamMedis.FormKlinisView(
+                    SimrsGramedika.Data.RekamMedis.FormKlinisKatalog.Cari("btnPenilaianUlangNyeri")!, "R1",
+                    new AuthenticatedUser { IsAdminUtama = true })))
+                .Append(("M_HasilPersalinanTolac", (PageView)new SimrsGramedika.UI.Modules.RekamMedis.FormKlinisView(
+                    SimrsGramedika.Data.RekamMedis.FormKlinisKatalog.Cari("btnHasilPersalinanTOLAC")!, "R1",
+                    new AuthenticatedUser { IsAdminUtama = true })))
                 .Append(("M_ChecklistPreOperasi", (PageView)new SimrsGramedika.UI.Modules.RekamMedis.FormKlinisView(
                     SimrsGramedika.Data.RekamMedis.FormKlinisKatalog.Cari("btnChecklistPreOperasi")!, "R1",
                     new AuthenticatedUser { IsAdminUtama = true })))

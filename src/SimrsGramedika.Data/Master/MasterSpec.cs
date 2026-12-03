@@ -15,6 +15,8 @@ public record MasterField(string Column, string Label, FieldKind Kind = FieldKin
     public object? Default { get; init; }
     public Func<object?>? DefaultFactory { get; init; }
     public bool NullWhenEmpty { get; init; }
+    /// <summary>Suggest an editable key for a new record using the specification's numbering query.</summary>
+    public bool SuggestKey { get; init; }
 }
 
 /// <summary>

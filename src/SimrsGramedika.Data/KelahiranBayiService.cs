@@ -61,6 +61,8 @@ public sealed record KelahiranBayi
 public sealed record BarisKelahiran(string NoRekamMedis, string Nama, string JenisKelamin, DateTime? TanggalLahir, string JamLahir,
     string NamaIbu, string BeratBadan, string PanjangBadan, string NoSkl, string Penolong);
 
+public sealed record BarisGrafikKelahiran(string Kategori, int Jumlah);
+
 /// <summary>Pasien yang bisa dipilih sebagai bayi atau sebagai ibu.</summary>
 public sealed record PasienKelahiran(string NoRekamMedis, string Nama, JenisKelamin JenisKelamin, DateOnly? TanggalLahir,
     DateOnly? TanggalDaftar, string NamaIbu, string Alamat, string Keluarga, string NamaKeluarga)
@@ -113,6 +115,31 @@ public sealed class KelahiranBayiService(DatabaseSettings settings, Authenticate
             """, Mirip(cari), dari.ToDateTime(TimeOnly.MinValue), sampai.ToDateTime(TimeOnly.MinValue));
         return rows.Select(r => new BarisKelahiran(r.S("no_rkm_medis"), r.S("nm_pasien"), r.S("jk"), r.Dt("tgl_lahir"), r.S("jam"),
             r.S("nm_ibu"), r.S("berat_badan"), r.S("panjang_badan"), r.S("no_skl"), r.S("penolong"))).ToList();
+    }
+
+    /// <summary>Dataset grafik DlgIKBBayi; nama kolom berasal dari daftar tetap, bukan masukan SQL pengguna.</summary>
+    public async Task<IReadOnlyList<BarisGrafikKelahiran>> GrafikAsync(string jenis, DateOnly dari, DateOnly sampai, string? jk)
+    {
+        PastikanIzin();
+        if (dari > sampai) throw new ArgumentException("Tanggal awal grafik tidak boleh melewati tanggal akhir.");
+        var (label, urut) = jenis switch
+        {
+            "Jenis kelamin" => ("CASE p.jk WHEN 'L' THEN 'Laki-laki' WHEN 'P' THEN 'Perempuan' ELSE 'Tidak diketahui' END", "kategori"),
+            "Berat badan" => ("COALESCE(NULLIF(TRIM(b.berat_badan),''),'(kosong)')", "kategori"),
+            "Panjang badan" => ("COALESCE(NULLIF(TRIM(b.panjang_badan),''),'(kosong)')", "kategori"),
+            "Kelahiran per bulan" => ("DATE_FORMAT(p.tgl_lahir,'%Y-%m')", "kategori"),
+            "Kelahiran per tahun" => ("CAST(YEAR(p.tgl_lahir) AS CHAR)", "kategori"),
+            "Proses lahir" => ("COALESCE(NULLIF(TRIM(b.proses_lahir),''),'(kosong)')", "kategori"),
+            _ => throw new ArgumentException("Jenis grafik kelahiran tidak dikenal."),
+        };
+        await using var db = await Db.OpenAsync(settings);
+        var rows = await db.QueryAsync($"""
+            SELECT {label} kategori,COUNT(*) jumlah
+            FROM pasien_bayi b JOIN pasien p ON p.no_rkm_medis=b.no_rkm_medis
+            WHERE p.tgl_lahir BETWEEN @p0 AND @p1 AND (@p2='' OR p.jk=@p2)
+            GROUP BY {label} ORDER BY {urut} LIMIT 60
+            """, dari.ToDateTime(TimeOnly.MinValue), sampai.ToDateTime(TimeOnly.MinValue), jk ?? "");
+        return rows.Select(r => new BarisGrafikKelahiran(r.S("kategori"), (int)r.D("jumlah"))).ToList();
     }
 
     public async Task<KelahiranBayi> MuatAsync(string noRekamMedis)

@@ -812,8 +812,8 @@
     "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMCatatanMonitoring|MnHasilPersalinanTOLAC": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu membuka formulir dari kunjungan terpilih di Observasi & Pemantauan."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMCatatanMonitoring|MnCatatanCairanHemodialisa": {
     "status": "kurang",
@@ -2669,7 +2669,7 @@
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnHasilPersalinanTOLAC": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnHasilPersalinanTOLAC baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "RawatJalanKunjunganView membuka formulir untuk kunjungan aktif."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnMonitoringTolac": {
     "status": "kurang",
@@ -4825,7 +4825,7 @@
   },
   "tile|M|btnLahir": {
     "status": "sebagian",
-    "bukti": "Tambah, ubah, hapus dan surat lahir tersedia; bridging Dukcapil, grafik dan cetak daftar belum (KelahiranBayiService, KelahiranBayiTests). Diuji pada MariaDB sintetis; database RS belum diuji. Lihat AUDIT_RAWAT_INAP.md."
+    "bukti": "Tambah, ubah, hapus, surat lahir, cetak daftar PDF berfilter, dan enam grafik (jenis kelamin, berat, panjang, bulan, tahun, proses lahir) dengan filter periode dan jenis kelamin tersedia. Dataset grafik menggunakan query pasien_bayi/pasien mengikuti grafik Java. Bridging Dukcapil masih belum tersedia; cetak daftar dibatasi 500 hasil; database RS dan UI belum diverifikasi. Lihat docs/handover/66-SESSION-2026-12-03.md."
   },
   "aksi|simrskhanza/DlgIKBBayi.java|BtnSimpan": {
     "status": "sebagian",
@@ -4885,7 +4885,7 @@
   },
   "tile|D|btnReturJual": {
     "status": "sebagian",
-    "bukti": "ReturJualView menyediakan input, daftar, PDF dan pembatalan Admin Utama untuk nota Jual Bebas lunas batch maupun nonbatch. ReturJualRepository membatasi jumlah per barang/batch/faktur; simpan dan pembatalan memperbarui stok, sisa batch, riwayat dan jurnal dalam satu transaksi. PPN, ongkir, resep/racikan, diskon dan biaya tambahan masih terbuka."
+    "bukti": "ReturJualView menyediakan input, daftar, PDF dan pembatalan Admin Utama untuk nota Jual Bebas lunas batch maupun nonbatch. ReturJualRepository membatasi jumlah per barang/batch/faktur; simpan dan pembatalan memperbarui stok, sisa batch, riwayat dan jurnal dalam satu transaksi. Nota ber-PPN/ongkir, racikan, diskon dan biaya tambahan tetap dialihkan ke Khanza karena aturan alokasi nilai retur belum disamakan."
   },
   "jendela|rekammedis/RMPenilaianAwalMedisIGD.java|RMPenilaianAwalMedisIGD": {
     "status": "sebagian",
@@ -5321,7 +5321,7 @@
   },
   "tile|D|btnPiutang": {
     "status": "sebagian",
-    "bukti": "PiutangObatView menyediakan input, daftar, rincian, cetak PDF daftar dan nota, riwayat, pembayaran dan pembatalan cicilan dengan hak bayar_piutang. BayarPiutangObatService mengunci nota, memeriksa saldo atau pembayaran dan memposting jurnal atau pembalik atomik. Fixture sintetis menguji stok, pembayaran, pembatalan, jurnal, rollback, izin, data usang dan dua pembayaran bersamaan. Cetak belum diuji manual; pembatalan nota belum tersedia; batch, database RS dan pemakaian bersama Java belum diuji."
+    "bukti": "PiutangObatView menyediakan input, daftar, rincian, cetak PDF daftar dan nota, riwayat, pembayaran, pembatalan cicilan, pembatalan nota dan batch. Repository memulihkan stok/batch serta membalik jurnal saat nota dibatalkan; cicilan dilindungi hak bayar_piutang dan transaksi atomik. Fixture saat ini fokus pada jalur nonbatch; cetak, batch, UI, database RS dan pemakaian bersamaan dengan Java belum diverifikasi."
   },
   "jendela|inventory/DlgPiutang.java|DlgPiutang": {
     "status": "sebagian",
@@ -5462,5 +5462,81 @@
   "aksi|simrskhanza/frmUtama.java|MnRekapHadir4": {
     "status": "sebagian",
     "bukti": "AntreanUnitWindow dan AntreanUnitRepository menyediakan tiga unit, panggil, ulang, batal dan display. Suara angka, teks berjalan dan uji operasional masih terbuka."
+  },
+  "aksi|rekammedis/RMSkriningMPPFormB.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.CatatanMpp dan FormKlinisService menyediakan isian, penyimpanan, ubah, hapus dan PDF generik; fixture sintetis lulus, cetak Jasper dan uji manual belum dibandingkan. Lihat docs/handover/61-SESSION-2026-12-02.md."
+  },
+  "aksi|rekammedis/RMSkriningMPPFormB.java|BtnBatal": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.CatatanMpp dan FormKlinisService menyediakan isian, penyimpanan, ubah, hapus dan PDF generik; fixture sintetis lulus, cetak Jasper dan uji manual belum dibandingkan. Lihat docs/handover/61-SESSION-2026-12-02.md."
+  },
+  "aksi|rekammedis/RMSkriningMPPFormB.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.CatatanMpp dan FormKlinisService menyediakan isian, penyimpanan, ubah, hapus dan PDF generik; fixture sintetis lulus, cetak Jasper dan uji manual belum dibandingkan. Lihat docs/handover/61-SESSION-2026-12-02.md."
+  },
+  "aksi|rekammedis/RMSkriningMPPFormB.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.CatatanMpp dan FormKlinisService menyediakan isian, penyimpanan, ubah, hapus dan PDF generik; fixture sintetis lulus, cetak Jasper dan uji manual belum dibandingkan. Lihat docs/handover/61-SESSION-2026-12-02.md."
+  },
+  "aksi|rekammedis/RMSkriningMPPFormB.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.CatatanMpp dan FormKlinisService menyediakan isian, penyimpanan, ubah, hapus dan PDF generik; fixture sintetis lulus, cetak Jasper dan uji manual belum dibandingkan. Lihat docs/handover/61-SESSION-2026-12-02.md."
+  },
+  "aksi|rekammedis/RMCatatanPengkajianPaskaOperasi.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.PengkajianPaskaOperasi dan FormKlinisService menyediakan input, ubah, hapus dan PDF generik; fixture sintetis lulus, perbandingan cetak dan uji manual belum dilakukan. Lihat docs/handover/63-SESSION-2026-12-02.md."
+  },
+  "aksi|rekammedis/RMCatatanPengkajianPaskaOperasi.java|BtnBatal": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.PengkajianPaskaOperasi dan FormKlinisService menyediakan input, ubah, hapus dan PDF generik; fixture sintetis lulus, perbandingan cetak dan uji manual belum dilakukan. Lihat docs/handover/63-SESSION-2026-12-02.md."
+  },
+  "aksi|rekammedis/RMCatatanPengkajianPaskaOperasi.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.PengkajianPaskaOperasi dan FormKlinisService menyediakan input, ubah, hapus dan PDF generik; fixture sintetis lulus, perbandingan cetak dan uji manual belum dilakukan. Lihat docs/handover/63-SESSION-2026-12-02.md."
+  },
+  "aksi|rekammedis/RMCatatanPengkajianPaskaOperasi.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.PengkajianPaskaOperasi dan FormKlinisService menyediakan input, ubah, hapus dan PDF generik; fixture sintetis lulus, perbandingan cetak dan uji manual belum dilakukan. Lihat docs/handover/63-SESSION-2026-12-02.md."
+  },
+  "aksi|rekammedis/RMCatatanPengkajianPaskaOperasi.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.PengkajianPaskaOperasi dan FormKlinisService menyediakan input, ubah, hapus dan PDF generik; fixture sintetis lulus, perbandingan cetak dan uji manual belum dilakukan. Lihat docs/handover/63-SESSION-2026-12-02.md."
+  },
+  "tile|M|btnEdukasiPasienKeluargaRJ": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.EdukasiPasienKeluargaRalan memakai mesin FormKlinis untuk input, ubah, hapus, cetak catatan dan cetak daftar PDF seluruh catatan kunjungan. Bahasa awal disarankan dari profil pasien; seluruh kolom tampil pada daftar. Output belum meniru template/ekspor HTML-WPS-CSV Java secara persis; fixture/UI belum diverifikasi. Lihat docs/handover/66-SESSION-2026-12-03.md."
+    },
+  "tile|M|btnPenilaianUlangNyeri": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.PenilaianUlangNyeri memakai FormKlinis untuk catatan per waktu, pilihan dan data sesuai DDL; seluruh kolom tampil pada daftar dan seluruh catatan kunjungan dapat dicetak sebagai PDF. Output belum meniru template Jasper Java secara persis; fixture/UI belum diverifikasi. Lihat docs/handover/66-SESSION-2026-12-03.md."
+  },
+  "tile|M|btnHasilPersalinanTOLAC": {
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — satu resume per kunjungan, dengan validasi luaran dan APGAR, hak dokter/Admin Utama, serta cetak PDF satu catatan. Template dan cetak daftar Jasper belum tersedia."
+  },
+  "jendela|rekammedis/RMHasilPersalinanTOLAC.java|RMHasilPersalinanTOLAC": {
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — satu resume per kunjungan, dengan validasi luaran dan APGAR, hak dokter/Admin Utama, serta cetak PDF satu catatan. Template dan cetak daftar Jasper belum tersedia."
+  },
+  "aksi|rekammedis/RMHasilPersalinanTOLAC.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — menyimpan satu resume per kunjungan dengan validasi luaran dan APGAR."
+  },
+  "aksi|rekammedis/RMHasilPersalinanTOLAC.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — ubah mengikuti hak dokter/Admin Utama dan batas waktu Khanza."
+  },
+  "aksi|rekammedis/RMHasilPersalinanTOLAC.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — hapus mengikuti hak dokter/Admin Utama dan batas waktu Khanza."
+  },
+  "popup|rekammedis/RMHasilPersalinanTOLAC.java|jPopupMenu1|MnHasilPersalinanTOLAC": {
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — satu resume per kunjungan, dengan validasi luaran dan APGAR, hak dokter/Admin Utama, serta cetak PDF satu catatan. Template dan cetak daftar Jasper belum tersedia."
+  },
+  "popup|simrskhanza/DlgKamarInap.java|jPopupMenu1|MnDataRM|MnObservasi|MnHasilPersalinanTOLAC": {
+    "status": "sebagian",
+    "bukti": "PatientContextMenu membuka formulir dari kunjungan rawat inap terpilih di Observasi & Pemantauan."
   }
 }
