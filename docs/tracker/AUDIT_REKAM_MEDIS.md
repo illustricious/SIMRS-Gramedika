@@ -316,3 +316,19 @@ Simpan memberi status awal Belum Selesai. Ubah hanya menulis isian klinis sehing
 Tombol Ambil Foto meneruskan layanan terpilih ke satu slot antrean kamera Khanza melalui `antrilayanankedokteranfisikrehabilitasi`. Sesuai aksi Ambil di Java, permintaan lama diganti dan tautan bukti sebelumnya untuk kunjungan terpilih dihapus. Gramedika menampilkan dampaknya sebelum pengguna mengonfirmasi dan mengunci tabel selama pergantian slot. Tombol Cek Bukti Foto membaca apakah kamera sudah menyimpan referensi foto baru. Pengambilan gambar tetap dilakukan di halaman kamera Khanza. Pratinjau foto dan cetak Jasper Program KFR masih terbuka.
 
 Alur desktop menggantikan tombol tersebut dengan Antrekan Foto dan Bukti Foto. Stasiun lain membuka kunjungan aktif dari Anjungan & Antrian → Antrean Foto KFR. Foto JPEG atau PNG dipilih dan dikonfirmasi dalam aplikasi dengan pratinjau. Migrasi `20261205_bukti_foto_kfr.sql` menyimpan bukti terpusat dan menghapusnya melalui relasi ketika layanan induk dihapus. Bukti lama Khanza dipertahankan dan keberadaannya tetap ditampilkan. Pemotretan langsung dari webcam dan penayangan foto lama masih terbuka. Terapkan migrasi di skema uji sebelum menggunakan Bukti Foto.
+
+## Catatan ADIME Gizi — 5 Desember 2026
+
+Formulir `catatan_adime_gizi` tersedia dari Menu M, menu klinis Rawat Jalan, dan pencari formulir Rawat Inap. Catatan berulang menurut waktu, dengan petugas pemilik dan hak `catatan_adime_gizi`. Asesmen dan monitoring wajib; panjang keenam isian mengikuti skema. Pemeriksaan waktu registrasi, kunci tanggal, dan batas ubah/hapus 48 jam mengikuti handler Java. PDF formulir bersama menggantikan Jasper khusus; daftar lintas kunjungan memakai laporan Menu M. Klik manual, perbandingan cetak Jasper, dan pemakaian bersama Java belum diuji.
+
+## Pengkajian penyakit menular dan imunitas rendah — 5 Desember 2026
+
+Kedua formulir memakai tabel `penilaian_pasien_penyakit_menular` dan `penilaian_pasien_imunitas_rendah`, satu catatan per kunjungan, dengan dokter pemilik dan izin masing-masing. Keluhan, riwayat penyakit keluarga, diagnosa utama dan tambahan wajib; pilihan mengikuti Java dan skema. Handler Java tidak menerapkan batas 48 jam, kunci tanggal mundur, maupun pemeriksaan waktu registrasi. Form tersedia melalui Menu M, menu klinis Rawat Jalan, pencari formulir Rawat Inap dan menu pasien. PDF menggunakan formulir bersama, belum Jasper khusus. Fixture sintetis menguji penyimpanan, perubahan, penghapusan, validasi dan hak; klik manual, cetak Jasper dan penggunaan bersama Java belum diuji.
+
+## Pengkajian tambahan pasien geriatri — 5 Desember 2026
+
+Formulir `penilaian_tambahan_geriatri` tersedia di Menu M, Rawat Jalan, pencari formulir Rawat Inap dan menu pasien. Satu catatan per kunjungan; pegawai pemilik atau Admin Utama boleh mengubah dan menghapus dengan hak `penilaian_tambahan_pasien_geriatri`. Diagnosa medis wajib. Pertanyaan, pilihan dan nilai awal mengikuti Java; urutan pilihan riwayat imun mengikuti enum database sedangkan nilai awal tetap Tidak. Handler Java tidak menerapkan batas 48 jam, kunci tanggal mundur atau pemeriksaan waktu registrasi. PDF formulir bersama menggantikan Jasper khusus. Klik manual, perbandingan cetak Jasper dan pemakaian bersama Java belum diuji.
+
+## Pengkajian pasien keracunan — 5 Desember 2026
+
+Formulir `penilaian_pasien_keracunan` mendukung satu catatan per kunjungan dan hak `penilaian_pasien_keracunan`. Keluhan, riwayat penyakit sekarang, nama dan jumlah bahan serta diagnosis wajib sesuai handler simpan dan ubah Java. Dokter pemilik atau Admin Utama boleh mengubah dan menghapus. Handler Java tidak menerapkan batas 48 jam, kunci tanggal mundur atau pemeriksaan waktu registrasi. Form tersedia melalui Menu M, Rawat Jalan, pencari formulir Rawat Inap dan menu pasien. Cetak memakai PDF formulir bersama, bukan Jasper khusus; klik manual, perbandingan cetak dan penggunaan bersama Java belum diuji.

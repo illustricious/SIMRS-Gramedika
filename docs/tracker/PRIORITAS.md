@@ -29,3 +29,11 @@ Perkembangan 3 Desember: Edukasi Pasien & Keluarga Rawat Jalan ditambahkan sebag
 
 
 Perkembangan 3 Desember: Pengkajian Ulang Nyeri kini bisa diisi berkali-kali per kunjungan. Tes belum dijalankan; batas implementasi tercatat pada [audit rekam medis](AUDIT_REKAM_MEDIS.md#pengkajian-ulang-nyeri-3-desember-2026).
+
+Perkembangan 5 Desember: Catatan ADIME Gizi kini mendukung isian per kunjungan, bukan hanya daftar. Rincian aturan dan batas cetak tercatat di [audit rekam medis](AUDIT_REKAM_MEDIS.md#catatan-adime-gizi--5-desember-2026).
+
+Perkembangan 5 Desember: Pengkajian Pasien Penyakit Menular dan Imunitas Rendah kini bisa diisi per kunjungan. Lihat [audit rekam medis](AUDIT_REKAM_MEDIS.md#pengkajian-penyakit-menular-dan-imunitas-rendah--5-desember-2026).
+
+Perkembangan 5 Desember: Pengkajian Tambahan Pasien Geriatri bisa diisi per kunjungan. Lihat [audit rekam medis](AUDIT_REKAM_MEDIS.md#pengkajian-tambahan-pasien-geriatri--5-desember-2026).
+
+Perkembangan 5 Desember: Pengkajian Pasien Keracunan bisa diisi per kunjungan. Lihat [audit rekam medis](AUDIT_REKAM_MEDIS.md#pengkajian-pasien-keracunan--5-desember-2026).

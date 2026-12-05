@@ -8,16 +8,13 @@
         KeyDown="OnKeyDown">
 
     <!--
-        Native version of the legacy KhanzaAntrianLoket jar ("::[ Antrian Registrasi Pasien ]::"):
-        the operator picks a loket and a number and presses Antri, which REPLACES the single row of
-        antriloket (loket, antrian); the display half polls that row every 5 s. The legacy display
-        also speaks the number with pre-recorded MP3 words (./suara/*.mp3) — not ported here; a bell
-        rings when the called pair changes instead.
+        Panel operator dan papan bersama untuk antrean registrasi dan apotek.
+        Papan membaca panggilan aktif setiap 5 detik dan membunyikan bel ketika nomor berubah.
     -->
     <Grid ColumnDefinitions="360,*">
         <Border Grid.Column="0" Margin="12" Padding="14" BorderBrush="#FF9CCB9C" BorderThickness="1" CornerRadius="6" Background="White">
             <StackPanel Spacing="8">
-                <TextBlock Text="::[ Antrian Registrasi Pasien ]::" FontWeight="Bold" Foreground="#FF326432" />
+                <TextBlock Name="OperatorTitle" Text="::[ Antrian Registrasi Pasien ]::" FontWeight="Bold" Foreground="#FF326432" />
 
                 <TextBlock Text="Loket :" Margin="0,8,0,0" />
                 <ComboBox Name="LoketCombo" HorizontalAlignment="Stretch" />
@@ -38,7 +35,7 @@
 
         <Border Grid.Column="1" Margin="0,12,12,12" Padding="20" BorderBrush="#FF64C864" BorderThickness="2" CornerRadius="6" Background="#FFFAFFFA">
             <Grid RowDefinitions="Auto,*,*">
-                <TextBlock Text="Antrian Registrasi" FontSize="42" Foreground="#FF326432" />
+                <TextBlock Name="DisplayTitle" Text="Antrian Registrasi" FontSize="42" Foreground="#FF326432" />
                 <Border Grid.Row="1" Margin="0,12" BorderBrush="#FF96FA96" BorderThickness="1" CornerRadius="4">
                     <Grid RowDefinitions="Auto,*">
                         <TextBlock Text="No.Antrian :" FontSize="28" Foreground="#FF326432" Margin="12,6" />

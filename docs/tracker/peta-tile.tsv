@@ -748,7 +748,7 @@ M	btnResumePasienRanap	Resume Pasien Ranap	RMDataResumePasienRanap	ya	baca saja	
 M	btnSkriningGiziLanjut	Skrining Gizi Lanjut	RMDataSkriningGiziLanjut	ya	formulir	tulis ada
 M	btnAsuhanGizi	Asuhan Gizi	RMDataAsuhanGizi	ya	baca saja	hanya baca
 M	btnMonitoringAsuhanGizi	Monitoring Asuhan Gizi	RMDataMonitoringAsuhanGizi	ya	formulir	tulis ada
-M	btnCatatanADIMEGizi	Catatan ADIME Gizi	RMCatatanADIMEGizi	ya	baca saja	hanya baca
+M	btnCatatanADIMEGizi	Catatan ADIME Gizi	RMCatatanADIMEGizi	ya	formulir	tulis ada
 M	btnSkriningNutrisiDewasa	Skrining Nutrisi Pasien Dewasa	RMSkriningNutrisiDewasa	ya	formulir	tulis ada
 M	btnSkriningNutrisiLansia	Skrining Nutrisi Pasien Lansia	RMSkriningNutrisiLansia	ya	formulir	tulis ada
 M	btnSkriningNutrisiAnak	Skrining Nutrisi Pasien Anak	RMSkriningNutrisiAnak	ya	formulir	tulis ada
@@ -825,16 +825,16 @@ M	btnHasilPemeriksaanECHOPediatrik	Hasil Pemeriksaan ECHO Pediatrik	RMHasilPemer
 M	btnHasilEndoskopiFaringLaring	Hasil Endoskopi Faring/Laring	RMHasilEndoskopiFaringLaring	ya	baca saja	hanya baca
 M	btnHasilEndoskopiHidung	Hasil Endoskopi Hidung	RMHasilEndoskopiHidung	ya	baca saja	hanya baca
 M	btnHasilEndoskopiTelinga	Hasil Endoskopi Telinga	RMHasilEndoskopiTelinga	ya	baca saja	hanya baca
-M	btnPenilaianTambahanGeriatri	Pengkajian Tambahan Pasien Geriatri	RMPenilaianTambahanGeriatri	ya	baca saja	hanya baca
+M	btnPenilaianTambahanGeriatri	Pengkajian Tambahan Pasien Geriatri	RMPenilaianTambahanGeriatri	ya	formulir	tulis ada
 M	btnPenilaianTambahanBunuhDiri	Pengkajian Tambahan Bunuh Diri	RMPenilaianTambahanBunuhDiri	ya	baca saja	hanya baca
 M	btnPenilaianTambahanPerilakuKekerasan	Pengkajian Tambahan Perilaku Kekerasan	RMPenilaianTambahanPerilakuKekerasan	ya	baca saja	hanya baca
 M	btnPenilaianTambahanMelarikanDiri	Pengkajian Tambahan Melarikan Diri	RMPenilaianTambahanMelarikanDiri	ya	baca saja	hanya baca
 M	btnPenilaianPasienTerminal	Pengkajian Pasien Terminal	RMPenilaianPasienTerminal	ya	formulir	tulis ada
 M	btnPenilaianKorbanKekerasan	Pengkajian Korban Kekerasan	RMPenilaianKorbanKekerasan	ya	baca saja	hanya baca
-M	btnPenilaianPasienPenyakitMenular	Pengkajian Pasien Penyakit Menular	RMPenilaianPasienPenyakitMenular	ya	baca saja	hanya baca
-M	btnPenilaianPasienImunitasRendah	Pengkajian Pasien Imunitas Rendah	RMPenilaianPasienImunitasRendah	ya	baca saja	hanya baca
+M	btnPenilaianPasienPenyakitMenular	Pengkajian Pasien Penyakit Menular	RMPenilaianPasienPenyakitMenular	ya	formulir	tulis ada
+M	btnPenilaianPasienImunitasRendah	Pengkajian Pasien Imunitas Rendah	RMPenilaianPasienImunitasRendah	ya	formulir	tulis ada
 M	btnPenilaianDerajatDehidrasi	Pengkajian Derajat Dehidrasi	RMPenilaianDerajatDehidrasi	ya	baca saja	hanya baca
-M	btnPenilaianPasienKeracunan	Pengkajian Pasien Keracunan	RMPenilaianPasienKeracunan	ya	baca saja	hanya baca
+M	btnPenilaianPasienKeracunan	Pengkajian Pasien Keracunan	RMPenilaianPasienKeracunan	ya	formulir	tulis ada
 M	btnPenilaianLevelKecemasanRanapAnak	Pengkajian Level Kecemasan Ranap Anak	RMPenilaianLevelKecemasanRanapAnak	ya	baca saja	hanya baca
 M	btnCatatanObservasiIGD	Catatan Observasi IGD	RMDataCatatanObservasiIGD	ya	formulir	tulis ada
 M	btnCatatanObservasiRanap	Catatan Observasi Ranap	RMDataCatatanObservasiRanap	ya	formulir	tulis ada

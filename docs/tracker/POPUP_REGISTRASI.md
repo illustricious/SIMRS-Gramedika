@@ -83,7 +83,7 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | RM Gawat Darurat → Pengkajian Awal Keperawatan IGD | kurang | 1624 |
 | RM Gawat Darurat → Pengkajian Awal Medis IGD | kurang | 1640 |
 | RM Gawat Darurat → Pengkajian Awal Medis IGD Psikiatri | kurang | 1656 |
-| RM Gawat Darurat → Pengkajian Pasien Keracunan | kurang | 1672 |
+| RM Gawat Darurat → Pengkajian Pasien Keracunan | sebagian | 1672 |
 | RM Gawat Darurat → Pengkajian Restrain | kurang | 1703 |
 | RM Gawat Darurat → Pemantauan PEWS Anak | kurang | 1719 |
 | RM Gawat Darurat → Pemantauan EWS Dewasa | kurang | 1735 |
@@ -123,14 +123,14 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | Risiko Jatuh & Fungsional → Pengkajian Lanjutan Risiko Jatuh Geriatri | kurang | 19612 |
 | Risiko Jatuh & Fungsional → MnPenilaianRisikoJatuhPsikiatri | kurang | 19613 |
 | Risiko Jatuh & Fungsional → Pengkajian Lanjutan Skrining Fungsional | kurang | 19614 |
-| Pengkajian Lain-lain → Pengkajian Tambahan Pasien Geriatri | kurang | 19683 |
+| Pengkajian Lain-lain → Pengkajian Tambahan Pasien Geriatri | sebagian | 19683 |
 | Pengkajian Lain-lain → Pengkajian Tambahan Bunuh Diri | kurang | 19684 |
 | Pengkajian Lain-lain → Pengkajian Tambahan Perilaku Kekerasan | kurang | 19685 |
 | Pengkajian Lain-lain → Pengkajian Tambahan Melarikan Diri | kurang | 19686 |
 | Pengkajian Lain-lain → Pengkajian Pasien Terminal | sebagian | 19687 |
 | Pengkajian Lain-lain → Pengkajian Korban Kekerasan | kurang | 19688 |
-| Pengkajian Lain-lain → Pengkajian Pasien Penyakit Menular | kurang | 19689 |
-| Pengkajian Lain-lain → Pengkajian Pasien Imunitas Rendah | kurang | 19690 |
+| Pengkajian Lain-lain → Pengkajian Pasien Penyakit Menular | sebagian | 19689 |
+| Pengkajian Lain-lain → Pengkajian Pasien Imunitas Rendah | sebagian | 19690 |
 | Pengkajian Lain-lain → Pengkajian Derajat Dehidrasi | kurang | 19691 |
 | Pengkajian Lain-lain → Pengkajian Medical Check Up | kurang | 19692 |
 | Pengkajian Lain-lain → Hemodialisa | kurang | 19693 |

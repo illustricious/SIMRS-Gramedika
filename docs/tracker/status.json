@@ -524,8 +524,8 @@
     "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMIGD|MnPenilaianPasienKeracunan": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu menyediakan formulir keracunan melalui katalog FormKlinis; lihat AUDIT_REKAM_MEDIS.md."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMIGD|MnPengkajianRestrain": {
     "status": "kurang",
@@ -696,8 +696,8 @@
     "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnPenilaianLain|MnPenilaianTambahanGeriatri": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu menyediakan formulir geriatri melalui katalog FormKlinis; lihat AUDIT_REKAM_MEDIS.md."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnPenilaianLain|MnPenilaianTambahanBunuhDiri": {
     "status": "kurang",
@@ -720,12 +720,12 @@
     "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnPenilaianLain|MnPenilaianPasienPenyakitMenular": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu menyediakan formulir penyakit menular melalui katalog FormKlinis; lihat AUDIT_REKAM_MEDIS.md."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnPenilaianLain|MnPenilaianPasienImunitasRendah": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu menyediakan formulir imunitas rendah melalui katalog FormKlinis; lihat AUDIT_REKAM_MEDIS.md."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnPenilaianLain|MnPenilaianDerajatDehidrasi": {
     "status": "kurang",
@@ -2305,7 +2305,39 @@
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnCatatanADIMEGizi": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnCatatanADIMEGizi baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "RawatJalanKunjunganView membuka FormKlinisView untuk catatan ADIME kunjungan terpilih; rincian dan batas di AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMCatatanADIMEGizi.java|RMCatatanADIMEGizi": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.CatatanAdimeGizi dan FormKlinisService menyediakan catatan per kunjungan; PDF bersama dan batas dijelaskan di AUDIT_REKAM_MEDIS.md."
+  },
+  "tile|M|btnCatatanADIMEGizi": {
+    "status": "sebagian",
+    "bukti": "MenuMSpecs dan FormLainLain.CatatanAdimeGizi menyediakan daftar dan formulir; lihat AUDIT_REKAM_MEDIS.md."
+  },
+  "tile|M|btnPenilaianTambahanGeriatri": {
+    "status": "sebagian",
+    "bukti": "MenuMSpecs dan FormLainLain.PenilaianTambahanGeriatri menyediakan daftar dan formulir; lihat AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianTambahanGeriatri.java|RMPenilaianTambahanGeriatri": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.PenilaianTambahanGeriatri dan FormKlinisService menyediakan isian per kunjungan; lihat AUDIT_REKAM_MEDIS.md."
+  },
+  "tile|M|btnPenilaianPasienPenyakitMenular": {
+    "status": "sebagian",
+    "bukti": "MenuMSpecs dan FormLainLain.PasienPenyakitMenular menyediakan daftar dan formulir; lihat AUDIT_REKAM_MEDIS.md."
+  },
+  "tile|M|btnPenilaianPasienImunitasRendah": {
+    "status": "sebagian",
+    "bukti": "MenuMSpecs dan FormLainLain.PasienImunitasRendah menyediakan daftar dan formulir; lihat AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianPasienPenyakitMenular.java|RMPenilaianPasienPenyakitMenular": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.PasienPenyakitMenular dan FormKlinisService menyediakan isian per kunjungan; lihat AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianPasienImunitasRendah.java|RMPenilaianPasienImunitasRendah": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.PasienImunitasRendah dan FormKlinisService menyediakan isian per kunjungan; lihat AUDIT_REKAM_MEDIS.md."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnKonselingFarmasi": {
     "status": "sebagian",
@@ -2341,15 +2373,23 @@
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnPenilaianPasienPenyakitMenular": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnPenilaianPasienPenyakitMenular baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "RawatJalanKunjunganView membuka FormKlinisView penyakit menular dari kunjungan terpilih; lihat AUDIT_REKAM_MEDIS.md."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnPenilaianPasienKeracunan": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnPenilaianPasienKeracunan baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "RawatJalanKunjunganView membuka FormKlinisView keracunan dari kunjungan terpilih; lihat AUDIT_REKAM_MEDIS.md."
+  },
+  "tile|M|btnPenilaianPasienKeracunan": {
+    "status": "sebagian",
+    "bukti": "MenuMSpecs dan FormLainLain.PenilaianPasienKeracunan menyediakan daftar dan formulir; lihat AUDIT_REKAM_MEDIS.md."
+  },
+  "jendela|rekammedis/RMPenilaianPasienKeracunan.java|RMPenilaianPasienKeracunan": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.PenilaianPasienKeracunan dan FormKlinisService menyediakan isian per kunjungan; lihat AUDIT_REKAM_MEDIS.md."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnPenilaianTambahanGeriatri": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnPenilaianTambahanGeriatri baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "RawatJalanKunjunganView membuka FormKlinisView geriatri dari kunjungan terpilih; lihat AUDIT_REKAM_MEDIS.md."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnPenilaianTambahanBunuhDiri": {
     "status": "sebagian",
@@ -2453,7 +2493,7 @@
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnPenilaianPasienImunitasRendah": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnPenilaianPasienImunitasRendah baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "RawatJalanKunjunganView membuka FormKlinisView imunitas rendah dari kunjungan terpilih; lihat AUDIT_REKAM_MEDIS.md."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnCatatanKeseimbanganCairan": {
     "status": "kurang",
@@ -3220,8 +3260,8 @@
     "bukti": "simrskhanza/DlgRawatInap.java:6886 - Handler membuka RMDataMonitoringAsuhanGizi dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnCatatanADIMEGizi": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:7783 - Handler membuka RMCatatanADIMEGizi dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "Pencari formulir RawatInapView membuka Catatan ADIME Gizi untuk kunjungan terpilih; rincian dan batas di AUDIT_REKAM_MEDIS.md."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnKonselingFarmasi": {
     "status": "kurang",
@@ -3256,12 +3296,12 @@
     "bukti": "simrskhanza/DlgRawatInap.java:7987 - Handler membuka RMPenilaianLevelKecemasanRanapAnak dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnPenilaianPasienPenyakitMenular": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:7681 - Handler membuka RMPenilaianPasienPenyakitMenular dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "Pencari formulir RawatInapView membuka formulir penyakit menular; lihat AUDIT_REKAM_MEDIS.md."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnPenilaianTambahanGeriatri": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:7341 - Handler membuka RMPenilaianTambahanGeriatri dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "Pencari formulir RawatInapView membuka formulir geriatri; lihat AUDIT_REKAM_MEDIS.md."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnPenilaianTambahanBunuhDiri": {
     "status": "kurang",
@@ -3336,8 +3376,8 @@
     "bukti": "simrskhanza/DlgRawatInap.java:8406 - Handler membuka RMPenilaianAwalKeperawatanRanapBayiAnak dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnPenilaianPasienImunitasRendah": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:8318 - Handler membuka RMPenilaianPasienImunitasRendah dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "Pencari formulir RawatInapView membuka formulir imunitas rendah; lihat AUDIT_REKAM_MEDIS.md."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnCatatanKeseimbanganCairan": {
     "status": "kurang",
@@ -5630,5 +5670,9 @@
   "aksi|rekammedis/RMLayananKedokteranFisikRehabilitasi.java|BtnRefreshPhoto1": {
     "status": "sebagian",
     "bukti": "Bukti Foto menampilkan pratinjau foto Gramedika dan status keberadaan bukti lama Khanza."
+  },
+  "aksi|simrskhanza/frmUtama.java|MnRekapHadir5": {
+    "status": "sebagian",
+    "bukti": "AntrianApotekRepository dan AntrianLoketWindow — panggil, reset, stop dan papan lokal memakai antriapotek. Papan memakai bel saat nomor berubah; pengucapan angka Java belum tersedia."
   }
 }

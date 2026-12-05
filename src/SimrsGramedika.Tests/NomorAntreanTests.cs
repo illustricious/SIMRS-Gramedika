@@ -75,6 +75,31 @@ public class NomorAntreanTests
     }
 
     [FixtureFact]
+    public async Task ApotekMenggantiSatuPanggilanAktif()
+    {
+        var settings = new DatabaseSettings
+        {
+            Host = "127.0.0.1", Port = int.Parse(Environment.GetEnvironmentVariable("SIMRS_ANTREAN_FIXTURE_PORT")!),
+            Database = "simrs_antrean_fixture", User = "root",
+            Password = Environment.GetEnvironmentVariable("SIMRS_ANTREAN_FIXTURE_PASSWORD") ?? "",
+        };
+        var repo = new AntrianApotekRepository(settings);
+        await using var db = await Db.OpenAsync(settings);
+        Assert.Null(await repo.BacaAsync());
+        await db.ExecAsync("INSERT INTO antriapotek VALUES (1,3),(1,3),(2,5)");
+        await Task.WhenAll(repo.PanggilAsync(1, 3), repo.PanggilAsync(1, 3));
+        Assert.Equal(new AntrianLoketCall(1, 3), await repo.BacaAsync());
+        Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM antriapotek"));
+        await Task.WhenAll(repo.PanggilAsync(2, 4), repo.PanggilAsync(3, 5));
+        Assert.Contains(await repo.BacaAsync(), new[] { new AntrianLoketCall(2, 4), new AntrianLoketCall(3, 5) });
+        Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM antriapotek"));
+        await repo.PanggilAsync(9, 8);
+        Assert.Equal(new AntrianLoketCall(9, 8), await repo.BacaAsync());
+        await repo.StopAsync();
+        Assert.Null(await repo.BacaAsync());
+    }
+
+    [FixtureFact]
     public async Task PresensiTopbarMembatasiCutiKePegawaiYangLogin()
     {
         var settings = new DatabaseSettings

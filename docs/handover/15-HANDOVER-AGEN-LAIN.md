@@ -8,6 +8,20 @@ Menulis ulang SIMRS Khanza (Java Swing) menjadi aplikasi C#, .NET 10 dan Avaloni
 
 ## Posisi terbaru
 
+Pengkajian Pasien Keracunan dapat diisi per kunjungan; lihat [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md#pengkajian-pasien-keracunan--5-desember-2026).
+
+Pengkajian Tambahan Pasien Geriatri dapat diisi per kunjungan; lihat [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md#pengkajian-tambahan-pasien-geriatri--5-desember-2026).
+
+Pengkajian Pasien Penyakit Menular dan Imunitas Rendah dapat diisi per kunjungan; rincian dan batasnya di [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md#pengkajian-penyakit-menular-dan-imunitas-rendah--5-desember-2026).
+
+Catatan ADIME Gizi kini dapat diisi melalui katalog formulir per kunjungan; aturan dan keterbatasan di [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md#catatan-adime-gizi--5-desember-2026).
+
+Antrean Apotek 1 memiliki operator dan papan desktop melalui menu Anjungan & Antrian. Panggilan memakai tabel `antriapotek`; bel menggantikan pengucapan angka Java. Rincian dan batasnya di [audit antrean](../tracker/AUDIT_ANTREAN.md#antrean-apotek-1--5-desember-2026).
+
+Peta fungsi yang diperbarui mencatat 1.155 dari 2.202 pasangan tabel dan aksi tulis (52%); ini analisis statis dan batas atas, bukan ukuran kesetaraan alur.
+
+Fixture sintetis 5 Desember lulus: backup 5 (1 dilewati), fixture 112, alur penunjang 1, skema penuh 49, serta tes tanpa database 263 (67 dilewati). Klik operator apotek dan penggunaan bersama Java belum diuji.
+
 Enam layar Dashboard yang sebelumnya membuka PHP kini tampil langsung di C#. Antrean Foto KFR juga bisa dibuka dari Anjungan & Antrian. Simpan dan pratinjau berkas foto di Gramedika memakai migrasi `20261205_bukti_foto_kfr.sql`. Presensi Pegawai dan Penggajian masih memakai webapps. Lihat [audit antrean](../tracker/AUDIT_ANTREAN.md#dashboard-desktop--5-desember-2026).
 
 Layanan KFR bisa mengirim kunjungan tersimpan ke antrean kamera Khanza dan mengecek apakah bukti foto sudah tercatat. Penggantian permintaan aktif dan pelepasan tautan bukti sebelumnya dikonfirmasi dari formulir. Lihat [audit kamera KFR](../tracker/AUDIT_REKAM_MEDIS.md#kamera-layanan-kfr--5-desember-2026).

@@ -1,6 +1,7 @@
 # Builds SIMRS Gramedika installers for every platform.
 #   - Manually (Actions > Build installers > Run workflow): packages are attached to the run as artifacts.
-#   - On a tag "v*" (e.g. v1.1.0): the same packages are published as a GitHub Release.
+#   - On a v0.5.0-alpha.* tag: build artifacts only; no GitHub Release is created.
+#   - Other eligible v* tags may publish a GitHub Release.
 name: Build installers
 
 on:
@@ -53,7 +54,7 @@ jobs:
           if-no-files-found: error
 
   linux:
-    name: Linux (.deb, amd64)
+    name: Linux (.deb and .rpm, x64)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -71,10 +72,46 @@ jobs:
       - name: Build .deb
         shell: pwsh
         run: ./installer/build-installers.ps1 -Only linux -Arch x64 -LinuxDebOnly -Version $env:VERSION
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25'
+          cache: false
+      - name: Build .rpm
+        run: |
+          go install github.com/goreleaser/nfpm/v2/cmd/nfpm@v2.43.3
+          printf '#!/bin/sh\nexec /opt/simrs-gramedika/SimrsGramedika.UI "$@"\n' > launcher.sh
+          chmod +x launcher.sh
+          cat > nfpm.yaml <<EOF
+          name: simrs-gramedika
+          arch: amd64
+          platform: linux
+          version: $VERSION
+          release: 1
+          maintainer: RSU Gramedika <it@localhost>
+          homepage: https://github.com/${{ github.repository }}
+          description: SIMRS Gramedika desktop application.
+          contents:
+            - src: ./publish/linux-x64/
+              dst: /opt/simrs-gramedika
+              type: tree
+            - src: ./launcher.sh
+              dst: /usr/bin/simrs-gramedika
+              file_info: { mode: 0755 }
+            - src: ./installer/linux/simrs-gramedika.desktop
+              dst: /usr/share/applications/simrs-gramedika.desktop
+            - src: ./installer/linux/simrs-gramedika.png
+              dst: /usr/share/icons/hicolor/256x256/apps/simrs-gramedika.png
+          overrides:
+            rpm:
+              recommends: [fontconfig, libicu]
+          EOF
+          "$(go env GOPATH)/bin/nfpm" package --packager rpm --config nfpm.yaml --target dist/
       - uses: actions/upload-artifact@v4
         with:
           name: linux
-          path: dist/*_amd64.deb
+          path: |
+            dist/*_amd64.deb
+            dist/*.rpm
           if-no-files-found: error
 
   macos:
@@ -142,7 +179,7 @@ jobs:
 
   release:
     name: GitHub Release
-    if: github.ref_type == 'tag'
+    if: github.ref_type == 'tag' && !startsWith(github.ref_name, 'v0.5.0-alpha.')
     needs: [windows, linux, macos]
     runs-on: ubuntu-latest
     steps:

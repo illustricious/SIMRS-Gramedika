@@ -13,10 +13,20 @@ public partial class AntrianLoketWindow : GramedikaWindow
     private AntrianLoketCall? _last;
     private bool _ready;
     private bool _busy;
+    private readonly bool _apotek;
 
-    public AntrianLoketWindow()
+    public AntrianLoketWindow() : this(false) { }
+
+    internal AntrianLoketWindow(bool apotek)
     {
         InitializeComponent();
+        _apotek = apotek;
+        if (apotek)
+        {
+            Title = "Antrian Apotek";
+            this.FindControl<TextBlock>("OperatorTitle")!.Text = "Operator Apotek";
+            this.FindControl<TextBlock>("DisplayTitle")!.Text = Title;
+        }
         _ready = true;
 
         var combo = this.FindControl<ComboBox>("LoketCombo")!;
@@ -40,8 +50,7 @@ public partial class AntrianLoketWindow : GramedikaWindow
         _busy = true;
         try
         {
-            using var db = SimrsGramedikaDbContextFactory.Create(DatabaseSettings.Load());
-            var call = await new AntrianRepository(db).GetLoketAsync();
+            var call = await BacaAsync();
             if (call is null)
             {
                 _last = null;
@@ -56,7 +65,9 @@ public partial class AntrianLoketWindow : GramedikaWindow
             // Jangan menimpa nomor yang sedang diketik pada setiap polling.
             if (_last != call)
             {
-                this.FindControl<TextBox>("NomorBox")!.Text = (call.Antrian + 1).ToString();
+                var nomor = this.FindControl<TextBox>("NomorBox")!;
+                if (!nomor.IsKeyboardFocusWithin)
+                    nomor.Text = Math.Min((long)call.Antrian + 1, int.MaxValue).ToString();
                 AntrianBoards.PlayBell(1);
             }
             _last = call;
@@ -69,6 +80,14 @@ public partial class AntrianLoketWindow : GramedikaWindow
         {
             _busy = false;
         }
+    }
+
+    private async Task<AntrianLoketCall?> BacaAsync()
+    {
+        var settings = DatabaseSettings.Load();
+        if (_apotek) return await new AntrianApotekRepository(settings).BacaAsync();
+        using var db = SimrsGramedikaDbContextFactory.Create(settings);
+        return await new AntrianRepository(db).GetLoketAsync();
     }
 
     private async void OnAntriClick(object? sender, RoutedEventArgs e)
@@ -85,8 +104,13 @@ public partial class AntrianLoketWindow : GramedikaWindow
         var loket = int.Parse((string)this.FindControl<ComboBox>("LoketCombo")!.SelectedItem!);
         try
         {
-            using var db = SimrsGramedikaDbContextFactory.Create(DatabaseSettings.Load());
-            await new AntrianRepository(db).SetLoketAsync(loket, antrian);
+            var settings = DatabaseSettings.Load();
+            if (_apotek) await new AntrianApotekRepository(settings).PanggilAsync(loket, antrian);
+            else
+            {
+                using var db = SimrsGramedikaDbContextFactory.Create(settings);
+                await new AntrianRepository(db).SetLoketAsync(loket, antrian);
+            }
             status.Text = $"Loket {loket} memanggil nomor {antrian}.";
         }
         catch (Exception ex)
@@ -105,8 +129,13 @@ public partial class AntrianLoketWindow : GramedikaWindow
         var status = this.FindControl<TextBlock>("StatusText")!;
         try
         {
-            using var db = SimrsGramedikaDbContextFactory.Create(DatabaseSettings.Load());
-            await new AntrianRepository(db).ClearLoketAsync();
+            var settings = DatabaseSettings.Load();
+            if (_apotek) await new AntrianApotekRepository(settings).StopAsync();
+            else
+            {
+                using var db = SimrsGramedikaDbContextFactory.Create(settings);
+                await new AntrianRepository(db).ClearLoketAsync();
+            }
             _last = null;
             this.FindControl<TextBlock>("NomorText")!.Text = "-";
             this.FindControl<TextBlock>("LoketText")!.Text = "-";

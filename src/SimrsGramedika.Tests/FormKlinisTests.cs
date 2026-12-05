@@ -12,6 +12,17 @@ namespace SimrsGramedika.Tests;
 
 public sealed class FormKlinisTests
 {
+    [Fact]
+    public void GeriatriMemakaiPilihanAwalRiwayatImunSepertiJava()
+    {
+        var form = Assert.IsType<FormKlinis>(FormKlinisKatalog.Cari("btnPenilaianTambahanGeriatri"));
+        var riwayat = form.Isian.Where(i => i.Kolom.StartsWith("riwayat_immuno_", StringComparison.Ordinal)).ToArray();
+        Assert.Equal(11, riwayat.Length);
+        Assert.All(riwayat, i => Assert.Equal("Tidak", i.Awal));
+        Assert.True(form.SatuPerKunjungan);
+        Assert.False(form.Batas48Jam || form.IkutKunciTanggal || form.CekWaktuRegistrasi);
+    }
+
     [Theory]
     [InlineData(1, 3, 1, 2, 1, "0", "42-49")]
     [InlineData(1, 2, 1, 1, 1, "2", "42-49")]
@@ -463,6 +474,13 @@ public sealed class FormKlinisTests
             await service.SimpanAsync(sekarang, "P2", isi);
             var (kunjungan, daftar) = await service.MuatAsync();
             var catatan = Assert.Single(daftar);
+            if (form.Tile == "btnCatatanADIMEGizi")
+            {
+                await service.SimpanAsync(sekarang.AddSeconds(-1), "", isi);
+                var dua = (await service.MuatAsync()).Catatan;
+                Assert.Equal(2, dua.Count);
+                await service.HapusAsync(dua.Single(c => c.Waktu != sekarang));
+            }
             if (form.Tile == "btnLaporanTindakan")
             {
                 var laporanTindakan = MenuMSpecs.Reports[form.Tile];

@@ -11,14 +11,14 @@ Gramedika, tetapi validasi, jurnal, cetak dan cabang layarnya belum tentu setara
 
 | Ukuran | Ada | Total | Persen |
 |---|---:|---:|---:|
-| Pasangan tabel dan aksi tulis (tambah/ubah/hapus) yang dilakukan jendela Java | 1140 | 2202 | 52% |
-| Tabel yang ditulis jendela Java dan juga ditulis Gramedika | 517 | 980 | 53% |
-| Jendela Java yang menulis data, seluruh tulisannya ada | 375 | 743 | 50% |
-| Jendela Java yang menulis data, minimal sebagian ada | 515 | 743 | 69% |
+| Pasangan tabel dan aksi tulis (tambah/ubah/hapus) yang dilakukan jendela Java | 1155 | 2202 | 52% |
+| Tabel yang ditulis jendela Java dan juga ditulis Gramedika | 522 | 980 | 53% |
+| Jendela Java yang menulis data, seluruh tulisannya ada | 380 | 743 | 51% |
+| Jendela Java yang menulis data, minimal sebagian ada | 520 | 743 | 70% |
 
 Angka di atas tidak memasukkan bridging, tabel sementara, catatan sistem, jurnal dan riwayat stok.
 
-Dari 375 jendela yang seluruh tulisannya ada, 181 tercakup oleh layar master generik (tambah/ubah/hapus satu tabel).
+Dari 380 jendela yang seluruh tulisannya ada, 181 tercakup oleh layar master generik (tambah/ubah/hapus satu tabel).
 
 ## Jendela alur inti
 
@@ -41,13 +41,13 @@ Aksi tulis adalah pasangan tabel dan tambah/ubah/hapus. "Ada" di sini juga batas
 
 ## Sisa pekerjaan menurut jenis
 
-Jendela yang menulis data dan belum seluruhnya ada: 368. Setiap jendela dihitung sekali, pada baris pertama yang cocok.
+Jendela yang menulis data dan belum seluruhnya ada: 363. Setiap jendela dihitung sekali, pada baris pertama yang cocok.
 
 | Jenis | Jendela | Di antaranya sebagian | Dibuka dari alur inti |
 |---|---:|---:|---:|
 | Transaksi stok (riwayat stok, sebagian besar juga jurnal) | 56 | 32 | 4 |
 | Pembayaran, tagihan dan jurnal tanpa stok | 42 | 13 | 8 |
-| Formulir rekam medis dengan satu tabel isi | 41 | 5 | 39 |
+| Formulir rekam medis dengan satu tabel isi | 36 | 5 | 34 |
 | Formulir rekam medis dengan tabel tambahan | 35 | 3 | 30 |
 | Surat dan persetujuan | 39 | 11 | 30 |
 | Restore data terhapus | 15 | 13 | 0 |
@@ -57,9 +57,9 @@ Jendela yang menulis data dan belum seluruhnya ada: 368. Setiap jendela dihitung
 
 | Status | Jendela |
 |---|---:|
-| tulis ada | 375 |
+| tulis ada | 380 |
 | tulis sebagian | 140 |
-| hanya baca | 224 |
+| hanya baca | 219 |
 | baca ada | 505 |
 | baca sebagian | 12 |
 | belum ada | 5 |
@@ -85,7 +85,7 @@ Jendela yang menulis data dan belum seluruhnya ada: 368. Setiap jendela dihitung
 | pcraicra | 12 | 10 | 0 | 9 | 1 | 0 | 51% |
 | permintaan | 17 | 17 | 7 | 7 | 3 | 0 | 59% |
 | perpustakaan | 16 | 12 | 9 | 2 | 1 | 0 | 70% |
-| rekammedis | 252 | 228 | 152 | 8 | 67 | 1 | 60% |
+| rekammedis | 252 | 228 | 157 | 8 | 62 | 1 | 62% |
 | restore | 18 | 18 | 3 | 13 | 2 | 0 | 54% |
 | setting | 34 | 30 | 16 | 13 | 1 | 0 | 77% |
 | simrskhanza | 71 | 54 | 20 | 27 | 7 | 0 | 45% |
@@ -116,7 +116,7 @@ tulisnya lihat status jendelanya. "?" berarti jendela Java tidak terpetakan dari
 | J | 96 | 6 | 4 | 0 | 2 | 0 | 0 |
 | K | 87 | 54 | 22 | 0 | 32 | 0 | 0 |
 | L | 183 | 97 | 0 | 0 | 0 | 97 | 3 |
-| M | 255 | 242 | 163 | 2 | 77 | 0 | 1 |
+| M | 255 | 242 | 168 | 2 | 72 | 0 | 1 |
 | N | 11 | 11 | 2 | 0 | 9 | 0 | 0 |
 | O | 113 | 0 | 0 | 0 | 0 | 0 | 0 |
 | P | 45 | 43 | 12 | 0 | 31 | 0 | 0 |
@@ -127,7 +127,7 @@ tulisnya lihat status jendelanya. "?" berarti jendela Java tidak terpetakan dari
 | U | 30 | 29 | 21 | 8 | 0 | 0 | 0 |
 
 Tile di luar menu L: 1041. Yang di Java menulis data tetapi tile Gramedika hanya menampilkan:
-**209**.
+**204**.
 
 ## Celah terpenting
 
@@ -151,7 +151,6 @@ membuka jendela itu, lalu jumlah pembuka. Urutan ini ukuran keterhubungan, bukan
 | DlgPeriksaRadiologi | simrskhanza | 6 | 7 | gambar_radiologi tambah, order_out ubah |
 | DlgPermintaanKonsultasiMedik | permintaan | 6 | 7 | jawaban_konsultasi_medik tambah, konsultasi_medik hapus, konsultasi_medik tambah, konsultasi_medik ubah |
 | DlgPermintaanKonsultasiPerawat | permintaan | 6 | 7 | jawaban_konsultasi_perawat tambah, konsultasi_perawat hapus, konsultasi_perawat tambah, konsultasi_perawat ubah |
-| RMCatatanADIMEGizi | rekammedis | 6 | 7 | catatan_adime_gizi hapus, catatan_adime_gizi tambah, catatan_adime_gizi ubah |
 | RMCatatanPersalinan | rekammedis | 6 | 7 | catatan_persalinan hapus, catatan_persalinan tambah, catatan_persalinan ubah |
 | RMChecklistKesiapanAnestesi | rekammedis | 6 | 7 | checklist_kesiapan_anestesi hapus, checklist_kesiapan_anestesi tambah, checklist_kesiapan_anestesi ubah |
 | RMChecklistPemberianFibrinolitik | rekammedis | 6 | 7 | checklist_pemberian_fibrinolitik hapus, checklist_pemberian_fibrinolitik tambah, checklist_pemberian_fibrinolitik ubah |
@@ -169,10 +168,7 @@ membuka jendela itu, lalu jumlah pembuka. Urutan ini ukuran keterhubungan, bukan
 | RMPenilaianBishop | rekammedis | 6 | 7 | penilaian_bishop_scor hapus, penilaian_bishop_scor tambah, penilaian_bishop_scor ubah |
 | RMPenilaianDerajatDehidrasi | rekammedis | 6 | 7 | penilaian_dehidrasi hapus, penilaian_dehidrasi tambah, penilaian_dehidrasi ubah |
 | RMPenilaianKorbanKekerasan | rekammedis | 6 | 7 | penilaian_korban_kekerasan hapus, penilaian_korban_kekerasan tambah, penilaian_korban_kekerasan ubah |
-| RMPenilaianPasienImunitasRendah | rekammedis | 6 | 7 | penilaian_pasien_imunitas_rendah hapus, penilaian_pasien_imunitas_rendah tambah, penilaian_pasien_imunitas_rendah ubah |
-| RMPenilaianPasienPenyakitMenular | rekammedis | 6 | 7 | penilaian_pasien_penyakit_menular hapus, penilaian_pasien_penyakit_menular tambah, penilaian_pasien_penyakit_menular ubah |
 | RMPenilaianTambahanBunuhDiri | rekammedis | 6 | 7 | penilaian_tambahan_bunuh_diri hapus, penilaian_tambahan_bunuh_diri tambah, penilaian_tambahan_bunuh_diri ubah |
-| RMPenilaianTambahanGeriatri | rekammedis | 6 | 7 | penilaian_tambahan_geriatri hapus, penilaian_tambahan_geriatri tambah, penilaian_tambahan_geriatri ubah |
 | RMPenilaianTambahanMelarikanDiri | rekammedis | 6 | 7 | penilaian_tambahan_beresiko_melarikan_diri hapus, penilaian_tambahan_beresiko_melarikan_diri tambah, penilaian_tambahan_beresiko_melarikan_diri ubah |
 | RMPenilaianTambahanPerilakuKekerasan | rekammedis | 6 | 7 | penilaian_tambahan_perilaku_kekerasan hapus, penilaian_tambahan_perilaku_kekerasan tambah, penilaian_tambahan_perilaku_kekerasan ubah |
 | RMReaksiTransfusi | rekammedis | 6 | 7 | laporan_reaksi_transfusi hapus, laporan_reaksi_transfusi tambah, laporan_reaksi_transfusi ubah |
@@ -196,6 +192,10 @@ membuka jendela itu, lalu jumlah pembuka. Urutan ini ukuran keterhubungan, bukan
 | DlgCariObat2 | inventory | 4 | 6 | pcare_obat_diberikan tambah |
 | DlgCariTagihanOperasi | simrskhanza | 4 | 6 | operasi ubah |
 | SuratPernyataanMemilihDPJP | surat | 4 | 6 | antripernyataanmemilihdpjp tambah, bukti_surat_pernyataan_memilih_dpjp_saksikeluarga hapus, bukti_surat_pernyataan_memilih_dpjp hapus, surat_pernyataan_memilih_dpjp hapus, surat_pernyataan_memilih_dpjp tambah (+1) |
+| DlgDataInsidenKeselamatan | laporan | 4 | 5 | insiden_keselamatan_pasien hapus, insiden_keselamatan_pasien tambah, insiden_keselamatan_pasien ubah |
+| RMDataResumePasien | rekammedis | 4 | 5 | resume_pasien hapus |
+| RMHemodialisa | rekammedis | 4 | 5 | hemodialisa hapus, hemodialisa tambah, hemodialisa ubah |
+| RMPenilaianAwalKeperawatanIGD | rekammedis | 4 | 5 | penilaian_awal_keperawatan_igd_masalah hapus, penilaian_awal_keperawatan_igd_masalah tambah, penilaian_awal_keperawatan_igd hapus, penilaian_awal_keperawatan_igd tambah, penilaian_awal_keperawatan_igd ubah (+2) |
 
 ## Jurnal atau riwayat stok belum terlihat
 
@@ -222,7 +222,7 @@ melakukannya. Perlu diperiksa satu per satu; 15 jendela.
 
 ## Tabel yang sama sekali belum pernah ditulis
 
-463 tabel. Tiga puluh yang paling banyak dipakai jendela Java: `pembayaran_pihak_ke3_bankmandiri` (15), `utd_stok_medis` (7), `utd_stok_penunjang` (7), `dapurpemesanan` (6), `inventaris_pemesanan` (6), `ipsrspemesanan` (6), `riwayat_persalinan_pasien` (6), `inventaris` (5), `pcare_obat_diberikan` (5), `penilaian_awal_keperawatan_kebidanan_ranap` (5), `resep_luar` (5), `returpasien` (5), `asuhan_gizi` (4), `bayar_detail_periksa_lab` (4), `bayar_detail_periksa_lab_perujuk` (4), `bayar_operasi_dokter_anak` (4), `bayar_operasi_dokter_anestesi` (4), `bayar_operasi_dokter_pjanak` (4), `bayar_operasi_dokter_umum` (4), `bayar_operasi_operator1` (4), `bayar_operasi_operator2` (4), `bayar_operasi_operator3` (4), `bayar_periksa_lab` (4), `bayar_periksa_lab_perujuk` (4), `bayar_periksa_radiologi` (4), `bayar_periksa_radiologi_perujuk` (4), `bayar_rawat_inap_dr` (4), `bayar_rawat_inap_drpr` (4), `bayar_rawat_jl_dr` (4), `bayar_rawat_jl_drpr` (4).
+458 tabel. Tiga puluh yang paling banyak dipakai jendela Java: `pembayaran_pihak_ke3_bankmandiri` (15), `utd_stok_medis` (7), `utd_stok_penunjang` (7), `dapurpemesanan` (6), `inventaris_pemesanan` (6), `ipsrspemesanan` (6), `riwayat_persalinan_pasien` (6), `inventaris` (5), `pcare_obat_diberikan` (5), `penilaian_awal_keperawatan_kebidanan_ranap` (5), `resep_luar` (5), `returpasien` (5), `asuhan_gizi` (4), `bayar_detail_periksa_lab` (4), `bayar_detail_periksa_lab_perujuk` (4), `bayar_operasi_dokter_anak` (4), `bayar_operasi_dokter_anestesi` (4), `bayar_operasi_dokter_pjanak` (4), `bayar_operasi_dokter_umum` (4), `bayar_operasi_operator1` (4), `bayar_operasi_operator2` (4), `bayar_operasi_operator3` (4), `bayar_periksa_lab` (4), `bayar_periksa_lab_perujuk` (4), `bayar_periksa_radiologi` (4), `bayar_periksa_radiologi_perujuk` (4), `bayar_rawat_inap_dr` (4), `bayar_rawat_inap_drpr` (4), `bayar_rawat_jl_dr` (4), `bayar_rawat_jl_drpr` (4).
 
 ## Batas analisis
 

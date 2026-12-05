@@ -48,7 +48,7 @@ public static class AntrianBoards
 
     /// <summary>Nonaktifkan input, tunggu operasi yang sudah mulai, lalu tutup seluruh papan dan operator.</summary>
     public static Task TutupSemuaAsync() => TungguDanTutupAsync(Open_.Values.Cast<Avalonia.Controls.Window>()
-        .Concat(new Avalonia.Controls.Window?[] { _unit, _loket, _loket2, _tiketLoket }.OfType<Avalonia.Controls.Window>()));
+        .Concat(new Avalonia.Controls.Window?[] { _unit, _loket, _loket2, _tiketLoket, _apotek }.OfType<Avalonia.Controls.Window>()));
 
     internal static async Task TungguDanTutupAsync(IEnumerable<Avalonia.Controls.Window> windows)
     {
@@ -77,8 +77,18 @@ public static class AntrianBoards
     }
 
     private static AntrianLoketWindow? _loket;
+    private static AntrianLoketWindow? _apotek;
     private static AntrianLoket2Window? _loket2;
     private static TiketLoketWindow? _tiketLoket;
+
+    public static void OpenApotek()
+    {
+        if (_menutupSesi) return;
+        if (_apotek is not null) { _apotek.Activate(); return; }
+        _apotek = new AntrianLoketWindow(apotek: true);
+        _apotek.Closed += (_, _) => _apotek = null;
+        _apotek.Show();
+    }
 
     public static void OpenTiketLoket()
     {

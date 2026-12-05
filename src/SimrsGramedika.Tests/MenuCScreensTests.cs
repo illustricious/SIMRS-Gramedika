@@ -331,6 +331,9 @@ public class MenuCScreensTests
             var antrean = Buka("Anjungan & Antrian");
             Assert.Contains(antrean.Items.OfType<MenuItem>(), i => Equals(i.Header, "Antrian Loket 2") && i.IsEnabled);
             Assert.Contains(antrean.Items.OfType<MenuItem>(), i => Equals(i.Header, "Cetak Antrian Loket") && i.IsEnabled);
+            var apotek = antrean.Items.OfType<MenuItem>().Single(i => Equals(i.Header, "Antrian Apotek"));
+            Assert.Contains(apotek.Items.OfType<MenuItem>(), i => Equals(i.Header, "Antrian Apotek") && i.IsEnabled);
+            Assert.Equal("Antrian Apotek", new SimrsGramedika.UI.Modules.Antrian.AntrianLoketWindow(apotek: true).Title);
             antrean.Close();
             Assert.IsType<StackPanel>(new SimrsGramedika.UI.Modules.Antrian.AntrianLoket2Window().Content);
             Assert.IsType<Grid>(new SimrsGramedika.UI.Modules.Antrian.AntreanUnitWindow().Content);

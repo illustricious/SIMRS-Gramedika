@@ -3,6 +3,131 @@ namespace SimrsGramedika.Data.RekamMedis;
 /// <summary>Formulir rekam medis lain yang mengikuti pola satu tabel per kunjungan.</summary>
 internal static class FormLainLain
 {
+    public static readonly FormKlinis PenilaianPasienKeracunan = new(
+        "btnPenilaianPasienKeracunan", "Pengkajian Pasien Keracunan", "penilaian_pasien_keracunan",
+        "penilaian_pasien_keracunan", PemilikForm.Dokter,
+        [
+            new("anamnesis", "Anamnesis", Pilihan: ["Autoanamnesis", "Alloanamnesis"]),
+            new("hubungan", "Hubungan", 30, KosongSebagaiNull: false),
+            new("tempat_kejadian", "Tempat Kejadian", Pilihan: ["Rumah", "Kantor", "Tempat Kerja", "Tempat Hiburan", "Lain-lain"]),
+            new("keterangan_tempat_kejadian", "Keterangan Tempat Kejadian", 50, KosongSebagaiNull: false),
+            new("keluhan", "Keluhan yang Dirasakan Saat Ini", 2000, Wajib: true, Bagian: "Riwayat Kesehatan"),
+            new("riwayat_penyakit_sekarang", "Riwayat Penyakit Sekarang", 2000, Wajib: true),
+            new("hamil", "Hamil", Pilihan: ["Ya", "Tidak"]),
+            new("menyusui", "Menyusui", Pilihan: ["Ya", "Tidak"]),
+            new("penyebab", "Perkiraan Penyebab Keracunan", Pilihan: ["NAPZA", "Obat", "Obat Tradisional", "Makanan/Minuman", "Suplemen Makanan/Vitamin", "Kosmetik", "Bahan Kimia", "Pestisida", "Gigitan Ular", "Binatang Selain Ular", "Tumbuhan Beracun", "Pencemar Lingkungan", "Gas", "Tidak Diketahui"]),
+            new("nama_bahan", "Nama Bahan", 100, Wajib: true),
+            new("jumlah_bahan", "Jumlah Bahan", 15, Wajib: true),
+            new("tipe_pemaparan", "Tipe Pemaparan", Pilihan: ["Mulut", "Mata", "Gigitan", "Injeksi", "Inhalasi", "Sengatan", "Kulit", "Lain-lain"]),
+            new("keterangan_tipe_pemaparan", "Keterangan Tipe Pemaparan", 50, KosongSebagaiNull: false),
+            new("tipe_kejadian", "Tipe Kejadian", Pilihan: ["Tidak Disengaja", "Disengaja", "Tidak Diketahui"]),
+            new("bau_bahan", "Bau Bahan", Pilihan: ["Tidak Ada", "Ada"]),
+            new("keterangan_bau_bahan", "Keterangan Bau Bahan", 30, KosongSebagaiNull: false),
+            new("pupil", "Pupil", Pilihan: ["Normal", "Isokor", "Unisokor", "Miosis", "Midriasis", "Lainnya"]),
+            new("keterangan_pupil", "Keterangan Pupil", 30, KosongSebagaiNull: false),
+            new("kesadaran", "Kesadaran", Pilihan: ["Compos Mentis", "Apatis", "Somnolen", "Sopor", "Koma"], Bagian: "Gambaran Klinis"),
+            new("td", "Tensi (mmHg)", 8, KosongSebagaiNull: false),
+            new("nadi", "Nadi (x/menit)", 5, KosongSebagaiNull: false),
+            new("rr", "RR (x/menit)", 5, KosongSebagaiNull: false),
+            new("suhu", "Suhu (°C)", 5, KosongSebagaiNull: false),
+            new("spo", "SpO2 (%)", 5, KosongSebagaiNull: false),
+            new("urine", "Urine (cc/jam)", 5, KosongSebagaiNull: false),
+            new("pengobatan_sebelum_igd", "Pengobatan Sebelum ke IGD", 500, KosongSebagaiNull: false),
+            new("diagnosis", "Diagnosa", 500, Wajib: true, Bagian: "Diagnosis dan Tatalaksana"),
+            new("pemeriksaan_penunjang", "Pemeriksaan Penunjang", 500, KosongSebagaiNull: false),
+            new("penatalaksanaan_diberikan", "Penatalaksanaan yang Diberikan", 500, KosongSebagaiNull: false),
+            new("tindak_lanjut", "Tindak Lanjut", Pilihan: ["Rawat Jalan", "Rawat Inap", "Dirujuk", "Pulang APS", "Pulang Sembuh", "Meninggal"]),
+        ])
+    { SatuPerKunjungan = true, Batas48Jam = false, IkutKunciTanggal = false, CekWaktuRegistrasi = false, DaftarLengkap = true };
+
+    public static readonly FormKlinis PenilaianTambahanGeriatri = new(
+        "btnPenilaianTambahanGeriatri", "Pengkajian Tambahan Pasien Geriatri", "penilaian_tambahan_geriatri",
+        "penilaian_tambahan_pasien_geriatri", PemilikForm.Pegawai,
+        [
+            new("asal_masuk", "Asal Masuk", Pilihan: ["IGD", "Kamar Bersalin", "Klinik"]),
+            new("kondisi_masuk", "Kondisi Saat Masuk", Pilihan: ["Mandiri", "Kursi Roda", "Dipapah", "Tempat Tidur"]),
+            new("keterangan_kondisi_masuk", "Keterangan Kondisi Masuk", 50, KosongSebagaiNull: false),
+            new("anamnesis", "Anamnesis", Pilihan: ["Autoanamnesis", "Alloanamnesis"]),
+            new("diagnosa_medis", "Diagnosa Medis", 100, Wajib: true),
+            new("riwayat_immuno_telinga", "Infeksi Telinga Baru 8 Kali atau Lebih dalam Setahun", Pilihan: ["Ya", "Tidak"], Awal: "Tidak", Bagian: "Riwayat Immunokompromais"),
+            new("riwayat_immuno_sinus", "Infeksi Berat Sinus 2 Kali atau Lebih dalam Setahun", Pilihan: ["Ya", "Tidak"], Awal: "Tidak"),
+            new("riwayat_immuno_antibiotik", "Antibiotik Tanpa Dampak Selama 2 Bulan atau Lebih", Pilihan: ["Ya", "Tidak"], Awal: "Tidak"),
+            new("riwayat_immuno_pneumonia", "Pneumonia 2 Kali atau Lebih dalam Setahun", Pilihan: ["Ya", "Tidak"], Awal: "Tidak"),
+            new("riwayat_immuno_abses", "Abses Berulang pada Kulit atau Organ Lainnya", Pilihan: ["Ya", "Tidak"], Awal: "Tidak"),
+            new("riwayat_immuno_sariawan", "Sariawan Menetap atau Luka pada Kulit", Pilihan: ["Ya", "Tidak"], Awal: "Tidak"),
+            new("riwayat_immuno_memerlukan_antibiotik", "Memerlukan Antibiotik Intravena untuk Infeksi", Pilihan: ["Ya", "Tidak"], Awal: "Tidak"),
+            new("riwayat_immuno_infeksi_dalam", "2 atau Lebih Infeksi Dalam (Misalnya Meningitis, Osteomielitis, Selulitis, Sepsis)", Pilihan: ["Ya", "Tidak"], Awal: "Tidak"),
+            new("riwayat_immuno_immunodefisiensi_primer", "Riwayat Keluarga Immunodefisiensi Primer", Pilihan: ["Ya", "Tidak"], Awal: "Tidak"),
+            new("riwayat_immuno_jenis_kangker", "Jenis Kanker (Misalnya Sarkoma Kaposi atau Limfoma Non-Hodgkin)", Pilihan: ["Ya", "Tidak"], Awal: "Tidak"),
+            new("riwayat_immuno_infeksi_oportunistik", "Infeksi Oportunistik (Misalnya Pneumonia Pneumovystis Carinii atau Infeksi Jamur Berulang)", Pilihan: ["Ya", "Tidak"], Awal: "Tidak"),
+            new("kualitas_hidup_perawatan_diri", "Perawatan Diri", Pilihan: ["Tidak Mempunyai Kesulitan Dalam Perawatan Diri Sendiri", "Mengalami Kesulitan Untuk Membasuh Badan, Mandi Atau Berpakaian", "Tidak Mampu Membasuh Badan, Mandi/Berpakaian Sendiri"], Bagian: "Kualitas Hidup"),
+            new("kualitas_hidup_mobilitas", "Mobilitas", Pilihan: ["Tidak Mempunyai Masalah Untuk Berjalan", "Ada Masalah Untuk Berjalan", "Hanya Mampu Berbaring"]),
+            new("kualitas_hidup_aktifitas_seharihari", "Aktivitas Sehari-hari", Pilihan: ["Tak Mempunyai Kesulitan Dalam Melaksanakan Kegiatan Sehari-hari", "Mempunyai Keterbatasan Dalam Melaksanakan Kegiatan Sehari-hari", "Tak Mampu Melaksanakan Kegiatan Sehari-hari"]),
+            new("kualitas_hidup_rasa_nyeri", "Nyeri / Tidak Nyaman", Pilihan: ["Tidak Mempunyai Keluhan Rasa Nyeri Atau Rasa Tak Nyaman", "Suka Merasakan Agak Nyeri/Agak Kurang Nyaman", "Menderita Karena Keluhan Rasa Nyeri/Tidak Nyaman"]),
+            new("skala_nyeri", "Skala Nyeri FPS-hv", Pilihan: ["0 - Tidak Nyeri", "2 - Dapat Ditoleransi(Aktifitas Tidak Tergangu)", "4 - Dapat Ditoleransi(Beberapa Aktifitas Sedikit Terganggu)", "5 - Tidak Dapat Ditoleransi(Masih Bisa Menggunakan Telp, Menonton TV/Membaca)", "6 - Tidak Dapat Ditoleransi(Tidak Bisa Menggunakan Telp, Menonton TV/Membaca)", "8 - Tidak Dapat Ditoleransi(Masih Bisa Berbicara Kerenya Nyeri)", "10 - Tidak Dapat Ditoleransi(Tidak Bisa Berbicara Kerenya Nyeri)"]),
+            new("pola_aktifitas_tidur", "Istirahat / Tidur", Pilihan: ["TAK", "Insomnia", "Lainnya"], Bagian: "Pola Aktivitas dan Istirahat"),
+            new("keterangan_pola_aktifitas_tidur", "Keterangan Tidur", 50, KosongSebagaiNull: false),
+            new("pola_aktifitas_obat_tidur", "Penggunaan Obat Tidur", Pilihan: ["Tidak", "Ya"]),
+            new("keterangan_pola_aktifitas_obat_tidur", "Keterangan Obat Tidur", 50, KosongSebagaiNull: false),
+            new("pola_aktifitas_olahraga", "Olahraga", Pilihan: ["Tidak", "Ya"]),
+            new("keterangan_pola_aktifitas_olahraga", "Keterangan Olahraga", 50, KosongSebagaiNull: false),
+        ])
+    { SatuPerKunjungan = true, Batas48Jam = false, IkutKunciTanggal = false, CekWaktuRegistrasi = false, DaftarLengkap = true };
+
+    public static readonly FormKlinis PasienImunitasRendah = new(
+        "btnPenilaianPasienImunitasRendah", "Pengkajian Pasien Imunitas Rendah", "penilaian_pasien_imunitas_rendah",
+        "penilaian_pasien_imunitas_rendah", PemilikForm.Dokter,
+        [
+            new("anamnesis", "Anamnesis", Pilihan: ["Autoanamnesis", "Alloanamnesis"]),
+            new("hubungan", "Hubungan", 30, KosongSebagaiNull: false),
+            new("pasien_mengetahui_kondisi_penyakitnya", "Pasien Mengetahui Kondisi Penyakit", Pilihan: ["Ya", "Tidak"]),
+            new("kebutuhan_ruang_perawatan", "Kebutuhan Ruang Perawatan", Pilihan: ["Isolasi", "Ruang Rawat Biasa", "ICU", "ICU Isolasi"]),
+            new("riwayat_penyakit_keluhan", "Riwayat Penyakit / Keluhan Saat Ini", 1000, Wajib: true),
+            new("riwayat_penyakit_keluarga", "Riwayat Penyakit Keluarga", 1000, Wajib: true),
+            new("riwayat_alergi", "Riwayat Alergi", 100, KosongSebagaiNull: false),
+            new("riwayat_vaksinasi", "Riwayat Vaksinasi", 100, KosongSebagaiNull: false),
+            new("riwayat_pengobatan", "Riwayat Pengobatan", 1000, KosongSebagaiNull: false),
+            new("diagnosa_utama", "Diagnosa Utama", 500, Wajib: true),
+            new("diagnosa_tambahan", "Diagnosa Tambahan", 500, Wajib: true),
+        ])
+    { SatuPerKunjungan = true, Batas48Jam = false, IkutKunciTanggal = false, CekWaktuRegistrasi = false, DaftarLengkap = true };
+
+    public static readonly FormKlinis PasienPenyakitMenular = new(
+        "btnPenilaianPasienPenyakitMenular", "Pengkajian Pasien Penyakit Menular", "penilaian_pasien_penyakit_menular",
+        "penilaian_pasien_penyakit_menular", PemilikForm.Dokter,
+        [
+            new("anamnesis", "Anamnesis", Pilihan: ["Autoanamnesis", "Alloanamnesis"]),
+            new("hubungan", "Hubungan", 30, KosongSebagaiNull: false),
+            new("pasien_mengetahui_kondisi_penyakitnya", "Pasien Mengetahui Kondisi Penyakit", Pilihan: ["Ya", "Tidak"]),
+            new("penyakit_sama_serumah", "Penyakit Sama Serumah", Pilihan: ["Ya", "Tidak"]),
+            new("riwayat_kontak", "Riwayat Kontak", Pilihan: ["Bekerja Di Daerah KLB", "Merawat Pasien Penyakit Infeksi", "Berkunjung Ke Daerah Endemik Dalam 2 Minggu Terakhir", "Bekerja Di Laboratorium", "Kontak Langsung", "Lain-lain"]),
+            new("keterangan_riwayat_kontak", "Keterangan Riwayat Kontak", 70, KosongSebagaiNull: false),
+            new("transmisi_penularan_penyakit", "Transmisi Penularan", Pilihan: ["Airborne", "Droplet", "Kontak Langsung", "Cairan Tubuh Lainnya", "Lain-lain"]),
+            new("keterangan_transmisi_penularan_penyakit", "Keterangan Transmisi", 70, KosongSebagaiNull: false),
+            new("kebutuhan_ruang_rawat", "Kebutuhan Ruang Rawat", Pilihan: ["Isolasi", "Ruang Biasa", "ICU", "ICU Isolasi"]),
+            new("keluhan_yang_dirasakan_saat_ini", "Keluhan Saat Ini", 1000, Wajib: true),
+            new("riwayat_penyakit_keluarga", "Riwayat Penyakit Keluarga", 1000, Wajib: true),
+            new("riwayat_alergi", "Riwayat Alergi", 100, KosongSebagaiNull: false),
+            new("riwayat_vaksinasi", "Riwayat Vaksinasi", 100, KosongSebagaiNull: false),
+            new("riwayat_pengobatan", "Riwayat Pengobatan", 1000, KosongSebagaiNull: false),
+            new("diagnosa_utama", "Diagnosa Utama", 500, Wajib: true),
+            new("diagnosa_tambahan", "Diagnosa Tambahan", 500, Wajib: true),
+        ])
+    { SatuPerKunjungan = true, Batas48Jam = false, IkutKunciTanggal = false, CekWaktuRegistrasi = false, DaftarLengkap = true };
+
+    public static readonly FormKlinis CatatanAdimeGizi = new(
+        "btnCatatanADIMEGizi", "Catatan ADIME Gizi", "catatan_adime_gizi",
+        "catatan_adime_gizi", PemilikForm.Petugas,
+        [
+            new("asesmen", "Asesmen", 1000, Wajib: true),
+            new("diagnosis", "Diagnosis", 1000, KosongSebagaiNull: false),
+            new("intervensi", "Intervensi", 1000, KosongSebagaiNull: false),
+            new("monitoring", "Monitoring", 1000, Wajib: true),
+            new("evaluasi", "Evaluasi", 1000, KosongSebagaiNull: false),
+            new("instruksi", "Instruksi", 1000, KosongSebagaiNull: false),
+        ])
+    { DaftarLengkap = true };
+
     public static readonly FormKlinis PenilaianUlangNyeri = new(
         "btnPenilaianUlangNyeri", "Pengkajian Ulang Nyeri", "penilaian_ulang_nyeri",
         "penilaian_ulang_nyeri", PemilikForm.Petugas,
@@ -563,6 +688,7 @@ internal static class FormLainLain
     public static IReadOnlyList<FormKlinis> Semua =>
         [PenilaianPasienTerminal, UjiFungsiKfr, PenatalaksanaanTerapiOkupasi, PenilaianTerapiWicara,
             PenilaianPsikologi, PenilaianPsikologiKlinis, PenilaianPreInduksi, PenilaianPreOperasi, ChecklistPreOperasi,
-            CatatanMpp, EvaluasiAwalMpp, PengkajianPaskaOperasi, EdukasiPasienKeluargaRalan, PenilaianUlangNyeri,
+            CatatanMpp, EvaluasiAwalMpp, PengkajianPaskaOperasi, EdukasiPasienKeluargaRalan, PenilaianUlangNyeri, CatatanAdimeGizi,
+            PasienImunitasRendah, PasienPenyakitMenular, PenilaianTambahanGeriatri, PenilaianPasienKeracunan,
             LaporanTindakan, LayananKfr, AdmisiSkoringTolac, HasilPersalinanTolac];
 }

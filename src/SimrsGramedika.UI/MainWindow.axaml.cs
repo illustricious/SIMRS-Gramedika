@@ -1415,7 +1415,7 @@ public partial class MainWindow : Window
         void Board(SimrsGramedika.Data.AntrianBoardKind kind) => Modules.Antrian.AntrianBoards.Open(kind);
 
         var apotek = new MenuItem { Header = "Antrian Apotek" };
-        apotek.Items.Add(Item("Antrian Apotek", () => Pending("Antrian Apotek")));
+        apotek.Items.Add(Item("Antrian Apotek", Modules.Antrian.AntrianBoards.OpenApotek));
         apotek.Items.Add(Item("Antrian Apotek 2", () => Board(SimrsGramedika.Data.AntrianBoardKind.Apotek2)));
         apotek.Items.Add(Item("Antrian Apotek 2 Racikan", () => Board(SimrsGramedika.Data.AntrianBoardKind.Apotek2Racikan)));
         apotek.Items.Add(Item("Antrian Apotek 2 Non Racikan", () => Board(SimrsGramedika.Data.AntrianBoardKind.Apotek2NonRacikan)));

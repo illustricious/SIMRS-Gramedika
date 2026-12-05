@@ -1,5 +1,13 @@
 # Audit antrean dibandingkan Khanza — 29 November 2026
 
+## Antrean Apotek 1 — 5 Desember 2026
+
+Menu Anjungan & Antrian → Antrian Apotek → Antrian Apotek membuka operator dan papan C#. Nomor loket 1–9 dan nomor antrean disimpan sebagai satu panggilan aktif di `antriapotek`, sesuai `KhanzaAntrianApotek/src/khanzaantrianapotek/DlgAntrian.java`. Stop mengosongkan panggilan. Reset mengembalikan isian nomor ke 1. Papan memuat ulang setiap 5 detik dan mendukung layar penuh. Gramedika mengunci tabel MyISAM saat mengganti panggilan dan memakai bel saat pasangan nomor berubah. Pengucapan angka dari arsip suara Java belum tersedia.
+
+Fixture skema penuh sintetis lulus, termasuk panggilan serentak dengan nomor berbeda, penggantian dan stop. Tes headless memeriksa menu dan pembuatan jendela; klik operator, perangkat suara, dan penggunaan bersama klien Java belum diuji.
+
+Nomor yang sedang diketik pada panel operator tidak ditimpa bila panggilan lain terbaca saat kotak nomor memiliki fokus. Tampilan panggilan tetap diperbarui.
+
 ## Dashboard desktop — 5 Desember 2026
 
 Enam entri Dashboard membuka layar C# yang membaca tabel Khanza langsung. Info Bed tersedia per bangsal dan kelas. Jadwal dokter, jadwal operasi dan antrean Mobile JKN memakai tanggal server. Info Bed & Jadwal Dokter menggabungkan dua tampilan dalam tab. Layar memuat ulang setiap 10 detik saat terbuka. Jadwal Operasi dan Info Pasien Mobile JKN mengikuti izin `booking_operasi` dan `referensi_mobilejkn_bpjs`. Antrean Mobile JKN menampilkan data yang sudah tersimpan di Khanza.
