@@ -1,0 +1,24 @@
+name: Publish existing v0.5 alpha artifacts
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 47464508431
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: artifacts
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find artifacts -type f \( -iname '*.exe' -o -iname '*.deb' -o -iname '*.rpm' -o -iname '*.dmg' \) -print0)
+          test "${#files[@]}" -eq 5
+          gh release create v0.5.0-alpha.202612050856 "${files[@]}" --verify-tag --prerelease --title 'SIMRS Gramedika v0.5.0 alpha (2026-12-05 08:56 WIB)' --notes 'Alpha preview built from tag v0.5.0-alpha.202612050856. Includes Windows x64, Linux x64 DEB and RPM, and macOS Intel and Apple Silicon installers. Installers have not yet been installation-tested. Windows requires the .NET 10 runtime; macOS builds are not notarized. Use synthetic data for testing.'
