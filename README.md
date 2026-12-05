@@ -37,19 +37,21 @@ Measured on the upstream source snapshot `6da4e15` (2 November 2026) used as the
 
 ### The rewrite so far
 
-Measured at commit `7cc55dd` (29 November 2026). Line counts include blank lines and comments.
+Measured from tracked source files at commit `528d326` (5 December 2026). Line counts include blank lines and comments.
 
 | Project | C# files | C# lines | Contents |
 |---|---:|---:|---|
-| `SimrsGramedika.UI` | 127 | 21,104 | Avalonia desktop app, plus 40 AXAML files (3,866 lines) |
-| `SimrsGramedika.Data` | 152 | 27,303 | Repositories, services, screen specifications, journals |
-| `SimrsGramedika.Tests` | 60 | 6,676 | xUnit tests, headless UI tests, database fixtures |
-| `SimrsGramedika.Core` | 13 | 1,911 | Entities, authentication, legacy permission map (partly generated) |
-| `SimrsGramedika.Config` | 2 | 172 | Per-user connection profiles |
-| **Total** | **354** | **57,166** | About 61,032 lines including AXAML |
+| `SimrsGramedika.UI` | 142 | 26,257 | Avalonia desktop app, plus 40 AXAML files (4,258 lines) |
+| `SimrsGramedika.Data` | 168 | 32,936 | Repositories, services, screen specifications, journals |
+| `SimrsGramedika.Tests` | 64 | 9,310 | xUnit tests, headless UI tests, database fixtures |
+| `SimrsGramedika.Core` | 13 | 1,987 | Entities, authentication, legacy permission map (partly generated) |
+| `SimrsGramedika.Config` | 3 | 368 | Per-user connection profiles |
+| **Total** | **390** | **70,858** | 75,116 lines including AXAML |
 
 First commit: 3 November 2026. The line counts of the two code bases are not a progress measure: many screens here are generated from
 short specifications, and covering a screen is far less than matching its behaviour.
+
+The [v0.5.0 alpha installer build](https://github.com/illustricious/SIMRS-Gramedika/actions/runs/47464508431) completed successfully for Windows x64, Linux x64 (DEB and RPM), and macOS Intel and Apple Silicon. Installers are available as GitHub Actions artifacts; installation has not yet been verified. The Windows installer requires the .NET 10 runtime; macOS builds are not notarized.
 
 ## Progress
 
