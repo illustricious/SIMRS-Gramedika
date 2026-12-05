@@ -38,7 +38,7 @@ public partial class RawatJalanView : UserControl
     public event EventHandler<PatientMenuRequest>? PatientMenuRequested;
 
     public void TampilkanAlurKunjungan() =>
-        this.FindControl<Button>("AlurKunjunganButton")!.IsVisible = true;
+        this.FindControl<MenuItem>("AlurKunjunganButton")!.IsVisible = true;
 
     private void OnAlurKunjunganClick(object? sender, RoutedEventArgs e)
     {
@@ -76,22 +76,24 @@ public partial class RawatJalanView : UserControl
         this.FindControl<CalendarDatePicker>("DariPicker")!.SelectedDate = today;
         this.FindControl<CalendarDatePicker>("SampaiPicker")!.SelectedDate = today;
         this.FindControl<ComboBox>("KesadaranCombo")!.ItemsSource = RawatJalanService.Kesadaran;
-        this.FindControl<Button>("TemplateButton")!.IsVisible = Akses().TemplateDiizinkan;
+        this.FindControl<MenuItem>("TemplateButton")!.IsVisible = Akses().TemplateDiizinkan;
         ClearForm();
         // Panel input terlipat memberi seluruh tinggi kepada daftar kunjungan.
         var toggle = this.FindControl<ToggleButton>("InputDataToggle")!;
-        toggle.IsCheckedChanged += (_, _) => this.FindControl<Grid>("WorkArea")!.RowDefinitions[0].Height =
-            toggle.IsChecked == true ? new GridLength(3, GridUnitType.Star) : GridLength.Auto;
         if (embedded)
         {
-            foreach (var name in new[] { "PageHeading", "QueueFilters", "QueueArea", "PageFooter" })
+            foreach (var name in new[] { "PageHeading", "QueueFilters", "QueueArea", "PageFooter", "QueueCountText" })
                 this.FindControl<Control>(name)!.IsVisible = false;
             // Tertanam di alur kunjungan: hanya form pemeriksaan dan tombolnya.
             var rows = this.FindControl<Grid>("WorkArea")!.RowDefinitions;
-            rows[0].Height = new GridLength(1, GridUnitType.Star);
             rows[1].Height = new GridLength(0);
-            this.FindControl<ToggleButton>("InputDataToggle")!.IsVisible = false;
+            toggle.IsChecked = true;
+            rows[0].Height = new GridLength(1, GridUnitType.Star);
+            toggle.IsVisible = false;
         }
+        else
+            toggle.IsCheckedChanged += (_, _) => this.FindControl<Grid>("WorkArea")!.RowDefinitions[0].Height =
+                toggle.IsChecked == true ? new GridLength(3, GridUnitType.Star) : GridLength.Auto;
     }
 
     public async System.Threading.Tasks.Task ReloadAsync()
@@ -186,12 +188,12 @@ public partial class RawatJalanView : UserControl
     private async Task PakaiKunjunganAsync(RawatJalanKunjungan? kunjungan)
     {
         _selected = kunjungan;
-        this.FindControl<Button>("AlurKunjunganButton")!.IsEnabled = _selected is not null;
+        this.FindControl<MenuItem>("AlurKunjunganButton")!.IsEnabled = _selected is not null;
         this.FindControl<TextBlock>("SelectedPatientText")!.Text = _selected is null
             ? "(belum ada kunjungan dipilih)"
             : $"{_selected.Pasien}  —  No. RM {_selected.NoRekamMedis}  —  No. Rawat {_selected.NoRawat}  —  {_selected.Poli}";
         this.FindControl<Button>("SimpanButton")!.IsEnabled = _selected is not null;
-        this.FindControl<Button>("TemplateButton")!.IsEnabled = _selected is not null;
+        this.FindControl<MenuItem>("TemplateButton")!.IsEnabled = _selected is not null;
         ClearForm();
         await LoadSoapAsync();
     }
@@ -239,6 +241,7 @@ public partial class RawatJalanView : UserControl
 
     private void OnBaruClick(object? sender, RoutedEventArgs e)
     {
+        this.FindControl<ToggleButton>("InputDataToggle")!.IsChecked = true;
         this.FindControl<DataGrid>("SoapGrid")!.SelectedItem = null;
         ClearForm();
     }
@@ -261,7 +264,7 @@ public partial class RawatJalanView : UserControl
         try
         {
             var akses = Akses();
-            var ranap = sender is Button { Tag: "Ranap" };
+            var ranap = sender is Control { Tag: "Ranap" };
             var note = await SearchPickerDialog.ShowAsync<SoapItem>(owner, ranap ? "5 SOAPIE Terakhir Rawat Inap" : "5 SOAPIE Terakhir Rawat Jalan", async cari =>
                 (await Service.LimaTerakhirAsync(kunjungan.NoRawat, pegawai.Nik, cari, akses, ranap)).Select(SoapItem.From).ToList(),
                 item => $"{item.Tanggal} {item.Jam} | {item.Data.NoRawat} | {item.Data.Keluhan.ReplaceLineEndings(" ")}");

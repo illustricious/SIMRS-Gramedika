@@ -1288,10 +1288,15 @@ public partial class MainWindow : Window
 
         var dashboard = new MenuItem { Header = "Dashboard" };
         dashboard.Items.Add(TopbarItem("Jadwal Praktek Dokter", () => _ = OpenMenuAInformasiAsync(true)));
-        foreach (var (label, path) in new[] { ("Info Bed 1", "bed3.php"), ("Info Bed 2", "bed4.php"),
-                     ("Info Jadwal Dokter", "jadwaldokter2.php"), ("Info Bed & Jadwal Dokter", "bed5.php"),
-                     ("Jadwal Operasi", "jadwaloperasi.php"), ("Info Pasien Mobile JKN", "antrianmobilejkn.php") })
-            dashboard.Items.Add(TopbarItem(label, () => _ = OpenKhanzaWebAsync(label, path)));
+        dashboard.Items.Add(TopbarItem("Info Bed 1", () => _ = OpenDashboardInfoAsync("Info Bed per Bangsal", DashboardSpecs.BedBangsal)));
+        dashboard.Items.Add(TopbarItem("Info Bed 2", () => _ = OpenDashboardInfoAsync("Info Bed per Kelas", DashboardSpecs.BedKelas)));
+        dashboard.Items.Add(TopbarItem("Info Jadwal Dokter", () => _ = OpenDashboardInfoAsync("Info Jadwal Dokter", DashboardSpecs.JadwalDokter)));
+        dashboard.Items.Add(TopbarItem("Info Bed & Jadwal Dokter", () => _ = OpenDashboardInfoAsync(
+            "Info Bed & Jadwal Dokter", DashboardSpecs.BedKelas, DashboardSpecs.JadwalDokter)));
+        if (_user?.HasPermission("booking_operasi") == true)
+            dashboard.Items.Add(TopbarItem("Jadwal Operasi", () => _ = OpenDashboardInfoAsync("Jadwal Operasi", DashboardSpecs.JadwalOperasi)));
+        if (_user?.HasPermission("referensi_mobilejkn_bpjs") == true)
+            dashboard.Items.Add(TopbarItem("Info Pasien Mobile JKN", () => _ = OpenDashboardInfoAsync("Antrean Mobile JKN", DashboardSpecs.AntreanMobileJkn)));
         menu.Items.Add(dashboard);
         menu.Items.Add(new Separator());
         menu.Items.Add(TopbarItem("Koleksi Penelitian", () => _ = OpenTopbarReportAsync(
@@ -1303,6 +1308,9 @@ public partial class MainWindow : Window
 
     private Task OpenTopbarReportAsync(string title, MasterSpec spec) =>
         OpenPageAsync(new ReportView(new ReportSpec(title, spec.ListSql, spec.Display, ReportPeriod.None)));
+
+    private Task OpenDashboardInfoAsync(string title, params ReportSpec[] specs) =>
+        OpenPageAsync(new Modules.Informasi.DashboardInformasiView(title, specs));
 
     private async Task OpenKhanzaWebAsync(string title, string path)
     {
@@ -1428,10 +1436,29 @@ public partial class MainWindow : Window
         menu.Items.Add(apotek);
         menu.Items.Add(laborat);
         menu.Items.Add(Item("Antrian Radiologi", () => Board(SimrsGramedika.Data.AntrianBoardKind.Radiologi)));
+        if (FormKlinisUntuk("btnLayananKedokteranFisikRehabilitasi") is not null)
+            menu.Items.Add(Item("Antrean Foto KFR", () => _ = OpenAntreanFotoKfrAsync()));
         menu.Items.Add(new Separator());
         menu.Items.Add(Item("Verifikasi Digital Klaim", () => Pending("Verifikasi Digital Klaim")));
 
         return menu;
+    }
+
+    private async Task OpenAntreanFotoKfrAsync()
+    {
+        if (FormKlinisUntuk("btnLayananKedokteranFisikRehabilitasi") is not { } form || _user is not { } user) return;
+        try
+        {
+            var kamera = new SimrsGramedika.Data.RekamMedis.KameraKfrService(DatabaseSettings.Load(), user);
+            var noRawat = await kamera.KunjunganAntreanAsync();
+            if (noRawat.Length == 0)
+            {
+                await Dialogs.InfoAsync(this, "Antrean Foto KFR", "Belum ada kunjungan di antrean foto.");
+                return;
+            }
+            await OpenFormKlinisAsync(form, noRawat, () => { ShowPage(Page.Menu); return Task.CompletedTask; });
+        }
+        catch (Exception ex) { await Dialogs.InfoAsync(this, "Antrean Foto KFR", ex.Message); }
     }
 
     private async System.Threading.Tasks.Task OpenInformasiAsync(int tab = 0)

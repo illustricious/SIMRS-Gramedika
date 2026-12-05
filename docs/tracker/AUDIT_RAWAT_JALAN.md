@@ -165,3 +165,8 @@ Bagian ini menggantikan uraian deretan tombol pada bagian sebelumnya. Registrasi
 ## Pintasan master tarif Ralan (1 Desember 2026)
 
 Area kerja Rawat Jalan menyediakan **Master Tarif Ralan** dengan izin `tarif_ralan`, mengikuti pintasan `BtnTambahTindakan` Java. Master generik memakai `jns_perawatan`; tombol kembali mengembalikan tab kunjungan. Hak tombol diuji headless. Kesetaraan lengkap editor tarif, klik manual dan penggunaan pada database RS belum diuji.
+## Bilah bawah layanan — 4 Desember 2026
+
+Susunan filter, jumlah data, dan aksi utama mengacu pada panel bawah `DlgReg`, `DlgIGD`, `DlgRawatJalan`, dan `DlgKamarInap` Khanza. Gramedika menempatkan Keluar di kanan dan menaruh aksi tambahan di Lainnya pada Registrasi, pemeriksaan Rawat Jalan, serta Rawat Inap. Aksi ubah dan hapus tindakan pada halaman kunjungan tersedia di Tindakan Terpilih. IGD menaruh Simpan dan Baru di bawah tabel, mempertahankan pintasan Triase, dan menyembunyikan tombol Hapus dan Ganti yang sebelumnya hanya menampilkan pesan.
+
+Daftar dari tile Rawat Jalan dan Rawat Inap mengikuti tabel Registrasi dengan tinggi baris 26, garis horizontal, kolom proporsional yang dapat diubah lebarnya, dan ukuran kolom identitas pasien yang seragam. Daftar kunjungan pada layar pemeriksaan Rawat Jalan mengisi ruang utama saat formulir dilipat.

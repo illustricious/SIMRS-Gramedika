@@ -660,8 +660,8 @@
     "bukti": "PatientContextMenu membuka FormKlinis dari pasien yang dipilih dengan hak akses; MenuCScreensTests menguji navigasi headless. FormLainLain dan fixture FormKlinisTests mencakup isian dan transaksi sintetis; cetak dan UI manual belum diuji."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRehabMedik|MnLayananKedokteranFisikRehabilitasi": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu membuka formulir dari kunjungan terpilih di Pengkajian & Catatan."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRehabMedik|MnUjiFungsiKFR": {
     "status": "sebagian",
@@ -768,8 +768,8 @@
     "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMCatatanMonitoring|MnAdmisiSkoringTOLAC": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu membuka formulir dari kunjungan terpilih di Observasi & Pemantauan."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMCatatanMonitoring|MnCatatanPersalinan": {
     "status": "kurang",
@@ -2437,7 +2437,7 @@
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnLayananKedokteranFisikRehabilitasi": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnLayananKedokteranFisikRehabilitasi baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "RawatJalanKunjunganView membuka formulir untuk kunjungan aktif."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnHasilEndoskopiFaringLaring": {
     "status": "sebagian",
@@ -2613,7 +2613,7 @@
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnLaporanTindakan": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnLaporanTindakan baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "Formulir Laporan Tindakan Medis tersedia dari konteks pasien lewat menu Rekam Medis."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnCatatanPengkajianPaskaOperasi": {
     "status": "sebagian",
@@ -2665,7 +2665,7 @@
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnAdmisiSkoringTOLAC": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnAdmisiSkoringTOLAC baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "RawatJalanKunjunganView membuka formulir untuk kunjungan aktif."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnHasilPersalinanTOLAC": {
     "status": "sebagian",
@@ -3416,8 +3416,8 @@
     "bukti": "simrskhanza/DlgRawatInap.java:8559 - Handler membuka RMPenilaianBayiBaruLahir dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnLaporanTindakan": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:8576 - Handler membuka RMLaporanTindakan dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "Formulir Laporan Tindakan Medis tersedia dari konteks pasien lewat menu Rekam Medis."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnPelaksanaanInformasiEdukasi": {
     "status": "kurang",
@@ -5506,18 +5506,18 @@
   "tile|M|btnEdukasiPasienKeluargaRJ": {
     "status": "sebagian",
     "bukti": "FormLainLain.EdukasiPasienKeluargaRalan memakai mesin FormKlinis untuk input, ubah, hapus, cetak catatan dan cetak daftar PDF seluruh catatan kunjungan. Bahasa awal disarankan dari profil pasien; seluruh kolom tampil pada daftar. Output belum meniru template/ekspor HTML-WPS-CSV Java secara persis; fixture/UI belum diverifikasi. Lihat docs/handover/66-SESSION-2026-12-03.md."
-    },
+  },
   "tile|M|btnPenilaianUlangNyeri": {
     "status": "sebagian",
     "bukti": "FormLainLain.PenilaianUlangNyeri memakai FormKlinis untuk catatan per waktu, pilihan dan data sesuai DDL; seluruh kolom tampil pada daftar dan seluruh catatan kunjungan dapat dicetak sebagai PDF. Output belum meniru template Jasper Java secara persis; fixture/UI belum diverifikasi. Lihat docs/handover/66-SESSION-2026-12-03.md."
   },
   "tile|M|btnHasilPersalinanTOLAC": {
     "status": "sebagian",
-    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — satu resume per kunjungan, dengan validasi luaran dan APGAR, hak dokter/Admin Utama, serta cetak PDF satu catatan. Template dan cetak daftar Jasper belum tersedia."
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — satu resume per kunjungan, dengan validasi luaran dan APGAR, hak dokter/Admin Utama, serta cetak PDF satu catatan. Daftar terfilter dapat dicetak PDF atau diekspor CSV. Templat Jasper belum tersedia."
   },
   "jendela|rekammedis/RMHasilPersalinanTOLAC.java|RMHasilPersalinanTOLAC": {
     "status": "sebagian",
-    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — satu resume per kunjungan, dengan validasi luaran dan APGAR, hak dokter/Admin Utama, serta cetak PDF satu catatan. Template dan cetak daftar Jasper belum tersedia."
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — satu resume per kunjungan, dengan validasi luaran dan APGAR, hak dokter/Admin Utama, serta cetak PDF satu catatan. Daftar terfilter dapat dicetak PDF atau diekspor CSV. Templat Jasper belum tersedia."
   },
   "aksi|rekammedis/RMHasilPersalinanTOLAC.java|BtnSimpan": {
     "status": "sebagian",
@@ -5533,10 +5533,102 @@
   },
   "popup|rekammedis/RMHasilPersalinanTOLAC.java|jPopupMenu1|MnHasilPersalinanTOLAC": {
     "status": "sebagian",
-    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — satu resume per kunjungan, dengan validasi luaran dan APGAR, hak dokter/Admin Utama, serta cetak PDF satu catatan. Template dan cetak daftar Jasper belum tersedia."
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — satu resume per kunjungan, dengan validasi luaran dan APGAR, hak dokter/Admin Utama, serta cetak PDF satu catatan. Daftar terfilter dapat dicetak PDF atau diekspor CSV. Templat Jasper belum tersedia."
   },
   "popup|simrskhanza/DlgKamarInap.java|jPopupMenu1|MnDataRM|MnObservasi|MnHasilPersalinanTOLAC": {
     "status": "sebagian",
     "bukti": "PatientContextMenu membuka formulir dari kunjungan rawat inap terpilih di Observasi & Pemantauan."
+  },
+  "tile|M|btnAdmisiSkoringTOLAC": {
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — satu admisi per kunjungan, skor Flamm–Geiger dan peluang VBAC mengikuti Java, hak dokter/Admin Utama, serta PDF satu catatan. Daftar terfilter dapat dicetak PDF atau diekspor CSV. Templat Jasper belum tersedia."
+  },
+  "jendela|rekammedis/RMAdmisiSkoringTOLAC.java|RMAdmisiSkoringTOLAC": {
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — satu admisi per kunjungan, skor Flamm–Geiger dan peluang VBAC mengikuti Java, hak dokter/Admin Utama, serta PDF satu catatan. Daftar terfilter dapat dicetak PDF atau diekspor CSV. Templat Jasper belum tersedia."
+  },
+  "aksi|rekammedis/RMAdmisiSkoringTOLAC.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — simpan satu admisi per kunjungan dengan skor yang dihitung layanan."
+  },
+  "aksi|rekammedis/RMAdmisiSkoringTOLAC.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — ubah mengikuti hak dokter/Admin Utama dan batas waktu Khanza."
+  },
+  "aksi|rekammedis/RMAdmisiSkoringTOLAC.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — hapus mengikuti hak dokter/Admin Utama dan batas waktu Khanza."
+  },
+  "popup|rekammedis/RMAdmisiSkoringTOLAC.java|jPopupMenu1|MnSkriningTOLAC": {
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — satu admisi per kunjungan, skor Flamm–Geiger dan peluang VBAC mengikuti Java, hak dokter/Admin Utama, serta PDF satu catatan. Daftar terfilter dapat dicetak PDF atau diekspor CSV. Templat Jasper belum tersedia."
+  },
+  "popup|simrskhanza/DlgKamarInap.java|jPopupMenu1|MnDataRM|MnObservasi|MnAdmisiSkoringTOLAC": {
+    "status": "sebagian",
+    "bukti": "PatientContextMenu membuka formulir dari kunjungan rawat inap terpilih di Observasi & Pemantauan."
+  },
+  "aksi|rekammedis/RMAdmisiSkoringTOLAC.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "MenuMSpecs dan ReportView: PDF detail dan CSV memuat semua isian dari hasil filter. Khanza juga menyediakan pilihan ekspor HTML dan WPS."
+  },
+  "aksi|rekammedis/RMHasilPersalinanTOLAC.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "MenuMSpecs dan ReportView: PDF detail dan CSV memuat semua isian dari hasil filter. Khanza juga menyediakan pilihan ekspor HTML dan WPS."
+  },
+  "tile|M|btnLayananKedokteranFisikRehabilitasi": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.LayananKfr dan FormKlinisService — satu pengkajian per kunjungan, simpan/ubah/hapus, status program awal sesuai Java dan PDF satu catatan. Antrean foto serta unggah dan pratinjau bukti tersedia di desktop. Webcam langsung dan templat cetak Java belum tersedia."
+  },
+  "jendela|rekammedis/RMLayananKedokteranFisikRehabilitasi.java|RMLayananKedokteranFisikRehabilitasi": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.LayananKfr dan FormKlinisService — satu pengkajian per kunjungan, simpan/ubah/hapus, status program awal sesuai Java dan PDF satu catatan. Antrean foto serta unggah dan pratinjau bukti tersedia di desktop. Webcam langsung dan templat cetak Java belum tersedia."
+  },
+  "aksi|rekammedis/RMLayananKedokteranFisikRehabilitasi.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.LayananKfr — simpan satu pengkajian per kunjungan dengan status Belum Selesai."
+  },
+  "aksi|rekammedis/RMLayananKedokteranFisikRehabilitasi.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.LayananKfr — ubah pengkajian dengan hak dokter/Admin Utama tanpa menimpa status Program KFR."
+  },
+  "aksi|rekammedis/RMLayananKedokteranFisikRehabilitasi.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.LayananKfr — hak dokter/Admin Utama dan batas waktu seperti Java. Konfirmasi menerangkan dampak cascade sesi Program KFR."
+  },
+  "tile|M|btnLaporanTindakan": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.LaporanTindakan — simpan, ubah, hapus per waktu kunjungan dengan hak dokter pemilik atau Admin Utama. PDF formulir dan daftar tersedia melalui templat Gramedika."
+  },
+  "jendela|rekammedis/RMLaporanTindakan.java|RMLaporanTindakan": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.LaporanTindakan — simpan, ubah, hapus per waktu kunjungan dengan hak dokter pemilik atau Admin Utama. PDF formulir dan daftar tersedia melalui templat Gramedika."
+  },
+  "aksi|rekammedis/RMLaporanTindakan.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.LaporanTindakan — Simpan ke laporan_tindakan berdasarkan nomor rawat dan waktu. Petugas dan tindakan medis wajib."
+  },
+  "aksi|rekammedis/RMLaporanTindakan.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.LaporanTindakan — Ubah catatan dengan memeriksa dokter pemilik dari rekaman tersimpan, izin, dan batas 48 jam."
+  },
+  "aksi|rekammedis/RMLaporanTindakan.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.LaporanTindakan — Hapus catatan dengan memeriksa dokter pemilik dari rekaman tersimpan, izin, dan batas 48 jam."
+  },
+  "aksi|rekammedis/RMLaporanTindakan.java|BtnPetugas": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.LaporanTindakan — Pilih petugas melalui lookup tabel petugas."
+  },
+  "aksi|rekammedis/RMLaporanTindakan.java|BtnDokter": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.LaporanTindakan — Akun biasa memakai kode dokter login. Admin Utama dapat memilih dokter."
+  },
+  "aksi|rekammedis/RMLayananKedokteranFisikRehabilitasi.java|btnAmbil": {
+    "status": "sebagian",
+    "bukti": "KameraKfrService — antrean desktop mengganti kunjungan aktif dan mempertahankan bukti lama Khanza."
+  },
+  "aksi|rekammedis/RMLayananKedokteranFisikRehabilitasi.java|BtnRefreshPhoto1": {
+    "status": "sebagian",
+    "bukti": "Bukti Foto menampilkan pratinjau foto Gramedika dan status keberadaan bukti lama Khanza."
   }
 }

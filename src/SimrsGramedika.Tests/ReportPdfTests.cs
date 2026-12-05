@@ -25,6 +25,16 @@ public sealed class ReportPdfTests
     }
 
     [Fact]
+    public void DaftarDetail_MemuatBanyakCatatanDenganKolomPanjang()
+    {
+        var cols = Enumerable.Range(0, 27).Select(i => new Col($"k{i}", $"Kolom {i}")).ToArray();
+        var rows = Enumerable.Range(0, 3).Select(_ => Baris(27, new string('x', 255))).ToArray();
+        var path = ReportPdf.GeneratePdf("Daftar TOLAC Uji", "Periode uji", cols, rows, [], Kop, detailPerBaris: true);
+        Assert.True(new FileInfo(path).Length > 1000);
+        File.Delete(path);
+    }
+
+    [Fact]
     public void TanpaBarisAtauTerlaluBanyak_Ditolak()
     {
         Col[] cols = [new("k0", "Kolom")];

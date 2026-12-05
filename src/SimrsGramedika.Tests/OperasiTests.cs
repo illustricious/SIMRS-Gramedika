@@ -2,6 +2,7 @@ using SimrsGramedika.Config;
 using SimrsGramedika.Core.Auth;
 using SimrsGramedika.Core.Entities;
 using SimrsGramedika.Data;
+using SimrsGramedika.Data.Master;
 using SimrsGramedika.Data.Sql;
 
 namespace SimrsGramedika.Tests;
@@ -31,7 +32,23 @@ public sealed class OperasiTests
         await db.ExecAsync("INSERT INTO dokter(kd_dokter,nm_dokter) VALUES ('-','-'),('DR','Dokter Uji')");
         await db.ExecAsync("INSERT INTO petugas(nip,nama) VALUES ('-','-'),('PR','Petugas Uji')");
         await db.ExecAsync("INSERT INTO bangsal(kd_bangsal,nm_bangsal,status) VALUES ('BG','Bangsal Uji','1')");
-        await db.ExecAsync("INSERT INTO kamar(kd_kamar,kd_bangsal,kelas,status,trf_kamar) VALUES ('KM','BG','Kelas 1','ISI',100000)");
+        await db.ExecAsync("INSERT INTO kamar(kd_kamar,kd_bangsal,kelas,status,trf_kamar,statusdata) VALUES ('KM','BG','Kelas 1','ISI',100000,'1')");
+        await db.ExecAsync("INSERT INTO kamar(kd_kamar,kd_bangsal,kelas,status,trf_kamar,statusdata) VALUES ('NON','BG','Kelas 1','KOSONG',0,'0')");
+        var dashboards = new ReportRepository(settings);
+        foreach (var spec in new[] { DashboardSpecs.BedBangsal, DashboardSpecs.BedKelas })
+        {
+            var bed = Assert.Single(await dashboards.RunAsync(spec, null, default, default, 0));
+            Assert.Equal((1d, 1d, 0d), (bed.D("total"), bed.D("isi"), bed.D("kosong")));
+        }
+        foreach (var spec in new[] { DashboardSpecs.JadwalDokter, DashboardSpecs.JadwalOperasi })
+            Assert.Empty(await dashboards.RunAsync(spec, null, default, default, 0));
+        await db.ExecAsync("INSERT INTO maping_dokter_dpjpvclaim VALUES ('DR','DR-JKN','Dokter JKN Uji')");
+        await db.ExecAsync("""
+            INSERT INTO referensi_mobilejkn_bpjs(nobooking,pasienbaru,tanggalperiksa,kodedokter,nomorreferensi)
+            VALUES ('UJI-HARI-INI','0',CURRENT_DATE,'DR-JKN','REF1'),('UJI-LAMA','0',CURRENT_DATE - INTERVAL 1 DAY,'DR-JKN','REF2')
+            """);
+        var antrean = Assert.Single(await dashboards.RunAsync(DashboardSpecs.AntreanMobileJkn, null, default, default, 0));
+        Assert.Equal(("UJI-HARI-INI", "Dokter JKN Uji"), (antrean.S("nobooking"), antrean.S("dokter")));
         await db.ExecAsync("""
             INSERT INTO reg_periksa(no_rawat,no_rkm_medis,kd_pj,biaya_reg,stts,status_lanjut,status_bayar)
             VALUES (@p0,'RM','PJ',0,'Belum','Ranap','Belum Bayar')

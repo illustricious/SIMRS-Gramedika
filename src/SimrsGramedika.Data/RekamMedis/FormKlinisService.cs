@@ -140,6 +140,12 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
                 (isian.Pilihan is not null || isian.Otomatis || isian.LookupSql is not null) ? null : teks);
         }
 
+        if (lama is null && form.NilaiSaatTambah is { } awal)
+        {
+            kolom.Add(awal.Kolom);
+            args.Add(awal.Nilai);
+        }
+
         try
         {
             if (lama is null)

@@ -1,5 +1,9 @@
 # Audit antrean dibandingkan Khanza — 29 November 2026
 
+## Dashboard desktop — 5 Desember 2026
+
+Enam entri Dashboard membuka layar C# yang membaca tabel Khanza langsung. Info Bed tersedia per bangsal dan kelas. Jadwal dokter, jadwal operasi dan antrean Mobile JKN memakai tanggal server. Info Bed & Jadwal Dokter menggabungkan dua tampilan dalam tab. Layar memuat ulang setiap 10 detik saat terbuka. Jadwal Operasi dan Info Pasien Mobile JKN mengikuti izin `booking_operasi` dan `referensi_mobilejkn_bpjs`. Antrean Mobile JKN menampilkan data yang sudah tersimpan di Khanza.
+
 ## Kesimpulan
 
 Pengambilan tiket, pencatatan nomor dan beberapa papan tersedia. Pemeriksaan memakai sumber Khanza lokal dan data sintetis. Suara angka serta pengujian perangkat dan klien Java masih terbuka.

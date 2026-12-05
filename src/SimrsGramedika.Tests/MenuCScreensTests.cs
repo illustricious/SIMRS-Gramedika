@@ -39,6 +39,10 @@ public class MenuCScreensTests
                 .Concat(MenuCSpecs.Masters.Select(kv => (kv.Key, (PageView)new MasterView(kv.Value))))
                 .Concat(MenuCSpecs.Reports.Select(kv => (kv.Key, (PageView)new ReportView(kv.Value))))
                 .Append(("btnPenggajian", new PenggajianView()))
+                .Append(("Dashboard_BedJadwal", (PageView)new SimrsGramedika.UI.Modules.Informasi.DashboardInformasiView(
+                    "Info Bed & Jadwal Dokter", [SimrsGramedika.Data.Master.DashboardSpecs.BedKelas, SimrsGramedika.Data.Master.DashboardSpecs.JadwalDokter])))
+                .Append(("Dashboard_MobileJkn", (PageView)new SimrsGramedika.UI.Modules.Informasi.DashboardInformasiView(
+                    "Antrean Mobile JKN", [SimrsGramedika.Data.Master.DashboardSpecs.AntreanMobileJkn])))
                 .Append(("btnSKPPenilaianPegawai", new SkpPenilaianView()))
                 .Append(("btnSKPRekapitulasiPenilaian", new SkpRekapView()))
                 .Concat(SimrsGramedika.Data.Farmasi.MenuDSpecs.Masters.Select(kv => ("D_" + kv.Key, (PageView)new MasterView(kv.Value))))
@@ -67,9 +71,22 @@ public class MenuCScreensTests
                 .Append(("M_PenilaianUlangNyeri", (PageView)new SimrsGramedika.UI.Modules.RekamMedis.FormKlinisView(
                     SimrsGramedika.Data.RekamMedis.FormKlinisKatalog.Cari("btnPenilaianUlangNyeri")!, "R1",
                     new AuthenticatedUser { IsAdminUtama = true })))
+                .Append(("M_LaporanTindakan", (PageView)new SimrsGramedika.UI.Modules.RekamMedis.FormKlinisView(
+                    SimrsGramedika.Data.RekamMedis.FormKlinisKatalog.Cari("btnLaporanTindakan")!, "R1",
+                    new AuthenticatedUser { IsAdminUtama = true })))
+                .Append(("M_LayananKfr", (PageView)new SimrsGramedika.UI.Modules.RekamMedis.FormKlinisView(
+                    SimrsGramedika.Data.RekamMedis.FormKlinisKatalog.Cari("btnLayananKedokteranFisikRehabilitasi")!, "R1",
+                    new AuthenticatedUser { IsAdminUtama = true })))
+                .Append(("M_AdmisiSkoringTolac", (PageView)new SimrsGramedika.UI.Modules.RekamMedis.FormKlinisView(
+                    SimrsGramedika.Data.RekamMedis.FormKlinisKatalog.Cari("btnAdmisiSkoringTOLAC")!, "R1",
+                    new AuthenticatedUser { IsAdminUtama = true })))
                 .Append(("M_HasilPersalinanTolac", (PageView)new SimrsGramedika.UI.Modules.RekamMedis.FormKlinisView(
                     SimrsGramedika.Data.RekamMedis.FormKlinisKatalog.Cari("btnHasilPersalinanTOLAC")!, "R1",
                     new AuthenticatedUser { IsAdminUtama = true })))
+                .Append(("M_DaftarAdmisiTolac", (PageView)new ReportView(
+                    SimrsGramedika.Data.Master.MenuMSpecs.Reports["btnAdmisiSkoringTOLAC"])))
+                .Append(("M_DaftarHasilTolac", (PageView)new ReportView(
+                    SimrsGramedika.Data.Master.MenuMSpecs.Reports["btnHasilPersalinanTOLAC"])))
                 .Append(("M_ChecklistPreOperasi", (PageView)new SimrsGramedika.UI.Modules.RekamMedis.FormKlinisView(
                     SimrsGramedika.Data.RekamMedis.FormKlinisKatalog.Cari("btnChecklistPreOperasi")!, "R1",
                     new AuthenticatedUser { IsAdminUtama = true })))
@@ -135,6 +152,8 @@ public class MenuCScreensTests
             catch (Exception ex) { errors.Add($"Patient context menu: {ex}"); }
             try { VerifyRegistrasiPatientPicker(); }
             catch (Exception ex) { errors.Add($"Registrasi patient picker: {ex}"); }
+            try { VerifyServiceFooters(); }
+            catch (Exception ex) { errors.Add($"Bilah bawah layanan: {ex}"); }
             try { VerifyTopbarMenus(); }
             catch (Exception ex) { errors.Add($"Topbar: {ex}"); }
             try { VerifyLogoutAntrean(); }
@@ -305,7 +324,9 @@ public class MenuCScreensTests
             presensi.Close();
             var informasi = Buka("Informasi");
             Assert.Equal(6, informasi.Items.OfType<MenuItem>().Single(i => Equals(i.Header, "Tarif")).Items.Count);
-            Assert.Equal(7, informasi.Items.OfType<MenuItem>().Single(i => Equals(i.Header, "Dashboard")).Items.Count);
+            var dashboard = informasi.Items.OfType<MenuItem>().Single(i => Equals(i.Header, "Dashboard"));
+            Assert.Equal(new[] { "Jadwal Praktek Dokter", "Info Bed 1", "Info Bed 2", "Info Jadwal Dokter", "Info Bed & Jadwal Dokter" },
+                dashboard.Items.OfType<MenuItem>().Select(i => i.Header?.ToString()));
             informasi.Close();
             var antrean = Buka("Anjungan & Antrian");
             Assert.Contains(antrean.Items.OfType<MenuItem>(), i => Equals(i.Header, "Antrian Loket 2") && i.IsEnabled);
@@ -351,6 +372,58 @@ public class MenuCScreensTests
             Assert.False(view.FindControl<Avalonia.Controls.Primitives.ToggleButton>("InputDataToggle")!.IsEnabled);
         }
         finally { window.Close(); }
+    }
+
+    private static void VerifyServiceFooters()
+    {
+        var userAwal = AppSession.CurrentUser;
+        AppSession.CurrentUser = new AuthenticatedUser { IsAdminUtama = true };
+        var host = new ContentControl();
+        var window = new Window { Content = host, Width = 1100, Height = 760 };
+        window.Show();
+        try
+        {
+            var screens = new (UserControl View, string Grid, string? Menu, string? Item)[]
+            {
+                (new SimrsGramedika.UI.Modules.Registrasi.RegistrasiView(), "RegistrasiGrid", "Lainnya", "Periksa Rawat Jalan"),
+                (new SimrsGramedika.UI.Modules.Igd.IgdView(), "IgdGrid", null, null),
+                (new TindakanRalanView(), "DokterGrid", null, null),
+                (new RawatJalanView(), "QueueGrid", "Lainnya", "5 SOAPIE Ranap"),
+                (new SimrsGramedika.UI.Modules.RawatInap.RawatInapView(), "RawatInapGrid", "Lainnya", "Billing / Kasir"),
+            };
+            foreach (var (view, gridName, menuLabel, itemLabel) in screens)
+            {
+                host.Content = view;
+                Dispatcher.UIThread.RunJobs();
+                var grid = view.FindControl<DataGrid>(gridName)!;
+                Assert.Equal(26, grid.RowHeight);
+                Assert.Equal(12, grid.FontSize);
+                Assert.Equal(DataGridGridLinesVisibility.Horizontal, grid.GridLinesVisibility);
+                Assert.True(grid.CanUserResizeColumns);
+                Assert.True(grid.Bounds.Width > 1000 && grid.Bounds.Height > 450, gridName);
+
+                var buttons = view.GetVisualDescendants().OfType<Button>().ToList();
+                Assert.Single(buttons, b => Equals(b.Content, "Keluar"));
+                if (menuLabel is null) continue;
+                var button = buttons.Single(b => Equals(b.Content, menuLabel));
+                var menu = Assert.IsType<MenuFlyout>(button.Flyout);
+                menu.ShowAt(button);
+                Dispatcher.UIThread.RunJobs();
+                Assert.Contains(menu.Items.OfType<MenuItem>(), i => Equals(i.Header, itemLabel) && i.IsVisible && i.IsEnabled);
+                menu.Hide();
+            }
+
+            var embedded = new RawatJalanView(embedded: true);
+            host.Content = embedded;
+            Dispatcher.UIThread.RunJobs();
+            Assert.True(embedded.FindControl<Border>("InputDataPanel")!.IsVisible);
+            Assert.False(embedded.FindControl<Border>("QueueArea")!.IsVisible);
+        }
+        finally
+        {
+            window.Close();
+            AppSession.CurrentUser = userAwal;
+        }
     }
 
     private static void VerifyPopupStyle(ContextMenu menu, MenuItem group, string surface, string highlight, string ink)

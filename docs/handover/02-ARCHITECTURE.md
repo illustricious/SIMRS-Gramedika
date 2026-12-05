@@ -86,3 +86,27 @@ Acuan: layar Registrasi dan susunan Khanza lama. Urutan dari atas: judul (`Borde
 - Layar AXAML: root `TegasPageBrush`, `Margin="16,12"`, `RowSpacing="6"`, bar bawah `Border.servicePanel`.
 - Ukuran judul dan tabel diatur gaya `biruTegas` di `App.axaml`; jangan menimpa ukuran per layar.
 - Belum disamakan: filter di dalam tab pada layar stok Farmasi, penerimaan, Lab Kesling dan barcode; sidebar menu klinis Rawat Jalan dan dua tabel pilih/hasil Lab tetap berdampingan; jendela dialog dan papan antrian.
+
+### Gaya tabel Registrasi
+
+Pakai kelas `compactColumns` untuk daftar yang mengikuti Registrasi. Atur kolom dan perilaku dari kebutuhan layar. Lebar proporsional seperti `Width="1.1*"` dengan `MinWidth="148"` cocok untuk kolom nomor rawat. Biarkan opsi edit dan pilihan baris mengikuti alur layar.
+
+```xml
+<DataGrid Classes="compactColumns" IsReadOnly="True" AutoGenerateColumns="False" />
+```
+
+Untuk tabel yang dibuat dari C#, pakai helper daftar yang sudah ada dan tambahkan kelas yang sama.
+
+```csharp
+var tabel = Ui.Grid(new Col("no_rawat", "No. Rawat", 148));
+tabel.Classes.Add("compactColumns");
+```
+
+Jalankan alat audit dari root repo untuk memilih modul yang akan dirapikan.
+
+```powershell
+node tools/audit-tabel.mjs
+node tools/audit-tabel.mjs --modul RawatInap --rincian
+```
+
+Audit menampilkan lokasi tabel AXAML yang belum memakai gaya standar atau menimpa propertinya. Kolom C# menghitung pemakaian `Ui.Grid` dan `new DataGrid` untuk ditinjau saat merapikan layar berbasis kode. Audit bersifat baca saja.

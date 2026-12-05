@@ -114,7 +114,7 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | RM Rehab Medik → Pengkajian Awal Fisioterapi | kurang | 19762 |
 | RM Rehab Medik → Pengkajian Terapi Wicara | sebagian | 19763 |
 | RM Rehab Medik → Penatalaksanaan Terapi Okupasi | sebagian | 19764 |
-| RM Rehab Medik → Layanan Kedokteran Fisik & Rehabilitasi | kurang | 19765 |
+| RM Rehab Medik → Layanan Kedokteran Fisik & Rehabilitasi | sebagian | 19765 |
 | RM Rehab Medik → Uji Fungsi/Prosedur KFR | sebagian | 19766 |
 | Risiko Jatuh & Fungsional → Pengkajian Lanjutan Risiko Jatuh Dewasa | kurang | 19608 |
 | Risiko Jatuh & Fungsional → Pengkajian Lanjutan Risiko Jatuh Anak | kurang | 19609 |
@@ -141,7 +141,7 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | Catatan & Monitoring → Intervensi Nyeri Farmakologi | kurang | 19697 |
 | Catatan & Monitoring → Intervensi Nyeri Non Farmakologi | kurang | 19698 |
 | Catatan & Monitoring → Catatan Keperawatan | kurang | 19699 |
-| Catatan & Monitoring → Admisi & Skoring TOLAC | kurang | 19700 |
+| Catatan & Monitoring → Admisi & Skoring TOLAC | sebagian | 19700 |
 | Catatan & Monitoring → Catatan Persalinan | kurang | 19701 |
 | Catatan & Monitoring → Observasi → Catatan Cek GDS | kurang | 19704 |
 | Catatan & Monitoring → Observasi → Monitoring Reaksi Tranfusi | kurang | 19705 |

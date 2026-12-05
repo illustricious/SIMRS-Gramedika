@@ -14,7 +14,7 @@ internal static class ReportPdf
     public const int BatasBaris = 3000;
 
     public static string GeneratePdf(string judul, string keterangan, IReadOnlyList<Col> kolom, IReadOnlyList<Row> baris,
-        IReadOnlyList<string> total, KopInstansi kop)
+        IReadOnlyList<string> total, KopInstansi kop, bool detailPerBaris = false)
     {
         if (baris.Count == 0) throw new InvalidOperationException("Tampilkan data lebih dulu; belum ada baris untuk dicetak.");
         if (baris.Count > BatasBaris)
@@ -23,13 +23,13 @@ internal static class ReportPdf
         QuestPDF.Settings.License = LicenseType.Community;
         var isi = baris.Select(r => kolom.Select(c => Ui.Fmt(r, c)).ToArray()).ToList();
         // Lebar kolom mengikuti isi terpanjang, dibatasi agar satu kolom tidak menghabiskan halaman.
-        var bobot = kolom.Select((c, i) => (float)Math.Clamp(Math.Max(c.Header.Length, isi.Max(r => r[i].Length)), 5, 30)).ToArray();
-        var huruf = kolom.Count > 14 ? 6f : kolom.Count > 9 ? 7f : 8f;
+        var bobot = detailPerBaris ? [] : kolom.Select((c, i) => (float)Math.Clamp(Math.Max(c.Header.Length, isi.Max(r => r[i].Length)), 5, 30)).ToArray();
+        var huruf = detailPerBaris ? 9f : kolom.Count > 14 ? 6f : kolom.Count > 9 ? 7f : 8f;
         var path = Path.Combine(Path.GetTempPath(), $"SimrsGramedika_Laporan_{Guid.NewGuid():N}.pdf");
 
         Document.Create(container => container.Page(page =>
         {
-            page.Size(PageSizes.A4.Landscape());
+            page.Size(detailPerBaris ? PageSizes.A4 : PageSizes.A4.Landscape());
             page.Margin(24);
             page.DefaultTextStyle(x => x.FontSize(huruf));
             page.Header().Column(col =>
@@ -48,7 +48,9 @@ internal static class ReportPdf
             });
             page.Content().Column(col =>
             {
-                col.Item().Table(table =>
+                if (detailPerBaris)
+                    TulisDetail(col, kolom, isi);
+                else col.Item().Table(table =>
                 {
                     table.ColumnsDefinition(c => { foreach (var lebar in bobot) c.RelativeColumn(lebar); });
                     table.Header(h =>
@@ -64,5 +66,28 @@ internal static class ReportPdf
             });
         })).GeneratePdf(path);
         return path;
+    }
+
+    private static void TulisDetail(ColumnDescriptor col, IReadOnlyList<Col> kolom, IReadOnlyList<string[]> isi)
+    {
+        for (var index = 0; index < isi.Count; index++)
+        {
+            var row = isi[index];
+            col.Item().PaddingTop(6).Table(table =>
+            {
+                table.ColumnsDefinition(c =>
+                {
+                    c.RelativeColumn(1);
+                    c.RelativeColumn(2);
+                });
+                table.Header(h => h.Cell().ColumnSpan(2).Background(Colors.Grey.Lighten3).Padding(4)
+                    .Text($"Catatan {index + 1}").Bold());
+                for (var i = 0; i < kolom.Count; i++)
+                {
+                    table.Cell().BorderBottom(0.3f).BorderColor(Colors.Grey.Lighten2).Padding(3).Text(kolom[i].Header);
+                    table.Cell().BorderBottom(0.3f).BorderColor(Colors.Grey.Lighten2).Padding(3).Text(row[i].Length == 0 ? "-" : row[i]);
+                }
+            });
+        }
     }
 }

@@ -4,34 +4,30 @@
              x:Class="SimrsGramedika.UI.Modules.RawatJalan.TindakanRalanView"
              Background="{DynamicResource TegasPageBrush}">
 
-    <!--
-        Legacy "Rawat Jalan" toolbar button = DlgRawatJalan, "::[ Perawatan/Tindakan
-        Rawat Jalan ]::" — a SEPARATE screen from "Registrasi" (DlgReg). This is
-        its read-only list part: treatments given (Tindakan Dokter / Paramedis /
-        Dokter+Paramedis), same columns as legacy minus the "P" checkbox.
-        Entering NEW tindakan (jns_perawatan picker + billing fields) is not built
-        yet; "Pemeriksaan" opens the existing vitals/exam form instead.
-    -->
-    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" Margin="16,12">
-        <Border Name="Heading" Classes="tegasHeading" Margin="0,0,0,6">
+    <Grid RowDefinitions="Auto,*,Auto" Margin="16,12" RowSpacing="6">
+        <Border Name="Heading" Classes="tegasHeading">
             <TextBlock Classes="pageTitle" Text="Perawatan/Tindakan Rawat Jalan" />
         </Border>
 
-        
-
-        <TabControl Grid.Row="2" Name="Tabs" SelectionChanged="OnTabChanged">
-            <TabItem Header="Tindakan Dokter">
-                <DataGrid Name="DokterGrid" AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="All"
-                          HeadersVisibility="Column" x:DataType="data:TindakanRalanRow">
+        <TabControl Grid.Row="1" Name="Tabs" Background="{DynamicResource ThemePanelBrush}"
+                    Padding="4,0,4,4" SelectionChanged="OnTabChanged">
+            <TabItem>
+                <TabItem.Header>
+                    <TextBlock Text="Tindakan Dokter" FontSize="12" FontWeight="Medium"
+                               Foreground="{DynamicResource ThemeTextBrush}" />
+                </TabItem.Header>
+                <DataGrid Name="DokterGrid" Classes="compactColumns" Margin="0,2,0,0"
+                          AutoGenerateColumns="False" IsReadOnly="True"
+                          x:DataType="data:TindakanRalanRow">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="No.Rawat" Binding="{Binding NoRawat}" Width="1.2*" MinWidth="110" />
-                        <DataGridTextColumn Header="No.R.M." Binding="{Binding NoRm}" Width="0.7*" MinWidth="65" />
-                        <DataGridTextColumn Header="Nama Pasien" Binding="{Binding NamaPasien}" Width="1.5*" MinWidth="120" />
+                        <DataGridTextColumn Header="No. Rawat" Binding="{Binding NoRawat}" Width="1.1*" MinWidth="148" />
+                        <DataGridTextColumn Header="Nomer RM" Binding="{Binding NoRm}" Width="0.65*" MinWidth="60" />
+                        <DataGridTextColumn Header="Pasien" Binding="{Binding NamaPasien}" FontWeight="SemiBold" Width="1.3*" MinWidth="136" />
                         <DataGridTextColumn Header="Perawatan/Tindakan" Binding="{Binding Tindakan}" Width="2*" MinWidth="160" />
                         <DataGridTextColumn Header="Kode Dokter" Binding="{Binding KodeDokter}" Width="0.8*" MinWidth="75" />
                         <DataGridTextColumn Header="Dokter Yg Menangani" Binding="{Binding NamaDokter}" Width="1.5*" MinWidth="130" />
-                        <DataGridTextColumn Header="Tgl.Rawat" Binding="{Binding TglRawat}" Width="0.8*" MinWidth="80" />
-                        <DataGridTextColumn Header="Jam Rawat" Binding="{Binding JamRawat}" Width="0.7*" MinWidth="70" />
+                        <DataGridTextColumn Header="Tgl. Rawat" Binding="{Binding TglRawat}" Width="0.75*" MinWidth="95" />
+                        <DataGridTextColumn Header="Jam Rawat" Binding="{Binding JamRawat}" Width="0.55*" MinWidth="66" />
                         <DataGridTextColumn Header="Biaya" Binding="{Binding Biaya}" Width="0.7*" MinWidth="70" />
                         <DataGridTextColumn Header="Kode" Binding="{Binding Kode}" Width="0.6*" MinWidth="60" />
                         <DataGridTextColumn Header="Tarif Dokter" Binding="{Binding TarifDokter}" Width="0.7*" MinWidth="70" />
@@ -42,18 +38,23 @@
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
-            <TabItem Header="Tindakan Paramedis">
-                <DataGrid Name="ParamedisGrid" AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="All"
-                          HeadersVisibility="Column" x:DataType="data:TindakanRalanRow">
+            <TabItem>
+                <TabItem.Header>
+                    <TextBlock Text="Tindakan Paramedis" FontSize="12" FontWeight="Medium"
+                               Foreground="{DynamicResource ThemeTextBrush}" />
+                </TabItem.Header>
+                <DataGrid Name="ParamedisGrid" Classes="compactColumns" Margin="0,2,0,0"
+                          AutoGenerateColumns="False" IsReadOnly="True"
+                          x:DataType="data:TindakanRalanRow">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="No.Rawat" Binding="{Binding NoRawat}" Width="1.2*" MinWidth="110" />
-                        <DataGridTextColumn Header="No.R.M." Binding="{Binding NoRm}" Width="0.7*" MinWidth="65" />
-                        <DataGridTextColumn Header="Nama Pasien" Binding="{Binding NamaPasien}" Width="1.5*" MinWidth="120" />
+                        <DataGridTextColumn Header="No. Rawat" Binding="{Binding NoRawat}" Width="1.1*" MinWidth="148" />
+                        <DataGridTextColumn Header="Nomer RM" Binding="{Binding NoRm}" Width="0.65*" MinWidth="60" />
+                        <DataGridTextColumn Header="Pasien" Binding="{Binding NamaPasien}" FontWeight="SemiBold" Width="1.3*" MinWidth="136" />
                         <DataGridTextColumn Header="Perawatan/Tindakan" Binding="{Binding Tindakan}" Width="2*" MinWidth="160" />
                         <DataGridTextColumn Header="NIP" Binding="{Binding Nip}" Width="0.8*" MinWidth="75" />
                         <DataGridTextColumn Header="Petugas Yg Menangani" Binding="{Binding NamaPetugas}" Width="1.5*" MinWidth="130" />
-                        <DataGridTextColumn Header="Tgl.Rawat" Binding="{Binding TglRawat}" Width="0.8*" MinWidth="80" />
-                        <DataGridTextColumn Header="Jam Rawat" Binding="{Binding JamRawat}" Width="0.7*" MinWidth="70" />
+                        <DataGridTextColumn Header="Tgl. Rawat" Binding="{Binding TglRawat}" Width="0.75*" MinWidth="95" />
+                        <DataGridTextColumn Header="Jam Rawat" Binding="{Binding JamRawat}" Width="0.55*" MinWidth="66" />
                         <DataGridTextColumn Header="Biaya" Binding="{Binding Biaya}" Width="0.7*" MinWidth="70" />
                         <DataGridTextColumn Header="Kode" Binding="{Binding Kode}" Width="0.6*" MinWidth="60" />
                         <DataGridTextColumn Header="Tarif Perawat" Binding="{Binding TarifPetugas}" Width="0.7*" MinWidth="70" />
@@ -64,20 +65,25 @@
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
-            <TabItem Header="Tindakan Dokter + Paramedis">
-                <DataGrid Name="DokterParamedisGrid" AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="All"
-                          HeadersVisibility="Column" x:DataType="data:TindakanRalanRow">
+            <TabItem>
+                <TabItem.Header>
+                    <TextBlock Text="Tindakan Dokter + Paramedis" FontSize="12" FontWeight="Medium"
+                               Foreground="{DynamicResource ThemeTextBrush}" />
+                </TabItem.Header>
+                <DataGrid Name="DokterParamedisGrid" Classes="compactColumns" Margin="0,2,0,0"
+                          AutoGenerateColumns="False" IsReadOnly="True"
+                          x:DataType="data:TindakanRalanRow">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="No.Rawat" Binding="{Binding NoRawat}" Width="1.2*" MinWidth="110" />
-                        <DataGridTextColumn Header="No.R.M." Binding="{Binding NoRm}" Width="0.7*" MinWidth="65" />
-                        <DataGridTextColumn Header="Nama Pasien" Binding="{Binding NamaPasien}" Width="1.5*" MinWidth="120" />
+                        <DataGridTextColumn Header="No. Rawat" Binding="{Binding NoRawat}" Width="1.1*" MinWidth="148" />
+                        <DataGridTextColumn Header="Nomer RM" Binding="{Binding NoRm}" Width="0.65*" MinWidth="60" />
+                        <DataGridTextColumn Header="Pasien" Binding="{Binding NamaPasien}" FontWeight="SemiBold" Width="1.3*" MinWidth="136" />
                         <DataGridTextColumn Header="Perawatan/Tindakan" Binding="{Binding Tindakan}" Width="2*" MinWidth="160" />
                         <DataGridTextColumn Header="Kode Dokter" Binding="{Binding KodeDokter}" Width="0.8*" MinWidth="75" />
                         <DataGridTextColumn Header="Dokter Yg Menangani" Binding="{Binding NamaDokter}" Width="1.4*" MinWidth="120" />
                         <DataGridTextColumn Header="NIP" Binding="{Binding Nip}" Width="0.7*" MinWidth="65" />
                         <DataGridTextColumn Header="Petugas Yg Menangani" Binding="{Binding NamaPetugas}" Width="1.4*" MinWidth="120" />
-                        <DataGridTextColumn Header="Tgl.Rawat" Binding="{Binding TglRawat}" Width="0.8*" MinWidth="80" />
-                        <DataGridTextColumn Header="Jam Rawat" Binding="{Binding JamRawat}" Width="0.7*" MinWidth="70" />
+                        <DataGridTextColumn Header="Tgl. Rawat" Binding="{Binding TglRawat}" Width="0.75*" MinWidth="95" />
+                        <DataGridTextColumn Header="Jam Rawat" Binding="{Binding JamRawat}" Width="0.55*" MinWidth="66" />
                         <DataGridTextColumn Header="Biaya" Binding="{Binding Biaya}" Width="0.7*" MinWidth="70" />
                         <DataGridTextColumn Header="Kode" Binding="{Binding Kode}" Width="0.6*" MinWidth="60" />
                         <DataGridTextColumn Header="Tarif Dokter" Binding="{Binding TarifDokter}" Width="0.7*" MinWidth="70" />
@@ -91,49 +97,43 @@
             </TabItem>
         </TabControl>
 
-        <Border Grid.Row="3" Classes="servicePanel">
+        <Border Grid.Row="2" Classes="servicePanel">
             <StackPanel Spacing="4">
-                <Border Name="Filters">
-            <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="6">
-                <StackPanel Orientation="Horizontal" Spacing="6">
-                    <TextBlock Text="Tanggal :" VerticalAlignment="Center" />
-                    <CalendarDatePicker Name="FromPicker" />
-                    <TextBlock Text="s.d." VerticalAlignment="Center" />
-                    <CalendarDatePicker Name="ToPicker" />
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" Spacing="6">
-                    <TextBlock Text="No.R.M. :" VerticalAlignment="Center" />
-                    <TextBox Name="NoRmBox" Width="110" KeyUp="OnFilterKeyUp" />
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" Spacing="6">
-                    <TextBlock Text="Kata kunci" VerticalAlignment="Center" />
-                    <TextBox Name="KeywordBox" Width="240" KeyUp="OnFilterKeyUp" />
-                </StackPanel>
-                <Button Content="Cari" Click="OnCariClick" Classes="accent" />
-                <Button Content="Semua" Click="OnSemuaClick" />
-            </WrapPanel>
-        
-                </Border>
-                <StackPanel Name="Actions" Orientation="Horizontal" Spacing="8">
-            <Button Content="Pemeriksaan" Click="OnPemeriksaanClick" />
-            <TextBlock Name="RecordText" Text="Record : 0" VerticalAlignment="Center" Margin="16,0,0,0" />
-            <Button Content="Keluar" Click="OnBackClick" Margin="16,0,0,0" />
-        </StackPanel>
-                <StackPanel Name="VisitActions" Orientation="Horizontal" Spacing="8" IsVisible="False">
-            <Button Name="UbahTindakanButton" Content="Ubah tindakan terpilih" Click="OnUbahTindakanClick" />
-            <Button Name="HapusTindakanButton" Content="Hapus tindakan terpilih" Click="OnHapusTindakanClick" />
-        </StackPanel>
+                <WrapPanel Name="Filters" ItemSpacing="8" LineSpacing="4">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="Periode" Classes="pageSubtitle" Width="66" VerticalAlignment="Center" />
+                        <CalendarDatePicker Name="FromPicker" AutomationProperties.Name="Dari tanggal" />
+                        <TextBlock Text="s.d." VerticalAlignment="Center" />
+                        <CalendarDatePicker Name="ToPicker" AutomationProperties.Name="Sampai tanggal" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="No. RM" Classes="pageSubtitle" VerticalAlignment="Center" />
+                        <TextBox Name="NoRmBox" Width="90" KeyUp="OnFilterKeyUp" AutomationProperties.Name="Filter nomor rekam medis" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="Kata kunci" Classes="pageSubtitle" VerticalAlignment="Center" />
+                        <TextBox Name="KeywordBox" Width="168" KeyUp="OnFilterKeyUp" AutomationProperties.Name="Cari tindakan rawat jalan" />
+                        <Button Content="Cari" Click="OnCariClick" Classes="accent" />
+                        <Button Content="Semua" Click="OnSemuaClick" />
+                    </StackPanel>
+                </WrapPanel>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="4">
+                        <Button Name="Actions" Content="Pemeriksaan" Click="OnPemeriksaanClick" />
+                        <Button Name="VisitActions" Content="Tindakan Terpilih" IsVisible="False">
+                            <Button.Flyout>
+                                <MenuFlyout>
+                                    <MenuItem Name="UbahTindakanButton" Header="Ubah" Click="OnUbahTindakanClick" />
+                                    <MenuItem Name="HapusTindakanButton" Header="Hapus" Click="OnHapusTindakanClick" />
+                                </MenuFlyout>
+                            </Button.Flyout>
+                        </Button>
+                        <TextBlock Name="RecordText" Text="Record : 0" Classes="pageSubtitle" VerticalAlignment="Center" />
+                    </WrapPanel>
+                    <Button Name="BackButton" Grid.Column="1" Content="Keluar" Click="OnBackClick" />
+                </Grid>
+                <TextBlock Name="StatusText" TextWrapping="Wrap" IsVisible="False" />
             </StackPanel>
         </Border>
-
-        
-
-        <TextBlock Grid.Row="4" Name="StatusText" Margin="0,6,0,0" TextWrapping="Wrap" IsVisible="False" />
     </Grid>
-
-    <UserControl.Styles>
-        <Style Selector="Button.accentText">
-            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentBrush}" />
-        </Style>
-    </UserControl.Styles>
 </UserControl>

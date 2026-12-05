@@ -29,6 +29,11 @@ public sealed record FormKlinis(string Tile, string Judul, string Tabel, string 
     /// <summary>Kunci tabel hanya no_rawat.</summary>
     public bool SatuPerKunjungan { get; init; }
 
+    /// <summary>Nilai awal kolom yang setelah dibuat dikelola dari alur lain.</summary>
+    public (string Kolom, string Nilai)? NilaiSaatTambah { get; init; }
+
+    public string? PeringatanHapus { get; init; }
+
     /// <summary>Selain Admin Utama hanya boleh mengubah atau menghapus sampai 2 x 24 jam dari waktu catatan.</summary>
     public bool Batas48Jam { get; init; } = true;
 

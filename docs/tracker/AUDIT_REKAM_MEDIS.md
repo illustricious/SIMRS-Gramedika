@@ -281,10 +281,38 @@ Tile `btnPenilaianUlangNyeri` menyimpan catatan berulang berdasarkan kunjungan d
 
 Form memakai mesin `FormKlinis`, bukan daftar multi-kunjungan dan Jasper `rptFormulirPenilaianUlangNyeri`. Data dan tabel fixture sudah terdaftar; tes belum dijalankan pada sesi ini. Klik manual, cetak Jasper, salinan database rumah sakit dan penggunaan bersama Java belum diuji.
 
+## Laporan Tindakan Medis — 5 Desember 2026
+
+`RMLaporanTindakan.java` dipadankan dengan formulir yang menyimpan ke `laporan_tindakan` berdasarkan nomor rawat dan waktu. Petugas pendamping dan tindakan medis wajib diisi. Menu M menampilkan seluruh isian dan identitas dokter serta petugas, dengan filter periode, pencarian, PDF per catatan, dan ekspor CSV. Formulir juga tersedia melalui area kerja Rawat Jalan dan menu Rekam Medis pada konteks pasien.
+
+Kode Java pada aksi Ganti membandingkan kode petugas pendamping dengan kolom dokter. Gramedika memakai dokter pemilik pada catatan tersimpan untuk pemeriksaan ubah dan hapus. Admin Utama dapat memilih dokter. Batas 48 jam, waktu minimal registrasi, dan kunci tanggal mengikuti aturan formulir. Cetakan memakai templat Gramedika.
+
 ## Resume Hasil Persalinan TOLAC — 3 Desember 2026
 
 Tile Menu M membuka daftar resume dan formulir untuk kunjungan terpilih. Rawat Jalan membuka formulir di area kerja, sedangkan menu klik kanan pasien di Registrasi dan Rawat Inap menempatkannya di Observasi & Pemantauan.
 
 Formulir mengikuti `RMHasilPersalinanTOLAC.java` dengan satu resume per kunjungan, hak dokter pemilik atau Admin Utama, batas ubah/hapus 48 jam, pemeriksaan waktu registrasi dan pengaturan tanggal mundur. Simpan dan ubah mewajibkan indikasi bila TOLAC gagal serta berat lahir dan dua nilai APGAR bila luaran Hidup. Isian angka diperiksa sebelum penyimpanan, dengan APGAR 0–10 sesuai Java.
 
-Gramedika memakai cetak PDF satu resume dari formulir per kunjungan. Khanza juga punya laporan daftar dan templat Jasper khusus.
+Gramedika memakai cetak PDF satu resume dari formulir per kunjungan. Laporan daftar terfilter tersedia melalui Menu M. Khanza punya templat Jasper khusus.
+
+## Admisi & Skoring TOLAC — 4 Desember 2026
+
+Formulir satu catatan per kunjungan mengikuti `RMAdmisiSkoringTOLAC.java` dan menyimpan ke `admisi_skoring_tolac`. Formulir memeriksa isian pemeriksaan wajib dan menghitung lima komponen Flamm–Geiger, total, serta rentang peluang VBAC seperti Java. Pilihan keputusan tetap diisi dokter dan tidak diubah oleh perhitungan. Dokter pemilik dan Admin Utama memakai aturan waktu registrasi, 48 jam, dan tanggal mundur dari mesin formulir sesuai perannya.
+
+Akses tersedia dari daftar Menu M, area kerja Rawat Jalan, dan submenu Observasi & Pemantauan. Gramedika memakai PDF satu catatan. Laporan daftar terfilter tersedia melalui Menu M. Templat Jasper khusus belum tersedia. Mesin formulir memerlukan tanggal catatan yang valid, sebagaimana catatan yang disimpan melalui formulir Java.
+
+## Cetak daftar Admisi dan Resume TOLAC — 4 Desember 2026
+
+Dari daftar Menu M, filter periode dan kata kunci, lalu pilih Cetak PDF atau Ekspor CSV. Keduanya mengikuti hasil yang terakhir ditampilkan. Daftar memuat identitas pasien dan dokter, tanggal catatan, dan seluruh isian yang dipakai formulir. PDF menampilkan tiap catatan dalam dua kolom label–nilai agar skor dan keterangan panjang tetap bisa dibaca. Khanza juga menyediakan keluaran HTML dan WPS, serta templat Jasper tersendiri untuk cetak formulir.
+
+## Layanan Kedokteran Fisik & Rehabilitasi — 4 Desember 2026
+
+Formulir `RMLayananKedokteranFisikRehabilitasi` tersedia di Menu M, area kerja Rawat Jalan, dan Pengkajian & Catatan dari menu klik kanan pasien. Satu catatan per kunjungan, dengan anamnesis wajib dan batas panjang teks dari skema. Hak dokter pemilik dan Admin Utama, aturan tanggal registrasi, batas 48 jam, dan tanggal mundur mengikuti handler Java.
+
+Simpan memberi status awal Belum Selesai. Ubah hanya menulis isian klinis sehingga status yang dikelola di Program KFR tetap tersimpan. Hapus mengikuti relasi cascade skema Khanza dan konfirmasi Gramedika menyebut dampaknya pada sesi tertaut. Cetak satu catatan memakai PDF Gramedika. Panel foto dan templat Jasper Java tetap terbuka.
+
+### Kamera Layanan KFR — 5 Desember 2026
+
+Tombol Ambil Foto meneruskan layanan terpilih ke satu slot antrean kamera Khanza melalui `antrilayanankedokteranfisikrehabilitasi`. Sesuai aksi Ambil di Java, permintaan lama diganti dan tautan bukti sebelumnya untuk kunjungan terpilih dihapus. Gramedika menampilkan dampaknya sebelum pengguna mengonfirmasi dan mengunci tabel selama pergantian slot. Tombol Cek Bukti Foto membaca apakah kamera sudah menyimpan referensi foto baru. Pengambilan gambar tetap dilakukan di halaman kamera Khanza. Pratinjau foto dan cetak Jasper Program KFR masih terbuka.
+
+Alur desktop menggantikan tombol tersebut dengan Antrekan Foto dan Bukti Foto. Stasiun lain membuka kunjungan aktif dari Anjungan & Antrian → Antrean Foto KFR. Foto JPEG atau PNG dipilih dan dikonfirmasi dalam aplikasi dengan pratinjau. Migrasi `20261205_bukti_foto_kfr.sql` menyimpan bukti terpusat dan menghapusnya melalui relasi ketika layanan induk dihapus. Bukti lama Khanza dipertahankan dan keberadaannya tetap ditampilkan. Pemotretan langsung dari webcam dan penayangan foto lama masih terbuka. Terapkan migrasi di skema uji sebelum menggunakan Bukti Foto.

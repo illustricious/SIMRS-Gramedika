@@ -3,6 +3,8 @@ using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform.Storage;
 using SimrsGramedika.Config;
 using SimrsGramedika.Core.Auth;
 using SimrsGramedika.Data;
@@ -106,6 +108,11 @@ public sealed class FormKlinisView : PageView
             _commands.Children.Add(Ui.Btn("Master Sekolah", async (_, _) => await JalankanAsync(BukaMasterSekolahAsync)));
         if (form.Tabel == "mpp_evaluasi")
             _commands.Children.Add(Ui.Btn("Kelola Master Masalah MPP", async (_, _) => await JalankanAsync(BukaMasterMasalahMppAsync)));
+        if (form.Tile == "btnLayananKedokteranFisikRehabilitasi")
+        {
+            _commands.Children.Add(Ui.Btn("Bukti Foto", async (_, _) => await JalankanAsync(BukaFotoKfrAsync)));
+            _commands.Children.Add(Ui.Btn("Antrekan Foto", async (_, _) => await JalankanAsync(AntrekanFotoKfrAsync)));
+        }
         _commands.Margin = default;
         _commands.IsEnabled = false;
         Build(form.Judul, body, null, _commands);
@@ -436,8 +443,9 @@ public sealed class FormKlinisView : PageView
     private async Task HapusAsync()
     {
         var lama = Terpilih();
-        if (!await Dialogs.ConfirmAsync(this, "Hapus catatan",
-                $"Hapus catatan {lama.Waktu:dd-MM-yyyy HH:mm:ss} oleh {lama.NamaPemilik}?")) return;
+        var pesan = $"Hapus catatan {lama.Waktu:dd-MM-yyyy HH:mm:ss} oleh {lama.NamaPemilik}?";
+        if (_form.PeringatanHapus is { } peringatan) pesan += $"\n\n{peringatan}";
+        if (!await Dialogs.ConfirmAsync(this, "Hapus catatan", pesan)) return;
         await _service.HapusAsync(lama);
         await SelesaiAsync("Catatan dihapus.");
     }
@@ -450,6 +458,90 @@ public sealed class FormKlinisView : PageView
             Ui.Ok(StatusText, pesan);
         }
         catch (Exception) { Ui.Ok(StatusText, pesan + " Daftar belum bisa dimuat ulang."); }
+    }
+
+    private async Task AntrekanFotoKfrAsync()
+    {
+        Terpilih();
+        if (!await Dialogs.ConfirmAsync(this, "Antrekan Foto KFR",
+            "Kirim kunjungan ini ke antrean foto KFR? Permintaan yang sedang aktif akan diganti.")) return;
+        await new KameraKfrService(_settings, _user).KirimAsync(_noRawat);
+        Ui.Ok(StatusText, "Kunjungan tersedia di menu Anjungan & Antrian → Antrean Foto KFR.");
+    }
+
+    private async Task BukaFotoKfrAsync()
+    {
+        Terpilih();
+        if (TopLevel.GetTopLevel(this) is not Window owner) return;
+        var kamera = new KameraKfrService(_settings, _user);
+        var foto = await kamera.BacaFotoAsync(_noRawat);
+        using var sumber = foto is null ? null : new MemoryStream(foto, writable: false);
+        using var tersimpan = sumber is null ? null : new Bitmap(sumber);
+        var preview = new Image { Source = tersimpan, Height = 300, Stretch = Stretch.Uniform };
+        var status = Ui.Hint(foto is not null ? "Bukti foto tersimpan." : await kamera.AdaBuktiAsync(_noRawat)
+            ? "Kunjungan ini punya bukti lama dari Khanza." : "Belum ada bukti foto.");
+        var dialog = new GramedikaWindow
+        {
+            Title = "Bukti Foto KFR", Width = 620, SizeToContent = SizeToContent.Height,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+        };
+        var pilih = Ui.Btn("Pilih Foto", async (_, _) =>
+        {
+            try
+            {
+                var files = await dialog.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+                {
+                    Title = "Pilih bukti foto KFR",
+                    FileTypeFilter = [new FilePickerFileType("Foto JPEG atau PNG") { Patterns = ["*.jpg", "*.jpeg", "*.png"] }],
+                });
+                if (files.Count == 0) return;
+                await using var input = await files[0].OpenReadAsync();
+                using var data = new MemoryStream();
+                var buffer = new byte[64 * 1024];
+                int leng;
+                while ((leng = await input.ReadAsync(buffer.AsMemory())) > 0)
+                {
+                    if (data.Length + leng > KameraKfrService.UkuranMaks) throw new ArgumentException("Ukuran foto maksimal 8 MB.");
+                    data.Write(buffer, 0, leng);
+                }
+                var bytes = data.ToArray();
+                data.Position = 0;
+                using (var codec = SkiaSharp.SKCodec.Create(data))
+                {
+                    if (codec is null || codec.EncodedFormat is not (SkiaSharp.SKEncodedImageFormat.Jpeg or SkiaSharp.SKEncodedImageFormat.Png) ||
+                        (long)codec.Info.Width * codec.Info.Height > 32_000_000)
+                        throw new ArgumentException("Pilih foto JPEG atau PNG dengan resolusi maksimal 32 megapiksel.");
+                }
+                using var sumberFoto = new MemoryStream(bytes, writable: false);
+                using var gambar = new Bitmap(sumberFoto);
+                var simpan = new GramedikaWindow
+                {
+                    Title = "Simpan Bukti Foto", Width = 600, SizeToContent = SizeToContent.Height,
+                    WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                };
+                simpan.Content = new StackPanel
+                {
+                    Margin = new Thickness(16), Spacing = 8,
+                    Children =
+                    {
+                        Ui.Hint($"{_kunjungan?.Pasien} · No. Rawat {_noRawat}"),
+                        new Image { Source = gambar, Height = 300, Stretch = Stretch.Uniform },
+                        Ui.Bar(Ui.Btn(foto is null ? "Simpan" : "Ganti Foto", (_, _) => simpan.Close(true)),
+                            Ui.Btn("Batal", (_, _) => simpan.Close(false))),
+                    },
+                };
+                if (!await simpan.ShowDialog<bool>(dialog)) return;
+                await kamera.SimpanFotoAsync(_noRawat, bytes, ganti: foto is not null);
+                dialog.Close(true);
+            }
+            catch (Exception ex) { Ui.Err(status, ex.Message); }
+        });
+        dialog.Content = new StackPanel
+        {
+            Margin = new Thickness(16), Spacing = 8,
+            Children = { Ui.Hint($"{_kunjungan?.Pasien} · No. Rawat {_noRawat}"), preview, status, Ui.Bar(pilih) },
+        };
+        if (await dialog.ShowDialog<bool>(owner)) Ui.Ok(StatusText, "Bukti foto KFR disimpan.");
     }
 
     private async Task CetakAsync()

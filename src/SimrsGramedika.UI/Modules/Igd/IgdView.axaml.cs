@@ -117,12 +117,6 @@ public partial class IgdView : UserControl
         await LoadAsync();
     }
 
-    private void OnToggleInput(object? sender, RoutedEventArgs e)
-    {
-        var toggle = this.FindControl<ToggleButton>("InputToggle")!;
-        this.FindControl<Border>("InputPanel")!.IsVisible = toggle.IsChecked == true;
-    }
-
     private async void OnSimpanClick(object? sender, RoutedEventArgs e)
     {
         var noRm = this.FindControl<TextBox>("InputNoRmBox")!.Text?.Trim();
@@ -166,7 +160,11 @@ public partial class IgdView : UserControl
         }
     }
 
-    private void OnBaruClick(object? sender, RoutedEventArgs e) => ClearInput();
+    private void OnBaruClick(object? sender, RoutedEventArgs e)
+    {
+        this.FindControl<ToggleButton>("InputToggle")!.IsChecked = true;
+        ClearInput();
+    }
 
     private void ClearInput()
     {
@@ -196,9 +194,6 @@ public partial class IgdView : UserControl
             ShowStatus($"Gagal membuat/membuka PDF: {ex.Message}", isError: true);
         }
     }
-
-    private void OnPlaceholderClick(object? sender, RoutedEventArgs e)
-        => ShowStatus($"\"{(sender as Button)?.Content}\" belum diimplementasikan — mengubah/menghapus registrasi yang sudah ada sengaja ditunda (menyentuh data pasien asli).", isError: true);
 
     private void OnTriaseClick(object? sender, RoutedEventArgs e) => TriaseRequested?.Invoke(this, EventArgs.Empty);
 

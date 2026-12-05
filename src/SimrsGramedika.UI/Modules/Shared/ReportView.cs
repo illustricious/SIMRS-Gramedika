@@ -97,7 +97,7 @@ public class ReportView : PageView
     {
         var kolom = _spec.Columns.Select(c => new Col(c.Column, c.Header)).ToArray();
         var path = ReportPdf.GeneratePdf(_spec.Title, _keterangan, kolom, _rows, _total,
-            await KopInstansi.MuatAsync(DatabaseSettings.Load()));
+            await KopInstansi.MuatAsync(DatabaseSettings.Load()), _spec.PdfDetailPerBaris);
         System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = true });
     }, "PDF dibuat.");
 

@@ -15,6 +15,7 @@ public record ReportSpec(string Title, string Sql, (string Column, string Header
     public string? VisitSql { get; init; }
     public string SearchWatermark { get; init; } = "Cari...";
     public string[] TotalColumns { get; init; } = [];
+    public bool PdfDetailPerBaris { get; init; }
 }
 
 public class ReportRepository(DatabaseSettings settings)

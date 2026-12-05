@@ -412,6 +412,109 @@ internal static class FormLainLain
         ])
     { KolomPemilikKhusus = "nip_petugas_ruangan", KolomPemilikKedua = "nip_perawat_ok" };
 
+    public static readonly FormKlinis LaporanTindakan = new(
+        "btnLaporanTindakan", "Laporan Tindakan Medis", "laporan_tindakan",
+        "laporan_tindakan", PemilikForm.Dokter,
+        [
+            new("nip", "Petugas Pendamping", 20, Wajib: true,
+                LookupSql: "SELECT nip AS kode,nama FROM petugas ORDER BY nama"),
+            new("diagnosa_pra_tindakan", "Diagnosis Pra Tindakan", 50),
+            new("diagnosa_pasca_tindakan", "Diagnosis Pasca Tindakan", 50),
+            new("tindakan_medik", "Tindakan Medis", 300, Wajib: true),
+            new("uraian", "Uraian Tindakan", 3000),
+            new("hasil", "Hasil Tindakan", 1000),
+            new("kesimpulan", "Kesimpulan", 500),
+        ]) { DaftarLengkap = true };
+
+    public static readonly FormKlinis LayananKfr = new(
+        "btnLayananKedokteranFisikRehabilitasi", "Layanan Kedokteran Fisik & Rehabilitasi",
+        "layanan_kedokteran_fisik_rehabilitasi", "layanan_kedokteran_fisik_rehabilitasi", PemilikForm.Dokter,
+        [
+            new("pendamping", "Pendamping", Pilihan: ["Tidak", "Suami", "Istri", "Anak", "Keluarga", "Lainnya"]),
+            new("keterangan_pendamping", "Keterangan Pendamping", 30),
+            new("anamnesa", "Anamnesis", 500, Wajib: true, Bagian: "Pemeriksaan"),
+            new("pemeriksaan_fisik", "Pemeriksaan Fisik", 1500),
+            new("diagnosa_medis", "Diagnosis Medis", 200),
+            new("diagnosa_fungsi", "Diagnosis Fungsi", 200),
+            new("tatalaksana", "Tata Laksana KFR", 2000, Bagian: "Rencana dan Evaluasi"),
+            new("anjuran", "Anjuran", 500),
+            new("evaluasi", "Evaluasi", 500),
+            new("suspek_penyakit_kerja", "Suspek Penyakit Kerja", Pilihan: ["Tidak", "Ya"]),
+            new("keterangan_suspek_penyakit_kerja", "Keterangan Suspek Penyakit Kerja", 70),
+        ])
+    {
+        SatuPerKunjungan = true,
+        DaftarLengkap = true,
+        NilaiSaatTambah = ("status_program", "Belum Selesai"),
+        PeringatanHapus = "Sesi Program KFR yang tertaut ke layanan ini juga akan dihapus.",
+    };
+
+    public static readonly FormKlinis AdmisiSkoringTolac = new(
+        "btnAdmisiSkoringTOLAC", "Admisi & Skoring TOLAC", "admisi_skoring_tolac",
+        "admisi_skoring_tolac", PemilikForm.Dokter,
+        [
+            new("his_frekuensi", "Frekuensi His", 2, Wajib: true, Bagian: "Pemeriksaan"),
+            new("his_durasi_detik", "Durasi His (detik)", 5, Wajib: true),
+            new("djj", "Denyut Jantung Janin", 5, Wajib: true),
+            new("pembukaan_cm", "Pembukaan (cm)", 2, Wajib: true),
+            new("pendataran_persen", "Pendataran (%)", 3, Wajib: true),
+            new("penurunan_kepala", "Penurunan Kepala", 20, Wajib: true),
+            new("pilihan_usia", "Usia Ibu", Pilihan: ["< 40 Tahun", ">= 40 Tahun"], Bagian: "Skor Flamm–Geiger"),
+            new("skor_usia", "Skor Usia", 1, Otomatis: true),
+            new("pilihan_riwayat_pervaginam", "Riwayat Persalinan Pervaginam", Pilihan: ["Sebelum & Sesudah SC", "Sesudah SC Saja", "Sebelum SC Saja", "Tidak Pernah"]),
+            new("skor_riwayat_pervaginam", "Skor Riwayat Pervaginam", 1, Otomatis: true),
+            new("pilihan_indikasi_sc", "Indikasi SC Sebelumnya", Pilihan: ["Bukan Kegagalan Kemajuan Persalinan", "Kegagalan Kemajuan Persalinan / CPD-distosia"]),
+            new("skor_indikasi_sc", "Skor Indikasi SC", 1, Otomatis: true),
+            new("pilihan_pendataran", "Pendataran Serviks", Pilihan: [">75%", "25–75%", "<25%"]),
+            new("skor_pendataran", "Skor Pendataran", 1, Otomatis: true),
+            new("pilihan_pembukaan", "Pembukaan Serviks", Pilihan: [">=4 cm", "<4 cm"]),
+            new("skor_pembukaan", "Skor Pembukaan", 1, Otomatis: true),
+            new("total_skor", "Total Skor", 2, Otomatis: true),
+            new("peluang_vbac", "Peluang VBAC (%)", 6, Otomatis: true),
+            new("keputusan", "Keputusan Dokter", Pilihan: ["Lanjut TOLAC", "Lakukan SC"], Bagian: "Keputusan"),
+            new("keterangan", "Keterangan", 100),
+        ])
+    {
+        SatuPerKunjungan = true,
+        DaftarLengkap = true,
+        Kelompok = FormKlinisKatalog.Observasi,
+        Hitung = isi =>
+        {
+            var usia = isi["pilihan_usia"] == "< 40 Tahun" ? 2 : 0;
+            var riwayat = isi["pilihan_riwayat_pervaginam"] switch
+            {
+                "Sebelum & Sesudah SC" => 4,
+                "Sesudah SC Saja" => 2,
+                "Sebelum SC Saja" => 1,
+                _ => 0,
+            };
+            var indikasi = isi["pilihan_indikasi_sc"] == "Bukan Kegagalan Kemajuan Persalinan" ? 1 : 0;
+            var pendataran = isi["pilihan_pendataran"] switch { ">75%" => 2, "25–75%" => 1, _ => 0 };
+            var pembukaan = isi["pilihan_pembukaan"] == ">=4 cm" ? 1 : 0;
+            var total = usia + riwayat + indikasi + pendataran + pembukaan;
+            isi["skor_usia"] = usia.ToString();
+            isi["skor_riwayat_pervaginam"] = riwayat.ToString();
+            isi["skor_indikasi_sc"] = indikasi.ToString();
+            isi["skor_pendataran"] = pendataran.ToString();
+            isi["skor_pembukaan"] = pembukaan.ToString();
+            isi["total_skor"] = total.ToString();
+            isi["peluang_vbac"] = total switch
+            {
+                <= 2 => "42-49",
+                3 => "59-60",
+                4 => "64-67",
+                5 => "77-79",
+                6 => "88-89",
+                7 => "93",
+                _ => "95-99",
+            };
+        },
+        Periksa = isi => new[] { "his_frekuensi", "his_durasi_detik", "djj", "pembukaan_cm", "pendataran_persen" }
+            .Any(kolom => isi[kolom].Any(c => !char.IsDigit(c) && c is not ('.' or '-')))
+                ? "Isian angka pada pemeriksaan hanya menerima digit, titik, dan tanda hubung."
+                : null,
+    };
+
     public static readonly FormKlinis HasilPersalinanTolac = new(
         "btnHasilPersalinanTOLAC", "Resume Hasil Persalinan TOLAC", "hasil_persalinan_tolac",
         "hasil_persalinan_tolac", PemilikForm.Dokter,
@@ -461,5 +564,5 @@ internal static class FormLainLain
         [PenilaianPasienTerminal, UjiFungsiKfr, PenatalaksanaanTerapiOkupasi, PenilaianTerapiWicara,
             PenilaianPsikologi, PenilaianPsikologiKlinis, PenilaianPreInduksi, PenilaianPreOperasi, ChecklistPreOperasi,
             CatatanMpp, EvaluasiAwalMpp, PengkajianPaskaOperasi, EdukasiPasienKeluargaRalan, PenilaianUlangNyeri,
-            HasilPersalinanTolac];
+            LaporanTindakan, LayananKfr, AdmisiSkoringTolac, HasilPersalinanTolac];
 }

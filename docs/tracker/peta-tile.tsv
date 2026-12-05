@@ -903,7 +903,7 @@ M	btnPenilaianUlangNyeri	Pengkajian Ulang Nyeri	RMPenilaianUlangNyeri	ya	formuli
 M	btnIntervensiNyeriFarmakologi	Intervensi Nyeri Farmakologi	RMDataIntervensiNyeriFarmakologi	ya	formulir	tulis ada
 M	btnIntervensiNyeriNonFarmakologi	Intervensi Nyeri Non Farmakologi	RMDataIntervensiNyeriNonFarmakologi	ya	formulir	tulis ada
 M	btnPenilaianRisikoDekubitus	Pengkajian Risiko Dekubitus	RMPenilaianRisikoDekubitus	ya	formulir	tulis ada
-M	btnLayananKedokteranFisikRehabilitasi	Layanan Kedokteran Fisik & Rehabilitasi	RMLayananKedokteranFisikRehabilitasi	ya	baca saja	tulis sebagian
+M	btnLayananKedokteranFisikRehabilitasi	Layanan Kedokteran Fisik & Rehabilitasi	RMLayananKedokteranFisikRehabilitasi	ya	formulir	tulis sebagian
 M	btnLayananProgramKFR	Layanan Program KFR	RMLayananProgramKFR	ya	baca saja	tulis sebagian
 M	btnUjiFungsiKFR	Uji Fungsi/Prosedur KFR	RMUjiFungsiKFR	ya	formulir	tulis ada
 M	btnDokumentasiTindakanESWL	Dokumentasi Tindakan ESWL	RMHasilTindakanESWL	ya	baca saja	hanya baca
@@ -953,10 +953,10 @@ M	btnSkriningKankerKolorektal	Skrining Kanker Kolorektal	RMSkriningKankerKolorek
 M	btnSkriningDiabetesMelitus	Skrining Diabetes Melitus	RMSkriningDiabetesMelitus	ya	formulir	tulis ada
 M	btnSkriningFrailtySyndrome	Skrining Frailty Syndrome	RMSkriningFrailtySyndrome	ya	formulir	tulis ada
 M	btnSkriningTOLAC	Skrining TOLAC	RMSkriningTOLAC	ya	formulir	tulis ada
-M	btnAdmisiSkoringTOLAC	Admisi & Skoring TOLAC	RMAdmisiSkoringTOLAC	ya	baca saja	hanya baca
+M	btnAdmisiSkoringTOLAC	Admisi & Skoring TOLAC	RMAdmisiSkoringTOLAC	ya	formulir	tulis ada
 M	btnMonitoringTOLAC	Monitoring Selama TOLAC	RMDataMonitoringTOLAC	ya	formulir	tulis ada
 M	btnHasilPersalinanTOLAC	Resume Hasil Persalinan TOLAC	RMHasilPersalinanTOLAC	ya	formulir	tulis ada
-M	btnLaporanTindakan	Laporan Tindakan Medis	RMLaporanTindakan	ya	baca saja	hanya baca
+M	btnLaporanTindakan	Laporan Tindakan Medis	RMLaporanTindakan	ya	formulir	tulis ada
 N	btnPengambilanUTD2	Pengambilan BHP Medis	DlgCariPengambilanUTD	ya	baca saja	tulis sebagian
 N	btnUTDMedisRusak	BHP Medis Rusak	UTDMedisRusak	ya	baca saja	hanya baca
 N	btnPengambilanPenunjangUTD2	Pengambilan BHP Non Medis	IPSRSCariPengambilanPenunjangUTD	ya	baca saja	hanya baca

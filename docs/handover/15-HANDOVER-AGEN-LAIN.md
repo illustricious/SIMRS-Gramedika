@@ -6,6 +6,20 @@ Ditulis saat pemilik berpindah dari Claude ke ChatGPT. Dokumen ini cukup untuk m
 
 Menulis ulang SIMRS Khanza (Java Swing) menjadi aplikasi C#, .NET 10 dan Avalonia, memakai database Khanza yang sama sehingga bisa berdampingan dengan klien Java. Targetnya fungsi yang setara, bukan hanya layar. Bridging (BPJS, Satu Sehat, dan sejenisnya, Menu L) ditunda di repo ini; pemilik menyiapkannya sebagai aplikasi terpisah ([log 12](12-SESSION-2026-11-27.md#bridging-di-aplikasi-terpisah)).
 
+## Posisi terbaru
+
+Enam layar Dashboard yang sebelumnya membuka PHP kini tampil langsung di C#. Antrean Foto KFR juga bisa dibuka dari Anjungan & Antrian. Simpan dan pratinjau berkas foto di Gramedika memakai migrasi `20261205_bukti_foto_kfr.sql`. Presensi Pegawai dan Penggajian masih memakai webapps. Lihat [audit antrean](../tracker/AUDIT_ANTREAN.md#dashboard-desktop--5-desember-2026).
+
+Layanan KFR bisa mengirim kunjungan tersimpan ke antrean kamera Khanza dan mengecek apakah bukti foto sudah tercatat. Penggantian permintaan aktif dan pelepasan tautan bukti sebelumnya dikonfirmasi dari formulir. Lihat [audit kamera KFR](../tracker/AUDIT_REKAM_MEDIS.md#kamera-layanan-kfr--5-desember-2026).
+
+Laporan Tindakan Medis mendukung beberapa laporan per kunjungan, dibedakan berdasarkan tanggal dan jam. Menu M menyediakan pencarian menurut dokter, petugas dan isi laporan. Aturan pemilik serta perbedaan pemeriksaan aksi Ganti dari Java dicatat di [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md#laporan-tindakan-medis--5-desember-2026).
+
+Layanan Kedokteran Fisik & Rehabilitasi bisa dibuat, diubah, dihapus, dan dicetak per kunjungan. Catatan baru berstatus Belum Selesai. Perubahan pengkajian mempertahankan status yang dikelola dari Program KFR. Laporan Admisi dan Resume TOLAC kini dapat dicetak atau diekspor berdasarkan filter. Lihat [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md#layanan-kedokteran-fisik--rehabilitasi--4-desember-2026).
+
+## Posisi sesi 70
+
+Admisi & Skoring TOLAC melengkapi daftar yang sebelumnya hanya baca. Skor Flamm–Geiger dan peluang VBAC mengikuti handler Java, dengan keputusan tetap dipilih oleh dokter. Perubahan berada di workspace bersama perapian bilah bawah Registrasi, IGD, Rawat Jalan, dan Rawat Inap. Lihat [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md#admisi--skoring-tolac--4-desember-2026).
+
 ## Posisi sesi 69
 
 Resume Hasil Persalinan TOLAC dapat diisi per kunjungan, diubah dan dihapus oleh dokter pemilik atau Admin Utama, serta dicetak sebagai PDF satu resume. Jalurnya tersedia di Menu M, area kerja Rawat Jalan dan menu klik kanan pasien. Lihat [sesi 69](69-SESSION-2026-12-03.md).

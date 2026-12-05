@@ -538,6 +538,13 @@
             <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource ThemeBorderBrush}" />
             <Setter Property="VerticalGridLinesBrush" Value="{DynamicResource ThemeBorderBrush}" />
         </Style>
+        <Style Selector="DataGrid.compactColumns">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="RowHeight" Value="26" />
+            <Setter Property="GridLinesVisibility" Value="Horizontal" />
+            <Setter Property="HeadersVisibility" Value="Column" />
+            <Setter Property="CanUserResizeColumns" Value="True" />
+        </Style>
         <Style Selector="DataGridColumnHeader">
             <Setter Property="Background" Value="{DynamicResource ThemeTableHeaderBrush}" />
             <Setter Property="Foreground" Value="{DynamicResource ThemeTextBrush}" />

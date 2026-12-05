@@ -35,7 +35,7 @@ public partial class TindakanRalanView : UserControl
                     request => PatientMenuRequested?.Invoke(this, request));
         else
         {
-            foreach (var name in new[] { "Heading", "Filters", "Actions" })
+            foreach (var name in new[] { "Heading", "Filters", "Actions", "BackButton", "RecordText" })
                 this.FindControl<Control>(name)!.IsVisible = false;
             this.FindControl<Control>("VisitActions")!.IsVisible = AppSession.CurrentUser?.HasPermission(TindakanRalanInputService.Izin) == true;
         }
@@ -125,7 +125,7 @@ public partial class TindakanRalanView : UserControl
             await Dialogs.InfoAsync(this, "Ubah tindakan", "Pilih satu tindakan dengan tanggal dan jam yang valid.");
             return;
         }
-        var button = this.FindControl<Button>("UbahTindakanButton")!;
+        var button = this.FindControl<MenuItem>("UbahTindakanButton")!;
         button.IsEnabled = false;
         try
         {
@@ -149,7 +149,7 @@ public partial class TindakanRalanView : UserControl
             await Dialogs.InfoAsync(this, "Hapus tindakan", "Pilih satu tindakan dengan tanggal dan jam yang valid.");
             return;
         }
-        var button = this.FindControl<Button>("HapusTindakanButton")!;
+        var button = this.FindControl<MenuItem>("HapusTindakanButton")!;
         button.IsEnabled = false;
         try
         {

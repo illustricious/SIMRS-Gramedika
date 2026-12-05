@@ -1,3 +1,5 @@
+using SimrsGramedika.Data.RekamMedis;
+
 namespace SimrsGramedika.Data.Master;
 
 /// <summary>
@@ -106,17 +108,29 @@ public static class MenuMSpecs
     private static ReportSpec DiagnosticResult(string title, string table, params (string Column, string Header)[] fields)
         => DoctorRecord(title, table, "Hasil pemeriksaan baca-saja. Interpretasi dan perubahan tetap dilakukan pada alur pemeriksaan Khanza.", fields);
 
-    private static ReportSpec DoctorRecord(string title, string table, string hint, (string Column, string Header)[] fields)
+    private static ReportSpec DoctorRecord(string title, string table, string hint, (string Column, string Header)[] fields,
+        bool identitasLengkap = false, bool denganPetugas = false)
     {
         var selected = string.Join(",", fields.Select(f => $"s.`{f.Column}` AS `{f.Column}`"));
         var searched = string.Join(",", fields.Select(f => $"s.`{f.Column}`"));
-        var select = $"SELECT s.tanggal,s.no_rawat,r.no_rkm_medis,p.nm_pasien,d.nm_dokter,{selected} FROM `{table}` s JOIN reg_periksa r ON r.no_rawat=s.no_rawat LEFT JOIN pasien p ON p.no_rkm_medis=r.no_rkm_medis LEFT JOIN dokter d ON d.kd_dokter=s.kd_dokter";
-        var search = $"CONCAT_WS(' ',s.no_rawat,r.no_rkm_medis,p.nm_pasien,d.nm_dokter,{searched}) LIKE @p0 ORDER BY s.tanggal DESC,s.no_rawat";
+        var identitas = identitasLengkap ? "p.tgl_lahir,s.kd_dokter," : "";
+        var kodeDokterCari = identitasLengkap ? "s.kd_dokter," : "";
+        (string, string)[] tambahan = identitasLengkap ? [("tgl_lahir", "Tanggal Lahir"), ("kd_dokter", "Kode Dokter")] : [];
+        var petugas = denganPetugas ? "g.nama AS nama_petugas," : "";
+        var joinPetugas = denganPetugas ? " LEFT JOIN petugas g ON g.nip=s.nip" : "";
+        var petugasCari = denganPetugas ? "g.nama," : "";
+        (string, string)[] kolomPetugas = denganPetugas ? [("nama_petugas", "Nama Petugas")] : [];
+        var select = $"SELECT s.tanggal,s.no_rawat,r.no_rkm_medis,p.nm_pasien,{identitas}d.nm_dokter,{petugas}{selected} FROM `{table}` s JOIN reg_periksa r ON r.no_rawat=s.no_rawat LEFT JOIN pasien p ON p.no_rkm_medis=r.no_rkm_medis LEFT JOIN dokter d ON d.kd_dokter=s.kd_dokter{joinPetugas}";
+        var search = $"CONCAT_WS(' ',s.no_rawat,r.no_rkm_medis,p.nm_pasien,{kodeDokterCari}d.nm_dokter,{petugasCari}{searched}) LIKE @p0 ORDER BY s.tanggal DESC,s.no_rawat";
         return ReadOnly(title, $"{select} WHERE s.tanggal BETWEEN @p1 AND @p2 AND {search}",
-            [("tanggal", "Tanggal"), ("no_rawat", "No. Rawat"), ("no_rkm_medis", "No. RM"), ("nm_pasien", "Pasien"), ("nm_dokter", "Dokter"),
-             .. fields.Select(f => (f.Column, f.Header))], ReportPeriod.DateRange, hint)
+            [("tanggal", "Tanggal"), ("no_rawat", "No. Rawat"), ("no_rkm_medis", "No. RM"), ("nm_pasien", "Pasien"), .. tambahan, ("nm_dokter", "Dokter"),
+             .. kolomPetugas, .. fields.Select(f => (f.Column, f.Header))], ReportPeriod.DateRange, hint)
              with { VisitSql = $"{select} WHERE s.no_rawat=@p1 AND {search}" };
     }
+
+    private static ReportSpec LaporanTolac(FormKlinis form) =>
+        DoctorRecord(form.Judul, form.Tabel, "Cetak atau ekspor hasil pencarian. Pilih kunjungan untuk membuka formulir.",
+            form.Isian.Select(i => (i.Kolom, i.Label)).ToArray(), identitasLengkap: true) with { PdfDetailPerBaris = true };
 
     private static ReportSpec ObservationRecord(string title, string table, params (string Column, string Header)[] fields)
     {
@@ -906,9 +920,9 @@ public static class MenuMSpecs
         ["btnPenilaianRisikoDekubitus"] = NursingAssessment("Pengkajian Risiko Dekubitus", "penilaian_risiko_dekubitus",
             ("kondisi_fisik", "Kondisi Fisik"), ("kondisi_fisik_nilai", "Skor Kondisi Fisik"),
             ("status_mental", "Status Mental"), ("status_mental_nilai", "Skor Status Mental"), ("aktifitas", "Aktivitas"), ("totalnilai", "Total Skor")),
-        ["btnLayananKedokteranFisikRehabilitasi"] = NursingAssessment("Layanan Kedokteran Fisik & Rehabilitasi", "layanan_kedokteran_fisik_rehabilitasi",
-            ("anamnesa", "Anamnesis"), ("pemeriksaan_fisik", "Pemeriksaan Fisik"), ("diagnosa_medis", "Diagnosis Medis"),
-            ("diagnosa_fungsi", "Diagnosis Fungsi"), ("tatalaksana", "Tata Laksana"), ("anjuran", "Anjuran"), ("status_program", "Status Program")),
+        ["btnLayananKedokteranFisikRehabilitasi"] = DoctorRecord(FormLainLain.LayananKfr.Judul, FormLainLain.LayananKfr.Tabel,
+            "Pilih kunjungan untuk membuka formulir. Status program dikelola dari Permintaan Layanan Program KFR.",
+            [("status_program", "Status Program"), .. FormLainLain.LayananKfr.Isian.Select(i => (i.Kolom, i.Label))]),
         ["btnLayananProgramKFR"] = NursingAssessment("Layanan Program KFR", "layanan_program_kfr",
             ("no_rawat_layanan", "No. Layanan"), ("program", "Program")),
         ["btnUjiFungsiKFR"] = NursingAssessment("Uji Fungsi/Prosedur KFR", "uji_fungsi_kfr",
@@ -1052,17 +1066,13 @@ public static class MenuMSpecs
         ["btnSkriningTOLAC"] = NursingAssessment("Skrining TOLAC", "skrining_tolac",
             ("gpa", "GPA"), ("diagnosa", "Diagnosis"), ("jumlah_sc", "Jumlah SC"), ("tahun_sc", "Tahun SC"),
             ("indikasi_sc", "Indikasi SC"), ("riwayat_pervaginam", "Riwayat Persalinan Pervaginam"), ("kesimpulan", "Kesimpulan"), ("edukasi_diberikan", "Edukasi")),
-        ["btnAdmisiSkoringTOLAC"] = NursingAssessment("Admisi & Skoring TOLAC", "admisi_skoring_tolac",
-            ("his_frekuensi", "Frekuensi HIS"), ("his_durasi_detik", "Durasi HIS"), ("djj", "DJJ"),
-            ("pembukaan_cm", "Pembukaan (cm)"), ("pendataran_persen", "Pendataran (%)"), ("total_skor", "Total Skor"),
-            ("keputusan", "Keputusan"), ("keterangan", "Keterangan")),
+        ["btnAdmisiSkoringTOLAC"] = LaporanTolac(FormLainLain.AdmisiSkoringTolac),
         ["btnMonitoringTOLAC"] = ObservationRecord("Monitoring Selama TOLAC", "monitoring_tolac",
             ("his_frekuensi", "Frekuensi HIS"), ("his_durasi_detik", "Durasi HIS"), ("djj", "DJJ"), ("nadi", "Nadi"), ("keterangan", "Keterangan")),
-        ["btnHasilPersalinanTOLAC"] = NursingAssessment("Resume Hasil Persalinan TOLAC", "hasil_persalinan_tolac",
-            ("awitan_persalinan", "Awitan Persalinan"), ("augmentasi", "Augmentasi"), ("ctg_kontinu", "CTG Kontinu"),
-            ("cara_persalinan", "Cara Persalinan"), ("indikasi_gagal", "Indikasi TOLAC Gagal"), ("keterangan", "Keterangan")),
-        ["btnLaporanTindakan"] = NursingAssessment("Laporan Tindakan Medis", "laporan_tindakan",
-            ("diagnosa_pra_tindakan", "Diagnosis Pra Tindakan"), ("diagnosa_pasca_tindakan", "Diagnosis Pasca Tindakan"),
-            ("tindakan_medik", "Tindakan Medis"), ("hasil", "Hasil"), ("kesimpulan", "Kesimpulan")),
+        ["btnHasilPersalinanTOLAC"] = LaporanTolac(FormLainLain.HasilPersalinanTolac),
+        ["btnLaporanTindakan"] = DoctorRecord(FormLainLain.LaporanTindakan.Judul, FormLainLain.LaporanTindakan.Tabel,
+            "Cetak atau ekspor hasil pencarian. Pilih kunjungan untuk membuka formulir.",
+            FormLainLain.LaporanTindakan.Isian.Select(i => (i.Kolom, i.Kolom == "nip" ? "Kode Petugas" : i.Label)).ToArray(),
+            identitasLengkap: true, denganPetugas: true) with { PdfDetailPerBaris = true },
     };
 }

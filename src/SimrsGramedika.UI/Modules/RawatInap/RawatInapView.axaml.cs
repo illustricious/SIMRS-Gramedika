@@ -42,24 +42,24 @@ public partial class RawatInapView : UserControl
         InitializeComponent();
 
         var grid = Grid();
-        this.FindControl<Button>("BillingButton")!.IsVisible = AppSession.CurrentUser?.HasPermission("billing_ranap") == true;
-        this.FindControl<Button>("FormulirButton")!.IsVisible = Modules.RekamMedis.PilihFormulir.Ada(AppSession.CurrentUser);
-        this.FindControl<Button>("ResepDokterButton")!.IsVisible = AppSession.CurrentUser?.HasPermission("resep_dokter") == true;
-        this.FindControl<Button>("PermintaanLabButton")!.IsVisible = AppSession.CurrentUser?.HasPermission("permintaan_lab") == true;
-        this.FindControl<Button>("PermintaanRadButton")!.IsVisible =
+        this.FindControl<MenuItem>("BillingButton")!.IsVisible = AppSession.CurrentUser?.HasPermission("billing_ranap") == true;
+        this.FindControl<MenuItem>("FormulirButton")!.IsVisible = Modules.RekamMedis.PilihFormulir.Ada(AppSession.CurrentUser);
+        this.FindControl<MenuItem>("ResepDokterButton")!.IsVisible = AppSession.CurrentUser?.HasPermission("resep_dokter") == true;
+        this.FindControl<MenuItem>("PermintaanLabButton")!.IsVisible = AppSession.CurrentUser?.HasPermission("permintaan_lab") == true;
+        this.FindControl<MenuItem>("PermintaanRadButton")!.IsVisible =
             AppSession.CurrentUser?.HasPermission("permintaan_radiologi") == true;
-        this.FindControl<Button>("PemeriksaanButton")!.IsVisible =
+        this.FindControl<MenuItem>("PemeriksaanButton")!.IsVisible =
             AppSession.CurrentUser?.HasPermission(PemeriksaanRanapService.Izin) == true;
-        this.FindControl<Button>("TindakanButton")!.IsVisible =
-            this.FindControl<Button>("ObgynButton")!.IsVisible =
+        this.FindControl<MenuItem>("TindakanButton")!.IsVisible =
+            this.FindControl<MenuItem>("ObgynButton")!.IsVisible =
             AppSession.CurrentUser?.HasPermission(TindakanRanapInputService.Izin) == true;
-        this.FindControl<Button>("PulangButton")!.IsVisible = this.FindControl<Button>("HapusDataSalahButton")!.IsVisible =
-            this.FindControl<Button>("RanapGabungButton")!.IsVisible =
+        this.FindControl<Button>("PulangButton")!.IsVisible = this.FindControl<MenuItem>("HapusDataSalahButton")!.IsVisible =
+            this.FindControl<MenuItem>("RanapGabungButton")!.IsVisible =
             AppSession.CurrentUser?.HasPermission("kamar_inap") == true;
-        this.FindControl<Button>("OperasiButton")!.IsVisible = AppSession.CurrentUser?.HasPermission(OperasiService.Izin) == true;
-        this.FindControl<Button>("ResumePulangButton")!.IsVisible = AppSession.CurrentUser?.HasPermission(ResumePulangRanapService.Izin) == true;
-        this.FindControl<Button>("BuatResepPulangButton")!.IsVisible =
-            this.FindControl<Button>("ResepPulangButton")!.IsVisible =
+        this.FindControl<MenuItem>("OperasiButton")!.IsVisible = AppSession.CurrentUser?.HasPermission(OperasiService.Izin) == true;
+        this.FindControl<MenuItem>("ResumePulangButton")!.IsVisible = AppSession.CurrentUser?.HasPermission(ResumePulangRanapService.Izin) == true;
+        this.FindControl<MenuItem>("BuatResepPulangButton")!.IsVisible =
+            this.FindControl<MenuItem>("ResepPulangButton")!.IsVisible =
             AppSession.CurrentUser?.HasPermission(ResepPulangRepository.IzinPermintaan) == true;
         PatientContextMenu.Attach<RawatInapListItem>(grid,
             row => new(row.NoRawat, row.NoRekamMedis, row.NamaPasien, IsInpatient: true),
@@ -262,7 +262,7 @@ public partial class RawatInapView : UserControl
             || !RequireSelected(mustBeActive: false) || Selected is not { } visit
             || TopLevel.GetTopLevel(this) is not Window owner) return;
 
-        var button = this.FindControl<Button>("ResepPulangButton")!;
+        var button = this.FindControl<MenuItem>("ResepPulangButton")!;
         button.IsEnabled = false;
         try
         {

@@ -112,8 +112,7 @@
                                Foreground="{DynamicResource ThemeTextBrush}" />
                 </TabItem.Header>
                 <DataGrid Name="RegistrasiGrid" Classes="compactColumns" Margin="0,2,0,0"
-                          AutoGenerateColumns="False" IsReadOnly="True" CanUserResizeColumns="True"
-                          GridLinesVisibility="Horizontal" HeadersVisibility="Column"
+                          AutoGenerateColumns="False" IsReadOnly="True"
                           x:DataType="data:RegistrasiListItem" SelectionChanged="OnRegistrasiSelected">
                     <!-- Star-sized (proportional) instead of fixed pixel widths — columns now
                          auto-fill whatever width the grid has (no horizontal scroll / manual
@@ -196,8 +195,7 @@
             </Grid>
         </Border>
 
-        <Border Grid.Row="3" Background="{DynamicResource ThemePanelBrush}"
-                BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="9,6">
+        <Border Grid.Row="3" Classes="servicePanel">
             <StackPanel Spacing="4">
                 <Grid ColumnDefinitions="72,*,Auto,*">
                     <TextBlock Text="Dokter" Classes="pageSubtitle" VerticalAlignment="Center" />
@@ -208,7 +206,7 @@
                     <ComboBox Grid.Column="3" Name="FilterPoliCombo" HorizontalAlignment="Stretch"
                               PlaceholderText="Semua unit" AutomationProperties.Name="Filter unit" />
                 </Grid>
-                <Grid ColumnDefinitions="72,Auto,Auto,Auto,Auto,*,Auto">
+                <Grid ColumnDefinitions="72,Auto,Auto,Auto,Auto,*,Auto,Auto">
                     <TextBlock Text="Periode" Classes="pageSubtitle" VerticalAlignment="Center" />
                     <CalendarDatePicker Grid.Column="1" Name="PeriodeFromPicker" AutomationProperties.Name="Dari tanggal" />
                     <TextBlock Grid.Column="2" Text="s.d." Classes="pageSubtitle" VerticalAlignment="Center" Margin="8,0" />
@@ -217,6 +215,7 @@
                     <TextBox Grid.Column="5" Name="KeyWordBox" PlaceholderText="No. rawat, no. RM, atau nama pasien"
                              AutomationProperties.Name="Cari registrasi" />
                     <Button Grid.Column="6" Content="Cari" Classes="accent" Click="OnSearchClick" Margin="8,0,0,0" />
+                    <Button Grid.Column="7" Content="Semua" Click="OnSemuaClick" Margin="6,0,0,0" />
                 </Grid>
                 <Grid ColumnDefinitions="*,Auto">
                     <WrapPanel Name="RegistrasiActions" Orientation="Horizontal" ItemSpacing="6" LineSpacing="4">
@@ -224,14 +223,19 @@
                         <Button Name="InputSimpanButton" Content="Simpan" Classes="accent"
                                 IsEnabled="{ReflectionBinding #InputDataToggle.IsChecked, FallbackValue=False, TargetNullValue=False}"
                                 Click="OnInputSimpanClick" />
-                        <Button Content="Hapus" Foreground="{DynamicResource ThemeAccentBrush}" Click="OnHapusClick" />
                         <Button Content="Cetak" Click="OnCetakClick" />
-                        <Button Content="Semua" Click="OnSemuaClick" />
-                        <Button Content="Periksa" Click="OnPeriksaClick" />
+                        <Button Content="Lainnya" AutomationProperties.Name="Lainnya">
+                            <Button.Flyout>
+                                <MenuFlyout>
+                                    <MenuItem Header="Hapus Registrasi" Click="OnHapusClick" />
+                                    <MenuItem Header="Periksa Rawat Jalan" Click="OnPeriksaClick" />
+                                </MenuFlyout>
+                            </Button.Flyout>
+                        </Button>
                         <TextBlock Name="RecordCountText" Text="0 registrasi" Classes="pageSubtitle"
                                    Margin="4,0,0,0" VerticalAlignment="Center" />
                     </WrapPanel>
-                    <Button Grid.Column="1" Content="Kembali ke Menu" Click="OnBackClick" />
+                    <Button Grid.Column="1" Content="Keluar" Click="OnBackClick" />
                 </Grid>
             </StackPanel>
         </Border>
