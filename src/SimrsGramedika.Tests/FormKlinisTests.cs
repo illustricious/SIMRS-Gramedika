@@ -50,6 +50,31 @@ public sealed class FormKlinisTests
     }
 
     [Theory]
+    [InlineData(0, 0, "6", "Interpretasi : Tanpa Dehidrasi")]
+    [InlineData(1, 0, "7", "Interpretasi : Dehidrasi Ringan-Sedang")]
+    [InlineData(1, 1, "12", "Interpretasi : Dehidrasi Ringan-Sedang")]
+    [InlineData(2, 1, "13", "Interpretasi : Dehidrasi Berat")]
+    [InlineData(2, 2, "18", "Interpretasi : Dehidrasi Berat")]
+    public void PengkajianDehidrasiMenghitungSkalaDanInterpretasiSepertiKhanza(int indeksPertama, int indeksLain,
+        string total, string hasil)
+    {
+        var form = Assert.IsType<FormKlinis>(FormKlinisKatalog.Cari("btnPenilaianDerajatDehidrasi"));
+        Assert.True(form.DaftarLengkap);
+        Assert.Equal(14, form.Isian.Length);
+        var isi = form.Isian.ToDictionary(i => i.Kolom, i => i.Pilihan is null ? "" :
+            i.Pilihan[i.Kolom == "penilaian1" ? indeksPertama : indeksLain]);
+
+        form.Hitung!(isi);
+        var usul = form.Usul!(isi);
+
+        Assert.Equal(total, isi["penilaian_totalnilai"]);
+        Assert.Equal(hasil, usul["hasil_penilaian"]);
+        Assert.False(form.Isian.Single(i => i.Kolom == "hasil_penilaian").Otomatis);
+        for (var i = 1; i <= 6; i++)
+            Assert.Equal(((i == 1 ? indeksPertama : indeksLain) + 1).ToString(), isi[$"penilaian_nilai{i}"]);
+    }
+
+    [Theory]
     [InlineData("Gagal TOLAC - SC Ulang", "", "Hidup", "3000", "8", "9", "Indikasi")]
     [InlineData("VBAC Berhasil", "", "Hidup", "", "8", "9", "wajib diisi")]
     [InlineData("VBAC Berhasil", "", "Hidup", "3000", "", "9", "wajib diisi")]

@@ -1243,7 +1243,8 @@ public partial class MainWindow : Window
     private ContextMenu BuildPresensiMenu()
     {
         var menu = new ContextMenu();
-        menu.Items.Add(TopbarItem("Presensi Pegawai", () => _ = OpenKhanzaWebAsync("Presensi Pegawai", "presensi")));
+        menu.Items.Add(TopbarItem("Presensi Pegawai", () => _ = OpenPageAsync(new Modules.Kepegawaian.PresensiPegawaiView())));
+        menu.Items.Add(TopbarItem("Input Presensi (Portal Khanza sementara)", () => _ = OpenKhanzaWebAsync("Presensi Pegawai", "presensi")));
         menu.Items.Add(TopbarItem("Belum Datang", () => _ = OpenPageAsync(new ReportView(PresensiTopbarSpecs.BelumDatang))));
         menu.Items.Add(TopbarItem("Sudah Pulang", () => _ = OpenPageAsync(new ReportView(PresensiTopbarSpecs.SudahPulang))));
         var bulanan = MenuCSpecs.Masters["btnRekapBulanan"];

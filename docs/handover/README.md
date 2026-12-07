@@ -1,12 +1,12 @@
 # Handover SIMRS Gramedika
 
-Status 29 November 2026. Repo GitHub `illustricious/SIMRS-Gramedika`, branch `master`. Aplikasi desktop C#, .NET 10, dan Avalonia memakai skema MySQL/MariaDB Khanza. Folder `simrs-khanza` berada di samping repo Avalonia dan dipakai sebagai referensi sumber Java.
+Status 7 Desember 2026. Repo GitHub `illustricious/SIMRS-Gramedika`, branch `master`. Aplikasi desktop C#, .NET 10, dan Avalonia memakai skema MySQL/MariaDB Khanza. Folder `simrs-khanza` berada di samping repo Avalonia dan dipakai sebagai referensi sumber Java.
 
 ## Mulai sesi berikutnya
 
 Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOVER-AGEN-LAIN.md).
 
-1. Buka [log sesi terbaru](53-SESSION-2026-12-01.md), [sesi 52](52-SESSION-2026-12-01.md), dan [sesi 51](51-SESSION-2026-12-01.md) untuk progres. Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
+1. Buka [handover terbaru](15-HANDOVER-AGEN-LAIN.md) dan [log sesi 79](79-SESSION-2026-12-07.md), [sesi 78](78-SESSION-2026-12-07.md), [sesi 77](77-SESSION-2026-12-07.md) untuk progres. Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
 2. Cek `git status --short` dan `git log -5 --oneline`. Commit source, EXE lokal di `dist/`, dan release GitHub adalah tiga hal terpisah.
 3. Jalankan `powershell -ExecutionPolicy Bypass -File tools\uji-fixture.ps1` untuk memastikan keadaan awal ([runbook](01-RUNBOOK.md#skrip-tes-fixture)).
 4. Buka [peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md), [tracker HTML](../tracker/GRAFIK.html) dan [prioritas](../tracker/PRIORITAS.md). Angka 1.041 dari 1.224 adalah cakupan tile yang punya layar, bukan kesetaraan fungsi. Tile Menu L yang ditunda berjumlah 183; pemilik menyiapkan bridging sebagai aplikasi terpisah ([log 12](12-SESSION-2026-11-27.md#bridging-di-aplikasi-terpisah)).
@@ -30,6 +30,11 @@ Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOV
 Sesi 38–39 mencatat billing parsial dan persiapan installer lintas platform.
 
 ## Posisi terakhir
+
+- Check List Pemberian Fibrinolitik memakai FormKlinis dengan kesimpulan usulan dari 15 pilihan, laporan Menu M dan akses lewat pencari formulir. Build UI lulus; tes dan fixture belum dijalankan ([sesi 79](79-SESSION-2026-12-07.md)).
+- Pengkajian Korban Kekerasan memakai FormKlinis dengan seluruh isian, pemilik pegawai, laporan Menu M, dan akses dari Registrasi serta katalog Rawat Inap ([sesi 78](78-SESSION-2026-12-07.md)). Build UI lulus; tes, fixture, klik, PDF, dan penggunaan bersama Java belum diverifikasi.
+- Penilaian GRACE Score memakai mesin FormKlinis, menghitung kategori dan skor sesuai handler Java, serta memiliki laporan Menu M dan aksi isi/ubah per kunjungan ([sesi 76](76-SESSION-2026-12-07.md)). Build UI lulus; tes, fixture, klik, PDF dan penggunaan bersama Java belum diverifikasi.
+- Penilaian BISHOP Score memakai mesin FormKlinis dengan kategori dari skor pilihan Java dan laporan Menu M; tersedia lewat katalog formulir Rawat Jalan, Rawat Inap, Registrasi, dan menu pasien ([sesi 77](77-SESSION-2026-12-07.md)). Build UI lulus; tes, fixture, klik, PDF dan penggunaan bersama Java belum diverifikasi.
 
 - Farmasi memvalidasi, membatalkan dan menyerahkan resep, serta meretur obat pulang seluruhnya atau sebagian. Lab dan Radiologi memposting dan membalik jurnal.
 - Halaman Tindakan Rawat Jalan bertab seperti Java, dengan menu klinis di kiri. Sembilan puluh sembilan formulir rekam medis bisa diisi, diubah, dihapus dan dicetak; 21 penilaian awal medis spesialis lulus fixture dan tes layar headless, belum diuji manual atau pada database RS ([log 16](16-SESSION-2026-11-29.md)). Kelompok sebelumnya mencakup 19 lembar observasi ([log 12](12-SESSION-2026-11-27.md#lembar-observasi-dan-pemantauan)) dan 40 skrining serta penilaian risiko ([log 14](14-SESSION-2026-11-28.md)).

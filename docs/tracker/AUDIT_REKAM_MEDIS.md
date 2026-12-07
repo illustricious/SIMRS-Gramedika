@@ -1,5 +1,29 @@
 # Audit formulir rekam medis (29 November 2026)
 
+## Check List Pemberian Fibrinolitik — 7 Desember 2026
+
+Tile `btnChecklistPemberianFibrinolitik` sekarang memakai FormKlinis untuk satu checklist per kunjungan di `checklist_pemberian_fibrinolitik`. Semua 15 pilihan Ya/Tidak, keterangan, kesimpulan, EKG pre/post Streptase, dan Troponin masuk form. Pemilik catatan adalah petugas (`nip`). Kesimpulan diusulkan otomatis mengikuti handler Java: aman hanya jika seluruh kontraindikasi dan risiko tinggi bernilai Tidak; kolom kesimpulan tetap dapat diedit, sama seperti layar Java.
+
+Menu M menyediakan laporan rentang tanggal dan pencarian dengan aksi Isi/Ubah Formulir. Rute juga tersedia melalui pencari Formulir Rekam Medis pada Rawat Jalan, Rawat Inap, Registrasi, dan menu konteks pasien. Aturan batas 48 jam, waktu registrasi dan tanggal mundur mengikuti Java. Form generik dan PDF per catatan menggantikan keluaran HTML Java. Panjang `kesimpulan` mengikuti DDL varchar(150), sedangkan Java membatasi kotak teks 300 karakter; batas penyimpanan database menjadi batas aplikasi. Tabel masuk fixture sintetis. Build UI lulus dengan 0 error dan 6 warning yang sudah ada; tes dan fixture tidak dijalankan. Klik UI, simpan sintetis, PDF, dan pemakaian bersama Java belum diverifikasi.
+
+## Penilaian GRACE Score — 7 Desember 2026
+
+Tile `btnPenilaianGRACEScore` sekarang memakai FormKlinis untuk menyimpan satu catatan per kunjungan ke `penilaian_grace_scor`. Delapan komponen skor dan kategori Low/Intermediate/High Risk dihitung dengan ambang serta angka poin dari `RMPenilaianGRACE.java`. Umur baru mengikuti umur kunjungan bila belum tersimpan; nilai pada catatan lama dipertahankan. Field Heart Rate, SBP, dan Creatinine wajib; angka diperiksa terhadap batas kolom database.
+
+Menu M menampilkan laporan berdasarkan rentang tanggal dan kata kunci, dengan aksi Isi/Ubah Formulir untuk kunjungan terpilih. Form generik dan PDF per catatan menggantikan daftar serta formulir HTML Java. Izin dokter, kepemilikan catatan, batas 48 jam, pemeriksaan waktu registrasi dan kunci tanggal mundur mengikuti handler Java. Fixture mendaftarkan tabel untuk skema sintetis. Build UI lulus dengan 0 error dan 2 warning lama (CS8601 dan EF1002). Tes fitur dan fixture tidak dijalankan; klik UI, PDF, fixture database, dan penggunaan bersama Java belum diverifikasi.
+
+## Penilaian BISHOP Score — 7 Desember 2026
+
+Tile `btnPenilaianBISHOPScore` kini memakai FormKlinis untuk satu catatan per kunjungan. Lima pilihan serviks menghasilkan skor 0–3 sesuai urutan pilihan Java; total 0–15 dikategorikan `Belum Matang` (<6), `Menengah` (6–7), atau `Matang` (≥8). Laporan Menu M menyediakan filter tanggal/pencarian serta aksi Isi/Ubah Formulir. Formulir juga masuk ke katalog rekam medis Rawat Jalan, Rawat Inap, Registrasi, dan menu pasien. Hak dokter pemilik, batas 48 jam, pemeriksaan waktu registrasi, dan kunci tanggal mundur memakai aturan FormKlinis yang sama dengan handler Java.
+
+Form generik dan PDF per catatan menggantikan formulir serta keluaran HTML/WPS/CSV Java. Tabel ditambahkan ke fixture sintetis. Build UI lulus dengan 0 error dan 6 warning yang sudah ada (CS8601, EF1002, dan empat AVLN3001). Tes fitur dan fixture tidak dijalankan; klik UI, simpan/ubah/hapus sintetis, PDF, dan penggunaan bersama Java belum diverifikasi.
+
+## Pengkajian Korban Kekerasan — 7 Desember 2026
+
+Tile `btnPenilaianKorbanKekerasan` memakai FormKlinis untuk satu catatan per kunjungan di `penilaian_korban_kekerasan`. Form memuat riwayat, kondisi sosial, keterangan kejadian, kebutuhan pendampingan dan temuan pemeriksaan fisik. Pegawai pemeriksa menjadi pemilik pada kolom `nip` (FK ke `pegawai.nik`). Hak ubah/hapus mengikuti pemilik atau Admin Utama. Handler Java tidak memeriksa batas 48 jam, waktu registrasi atau kunci tanggal mundur; ketiganya dimatikan.
+
+Menu M menyediakan laporan terfilter dan aksi isi/ubah; Registrasi menampilkan formulir pada submenu Pengkajian Lain-lain dan katalog Rawat Inap menyediakannya untuk kunjungan terpilih. Form generik dan PDF per catatan menggantikan keluaran HTML/WPS/CSV Java. Pemeriksaan lama kekerasan membatasi input pada rentang kolom `tinyint` bertanda; Java membatasi panjang dua karakter dan menyerahkan konversi pada MySQL. Build UI lulus dengan 0 error dan 6 warning lama. Tes dan fixture tidak dijalankan; klik UI, simpan/ubah/hapus sintetis, PDF dan penggunaan bersama Java belum diverifikasi.
+
 ## Mesin formulir
 
 Satu definisi per formulir di `Data/RekamMedis/FormKlinis.cs`; aturan di `FormKlinisService`, layar di `UI/Modules/RekamMedis/FormKlinisView.cs`, cetak di `FormKlinisReport.cs`.
@@ -329,6 +353,12 @@ Kedua formulir memakai tabel `penilaian_pasien_penyakit_menular` dan `penilaian_
 
 Formulir `penilaian_tambahan_geriatri` tersedia di Menu M, Rawat Jalan, pencari formulir Rawat Inap dan menu pasien. Satu catatan per kunjungan; pegawai pemilik atau Admin Utama boleh mengubah dan menghapus dengan hak `penilaian_tambahan_pasien_geriatri`. Diagnosa medis wajib. Pertanyaan, pilihan dan nilai awal mengikuti Java; urutan pilihan riwayat imun mengikuti enum database sedangkan nilai awal tetap Tidak. Handler Java tidak menerapkan batas 48 jam, kunci tanggal mundur atau pemeriksaan waktu registrasi. PDF formulir bersama menggantikan Jasper khusus. Klik manual, perbandingan cetak Jasper dan pemakaian bersama Java belum diuji.
 
-## Pengkajian pasien keracunan — 5 Desember 2026
+## Pengkajian pasien keracunan - 5 Desember 2026
 
 Formulir `penilaian_pasien_keracunan` mendukung satu catatan per kunjungan dan hak `penilaian_pasien_keracunan`. Keluhan, riwayat penyakit sekarang, nama dan jumlah bahan serta diagnosis wajib sesuai handler simpan dan ubah Java. Dokter pemilik atau Admin Utama boleh mengubah dan menghapus. Handler Java tidak menerapkan batas 48 jam, kunci tanggal mundur atau pemeriksaan waktu registrasi. Form tersedia melalui Menu M, Rawat Jalan, pencari formulir Rawat Inap dan menu pasien. Cetak memakai PDF formulir bersama, bukan Jasper khusus; klik manual, perbandingan cetak dan penggunaan bersama Java belum diuji.
+
+## Pengkajian Derajat Dehidrasi - 5 Desember 2026
+
+`RMPenilaianDerajatDehidrasi.java` tersedia melalui Menu M, menu klinis Rawat Jalan, submenu Pengkajian Lain-lain pada Registrasi, serta katalog Formulir Rekam Medis pada Rawat Inap dan menu pasien. Enam pilihan klinis masing-masing menghasilkan nilai 1-3; total dan interpretasi mengikuti handler Java: 6 adalah Tanpa Dehidrasi, 7-12 Dehidrasi Ringan-Sedang, dan 13 ke atas Dehidrasi Berat. Daftar catatan menampilkan semua 14 kolom formulir, termasuk keenam kriteria dan skor per kriteria, seperti tabel Java. Hak dokter pemilik, izin `penilaian_derajat_dehidrasi`, batas ubah/hapus 48 jam, pemeriksaan waktu registrasi, dan kunci tanggal mundur mengikuti Java.
+
+Gramedika memakai PDF generik per catatan sebagai pengganti cetak Jasper Java. Total dihitung otomatis; hasil interpretasi disarankan dari total tetapi tetap dapat diketik, seperti Java. Tes pemetaan skor dan fixture umum sudah ditambahkan, tetapi test runner gagal tersambung ke proses `testhost` sebelum tes dimulai. Klik manual, perbandingan Jasper, database rumah sakit dan penggunaan bersama Java belum diuji.

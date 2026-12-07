@@ -8,6 +8,16 @@ Menulis ulang SIMRS Khanza (Java Swing) menjadi aplikasi C#, .NET 10 dan Avaloni
 
 ## Posisi terbaru
 
+Check List Pemberian Fibrinolitik kini memakai FormKlinis dengan pilihan kontraindikasi/risiko tinggi, kesimpulan usulan yang tetap dapat diedit, laporan Menu M dan rute pencari formulir. Aturan pemilik petugas, batas 48 jam, waktu registrasi, dan tanggal mundur mengikuti Java. Build UI lulus dengan 0 error dan 6 warning yang sudah ada; tes serta fixture belum dijalankan. Lihat [sesi 79](79-SESSION-2026-12-07.md) dan [audit](../tracker/AUDIT_REKAM_MEDIS.md#check-list-pemberian-fibrinolitik--7-desember-2026).
+
+Pengkajian Korban Kekerasan kini memakai FormKlinis, memuat riwayat dan temuan fisik, dengan pemeriksa pegawai sebagai pemilik catatan. Formulir tersedia dari submenu Pengkajian Lain-lain pada Registrasi dan katalog Formulir Rekam Medis Rawat Inap. Waktu ubah/hapus, pemeriksaan waktu registrasi, dan tanggal mundur mengikuti Java yang tidak membatasinya. Build UI lulus dengan 0 error dan 6 warning lama; tes dan fixture belum dijalankan. Lihat [sesi 78](78-SESSION-2026-12-07.md) dan [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md#pengkajian-korban-kekerasan--7-desember-2026).
+
+Penilaian BISHOP Score kini memakai FormKlinis, menghitung lima skor pilihan, total dan kategori seperti handler Java, serta tersedia melalui laporan Menu M dan katalog formulir Rawat Jalan, Rawat Inap, Registrasi, dan menu pasien. Build UI lulus dengan 0 error dan 6 warning lama; tes dan fixture belum dijalankan. Klik UI, PDF, dan penggunaan bersama Java belum diverifikasi. Lihat [sesi 77](77-SESSION-2026-12-07.md) dan [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md#penilaian-bishop-score--7-desember-2026).
+
+Penilaian GRACE Score kini memakai FormKlinis untuk input, menghitung delapan komponen skor dan kategori sesuai handler Java, serta menyediakan laporan Menu M dengan aksi isi/ubah per kunjungan. Build UI lulus dengan 0 error dan 2 warning lama; tes dan fixture belum dijalankan. Klik UI, PDF, dan penggunaan bersama Java belum diverifikasi. Rincian di [sesi 76](76-SESSION-2026-12-07.md) dan [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md#penilaian-grace-score--7-desember-2026).
+
+Pengkajian Derajat Dehidrasi kini memakai mesin FormKlinis, termasuk pemetaan enam kriteria, total dan interpretasi sesuai handler Java, serta akses dari Menu M, menu klinis Rawat Jalan, Registrasi dan Formulir Rekam Medis Rawat Inap. Interpretasi disarankan otomatis tetapi tetap dapat diedit. Build test project lulus dengan 0 error dan 8 warning lama; eksekusi tes dan `tools/peta-fungsi.mjs` terhalang testhost yang gagal tersambung setelah 30/90/180 detik. Klik UI, cetak Jasper, fixture database, dan penggunaan bersama Java belum diverifikasi. Rincian di [sesi 75](75-SESSION-2026-12-05.md) dan [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md#pengkajian-derajat-dehidrasi--5-desember-2026).
+
 Pengkajian Pasien Keracunan dapat diisi per kunjungan; lihat [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md#pengkajian-pasien-keracunan--5-desember-2026).
 
 Pengkajian Tambahan Pasien Geriatri dapat diisi per kunjungan; lihat [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md#pengkajian-tambahan-pasien-geriatri--5-desember-2026).
@@ -22,7 +32,7 @@ Peta fungsi yang diperbarui mencatat 1.155 dari 2.202 pasangan tabel dan aksi tu
 
 Fixture sintetis 5 Desember lulus: backup 5 (1 dilewati), fixture 112, alur penunjang 1, skema penuh 49, serta tes tanpa database 263 (67 dilewati). Klik operator apotek dan penggunaan bersama Java belum diuji.
 
-Enam layar Dashboard yang sebelumnya membuka PHP kini tampil langsung di C#. Antrean Foto KFR juga bisa dibuka dari Anjungan & Antrian. Simpan dan pratinjau berkas foto di Gramedika memakai migrasi `20261205_bukti_foto_kfr.sql`. Presensi Pegawai dan Penggajian masih memakai webapps. Lihat [audit antrean](../tracker/AUDIT_ANTREAN.md#dashboard-desktop--5-desember-2026).
+Enam layar Dashboard yang sebelumnya membuka PHP kini tampil langsung di C#. Antrean Foto KFR juga bisa dibuka dari Anjungan & Antrian. Simpan dan pratinjau berkas foto di Gramedika memakai migrasi `20261205_bukti_foto_kfr.sql`. Presensi Pegawai memiliki pratinjau tab C# mengikuti webapps; belum terhubung ke data, kamera, atau barcode. Portal lama tetap dipakai untuk input. Penggajian masih webapps. Lihat [audit presensi](../tracker/AUDIT_PRESENSI.md) dan [audit antrean](../tracker/AUDIT_ANTREAN.md#dashboard-desktop--5-desember-2026).
 
 Layanan KFR bisa mengirim kunjungan tersimpan ke antrean kamera Khanza dan mengecek apakah bukti foto sudah tercatat. Penggantian permintaan aktif dan pelepasan tautan bukti sebelumnya dikonfirmasi dari formulir. Lihat [audit kamera KFR](../tracker/AUDIT_REKAM_MEDIS.md#kamera-layanan-kfr--5-desember-2026).
 

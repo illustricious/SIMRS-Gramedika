@@ -503,7 +503,7 @@ public class MenuCScreensTests
         var window = new Window { Width = 640, Height = 480, Content = grid };
         var oldUser = AppSession.CurrentUser;
         AppSession.CurrentUser = new() { Permissions = new HashSet<string>
-            { "pasien", "tindakan_ralan", "data_resume_pasien", "catatan_observasi_igd", "penilaian_pasien_terminal", "uji_fungsi_kfr", "penatalaksanaan_terapi_okupasi", "penilaian_terapi_wicara", "booking_operasi", "permintaan_ranap", "beri_obat", "billing_ralan", "billing_parsial" } };
+            { "pasien", "tindakan_ralan", "data_resume_pasien", "catatan_observasi_igd", "penilaian_pasien_terminal", "penilaian_derajat_dehidrasi", "uji_fungsi_kfr", "penatalaksanaan_terapi_okupasi", "penilaian_terapi_wicara", "booking_operasi", "permintaan_ranap", "beri_obat", "billing_ralan", "billing_parsial" } };
         try
         {
             window.Show();
@@ -533,6 +533,11 @@ public class MenuCScreensTests
             terminal.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
             Assert.Equal(new PatientMenuRequest(second.NoRawat, second.NoRekamMedis, second.NamaPasien,
                 PatientMenuAction.Skrining, "btnPenilaianPasienTerminal"), openedFor);
+            var dehidrasi = pengkajianLain.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Pengkajian Derajat Dehidrasi"));
+            Assert.True(dehidrasi.IsEnabled);
+            dehidrasi.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            Assert.Equal(new PatientMenuRequest(second.NoRawat, second.NoRekamMedis, second.NamaPasien,
+                PatientMenuAction.Skrining, "btnPenilaianDerajatDehidrasi"), openedFor);
             var rehab = record.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "RM Rehab Medik"));
             var ujiKfr = rehab.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Uji Fungsi/Prosedur KFR"));
             Assert.True(ujiKfr.IsEnabled);
@@ -588,7 +593,7 @@ public class MenuCScreensTests
             var isian = kelompok.SelectMany(i => i.Items.OfType<MenuItem>()).ToList();
             Assert.Equal(perKelompok.SelectMany(g => g).Select(f => f.Judul), isian.Select(i => (string)i.Header!));
             var enabledForms = isian.Where(i => i.IsEnabled).ToList();
-            Assert.Equal(new[] { "Catatan Observasi IGD", "Penatalaksanaan Terapi Okupasi", "Pengkajian Pasien Terminal", "Pengkajian Terapi Wicara", "Uji Fungsi/Prosedur KFR" },
+            Assert.Equal(new[] { "Catatan Observasi IGD", "Pengkajian Derajat Dehidrasi", "Penatalaksanaan Terapi Okupasi", "Pengkajian Pasien Terminal", "Pengkajian Terapi Wicara", "Uji Fungsi/Prosedur KFR" },
                 enabledForms.Select(i => (string)i.Header!).OrderBy(label => label));
             var observasi = Assert.Single(enabledForms, i => Equals(i.Header, "Catatan Observasi IGD"));
             observasi.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));

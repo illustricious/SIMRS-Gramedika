@@ -136,6 +136,8 @@ public static class PatientContextMenu
 
             MenuItem PenilaianLainMenu() => Group("Pengkajian Lain-lain",
                 Screen("Pengkajian Pasien Terminal", "btnPenilaianPasienTerminal"),
+                Screen("Pengkajian Derajat Dehidrasi", "btnPenilaianDerajatDehidrasi"),
+                Screen("Pengkajian Korban Kekerasan", "btnPenilaianKorbanKekerasan"),
                 Screen("Pengkajian Psikologi", "btnPenilaianPsikologi"),
                 Screen("Pengkajian Psikologi Klinis", "btnPenilaianPsikologiKlinis"));
 

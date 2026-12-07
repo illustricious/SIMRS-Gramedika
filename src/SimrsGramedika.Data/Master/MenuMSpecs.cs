@@ -132,6 +132,34 @@ public static class MenuMSpecs
         DoctorRecord(form.Judul, form.Tabel, "Cetak atau ekspor hasil pencarian. Pilih kunjungan untuk membuka formulir.",
             form.Isian.Select(i => (i.Kolom, i.Label)).ToArray(), identitasLengkap: true) with { PdfDetailPerBaris = true };
 
+    private static ReportSpec LaporanPegawai(FormKlinis form)
+    {
+        var selected = string.Join(",", form.Isian.Select(i => $"s.`{i.Kolom}` AS `{i.Kolom}`"));
+        var searched = string.Join(",", form.Isian.Select(i => $"s.`{i.Kolom}`"));
+        var select = $"SELECT s.tanggal,s.no_rawat,r.no_rkm_medis,p.nm_pasien,p.tgl_lahir,s.nip,g.nama AS nama_pemeriksa,{selected} FROM `{form.Tabel}` s JOIN reg_periksa r ON r.no_rawat=s.no_rawat LEFT JOIN pasien p ON p.no_rkm_medis=r.no_rkm_medis LEFT JOIN pegawai g ON g.nik=s.nip";
+        var search = $"CONCAT_WS(' ',s.no_rawat,r.no_rkm_medis,p.no_rkm_medis,p.nm_pasien,s.nip,g.nama,{searched}) LIKE @p0 ORDER BY s.tanggal DESC,s.no_rawat";
+        return ReadOnly(form.Judul, $"{select} WHERE s.tanggal BETWEEN @p1 AND @p2 AND {search}",
+            [("tanggal", "Tanggal"), ("no_rawat", "No. Rawat"), ("no_rkm_medis", "No. RM"), ("nm_pasien", "Pasien"),
+             ("tgl_lahir", "Tanggal Lahir"), ("nip", "Kode Pemeriksa"), ("nama_pemeriksa", "Pemeriksa"),
+             .. form.Isian.Select(i => (i.Kolom, i.Label))], ReportPeriod.DateRange,
+            "Catatan klinis baca dan tulis. Pilih kunjungan untuk membuka formulir.")
+            with { VisitSql = $"{select} WHERE s.no_rawat=@p1 AND {search}", PdfDetailPerBaris = true };
+    }
+
+    private static ReportSpec LaporanPetugas(FormKlinis form)
+    {
+        var selected = string.Join(",", form.Isian.Select(i => $"s.`{i.Kolom}` AS `{i.Kolom}`"));
+        var searched = string.Join(",", form.Isian.Select(i => $"s.`{i.Kolom}`"));
+        var select = $"SELECT s.tanggal,s.no_rawat,r.no_rkm_medis,p.nm_pasien,p.tgl_lahir,s.nip,g.nama AS nama_petugas,{selected} FROM `{form.Tabel}` s JOIN reg_periksa r ON r.no_rawat=s.no_rawat LEFT JOIN pasien p ON p.no_rkm_medis=r.no_rkm_medis LEFT JOIN petugas g ON g.nip=s.nip";
+        var search = $"CONCAT_WS(' ',s.no_rawat,r.no_rkm_medis,p.no_rkm_medis,p.nm_pasien,s.nip,g.nama,{searched}) LIKE @p0 ORDER BY s.tanggal DESC,s.no_rawat";
+        return ReadOnly(form.Judul, $"{select} WHERE s.tanggal BETWEEN @p1 AND @p2 AND {search}",
+            [("tanggal", "Tanggal"), ("no_rawat", "No. Rawat"), ("no_rkm_medis", "No. RM"), ("nm_pasien", "Pasien"),
+             ("tgl_lahir", "Tanggal Lahir"), ("nip", "Kode Petugas"), ("nama_petugas", "Petugas"),
+             .. form.Isian.Select(i => (i.Kolom, i.Label))], ReportPeriod.DateRange,
+            "Checklist klinis baca dan tulis. Pilih kunjungan untuk membuka formulir.")
+            with { VisitSql = $"{select} WHERE s.no_rawat=@p1 AND {search}", PdfDetailPerBaris = true };
+    }
+
     private static ReportSpec ObservationRecord(string title, string table, params (string Column, string Header)[] fields)
     {
         var selected = string.Join(",", fields.Select(f => $"s.`{f.Column}` AS `{f.Column}`"));
@@ -703,9 +731,7 @@ public static class MenuMSpecs
         ["btnPenilaianPasienTerminal"] = NursingAssessment("Pengkajian Pasien Terminal", "penilaian_pasien_terminal",
             ("diagnosa", "Diagnosis"), ("kesadaran", "Kesadaran"), ("td", "Tensi"), ("skala_nyeri", "Skala Nyeri"),
             ("tahap_pasien_menjelang_ajal", "Tahap Menjelang Ajal"), ("tanda_klinis_menjelang_kematian", "Tanda Klinis")),
-        ["btnPenilaianKorbanKekerasan"] = NursingAssessment("Pengkajian Korban Kekerasan", "penilaian_korban_kekerasan",
-            ("informasi", "Informasi"), ("hubungan_dengan_pasien", "Hubungan dengan Pasien"), ("kekerasan_yang_dialami", "Kekerasan yang Dialami"),
-            ("dampak_kekerasan", "Dampak Kekerasan"), ("memerlukan_pendampingan", "Pendampingan")),
+        ["btnPenilaianKorbanKekerasan"] = LaporanPegawai(FormLainLain.PenilaianKorbanKekerasan),
         ["btnPenilaianPasienPenyakitMenular"] = NursingAssessment("Pengkajian Pasien Penyakit Menular", "penilaian_pasien_penyakit_menular",
             ("anamnesis", "Anamnesis"), ("pasien_mengetahui_kondisi_penyakitnya", "Pasien Mengetahui Kondisi"),
             ("riwayat_kontak", "Riwayat Kontak"), ("transmisi_penularan_penyakit", "Transmisi Penularan"), ("diagnosa_utama", "Diagnosis Utama")),
@@ -766,12 +792,8 @@ public static class MenuMSpecs
         ["btnLaporanReaksiTranfusi"] = NursingAssessment("Laporan Reaksi Transfusi", "laporan_reaksi_transfusi",
             ("diagnosis_klinis", "Diagnosis Klinis"), ("indikasi_transfusi", "Indikasi Transfusi"), ("komponen_darah", "Komponen Darah"),
             ("volume_cc", "Volume (cc)"), ("nokantong", "No. Kantong"), ("jenis_reaksi", "Jenis Reaksi"), ("penanganan", "Penanganan")),
-        ["btnPenilaianGRACEScore"] = NursingAssessment("Penilaian GRACE Score", "penilaian_grace_scor",
-            ("usia", "Usia"), ("denyut_jantung", "Denyut Jantung"), ("sistolik", "Tekanan Sistolik"), ("kreatinin", "Kreatinin"),
-            ("killip", "Killip"), ("deviasi_st", "Deviasi ST"), ("troponin", "Troponin"), ("skor", "Skor"), ("kategori", "Kategori")),
-        ["btnPenilaianBISHOPScore"] = NursingAssessment("Penilaian BISHOP Score", "penilaian_bishop_scor",
-            ("pembukaan", "Pembukaan"), ("pendataran", "Pendataran"), ("station", "Station"), ("konsistensi", "Konsistensi"),
-            ("posisi", "Posisi"), ("skor", "Skor"), ("kategori", "Kategori")),
+        ["btnPenilaianGRACEScore"] = LaporanTolac(FormLainLain.PenilaianGrace),
+        ["btnPenilaianBISHOPScore"] = LaporanTolac(FormLainLain.PenilaianBishop),
         ["btnPemantauanPEWSAnak"] = NursingAssessment("Pemantauan PEWS Pasien Anak", "pemantauan_pews_anak",
             ("parameter_perilaku", "Perilaku"), ("skor_perilaku", "Skor Perilaku"), ("parameter_perespirasi", "Pernapasan"),
             ("skor_perespirasi", "Skor Pernapasan"), ("skor_total", "Skor Total"), ("parameter_total", "Parameter Total")),
@@ -962,10 +984,7 @@ public static class MenuMSpecs
         ["btnRekonsiliasiObat"] = ClinicalDateRecord("Rekonsiliasi Obat", "rekonsiliasi_obat", "tanggal_wawancara",
             ("no_rekonsiliasi", "No. Rekonsiliasi"), ("rekonsiliasi_obat_saat", "Obat yang Digunakan"), ("alergi_obat", "Alergi Obat"),
             ("manifestasi_alergi", "Manifestasi Alergi"), ("dampak_alergi", "Dampak Alergi")),
-        ["btnChecklistPemberianFibrinolitik"] = NursingAssessment("Check List Pemberian Fibrinolitik", "checklist_pemberian_fibrinolitik",
-            ("kontra_indikasi1", "Kontraindikasi 1"), ("keterangan_kontra_indikasi1", "Keterangan 1"),
-            ("kontra_indikasi2", "Kontraindikasi 2"), ("keterangan_kontra_indikasi2", "Keterangan 2"),
-            ("kesimpulan", "Kesimpulan")),
+        ["btnChecklistPemberianFibrinolitik"] = LaporanPetugas(FormLainLain.ChecklistPemberianFibrinolitik),
         ["btnSkriningManagerPelayananPasien"] = NursingAssessment("Skrining Manajer Pelayanan Pasien", "mpp_skrining",
             ("param1", "Parameter 1"), ("param2", "Parameter 2"), ("param3", "Parameter 3"), ("param4", "Parameter 4"),
             ("param5", "Parameter 5"), ("param6", "Parameter 6"), ("param7", "Parameter 7"), ("param8", "Parameter 8"),

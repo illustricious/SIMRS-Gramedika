@@ -15,6 +15,10 @@
     "status": "sebagian",
     "bukti": "PresensiTopbarSpecs.BelumDatang dan ReportView memakai aturan temporary_presensi Khanza dan pencarian teks."
   },
+  "aksi|simrskhanza/frmUtama.java|MnBelumDatang1": {
+    "status": "sebagian",
+    "bukti": "PresensiPegawaiView menampilkan pratinjau tab input, presensi datang, presensi pulang, dan pencarian mengikuti webapps/presensi. Belum terhubung ke database, barcode, kamera, atau simpan; portal lama masih tersedia. Lihat AUDIT_PRESENSI.md."
+  },
   "aksi|simrskhanza/frmUtama.java|MnSudahPulang": {
     "status": "sebagian",
     "bukti": "PresensiTopbarSpecs.SudahPulang dan ReportView membaca rekap hari ini dan menyediakan pencarian teks."
@@ -716,8 +720,8 @@
     "bukti": "PatientContextMenu menampilkan Pengkajian Lain-lain pada Registrasi dan meneruskan btnPenilaianPasienTerminal ke FormKlinis; akses hak dan klik diuji headless. Form dapat simpan/ubah/hapus lewat mesin FormKlinis dan fixture sintetis. Klik manual belum diuji."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnPenilaianLain|MnPenilaianKorbanKekerasan": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu mengirim Pengkajian Korban Kekerasan dari submenu Pengkajian Lain-lain ke FormKlinis; laporan Menu M juga menyediakan daftar lintas kunjungan. Build UI lulus; klik dan fixture belum diverifikasi."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnPenilaianLain|MnPenilaianPasienPenyakitMenular": {
     "status": "sebagian",
@@ -728,8 +732,8 @@
     "bukti": "PatientContextMenu menyediakan formulir imunitas rendah melalui katalog FormKlinis; lihat AUDIT_REKAM_MEDIS.md."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnPenilaianLain|MnPenilaianDerajatDehidrasi": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu menambahkan Pengkajian Derajat Dehidrasi di submenu Pengkajian Lain-lain dan membuka formulir berizin. Fixture test UI ditambahkan tetapi belum berjalan karena testhost timeout."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnPenilaianLain|MnPenilaianMCU": {
     "status": "kurang",
@@ -2369,7 +2373,7 @@
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnPenilaianKorbanKekerasan": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnPenilaianKorbanKekerasan baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "FormLainLain.PenilaianKorbanKekerasan dan FormKlinisService menyediakan input, ubah, hapus serta laporan Menu M per kunjungan dengan pemilik pegawai. Build UI lulus; fixture, klik UI, PDF, dan penggunaan bersama Java belum diverifikasi."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnPenilaianPasienPenyakitMenular": {
     "status": "sebagian",
@@ -2382,6 +2386,10 @@
   "tile|M|btnPenilaianPasienKeracunan": {
     "status": "sebagian",
     "bukti": "MenuMSpecs dan FormLainLain.PenilaianPasienKeracunan menyediakan daftar dan formulir; lihat AUDIT_REKAM_MEDIS.md."
+  },
+  "tile|M|btnPenilaianDerajatDehidrasi": {
+    "status": "sebagian",
+    "bukti": "MenuMSpecs dan FormLainLain.PenilaianDerajatDehidrasi menyediakan simpan/ubah/hapus, hitung skor, tabel daftar seluruh 14 kolom, dan PDF formulir generik. Templat Jasper belum tersedia; fixture belum terhubung ke MariaDB dan klik manual belum diuji. Lihat AUDIT_REKAM_MEDIS.md."
   },
   "jendela|rekammedis/RMPenilaianPasienKeracunan.java|RMPenilaianPasienKeracunan": {
     "status": "sebagian",
@@ -2469,7 +2477,7 @@
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnPenilaianDerajatDehidrasi": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnPenilaianDerajatDehidrasi baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "Menu klinis Rawat Jalan membuka btnPenilaianDerajatDehidrasi pada FormKlinis, kini mendukung simpan/ubah/hapus dokter dan skor mengikuti Java. Uji runner belum tersambung ke testhost; PDF Jasper belum dibandingkan."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnPelaksanaanInformasiEdukasi": {
     "status": "sebagian",
@@ -2521,7 +2529,7 @@
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnChecklistPemberianFibrinolitik": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnChecklistPemberianFibrinolitik baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "Menu klinis Rawat Jalan memetakan btnChecklistPemberianFibrinolitik ke FormKlinis; pencari formulir Rawat Jalan membuka formulir CRUD untuk kunjungan terpilih dengan izin checklist_pemberian_fibrinolitik. Laporan Menu M juga menyediakan aksi Isi/Ubah. Build UI belum diverifikasi pada sesi ini."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnPermintaanKonsultasiMedik": {
     "status": "sebagian",
@@ -2721,11 +2729,11 @@
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnPenilaianGRACEScore": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnPenilaianGRACEScore baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "FormLainLain.PenilaianGrace dan FormKlinisService menyediakan input, ubah, hapus, skor GRACE, serta laporan Menu M per kunjungan mengikuti handler Java. Build UI lulus; fixture, klik UI, PDF, dan penggunaan bersama Java belum diverifikasi."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnPenilaianBISHOPScore": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnPenilaianBISHOPScore baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "FormLainLain.PenilaianBishop dan FormKlinisService menyediakan input, ubah, hapus, skor Bishop, serta laporan Menu M per kunjungan mengikuti handler Java. Build UI lulus; fixture, klik UI, PDF, dan penggunaan bersama Java belum diverifikasi."
   },
   "jendela|simrskhanza/DlgRawatJalan.java|DlgRawatJalan": {
     "status": "sebagian",
@@ -3288,8 +3296,8 @@
     "bukti": "simrskhanza/DlgRawatInap.java:7613 - Handler membuka RMPenilaianPasienTerminal dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnPenilaianKorbanKekerasan": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:7647 - Handler membuka RMPenilaianKorbanKekerasan dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "FormKlinisKatalog menyediakan Pengkajian Korban Kekerasan lewat pencari Formulir Rekam Medis Rawat Inap untuk kunjungan terpilih. Input, ubah, hapus, dan pemilik pegawai mengikuti alur klinis; klik UI dan penggunaan bersama Java belum diverifikasi."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnPenilaianKecemasanAnak": {
     "status": "kurang",
@@ -3408,8 +3416,8 @@
     "bukti": "simrskhanza/DlgRawatInap.java:8628 - Handler membuka RMDataCatatanCairanHemodialisa dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnChecklistPemberianFibrinolitik": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:8474 - Handler membuka RMChecklistPemberianFibrinolitik dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "Formulir Rekam Medis pada RawatInapView membuka katalog FormKlinis untuk kunjungan terpilih, termasuk btnChecklistPemberianFibrinolitik. Izin formulir tetap diperlukan. Jalur tombol klinis khusus dan build sesi ini belum diverifikasi."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnCatatanObservasiRestrainNonfarmakologi": {
     "status": "kurang",
@@ -3444,8 +3452,8 @@
     "bukti": "simrskhanza/DlgRawatInap.java:8491 - Handler membuka RMPenilaianPsikologiKlinis dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnPenilaianDerajatDehidrasi": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:8525 - Handler membuka RMPenilaianDerajatDehidrasi dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "RawatInapView menyediakan formulir untuk kunjungan terpilih lewat submenu Formulir Rekam Medis; btnPenilaianDerajatDehidrasi sekarang mendukung simpan/ubah/hapus. Klik headless belum berjalan karena testhost timeout."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnCatatanAnastesiSedasi": {
     "status": "kurang",
@@ -3532,8 +3540,8 @@
     "bukti": "simrskhanza/DlgRawatInap.java:9070 - Handler membuka RMReaksiTransfusi dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnPenilaianBISHOPScore": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:9087 - Handler membuka RMPenilaianBishop dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "FormKlinisKatalog menyediakan Penilaian BISHOP melalui pencari Formulir Rekam Medis Rawat Inap untuk kunjungan terpilih. Input, ubah, hapus, dan hitung skor mengikuti handler Java; uji UI dan penggunaan bersama Java belum dilakukan."
   },
   "jendela|simrskhanza/DlgRawatInap.java|DlgRawatInap": {
     "status": "sebagian",
@@ -5674,5 +5682,9 @@
   "aksi|simrskhanza/frmUtama.java|MnRekapHadir5": {
     "status": "sebagian",
     "bukti": "AntrianApotekRepository dan AntrianLoketWindow — panggil, reset, stop dan papan lokal memakai antriapotek. Papan memakai bel saat nomor berubah; pengucapan angka Java belum tersedia."
+  },
+  "jendela|rekammedis/RMPenilaianDerajatDehidrasi.java|RMPenilaianDerajatDehidrasi": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.PenilaianDerajatDehidrasi - input per kunjungan, skor 6 kriteria, total, dan saran interpretasi yang tetap dapat diedit mengikuti handler Java; tes skor dan fixture umum ditambahkan tetapi testhost gagal tersambung. Cetak Jasper dan UI manual belum dibandingkan."
   }
 }

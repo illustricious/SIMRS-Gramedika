@@ -128,10 +128,10 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | Pengkajian Lain-lain → Pengkajian Tambahan Perilaku Kekerasan | kurang | 19685 |
 | Pengkajian Lain-lain → Pengkajian Tambahan Melarikan Diri | kurang | 19686 |
 | Pengkajian Lain-lain → Pengkajian Pasien Terminal | sebagian | 19687 |
-| Pengkajian Lain-lain → Pengkajian Korban Kekerasan | kurang | 19688 |
+| Pengkajian Lain-lain → Pengkajian Korban Kekerasan | sebagian | 19688 |
 | Pengkajian Lain-lain → Pengkajian Pasien Penyakit Menular | sebagian | 19689 |
 | Pengkajian Lain-lain → Pengkajian Pasien Imunitas Rendah | sebagian | 19690 |
-| Pengkajian Lain-lain → Pengkajian Derajat Dehidrasi | kurang | 19691 |
+| Pengkajian Lain-lain → Pengkajian Derajat Dehidrasi | sebagian | 19691 |
 | Pengkajian Lain-lain → Pengkajian Medical Check Up | kurang | 19692 |
 | Pengkajian Lain-lain → Hemodialisa | kurang | 19693 |
 | Pengkajian Lain-lain → Pengkajian Bayi Baru Lahir | kurang | 19694 |

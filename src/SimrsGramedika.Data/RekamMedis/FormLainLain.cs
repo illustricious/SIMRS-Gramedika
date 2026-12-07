@@ -3,6 +3,57 @@ namespace SimrsGramedika.Data.RekamMedis;
 /// <summary>Formulir rekam medis lain yang mengikuti pola satu tabel per kunjungan.</summary>
 internal static class FormLainLain
 {
+    private static readonly string[][] SkalaDehidrasi =
+    [
+        ["Baik", "Lesu/Haus", "Gelisah, Haus, Mengantuk, Hingga Syok"],
+        ["Biasa", "Cekung", "Sangat Cekung"],
+        ["Biasa", "Kering", "Sangat Kering"],
+        ["< 30 x/menit", "30 - 40 x/menit", "> 40 x/menit"],
+        ["Baik", "Kurang", "Jelek"],
+        ["< 120 x/menit", "120 - 140 x/menit", "> 140 x/menit"],
+    ];
+
+    private static readonly string[] KontraIndikasiFibrinolitik =
+    [
+        "TB Sistolitik >180-200 mmHg Atau Diastolik >100-110 mmHg",
+        "Perbedaan TD Sistolik Lengan Kanan Dan Kiri >15 mmHg",
+        "Riwayat Penyakit System Saraf Pusat Struktural",
+        "Riwayat Trauma Tertutup Signifikan Pada Kepala / Wajah Dalam 3 Minggu Terakhir",
+        "Stroke Iskemik >3 Jam Atau <3 Bulan",
+        "Trauma Mayor, Pembedahan (Termasuk Bedah Laser Mata), Perdarahan Gigi/Gusi Dalam 2-4 Minggu Terakhir",
+        "Riwayat Perdarahan Intrakranial",
+        "Perdarahan, Masalah Pembekuan/Penggunaan Antikoagulan",
+        "Wanita Hamil",
+        "Penyakit Sistemik Serius (Misalnya Kanker Tingkat Lanjut, Penyakit Hati, Atau Gagal Ginjal Berat)",
+    ];
+
+    private static readonly string[] RisikoTinggiFibrinolitik =
+    [
+        "HR > 100x/menit Dan TD Sistolik <100 mmhg",
+        "Edema Paru (Rales)",
+        "Tanda-tanda Syok (Dingin, Lembab)",
+        "Kontradiksi Terapi Fibrinolitik",
+        "Memerlukan RJP",
+    ];
+
+    private static IsianKlinis[] IsianChecklistFibrinolitik() =>
+    [
+        .. KontraIndikasiFibrinolitik.Select((label, index) => new IsianKlinis[]
+        {
+            new($"kontra_indikasi{index + 1}", label, Pilihan: ["Tidak", "Ya"], Bagian: index == 0 ? "I. Pasien Kontra Indikasi" : null),
+            new($"keterangan_kontra_indikasi{index + 1}", $"Keterangan Kontraindikasi {index + 1}", 30),
+        }).SelectMany(x => x),
+        .. RisikoTinggiFibrinolitik.Select((label, index) => new IsianKlinis[]
+        {
+            new($"risiko_tinggi{index + 1}", label, Pilihan: ["Tidak", "Ya"], Bagian: index == 0 ? "II. Pasien Risiko Tinggi" : null),
+            new($"keterangan_risiko_tinggi{index + 1}", $"Keterangan Risiko Tinggi {index + 1}", 30),
+        }).SelectMany(x => x),
+        new("kesimpulan", "Kesimpulan", 150, Bagian: "III. Kesimpulan"),
+        new("persyaratan_ekg_pre_streptase", "EKG Pre Streptase", 80, Bagian: "IV. Persyaratan"),
+        new("persyaratan_ekg_post_streptase", "EKG Post Streptase", 80),
+        new("cek_troponin", "Cek Troponin", 80),
+    ];
+
     public static readonly FormKlinis PenilaianPasienKeracunan = new(
         "btnPenilaianPasienKeracunan", "Pengkajian Pasien Keracunan", "penilaian_pasien_keracunan",
         "penilaian_pasien_keracunan", PemilikForm.Dokter,
@@ -39,6 +90,229 @@ internal static class FormLainLain
             new("tindak_lanjut", "Tindak Lanjut", Pilihan: ["Rawat Jalan", "Rawat Inap", "Dirujuk", "Pulang APS", "Pulang Sembuh", "Meninggal"]),
         ])
     { SatuPerKunjungan = true, Batas48Jam = false, IkutKunciTanggal = false, CekWaktuRegistrasi = false, DaftarLengkap = true };
+
+    public static readonly FormKlinis PenilaianDerajatDehidrasi = new(
+        "btnPenilaianDerajatDehidrasi", "Pengkajian Derajat Dehidrasi", "penilaian_dehidrasi",
+        "penilaian_derajat_dehidrasi", PemilikForm.Dokter,
+        [
+            new("penilaian1", "Keadaan Umum", Pilihan: SkalaDehidrasi[0], Bagian: "Item Pengkajian"),
+            new("penilaian_nilai1", "Nilai Keadaan Umum", 1, Otomatis: true),
+            new("penilaian2", "Mata", Pilihan: SkalaDehidrasi[1]),
+            new("penilaian_nilai2", "Nilai Mata", 1, Otomatis: true),
+            new("penilaian3", "Mulut", Pilihan: SkalaDehidrasi[2]),
+            new("penilaian_nilai3", "Nilai Mulut", 1, Otomatis: true),
+            new("penilaian4", "Pernafasan", Pilihan: SkalaDehidrasi[3]),
+            new("penilaian_nilai4", "Nilai Pernafasan", 1, Otomatis: true),
+            new("penilaian5", "Tugor", Pilihan: SkalaDehidrasi[4]),
+            new("penilaian_nilai5", "Nilai Tugor", 1, Otomatis: true),
+            new("penilaian6", "Nadi", Pilihan: SkalaDehidrasi[5]),
+            new("penilaian_nilai6", "Nilai Nadi", 1, Otomatis: true),
+            new("penilaian_totalnilai", "Total Nilai", 2, Otomatis: true),
+            new("hasil_penilaian", "Hasil Pengkajian", 200),
+        ])
+    {
+        DaftarLengkap = true,
+        Hitung = isi =>
+        {
+            var nilai = new int[6];
+            for (var i = 0; i < nilai.Length; i++)
+            {
+                var pilihan = isi[$"penilaian{i + 1}"];
+                nilai[i] = Array.IndexOf(SkalaDehidrasi[i], pilihan) + 1;
+                isi[$"penilaian_nilai{i + 1}"] = nilai[i].ToString();
+            }
+
+            var total = nilai.Sum();
+            isi["penilaian_totalnilai"] = total.ToString();
+        },
+        Usul = isi =>
+        {
+            var total = int.TryParse(isi.GetValueOrDefault("penilaian_totalnilai"), out var nilai) ? nilai : 6;
+            var interpretasi = total >= 13
+                ? "Interpretasi : Dehidrasi Berat"
+                : total >= 7
+                    ? "Interpretasi : Dehidrasi Ringan-Sedang"
+                    : "Interpretasi : Tanpa Dehidrasi";
+            return new Dictionary<string, string> { ["hasil_penilaian"] = interpretasi };
+        },
+    };
+
+    public static readonly FormKlinis PenilaianGrace = new(
+        "btnPenilaianGRACEScore", "Penilaian GRACE Score", "penilaian_grace_scor",
+        "penilaian_grace_scor", PemilikForm.Dokter,
+        [
+            new("usia", "Umur (tahun)", 3, Otomatis: true, Bagian: "I. Penilaian"),
+            new("skor_usia", "Skor Umur", 3, Otomatis: true),
+            new("denyut_jantung", "Heart Rate (bpm)", 3, Wajib: true),
+            new("skor_denyut_jantung", "Skor Heart Rate", 3, Otomatis: true),
+            new("sistolik", "SBP (mmHg)", 4, Wajib: true),
+            new("skor_sistolik", "Skor SBP", 3, Otomatis: true),
+            new("kreatinin", "Creatinine (mg/dl)", 5, Wajib: true),
+            new("skor_kreatinin", "Skor Creatinine", 3, Otomatis: true),
+            new("killip", "Killip Class", Pilihan: [
+                "I : Tidak Ada Ronkhi Di Paru", "II : Ronkhi Di Setengah Bawah Paru",
+                "III : Ronkhi Hingga Setengah Atas Paru Disertai Edema Paru", "IV : Syok Kardiogenik (TD < 90 mmHg)"], Bagian: "II. Interpretasi"),
+            new("skor_killip", "Skor Killip", 3, Otomatis: true),
+            new("deviasi_st", "ST Deviation", Pilihan: ["Tidak Ada Deviasi Signifikan", "ST Elevasi Atau ST Depresi > 1 mm"]),
+            new("skor_deviasi_st", "Skor ST Deviation", 3, Otomatis: true),
+            new("troponin", "Elevated Troponin", Pilihan: ["Tidak", "Ya"]),
+            new("skor_troponin", "Skor Troponin", 3, Otomatis: true),
+            new("henti_jantung", "Cardiac Arrest At Admission", Pilihan: ["Tidak", "Ya"]),
+            new("skor_henti_jantung", "Skor Henti Jantung", 3, Otomatis: true),
+            new("skor", "Total Skor", 3, Otomatis: true),
+            new("kategori", "Kategori Risiko", 20, Otomatis: true),
+            new("keterangan", "Keterangan", 255, KosongSebagaiNull: false),
+        ])
+    {
+        SatuPerKunjungan = true,
+        DaftarLengkap = true,
+        Hitung = isi =>
+        {
+            var usia = Angka(isi, "usia");
+            if (isi["usia"].Length == 0 && isi.TryGetValue(FormKlinis.KunciUmur, out var umurText) &&
+                int.TryParse(umurText, out var umur))
+            {
+                usia = umur;
+                isi["usia"] = umur.ToString();
+            }
+
+            var denyut = Angka(isi, "denyut_jantung");
+            var sistolik = Angka(isi, "sistolik");
+            var kreatinin = Desimal(isi, "kreatinin");
+            var skorUsia = usia < 40 ? 0 : usia < 50 ? 18 : usia < 60 ? 36 : usia < 70 ? 55 : usia < 80 ? 73 : 91;
+            var skorDenyut = denyut < 70 ? 0 : denyut < 90 ? 7 : denyut < 110 ? 13 : denyut < 150 ? 23 : denyut < 200 ? 36 : 46;
+            var skorSistolik = sistolik < 80 ? 63 : sistolik < 100 ? 58 : sistolik < 120 ? 47 : sistolik < 140 ? 37 : sistolik < 160 ? 26 : sistolik < 200 ? 11 : 0;
+            var skorKreatinin = kreatinin < 0.4m ? 2 : kreatinin < 0.8m ? 5 : kreatinin < 1.2m ? 8 : kreatinin < 1.6m ? 11 : kreatinin < 2.0m ? 14 : kreatinin < 4.0m ? 23 : 31;
+            var skorKillip = Array.IndexOf(new[] {
+                "I : Tidak Ada Ronkhi Di Paru", "II : Ronkhi Di Setengah Bawah Paru",
+                "III : Ronkhi Hingga Setengah Atas Paru Disertai Edema Paru", "IV : Syok Kardiogenik (TD < 90 mmHg)" }, isi["killip"]) switch
+                { 1 => 21, 2 => 43, 3 => 64, _ => 0 };
+            var skorSt = isi["deviasi_st"] == "ST Elevasi Atau ST Depresi > 1 mm" ? 30 : 0;
+            var skorTroponin = isi["troponin"] == "Ya" ? 15 : 0;
+            var skorHenti = isi["henti_jantung"] == "Ya" ? 43 : 0;
+            var total = skorUsia + skorDenyut + skorSistolik + skorKreatinin + skorKillip + skorSt + skorTroponin + skorHenti;
+            isi["skor_usia"] = skorUsia.ToString();
+            isi["skor_denyut_jantung"] = skorDenyut.ToString();
+            isi["skor_sistolik"] = skorSistolik.ToString();
+            isi["skor_kreatinin"] = skorKreatinin.ToString();
+            isi["skor_killip"] = skorKillip.ToString();
+            isi["skor_deviasi_st"] = skorSt.ToString();
+            isi["skor_troponin"] = skorTroponin.ToString();
+            isi["skor_henti_jantung"] = skorHenti.ToString();
+            isi["skor"] = total.ToString();
+            isi["kategori"] = total < 109 ? "Low Risk" : total <= 140 ? "Intermediate Risk" : "High Risk";
+        },
+        Periksa = isi =>
+        {
+            if (!int.TryParse(isi["denyut_jantung"], out var denyut) || denyut < 0 || denyut > 65535 ||
+                !int.TryParse(isi["sistolik"], out var sistolik) || sistolik < 0 || sistolik > 65535)
+                return "Heart Rate dan SBP harus berupa bilangan bulat positif.";
+            if (!decimal.TryParse(isi["kreatinin"], System.Globalization.NumberStyles.AllowDecimalPoint,
+                    System.Globalization.CultureInfo.InvariantCulture, out var kreatinin) || kreatinin < 0 || kreatinin > 99.99m)
+                return "Creatinine harus berupa angka desimal antara 0 dan 99,99.";
+            return null;
+        },
+    };
+
+    public static readonly FormKlinis PenilaianBishop = new(
+        "btnPenilaianBISHOPScore", "Penilaian BISHOP Score", "penilaian_bishop_scor",
+        "penilaian_bishop_scor", PemilikForm.Dokter,
+        [
+            new("pembukaan", "Pembukaan (Dilatasi)", Pilihan: ["0 cm (Tertutup)", "1-2 cm", "3-4 cm", ">= 5 cm"], Bagian: "I. Penilaian"),
+            new("skor_pembukaan", "Skor Pembukaan", 1, Otomatis: true),
+            new("pendataran", "Pendataran (Effacement)", Pilihan: ["0-30 %", "40-50 %", "60-70 %", ">= 80 %"]),
+            new("skor_pendataran", "Skor Pendataran", 1, Otomatis: true),
+            new("station", "Station", Pilihan: ["-3", "-2", "-1 Atau 0", "+1 Atau +2"]),
+            new("skor_station", "Skor Station", 1, Otomatis: true),
+            new("konsistensi", "Konsistensi Serviks", Pilihan: ["Keras", "Sedang", "Lunak"]),
+            new("skor_konsistensi", "Skor Konsistensi", 1, Otomatis: true),
+            new("posisi", "Posisi Serviks", Pilihan: ["Posterior", "Tengah", "Anterior"]),
+            new("skor_posisi", "Skor Posisi", 1, Otomatis: true),
+            new("skor", "Total Skor Bishop", 2, Otomatis: true, Bagian: "II. Kategori dan Keterangan"),
+            new("kategori", "Kategori Serviks", 20, Otomatis: true),
+            new("keterangan", "Keterangan Dokter", 255, KosongSebagaiNull: false),
+        ])
+    {
+        SatuPerKunjungan = true,
+        DaftarLengkap = true,
+        Hitung = isi =>
+        {
+            var skorPembukaan = Math.Max(0, Array.IndexOf(new[] { "0 cm (Tertutup)", "1-2 cm", "3-4 cm", ">= 5 cm" }, isi["pembukaan"]));
+            var skorPendataran = Math.Max(0, Array.IndexOf(new[] { "0-30 %", "40-50 %", "60-70 %", ">= 80 %" }, isi["pendataran"]));
+            var skorStation = Math.Max(0, Array.IndexOf(new[] { "-3", "-2", "-1 Atau 0", "+1 Atau +2" }, isi["station"]));
+            var skorKonsistensi = Math.Max(0, Array.IndexOf(new[] { "Keras", "Sedang", "Lunak" }, isi["konsistensi"]));
+            var skorPosisi = Math.Max(0, Array.IndexOf(new[] { "Posterior", "Tengah", "Anterior" }, isi["posisi"]));
+            var total = skorPembukaan + skorPendataran + skorStation + skorKonsistensi + skorPosisi;
+            isi["skor_pembukaan"] = skorPembukaan.ToString();
+            isi["skor_pendataran"] = skorPendataran.ToString();
+            isi["skor_station"] = skorStation.ToString();
+            isi["skor_konsistensi"] = skorKonsistensi.ToString();
+            isi["skor_posisi"] = skorPosisi.ToString();
+            isi["skor"] = total.ToString();
+            isi["kategori"] = total < 6 ? "Belum Matang" : total < 8 ? "Menengah" : "Matang";
+        },
+    };
+
+    public static readonly FormKlinis PenilaianKorbanKekerasan = new(
+        "btnPenilaianKorbanKekerasan", "Pengkajian Korban Kekerasan", "penilaian_korban_kekerasan",
+        "penilaian_korban_kekerasan", PemilikForm.Pegawai,
+        [
+            new("informasi", "Anamnesis", Pilihan: ["Autoanamnesis", "Alloanamnesis"], Bagian: "I. Identitas dan Kondisi Sosial"),
+            new("hubungan_dengan_pasien", "Hubungan dengan Pasien", 30),
+            new("jumlah_saudara", "Jumlah Saudara", 2),
+            new("kondisi_keluaga", "Kondisi Keluarga Inti", Pilihan: ["Bahagia", "Broken Home"]),
+            new("hubungan_orang_terdekat", "Hubungan dengan Orang Terdekat", Pilihan: ["Tidak Ada Masalah", "Ada Masalah"]),
+            new("kekerasan_yang_dialami", "Jenis Kekerasan / Penganiayaan yang Dialami", 350, Wajib: true, Bagian: "II. Riwayat Kekerasan"),
+            new("tempat_kejadian", "Tempat Kejadian Kekerasan", 40, Wajib: true),
+            new("lama_kekerasan", "Lama Mengalami Kekerasan / Penganiayaan", 2, Wajib: true),
+            new("periode_kekerasan", "Periode", Pilihan: ["Hari", "Bulan", "Tahun"]),
+            new("seberapa_sering_mengalami", "Seberapa Sering Mengalami", 150, Wajib: true),
+            new("pemicu_kekerasan", "Waktu Tertentu / Pemicu Kekerasan", 150, Wajib: true),
+            new("yang_melakukan_kekerasan", "Yang Melakukan Kekerasan", 50, Wajib: true),
+            new("dampak_kekerasan", "Dampak pada Korban", 200, Wajib: true),
+            new("tanda_tanda_didapatkan", "Tanda-tanda yang Didapatkan", 350, Wajib: true),
+            new("memerlukan_pendampingan", "Memerlukan Pendampingan", Pilihan: ["Ya", "Tidak"]),
+            new("riwayat_kelainan", "Riwayat Kelainan / Gangguan Jiwa", 50, Bagian: "III. Pemeriksaan Fisik"),
+            new("pemeriksaan_kepala", "Kepala", 50),
+            new("pemeriksaan_thoraks", "Thoraks", 50),
+            new("pemeriksaan_leher", "Leher", 50),
+            new("pemeriksaan_abdomen", "Abdomen", 50),
+            new("pemeriksaan_genitalia", "Genitalia", 50),
+            new("pemeriksaan_ekstrimitas_atas", "Ekstremitas Atas", 50),
+            new("pemeriksaan_ekstrimitas_bawah", "Ekstremitas Bawah", 50, KosongSebagaiNull: false),
+            new("pemeriksaan_anus", "Anus", 50),
+        ])
+    {
+        SatuPerKunjungan = true,
+        DaftarLengkap = true,
+        Batas48Jam = false,
+        IkutKunciTanggal = false,
+        CekWaktuRegistrasi = false,
+        KolomPemilikKhusus = "nip",
+        Periksa = isi => !sbyte.TryParse(isi["lama_kekerasan"], System.Globalization.NumberStyles.AllowLeadingSign,
+            System.Globalization.CultureInfo.InvariantCulture, out _)
+                ? "Lama mengalami kekerasan harus berupa bilangan bulat yang muat di kolom tinyint dan maksimal dua karakter."
+                : null,
+    };
+
+    public static readonly FormKlinis ChecklistPemberianFibrinolitik = new(
+        "btnChecklistPemberianFibrinolitik", "Check List Pemberian Fibrinolitik", "checklist_pemberian_fibrinolitik",
+        "checklist_pemberian_fibrinolitik", PemilikForm.Petugas, IsianChecklistFibrinolitik())
+    {
+        SatuPerKunjungan = true,
+        DaftarLengkap = true,
+        Usul = isi =>
+        {
+            var aman = Enumerable.Range(1, 10).All(i => isi[$"kontra_indikasi{i}"] == "Tidak") &&
+                Enumerable.Range(1, 5).All(i => isi[$"risiko_tinggi{i}"] == "Tidak");
+            return new Dictionary<string, string>
+            {
+                ["kesimpulan"] = aman
+                    ? "Aman untuk diberikan streptokinase."
+                    : "Tidak aman untuk diberikan streptokinase."
+            };
+        },
+    };
 
     public static readonly FormKlinis PenilaianTambahanGeriatri = new(
         "btnPenilaianTambahanGeriatri", "Pengkajian Tambahan Pasien Geriatri", "penilaian_tambahan_geriatri",
@@ -690,5 +964,13 @@ internal static class FormLainLain
             PenilaianPsikologi, PenilaianPsikologiKlinis, PenilaianPreInduksi, PenilaianPreOperasi, ChecklistPreOperasi,
             CatatanMpp, EvaluasiAwalMpp, PengkajianPaskaOperasi, EdukasiPasienKeluargaRalan, PenilaianUlangNyeri, CatatanAdimeGizi,
             PasienImunitasRendah, PasienPenyakitMenular, PenilaianTambahanGeriatri, PenilaianPasienKeracunan,
+            PenilaianDerajatDehidrasi, PenilaianGrace, PenilaianBishop, PenilaianKorbanKekerasan, ChecklistPemberianFibrinolitik,
             LaporanTindakan, LayananKfr, AdmisiSkoringTolac, HasilPersalinanTolac];
+
+    private static int Angka(IDictionary<string, string> isi, string kolom) =>
+        isi.TryGetValue(kolom, out var teks) && int.TryParse(teks, out var nilai) ? nilai : 0;
+
+    private static decimal Desimal(IDictionary<string, string> isi, string kolom) =>
+        isi.TryGetValue(kolom, out var teks) && decimal.TryParse(teks, System.Globalization.NumberStyles.AllowDecimalPoint,
+            System.Globalization.CultureInfo.InvariantCulture, out var nilai) ? nilai : 0m;
 }
