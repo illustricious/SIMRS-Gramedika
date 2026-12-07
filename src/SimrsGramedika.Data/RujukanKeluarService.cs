@@ -90,6 +90,20 @@ public sealed class RujukanKeluarService(DatabaseSettings settings, Authenticate
         return nomor;
     }
 
+    /// <summary>Menghapus satu rujukan hanya bila nomor rawat dan nomor rujukan masih cocok.</summary>
+    public async Task<bool> HapusAsync(string noRawat, string noRujuk)
+    {
+        Periksa(noRawat);
+        if (string.IsNullOrWhiteSpace(noRujuk)) throw new ArgumentException("Pilih rujukan yang akan dihapus.");
+        await using var db = await Db.OpenAsync(settings);
+        var terhapus = 0;
+        await db.WithNamedLockAsync($"simrs.rujuk.{db.Conn.Database}", "Rujukan sedang diubah oleh pengguna lain.", async () =>
+        {
+            terhapus = await db.ExecAsync("DELETE FROM rujuk WHERE no_rawat=@p0 AND no_rujuk=@p1", noRawat, noRujuk);
+        });
+        return terhapus > 0;
+    }
+
     /// <summary>
     /// Data cetak satu rujukan tersimpan. Seperti DlgRujuk, Terapi adalah nama obat yang diberikan dan Tindakan
     /// menyebut jenis layanan yang tercatat (rawat inap, laboratorium, radiologi, operasi).

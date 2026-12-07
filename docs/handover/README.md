@@ -6,7 +6,7 @@ Status 7 Desember 2026. Repo GitHub `illustricious/SIMRS-Gramedika`, branch `mas
 
 Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOVER-AGEN-LAIN.md).
 
-1. Buka [handover terbaru](15-HANDOVER-AGEN-LAIN.md) dan [log sesi 90](90-SESSION-2026-12-07.md), [sesi 89](89-SESSION-2026-12-07.md), [sesi 88](88-SESSION-2026-12-07.md) untuk progres. Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
+1. Buka [handover terbaru](15-HANDOVER-AGEN-LAIN.md) dan [log sesi 93](93-SESSION-2026-12-07.md), [sesi 92](92-SESSION-2026-12-07.md), [sesi 91](91-SESSION-2026-12-07.md) untuk progres. Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
 2. Cek `git status --short` dan `git log -5 --oneline`. Commit source, EXE lokal di `dist/`, dan release GitHub adalah tiga hal terpisah.
 3. Jalankan `powershell -ExecutionPolicy Bypass -File tools\uji-fixture.ps1` untuk memastikan keadaan awal ([runbook](01-RUNBOOK.md#skrip-tes-fixture)).
 4. Buka [peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md), [tracker HTML](../tracker/GRAFIK.html) dan [prioritas](../tracker/PRIORITAS.md). Angka 1.041 dari 1.224 adalah cakupan tile yang punya layar, bukan kesetaraan fungsi. Tile Menu L yang ditunda berjumlah 183; pemilik menyiapkan bridging sebagai aplikasi terpisah ([log 12](12-SESSION-2026-11-27.md#bridging-di-aplikasi-terpisah)).
@@ -31,12 +31,11 @@ Sesi 38–39 mencatat billing parsial dan persiapan installer lintas platform.
 
 ## Posisi terakhir
 
+- Sesi 93 menambahkan hapus rujukan keluar per kunjungan dengan konfirmasi dan penguncian pasangan nomor rawat/rujuk ([log sesi 93](93-SESSION-2026-12-07.md)).
+- Sesi 92 menambahkan pintasan Skor Bromage pada menu klik kanan daftar Rawat Inap ([log sesi 92](92-SESSION-2026-12-07.md)).
+- Sesi 91 memverifikasi kelima formulir pasca-anestesi, memperbaiki cast skor otomatis di layar FormKlinis, dan mencatat hasil fixture penuh serta klik headless ([log sesi 91](91-SESSION-2026-12-07.md)).
 - Sesi 90 merapikan ringkasan dan menggabungkan perubahan fitur klinis sesi 85–89 dalam commit lokal. Tidak ada push atau build EXE; lihat [log sesi 90](90-SESSION-2026-12-07.md).
-- Skor Bromage Pasca Anestesi kini memakai FormKlinis dengan nilai tunggal 0–3, default dan ambang ruang pemulihan yang mengikuti Java. Menu M dan konteks RM Operasi Registrasi menyediakan Isi/Ubah; rute tombol khusus Rawat Inap belum dibuat ([sesi 89](89-SESSION-2026-12-07.md)).
-- Skor Steward Pasca Anestesi memakai FormKlinis untuk tiga kriteria, nilai, total dan ambang hasil sesuai Java; tersedia di laporan Menu M dan rute RM Operasi Registrasi. Fixture didaftarkan; build, tes, klik dan simpan belum diverifikasi ([sesi 88](88-SESSION-2026-12-07.md)).
-- Skor Aldrette Pasca Anestesi kini memakai FormKlinis: lima skala, skor 0–2, total otomatis, dan keterangan ambang pemindahan sesuai Java. Menu M serta submenu RM Operasi di Registrasi menyediakan Isi/Ubah; build, tes, fixture, klik, dan PDF belum diverifikasi ([sesi 87](87-SESSION-2026-12-07.md)).
-- Check List Kesiapan Anestesi kini mendukung isian dan laporan FormKlinis lengkap untuk sesi bertanggal, dengan pilihan Ya/Tidak bernilai awal Tidak serta petugas dan dokter terpisah. Build Debug lulus; tes/fixture, klik UI, cetak dan penggunaan bersama Java belum diverifikasi ([sesi 86](86-SESSION-2026-12-07.md)).
-- Hemodialisa tersedia sebagai FormKlinis sesi bertanggal dengan pemilik dokter dan diagnosis ICD-10 ([sesi 85](85-SESSION-2026-12-07.md)).
+- Skor Bromage, Steward, Aldrette, Check List Kesiapan Anestesi, dan Hemodialisa kini lulus build, fixture sintetis, buka/klik headless, simpan/ubah/hapus dan PDF sintetis. Pintu pintas Bromage juga muncul pada menu klik kanan Rawat Inap; interaksi pintasan dan pemakaian berdampingan dengan Java masih terbuka ([audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md)).
 - Asuhan Gizi mencakup input, pilihan alergi, saran hitung antropometri, laporan dan PDF generik ([sesi 83](83-SESSION-2026-12-07.md)).
 - Pengkajian Tambahan Risiko Melarikan Diri dan Perilaku Kekerasan memakai FormKlinis dengan pemetaan faktor/skor Java; build UI lulus ([sesi 82](82-SESSION-2026-12-07.md)).
 - Pengkajian Tambahan Risiko Bunuh Diri memakai FormKlinis dengan pemetaan skor persis dari handler Java; build UI lulus ([sesi 81](81-SESSION-2026-12-07.md)).

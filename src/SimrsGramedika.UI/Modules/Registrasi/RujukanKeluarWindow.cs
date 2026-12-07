@@ -28,6 +28,7 @@ internal sealed class RujukanKeluarWindow : FormDialog
     private readonly ComboBox _ambulance = Ui.Choice(RujukanKeluarService.Ambulance);
     private readonly TextBox _keterangan = new() { AcceptsReturn = true, MinHeight = 60, TextWrapping = Avalonia.Media.TextWrapping.Wrap };
     private readonly Button _cetak = new() { Content = "Cetak Surat Rujukan", IsEnabled = false };
+    private readonly Button _hapus = new() { Content = "Hapus Rujukan", IsEnabled = false };
     private readonly StackPanel _body;
     private IReadOnlyList<RujukanKeluarData> _tersimpan = [];
 
@@ -36,6 +37,7 @@ internal sealed class RujukanKeluarWindow : FormDialog
     {
         _service = service;
         _cetak.Click += async (_, _) => await CetakAsync();
+        _hapus.Click += async (_, _) => await HapusAsync();
         _noRawat = noRawat;
         _dokterKunjungan = kodeDokterKunjungan;
         _dokter.DisplayMemberBinding = new Binding(nameof(Dokter.NamaDokter));
@@ -44,6 +46,7 @@ internal sealed class RujukanKeluarWindow : FormDialog
         {
             Isi(Terpilih);
             _cetak.IsEnabled = Terpilih is not null;
+            _hapus.IsEnabled = Terpilih is not null;
         };
 
         _body = new StackPanel
@@ -56,6 +59,7 @@ internal sealed class RujukanKeluarWindow : FormDialog
                     ("Data", _pilihan), ("No. Rujuk", _nomor), ("Tgl. rujuk", _tanggal), ("Jam", _jam),
                     ("Rujuk ke", _tujuan), ("Diagnosa", _diagnosa), ("Dokter", _dokter),
                     ("Kategori rujuk", _kategori), ("Ambulance", _ambulance), ("Keterangan", _keterangan)),
+                _hapus,
                 _cetak,
                 Ui.Hint("Surat dicetak dari data tersimpan. Rujukan baru: simpan dulu, lalu buka kembali."),
             },
@@ -94,6 +98,25 @@ internal sealed class RujukanKeluarWindow : FormDialog
         }
         catch (Exception ex) { ErrorText.Text = $"Gagal membuat atau membuka surat: {ex.Message}"; }
         finally { _cetak.IsEnabled = Terpilih is not null; }
+    }
+
+    private async Task HapusAsync()
+    {
+        if (Terpilih is not { } rujukan || !await Dialogs.ConfirmAsync(this, "Hapus Rujukan Keluar",
+                $"Hapus rujukan {rujukan.NoRujuk} ke {rujukan.RujukKe}?")) return;
+
+        _body.IsEnabled = false;
+        ErrorText.Text = "";
+        try
+        {
+            var terhapus = await _service.HapusAsync(_noRawat, rujukan.NoRujuk);
+            _tersimpan = await _service.DaftarAsync(_noRawat);
+            _pilihan.ItemsSource = _tersimpan.Select(r => $"{r.NoRujuk} - {r.RujukKe}").Prepend(Baru).ToList();
+            _pilihan.SelectedIndex = _tersimpan.Count > 0 ? 1 : 0;
+            if (!terhapus) ErrorText.Text = "Rujukan sudah berubah atau dihapus. Daftar dimuat ulang.";
+        }
+        catch (Exception ex) { ErrorText.Text = $"Gagal menghapus rujukan: {ex.Message}"; }
+        finally { _body.IsEnabled = true; }
     }
 
     private void Isi(RujukanKeluarData? lama)

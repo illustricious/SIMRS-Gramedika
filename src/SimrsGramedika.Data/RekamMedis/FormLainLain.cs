@@ -977,7 +977,7 @@ internal static class FormLainLain
             for (var i = 0; i < SkalaAldrette.Length; i++)
             {
                 var n = i + 1;
-                var nilai = Array.IndexOf(SkalaAldrette[i], isi.GetValueOrDefault($"penilaian_skala{n}"));
+                var nilai = Array.IndexOf(SkalaAldrette[i], isi[$"penilaian_skala{n}"]);
                 nilai = Math.Max(0, nilai);
                 isi[$"penilaian_nilai{n}"] = nilai.ToString();
                 total += nilai;
@@ -1003,7 +1003,7 @@ internal static class FormLainLain
             for (var i = 0; i < SkalaSteward.Length; i++)
             {
                 var n = i + 1;
-                var nilai = Array.IndexOf(SkalaSteward[i], isi.GetValueOrDefault($"penilaian_skala{n}"));
+                var nilai = Array.IndexOf(SkalaSteward[i], isi[$"penilaian_skala{n}"]);
                 nilai = Math.Max(0, nilai);
                 isi[$"penilaian_nilai{n}"] = nilai.ToString();
                 total += nilai;
@@ -1025,7 +1025,7 @@ internal static class FormLainLain
         Kelompok = FormKlinisKatalog.Operasi,
         Hitung = isi =>
         {
-            var nilai = Array.IndexOf(SkalaBromage, isi.GetValueOrDefault("penilaian_skala1"));
+            var nilai = Array.IndexOf(SkalaBromage, isi["penilaian_skala1"]);
             isi["penilaian_nilai1"] = Math.Max(0, nilai).ToString();
         },
         Keterangan = isi => int.TryParse(isi.GetValueOrDefault("penilaian_nilai1"), out var nilai)

@@ -90,6 +90,11 @@ public class MenuCScreensTests
                 .Append(("M_ChecklistPreOperasi", (PageView)new SimrsGramedika.UI.Modules.RekamMedis.FormKlinisView(
                     SimrsGramedika.Data.RekamMedis.FormKlinisKatalog.Cari("btnChecklistPreOperasi")!, "R1",
                     new AuthenticatedUser { IsAdminUtama = true })))
+                .Concat(SimrsGramedika.Data.RekamMedis.FormKlinisKatalog.Semua
+                    .Where(f => f.Tile is "btnHemodialisa" or "btnChecklistKesiapanAnestesi" or "btnSkorAldrettePascaAnestesi"
+                        or "btnSkorStewardPascaAnestesi" or "btnSkorBromagePascaAnestesi")
+                    .Select(f => ("M_" + f.Tile, (PageView)new SimrsGramedika.UI.Modules.RekamMedis.FormKlinisView(
+                        f, "R1", new AuthenticatedUser { IsAdminUtama = true }))))
                 .Append(("D_btnPermintaanStokObatPasien", (PageView)new SimrsGramedika.UI.Modules.Farmasi.PermintaanStokPasienView()))
                 .Concat(SimrsGramedika.Data.Farmasi.MenuDLists.Masters.Select(kv => ("D_" + kv.Key, (PageView)new MasterView(kv.Value))))
                 .Concat(SimrsGramedika.Data.Farmasi.MenuDLists.Reports.Select(kv => ("D_" + kv.Key, (PageView)new ReportView(kv.Value))))
@@ -318,7 +323,7 @@ public class MenuCScreensTests
             }
 
             var presensi = Buka("Presensi Pegawai");
-            Assert.Equal(new[] { "Presensi Pegawai", "Belum Datang", "Sudah Pulang", "Rekap Bulanan", "Rekap Kehadiran", "Pengajuan Cuti" },
+            Assert.Equal(new[] { "Presensi Pegawai", "Input Presensi (Portal Khanza sementara)", "Belum Datang", "Sudah Pulang", "Rekap Bulanan", "Rekap Kehadiran", "Pengajuan Cuti" },
                 presensi.Items.OfType<MenuItem>().Select(i => i.Header?.ToString()));
             Assert.True(presensi.Items.OfType<MenuItem>().Last().IsEnabled);
             presensi.Close();
@@ -593,7 +598,7 @@ public class MenuCScreensTests
             var isian = kelompok.SelectMany(i => i.Items.OfType<MenuItem>()).ToList();
             Assert.Equal(perKelompok.SelectMany(g => g).Select(f => f.Judul), isian.Select(i => (string)i.Header!));
             var enabledForms = isian.Where(i => i.IsEnabled).ToList();
-            Assert.Equal(new[] { "Catatan Observasi IGD", "Pengkajian Derajat Dehidrasi", "Penatalaksanaan Terapi Okupasi", "Pengkajian Pasien Terminal", "Pengkajian Terapi Wicara", "Uji Fungsi/Prosedur KFR" },
+            Assert.Equal(new[] { "Catatan Observasi IGD", "Penatalaksanaan Terapi Okupasi", "Pengkajian Derajat Dehidrasi", "Pengkajian Pasien Terminal", "Pengkajian Terapi Wicara", "Uji Fungsi/Prosedur KFR" },
                 enabledForms.Select(i => (string)i.Header!).OrderBy(label => label));
             var observasi = Assert.Single(enabledForms, i => Equals(i.Header, "Catatan Observasi IGD"));
             observasi.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));

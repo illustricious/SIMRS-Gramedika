@@ -195,7 +195,10 @@ public static class PatientContextMenu
                 :
                 [
                     Group("Data Rekam Medis", [.. (kind is PatientMenuKind.Registration or PatientMenuKind.Emergency
-                            ? new[] { ScreeningMenu(), PenilaianLainMenu(), RehabilitasiMenu(), OperasiMenu() } : Array.Empty<MenuItem>()), identity,
+                            ? new[] { ScreeningMenu(), PenilaianLainMenu(), RehabilitasiMenu(), OperasiMenu() }
+                            : kind == PatientMenuKind.Visit && patient.IsInpatient
+                                ? new[] { Group("RM Operasi", Screen("Skor Bromage Pasca Anestesi", "btnSkorBromagePascaAnestesi")) }
+                                : Array.Empty<MenuItem>()), identity,
                         kind == PatientMenuKind.Registration ? PatientReport("Resume Pasien", "btnResumePasien") : Entry("Resume Pasien"), history, FormulirMenu()]),
                     Group("Permintaan", kind == PatientMenuKind.Registration
                             ? ActionItem("Jadwal Operasi", PatientMenuAction.JadwalOperasi, registrasiRalan && Can("booking_operasi")) : Entry("Jadwal Operasi"),

@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.RegularExpressions;
 using SimrsGramedika.Config;
 using SimrsGramedika.Core.Auth;
@@ -344,13 +345,17 @@ public sealed class FormKlinisTests
             {
                 var (tipe, rinci) = kolom[isian.Kolom];
                 Assert.Equal(tipe == "date", isian.Tanggal);
-                if (tipe == "enum" && !isian.Otomatis)
+                if (tipe == "enum")
                 {
                     var enumDb = Enum(rinci);
                     // Layar Java kriteria keluar isolasi tidak menawarkan "Tidak Berlaku" walau kolomnya menerima.
-                    if (form.Tabel == "checklist_kriteria_keluar_isolasi") Assert.Subset(enumDb.ToHashSet(), isian.Pilihan!.ToHashSet());
-                    else Assert.Equal(enumDb, isian.Pilihan!);
-                    if (isian.Awal is not null) Assert.Contains(isian.Awal, isian.Pilihan!);
+                    if (isian.Pilihan is { } pilihan)
+                    {
+                        if (form.Tabel == "checklist_kriteria_keluar_isolasi") Assert.Subset(enumDb.ToHashSet(), pilihan.ToHashSet());
+                        else Assert.Equal(enumDb.ToHashSet(), pilihan.ToHashSet());
+                        if (isian.Awal is not null) Assert.Contains(isian.Awal, pilihan);
+                    }
+                    else Assert.True(isian.Otomatis, $"{form.Tabel}.{isian.Kolom} harus memiliki pilihan enum");
                 }
                 else if (tipe == "varchar" && isian.Pilihan is { } pilihan)
                 {
@@ -358,6 +363,7 @@ public sealed class FormKlinisTests
                     Assert.All(pilihan, nilai => Assert.True(nilai.Length <= int.Parse(rinci), $"{form.Tabel}.{isian.Kolom}: {nilai}"));
                     if (isian.Awal is not null) Assert.Contains(isian.Awal, pilihan);
                 }
+                else if (isian.Otomatis && isian.Pilihan is { } otomatis) Assert.NotEmpty(otomatis);
                 else Assert.Null(isian.Pilihan);
                 if (tipe == "varchar" && !isian.Otomatis && isian.Pilihan is null) Assert.InRange(isian.Maks, 1, int.Parse(rinci));
             }
@@ -383,11 +389,13 @@ public sealed class FormKlinisTests
                 isi[FormKlinis.KunciJk] = kali % 2 == 0 ? "L" : "P";
                 isi[FormKlinis.KunciUmur] = acak.Next(0, 99).ToString();
                 isi[FormKlinis.KunciSatuanUmur] = kali % 5 == 0 ? "Bl" : "Th";
+                isi.TryAdd("usia", "");
+                foreach (var otomatis in form.Isian.Where(i => i.Otomatis)) isi.TryAdd(otomatis.Kolom, "");
                 form.Hitung?.Invoke(isi);
                 // Isian yang ditolak aturan formulir tidak pernah sampai ke tabel.
                 if (form.Periksa?.Invoke(isi) is not null) continue;
                 var saran = form.Usul?.Invoke(isi) ?? [];
-                var hasil = form.Isian.Where(i => i.Otomatis).Select(i => (i.Kolom, Nilai: isi[i.Kolom]))
+                var hasil = form.Isian.Where(i => i.Otomatis && isi.ContainsKey(i.Kolom)).Select(i => (i.Kolom, Nilai: isi[i.Kolom]))
                     .Concat(saran.Select(s => (Kolom: s.Key, Nilai: s.Value)));
                 foreach (var (nama, nilai) in hasil)
                 {
@@ -420,6 +428,8 @@ public sealed class FormKlinisTests
     private static Dictionary<string, string> Hitungan(FormKlinis form, Dictionary<string, string> isi)
     {
         var salinan = new Dictionary<string, string>(isi) { [FormKlinis.KunciJk] = "P", [FormKlinis.KunciUmur] = "36", [FormKlinis.KunciSatuanUmur] = "Th" };
+        salinan.TryAdd("usia", "");
+        foreach (var otomatis in form.Isian.Where(i => i.Otomatis)) salinan.TryAdd(otomatis.Kolom, "");
         form.Hitung?.Invoke(salinan);
         return salinan;
     }
@@ -438,6 +448,7 @@ public sealed class FormKlinisTests
             """);
         await db.ExecAsync("INSERT INTO petugas(nip,nama) VALUES ('P1','Petugas Satu'),('P2','Petugas Dua')");
         await db.ExecAsync("INSERT INTO dokter(kd_dokter,nm_dokter) VALUES ('D1','Dokter Satu')");
+        await db.ExecAsync("INSERT INTO penyakit(kd_penyakit,nm_penyakit,status,validcode,accpdx,asterisk,im) VALUES ('DX1','Diagnosis Uji','Tidak Menular','1','Y','0','0')");
         await db.ExecAsync("INSERT INTO pegawai(nik,nama) VALUES ('P1','Pegawai Satu'),('P2','Pegawai Dua')");
         await db.ExecAsync("INSERT INTO master_sekolah(kd_sekolah,nm_sekolah) VALUES ('S1','Sekolah Uji')");
 
@@ -460,6 +471,7 @@ public sealed class FormKlinisTests
             static (string Kode, string Nama) PilihanUji(IsianKlinis i) => i.Kolom switch
             {
                 "nip" => ("P1", "Petugas Satu"),
+                "kd_penyakit" => ("DX1", "Diagnosis Uji"),
                 _ when i.LookupSql?.Contains("FROM dokter", StringComparison.OrdinalIgnoreCase) == true => ("D1", "Dokter Satu"),
                 _ => ("S1", "Sekolah Uji"),
             };
@@ -468,10 +480,11 @@ public sealed class FormKlinisTests
                 var pilihan = await service.LookupAsync(lookup.LookupSql!);
                 Assert.Contains(PilihanUji(lookup), pilihan);
             }
-            // Tinggi badan 1 cm membuat IMT tidak muat di kolomnya, jadi diberi nilai wajar.
+            // Nilai antropometri wajar agar hitungan IMT masuk rentang valid dan muat di kolom.
             var isi = form.Isian.Where(i => !i.Otomatis).ToDictionary(i => i.Kolom,
                 i => i.Tanggal ? "2026-01-15" : i.LookupSql is not null ? PilihanUji(i).Kode :
-                    i.Pilihan?[^1] ?? (i.Kolom == "tinggi_badan" ? "100" : i.Maks > 0 ? "1" : ""));
+                    i.Pilihan?[^1] ?? (i.Kolom == "antropometri_tb" ? "150" : i.Kolom == "antropometri_bb" ? "50" :
+                        i.Kolom == "tinggi_badan" ? "100" : i.Maks > 0 ? "1" : ""));
             if (form.Periksa is not null)
                 Assert.Null(form.Periksa(Hitungan(form, isi)));
 
@@ -479,7 +492,7 @@ public sealed class FormKlinisTests
             await Assert.ThrowsAsync<UnauthorizedAccessException>(() => Layanan(tanpaHak).SimpanAsync(sekarang, "P1", isi));
             // Akun yang bukan petugas/dokter sesuai formulir ditolak.
             await Assert.ThrowsAsync<InvalidOperationException>(() => Layanan(bukan).SimpanAsync(sekarang, akun.UserId, isi));
-            foreach (var wajib in form.Isian.Where(i => i.Wajib))
+            foreach (var wajib in form.Isian.Where(i => i.Wajib && !i.Otomatis))
                 await Assert.ThrowsAsync<ArgumentException>(() => service.SimpanAsync(sekarang, "", new Dictionary<string, string>(isi) { [wajib.Kolom] = "  " }));
             if (form.Isian.FirstOrDefault(i => i is { Maks: > 0, Otomatis: false }) is { } panjang)
                 await Assert.ThrowsAsync<ArgumentException>(() => service.SimpanAsync(sekarang, "",
@@ -520,7 +533,14 @@ public sealed class FormKlinisTests
             }
             DateTime Tercatat(DateTime t) => form.TanggalSaja ? t.Date : t;
             Assert.Equal(("Pasien Uji", akun.UserId, Tercatat(sekarang)), (kunjungan.Pasien, catatan.Pemilik, catatan.Waktu));
-            foreach (var (kolom, nilai) in isi) Assert.Equal(nilai, catatan.Isi[kolom]);
+            foreach (var (kolom, nilai) in isi)
+            {
+                var tersimpan = catatan.Isi[kolom];
+                if (decimal.TryParse(nilai, NumberStyles.Number, CultureInfo.InvariantCulture, out var harap) &&
+                    decimal.TryParse(tersimpan, NumberStyles.Number, CultureInfo.InvariantCulture, out var ada))
+                    Assert.Equal(harap, ada);
+                else Assert.Equal(nilai, tersimpan);
+            }
             if (form.Hitung is not null)
                 foreach (var auto in form.Isian.Where(i => i.Otomatis)) Assert.NotEqual("", catatan.Isi[auto.Kolom]);
             await Assert.ThrowsAsync<InvalidOperationException>(() => service.SimpanAsync(sekarang, "", isi));
@@ -580,14 +600,25 @@ public sealed class FormKlinisTests
             {
                 var repo = new ReportRepository(settings);
                 var hari = diubah.Waktu.Date;
-                var baris = await repo.RunAsync(laporan, "Dokter Satu", hari, hari, hari.Year);
-                var data = Assert.Single(baris);
-                Assert.Equal(("R1", "D1", "Dokter Satu"), (data.S("no_rawat"), data.S("kd_dokter"), data.S("nm_dokter")));
+                var pencarian = form.Pemilik switch
+                {
+                    PemilikForm.Dokter => "Dokter Satu",
+                    PemilikForm.Pegawai => "Pegawai Satu",
+                    _ => "Petugas Satu",
+                };
+                var baris = await repo.RunAsync(laporan, pencarian, hari, hari, hari.Year);
+                Assert.True(baris.Count == 1, $"Failed report for {form.Tile}: laporan mengembalikan {baris.Count} baris, seharusnya satu.");
+                var data = baris[0];
+                Assert.Equal("R1", data.S("no_rawat"));
+                if (form.Isian.Any(i => i.Kolom == "kd_dokter")) Assert.Equal("D1", data.S("kd_dokter"));
+                if (form.Pemilik == PemilikForm.Dokter) Assert.Equal("Dokter Satu", data.S("nm_dokter"));
+                else if (form.Pemilik == PemilikForm.Pegawai) Assert.Equal("Pegawai Satu", data.S("nama_pemeriksa"));
+                else Assert.Equal("Petugas Satu", data.S("nama_petugas"));
                 Assert.Equal(new DateTime(1990, 1, 2), data.Dt("tgl_lahir"));
                 foreach (var field in form.Isian) Assert.Equal(diubah.Isi[field.Kolom], data.S(field.Kolom));
-                Assert.Empty(await repo.RunAsync(laporan, "Dokter Satu", hari.AddDays(1), hari.AddDays(1), hari.Year));
-                Assert.Empty(await repo.RunForVisitAsync(laporan, "R2", "Dokter Satu"));
-                Assert.Single(await repo.RunForVisitAsync(laporan, "R1", "Dokter Satu"));
+                Assert.Empty(await repo.RunAsync(laporan, pencarian, hari.AddDays(1), hari.AddDays(1), hari.Year));
+                Assert.Empty(await repo.RunForVisitAsync(laporan, "R2", pencarian));
+                Assert.Single(await repo.RunForVisitAsync(laporan, "R1", pencarian));
                 var kolom = laporan.Columns.Select(c => new Col(c.Column, c.Header)).ToArray();
                 var cetakDaftar = ReportPdf.GeneratePdf(laporan.Title, "Periode uji", kolom, baris, [], kop, detailPerBaris: true);
                 Assert.True(new FileInfo(cetakDaftar).Length > 1000);

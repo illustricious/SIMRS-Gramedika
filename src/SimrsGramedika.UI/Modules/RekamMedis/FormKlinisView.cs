@@ -293,7 +293,12 @@ public sealed class FormKlinisView : PageView
         var nilai = NilaiHitung();
         // Dua putaran: saran pilihan bisa mengubah skor, yang lalu mengubah saran kesimpulan.
         for (var putaran = 0; putaran < 2 && TerapkanUsul(nilai); putaran++) nilai = NilaiHitung();
-        foreach (var f in _form.Isian.Where(f => f.Otomatis)) ((TextBox)_editors[f.Kolom]).Text = nilai.GetValueOrDefault(f.Kolom, "");
+        foreach (var f in _form.Isian.Where(f => f.Otomatis))
+        {
+            var hasil = nilai.GetValueOrDefault(f.Kolom, "");
+            if (_editors[f.Kolom] is ComboBox pilihan) pilihan.SelectedItem = hasil.Length == 0 ? null : hasil;
+            else if (_editors[f.Kolom] is TextBox teks) teks.Text = hasil;
+        }
         _keterangan.Text = _form.Keterangan?.Invoke(nilai) ?? "";
     }
 
