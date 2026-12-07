@@ -6,7 +6,7 @@ Status 7 Desember 2026. Repo GitHub `illustricious/SIMRS-Gramedika`, branch `mas
 
 Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOVER-AGEN-LAIN.md).
 
-1. Buka [handover terbaru](15-HANDOVER-AGEN-LAIN.md) dan [log sesi 79](79-SESSION-2026-12-07.md), [sesi 78](78-SESSION-2026-12-07.md), [sesi 77](77-SESSION-2026-12-07.md) untuk progres. Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
+1. Buka [handover terbaru](15-HANDOVER-AGEN-LAIN.md) dan [log sesi 82](82-SESSION-2026-12-07.md), [sesi 81](81-SESSION-2026-12-07.md), [sesi 80](80-SESSION-2026-12-07.md) untuk progres. Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
 2. Cek `git status --short` dan `git log -5 --oneline`. Commit source, EXE lokal di `dist/`, dan release GitHub adalah tiga hal terpisah.
 3. Jalankan `powershell -ExecutionPolicy Bypass -File tools\uji-fixture.ps1` untuk memastikan keadaan awal ([runbook](01-RUNBOOK.md#skrip-tes-fixture)).
 4. Buka [peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md), [tracker HTML](../tracker/GRAFIK.html) dan [prioritas](../tracker/PRIORITAS.md). Angka 1.041 dari 1.224 adalah cakupan tile yang punya layar, bukan kesetaraan fungsi. Tile Menu L yang ditunda berjumlah 183; pemilik menyiapkan bridging sebagai aplikasi terpisah ([log 12](12-SESSION-2026-11-27.md#bridging-di-aplikasi-terpisah)).
@@ -31,6 +31,9 @@ Sesi 38–39 mencatat billing parsial dan persiapan installer lintas platform.
 
 ## Posisi terakhir
 
+- Pengkajian Tambahan Risiko Melarikan Diri dan Perilaku Kekerasan memakai FormKlinis dengan pemetaan faktor/skor Java; build UI lulus ([sesi 82](82-SESSION-2026-12-07.md)).
+- Pengkajian Tambahan Risiko Bunuh Diri memakai FormKlinis dengan pemetaan skor persis dari handler Java; build UI lulus ([sesi 81](81-SESSION-2026-12-07.md)).
+- Awal Fisioterapi memakai FormKlinis untuk semua kolom per kunjungan, termasuk validasi tambah/ubah sesuai Java; build UI lulus ([sesi 80](80-SESSION-2026-12-07.md)).
 - Check List Pemberian Fibrinolitik memakai FormKlinis dengan kesimpulan usulan dari 15 pilihan, laporan Menu M dan akses lewat pencari formulir. Build UI lulus; tes dan fixture belum dijalankan ([sesi 79](79-SESSION-2026-12-07.md)).
 - Pengkajian Korban Kekerasan memakai FormKlinis dengan seluruh isian, pemilik pegawai, laporan Menu M, dan akses dari Registrasi serta katalog Rawat Inap ([sesi 78](78-SESSION-2026-12-07.md)). Build UI lulus; tes, fixture, klik, PDF, dan penggunaan bersama Java belum diverifikasi.
 - Penilaian GRACE Score memakai mesin FormKlinis, menghitung kategori dan skor sesuai handler Java, serta memiliki laporan Menu M dan aksi isi/ubah per kunjungan ([sesi 76](76-SESSION-2026-12-07.md)). Build UI lulus; tes, fixture, klik, PDF dan penggunaan bersama Java belum diverifikasi.

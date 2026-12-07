@@ -3,7 +3,7 @@
 Pemetaan seluruh jendela dan tile Khanza terhadap Gramedika. Angka ada di [PETA_FUNGSI.md](PETA_FUNGSI.md) (dibuat otomatis),
 rincian di [peta-fungsi.tsv](peta-fungsi.tsv) per jendela Java dan [peta-tile.tsv](peta-tile.tsv) per tile.
 
-Peta diregenerasi 29 November 2026 pada workspace yang sudah memuat Copy Resep. Temuan terkini menggunakan peta hasil regenerasi, tracker aksi dan pemeriksaan jalur kode untuk contoh yang memengaruhi prioritas. Hasil cek sampel yang lebih lama tetap dicatat sebagai riwayat metode.
+Peta diregenerasi 7 Desember 2026 setelah pembaruan formulir klinis. Hasil otomatis terbaru: 1.182/2.202 pasangan tabel-aksi tulis dan semua aksi tulis untuk 389/743 jendela yang menulis data; 529/743 memiliki sedikitnya pemetaan sebagian. Ini batas atas statis, bukan bukti kesetaraan alur. Temuan cek sampel di bawah tetap dicatat sebagai riwayat metode.
 
 ## Cara kerja
 

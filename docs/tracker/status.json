@@ -648,8 +648,8 @@
     "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — formulir dibuka dari Data Rekam Medis → Formulir Rekam Medis, bukan submenu per ruang seperti Java. Klik di aplikasi belum diuji."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRehabMedik|MnPenilaianFisioterapi": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu menyediakan akses form melalui Data Rekam Medis → Formulir Rekam Medis untuk kunjungan pasien terpilih. Form belum memiliki submenu RM Rehab Medik khusus seperti Java."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRehabMedik|MnPenilaianTerapiWicara": {
     "status": "sebagian",
@@ -704,16 +704,16 @@
     "bukti": "PatientContextMenu menyediakan formulir geriatri melalui katalog FormKlinis; lihat AUDIT_REKAM_MEDIS.md."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnPenilaianLain|MnPenilaianTambahanBunuhDiri": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu menyediakan form risiko bunuh diri langsung dalam Pengkajian Lain-lain dan katalog Formulir Rekam Medis untuk kunjungan terpilih. Alur rinci belum diuji manual."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnPenilaianLain|MnPenilaianTambahanPerilakuKekerasan": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu menyediakan formulir risiko perilaku kekerasan langsung dalam Pengkajian Lain-lain serta katalog Formulir Rekam Medis untuk kunjungan terpilih. Alur rinci belum diuji manual."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnPenilaianLain|MnPenilaianTambahanMelarikanDiri": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu menyediakan formulir risiko melarikan diri langsung dalam Pengkajian Lain-lain serta katalog Formulir Rekam Medis untuk kunjungan terpilih. Alur rinci belum diuji manual."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnPenilaianLain|MnPenilaianPasienTerminal": {
     "status": "sebagian",
@@ -2069,7 +2069,7 @@
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnAwalFisioterapi": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnFisioterapi baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "Menu klinis Rawat Jalan memetakan BtnAwalFisioterapi ke btnFisioterapi yang sekarang memakai FormKlinis; pencari formulir membuka CRUD untuk kunjungan terpilih dengan izin penilaian_fisioterapi. Build UI lulus dengan 0 error; tes/fixture belum dijalankan."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnAwalTerapiWicara": {
     "status": "sebagian",
@@ -2401,15 +2401,15 @@
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnPenilaianTambahanBunuhDiri": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnPenilaianTambahanBunuhDiri baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "Pencari formulir Rawat Jalan membuka FormKlinis risiko bunuh diri dengan laporan Menu M dan izin penilaian_tambahan_bunuh_diri. Build UI lulus; tes/fixture belum dijalankan."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnPenilaianTambahanPerilakuKekerasan": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnPenilaianTambahanPerilakuKekerasan baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "Pencari formulir Rawat Jalan membuka FormKlinis risiko perilaku kekerasan dengan laporan Menu M dan izin penilaian_tambahan_perilaku_kekerasan. Build UI lulus; tes/fixture belum dijalankan."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnPenilaianTambahanMelarikanDiri": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnPenilaianTambahanMelarikanDiri baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "Pencari formulir Rawat Jalan membuka FormKlinis risiko melarikan diri dengan laporan Menu M dan izin penilaian_tambahan_beresiko_melarikan_diri. Build UI lulus; tes/fixture belum dijalankan."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnSkorBromagePascaAnestesi": {
     "status": "sebagian",
@@ -3072,8 +3072,8 @@
     "bukti": "simrskhanza/DlgRawatInap.java:6979 - Handler membuka RMPenilaianAwalKeperawatanKebidananRanap dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnAwalFisioterapi": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:7030 - Handler membuka RMPenilaianFisioterapi dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "Formulir Rekam Medis pada RawatInapView membuka katalog FormKlinis untuk kunjungan terpilih, termasuk Awal Fisioterapi dengan izin penilaian_fisioterapi. Tombol klinis khusus seperti Java belum ditambahkan; build UI lulus, tes/fixture belum dijalankan."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnAwalMedis": {
     "status": "kurang",
@@ -3312,16 +3312,16 @@
     "bukti": "Pencari formulir RawatInapView membuka formulir geriatri; lihat AUDIT_REKAM_MEDIS.md."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnPenilaianTambahanBunuhDiri": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:7715 - Handler membuka RMPenilaianTambahanBunuhDiri dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "Formulir Rekam Medis pada RawatInapView membuka katalog FormKlinis untuk kunjungan terpilih, termasuk risiko bunuh diri dengan izin penilaian_tambahan_bunuh_diri. Build UI lulus; tes/fixture belum dijalankan."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnPenilaianTambahanPerilakuKekerasan": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:7732 - Handler membuka RMPenilaianTambahanPerilakuKekerasan dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "Formulir Rekam Medis pada RawatInapView membuka katalog FormKlinis untuk kunjungan terpilih, termasuk risiko perilaku kekerasan dengan izin penilaian_tambahan_perilaku_kekerasan. Build UI lulus; tes/fixture belum dijalankan."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnPenilaianTambahanMelarikanDiri": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:7749 - Handler membuka RMPenilaianTambahanMelarikanDiri dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "Formulir Rekam Medis pada RawatInapView membuka katalog FormKlinis untuk kunjungan terpilih, termasuk risiko melarikan diri dengan izin penilaian_tambahan_beresiko_melarikan_diri. Build UI lulus; tes/fixture belum dijalankan."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnSkorBromagePascaAnestesi": {
     "status": "kurang",

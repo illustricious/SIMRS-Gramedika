@@ -1,5 +1,23 @@
 # Audit formulir rekam medis (29 November 2026)
 
+## Pengkajian Tambahan Risiko Melarikan Diri dan Perilaku Kekerasan — 7 Desember 2026
+
+Tile `btnPenilaianTambahanMelarikanDiri` dan `btnPenilaianTambahanPerilakuKekerasan` memakai FormKlinis pada tabel masing-masing, satu catatan per kunjungan. Keduanya memuat seluruh faktor statik/dinamis, skor tiap faktor, jumlah per kelompok, faktor pencegahan, skor total dan level. Pilihan mengikuti Java (`Tidak`, `Ya`, `Tidak Tahu`); setiap jawaban Ya bernilai 1 untuk faktor statik dan 2 untuk dinamis, lainnya 0. Level mengikuti ambang database/Java: Rendah (<7), Sedang (7–14), Tinggi (>14). Teks faktor pencegahan tidak mengubah skor.
+
+Izin dan pemilik petugas mengikuti Java. Kedua handler tidak menerapkan batas 48 jam, pemeriksaan waktu registrasi atau kunci tanggal mundur. Menu M menyediakan laporan dan aksi Isi/Ubah; Rawat Jalan memakai pencari formulir, Registrasi menyediakan pintasan Pengkajian Lain-lain, dan Rawat Inap/menu pasien menyediakan katalog. PDF generik menggantikan cetak HTML Java. Kedua tabel masuk fixture sintetis. Build UI lulus dengan 0 error dan 6 warning lama; tes/fixture, klik UI, simpan sintetis, PDF dan penggunaan bersama Java belum diverifikasi.
+
+## Pengkajian Tambahan Risiko Bunuh Diri — 7 Desember 2026
+
+Tile `btnPenilaianTambahanBunuhDiri` memakai FormKlinis untuk satu catatan per kunjungan di `penilaian_tambahan_bunuh_diri`. Semua 7 faktor statik dan 7 faktor dinamis memakai pilihan Java `Tidak`, `Ya`, `Tidak Tahu`; jawaban Ya menghasilkan skor 1 pada faktor statik dan 2 pada faktor dinamis, sedangkan pilihan lain bernilai 0. Jumlah per kelompok dan total dihitung otomatis. Level juga disalin dari Java: Rendah (<7), Sedang (7–14), Tinggi (>14). Faktor pencegahan tetap merupakan isian teks bebas; sistem tidak menambah pengaruh skor.
+
+Petugas pemilik dan izin `penilaian_tambahan_bunuh_diri` mengikuti Java. Java tidak menerapkan batas 48 jam, cek waktu registrasi atau kunci tanggal mundur. Menu M menyediakan laporan penuh dan aksi Isi/Ubah; Rawat Jalan memakai pencari formulir, Registrasi memiliki pintasan di Pengkajian Lain-lain, dan Rawat Inap/menu pasien memiliki katalog. PDF generik menggantikan cetak HTML Java. Tabel masuk fixture sintetis. Build UI lulus dengan 0 error dan 6 warning lama; tes/fixture, klik UI, simpan sintetis, cetak dan penggunaan bersama Java belum diverifikasi.
+
+## Awal Fisioterapi — 7 Desember 2026
+
+Tile `btnFisioterapi` memakai FormKlinis untuk satu catatan per kunjungan di `penilaian_fisioterapi`. Form mencakup seluruh 40 kolom klinis, pilihan dan batas panjang DDL. Petugas pegawai (`nip`) menjadi pemilik. `Keluhan Utama` dan `Riwayat Penyakit Sekarang` wajib saat membuat catatan; saat ubah, Tekanan Darah, HR, RR, Suhu, Nyeri Tekan, Nyeri Gerak dan Nyeri Diam juga wajib seperti handler Java. Definisi `WajibUbah` ditambahkan agar mesin dapat membedakan kewajiban tambah dan ubah.
+
+Menu M menyediakan laporan terfilter dan aksi Isi/Ubah; menu klinis Rawat Jalan memakai tile `btnFisioterapi`, sementara Rawat Inap dan menu pasien menyediakan katalog umum. Java tidak menerapkan batas 48 jam, cek waktu registrasi atau kunci tanggal mundur; FormKlinis mengikuti itu. PDF generik menggantikan cetak HTML Java. Tabel didaftarkan di fixture sintetis. Build UI lulus dengan 0 error dan 6 warning lama; tes/fixture, klik UI, penyimpanan sintetis, PDF dan penggunaan bersama Java belum diverifikasi.
+
 ## Check List Pemberian Fibrinolitik — 7 Desember 2026
 
 Tile `btnChecklistPemberianFibrinolitik` sekarang memakai FormKlinis untuk satu checklist per kunjungan di `checklist_pemberian_fibrinolitik`. Semua 15 pilihan Ya/Tidak, keterangan, kesimpulan, EKG pre/post Streptase, dan Troponin masuk form. Pemilik catatan adalah petugas (`nip`). Kesimpulan diusulkan otomatis mengikuti handler Java: aman hanya jika seluruh kontraindikasi dan risiko tinggi bernilai Tidak; kolom kesimpulan tetap dapat diedit, sama seperti layar Java.

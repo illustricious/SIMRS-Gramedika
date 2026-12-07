@@ -8,6 +8,12 @@ Menulis ulang SIMRS Khanza (Java Swing) menjadi aplikasi C#, .NET 10 dan Avaloni
 
 ## Posisi terbaru
 
+Pengkajian Tambahan Risiko Melarikan Diri dan Perilaku Kekerasan kini memakai FormKlinis. Skor statik/dinamis, total, dan level menyalin aturan Java; laporan Menu M dan pintasan Registrasi tersedia. Build UI lulus dengan 0 error dan 6 warning lama; tes/fixture belum dijalankan. Lihat [sesi 82](82-SESSION-2026-12-07.md) dan [audit](../tracker/AUDIT_REKAM_MEDIS.md#pengkajian-tambahan-risiko-melarikan-diri-dan-perilaku-kekerasan--7-desember-2026).
+
+Pengkajian Tambahan Risiko Bunuh Diri memakai FormKlinis; skor statik/dinamis, total dan level dihitung sesuai handler Java. Laporan Menu M, pencari formulir dan submenu Registrasi tersedia. Build UI lulus dengan 0 error dan 6 warning lama; tes dan fixture belum dijalankan. Lihat [sesi 81](81-SESSION-2026-12-07.md) dan [audit](../tracker/AUDIT_REKAM_MEDIS.md#pengkajian-tambahan-risiko-bunuh-diri--7-desember-2026).
+
+Awal Fisioterapi kini didefinisikan sebagai FormKlinis satu catatan per kunjungan dengan seluruh isian, izin dan pemilik pegawai. Validasi Java yang berbeda saat tambah dan ubah memakai opsi `WajibUbah` baru. Build UI lulus dengan 0 error dan 6 warning lama; tes dan fixture belum dijalankan. Lihat [sesi 80](80-SESSION-2026-12-07.md) dan [audit](../tracker/AUDIT_REKAM_MEDIS.md#awal-fisioterapi--7-desember-2026).
+
 Check List Pemberian Fibrinolitik kini memakai FormKlinis dengan pilihan kontraindikasi/risiko tinggi, kesimpulan usulan yang tetap dapat diedit, laporan Menu M dan rute pencari formulir. Aturan pemilik petugas, batas 48 jam, waktu registrasi, dan tanggal mundur mengikuti Java. Build UI lulus dengan 0 error dan 6 warning yang sudah ada; tes serta fixture belum dijalankan. Lihat [sesi 79](79-SESSION-2026-12-07.md) dan [audit](../tracker/AUDIT_REKAM_MEDIS.md#check-list-pemberian-fibrinolitik--7-desember-2026).
 
 Pengkajian Korban Kekerasan kini memakai FormKlinis, memuat riwayat dan temuan fisik, dengan pemeriksa pegawai sebagai pemilik catatan. Formulir tersedia dari submenu Pengkajian Lain-lain pada Registrasi dan katalog Formulir Rekam Medis Rawat Inap. Waktu ubah/hapus, pemeriksaan waktu registrasi, dan tanggal mundur mengikuti Java yang tidak membatasinya. Build UI lulus dengan 0 error dan 6 warning lama; tes dan fixture belum dijalankan. Lihat [sesi 78](78-SESSION-2026-12-07.md) dan [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md#pengkajian-korban-kekerasan--7-desember-2026).

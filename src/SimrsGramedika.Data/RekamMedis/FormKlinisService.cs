@@ -238,7 +238,8 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
         foreach (var isian in form.Isian.Where(i => !i.Otomatis))
         {
             var teks = nilai[isian.Kolom];
-            if (isian.Wajib && teks.Length == 0) throw new ArgumentException($"{isian.Label} wajib diisi.");
+            if ((isian.Wajib || lama is not null && isian.WajibUbah) && teks.Length == 0)
+                throw new ArgumentException($"{isian.Label} wajib diisi.");
             if (isian.Maks > 0 && teks.Length > isian.Maks)
                 throw new ArgumentException($"{isian.Label} maksimum {isian.Maks} karakter.");
             if (isian.Tanggal && teks.Length > 0 &&

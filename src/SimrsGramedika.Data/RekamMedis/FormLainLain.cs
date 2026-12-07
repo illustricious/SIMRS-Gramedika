@@ -54,6 +54,53 @@ internal static class FormLainLain
         new("cek_troponin", "Cek Troponin", 80),
     ];
 
+    private static FormKlinis BuatPenilaianRisikoTambahan(string tile, string judul, string tabel, string izin,
+        (string Kolom, string Skor, string Label)[] statik, (string Kolom, string Skor, string Label)[] dinamis)
+    {
+        var isian = new List<IsianKlinis>();
+        void TambahFaktor((string Kolom, string Skor, string Label)[] faktor, string bagian, int poinYa)
+        {
+            for (var i = 0; i < faktor.Length; i++)
+            {
+                var item = faktor[i];
+                isian.Add(new(item.Kolom, item.Label, Pilihan: ["Tidak", "Ya", "Tidak Tahu"],
+                    Bagian: i == 0 ? bagian : null));
+                isian.Add(new(item.Skor, $"Skor {item.Label}", poinYa.ToString().Length, Otomatis: true));
+            }
+        }
+
+        TambahFaktor(statik, "I. Faktor Statik", 1);
+        isian.Add(new("statik_skortotal", "Jumlah Skor Statik", 3, Otomatis: true));
+        TambahFaktor(dinamis, "II. Faktor Dinamis", 2);
+        isian.Add(new("dinamis_skortotal", "Jumlah Skor Dinamis", 3, Otomatis: true));
+        isian.Add(new("faktor_faktor_pencegahan", "Faktor-faktor Pencegahan", 500, Bagian: "III. Faktor Pencegahan"));
+        isian.Add(new("total_skor", "Total Skor Risiko", 3, Otomatis: true, Bagian: "IV. Hasil Penilaian"));
+        isian.Add(new("level_skor", "Level Risiko", 20, Otomatis: true));
+
+        return new(tile, judul, tabel, izin, PemilikForm.Petugas, [.. isian])
+        {
+            SatuPerKunjungan = true,
+            DaftarLengkap = true,
+            Batas48Jam = false,
+            IkutKunciTanggal = false,
+            CekWaktuRegistrasi = false,
+            Hitung = isi =>
+            {
+                foreach (var item in statik)
+                    isi[item.Skor] = isi[item.Kolom] == "Ya" ? "1" : "0";
+                foreach (var item in dinamis)
+                    isi[item.Skor] = isi[item.Kolom] == "Ya" ? "2" : "0";
+                var totalStatik = statik.Sum(item => int.Parse(isi[item.Skor]));
+                var totalDinamis = dinamis.Sum(item => int.Parse(isi[item.Skor]));
+                var total = totalStatik + totalDinamis;
+                isi["statik_skortotal"] = totalStatik.ToString();
+                isi["dinamis_skortotal"] = totalDinamis.ToString();
+                isi["total_skor"] = total.ToString();
+                isi["level_skor"] = total < 7 ? "Rendah(<7)" : total <= 14 ? "Sedang(7-14)" : "Tinggi(>14)";
+            },
+        };
+    }
+
     public static readonly FormKlinis PenilaianPasienKeracunan = new(
         "btnPenilaianPasienKeracunan", "Pengkajian Pasien Keracunan", "penilaian_pasien_keracunan",
         "penilaian_pasien_keracunan", PemilikForm.Dokter,
@@ -294,6 +341,133 @@ internal static class FormLainLain
                 ? "Lama mengalami kekerasan harus berupa bilangan bulat yang muat di kolom tinyint dan maksimal dua karakter."
                 : null,
     };
+
+    public static readonly FormKlinis PenilaianFisioterapi = new(
+        "btnFisioterapi", "Awal Fisioterapi", "penilaian_fisioterapi",
+        "penilaian_fisioterapi", PemilikForm.Pegawai,
+        [
+            new("informasi", "Informasi didapat dari", Pilihan: ["Autoanamnesis", "Alloanamnesis"], Bagian: "I. Riwayat Kesehatan"),
+            new("keluhan_utama", "Keluhan Utama", 150, Wajib: true),
+            new("rps", "Riwayat Penyakit Sekarang", 100, Wajib: true),
+            new("rpd", "Riwayat Penyakit Dahulu & Penyerta", 100),
+            new("td", "Tekanan Darah (mmHg)", 8, WajibUbah: true, Bagian: "II. Pemeriksaan Fisik"),
+            new("hr", "Denyut Jantung (x/menit)", 5, WajibUbah: true),
+            new("rr", "Frekuensi Napas (x/menit)", 5, WajibUbah: true),
+            new("suhu", "Suhu (°C)", 5, WajibUbah: true),
+            new("nyeri_tekan", "Nyeri Tekan", 5, WajibUbah: true),
+            new("nyeri_gerak", "Nyeri Gerak", 5, WajibUbah: true),
+            new("nyeri_diam", "Nyeri Diam", 5, WajibUbah: true),
+            new("palpasi", "Palpasi", 50),
+            new("luas_gerak_sendi", "Luas Gerak Sendi", 50),
+            new("kekuatan_otot", "Kekuatan Otot (MMT)", 50),
+            new("statis", "Inspeksi Statis", 50, Bagian: "Inspeksi"),
+            new("dinamis", "Inspeksi Dinamis", 50),
+            new("kognitif", "Kognitif", 50),
+            new("auskultasi", "Auskultasi", 50),
+            new("alat_bantu", "Alat Bantu", Pilihan: ["Tidak", "Ya"], Bagian: "III. Kemampuan Fungsional"),
+            new("ket_bantu", "Keterangan Alat Bantu", 50),
+            new("prothesa", "Prothesa", Pilihan: ["Tidak", "Ya"]),
+            new("ket_pro", "Keterangan Prothesa", 50),
+            new("deformitas", "Deformitas", Pilihan: ["Tidak", "Ya"]),
+            new("ket_deformitas", "Keterangan Deformitas", 50),
+            new("resikojatuh", "Risiko Jatuh", Pilihan: ["Tidak", "Ya"]),
+            new("ket_resikojatuh", "Keterangan Risiko Jatuh", 50),
+            new("adl", "Aktivitas Kehidupan Sehari-hari (ADL)", Pilihan: ["Mandiri", "Dibantu"]),
+            new("lainlain_fungsional", "Fungsional Lain", 70),
+            new("ket_fisik", "Keterangan Fisik", 2000),
+            new("pemeriksaan_musculoskeletal", "Pemeriksaan Musculoskeletal", 200, Bagian: "IV. Pemeriksaan Sistemik Khusus"),
+            new("pemeriksaan_neuromuscular", "Pemeriksaan Neuromuscular", 200),
+            new("pemeriksaan_cardiopulmonal", "Pemeriksaan Cardiopulmonal", 200),
+            new("pemeriksaan_integument", "Pemeriksaan Integument", 200),
+            new("pengukuran_musculoskeletal", "Pengukuran Musculoskeletal", 200, Bagian: "V. Pengukuran Khusus"),
+            new("pengukuran_neuromuscular", "Pengukuran Neuromuscular", 200),
+            new("pengukuran_cardiopulmonal", "Pengukuran Cardiopulmonal", 200),
+            new("pengukuran_integument", "Pengukuran Integument", 200),
+            new("penunjang", "Pemeriksaan Penunjang", 500, Bagian: "VI. Pemeriksaan Penunjang"),
+            new("diagnosis_fisio", "Diagnosis Fisioterapi", 100, Bagian: "VII. Diagnosis Fisioterapi"),
+            new("rencana_terapi", "Rencana Intervensi Fisioterapi", 200, Bagian: "VIII. Rencana Intervensi Fisioterapi"),
+        ])
+    {
+        SatuPerKunjungan = true,
+        DaftarLengkap = true,
+        Batas48Jam = false,
+        IkutKunciTanggal = false,
+        CekWaktuRegistrasi = false,
+        KolomPemilikKhusus = "nip",
+    };
+
+    public static readonly FormKlinis PenilaianTambahanBunuhDiri = BuatPenilaianRisikoTambahan(
+        "btnPenilaianTambahanBunuhDiri", "Pengkajian Tambahan Risiko Bunuh Diri", "penilaian_tambahan_bunuh_diri",
+        "penilaian_tambahan_bunuh_diri",
+        [
+            ("statik_hidup_sendiri", "statik_skorhidup_sendiri", "Tinggal Hidup Sendiri"),
+            ("statik_upaya_suicide", "statik_skorupaya_suicide", "Riwayat Upaya Suicide"),
+            ("statik_keluarga_suicide", "statik_skorkeluarga_suicide", "Riwayat Keluarga Suicide"),
+            ("statik_diagnosa_gangguan_jiwa", "statik_skordiagnosa_gangguan_jiwa", "Diagnosis Gangguan Jiwa"),
+            ("statik_disabilitas_berat", "statik_skordisabilitas_berat", "Penyakit / Disabilitas Berat"),
+            ("statik_berpisah", "statik_skorberpisah", "Berpisah / Duda / Cerai"),
+            ("statik_kehilangan_kerja", "statik_skorkehilangan_kerja", "Kehilangan Pekerjaan / Tidak Bekerja"),
+        ],
+        [
+            ("dinamis_ide_bunuh_diri", "dinamis_skoride_bunuh_diri", "Mengungkapkan Ide Bunuh Diri"),
+            ("dinamis_maksud_suicide", "dinamis_skormaksud_suicide", "Memiliki Rencana atau Maksud Suicide"),
+            ("dinamis_stress_berat", "dinamis_skorstress_berat", "Mengungkapkan Stres Berat"),
+            ("dinamis_keputusasaan", "dinamis_skorkeputusasaan", "Keputusasaan"),
+            ("dinamis_kejadian_signifikan", "dinamis_skorkejadian_signifikan", "Kejadian Signifikan Akhir-akhir Ini"),
+            ("dinamis_kehilangan_kontrol", "dinamis_skorkehilangan_kontrol", "Berkurang / Kehilangan Kontrol Diri"),
+            ("dinamis_penggunaan_napza", "dinamis_skorpenggunaan_napza", "Penggunaan NAPZA"),
+        ]);
+
+    public static readonly FormKlinis PenilaianTambahanMelarikanDiri = BuatPenilaianRisikoTambahan(
+        "btnPenilaianTambahanMelarikanDiri", "Pengkajian Tambahan Risiko Melarikan Diri", "penilaian_tambahan_beresiko_melarikan_diri",
+        "penilaian_tambahan_beresiko_melarikan_diri",
+        [
+            ("statik_riwayat_melarikan_diri", "statik_skorriwayat_melarikan_diri", "Riwayat Melarikan Diri"),
+            ("statik_riwayat_penolakan_pengobatan", "statik_skorriwayat_penolakan_pengobatan", "Riwayat Penolakan Pengobatan"),
+            ("statik_usia_dibawah_35", "statik_skorusia_dibawah_35", "Usia di Bawah 35 Tahun"),
+            ("statik_laki_laki", "statik_skorlaki_laki", "Laki-laki"),
+            ("statik_diagnosis_skizofrenia", "statik_skordiagnosis_skizofrenia", "Diagnosis Skizofrenia"),
+            ("statik_belum_menikah", "statik_skorbelum_menikah", "Belum Menikah"),
+            ("statik_riwayat_penggunaan_napza", "statik_skoriwayat_penggunaan_napza", "Riwayat Penggunaan NAPZA"),
+            ("statik_diagnosis_gangguan_kepribadian", "statik_skordiagnosis_gangguan_kepribadian", "Diagnosis Gangguan Kepribadian"),
+            ("statik_riwayat_kriminal", "statik_skorriwayat_kriminal", "Riwayat Kriminal"),
+        ],
+        [
+            ("dinamis_anti_treatment", "dinamis_skoranti_treatment", "Anti Treatment / Insight Jelek"),
+            ("dinamis_penggunaan_napza", "dinamis_skorpenggunaan_napza", "Penggunaan NAPZA"),
+            ("dinamis_kebosanan", "dinamis_skorkebosanan", "Kebosanan"),
+            ("dinamis_perintah_halusinasi", "dinamis_skorperintah_halusinasi", "Perintah Halusinasi Melarikan Diri"),
+            ("dinamis_hilangnya_kontrol_diri", "dinamis_skorhilangnya_kontrol_diri", "Berkurang / Kehilangan Kontrol Diri"),
+            ("dinamis_seksual_tidak_wajar", "dinamis_skorseksual_tidak_wajar", "Perilaku Seksual Tidak Wajar"),
+            ("dinamis_kemarahan_frustasi", "dinamis_skorkemarahan_frustasi", "Kemarahan / Frustasi"),
+            ("dinamis_ketakutan_perawatan", "dinamis_skorketakutan_perawatan", "Ketakutan Perawatan"),
+        ]);
+
+    public static readonly FormKlinis PenilaianTambahanPerilakuKekerasan = BuatPenilaianRisikoTambahan(
+        "btnPenilaianTambahanPerilakuKekerasan", "Pengkajian Tambahan Risiko Perilaku Kekerasan", "penilaian_tambahan_perilaku_kekerasan",
+        "penilaian_tambahan_perilaku_kekerasan",
+        [
+            ("statik_insiden_kekerasan_baru_ini", "statik_skorinsiden_kekerasan_baru_ini", "Insiden Kekerasan Baru-baru Ini"),
+            ("statik_riwayat_penggunaan_senjata", "statik_skorriwayat_penggunaan_senjata", "Riwayat Penggunaan Senjata"),
+            ("statik_laki_laki", "statik_skorlaki_laki", "Laki-laki"),
+            ("statik_usia_dibawah_35", "statik_skorusia_dibawah_35", "Usia di Bawah 35 Tahun"),
+            ("statik_riwayat_kriminal", "statik_skorriwayat_kriminal", "Riwayat Kriminal"),
+            ("statik_ide_kekerasan", "statik_skoride_kekerasan", "Ide Kekerasan"),
+            ("statik_kekerasan_anak_anak", "statik_skorkekerasan_anak_anak", "Riwayat Kekerasan Masa Kanak-kanak"),
+            ("statik_peran_dalam_hidup", "statik_skorperan_dalam_hidup", "Kurangnya Peran dalam Hidup"),
+            ("statik_penggunaan_napza", "statik_skorpenggunaan_napza", "Riwayat Penggunaan NAPZA"),
+        ],
+        [
+            ("dinamis_ide_melukai_orang_lain", "dinamis_skoride_melukai_orang_lain", "Mengekspresikan Ide Melukai Orang Lain"),
+            ("dinamis_akses_kekerasan", "dinamis_skorakses_kekerasan", "Akses Melakukan Tindakan Kekerasan"),
+            ("dinamis_ide_paranoid", "dinamis_skoride_paranoid", "Ide Paranoid atau Lainnya"),
+            ("dinamis_perintah_halusinasi", "dinamis_skorperintah_halusinasi", "Perintah Halusinasi untuk Kekerasan"),
+            ("dinamis_frustasi_agitasi", "dinamis_skorfrustasi_agitasi", "Frustasi / Agitasi"),
+            ("dinamis_kesenangan_kekerasan", "dinamis_skorkesenangan_kekerasan", "Kesenangan Ide / Tindakan Kekerasan"),
+            ("dinamis_seksual_tidak_wajar", "dinamis_skorseksual_tidak_wajar", "Perilaku Seksual Tidak Wajar"),
+            ("dinamis_hilangnya_kontrol_diri", "dinamis_skorhilangnya_kontrol_diri", "Berkurang / Hilangnya Kontrol Diri"),
+            ("dinamis_pengguaan_napza", "dinamis_skorpengguaan_napza", "Penggunaan NAPZA"),
+        ]);
 
     public static readonly FormKlinis ChecklistPemberianFibrinolitik = new(
         "btnChecklistPemberianFibrinolitik", "Check List Pemberian Fibrinolitik", "checklist_pemberian_fibrinolitik",
@@ -964,7 +1138,9 @@ internal static class FormLainLain
             PenilaianPsikologi, PenilaianPsikologiKlinis, PenilaianPreInduksi, PenilaianPreOperasi, ChecklistPreOperasi,
             CatatanMpp, EvaluasiAwalMpp, PengkajianPaskaOperasi, EdukasiPasienKeluargaRalan, PenilaianUlangNyeri, CatatanAdimeGizi,
             PasienImunitasRendah, PasienPenyakitMenular, PenilaianTambahanGeriatri, PenilaianPasienKeracunan,
-            PenilaianDerajatDehidrasi, PenilaianGrace, PenilaianBishop, PenilaianKorbanKekerasan, ChecklistPemberianFibrinolitik,
+            PenilaianDerajatDehidrasi, PenilaianGrace, PenilaianBishop, PenilaianKorbanKekerasan, PenilaianFisioterapi,
+            PenilaianTambahanBunuhDiri, PenilaianTambahanMelarikanDiri, PenilaianTambahanPerilakuKekerasan,
+            ChecklistPemberianFibrinolitik,
             LaporanTindakan, LayananKfr, AdmisiSkoringTolac, HasilPersalinanTolac];
 
     private static int Angka(IDictionary<string, string> isi, string kolom) =>

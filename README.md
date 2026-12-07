@@ -89,23 +89,23 @@ each category where they appear.
 ### 2. Feature parity: the long road
 
 The [feature tracker](docs/tracker/README.md) inventories the Java source and records evidence for every item that has been assessed.
-Status on 5 December 2026:
+Status on 7 December 2026:
 
 | Item type | Total | Complete | Partial | Missing | Deferred | Not yet audited |
 |---|---:|---:|---:|---:|---:|---:|
-| Actions (buttons and controls) | 10,673 | 13 | 734 | 190 | 1 | 9,735 |
-| Popup menu entries | 2,652 | 0 | 208 | 213 | 0 | 2,231 |
-| Windows | 1,294 | 0 | 46 | 0 | 0 | 1,248 |
+| Actions (buttons and controls) | 10,673 | 13 | 743 | 182 | 1 | 9,734 |
+| Popup menu entries | 2,652 | 0 | 214 | 207 | 0 | 2,231 |
+| Windows | 1,294 | 0 | 47 | 0 | 0 | 1,247 |
 
-That is **1,405 of 14,619 non-tile items assessed (about 9.6%)**, and 13 marked complete. "Complete" requires evidence for the whole
+That is **1,407 of 14,619 non-tile items assessed (about 9.6%)**, and 13 marked complete. "Complete" requires evidence for the whole
 flow, so working features often stay "partial". Current numbers are in the [generated summary](docs/tracker/RINGKASAN.md); the
 [chart view](docs/tracker/GRAFIK.html) can be opened locally in a browser.
 
 ### 3. Static mapping of database writes
 
 The [function map](docs/tracker/PETA_FUNGSI.md) matches Java windows and write operations to code in this project.
-It identifies **1,155 of 2,202 table-and-write-operation pairs (52%)**, and all mapped writes for **380 of 743**
-Java windows that write data. This is an upper bound, not proven functional equivalence: matching a table and operation
+It identifies **1,182 of 2,202 table-and-write-operation pairs (54%)**, and all mapped writes for **389 of 743**
+Java windows that write data (529 have at least a partial mapping). The map was regenerated on 7 December 2026. This is an upper bound, not proven functional equivalence: matching a table and operation
 does not establish the same validation, workflow, accounting, permissions, or print output. Bridging, journals and stock
 history are excluded from this measure.
 
@@ -123,7 +123,7 @@ have limits that are described in the audit documents.
 | Emergency | Registration and triage entry |
 | Outpatient ([audit](docs/tracker/AUDIT_RAWAT_JALAN.md)) | a tabbed visit page like the Java one; SOAPIE notes; doctor notes; doctor and staff procedures with journals; ICD-10/ICD-9 entry; send, edit and cancel prescriptions including compounded ones, lab and radiology requests; write and print the medical resume |
 | Inpatient ([audit](docs/tracker/AUDIT_RAWAT_INAP.md)) | Admission; SOAPIE; procedures with journals, including correction and deletion; obstetric and gynaecology exams; removal of wrongly entered room stays; mother and baby rooming-in with a combined bill; surgery charges with theatre drugs and operative reports; discharge summary and room release; discharge prescriptions from request to validation, handover, and full or partial return |
-| Medical records ([audit](docs/tracker/AUDIT_REKAM_MEDIS.md)) | Fill, edit, delete and print clinical forms, including specialty assessments, screenings, observation sheets, ADIME nutrition notes and geriatric, poisoning, infectious disease and low-immunity assessments. The audit records individual limits; manual and hospital-database validation remain open |
+| Medical records ([audit](docs/tracker/AUDIT_REKAM_MEDIS.md)) | Fill, edit, delete and print clinical forms, including specialty assessments, screenings, observation sheets, ADIME nutrition notes, geriatric, poisoning, infectious disease and low-immunity assessments, initial physiotherapy, fibrinolytic checklist, and suicide, elopement and violence risk assessments. The audit records each form's limits; manual and hospital-database validation remain open |
 | Pharmacy | Validate outpatient and inpatient prescriptions including compounded ones, add or substitute drugs, cancel a validation, record outpatient handover; direct sales to registered patients, including batch and non-batch stock at one location; purchase drugs and supplies, return to supplier, and accept limited customer returns for paid over-the-counter sales. Stock transfer, stocktake, outgoing stock and requests are also available. Sales and returns have limits for VAT, compounded items, discounts and extra charges |
 | Laboratory and radiology | Record results; post journals on save and reverse them on delete |
 | Cashier ([audit](docs/tracker/AUDIT_PELAYANAN_INTI.md)) | Combined outpatient and inpatient billing and receipt reprint, for one payment account without admin fee; save a bill as a patient receivable with a down payment, record and cancel installments, discounts and write-offs; inpatient deposits, additional and reduced charges, direct medicine charges, and medicine returns/cancellation before billing in both visit types. Outpatient return is an extension because Khanza has no matching cashier action; reconcile its accounts before use. Returns after billing and rooming-in baby returns still need Khanza |
@@ -143,7 +143,7 @@ Referral letters, sick-leave letters and the outpatient resume carry a QR code i
 1. Run the transactions on a safe copy of a real hospital database and compare journals and stock with Khanza Java.
 2. Test concurrent use alongside Java clients.
 3. Close remaining core workflow gaps: outpatient deposits, partial billing, returns after billing and rooming-in baby returns.
-4. Add the next medical record form groups (other assessments, nutrition, pain reassessment, TOLAC and education); continue the per-action audit, then printing and report parity.
+4. Continue the remaining medical record forms and close print/report parity; the latest forms add physiotherapy and three supplemental risk assessments. Verify clinical forms with synthetic fixtures and manual UI review.
 5. Bridging (menu L), once specifications and test credentials are available.
 
 The working list is in [PRIORITAS.md](docs/tracker/PRIORITAS.md) (Indonesian).
@@ -213,10 +213,12 @@ On first start the app asks for the database connection (host, port, user, passw
 
 ### Tests
 
-Latest local run (5 December 2026):
+Latest full local suite (5 December 2026):
 
 - Synthetic MariaDB: **5 backup tests passed (1 skipped), 113 fixture tests, 1 outpatient support-flow test, and 49 full-schema tests passed**.
 - Without a database: **264 passed, 0 failed, 67 skipped**.
+
+On 7 December, regenerating the static function map ran the filtered `PetaFungsiDumpTests`: **1 passed**. The full fixture suite was not rerun.
 
 On Windows, `tools\uji-fixture.ps1` starts a temporary MariaDB and runs those suites and then the whole test project.
 Fixture tests are enabled with `SIMRS_<NAME>_FIXTURE_PORT` and expect empty local databases named `simrs_<name>_fixture`; see the

@@ -111,7 +111,7 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | RM Unit Perawatan Khusus → Check List Kriteria Masuk NICU | sebagian | 19820 |
 | RM Unit Perawatan Khusus → Check List Kriteria Masuk PICU | sebagian | 19821 |
 | RM Unit Perawatan Khusus → Check List Kriteria Masuk Isolasi | sebagian | 19822 |
-| RM Rehab Medik → Pengkajian Awal Fisioterapi | kurang | 19762 |
+| RM Rehab Medik → Pengkajian Awal Fisioterapi | sebagian | 19762 |
 | RM Rehab Medik → Pengkajian Terapi Wicara | sebagian | 19763 |
 | RM Rehab Medik → Penatalaksanaan Terapi Okupasi | sebagian | 19764 |
 | RM Rehab Medik → Layanan Kedokteran Fisik & Rehabilitasi | sebagian | 19765 |
@@ -124,9 +124,9 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | Risiko Jatuh & Fungsional → MnPenilaianRisikoJatuhPsikiatri | kurang | 19613 |
 | Risiko Jatuh & Fungsional → Pengkajian Lanjutan Skrining Fungsional | kurang | 19614 |
 | Pengkajian Lain-lain → Pengkajian Tambahan Pasien Geriatri | sebagian | 19683 |
-| Pengkajian Lain-lain → Pengkajian Tambahan Bunuh Diri | kurang | 19684 |
-| Pengkajian Lain-lain → Pengkajian Tambahan Perilaku Kekerasan | kurang | 19685 |
-| Pengkajian Lain-lain → Pengkajian Tambahan Melarikan Diri | kurang | 19686 |
+| Pengkajian Lain-lain → Pengkajian Tambahan Bunuh Diri | sebagian | 19684 |
+| Pengkajian Lain-lain → Pengkajian Tambahan Perilaku Kekerasan | sebagian | 19685 |
+| Pengkajian Lain-lain → Pengkajian Tambahan Melarikan Diri | sebagian | 19686 |
 | Pengkajian Lain-lain → Pengkajian Pasien Terminal | sebagian | 19687 |
 | Pengkajian Lain-lain → Pengkajian Korban Kekerasan | sebagian | 19688 |
 | Pengkajian Lain-lain → Pengkajian Pasien Penyakit Menular | sebagian | 19689 |

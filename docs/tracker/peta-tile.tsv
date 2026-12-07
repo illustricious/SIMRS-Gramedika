@@ -826,14 +826,14 @@ M	btnHasilEndoskopiFaringLaring	Hasil Endoskopi Faring/Laring	RMHasilEndoskopiFa
 M	btnHasilEndoskopiHidung	Hasil Endoskopi Hidung	RMHasilEndoskopiHidung	ya	baca saja	hanya baca
 M	btnHasilEndoskopiTelinga	Hasil Endoskopi Telinga	RMHasilEndoskopiTelinga	ya	baca saja	hanya baca
 M	btnPenilaianTambahanGeriatri	Pengkajian Tambahan Pasien Geriatri	RMPenilaianTambahanGeriatri	ya	formulir	tulis ada
-M	btnPenilaianTambahanBunuhDiri	Pengkajian Tambahan Bunuh Diri	RMPenilaianTambahanBunuhDiri	ya	baca saja	hanya baca
-M	btnPenilaianTambahanPerilakuKekerasan	Pengkajian Tambahan Perilaku Kekerasan	RMPenilaianTambahanPerilakuKekerasan	ya	baca saja	hanya baca
-M	btnPenilaianTambahanMelarikanDiri	Pengkajian Tambahan Melarikan Diri	RMPenilaianTambahanMelarikanDiri	ya	baca saja	hanya baca
+M	btnPenilaianTambahanBunuhDiri	Pengkajian Tambahan Bunuh Diri	RMPenilaianTambahanBunuhDiri	ya	formulir	tulis ada
+M	btnPenilaianTambahanPerilakuKekerasan	Pengkajian Tambahan Perilaku Kekerasan	RMPenilaianTambahanPerilakuKekerasan	ya	formulir	tulis ada
+M	btnPenilaianTambahanMelarikanDiri	Pengkajian Tambahan Melarikan Diri	RMPenilaianTambahanMelarikanDiri	ya	formulir	tulis ada
 M	btnPenilaianPasienTerminal	Pengkajian Pasien Terminal	RMPenilaianPasienTerminal	ya	formulir	tulis ada
-M	btnPenilaianKorbanKekerasan	Pengkajian Korban Kekerasan	RMPenilaianKorbanKekerasan	ya	baca saja	hanya baca
+M	btnPenilaianKorbanKekerasan	Pengkajian Korban Kekerasan	RMPenilaianKorbanKekerasan	ya	formulir	tulis ada
 M	btnPenilaianPasienPenyakitMenular	Pengkajian Pasien Penyakit Menular	RMPenilaianPasienPenyakitMenular	ya	formulir	tulis ada
 M	btnPenilaianPasienImunitasRendah	Pengkajian Pasien Imunitas Rendah	RMPenilaianPasienImunitasRendah	ya	formulir	tulis ada
-M	btnPenilaianDerajatDehidrasi	Pengkajian Derajat Dehidrasi	RMPenilaianDerajatDehidrasi	ya	baca saja	hanya baca
+M	btnPenilaianDerajatDehidrasi	Pengkajian Derajat Dehidrasi	RMPenilaianDerajatDehidrasi	ya	formulir	tulis ada
 M	btnPenilaianPasienKeracunan	Pengkajian Pasien Keracunan	RMPenilaianPasienKeracunan	ya	formulir	tulis ada
 M	btnPenilaianLevelKecemasanRanapAnak	Pengkajian Level Kecemasan Ranap Anak	RMPenilaianLevelKecemasanRanapAnak	ya	baca saja	hanya baca
 M	btnCatatanObservasiIGD	Catatan Observasi IGD	RMDataCatatanObservasiIGD	ya	formulir	tulis ada
@@ -855,14 +855,14 @@ M	btnCatatanKeperawatanRanap	Catatan Keperawatan Ranap	RMDataCatatanKeperawatanR
 M	btnCatatanPersalinan	Catatan Persalinan	RMCatatanPersalinan	ya	baca saja	hanya baca
 M	btnMonitoringReaksiTranfusi	Monitoring Reaksi Tranfusi	RMDataMonitoringReaksiTranfusi	ya	formulir	tulis ada
 M	btnLaporanReaksiTranfusi	Laporan Reaksi Tranfusi	RMReaksiTransfusi	ya	baca saja	hanya baca
-M	btnPenilaianGRACEScore	Penilaian GRACE Score	RMPenilaianGRACE	ya	baca saja	hanya baca
-M	btnPenilaianBISHOPScore	Penilaian BISHOP Score	RMPenilaianBishop	ya	baca saja	hanya baca
+M	btnPenilaianGRACEScore	Penilaian GRACE Score	RMPenilaianGRACE	ya	formulir	tulis ada
+M	btnPenilaianBISHOPScore	Penilaian BISHOP Score	RMPenilaianBishop	ya	formulir	tulis ada
 M	btnPemantauanPEWSAnak	Pemantauan PEWS Pasien Anak	RMPemantauanPEWS	ya	formulir	tulis ada
 M	btnPemantauanPEWSDewasa	Pemantauan EWS Pasien Dewasa	RMPemantauanEWSD	ya	formulir	tulis ada
 M	btnPemantauanMEOWS	Pemantauan MEOWS Pasien Obstetri	RMPemantauanMEOWS	ya	formulir	tulis ada
 M	btnPemantauanEWSNeonatus	Pemantauan EWS Pasien Neonatus	RMPemantauanEWSNeonatus	ya	formulir	tulis ada
 M	btnHemodialisa	Hemodialisa	RMHemodialisa	ya	baca saja	hanya baca
-M	btnFisioterapi	Awal Fisioterapi	RMPenilaianFisioterapi	ya	baca saja	hanya baca
+M	btnFisioterapi	Awal Fisioterapi	RMPenilaianFisioterapi	ya	formulir	tulis ada
 M	btnPenilaianTerapiWicara	Pengkajian Terapi Wicara	RMPenilaianTerapiWicara	ya	formulir	tulis ada
 M	btnPenatalaksanaanTerapiOkupasi	Penatalaksanaan Terapi Okupasi	RMPenatalaksanaanTerapiOkupasi	ya	formulir	tulis ada
 M	btnPenilaianPsikologi	Pengkajian Psikologi	RMPenilaianPsikologi	ya	formulir	tulis ada
@@ -917,7 +917,7 @@ M	btnTransferPasienAntarRuang	Transfer Pasien Antar Ruang	RMTransferPasienAntarR
 M	btnPengkajianRestrain	Pengkajian Restrain	RMPengkajianRestrain	ya	baca saja	hanya baca
 M	btnCatatanCekGDS	Catatan Cek GDS	RMDataCatatanCekGDS	ya	formulir	tulis ada
 M	btnRekonsiliasiObat	Rekonsiliasi Obat	RMCariRekonsiliasiObat	ya	baca saja	hanya baca
-M	btnChecklistPemberianFibrinolitik	Check List Pemberian Fibrinolitik	RMChecklistPemberianFibrinolitik	ya	baca saja	hanya baca
+M	btnChecklistPemberianFibrinolitik	Check List Pemberian Fibrinolitik	RMChecklistPemberianFibrinolitik	ya	formulir	tulis ada
 M	btnSkriningManagerPelayananPasien	Skrining Manajer Pelayanan Pasien	RMSkriningMPP	ya	formulir	tulis ada
 M	btnSkriningMPPFormA	Evaluasi Awal Manajer Pelayanan Pasien	RMSkriningMPPFormA	ya	formulir	tulis ada
 M	btnSkriningMPPFormB	Catatan Implementasi Manajer Pelayanan Pasien	RMSkriningMPPFormB	ya	formulir	tulis ada

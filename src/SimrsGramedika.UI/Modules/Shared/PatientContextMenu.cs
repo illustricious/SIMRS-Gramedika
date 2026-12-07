@@ -138,6 +138,9 @@ public static class PatientContextMenu
                 Screen("Pengkajian Pasien Terminal", "btnPenilaianPasienTerminal"),
                 Screen("Pengkajian Derajat Dehidrasi", "btnPenilaianDerajatDehidrasi"),
                 Screen("Pengkajian Korban Kekerasan", "btnPenilaianKorbanKekerasan"),
+                Screen("Pengkajian Tambahan Risiko Bunuh Diri", "btnPenilaianTambahanBunuhDiri"),
+                Screen("Pengkajian Tambahan Risiko Melarikan Diri", "btnPenilaianTambahanMelarikanDiri"),
+                Screen("Pengkajian Tambahan Risiko Perilaku Kekerasan", "btnPenilaianTambahanPerilakuKekerasan"),
                 Screen("Pengkajian Psikologi", "btnPenilaianPsikologi"),
                 Screen("Pengkajian Psikologi Klinis", "btnPenilaianPsikologiKlinis"));
 
