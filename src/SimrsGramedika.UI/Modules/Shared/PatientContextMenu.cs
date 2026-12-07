@@ -152,7 +152,10 @@ public static class PatientContextMenu
             MenuItem OperasiMenu() => Group("RM Operasi",
                 Screen("Pengkajian Pre Induksi", "btnPenilaianPreInduksi"),
                 Screen("Pengkajian Pre Operasi", "btnPenilaianPreOperasi"),
-                Screen("Check List Pre Operasi", "btnChecklistPreOperasi"));
+                Screen("Check List Pre Operasi", "btnChecklistPreOperasi"),
+                Screen("Skor Aldrette Pasca Anestesi", "btnSkorAldrettePascaAnestesi"),
+                Screen("Skor Steward Pasca Anestesi", "btnSkorStewardPascaAnestesi"),
+                Screen("Skor Bromage Pasca Anestesi", "btnSkorBromagePascaAnestesi"));
 
             var history = ActionItem("Riwayat Perawatan", PatientMenuAction.RiwayatPerawatan, Can("resume_pasien"));
             var identity = ActionItem("Identitas Pasien", PatientMenuAction.DataRekamMedis, Can("pasien"));

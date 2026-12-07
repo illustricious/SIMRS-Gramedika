@@ -3,7 +3,7 @@
 Pemetaan seluruh jendela dan tile Khanza terhadap Gramedika. Angka ada di [PETA_FUNGSI.md](PETA_FUNGSI.md) (dibuat otomatis),
 rincian di [peta-fungsi.tsv](peta-fungsi.tsv) per jendela Java dan [peta-tile.tsv](peta-tile.tsv) per tile.
 
-Peta terakhir diregenerasi 7 Desember 2026 sebelum Asuhan Gizi sesi 83. Hasil saat itu: 1.182/2.202 pasangan tabel-aksi tulis dan semua aksi tulis untuk 389/743 jendela yang menulis data; 529/743 memiliki sedikitnya pemetaan sebagian. Peta belum menyertakan formulir Asuhan Gizi yang baru. Ini batas atas statis, bukan bukti kesetaraan alur. Temuan cek sampel di bawah tetap dicatat sebagai riwayat metode.
+Peta terakhir diregenerasi 7 Desember 2026 sebelum Asuhan Gizi sesi 83, Hemodialisa sesi 85, dan Check List Kesiapan Anestesi sesi 86. Hasil saat itu: 1.182/2.202 pasangan tabel-aksi tulis dan semua aksi tulis untuk 389/743 jendela yang menulis data; 529/743 memiliki sedikitnya pemetaan sebagian. Peta belum menyertakan ketiga formulir baru ini. Ini batas atas statis, bukan bukti kesetaraan alur. Temuan cek sampel di bawah tetap dicatat sebagai riwayat metode.
 
 ## Cara kerja
 

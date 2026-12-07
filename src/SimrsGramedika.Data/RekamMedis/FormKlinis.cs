@@ -90,6 +90,7 @@ public static class FormKlinisKatalog
     public const string Skrining = "Skrining";
     public const string Risiko = "Risiko Jatuh, Dekubitus & Fungsional";
     public const string PenilaianAwalMedis = "Penilaian Awal Medis Spesialis";
+    public const string Operasi = "Operasi & Anestesi";
 
     private static readonly string[] Organ = ["Normal", "Abnormal", "Tidak Diperiksa"];
 

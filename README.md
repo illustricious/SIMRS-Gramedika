@@ -93,11 +93,11 @@ Status on 7 December 2026:
 
 | Item type | Total | Complete | Partial | Missing | Deferred | Not yet audited |
 |---|---:|---:|---:|---:|---:|---:|
-| Actions (buttons and controls) | 10,673 | 13 | 748 | 181 | 1 | 9,730 |
-| Popup menu entries | 2,652 | 0 | 218 | 206 | 0 | 2,228 |
-| Windows | 1,294 | 0 | 48 | 0 | 0 | 1,246 |
+| Actions (buttons and controls) | 10,673 | 13 | 753 | 180 | 1 | 9,726 |
+| Popup menu entries | 2,652 | 0 | 221 | 203 | 0 | 2,228 |
+| Windows | 1,294 | 0 | 49 | 0 | 0 | 1,245 |
 
-That is **1,415 of 14,619 non-tile items assessed (about 9.7%)**, and 13 marked complete. "Complete" requires evidence for the whole
+That is **1,420 of 14,619 non-tile items assessed (about 9.7%)**, and 13 marked complete. "Complete" requires evidence for the whole
 flow, so working features often stay "partial". Current numbers are in the [generated summary](docs/tracker/RINGKASAN.md); the
 [chart view](docs/tracker/GRAFIK.html) can be opened locally in a browser.
 
@@ -107,7 +107,7 @@ The [function map](docs/tracker/PETA_FUNGSI.md) matches Java windows and write o
 It identifies **1,182 of 2,202 table-and-write-operation pairs (54%)**, and all mapped writes for **389 of 743**
 Java windows that write data (529 have at least a partial mapping). The map was regenerated on 7 December 2026. This is an upper bound, not proven functional equivalence: matching a table and operation
 does not establish the same validation, workflow, accounting, permissions, or print output. The map predates the Asuhan Gizi
-form added in session 83. Bridging, journals and stock history are excluded from this measure.
+form added in session 83, Hemodialisa in session 85, anesthesia readiness checklist in session 86, Aldrette and Steward scores in sessions 87–88, and Bromage score in session 89. Bridging, journals and stock history are excluded from this measure.
 
 Menu L is deferred in this application; a separate bridging project exists, but its capabilities have not been mapped
 one by one against all 183 Menu L tiles.
@@ -123,7 +123,7 @@ have limits that are described in the audit documents.
 | Emergency | Registration and triage entry |
 | Outpatient ([audit](docs/tracker/AUDIT_RAWAT_JALAN.md)) | a tabbed visit page like the Java one; SOAPIE notes; doctor notes; doctor and staff procedures with journals; ICD-10/ICD-9 entry; send, edit and cancel prescriptions including compounded ones, lab and radiology requests; write and print the medical resume |
 | Inpatient ([audit](docs/tracker/AUDIT_RAWAT_INAP.md)) | Admission; SOAPIE; procedures with journals, including correction and deletion; obstetric and gynaecology exams; removal of wrongly entered room stays; mother and baby rooming-in with a combined bill; surgery charges with theatre drugs and operative reports; discharge summary and room release; discharge prescriptions from request to validation, handover, and full or partial return |
-| Medical records ([audit](docs/tracker/AUDIT_REKAM_MEDIS.md)) | Fill, edit, delete and print clinical forms, including specialty assessments, screenings, observation sheets, nutrition care, ADIME nutrition notes, geriatric, poisoning, infectious disease and low-immunity assessments, initial physiotherapy, fibrinolytic checklist, and suicide, elopement and violence risk assessments. Nutrition care follows Java for daily entries and BMI calculation. The audit records each form's limits; manual and hospital-database validation remain open |
+| Medical records ([audit](docs/tracker/AUDIT_REKAM_MEDIS.md)) | Fill, edit, delete and print clinical forms, including Bromage, Steward and Aldrette recovery scores, specialty assessments, screenings, observation sheets, anesthesia readiness checklists, hemodialysis records, nutrition care, ADIME nutrition notes, geriatric, poisoning, infectious disease and low-immunity assessments, initial physiotherapy, fibrinolytic checklist, and suicide, elopement and violence risk assessments. Nutrition care follows Java for daily entries and BMI calculation. Hemodialysis entries follow Java for timestamped sessions and doctor ownership. The audit records each form's limits; manual and hospital-database validation remain open |
 | Pharmacy | Validate outpatient and inpatient prescriptions including compounded ones, add or substitute drugs, cancel a validation, record outpatient handover; direct sales to registered patients, including batch and non-batch stock at one location; purchase drugs and supplies, return to supplier, and accept limited customer returns for paid over-the-counter sales. Stock transfer, stocktake, outgoing stock and requests are also available. Sales and returns have limits for VAT, compounded items, discounts and extra charges |
 | Laboratory and radiology | Record results; post journals on save and reverse them on delete |
 | Cashier ([audit](docs/tracker/AUDIT_PELAYANAN_INTI.md)) | Combined outpatient and inpatient billing and receipt reprint, for one payment account without admin fee; save a bill as a patient receivable with a down payment, record and cancel installments, discounts and write-offs; inpatient deposits, additional and reduced charges, direct medicine charges, and medicine returns/cancellation before billing in both visit types. Outpatient return is an extension because Khanza has no matching cashier action; reconcile its accounts before use. Returns after billing and rooming-in baby returns still need Khanza |
@@ -143,7 +143,7 @@ Referral letters, sick-leave letters and the outpatient resume carry a QR code i
 1. Run the transactions on a safe copy of a real hospital database and compare journals and stock with Khanza Java.
 2. Test concurrent use alongside Java clients.
 3. Close remaining core workflow gaps: outpatient deposits, partial billing, returns after billing and rooming-in baby returns.
-4. Continue the remaining medical record forms and close print/report parity; the latest forms add physiotherapy and three supplemental risk assessments. Verify clinical forms with synthetic fixtures and manual UI review.
+4. Continue the remaining medical record forms and close print/report parity; the latest addition is the Bromage recovery score. Verify clinical forms with synthetic fixtures and manual UI review ([session 89](docs/handover/89-SESSION-2026-12-07.md)).
 5. Bridging (menu L), once specifications and test credentials are available.
 
 The working list is in [PRIORITAS.md](docs/tracker/PRIORITAS.md) (Indonesian).
@@ -221,6 +221,7 @@ Latest full local suite (5 December 2026):
 On 7 December, regenerating the static function map ran the filtered `PetaFungsiDumpTests`: **1 passed**. The full fixture suite was not rerun.
 The session 83 Debug build also succeeded with **0 errors and 2 existing warnings** (CS8601, EF1002); no tests were run for that change.
 Session 84 published the local Windows x64 self-contained EXE `0.5.0-alpha.202612071212`; it remained running for a five-second startup check. Publish produced 6 existing warnings (CS8601, EF1002, four AVLN3001); no tests were run. The EXE and its SHA-256 are recorded in [handover 84](docs/handover/84-SESSION-2026-12-07.md); the artifact remains local and is not a GitHub release.
+The session 85 Debug build succeeded with **0 errors and 8 existing warnings**. The [session 86](docs/handover/86-SESSION-2026-12-07.md) incremental Debug build succeeded with **0 errors and 2 reported warnings** (CS8601, EF1002); the full compilation earlier in that session reported 8 existing warnings. No tests or fixtures were run for those changes.
 
 On Windows, `tools\uji-fixture.ps1` starts a temporary MariaDB and runs those suites and then the whole test project.
 Fixture tests are enabled with `SIMRS_<NAME>_FIXTURE_PORT` and expect empty local databases named `simrs_<name>_fixture`; see the

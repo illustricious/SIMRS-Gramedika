@@ -101,9 +101,9 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | RM Operasi → Catatan Anestesi-Sedasi | kurang | 19599 |
 | RM Operasi → Pengkajian Pre Anestesi | kurang | 19600 |
 | RM Operasi → Check List Kesiapan Anestesi | kurang | 19601 |
-| RM Operasi → Skor Aldrette Pasca Anestesi | kurang | 19602 |
-| RM Operasi → Skor Steward Pasca Anestesi | kurang | 19603 |
-| RM Operasi → Skor Bromage Pasca Anestesi | kurang | 19604 |
+| RM Operasi → Skor Aldrette Pasca Anestesi | sebagian | 19602 |
+| RM Operasi → Skor Steward Pasca Anestesi | sebagian | 19603 |
+| RM Operasi → Skor Bromage Pasca Anestesi | sebagian | 19604 |
 | RM Operasi → Catatan Pengkajian Paska Operasi | kurang | 19605 |
 | RM Operasi → Catatan Observasi Ruang Operasi | kurang | 19606 |
 | RM Unit Perawatan Khusus → Check List Kriteria Masuk HCU | sebagian | 1938 |

@@ -6,7 +6,7 @@ Status 7 Desember 2026. Repo GitHub `illustricious/SIMRS-Gramedika`, branch `mas
 
 Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOVER-AGEN-LAIN.md).
 
-1. Buka [handover terbaru](15-HANDOVER-AGEN-LAIN.md) dan [log sesi 84](84-SESSION-2026-12-07.md), [sesi 83](83-SESSION-2026-12-07.md), [sesi 82](82-SESSION-2026-12-07.md) untuk progres. Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
+1. Buka [handover terbaru](15-HANDOVER-AGEN-LAIN.md) dan [log sesi 90](90-SESSION-2026-12-07.md), [sesi 89](89-SESSION-2026-12-07.md), [sesi 88](88-SESSION-2026-12-07.md) untuk progres. Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
 2. Cek `git status --short` dan `git log -5 --oneline`. Commit source, EXE lokal di `dist/`, dan release GitHub adalah tiga hal terpisah.
 3. Jalankan `powershell -ExecutionPolicy Bypass -File tools\uji-fixture.ps1` untuk memastikan keadaan awal ([runbook](01-RUNBOOK.md#skrip-tes-fixture)).
 4. Buka [peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md), [tracker HTML](../tracker/GRAFIK.html) dan [prioritas](../tracker/PRIORITAS.md). Angka 1.041 dari 1.224 adalah cakupan tile yang punya layar, bukan kesetaraan fungsi. Tile Menu L yang ditunda berjumlah 183; pemilik menyiapkan bridging sebagai aplikasi terpisah ([log 12](12-SESSION-2026-11-27.md#bridging-di-aplikasi-terpisah)).
@@ -31,6 +31,13 @@ Sesi 38–39 mencatat billing parsial dan persiapan installer lintas platform.
 
 ## Posisi terakhir
 
+- Sesi 90 merapikan ringkasan dan menggabungkan perubahan fitur klinis sesi 85–89 dalam commit lokal. Tidak ada push atau build EXE; lihat [log sesi 90](90-SESSION-2026-12-07.md).
+- Skor Bromage Pasca Anestesi kini memakai FormKlinis dengan nilai tunggal 0–3, default dan ambang ruang pemulihan yang mengikuti Java. Menu M dan konteks RM Operasi Registrasi menyediakan Isi/Ubah; rute tombol khusus Rawat Inap belum dibuat ([sesi 89](89-SESSION-2026-12-07.md)).
+- Skor Steward Pasca Anestesi memakai FormKlinis untuk tiga kriteria, nilai, total dan ambang hasil sesuai Java; tersedia di laporan Menu M dan rute RM Operasi Registrasi. Fixture didaftarkan; build, tes, klik dan simpan belum diverifikasi ([sesi 88](88-SESSION-2026-12-07.md)).
+- Skor Aldrette Pasca Anestesi kini memakai FormKlinis: lima skala, skor 0–2, total otomatis, dan keterangan ambang pemindahan sesuai Java. Menu M serta submenu RM Operasi di Registrasi menyediakan Isi/Ubah; build, tes, fixture, klik, dan PDF belum diverifikasi ([sesi 87](87-SESSION-2026-12-07.md)).
+- Check List Kesiapan Anestesi kini mendukung isian dan laporan FormKlinis lengkap untuk sesi bertanggal, dengan pilihan Ya/Tidak bernilai awal Tidak serta petugas dan dokter terpisah. Build Debug lulus; tes/fixture, klik UI, cetak dan penggunaan bersama Java belum diverifikasi ([sesi 86](86-SESSION-2026-12-07.md)).
+- Hemodialisa tersedia sebagai FormKlinis sesi bertanggal dengan pemilik dokter dan diagnosis ICD-10 ([sesi 85](85-SESSION-2026-12-07.md)).
+- Asuhan Gizi mencakup input, pilihan alergi, saran hitung antropometri, laporan dan PDF generik ([sesi 83](83-SESSION-2026-12-07.md)).
 - Pengkajian Tambahan Risiko Melarikan Diri dan Perilaku Kekerasan memakai FormKlinis dengan pemetaan faktor/skor Java; build UI lulus ([sesi 82](82-SESSION-2026-12-07.md)).
 - Pengkajian Tambahan Risiko Bunuh Diri memakai FormKlinis dengan pemetaan skor persis dari handler Java; build UI lulus ([sesi 81](81-SESSION-2026-12-07.md)).
 - Awal Fisioterapi memakai FormKlinis untuk semua kolom per kunjungan, termasuk validasi tambah/ubah sesuai Java; build UI lulus ([sesi 80](80-SESSION-2026-12-07.md)).
@@ -55,7 +62,7 @@ Sesi 38–39 mencatat billing parsial dan persiapan installer lintas platform.
 - Cek "kunjungan sudah ditagih" disatukan di `TagihanKunjungan` dan mengikuti Khanza (hanya baris `billing`).
 - Pengaturan tanggal mundur Khanza tersedia pada profil koneksi.
 - Order rawat jalan yang belum diproses bisa dibatalkan; layar laporan generik bisa dicetak PDF berkop.
-- Peta fungsi: analisis statis menunjukkan 1.085 dari 2.202 pasangan tabel-aksi tulis (49%), 498 dari 980 tabel (51%), dan 358 dari 743 jendela Java (48%) punya semua padanan tulis. Angka batas atas, bukan jaminan setara alur. Cakupan tile 1.041 dari 1.224; 183 tile Menu L ditunda.
+- Peta fungsi: analisis statis terakhir menunjukkan 1.182 dari 2.202 pasangan tabel-aksi tulis dan semua aksi tulis untuk 389 dari 743 jendela Java; 529 punya sedikitnya pemetaan sebagian. Peta ini dibuat sebelum formulir sesi 83, 85 dan 86, jadi belum memuat ketiganya. Angka batas atas, bukan jaminan setara alur. Cakupan tile 1.041 dari 1.224; 183 tile Menu L ditunda. [Audit peta](../tracker/AUDIT_PETA_FUNGSI.md).
 - Layar Rawat Inap dan menu klinis Rawat Jalan punya tombol pencarian formulir ([log 14](14-SESSION-2026-11-28.md#tombol-formulir)).
 - Tes fixture terakhir 30 November lulus (backup 3, fixture 91, alur penunjang 1, skema penuh 47, tanpa database 239 lulus dan 63 dilewati). Sesi 45 mencatat 240 tes tanpa database lulus dan 63 dilewati.
-- Belum diuji pada database RS, bersama klien Java, atau dengan klik di aplikasi memakai database. EXE lokal terbaru `202611281617` (dari `66759e7`) memuat semua fitur di atas; catatan ujinya di handover 15. Pre-release GitHub tertinggal dari source.
+- Belum diuji pada database RS, bersama klien Java, atau dengan klik di aplikasi memakai database. EXE lokal terbaru Windows x64 `0.5.0-alpha.202612071212` dibuat di sesi 84; rincian dan SHA-256 di [sesi 84](84-SESSION-2026-12-07.md). Build tetap lokal, tidak di-commit atau diunggah. Pre-release GitHub tertinggal dari source.

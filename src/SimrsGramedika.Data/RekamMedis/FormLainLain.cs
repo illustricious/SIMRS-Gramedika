@@ -54,6 +54,155 @@ internal static class FormLainLain
         new("cek_troponin", "Cek Troponin", 80),
     ];
 
+    private static IsianKlinis[] IsianChecklistKesiapanAnestesi()
+    {
+        var isian = new List<IsianKlinis>
+        {
+            new("kd_dokter", "Dokter Anestesi", 20, Wajib: true, Bagian: "Identitas dan Tindakan",
+                LookupSql: "SELECT kd_dokter AS kode,nm_dokter AS nama FROM dokter ORDER BY nm_dokter"),
+            new("tindakan", "Tindakan", 100, Wajib: true),
+            new("teknik_anestesi", "Teknik Anestesi", 30, Wajib: true),
+        };
+
+        void Tambah(string kolom, string label, string? bagian)
+        {
+            isian.Add(new(kolom, label, Pilihan: ["Ya", "Tidak"], Wajib: true, Awal: "Tidak", Bagian: bagian));
+        }
+
+        (string Kolom, string Label)[][] kelompok =
+        [
+            [
+                ("listrik1", "Syringe pump terhubung dengan sumber listrik, indikator (+)?"),
+                ("listrik2", "Layar pemantauan terhubung dengan sumber listrik, indikator (+)?"),
+                ("listrik3", "Mesin anestesi terhubung dengan sumber listrik, indikator (+) menyala?"),
+                ("listrik4", "Defibrilator terhubung dengan sumber listrik, indikator (+)?"),
+            ],
+            [
+                ("gasmedis1", "Selang oksigen terhubung antara sumber gas dengan mesin anestesi?"),
+                ("gasmedis2", "Flow meter O2 di mesin anestesi berfungsi dan aliran gas keluar terasa?"),
+                ("gasmedis3", "Compressed air terhubung antara sumber gas dengan mesin anestesi?"),
+                ("gasmedis4", "Flow meter Air di mesin anestesi berfungsi dan aliran gas keluar terasa?"),
+                ("gasmedis5", "N2O terhubung antara sumber gas dengan mesin anestesi?"),
+                ("gasmedis6", "Flow meter N2O di mesin anestesi berfungsi dan aliran gas keluar terasa?"),
+            ],
+            [
+                ("mesinanes1", "Power ON?"),
+                ("mesinanes2", "Self calibration: DONE?"),
+                ("mesinanes3", "Tidak ada kebocoran sirkuit napas?"),
+                ("mesinanes4", "Zat volatil terisi?"),
+                ("mesinanes5", "Absorber CO2 dalam kondisi baik?"),
+            ],
+            [
+                ("jalannapas1", "Sungkup muka tersedia dalam ukuran yang benar?"),
+                ("jalannapas2", "Oropharyngeal airway (Guedel) tersedia dalam ukuran yang benar?"),
+                ("jalannapas3", "Batang laringoskop berisi baterai?"),
+                ("jalannapas4", "Bilah laringoskop tersedia dalam ukuran yang benar?"),
+                ("jalannapas5", "Gagang dan bilah laringoskop berfungsi baik?"),
+                ("jalannapas6", "ETT atau LMA tersedia dalam ukuran yang benar dan tidak bocor?"),
+                ("jalannapas7", "Stilet (introducer) tersedia?"),
+                ("jalannapas8", "Semprit untuk mengembangkan cuff tersedia?"),
+                ("jalannapas9", "Forceps Magill tersedia?"),
+            ],
+            [
+                ("lainlain1", "Stetoskop tersedia?"),
+                ("lainlain2", "Suction berfungsi baik?"),
+                ("lainlain3", "Selang suction terhubung, kateter suction sesuai ukuran?"),
+                ("lainlain4", "Plester untuk fiksasi tersedia?"),
+                ("lainlain5", "Blanket roll/hemotherm/radiant heater terhubung dan berfungsi baik?"),
+                ("lainlain6", "Blanket roll dilapisi alas?"),
+                ("lainlain7", "Lidocaine spray/jelly tersedia?"),
+                ("lainlain8", "Defibrillator jelly tersedia?"),
+            ],
+            [
+                ("obatobat1", "Epinefrin tersedia?"),
+                ("obatobat2", "Atropin tersedia?"),
+                ("obatobat3", "Antibiotika tersedia?"),
+                ("obatobat4", "Pelumpuh otot tersedia?"),
+                ("obatobat5", "Sedatif (midazolam/propofol/etomidat/ketamin/tiopental) tersedia?"),
+                ("obatobat6", "Opiat/opioid tersedia?"),
+            ],
+        ];
+        string[] judul = ["I. Listrik", "II. Gas Medis", "III. Mesin Anestesi", "IV. Manajemen Jalan Napas", "V. Lain-lain", "VI. Obat-obat"];
+        for (var i = 0; i < kelompok.Length; i++)
+        {
+            var awalBagian = true;
+            foreach (var (kolom, label) in kelompok[i])
+            {
+                Tambah(kolom, label, awalBagian ? judul[i] : null);
+                awalBagian = false;
+            }
+        }
+
+        isian.Add(new("keterangan_lainnya", "Keterangan Lainnya", 1000, Bagian: "VII. Keterangan Lainnya"));
+        return [.. isian];
+    }
+
+    private static readonly string[][] SkalaAldrette =
+    [
+        ["Tidak Sanggup Menggerakan Satupun Anggota Gerak", "Sanggup Gerak 2 Anggota Tubuh", "Sanggup Gerak 4 Anggota Tubuh"],
+        ["Apnea Atau Napas Tidak Adekuat", "Sesak Atau Pernapasan Sedikit Terbatas", "Sanggup Bernafas Dalam Serta Disuruh Batuk"],
+        ["± 50% Tekanan Darah Pra Anestesi", "± 20% - 50% Tekanan Darah Pra Anestesi", "± 20% Tekanan Darah Pra Anestesi"],
+        ["Tidak Ada Respon", "Respon Terhadap Panggilan", "Sadar Penuh"],
+        ["Cianosis", "Pucat", "Kemerahan / Normal"],
+    ];
+
+    private static IsianKlinis[] IsianAldrette()
+    {
+        string[] kriteria = ["Aktivitas", "Respirasi", "Tekanan Darah", "Kesadaran", "Warna Kulit"];
+        var isian = new List<IsianKlinis>();
+        for (var i = 0; i < SkalaAldrette.Length; i++)
+        {
+            var n = i + 1;
+            isian.Add(new($"penilaian_skala{n}", kriteria[i], Pilihan: SkalaAldrette[i], Wajib: true, Bagian: i == 0 ? "Kriteria Aldrette" : null));
+            isian.Add(new($"penilaian_nilai{n}", $"Nilai {n}", Pilihan: ["0", "1", "2"], Wajib: true, Otomatis: true));
+        }
+        isian.Add(new("penilaian_totalnilai", "Total Nilai", Otomatis: true));
+        isian.Add(new("keluar", "Keputusan Keluar", 200, Bagian: "Keputusan dan Instruksi"));
+        isian.Add(new("instruksi", "Instruksi", 250));
+        isian.Add(new("kd_dokter", "Dokter", 20, Wajib: true,
+            LookupSql: "SELECT kd_dokter AS kode,nm_dokter AS nama FROM dokter ORDER BY nm_dokter"));
+        return [.. isian];
+    }
+
+    private static readonly string[][] SkalaSteward =
+    [
+        ["Belum Respon", "Bangun Jika Dipanggil", "Sadar Penuh"],
+        ["Perlu Bantuan Bernafas", "Berusaha Bernafas", "Batuk / Menangis"],
+        ["Tidak Bergerak", "Gerakan Tanpa Tujuan", "Gerakan Beraturan"],
+    ];
+
+    private static IsianKlinis[] IsianSteward() =>
+    [
+        new("penilaian_skala1", "Kesadaran", Pilihan: SkalaSteward[0], Wajib: true, Bagian: "Kriteria Steward"),
+        new("penilaian_nilai1", "Nilai Kesadaran", Pilihan: ["0", "1", "2"], Wajib: true, Otomatis: true),
+        new("penilaian_skala2", "Respirasi", Pilihan: SkalaSteward[1], Wajib: true),
+        new("penilaian_nilai2", "Nilai Respirasi", Pilihan: ["0", "1", "2"], Wajib: true, Otomatis: true),
+        new("penilaian_skala3", "Aktivitas Motorik", Pilihan: SkalaSteward[2], Wajib: true),
+        new("penilaian_nilai3", "Nilai Aktivitas Motorik", Pilihan: ["0", "1", "2"], Wajib: true, Otomatis: true),
+        new("penilaian_totalnilai", "Total Nilai", Otomatis: true),
+        new("keluar", "Keputusan Keluar", 200, Bagian: "Keputusan dan Instruksi"),
+        new("instruksi", "Instruksi", 200),
+        new("kd_dokter", "Dokter", 20, Wajib: true,
+            LookupSql: "SELECT kd_dokter AS kode,nm_dokter AS nama FROM dokter ORDER BY nm_dokter"),
+    ];
+
+    private static readonly string[] SkalaBromage =
+    [
+        "Gerakan Penuh Dari Tungkai", "Tidak Mampu Extensi Tungkai",
+        "Tidak Mampu Flexi Lutut", "Tidak Mampu Flexi Pergelangan Kaki",
+    ];
+
+    private static IsianKlinis[] IsianBromage() =>
+    [
+        new("penilaian_skala1", "Skala Bromage", Pilihan: SkalaBromage, Wajib: true,
+            Bagian: "Penilaian Bromage", Awal: "Tidak Mampu Flexi Pergelangan Kaki"),
+        new("penilaian_nilai1", "Nilai", Pilihan: ["0", "1", "2", "3"], Wajib: true, Otomatis: true),
+        new("keluar", "Keputusan Keluar", 200, Bagian: "Keputusan dan Instruksi"),
+        new("instruksi", "Instruksi", 200),
+        new("kd_dokter", "Dokter", 20, Wajib: true,
+            LookupSql: "SELECT kd_dokter AS kode,nm_dokter AS nama FROM dokter ORDER BY nm_dokter"),
+    ];
+
     private static FormKlinis BuatPenilaianRisikoTambahan(string tile, string judul, string tabel, string izin,
         (string Kolom, string Skor, string Label)[] statik, (string Kolom, string Skor, string Label)[] dinamis)
     {
@@ -790,6 +939,102 @@ internal static class FormLainLain
             new("rencana_intervensi", "Rencana Intervensi", 400, Wajib: true),
         ]) { SatuPerKunjungan = true };
 
+    public static readonly FormKlinis Hemodialisa = new(
+        "btnHemodialisa", "Hemodialisa", "hemodialisa", "hemodialisa", PemilikForm.Dokter,
+        [
+            new("lama", "Durasi Instruksi (jam)", 5, Wajib: true, Bagian: "Instruksi Hemodialisa"),
+            new("akses", "Akses", 30, Wajib: true),
+            new("dialist", "Dialist", 30, Wajib: true),
+            new("transfusi", "Transfusi", 5, Wajib: true),
+            new("penarikan", "Penarikan Cairan (mL)", 5, Wajib: true),
+            new("qb", "QB", 5, Wajib: true),
+            new("qd", "QD", 5, Wajib: true),
+            new("ureum", "Ureum", 10, Wajib: true, Bagian: "Hasil Laboratorium"),
+            new("hb", "Hemoglobin", 10, Wajib: true),
+            new("hbsag", "HBsAg", 10, Wajib: true),
+            new("creatinin", "Kreatinin", 10, Wajib: true),
+            new("hiv", "HIV", 10, Wajib: true),
+            new("hcv", "HCV", 10, Wajib: true),
+            new("lain", "Lain-lain", 200, Wajib: true, Bagian: "Catatan dan Diagnosis"),
+            new("kd_penyakit", "Diagnosis (ICD-10)", 15, Wajib: true,
+                LookupSql: "SELECT kd_penyakit AS kode,nm_penyakit AS nama FROM penyakit ORDER BY kd_penyakit"),
+        ]) { DaftarLengkap = true };
+
+    public static readonly FormKlinis ChecklistKesiapanAnestesi = new(
+        "btnChecklistKesiapanAnestesi", "Check List Kesiapan Anestesi", "checklist_kesiapan_anestesi",
+        "checklist_kesiapan_anestesi", PemilikForm.Petugas, IsianChecklistKesiapanAnestesi())
+    { DaftarLengkap = true };
+
+    public static readonly FormKlinis SkorAldrettePascaAnestesi = new(
+        "btnSkorAldrettePascaAnestesi", "Skor Aldrette Pasca Anestesi", "skor_aldrette_pasca_anestesi",
+        "skor_aldrette_pasca_anestesi", PemilikForm.Petugas, IsianAldrette())
+    {
+        DaftarLengkap = true,
+        Kelompok = FormKlinisKatalog.Operasi,
+        Hitung = isi =>
+        {
+            var total = 0;
+            for (var i = 0; i < SkalaAldrette.Length; i++)
+            {
+                var n = i + 1;
+                var nilai = Array.IndexOf(SkalaAldrette[i], isi.GetValueOrDefault($"penilaian_skala{n}"));
+                nilai = Math.Max(0, nilai);
+                isi[$"penilaian_nilai{n}"] = nilai.ToString();
+                total += nilai;
+            }
+            isi["penilaian_totalnilai"] = total.ToString();
+        },
+        Keterangan = isi => int.TryParse(isi.GetValueOrDefault("penilaian_totalnilai"), out var total)
+            ? total >= 8
+                ? "Pasien Bisa Dipindahkan Ke Ruangan Perawatan Bila Skor Minimal 8"
+                : "Pasien Tidak Dapat Dipindahkan Ke Ruangan Perawatan, Karena Kondisi Yang Lemah"
+            : "",
+    };
+
+    public static readonly FormKlinis SkorStewardPascaAnestesi = new(
+        "btnSkorStewardPascaAnestesi", "Skor Steward Pasca Anestesi", "skor_steward_pasca_anestesi",
+        "skor_steward_pasca_anestesi", PemilikForm.Petugas, IsianSteward())
+    {
+        DaftarLengkap = true,
+        Kelompok = FormKlinisKatalog.Operasi,
+        Hitung = isi =>
+        {
+            var total = 0;
+            for (var i = 0; i < SkalaSteward.Length; i++)
+            {
+                var n = i + 1;
+                var nilai = Array.IndexOf(SkalaSteward[i], isi.GetValueOrDefault($"penilaian_skala{n}"));
+                nilai = Math.Max(0, nilai);
+                isi[$"penilaian_nilai{n}"] = nilai.ToString();
+                total += nilai;
+            }
+            isi["penilaian_totalnilai"] = total.ToString();
+        },
+        Keterangan = isi => int.TryParse(isi.GetValueOrDefault("penilaian_totalnilai"), out var total)
+            ? total >= 5
+                ? "Pasien Bisa Dipindahkan Ke Ruangan Perawatan Bila Skor >= 5"
+                : "Pasien Tidak Dapat Dipindahkan Ke Ruangan Perawatan, Karena Kondisi Yang Lemah"
+            : "",
+    };
+
+    public static readonly FormKlinis SkorBromagePascaAnestesi = new(
+        "btnSkorBromagePascaAnestesi", "Skor Bromage Pasca Anestesi", "skor_bromage_pasca_anestesi",
+        "skor_bromage_pasca_anestesi", PemilikForm.Petugas, IsianBromage())
+    {
+        DaftarLengkap = true,
+        Kelompok = FormKlinisKatalog.Operasi,
+        Hitung = isi =>
+        {
+            var nilai = Array.IndexOf(SkalaBromage, isi.GetValueOrDefault("penilaian_skala1"));
+            isi["penilaian_nilai1"] = Math.Max(0, nilai).ToString();
+        },
+        Keterangan = isi => int.TryParse(isi.GetValueOrDefault("penilaian_nilai1"), out var nilai)
+            ? nilai <= 2
+                ? "Pasien Bisa Dipindahkan Dari Ruang Pemulihan Bila Nilai <= 2"
+                : "Pasien Tidak Dapat Dipindahkan Ke Ruangan Perawatan, Karena Kondisi Yang Lemah"
+            : "",
+    };
+
     public static readonly FormKlinis PenilaianTerapiWicara = new(
         "btnPenilaianTerapiWicara", "Pengkajian Terapi Wicara", "penilaian_terapi_wicara",
         "penilaian_terapi_wicara", PemilikForm.Petugas,
@@ -1189,7 +1434,8 @@ internal static class FormLainLain
     };
 
     public static IReadOnlyList<FormKlinis> Semua =>
-        [PenilaianPasienTerminal, UjiFungsiKfr, PenatalaksanaanTerapiOkupasi, PenilaianTerapiWicara,
+        [PenilaianPasienTerminal, UjiFungsiKfr, PenatalaksanaanTerapiOkupasi, Hemodialisa, ChecklistKesiapanAnestesi, SkorAldrettePascaAnestesi,
+            SkorStewardPascaAnestesi, SkorBromagePascaAnestesi, PenilaianTerapiWicara,
             PenilaianPsikologi, PenilaianPsikologiKlinis, PenilaianPreInduksi, PenilaianPreOperasi, ChecklistPreOperasi,
             CatatanMpp, EvaluasiAwalMpp, PengkajianPaskaOperasi, EdukasiPasienKeluargaRalan, PenilaianUlangNyeri, CatatanAdimeGizi, AsuhanGizi,
             PasienImunitasRendah, PasienPenyakitMenular, PenilaianTambahanGeriatri, PenilaianPasienKeracunan,
