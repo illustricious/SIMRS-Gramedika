@@ -93,11 +93,11 @@ Status on 7 December 2026:
 
 | Item type | Total | Complete | Partial | Missing | Deferred | Not yet audited |
 |---|---:|---:|---:|---:|---:|---:|
-| Actions (buttons and controls) | 10,673 | 13 | 743 | 182 | 1 | 9,734 |
-| Popup menu entries | 2,652 | 0 | 214 | 207 | 0 | 2,231 |
-| Windows | 1,294 | 0 | 47 | 0 | 0 | 1,247 |
+| Actions (buttons and controls) | 10,673 | 13 | 748 | 181 | 1 | 9,730 |
+| Popup menu entries | 2,652 | 0 | 218 | 206 | 0 | 2,228 |
+| Windows | 1,294 | 0 | 48 | 0 | 0 | 1,246 |
 
-That is **1,407 of 14,619 non-tile items assessed (about 9.6%)**, and 13 marked complete. "Complete" requires evidence for the whole
+That is **1,415 of 14,619 non-tile items assessed (about 9.7%)**, and 13 marked complete. "Complete" requires evidence for the whole
 flow, so working features often stay "partial". Current numbers are in the [generated summary](docs/tracker/RINGKASAN.md); the
 [chart view](docs/tracker/GRAFIK.html) can be opened locally in a browser.
 
@@ -106,8 +106,8 @@ flow, so working features often stay "partial". Current numbers are in the [gene
 The [function map](docs/tracker/PETA_FUNGSI.md) matches Java windows and write operations to code in this project.
 It identifies **1,182 of 2,202 table-and-write-operation pairs (54%)**, and all mapped writes for **389 of 743**
 Java windows that write data (529 have at least a partial mapping). The map was regenerated on 7 December 2026. This is an upper bound, not proven functional equivalence: matching a table and operation
-does not establish the same validation, workflow, accounting, permissions, or print output. Bridging, journals and stock
-history are excluded from this measure.
+does not establish the same validation, workflow, accounting, permissions, or print output. The map predates the Asuhan Gizi
+form added in session 83. Bridging, journals and stock history are excluded from this measure.
 
 Menu L is deferred in this application; a separate bridging project exists, but its capabilities have not been mapped
 one by one against all 183 Menu L tiles.
@@ -123,7 +123,7 @@ have limits that are described in the audit documents.
 | Emergency | Registration and triage entry |
 | Outpatient ([audit](docs/tracker/AUDIT_RAWAT_JALAN.md)) | a tabbed visit page like the Java one; SOAPIE notes; doctor notes; doctor and staff procedures with journals; ICD-10/ICD-9 entry; send, edit and cancel prescriptions including compounded ones, lab and radiology requests; write and print the medical resume |
 | Inpatient ([audit](docs/tracker/AUDIT_RAWAT_INAP.md)) | Admission; SOAPIE; procedures with journals, including correction and deletion; obstetric and gynaecology exams; removal of wrongly entered room stays; mother and baby rooming-in with a combined bill; surgery charges with theatre drugs and operative reports; discharge summary and room release; discharge prescriptions from request to validation, handover, and full or partial return |
-| Medical records ([audit](docs/tracker/AUDIT_REKAM_MEDIS.md)) | Fill, edit, delete and print clinical forms, including specialty assessments, screenings, observation sheets, ADIME nutrition notes, geriatric, poisoning, infectious disease and low-immunity assessments, initial physiotherapy, fibrinolytic checklist, and suicide, elopement and violence risk assessments. The audit records each form's limits; manual and hospital-database validation remain open |
+| Medical records ([audit](docs/tracker/AUDIT_REKAM_MEDIS.md)) | Fill, edit, delete and print clinical forms, including specialty assessments, screenings, observation sheets, nutrition care, ADIME nutrition notes, geriatric, poisoning, infectious disease and low-immunity assessments, initial physiotherapy, fibrinolytic checklist, and suicide, elopement and violence risk assessments. Nutrition care follows Java for daily entries and BMI calculation. The audit records each form's limits; manual and hospital-database validation remain open |
 | Pharmacy | Validate outpatient and inpatient prescriptions including compounded ones, add or substitute drugs, cancel a validation, record outpatient handover; direct sales to registered patients, including batch and non-batch stock at one location; purchase drugs and supplies, return to supplier, and accept limited customer returns for paid over-the-counter sales. Stock transfer, stocktake, outgoing stock and requests are also available. Sales and returns have limits for VAT, compounded items, discounts and extra charges |
 | Laboratory and radiology | Record results; post journals on save and reverse them on delete |
 | Cashier ([audit](docs/tracker/AUDIT_PELAYANAN_INTI.md)) | Combined outpatient and inpatient billing and receipt reprint, for one payment account without admin fee; save a bill as a patient receivable with a down payment, record and cancel installments, discounts and write-offs; inpatient deposits, additional and reduced charges, direct medicine charges, and medicine returns/cancellation before billing in both visit types. Outpatient return is an extension because Khanza has no matching cashier action; reconcile its accounts before use. Returns after billing and rooming-in baby returns still need Khanza |
@@ -219,6 +219,8 @@ Latest full local suite (5 December 2026):
 - Without a database: **264 passed, 0 failed, 67 skipped**.
 
 On 7 December, regenerating the static function map ran the filtered `PetaFungsiDumpTests`: **1 passed**. The full fixture suite was not rerun.
+The session 83 Debug build also succeeded with **0 errors and 2 existing warnings** (CS8601, EF1002); no tests were run for that change.
+Session 84 published the local Windows x64 self-contained EXE `0.5.0-alpha.202612071212`; it remained running for a five-second startup check. Publish produced 6 existing warnings (CS8601, EF1002, four AVLN3001); no tests were run. The EXE and its SHA-256 are recorded in [handover 84](docs/handover/84-SESSION-2026-12-07.md); the artifact remains local and is not a GitHub release.
 
 On Windows, `tools\uji-fixture.ps1` starts a temporary MariaDB and runs those suites and then the whole test project.
 Fixture tests are enabled with `SIMRS_<NAME>_FIXTURE_PORT` and expect empty local databases named `simrs_<name>_fixture`; see the

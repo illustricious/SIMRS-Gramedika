@@ -1,5 +1,11 @@
 # Audit formulir rekam medis (29 November 2026)
 
+## Asuhan Gizi — 7 Desember 2026
+
+Tile `btnAsuhanGizi` kini memakai FormKlinis pada tabel `asuhan_gizi`, satu catatan per kunjungan per tanggal. Form mencakup seluruh 25 kolom isian; BB, TB, IMT, ukuran antropometri, persentase, pemeriksaan biokimia dan fisik/klinis, tujuh alergi makanan, pola makan, riwayat personal, diagnosis, intervensi, dan monitoring. Semua kolom wajib mengikuti pemeriksaan simpan dan ubah Java kecuali tujuh pilihan alergi. Petugas (`nip`) menjadi pemilik catatan. IMT dihitung mengikuti rumus Java; BB/U dan TB/U dihitung untuk umur dalam bulan dan tetap bisa diisi manual untuk satuan umur lain.
+
+Handler Java tidak menerapkan batas 48 jam atau waktu minimal registrasi. Pengaturan `TANGGALMUNDUR` mengunci tanggal sesuai Java. Menu M menyediakan laporan terfilter dan aksi Isi/Ubah; Rawat Jalan, Rawat Inap, Registrasi, dan menu pasien membuka formulir melalui katalog umum. PDF generik menggantikan Jasper. Tabel masuk fixture sintetis. Build Debug lulus dengan 0 error dan 2 warning lama (CS8601, EF1002); tes/fixture, klik UI, simpan sintetis, PDF, dan penggunaan bersama Java belum diverifikasi.
+
 ## Pengkajian Tambahan Risiko Melarikan Diri dan Perilaku Kekerasan — 7 Desember 2026
 
 Tile `btnPenilaianTambahanMelarikanDiri` dan `btnPenilaianTambahanPerilakuKekerasan` memakai FormKlinis pada tabel masing-masing, satu catatan per kunjungan. Keduanya memuat seluruh faktor statik/dinamis, skor tiap faktor, jumlah per kelompok, faktor pencegahan, skor total dan level. Pilihan mengikuti Java (`Tidak`, `Ya`, `Tidak Tahu`); setiap jawaban Ya bernilai 1 untuk faktor statik dan 2 untuk dinamis, lainnya 0. Level mengikuti ambang database/Java: Rendah (<7), Sedang (7–14), Tinggi (>14). Teks faktor pencegahan tidak mengubah skor.

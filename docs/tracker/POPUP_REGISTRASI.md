@@ -163,7 +163,7 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | RM Gizi → Skrining Nutrisi Pasien Anak | kurang | 19796 |
 | RM Gizi → Skrining Gizi Kehamilan/Obstetri/Nifas | kurang | 19797 |
 | RM Gizi → Skrining Gizi Lanjut | kurang | 19798 |
-| RM Gizi → Asuhan Gizi | kurang | 19799 |
+| RM Gizi → Asuhan Gizi | sebagian | 19799 |
 | RM Gizi → Monitoring Gizi | kurang | 19800 |
 | RM Gizi → Catatan ADIME Gizi | kurang | 19801 |
 | Transfer Antar Ruang | kurang | 19815 |

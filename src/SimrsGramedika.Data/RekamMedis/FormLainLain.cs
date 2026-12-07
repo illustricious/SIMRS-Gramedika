@@ -576,6 +576,61 @@ internal static class FormLainLain
         ])
     { DaftarLengkap = true };
 
+    public static readonly FormKlinis AsuhanGizi = new(
+        "btnAsuhanGizi", "Asuhan Gizi", "asuhan_gizi", "asuhan_gizi", PemilikForm.Petugas,
+        [
+            new("antropometri_bb", "Berat Badan (kg)", 5, Wajib: true, Bagian: "Antropometri"),
+            new("antropometri_tb", "Tinggi Badan (cm)", 5, Wajib: true),
+            new("antropometri_imt", "IMT (kg/m²)", 5, Wajib: true, Otomatis: true),
+            new("antropometri_lla", "Lingkar Lengan Atas (cm)", 5, Wajib: true),
+            new("antropometri_tl", "Tinggi Lutut (cm)", 5, Wajib: true),
+            new("antropometri_ulna", "Panjang ULNA (cm)", 5, Wajib: true),
+            new("antropometri_bbideal", "Berat Badan Ideal (kg)", 5, Wajib: true),
+            new("antropometri_bbperu", "BB/U (%)", 5, Wajib: true),
+            new("antropometri_tbperu", "TB/U (%)", 5, Wajib: true),
+            new("antropometri_bbpertb", "BB/TB (%)", 5, Wajib: true),
+            new("antropometri_llaperu", "LiLA/U (%)", 5, Wajib: true),
+            new("biokimia", "Biokimia", 1000, Wajib: true, Bagian: "Pemeriksaan dan Riwayat Gizi"),
+            new("fisik_klinis", "Fisik/Klinis", 2000, Wajib: true),
+            new("alergi_telur", "Alergi Telur", Pilihan: ["Tidak", "Ya"], Awal: "Tidak"),
+            new("alergi_susu_sapi", "Alergi Susu Sapi", Pilihan: ["Tidak", "Ya"], Awal: "Tidak"),
+            new("alergi_kacang", "Alergi Kacang", Pilihan: ["Tidak", "Ya"], Awal: "Tidak"),
+            new("alergi_gluten", "Alergi Gluten", Pilihan: ["Tidak", "Ya"], Awal: "Tidak"),
+            new("alergi_udang", "Alergi Udang", Pilihan: ["Tidak", "Ya"], Awal: "Tidak"),
+            new("alergi_ikan", "Alergi Ikan", Pilihan: ["Tidak", "Ya"], Awal: "Tidak"),
+            new("alergi_hazelnut", "Alergi Hazelnut/Almond", Pilihan: ["Tidak", "Ya"], Awal: "Tidak"),
+            new("pola_makan", "Pola Makan", 2000, Wajib: true, Bagian: "Riwayat Gizi"),
+            new("riwayat_personal", "Riwayat Personal", 1000, Wajib: true),
+            new("diagnosis", "Diagnosis Gizi", 2000, Wajib: true, Bagian: "Rencana Asuhan Gizi"),
+            new("intervensi_gizi", "Intervensi Gizi", 2000, Wajib: true),
+            new("monitoring_evaluasi", "Monitoring & Evaluasi", 1000, Wajib: true),
+        ])
+    {
+        TanggalSaja = true,
+        DaftarLengkap = true,
+        Batas48Jam = false,
+        IkutKunciTanggal = true,
+        CekWaktuRegistrasi = false,
+        Hitung = isi =>
+        {
+            var bb = Desimal(isi, "antropometri_bb");
+            var tb = Desimal(isi, "antropometri_tb");
+            if (isi["antropometri_bb"].Length > 0 && isi["antropometri_tb"].Length > 0)
+            {
+                isi["antropometri_imt"] = tb == 0 ? "" : Math.Round(bb / (tb / 100m * (tb / 100m)), 1, MidpointRounding.AwayFromZero)
+                    .ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
+                if (isi.TryGetValue(FormKlinis.KunciSatuanUmur, out var satuan) && satuan == "Bl")
+                {
+                    var umur = isi.TryGetValue(FormKlinis.KunciUmur, out var teksUmur) && int.TryParse(teksUmur, out var bulan) ? bulan : 0;
+                    isi["antropometri_bbperu"] = umur == 0 ? "" : Math.Round(bb / umur, 1, MidpointRounding.AwayFromZero)
+                        .ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
+                    isi["antropometri_tbperu"] = umur == 0 ? "" : Math.Round(tb / umur, 1, MidpointRounding.AwayFromZero)
+                        .ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
+                }
+            }
+        },
+    };
+
     public static readonly FormKlinis PenilaianUlangNyeri = new(
         "btnPenilaianUlangNyeri", "Pengkajian Ulang Nyeri", "penilaian_ulang_nyeri",
         "penilaian_ulang_nyeri", PemilikForm.Petugas,
@@ -1136,7 +1191,7 @@ internal static class FormLainLain
     public static IReadOnlyList<FormKlinis> Semua =>
         [PenilaianPasienTerminal, UjiFungsiKfr, PenatalaksanaanTerapiOkupasi, PenilaianTerapiWicara,
             PenilaianPsikologi, PenilaianPsikologiKlinis, PenilaianPreInduksi, PenilaianPreOperasi, ChecklistPreOperasi,
-            CatatanMpp, EvaluasiAwalMpp, PengkajianPaskaOperasi, EdukasiPasienKeluargaRalan, PenilaianUlangNyeri, CatatanAdimeGizi,
+            CatatanMpp, EvaluasiAwalMpp, PengkajianPaskaOperasi, EdukasiPasienKeluargaRalan, PenilaianUlangNyeri, CatatanAdimeGizi, AsuhanGizi,
             PasienImunitasRendah, PasienPenyakitMenular, PenilaianTambahanGeriatri, PenilaianPasienKeracunan,
             PenilaianDerajatDehidrasi, PenilaianGrace, PenilaianBishop, PenilaianKorbanKekerasan, PenilaianFisioterapi,
             PenilaianTambahanBunuhDiri, PenilaianTambahanMelarikanDiri, PenilaianTambahanPerilakuKekerasan,

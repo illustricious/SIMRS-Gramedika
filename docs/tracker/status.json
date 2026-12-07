@@ -860,8 +860,8 @@
     "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnGizi|ppAsuhanGizi": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu.FormulirMenu menambahkan FormKlinis Asuhan Gizi ke katalog Data Rekam Medis. Akses generik tersedia; submenu khusus Khanza belum ditiru."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnGizi|ppMonitoringAsuhanGizi": {
     "status": "kurang",
@@ -2301,7 +2301,7 @@
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnAsuhanGizi": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnAsuhanGizi baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "RawatJalanKunjunganView membuka FormKlinis btnAsuhanGizi dari kunjungan terpilih; tes UI dan simpan sintetis belum dijalankan."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnMonitoringAsuhanGizi": {
     "status": "sebagian",
@@ -3260,8 +3260,8 @@
     "bukti": "simrskhanza/DlgRawatInap.java:7426 - Sekarang dibuka dari klik kanan pasien Rawat Inap, Data Rekam Medis, Formulir Rekam Medis (Skrining Gizi Lanjut). Jalur submenu berbeda dari Java dan klik di aplikasi asli belum diuji."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnAsuhanGizi": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:6869 - Handler membuka RMDataAsuhanGizi dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "RawatInapView menyediakan katalog Formulir Rekam Medis untuk kunjungan terpilih yang memuat Asuhan Gizi; rute tombol khusus Khanza belum disediakan."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnMonitoringAsuhanGizi": {
     "status": "kurang",
@@ -5686,5 +5686,41 @@
   "jendela|rekammedis/RMPenilaianDerajatDehidrasi.java|RMPenilaianDerajatDehidrasi": {
     "status": "sebagian",
     "bukti": "FormLainLain.PenilaianDerajatDehidrasi - input per kunjungan, skor 6 kriteria, total, dan saran interpretasi yang tetap dapat diedit mengikuti handler Java; tes skor dan fixture umum ditambahkan tetapi testhost gagal tersambung. Cetak Jasper dan UI manual belum dibandingkan."
+  },
+  "jendela|rekammedis/RMDataAsuhanGizi.java|RMDataAsuhanGizi": {
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs: FormKlinis asuhan_gizi; simpan/ubah/hapus dan daftar tersedia. Build lulus; tes, fixture, klik UI, PDF, dan uji Java bersama belum dilakukan."
+  },
+  "aksi|rekammedis/RMDataAsuhanGizi.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs: form asuhan_gizi tersedia. Cetak memakai PDF generik, bukan Jasper; tes dan uji manual belum dilakukan."
+  },
+  "aksi|rekammedis/RMDataAsuhanGizi.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs: form asuhan_gizi tersedia. Cetak memakai PDF generik, bukan Jasper; tes dan uji manual belum dilakukan."
+  },
+  "aksi|rekammedis/RMDataAsuhanGizi.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs: form asuhan_gizi tersedia. Cetak memakai PDF generik, bukan Jasper; tes dan uji manual belum dilakukan."
+  },
+  "aksi|rekammedis/RMDataAsuhanGizi.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs: form asuhan_gizi tersedia. Cetak memakai PDF generik, bukan Jasper; tes dan uji manual belum dilakukan."
+  },
+  "tile|M|btnAsuhanGizi": {
+    "status": "sebagian",
+    "bukti": "src/SimrsGramedika.Data/Master/MenuMSpecs.cs dan FormLainLain.cs: laporan Menu M memiliki aksi Isi/Ubah Formulir. Implementasi belum diverifikasi dengan fixture atau klik UI."
+  },
+  "popup|simrskhanza/DlgIGD.java|jPopupMenu1|MnDataRM|MnGizi|ppAsuhanGizi": {
+    "status": "sebagian",
+    "bukti": "PatientContextMenu.FormulirMenu menambahkan FormKlinis Asuhan Gizi ke katalog Data Rekam Medis. Akses generik tersedia; submenu khusus Khanza belum ditiru."
+  },
+  "popup|simrskhanza/DlgKamarInap.java|jPopupMenu1|MnDataRM|MnGizi|ppAsuhanGizi": {
+    "status": "sebagian",
+    "bukti": "PatientContextMenu.FormulirMenu menambahkan FormKlinis Asuhan Gizi ke katalog Data Rekam Medis. Akses generik tersedia; submenu khusus Khanza belum ditiru."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnDataRM|MnGizi|ppAsuhanGizi": {
+    "status": "sebagian",
+    "bukti": "PatientContextMenu.FormulirMenu menambahkan FormKlinis Asuhan Gizi ke katalog Data Rekam Medis. Akses generik tersedia; submenu khusus Khanza belum ditiru."
   }
 }

@@ -8,6 +8,10 @@ Menulis ulang SIMRS Khanza (Java Swing) menjadi aplikasi C#, .NET 10 dan Avaloni
 
 ## Posisi terbaru
 
+Build EXE lokal Windows x64 `0.5.0-alpha.202612071212` selesai dan bertahan pada pemeriksaan startup 5 detik. SHA-256 dan warning build ada di [sesi 84](84-SESSION-2026-12-07.md). Artefak tetap lokal, tidak masuk commit dan tidak menjadi GitHub Release.
+
+Asuhan Gizi tersedia sebagai FormKlinis untuk satu catatan per tanggal; seluruh 25 isian, tujuh pilihan alergi, perhitungan IMT, serta BB/U dan TB/U untuk umur bulan dipetakan dari Java. Menu M menyediakan laporan dan Isi/Ubah, sedangkan Rawat Jalan, Rawat Inap, Registrasi dan menu pasien memakai katalog formulir. Build Debug lulus dengan 0 error dan 2 warning lama; tes/fixture belum dijalankan. Cetak PDF generik menggantikan Jasper. Lihat [sesi 83](83-SESSION-2026-12-07.md) dan [audit](../tracker/AUDIT_REKAM_MEDIS.md#asuhan-gizi--7-desember-2026).
+
 Pengkajian Tambahan Risiko Melarikan Diri dan Perilaku Kekerasan kini memakai FormKlinis. Skor statik/dinamis, total, dan level menyalin aturan Java; laporan Menu M dan pintasan Registrasi tersedia. Build UI lulus dengan 0 error dan 6 warning lama; tes/fixture belum dijalankan. Lihat [sesi 82](82-SESSION-2026-12-07.md) dan [audit](../tracker/AUDIT_REKAM_MEDIS.md#pengkajian-tambahan-risiko-melarikan-diri-dan-perilaku-kekerasan--7-desember-2026).
 
 Pengkajian Tambahan Risiko Bunuh Diri memakai FormKlinis; skor statik/dinamis, total dan level dihitung sesuai handler Java. Laporan Menu M, pencari formulir dan submenu Registrasi tersedia. Build UI lulus dengan 0 error dan 6 warning lama; tes dan fixture belum dijalankan. Lihat [sesi 81](81-SESSION-2026-12-07.md) dan [audit](../tracker/AUDIT_REKAM_MEDIS.md#pengkajian-tambahan-risiko-bunuh-diri--7-desember-2026).
