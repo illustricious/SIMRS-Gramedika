@@ -18,6 +18,49 @@ namespace SimrsGramedika.UI.Modules.Registrasi;
 
 public partial class RegistrasiView
 {
+    private async void OnCariRujukanKeluarClick(object? sender, RoutedEventArgs e) => await LoadAsync();
+
+    private async void OnSemuaRujukanKeluarClick(object? sender, RoutedEventArgs e)
+    {
+        this.FindControl<TextBox>("RujukanKeluarSearchBox")!.Text = "";
+        await LoadAsync();
+    }
+
+    private async void OnCetakRujukanKeluarClick(object? sender, RoutedEventArgs e)
+    {
+        var rows = (this.FindControl<DataGrid>("RujukanKeluarGrid")!.ItemsSource as IEnumerable<RujukanKeluarDaftarItem>)?.ToList() ?? [];
+        if (rows.Count == 0) return;
+        var dari = DateOnly.FromDateTime(this.FindControl<CalendarDatePicker>("RujukanKeluarFromPicker")!.SelectedDate?.Date ?? DateTime.Today);
+        var sampai = DateOnly.FromDateTime(this.FindControl<CalendarDatePicker>("RujukanKeluarToPicker")!.SelectedDate?.Date ?? DateTime.Today);
+        try
+        {
+            var path = RegistrasiReport.GenerateRujukanKeluarPdf(rows, dari, sampai,
+                await KopInstansi.MuatAsync(DatabaseSettings.Load()));
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = true });
+        }
+        catch (Exception ex) { await Dialogs.InfoAsync(this, "Cetak Rujukan Keluar", $"Gagal membuat atau membuka PDF. {ex.Message}"); }
+    }
+
+    private async void OnBukaRujukanKeluarClick(object? sender, RoutedEventArgs e)
+    {
+        if (this.FindControl<DataGrid>("RujukanKeluarGrid")!.SelectedItem is not RujukanKeluarDaftarItem row) return;
+        if (AppSession.CurrentUser is not { } user || !user.HasPermission(RujukanKeluarService.Izin)) return;
+        try
+        {
+            var dokter = (this.FindControl<ComboBox>("InputDokterCombo")!.ItemsSource as IEnumerable<Dokter>)?.ToList() ?? [];
+            if (dokter.Count == 0)
+            {
+                using var db = SimrsGramedikaDbContextFactory.Create(DatabaseSettings.Load());
+                dokter = (await new RegistrasiRepository(db).GetDokterAsync()).ToList();
+            }
+            var form = new RujukanKeluarWindow(new RujukanKeluarService(DatabaseSettings.Load(), user),
+                row.NoRawat, row.Pasien, dokter, row.KodeDokter, row.NoRujuk);
+            await form.ShowForAsync(this);
+            await LoadAsync();
+        }
+        catch (Exception ex) { await Dialogs.InfoAsync(this, "Rujukan Keluar", $"Gagal membuka data rujukan. {ex.Message}"); }
+    }
+
     private void OnRujukanMasukClick(object? sender, RoutedEventArgs e)
     {
         BukaRujukanMasuk(_newMode ? null : _selected);

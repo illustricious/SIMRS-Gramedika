@@ -29,9 +29,9 @@
 
                     <TextBlock Grid.Row="2" Text="Tgl. Reg." VerticalAlignment="Center" />
                     <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="6">
-                        <TextBox Name="InputTanggalBox" IsReadOnly="True" Width="100" HorizontalAlignment="Left" AutomationProperties.Name="Tanggal registrasi" />
+                        <CalendarDatePicker Name="InputTanggalPicker" SelectedDateFormat="Custom" CustomDateFormatString="dd/MM/yyyy" Width="140" HorizontalAlignment="Left" AutomationProperties.Name="Tanggal registrasi" />
                         <TextBlock Text="Jam" VerticalAlignment="Center" />
-                        <TextBox Name="InputJamBox" IsReadOnly="True" Width="76" HorizontalAlignment="Left" AutomationProperties.Name="Jam registrasi" />
+                        <TextBox Name="InputJamBox" IsReadOnly="True" Width="86" HorizontalAlignment="Left" AutomationProperties.Name="Jam registrasi" PlaceholderText="HH:mm:ss" />
                     </StackPanel>
 
                     <TextBlock Grid.Row="3" Text="Dr. Dituju" VerticalAlignment="Center" />
@@ -177,6 +177,50 @@
                   </DataGrid>
                 </DockPanel>
             </TabItem>
+            <TabItem Name="RujukanKeluarTab">
+                <TabItem.Header>
+                    <TextBlock Text="Rujukan Keluar" FontSize="12" FontWeight="Medium"
+                               Foreground="{DynamicResource ThemeTextBrush}" />
+                </TabItem.Header>
+                <DockPanel>
+                  <StackPanel DockPanel.Dock="Top" Spacing="6" Margin="4,4,4,8">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <TextBlock Text="Periode" VerticalAlignment="Center" />
+                      <CalendarDatePicker Name="RujukanKeluarFromPicker" AutomationProperties.Name="Dari tanggal rujukan keluar" />
+                      <TextBlock Text="s.d." VerticalAlignment="Center" />
+                      <CalendarDatePicker Name="RujukanKeluarToPicker" AutomationProperties.Name="Sampai tanggal rujukan keluar" />
+                      <TextBox Name="RujukanKeluarSearchBox" Width="240" PlaceholderText="No. rujuk, rawat, RM, pasien, tujuan"
+                               AutomationProperties.Name="Cari rujukan keluar" />
+                      <Button Content="Cari" Classes="accent" Click="OnCariRujukanKeluarClick" />
+                      <Button Content="Semua" Click="OnSemuaRujukanKeluarClick" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <Button Name="BukaRujukanKeluarButton" Content="Buka / Ubah Terpilih" Click="OnBukaRujukanKeluarClick" />
+                      <Button Name="CetakRujukanKeluarButton" Content="Cetak Daftar" Click="OnCetakRujukanKeluarClick" />
+                      <TextBlock Name="RujukanKeluarCountText" Classes="pageSubtitle" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </StackPanel>
+                  <DataGrid Name="RujukanKeluarGrid" Classes="compactColumns" Margin="0,2,0,0" AutoGenerateColumns="False"
+                            IsReadOnly="True" CanUserResizeColumns="True" GridLinesVisibility="Horizontal" HeadersVisibility="Column"
+                            x:DataType="data:RujukanKeluarDaftarItem">
+                    <DataGrid.Columns>
+                      <DataGridTextColumn Header="No. Rujuk" Binding="{Binding NoRujuk}" Width="1.0*" MinWidth="100" />
+                      <DataGridTextColumn Header="No. Rawat" Binding="{Binding NoRawat}" Width="1.2*" MinWidth="145" />
+                      <DataGridTextColumn Header="No. RM" Binding="{Binding NoRm}" Width="0.7*" MinWidth="85" />
+                      <DataGridTextColumn Header="Pasien" Binding="{Binding Pasien}" Width="1.4*" MinWidth="130" />
+                      <DataGridTextColumn Header="Tujuan" Binding="{Binding RujukKe}" Width="1.2*" MinWidth="110" />
+                      <DataGridTextColumn Header="Tanggal" Binding="{Binding Waktu, StringFormat='{}{0:dd/MM/yyyy}'}" Width="0.8*" MinWidth="90" />
+                      <DataGridTextColumn Header="Jam" Binding="{Binding Waktu, StringFormat='{}{0:HH:mm:ss}'}" Width="0.7*" MinWidth="78" />
+                      <DataGridTextColumn Header="Diagnosis" Binding="{Binding Diagnosa}" Width="1.4*" MinWidth="130" />
+                      <DataGridTextColumn Header="Kode Dr." Binding="{Binding KodeDokter}" Width="0.7*" MinWidth="70" />
+                      <DataGridTextColumn Header="Dokter" Binding="{Binding Dokter}" Width="1.2*" MinWidth="110" />
+                      <DataGridTextColumn Header="Kategori" Binding="{Binding Kategori}" Width="0.8*" MinWidth="80" />
+                      <DataGridTextColumn Header="Ambulans" Binding="{Binding Ambulance}" Width="0.8*" MinWidth="80" />
+                      <DataGridTextColumn Header="Keterangan" Binding="{Binding Keterangan}" Width="1.4*" MinWidth="120" />
+                    </DataGrid.Columns>
+                  </DataGrid>
+                </DockPanel>
+            </TabItem>
         </TabControl>
 
         <!-- Catatan pasien muncul di atas tabel saat nama pasien diklik, seperti DlgCatatan di Khanza. -->
@@ -195,7 +239,7 @@
             </Grid>
         </Border>
 
-        <Border Grid.Row="3" Classes="servicePanel">
+        <Border Name="RegistrasiFilterPanel" Grid.Row="3" Classes="servicePanel">
             <StackPanel Spacing="4">
                 <Grid ColumnDefinitions="72,*,Auto,*">
                     <TextBlock Text="Dokter" Classes="pageSubtitle" VerticalAlignment="Center" />

@@ -1,6 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
+using System.Globalization;
 using SimrsGramedika.Config;
 using SimrsGramedika.Core.Auth;
 using SimrsGramedika.Core.Entities;
@@ -41,6 +42,7 @@ public partial class RegistrasiView : UserControl
             request => PatientMenuRequested?.Invoke(this, request), PatientMenuKind.Registration, OpenSelectedInput,
             BukaRujukanInternal, BukaRujukanMasuk, HapusDariContext, SetStatusDariContext, SetStatusPoliDariContext,
             BukaRujukanKeluarDariContext, BukaSuratSakitDariContext);
+        this.FindControl<TabItem>("RujukanKeluarTab")!.IsVisible = AppSession.CurrentUser?.HasPermission(RujukanKeluarService.Izin) == true;
         PasangCatatanPasien();
 
         // Periode defaults to "today" (matches the legacy app's "Registrasi
@@ -54,6 +56,8 @@ public partial class RegistrasiView : UserControl
         var today = DateTime.Today;
         this.FindControl<CalendarDatePicker>("PeriodeFromPicker")!.SelectedDate = today;
         this.FindControl<CalendarDatePicker>("PeriodeToPicker")!.SelectedDate = today;
+        this.FindControl<CalendarDatePicker>("RujukanKeluarFromPicker")!.SelectedDate = today;
+        this.FindControl<CalendarDatePicker>("RujukanKeluarToPicker")!.SelectedDate = today;
     }
 
     /// <summary>Called by MainWindow each time this page becomes visible.</summary>
@@ -126,6 +130,7 @@ public partial class RegistrasiView : UserControl
         var awal = tabs.SelectedIndex == 0;
         this.FindControl<WrapPanel>("RegistrasiActions")!.IsEnabled = awal;
         this.FindControl<ToggleButton>("InputDataToggle")!.IsEnabled = awal;
+        this.FindControl<Border>("RegistrasiFilterPanel")!.IsVisible = tabs.SelectedIndex != 2;
         if (!awal) this.FindControl<ToggleButton>("InputDataToggle")!.IsChecked = false;
         await LoadAsync();
     }
@@ -134,7 +139,9 @@ public partial class RegistrasiView : UserControl
     {
         var version = ++_loadVersion;
         TutupCatatan();
-        var internalPoli = this.FindControl<TabControl>("RegistrasiTabs")!.SelectedIndex == 1;
+        var tab = this.FindControl<TabControl>("RegistrasiTabs")!.SelectedIndex;
+        var internalPoli = tab == 1;
+        var rujukanKeluar = tab == 2;
         var grid = this.FindControl<DataGrid>("RegistrasiGrid")!;
         var recordCount = this.FindControl<TextBlock>("RecordCountText")!;
         var fromPicker = this.FindControl<CalendarDatePicker>("PeriodeFromPicker")!;
@@ -157,6 +164,23 @@ public partial class RegistrasiView : UserControl
                 this.FindControl<DataGrid>("RujukanInternalGrid")!.ItemsSource = referrals;
                 this.FindControl<Button>("CetakRujukanButton")!.IsEnabled = referrals.Count > 0;
                 recordCount.Text = $"{referrals.Count} rujukan internal";
+                return;
+            }
+            if (rujukanKeluar)
+            {
+                var user = AppSession.CurrentUser ?? throw new InvalidOperationException("Sesi pengguna tidak tersedia.");
+                var dari = this.FindControl<CalendarDatePicker>("RujukanKeluarFromPicker")!.SelectedDate is { } mulai
+                    ? DateOnly.FromDateTime(mulai.Date) : DateOnly.FromDateTime(DateTime.Today);
+                var sampai = this.FindControl<CalendarDatePicker>("RujukanKeluarToPicker")!.SelectedDate is { } akhir
+                    ? DateOnly.FromDateTime(akhir.Date) : DateOnly.FromDateTime(DateTime.Today);
+                var kata = this.FindControl<TextBox>("RujukanKeluarSearchBox")!.Text;
+                var referrals = await new RujukanKeluarService(settings, user).CariAsync(dari, sampai, kata);
+                if (version != _loadVersion) return;
+                this.FindControl<DataGrid>("RujukanKeluarGrid")!.ItemsSource = referrals;
+                this.FindControl<TextBlock>("RujukanKeluarCountText")!.Text = $"{referrals.Count} rujukan keluar";
+                this.FindControl<Button>("CetakRujukanKeluarButton")!.IsEnabled = referrals.Count > 0;
+                this.FindControl<Button>("BukaRujukanKeluarButton")!.IsEnabled = referrals.Count > 0;
+                recordCount.Text = $"{referrals.Count} rujukan keluar";
                 return;
             }
             using var db = SimrsGramedikaDbContextFactory.Create(settings);
@@ -190,6 +214,13 @@ public partial class RegistrasiView : UserControl
                 this.FindControl<DataGrid>("RujukanInternalGrid")!.ItemsSource = Array.Empty<RujukanInternalItem>();
                 this.FindControl<Button>("CetakRujukanButton")!.IsEnabled = false;
             }
+            else if (rujukanKeluar)
+            {
+                this.FindControl<DataGrid>("RujukanKeluarGrid")!.ItemsSource = Array.Empty<RujukanKeluarDaftarItem>();
+                this.FindControl<Button>("CetakRujukanKeluarButton")!.IsEnabled = false;
+                this.FindControl<Button>("BukaRujukanKeluarButton")!.IsEnabled = false;
+                this.FindControl<TextBlock>("RujukanKeluarCountText")!.Text = "Data rujukan keluar tidak dapat dimuat";
+            }
             else grid.ItemsSource = new List<RegistrasiListItem>();
             recordCount.Text = "Data tidak dapat dimuat; periksa akses dan koneksi";
         }
@@ -204,7 +235,9 @@ public partial class RegistrasiView : UserControl
         SetNewMode(false);
         SetInputText("InputNoRegBox", row?.NoReg);
         SetInputText("InputNoRawatBox", row?.NoRawat);
-        SetInputText("InputTanggalBox", row?.TanggalRegistrasi?.ToString("dd/MM/yyyy"));
+        this.FindControl<CalendarDatePicker>("InputTanggalPicker")!.SelectedDate = row?.TanggalRegistrasi is { } tanggalReg
+            ? tanggalReg.ToDateTime(TimeOnly.MinValue)
+            : null;
         SetInputText("InputJamBox", row?.JamRegistrasi?.ToString("HH:mm:ss"));
         SetInputText("InputNoRekamMedisBox", row?.NoRekamMedis);
         SetInputText("InputNamaPasienBox", row?.NamaPasien);
@@ -288,6 +321,9 @@ public partial class RegistrasiView : UserControl
         _drafRujukan = null;
         _pasienBaru = null;
         this.FindControl<TextBox>("InputNoRekamMedisBox")!.IsReadOnly = !on;
+        var tanggalTerkunci = KunciTanggal.Aktif(DatabaseSettings.Load(), AppSession.CurrentUser?.IsAdminUtama == true);
+        this.FindControl<CalendarDatePicker>("InputTanggalPicker")!.IsEnabled = on && !tanggalTerkunci;
+        this.FindControl<TextBox>("InputJamBox")!.IsReadOnly = !on || tanggalTerkunci;
         this.FindControl<Button>("PilihPasienButton")!.IsEnabled = on;
         this.FindControl<Button>("PasienBaruButton")!.IsEnabled =
             on && AppSession.CurrentUser?.HasPermission(PasienBaruService.Izin) == true;
@@ -299,7 +335,10 @@ public partial class RegistrasiView : UserControl
         _selected = null;
         SetNewMode(true);
         this.FindControl<DataGrid>("RegistrasiGrid")!.SelectedItem = null;
-        foreach (var name in new[] { "InputNoRegBox", "InputNoRawatBox", "InputTanggalBox", "InputJamBox", "InputNoRekamMedisBox", "InputNamaPasienBox",
+        var now = DateTime.Now;
+        this.FindControl<CalendarDatePicker>("InputTanggalPicker")!.SelectedDate = now.Date;
+        SetInputText("InputJamBox", now.ToString("HH:mm:ss", CultureInfo.InvariantCulture));
+        foreach (var name in new[] { "InputNoRegBox", "InputNoRawatBox", "InputNoRekamMedisBox", "InputNamaPasienBox",
                      "InputBiayaBox", "InputPenanggungJawabBox", "InputAlamatPjBox", "InputHubunganBox", "InputStatusDaftarBox", "InputNoKartuBox", "InputAsalRujukanBox" })
             SetInputText(name, null);
         this.FindControl<ComboBox>("InputDokterCombo")!.SelectedIndex = -1;
@@ -430,7 +469,12 @@ public partial class RegistrasiView : UserControl
                 pj = this.FindControl<TextBox>("InputPenanggungJawabBox")!.Text?.Trim() ?? "";
                 alamat = this.FindControl<TextBox>("InputAlamatPjBox")!.Text?.Trim() ?? "";
                 hubungan = this.FindControl<TextBox>("InputHubunganBox")!.Text?.Trim() ?? "";
-                noRawat = await service.DaftarAsync(new(noRekamMedis, dokter.KodeDokter, poli.KodePoli, penjab.KodePenjab, pj, alamat, hubungan, DateTime.Now),
+                var tanggal = this.FindControl<CalendarDatePicker>("InputTanggalPicker")!.SelectedDate;
+                if (tanggal is null || !TimeSpan.TryParseExact((this.FindControl<TextBox>("InputJamBox")!.Text ?? string.Empty).Trim(),
+                        [@"hh\:mm\:ss", @"hh\:mm"], CultureInfo.InvariantCulture, out var jam))
+                { ShowInputError(status, "Isi tanggal registrasi dan jam dengan format HH:mm atau HH:mm:ss."); return; }
+                var waktuRegistrasi = tanggal.Value.Date + jam;
+                noRawat = await service.DaftarAsync(new(noRekamMedis, dokter.KodeDokter, poli.KodePoli, penjab.KodePenjab, pj, alamat, hubungan, waktuRegistrasi),
                     Akses(), rujukan: _drafRujukan, pengguna: AppSession.CurrentUser);
                 SetNewMode(false);
                 await LoadAsync();

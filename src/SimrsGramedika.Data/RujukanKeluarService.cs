@@ -9,6 +9,10 @@ public sealed record RujukanKeluarData(
     string NoRujuk, DateTime Waktu, string RujukKe, string Diagnosa, string KodeDokter,
     string Kategori = "-", string Ambulance = "-", string Keterangan = "");
 
+public sealed record RujukanKeluarDaftarItem(
+    string NoRujuk, string NoRawat, string NoRm, string Pasien, string RujukKe, DateTime Waktu,
+    string Diagnosa, string KodeDokter, string Dokter, string Kategori, string Ambulance, string Keterangan);
+
 /// <summary>Isi Surat Rujukan (rptSuratRujukan Khanza).</summary>
 public sealed record SuratRujukanData(
     string NoRujuk, DateTime? TanggalRujuk, string RujukKe, string Diagnosa, string Dokter, string NoRekamMedis,
@@ -39,6 +43,54 @@ public sealed class RujukanKeluarService(DatabaseSettings settings, Authenticate
             (r.Dt("tgl_rujuk") ?? DateTime.Today).Date + (r["jam"] is TimeSpan t ? t : TimeSpan.Zero),
             r.S("rujuk_ke"), r.S("keterangan_diagnosa"), r.S("kd_dokter"), r.S("kat_rujuk"), r.S("ambulance"),
             r.S("keterangan"))).ToList();
+    }
+
+    /// <summary>Daftar lintas kunjungan pada rentang tanggal dan pencarian yang sama dengan DlgRujuk Khanza.</summary>
+    public async Task<IReadOnlyList<RujukanKeluarDaftarItem>> CariAsync(DateOnly dari, DateOnly sampai, string? kata)
+    {
+        PeriksaIzin();
+        if (sampai < dari) throw new ArgumentException("Tanggal akhir tidak boleh sebelum tanggal awal.");
+        var cari = $"%{kata?.Trim() ?? ""}%";
+        await using var db = await Db.OpenAsync(settings);
+        var rows = await db.QueryAsync("""
+            SELECT rujuk.no_rujuk,rujuk.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,rujuk.rujuk_ke,
+                   rujuk.tgl_rujuk,rujuk.jam,rujuk.keterangan_diagnosa,rujuk.kd_dokter,dokter.nm_dokter,
+                   rujuk.kat_rujuk,rujuk.ambulance,rujuk.keterangan
+            FROM rujuk
+            JOIN reg_periksa ON rujuk.no_rawat=reg_periksa.no_rawat
+            JOIN pasien ON reg_periksa.no_rkm_medis=pasien.no_rkm_medis
+            JOIN dokter ON rujuk.kd_dokter=dokter.kd_dokter
+            WHERE rujuk.tgl_rujuk BETWEEN @p0 AND @p1 AND (
+                rujuk.no_rujuk LIKE @p2 OR rujuk.no_rawat LIKE @p2 OR reg_periksa.no_rkm_medis LIKE @p2 OR
+                pasien.nm_pasien LIKE @p2 OR rujuk.rujuk_ke LIKE @p2 OR CAST(rujuk.tgl_rujuk AS CHAR) LIKE @p2 OR
+                rujuk.keterangan_diagnosa LIKE @p2 OR rujuk.kd_dokter LIKE @p2 OR dokter.nm_dokter LIKE @p2)
+            ORDER BY rujuk.no_rujuk
+            """, dari.ToDateTime(TimeOnly.MinValue), sampai.ToDateTime(TimeOnly.MaxValue), cari);
+        return rows.Select(r => new RujukanKeluarDaftarItem(r.S("no_rujuk"), r.S("no_rawat"), r.S("no_rkm_medis"),
+            r.S("nm_pasien"), r.S("rujuk_ke"), (r.Dt("tgl_rujuk") ?? DateTime.MinValue).Date +
+            (r["jam"] is TimeSpan jam ? jam : TimeSpan.Zero), r.S("keterangan_diagnosa"), r.S("kd_dokter"),
+            r.S("nm_dokter"), r.S("kat_rujuk"), r.S("ambulance"), r.S("keterangan"))).ToList();
+    }
+
+    /// <summary>Pencarian diagnosis meniru DlgCariPenyakit: kode, nama, ciri, keterangan, dan kategori.</summary>
+    public async Task<List<Row>> CariPenyakitAsync(string kata)
+    {
+        PeriksaIzin();
+        await using var db = await Db.OpenAsync(settings);
+        const string select = """
+            SELECT penyakit.kd_penyakit AS kode,penyakit.nm_penyakit AS nama
+            FROM kategori_penyakit
+            JOIN penyakit ON penyakit.kd_ktg=kategori_penyakit.kd_ktg
+            """;
+        if (string.IsNullOrWhiteSpace(kata))
+            return await db.QueryAsync(select + " ORDER BY penyakit.kd_penyakit LIMIT 500");
+        const string where = """
+            WHERE penyakit.kd_penyakit LIKE @p0 OR penyakit.nm_penyakit LIKE @p0 OR
+                  penyakit.ciri_ciri LIKE @p0 OR penyakit.keterangan LIKE @p0 OR
+                  kategori_penyakit.nm_kategori LIKE @p0 OR kategori_penyakit.ciri_umum LIKE @p0
+            ORDER BY penyakit.kd_penyakit LIMIT 500
+            """;
+        return await db.QueryAsync(select + where, $"%{kata.Trim()}%");
     }
 
     /// <summary>
@@ -145,7 +197,12 @@ public sealed class RujukanKeluarService(DatabaseSettings settings, Authenticate
 
     private void Periksa(string noRawat)
     {
-        if (!user.HasPermission(Izin)) throw new InvalidOperationException("Hak akses Rujukan Keluar diperlukan.");
+        PeriksaIzin();
         if (string.IsNullOrWhiteSpace(noRawat)) throw new ArgumentException("Pilih kunjungan terlebih dahulu.");
+    }
+
+    private void PeriksaIzin()
+    {
+        if (!user.HasPermission(Izin)) throw new InvalidOperationException("Hak akses Rujukan Keluar diperlukan.");
     }
 }

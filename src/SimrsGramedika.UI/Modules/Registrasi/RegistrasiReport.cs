@@ -35,6 +35,15 @@ public static class RegistrasiReport
             items.Select<RujukanInternalItem, string[]>(item =>
                 [item.NoRawat, item.NoRm, item.Pasien, item.Poli, item.Dokter, item.JenisBayar, item.Status, item.Tanggal, item.Jam]));
 
+    public static string GenerateRujukanKeluarPdf(IReadOnlyList<RujukanKeluarDaftarItem> items, DateOnly dari, DateOnly sampai,
+        KopInstansi? kop = null) =>
+        GeneratePdf(kop, $"Daftar Rujukan Keluar {dari:dd-MM-yyyy} s.d. {sampai:dd-MM-yyyy}",
+            ["No. Rujuk", "No. Rawat", "No. RM", "Pasien", "Tujuan", "Tanggal", "Jam", "Diagnosis", "Kode Dr.", "Dokter", "Kategori", "Ambulans", "Keterangan"],
+            items.Select<RujukanKeluarDaftarItem, string[]>(item =>
+                [item.NoRujuk, item.NoRawat, item.NoRm, item.Pasien, item.RujukKe, item.Waktu.ToString("dd/MM/yyyy"),
+                 item.Waktu.ToString("HH:mm:ss"), item.Diagnosa, item.KodeDokter, item.Dokter, item.Kategori,
+                 item.Ambulance, item.Keterangan]));
+
     /// <summary>Kolom dan lebarnya (poin) sama dengan rptReg.jrxml Khanza.</summary>
     internal static readonly (string Judul, float Lebar, Func<RegistrasiCetakRow, string> Isi)[] KolomRegistrasi =
     [

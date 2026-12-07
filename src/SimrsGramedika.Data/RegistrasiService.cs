@@ -111,7 +111,10 @@ public class RegistrasiService(DatabaseSettings settings)
             RujukanMasukService.Validasi(rujukan);
         }
 
-        var tanggal = baru.Waktu.Date;
+        // DlgReg menonaktifkan tanggal dan tiga pilihan waktu saat TANGGALMUNDUR=no
+        // untuk selain Admin Utama. Terapkan kembali aturan ini di layanan supaya UI bukan satu-satunya penjaga.
+        var waktu = KunciTanggal.Aktif(settings, akses.IsAdminUtama) ? DateTime.Now : baru.Waktu;
+        var tanggal = waktu.Date;
         await using var db = await Db.OpenAsync(settings);
         var pasien = await db.FirstAsync("SELECT tgl_daftar,tgl_lahir FROM pasien WHERE no_rkm_medis=@p0", baru.NoRekamMedis)
             ?? throw new InvalidOperationException($"Pasien {baru.NoRekamMedis} tidak ditemukan.");
@@ -160,7 +163,7 @@ public class RegistrasiService(DatabaseSettings settings)
                     INSERT INTO reg_periksa(no_reg,no_rawat,tgl_registrasi,jam_reg,kd_dokter,no_rkm_medis,kd_poli,p_jawab,almt_pj,hubunganpj,
                         biaya_reg,stts,stts_daftar,status_lanjut,kd_pj,umurdaftar,sttsumur,status_bayar,status_poli)
                     VALUES(@p0,@p1,@p2,@p3,@p4,@p5,@p6,@p7,@p8,@p9,@p10,'Belum',@p11,'Ralan',@p12,@p13,@p14,'Belum Bayar',@p15)
-                    """, noReg, noRawat, tanggal, baru.Waktu.ToString("HH:mm:ss"), baru.KodeDokter, baru.NoRekamMedis, baru.KodePoli,
+                    """, noReg, noRawat, tanggal, waktu.ToString("HH:mm:ss"), baru.KodeDokter, baru.NoRekamMedis, baru.KodePoli,
                     baru.PenanggungJawab.Trim(), baru.AlamatPj.Trim(), baru.HubunganPj.Trim(), biaya, statusDaftar, baru.KodePenjab, umur, satuan, statusPoli);
                 if (rujukan is not null)
                 {

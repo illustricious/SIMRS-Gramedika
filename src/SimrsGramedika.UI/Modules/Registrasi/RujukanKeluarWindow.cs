@@ -5,6 +5,7 @@ using Avalonia.Layout;
 using SimrsGramedika.Config;
 using SimrsGramedika.Core.Entities;
 using SimrsGramedika.Data;
+using SimrsGramedika.Data.Sql;
 using SimrsGramedika.UI.Modules.Shared;
 
 namespace SimrsGramedika.UI.Modules.Registrasi;
@@ -17,12 +18,14 @@ internal sealed class RujukanKeluarWindow : FormDialog
     private readonly RujukanKeluarService _service;
     private readonly string _noRawat;
     private readonly string? _dokterKunjungan;
+    private readonly string? _pilihNoRujuk;
     private readonly ComboBox _pilihan = new() { HorizontalAlignment = HorizontalAlignment.Stretch };
     private readonly TextBox _nomor = new() { MaxLength = 40, PlaceholderText = "Otomatis saat disimpan" };
     private readonly CalendarDatePicker _tanggal = new() { HorizontalAlignment = HorizontalAlignment.Left, MinWidth = 160 };
     private readonly TextBox _jam = new() { Width = 100, HorizontalAlignment = HorizontalAlignment.Left, PlaceholderText = "00:00:00" };
     private readonly TextBox _tujuan = new() { MaxLength = 150 };
     private readonly TextBox _diagnosa = new() { AcceptsReturn = true, MinHeight = 60, TextWrapping = Avalonia.Media.TextWrapping.Wrap };
+    private readonly Button _pilihDiagnosa = new() { Content = "Cari…", VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top };
     private readonly ComboBox _dokter = new() { HorizontalAlignment = HorizontalAlignment.Stretch };
     private readonly ComboBox _kategori = Ui.Choice(RujukanKeluarService.Kategori);
     private readonly ComboBox _ambulance = Ui.Choice(RujukanKeluarService.Ambulance);
@@ -33,15 +36,21 @@ internal sealed class RujukanKeluarWindow : FormDialog
     private IReadOnlyList<RujukanKeluarData> _tersimpan = [];
 
     public RujukanKeluarWindow(RujukanKeluarService service, string noRawat, string namaPasien,
-        IReadOnlyList<Dokter> dokter, string? kodeDokterKunjungan) : base("Rujukan Keluar", 620)
+        IReadOnlyList<Dokter> dokter, string? kodeDokterKunjungan, string? pilihNoRujuk = null) : base("Rujukan Keluar", 620)
     {
         _service = service;
         _cetak.Click += async (_, _) => await CetakAsync();
         _hapus.Click += async (_, _) => await HapusAsync();
+        _pilihDiagnosa.Click += async (_, _) => await PilihDiagnosaAsync();
         _noRawat = noRawat;
         _dokterKunjungan = kodeDokterKunjungan;
+        _pilihNoRujuk = pilihNoRujuk;
         _dokter.DisplayMemberBinding = new Binding(nameof(Dokter.NamaDokter));
         _dokter.ItemsSource = dokter;
+        var diagnosa = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 6 };
+        diagnosa.Children.Add(_diagnosa);
+        Grid.SetColumn(_pilihDiagnosa, 1);
+        diagnosa.Children.Add(_pilihDiagnosa);
         _pilihan.SelectionChanged += (_, _) =>
         {
             Isi(Terpilih);
@@ -57,7 +66,7 @@ internal sealed class RujukanKeluarWindow : FormDialog
                 Ui.Hint($"{namaPasien} | No. Rawat {noRawat}"),
                 Ui.Form(
                     ("Data", _pilihan), ("No. Rujuk", _nomor), ("Tgl. rujuk", _tanggal), ("Jam", _jam),
-                    ("Rujuk ke", _tujuan), ("Diagnosa", _diagnosa), ("Dokter", _dokter),
+                    ("Rujuk ke", _tujuan), ("Diagnosa", diagnosa), ("Dokter", _dokter),
                     ("Kategori rujuk", _kategori), ("Ambulance", _ambulance), ("Keterangan", _keterangan)),
                 _hapus,
                 _cetak,
@@ -74,7 +83,10 @@ internal sealed class RujukanKeluarWindow : FormDialog
                 _tersimpan = await _service.DaftarAsync(_noRawat);
                 _pilihan.ItemsSource = _tersimpan.Select(r => $"{r.NoRujuk} - {r.RujukKe}").Prepend(Baru).ToList();
                 // Kunjungan yang sudah dirujuk dibuka pada data terbaru agar tidak tercatat dua kali.
-                _pilihan.SelectedIndex = _tersimpan.Count > 0 ? 1 : 0;
+                var pilihan = _pilihNoRujuk is null ? -1 : _tersimpan.ToList().FindIndex(r => r.NoRujuk == _pilihNoRujuk);
+                if (_pilihNoRujuk is not null && pilihan < 0)
+                    throw new InvalidOperationException("Rujukan terpilih sudah dihapus. Muat ulang daftar lalu pilih rujukan yang masih tersedia.");
+                _pilihan.SelectedIndex = pilihan >= 0 ? pilihan + 1 : _tersimpan.Count > 0 ? 1 : 0;
                 _body.IsEnabled = true;
             }
             catch (Exception ex) { ErrorText.Text = $"Data rujukan tidak dapat dimuat: {ex.Message}"; }
@@ -117,6 +129,18 @@ internal sealed class RujukanKeluarWindow : FormDialog
         }
         catch (Exception ex) { ErrorText.Text = $"Gagal menghapus rujukan: {ex.Message}"; }
         finally { _body.IsEnabled = true; }
+    }
+
+    private async Task PilihDiagnosaAsync()
+    {
+        try
+        {
+            var penyakit = await SearchPickerDialog.ShowAsync<Row>(this, "Pilih Diagnosis",
+                async query => (IReadOnlyList<Row>)await _service.CariPenyakitAsync(query),
+                r => $"{r.S("kode")} - {r.S("nama")}");
+            if (penyakit is not null) _diagnosa.Text = $"{penyakit.S("kode")} - {penyakit.S("nama")}";
+        }
+        catch (Exception ex) { ErrorText.Text = $"Diagnosis tidak dapat dicari: {ex.Message}"; }
     }
 
     private void Isi(RujukanKeluarData? lama)

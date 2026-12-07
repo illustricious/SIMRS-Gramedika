@@ -2,7 +2,7 @@
 
 Diaudit 22 November 2026. Sumber: `simrskhanza/DlgReg.java` (handler tombol, baris 6794-7017 dan sekitarnya). Avalonia: `RegistrasiView.axaml(.cs)` dan `RegistrasiRepository`. Status per ID ada di [fitur.tsv](fitur.tsv); 348 popup klik kanan sudah dinilai sebelumnya, 27 tombol dan jendela dinilai di audit ini.
 
-Hasil tombol setelah perbaikan A-D: 4 selesai, 10 sebagian, 11 kurang, 1 ditunda; jendela sebagian. (Sebelum perbaikan: 3 selesai, 8 sebagian, 14 kurang, 1 ditunda.)
+Hasil tombol setelah perbaikan A-D: 4 selesai, 10 sebagian, 11 kurang, 1 ditunda; jendela sebagian. (Sebelum perbaikan: 3 selesai, 8 sebagian, 14 kurang, 1 ditunda.) Perkembangan Rujukan Keluar dirinci di bagian 27 November. Tanggal/jam mundur registrasi baru kini mengikuti `TANGGALMUNDUR` seperti bagian 7 Desember.
 
 ## Selisih terpenting (urut dampak)
 
@@ -98,7 +98,13 @@ Kode: `RegistrasiService.NomorAntreanAsync`, `DatabaseSettings`, `KoneksiDatabas
 - Profil koneksi memuat `URUTNOREG` (dokter, poli, dokter + poli), `BASENOREG` (registrasi, booking), dan `JADWALDOKTERDIREGISTRASI`. Bawaan tetap per dokter, dasar registrasi, tanpa kuota; samakan dengan `setting/database.xml` Khanza yang dipakai. Kuota tidak berlaku untuk Admin Utama dan poli IGDK.
 - Perbaikan: simpan registrasi IGD sebelumnya menomori dari jumlah baris hari itu (bisa bentrok setelah ada yang dihapus), selalu "Lama", dan melewati cek rawat inap. Sekarang memakai layanan registrasi yang sama; dokter wajib dan isian P.J. kosong mengikuti data pasien.
 - Pemeriksaan: MariaDB 11.4.8 sintetis untuk urutan nomor, booking, kuota, dan IGD; satu uji headless sementara untuk simpan IGD dan tampilan jendela koneksi. Dua loket bersamaan dan database RS belum diuji. Untuk mengulang, muat tabel terkait ke `simrs_antrean_fixture` kosong lalu set `SIMRS_ANTREAN_FIXTURE_PORT`.
-- Belum ada: daftar dokter dibatasi jadwal saat kuota aktif, dan tanggal-jam mundur.
+- Belum ada: daftar dokter dibatasi jadwal saat kuota aktif. Registrasi baru kini mendukung tanggal dan jam pilihan bila `TANGGALMUNDUR` mengizinkan; build berjalan, tetapi fixture dan klik UI khusus fitur ini belum dijalankan.
+
+## Tanggal dan jam mundur pada registrasi baru (7 Desember 2026)
+
+- `DlgReg.java` menonaktifkan tanggal serta pilihan waktu untuk pengguna selain Admin Utama bila `TANGGALMUNDUR=no`. Form Registrasi kini memakai kalender dan kolom jam; keduanya hanya dapat diubah saat pendaftaran baru dan ketika aturan profil mengizinkan. Jam menerima `HH:mm` atau `HH:mm:ss`.
+- `RegistrasiService` menerapkan kunci yang sama di lapisan layanan: waktu kiriman dipaksa ke waktu lokal sekarang untuk pengguna non-admin saat tanggal mundur terkunci. Tanggal pilihan menjadi dasar nomor rawat, nomor antrean, status Baru/Lama, biaya, kuota dan umur, seperti Java.
+- Edit registrasi yang sudah ada tetap tidak dapat mengubah tanggal/jam, sebagaimana `ganti()` pada Java tidak mengubah kolom tersebut. Build akan dicatat di sesi 96; fixture dan klik UI belum dijalankan.
 
 ## Pencocokan tracker dengan kode (27 November 2026)
 
@@ -110,7 +116,7 @@ Masih kurang di klik kanan Registrasi: Data Rekam Medis (133), Surat-Surat selai
 
 ## Rujukan Keluar dan Bukti Register (27 November 2026)
 
-- **Rujukan → Keluar** (juga dibuka setelah Set Status Dirujuk) menambah, mengubah, dan menghapus tabel `rujuk` dengan hak `rujukan_keluar` (`RujukanKeluarWindow.cs`, `RujukanKeluarService.cs`). Kunjungan yang sudah dirujuk dibuka pada data terbaru; pilihan **Data** memuat daftar rujukan kunjungan tersebut. Hapus memerlukan konfirmasi dan mengunci baris dengan pasangan nomor rawat + nomor rujuk. Nomor `R` + 9 angka diambil dari nomor terbesar di dalam kunci bernama; Java memakai jumlah baris, sehingga klien Java yang berjalan bersamaan masih dapat membuat nomor ganda. Status Dirujuk diubah setelah tersimpan (Java mengubahnya saat formulir dibuka) dan tidak diubah untuk pasien rawat inap. Belum ada: daftar lintas kunjungan, cetak daftar, dan pemilih diagnosa.
+- **Rujukan → Keluar** (juga dibuka setelah Set Status Dirujuk) menambah, mengubah, dan menghapus tabel `rujuk` dengan hak `rujukan_keluar` (`RujukanKeluarWindow.cs`, `RujukanKeluarService.cs`). Pilihan **Data** memuat daftar rujukan satu kunjungan; tab **Rujukan Keluar** menampilkan daftar lintas kunjungan, filter periode dan pencarian per nomor rujuk/rawat/RM, nama pasien, tujuan, tanggal, diagnosis, dan dokter, serta cetak PDF berkop dengan filter aktif. Buka/Ubah dari daftar mempertahankan nomor rujuk yang dipilih; hapus memerlukan konfirmasi dan mengunci pasangan nomor rawat + nomor rujuk. Tombol **Cari…** pada Diagnosis membuka pencarian master yang mengikuti `DlgCariPenyakit`: kode, nama, ciri, keterangan dan kategori, lalu mengisi `kode - nama`. Nomor `R` + 9 angka diambil dari nomor terbesar di dalam kunci bernama; Java memakai jumlah baris, sehingga klien Java yang berjalan bersamaan masih dapat membuat nomor ganda. Status Dirujuk diubah setelah tersimpan (Java mengubahnya saat formulir dibuka) dan tidak diubah untuk pasien rawat inap. Build lulus; tes, fixture dan klik UI belum dijalankan.
 - **Bukti Register:** label 1, 2, 3 kini memakai `rptBuktiRegister`, `rptBuktiRegister3`, `rptBuktiRegister8`, sesuai Java. Temuan pada pencocokan tracker di atas sudah diperbaiki. Format 3 memuat logo RS dari `setting.logo`.
 - **Surat Rujukan:** tombol pada formulir mencetak rujukan tersimpan sebagai PDF berkop RS (`SuratRujukanReport.cs`) dengan isi `rptSuratRujukan`: Tindakan merangkum rawat inap dokter, laboratorium, radiologi, dan operasi; Terapi memuat nama obat yang diberikan. QR tanda tangan: lihat bagian QR di bawah.
 - Fixture memakai tambahan tabel `rujuk`, `rawat_inap_dr`, `periksa_lab`, `periksa_radiologi`, `operasi`, `detail_pemberian_obat`, `databarang`.
