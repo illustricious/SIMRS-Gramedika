@@ -93,14 +93,14 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | RM Gawat Darurat → Penilaian BISHOP Score | kurang | 19825 |
 | RM Operasi → Pengkajian Pre Induksi | sebagian | 19592 |
 | RM Operasi → Check List Pre Operasi | sebagian | 19593 |
-| RM Operasi → Sign-In Sebelum Anestesi | kurang | 19594 |
+| RM Operasi → Sign-In Sebelum Anestesi | sebagian | 19594 |
 | RM Operasi → Time-Out Sebelum Insisi | kurang | 19595 |
 | RM Operasi → Sign-Out Sebelum Menutup Luka | kurang | 19596 |
 | RM Operasi → Check List Post Operasi | kurang | 19597 |
 | RM Operasi → Pengkajian Pre Operasi | sebagian | 19598 |
-| RM Operasi → Catatan Anestesi-Sedasi | kurang | 19599 |
-| RM Operasi → Pengkajian Pre Anestesi | kurang | 19600 |
-| RM Operasi → Check List Kesiapan Anestesi | kurang | 19601 |
+| RM Operasi → Catatan Anestesi-Sedasi | sebagian | 19599 |
+| RM Operasi → Pengkajian Pre Anestesi | sebagian | 19600 |
+| RM Operasi → Check List Kesiapan Anestesi | sebagian | 19601 |
 | RM Operasi → Skor Aldrette Pasca Anestesi | sebagian | 19602 |
 | RM Operasi → Skor Steward Pasca Anestesi | sebagian | 19603 |
 | RM Operasi → Skor Bromage Pasca Anestesi | sebagian | 19604 |

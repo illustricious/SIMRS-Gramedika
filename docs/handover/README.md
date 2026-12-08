@@ -34,10 +34,14 @@ Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOV
 | [Log 103](103-SESSION-2026-12-08.md) | Pemetaan aksi ubah saran dan kesan lab |
 | [Log 104](104-SESSION-2026-12-08.md) | Aksi ubah dan hapus jadwal praktik dokter |
 | [Log 105](105-SESSION-2026-12-08.md) | Hapus pengumuman display antrean |
+| [Log 109](109-SESSION-2026-12-08.md) | Pengkajian Pre Anestesi melalui FormKlinis |
+| [Log 110](110-SESSION-2026-12-08.md) | Catatan Anestesi-Sedasi melalui FormKlinis |
+| [Log 111](111-SESSION-2026-12-08.md) | Pintasan RM Operasi di menu pasien |
+| [Log 112](112-SESSION-2026-12-08.md) | Sign-In Sebelum Anestesi melalui FormKlinis |
 | [Handover agen lain](15-HANDOVER-AGEN-LAIN.md) | Posisi, aturan pemilik, lingkungan, uji klik dan pekerjaan berikutnya |
 
 ## Posisi terakhir
 
-Peta statis saat ini mencatat 1.206/2.202 pasangan tabel-aksi (55%). Sesi terbaru menambahkan filter jadwal dokter saat registrasi, aksi ubah/hapus Jadwal Praktik, dan hapus pengumuman Display. Fitur terbaru belum dibangun atau diuji. Rincian ada di [sesi 100–105](105-SESSION-2026-12-08.md) dan [handover aktif](15-HANDOVER-AGEN-LAIN.md).
+Peta statis terakhir mencatat 1.206/2.202 pasangan tabel-aksi (55%) dan belum mencakup sesi 109-112. Sesi terbaru menambahkan Sign-In Sebelum Anestesi ke FormKlinis; sesi 111 menambahkan pintasan konteks RM Operasi. Perubahan belum dibangun atau diuji. Rincian ada di [sesi 112](112-SESSION-2026-12-08.md), [sesi 111](111-SESSION-2026-12-08.md), dan [sesi 110](110-SESSION-2026-12-08.md).
 
 Build lama masih berada di `dist/` dan belum masuk Git; penghapusannya diblokir kebijakan otomatis. Data fixture lokal tidak dihapus karena proses `mysqld` masih berjalan. Log sesi terindeks di atas dipertahankan sebagai arsip, sementara ringkasan status lama yang berulang telah diringkas.

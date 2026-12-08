@@ -43,6 +43,12 @@ public sealed record FormKlinis(string Tile, string Judul, string Tabel, string 
     /// <summary>Selain Admin Utama, waktu catatan tidak boleh sebelum waktu registrasi.</summary>
     public bool CekWaktuRegistrasi { get; init; } = true;
 
+    /// <summary>Kolom tanggal-jam tambahan yang tidak boleh mendahului waktu registrasi.</summary>
+    public string[] KolomCekWaktuRegistrasi { get; init; } = [];
+
+    /// <summary>Kolom tanggal-jam tambahan yang ikut batas perubahan/penghapusan 48 jam.</summary>
+    public string[] KolomBatas48Jam { get; init; } = [];
+
     /// <summary>
     /// Data kunjungan yang ikut dibaca <see cref="Hitung"/> dan <see cref="Usul"/> tetapi tidak disimpan: jenis kelamin
     /// ("L"/"P"), umur saat daftar dan satuannya ("Th", "Bl", "Hr").
@@ -75,6 +81,9 @@ public sealed record FormKlinis(string Tile, string Judul, string Tabel, string 
 
     /// <summary>Formulir dengan dua petugas yang dapat dipilih dan berhak mengubah catatan.</summary>
     public string? KolomPemilikKedua { get; init; }
+
+    /// <summary>Jenis master untuk pemilik kedua bila berbeda dari pemilik utama.</summary>
+    public PemilikForm? JenisPemilikKedua { get; init; }
 
     public string KolomPemilik => KolomPemilikKhusus
         ?? Pemilik switch { PemilikForm.Dokter => "kd_dokter", PemilikForm.Pegawai => "nik", _ => "nip" };

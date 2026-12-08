@@ -150,6 +150,10 @@ public static class PatientContextMenu
                 Screen("Penatalaksanaan Terapi Okupasi", "btnPenatalaksanaanTerapiOkupasi"));
 
             MenuItem OperasiMenu() => Group("RM Operasi",
+                Screen("Sign-In Sebelum Anestesi", "btnSignInSebelumAnestesi"),
+                Screen("Pengkajian Pre Anestesi", "btnPenilaianPreAnastesi"),
+                Screen("Catatan Anestesi-Sedasi", "btnCatatanAnastesiSedasi"),
+                Screen("Check List Kesiapan Anestesi", "btnChecklistKesiapanAnestesi"),
                 Screen("Pengkajian Pre Induksi", "btnPenilaianPreInduksi"),
                 Screen("Pengkajian Pre Operasi", "btnPenilaianPreOperasi"),
                 Screen("Check List Pre Operasi", "btnChecklistPreOperasi"),
@@ -197,7 +201,12 @@ public static class PatientContextMenu
                     Group("Data Rekam Medis", [.. (kind is PatientMenuKind.Registration or PatientMenuKind.Emergency
                             ? new[] { ScreeningMenu(), PenilaianLainMenu(), RehabilitasiMenu(), OperasiMenu() }
                             : kind == PatientMenuKind.Visit && patient.IsInpatient
-                                ? new[] { Group("RM Operasi", Screen("Skor Bromage Pasca Anestesi", "btnSkorBromagePascaAnestesi")) }
+                                ? new[] { Group("RM Operasi",
+                                    Screen("Sign-In Sebelum Anestesi", "btnSignInSebelumAnestesi"),
+                                    Screen("Pengkajian Pre Anestesi", "btnPenilaianPreAnastesi"),
+                                    Screen("Catatan Anestesi-Sedasi", "btnCatatanAnastesiSedasi"),
+                                    Screen("Check List Kesiapan Anestesi", "btnChecklistKesiapanAnestesi"),
+                                    Screen("Skor Bromage Pasca Anestesi", "btnSkorBromagePascaAnestesi")) }
                                 : Array.Empty<MenuItem>()), identity,
                         kind == PatientMenuKind.Registration ? PatientReport("Resume Pasien", "btnResumePasien") : Entry("Resume Pasien"), history, FormulirMenu()]),
                     Group("Permintaan", kind == PatientMenuKind.Registration

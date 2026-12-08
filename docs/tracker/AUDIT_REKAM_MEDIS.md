@@ -1,5 +1,11 @@
 # Audit formulir rekam medis (29 November 2026)
 
+## Pengkajian Pre Anestesi - 8 Desember 2026
+
+`btnPenilaianPreAnastesi` kini memakai FormKlinis untuk seluruh kolom tabel `penilaian_pre_anestesi`. Diagnosis dan rencana tindakan wajib diisi; pemilik adalah dokter, sesuai izin `penilaian_pre_anestesi`. Pilihan kebiasaan, ASA, dan rencana anestesi memakai nilai enum yang tercantum di skema Khanza. Tanggal operasi dan waktu mulai puasa menggunakan editor tanggal-jam; tanggal operasi juga tidak boleh mendahului registrasi dan ikut diperiksa pada batas ubah/hapus 48 jam.
+
+Form tersedia melalui Menu M, katalog Formulir Rekam Medis, dan menu klinis Rawat Jalan. Layar memakai FormKlinis generik dan PDF bersama, bukan laporan Jasper khusus. Implementasi belum dibangun atau diuji fixture/klik pada sesi ini; penggunaan berdampingan dengan Khanza Java juga belum diperiksa.
+
 ## Skor Bromage Pasca Anestesi — 7 Desember 2026
 
 Tile `btnSkorBromagePascaAnestesi` memakai FormKlinis pada tabel `skor_bromage_pasca_anestesi`, satu skor per kunjungan dan waktu. Pilihan tunggal untuk gerakan tungkai memetakan nilai 0–3 berdasarkan urutan Java; nilai awal adalah pilihan terakhir (3), juga mengikuti `emptTeks()` Java. Keterangan hasil menyebut pasien dapat dipindahkan dari ruang pemulihan bila nilai <= 2. Keputusan keluar dan instruksi tetap teks bebas. Petugas login menjadi pemilik (`nip`); dokter dipilih dari master dokter. Menu klik kanan pada daftar Rawat Inap juga menyediakan pintasan RM Operasi khusus Bromage dengan pemeriksaan izin form.
@@ -23,6 +29,18 @@ Menu M menyediakan laporan seluruh isian dan aksi Isi/Ubah. Formulir juga tersed
 Tile `btnChecklistKesiapanAnestesi` memakai FormKlinis pada tabel `checklist_kesiapan_anestesi`, satu checklist per kunjungan per waktu. Form mencakup tindakan dan teknik anestesi, dokter anestesi, 38 pilihan Ya/Tidak dengan nilai awal Tidak, dan keterangan lainnya. Label mengikuti enam kelompok Java: listrik, gas medis, mesin anestesi, manajemen jalan napas, lain-lain, serta obat-obat. Dokter dipilih dari tabel `dokter`; akun petugas yang login menjadi asisten dan pemilik pada kolom `nip`.
 
 Simpan mewajibkan kunjungan, dokter, petugas, tindakan, teknik, dan pilihan checklist. Batas ubah/hapus 48 jam, kepemilikan petugas, waktu minimal registrasi, Admin Utama, dan penguncian tanggal `TANGGALMUNDUR` mengikuti handler Java. Menu M menampilkan seluruh isian dan aksi Isi/Ubah. Katalog Formulir Rekam Medis menyediakan form ini pada konteks pasien. Cetak memakai PDF generik sebagai pengganti HTML/Jasper Java. Tabel masuk fixture sintetis. Build bersih; fixture lengkap (simpan/ubah/hapus, laporan dan PDF sintetis) serta buka/klik headless lulus untuk kelima formulir pasca-anestesi pada sesi 91. Penggunaan berdampingan dengan Java belum diverifikasi.
+
+## Catatan Anestesi-Sedasi - 8 Desember 2026
+
+Tile `btnCatatanAnastesiSedasi` sekarang memakai FormKlinis pada tabel `catatan_anestesi_sedasi`. Semua kolom klinis tersedia: tim operasi, diagnosis dan tindakan, pemeriksaan pre-induksi, pilihan alat dan monitoring, status ASA/alergi, perencanaan anestesi, serta keputusan lanjut atau batal. Dokter anestesi menjadi pemilik catatan; dokter bedah dan dua petugas dipilih dari master dan wajib diisi bersama tiga kolom diagnosis/tindakan wajib pada handler simpan Java. Nilai enum mengikuti DDL dan Java. Daftar Menu M, formulir per kunjungan, ubah/hapus, dan PDF generik memakai alur bersama.
+
+Waktu minimal registrasi, kunci tanggal mundur, izin, pemilik dokter anestesi, dan batas ubah/hapus 48 jam mengikuti handler Java. Tanggal catatan dan identitas tim disimpan mengikuti kunci tabel. Menu M, katalog formulir, dan submenu RM Operasi pada konteks pasien kini membuka form. Perbedaan: PDF generik menggantikan HTML/Jasper Java; cetak daftar khusus belum disamakan. Build, fixture, klik UI, dan pemakaian berdampingan dengan Khanza belum dijalankan.
+
+## Sign-In Sebelum Anestesi - 8 Desember 2026
+
+Tile `btnSignInSebelumAnestesi` memakai FormKlinis pada tabel `signin_sebelum_anestesi`. Form mencakup SN/CN, tindakan, dokter bedah/anestesi, konfirmasi identitas, area operasi, alergi, risiko aspirasi/perdarahan, jalur IV dan kesiapan alat/obat. Enum dan batas teks mengikuti DDL/handler Java. Pemilik utama memakai `nip_perawat_ok`; pemilik kedua `kd_dokter_anestesi`, sehingga kedua petugas tersimpan dapat mengubah dan menghapus. FormKlinis kini dapat mencari nama master dan QR pemilik kedua dengan tipe berbeda.
+
+Java tidak menerapkan batas 48 jam, batas waktu registrasi, atau kunci tanggal mundur pada handler ini; pengaturan itu dinonaktifkan. Java hanya mensyaratkan SN/CN, tindakan, dan dokter bedah/anestesi. Gramedika juga meminta pemilik utama Petugas OK dipilih karena mesin form mensyaratkan pemilik catatan; ini menjaga identitas FK dan izin pemilik, tetapi lebih ketat dari jalur simpan Java yang membolehkan NIP Petugas OK kosong. Menu M, menu klinis Rawat Jalan, submenu RM Operasi Registrasi dan konteks Rawat Inap membuka formulir. PDF generik menggantikan HTML/Jasper; build, fixture, klik UI, dan penggunaan berdampingan dengan Java belum diuji.
 
 ## Hemodialisa — 7 Desember 2026
 

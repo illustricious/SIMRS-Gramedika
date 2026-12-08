@@ -116,6 +116,15 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
         await NamaPemilikAsync(db, pemilik);
         if (!user.IsAdminUtama && form.CekWaktuRegistrasi && waktu < kunjungan.Registrasi)
             throw new InvalidOperationException($"Waktu catatan minimal {kunjungan.Registrasi:dd-MM-yyyy HH:mm:ss}, sesuai waktu registrasi.");
+        if (!user.IsAdminUtama)
+        {
+            foreach (var kolom in form.KolomCekWaktuRegistrasi)
+            {
+                var teksWaktu = nilai.GetValueOrDefault(kolom, "");
+                if (teksWaktu.Length > 0 && DateTime.ParseExact(teksWaktu, "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) < kunjungan.Registrasi)
+                    throw new InvalidOperationException($"{form.Isian.First(i => i.Kolom == kolom).Label} tidak boleh sebelum waktu registrasi {kunjungan.Registrasi:dd-MM-yyyy HH:mm:ss}.");
+            }
+        }
 
         var kolom = new List<string> { "no_rawat", form.KolomTanggal };
         var args = new List<object?> { noRawat, form.KolomJam is null && !form.TanggalSaja ? waktu : waktu.Date };
@@ -212,7 +221,7 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
             ?? throw new InvalidOperationException("Catatan sudah tidak ada. Muat ulang daftar.");
         var terbaru = Baca(row);
         var kodeKedua = form.KolomPemilikKedua is { } kolom ? terbaru.Isi.GetValueOrDefault(kolom, "") : "";
-        var namaKedua = kodeKedua.Length > 0 ? await NamaPemilikAsync(db, kodeKedua) : null;
+        var namaKedua = kodeKedua.Length > 0 ? await NamaPemilikKeduaAsync(db, kodeKedua) : null;
         var idKedua = kodeKedua.Length > 0 ? await TandaTanganSurat.IdAsync(db, kodeKedua) : null;
         return new(await KunjunganAsync(db), terbaru, await TandaTanganSurat.IdAsync(db, terbaru.Pemilik), namaKedua, idKedua);
     }
@@ -228,10 +237,19 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
         var tersimpan = Baca(row);
         if (!tersimpan.Pemilik.Equals(user.UserId, StringComparison.OrdinalIgnoreCase) &&
             !(form.KolomPemilikKedua is { } kedua && tersimpan.Isi.GetValueOrDefault(kedua, "").Equals(user.UserId, StringComparison.OrdinalIgnoreCase)))
-            throw new InvalidOperationException($"Hanya bisa diubah atau dihapus oleh {form.SebutanPemilik} yang bersangkutan.");
+            throw new InvalidOperationException(form.KolomPemilikKedua is null
+                ? $"Hanya bisa diubah atau dihapus oleh {form.SebutanPemilik} yang bersangkutan."
+                : "Hanya salah satu pemilik catatan yang tersimpan yang boleh mengubah atau menghapus catatan ini.");
         var sekarang = (DateTime)(await db.ScalarAsync("SELECT NOW()"))!;
         if (form.Batas48Jam && sekarang - tersimpan.Waktu > Batas)
             throw new InvalidOperationException("Perubahan atau penghapusan data tidak boleh lebih dari 2 x 24 jam.");
+        foreach (var kolom in form.KolomBatas48Jam)
+        {
+            var teksWaktu = tersimpan.Isi.GetValueOrDefault(kolom, "");
+            if (teksWaktu.Length > 0 && DateTime.TryParseExact(teksWaktu, "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture,
+                    DateTimeStyles.None, out var waktuKolom) && sekarang - waktuKolom > Batas)
+                throw new InvalidOperationException("Perubahan atau penghapusan data tidak boleh lebih dari 2 x 24 jam dari tanggal operasi.");
+        }
     }
 
     private Dictionary<string, string> Periksa(IReadOnlyDictionary<string, string> isi, CatatanKlinis? lama,
@@ -280,6 +298,19 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
         PemilikForm.Pegawai => ("pegawai", "nik", "nama"),
         _ => ("petugas", "nip", "nama"),
     };
+
+    private async Task<string> NamaPemilikKeduaAsync(Db db, string kode)
+    {
+        var jenis = form.JenisPemilikKedua ?? form.Pemilik;
+        var (tabel, kolom, nama) = jenis switch
+        {
+            PemilikForm.Dokter => ("dokter", "kd_dokter", "nm_dokter"),
+            PemilikForm.Pegawai => ("pegawai", "nik", "nama"),
+            _ => ("petugas", "nip", "nama"),
+        };
+        return (await db.FirstAsync($"SELECT {nama} AS nama FROM {tabel} WHERE {kolom}=@p0", kode))?.S("nama")
+            ?? throw new InvalidOperationException($"Pemilik kedua {kode} tidak terdaftar sebagai {jenis.ToString().ToLowerInvariant()}.");
+    }
 
     private (string Syarat, object?[] Args) Kunci(CatatanKlinis catatan, int mulai, string awalan = "")
     {

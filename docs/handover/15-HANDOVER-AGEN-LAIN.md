@@ -12,8 +12,12 @@ Perubahan terbaru yang belum dibangun atau diuji:
 - Jadwal Praktik mendukung tambah, ubah dan hapus. Update menggunakan kunci jadwal lama; hapus meminta konfirmasi.
 - Display antrean mendukung hapus pengumuman dan gambar, dengan pemeriksaan izin serta konfirmasi.
 - Peta mengenali aksi tabel dinamis `runtext` dan `runtextapotek`.
+- Pengkajian Pre Anestesi kini memakai FormKlinis untuk tambah, ubah, hapus dan cetak; sesi 109 belum dibangun atau diuji.
+- Catatan Anestesi-Sedasi kini memakai FormKlinis dengan data tim operasi, pemeriksaan, monitoring, ASA dan rencana anestesi; sesi 110 belum dibangun atau diuji.
+- Pintasan tiga form anestesi kini tersedia di menu sidebar Rawat Jalan dan submenu RM Operasi pada konteks Registrasi/IGD dan Rawat Inap; sesi 111 belum dibangun atau diuji.
+- Sign-In Sebelum Anestesi kini mendukung tambah/ubah/hapus di FormKlinis, dengan pemilik Petugas OK atau dokter anestesi; sesi 112 belum dibangun atau diuji.
 
-Lihat [sesi 100–105](README.md#mulai-sesi-berikutnya), [audit Registrasi](../tracker/AUDIT_REGISTRASI.md), dan [prioritas](../tracker/PRIORITAS.md). Perubahan sesi 100–105 menjadi bagian workspace saat ini. EXE lokal 0.5.0 tanggal 7 Desember dan beberapa direktori publish lama masih ada di `dist/` (diabaikan Git); penghapusannya tertahan oleh blokir kebijakan otomatis. Folder fixture sekitar 3 GB juga tidak disentuh karena proses `mysqld` sedang berjalan. EXE tidak disimpan di Git.
+Lihat [sesi 100-105 dan 109-112](README.md#mulai-sesi-berikutnya), [audit Registrasi](../tracker/AUDIT_REGISTRASI.md), [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md), dan [prioritas](../tracker/PRIORITAS.md). Perubahan sesi 100-112 menjadi bagian workspace saat ini. EXE dan beberapa direktori publish lama masih ada di `dist/` (diabaikan Git); jangan hapus tanpa diminta. Folder fixture sekitar 3 GB juga tidak disentuh karena proses `mysqld` sedang berjalan. EXE tidak disimpan di Git.
 
 ## Mulai bekerja
 
@@ -34,7 +38,7 @@ Lihat [sesi 100–105](README.md#mulai-sesi-berikutnya), [audit Registrasi](../t
 
 ## Batas verifikasi saat ini
 
-Fitur sesi 100–105 belum dibangun, dijalankan lewat UI, atau diuji fixture pada sesi ini. Database rumah sakit dan penggunaan berdampingan dengan klien Java belum diuji. Peta fungsi membaca pasangan tabel-aksi secara statis; ia tidak memastikan validasi, jurnal, cetak, izin, atau semua cabang alur setara.
+Fitur sesi 100-105 dan 109 belum dibangun, dijalankan lewat UI, atau diuji fixture pada sesi ini. Database rumah sakit dan penggunaan berdampingan dengan klien Java belum diuji. Peta fungsi membaca pasangan tabel-aksi secara statis; ia tidak memastikan validasi, jurnal, cetak, izin, atau semua cabang alur setara.
 
 ## Keputusan pemilik
 

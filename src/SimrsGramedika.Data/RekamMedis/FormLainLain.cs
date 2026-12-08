@@ -137,6 +137,96 @@ internal static class FormLainLain
         return [.. isian];
     }
 
+    private static IsianKlinis[] IsianCatatanAnestesiSedasi()
+    {
+        var isian = new List<IsianKlinis>
+        {
+            new("kd_dokter_bedah", "Dokter Bedah", 20, Wajib: true, Bagian: "Tim dan Diagnosis",
+                LookupSql: "SELECT kd_dokter AS kode,nm_dokter AS nama FROM dokter ORDER BY nm_dokter"),
+            new("nip_perawat_anestesi", "Petugas Anestesi", 20, Wajib: true,
+                LookupSql: "SELECT nip AS kode,nama FROM petugas ORDER BY nama"),
+            new("nip_perawat_ok", "Petugas Kamar Operasi", 20, Wajib: true,
+                LookupSql: "SELECT nip AS kode,nama FROM petugas ORDER BY nama"),
+            new("diagnosa_pre_bedah", "Diagnosis Pra Bedah", 50, Wajib: true),
+            new("tindakan_jenis_pembedahan", "Tindakan / Jenis Pembedahan", 50, Wajib: true),
+            new("diagnosa_pasca_bedah", "Diagnosis Pasca Bedah", 50, Wajib: true),
+            new("pre_induksi_jam", "Jam Pre Induksi", 10, Bagian: "Pemeriksaan Pre Induksi"),
+            new("pre_induksi_td", "Tensi", 8), new("pre_induksi_nadi", "Nadi", 5),
+            new("pre_induksi_rr", "Pernapasan", 5), new("pre_induksi_suhu", "Suhu", 5),
+            new("pre_induksi_o2", "Saturasi O2", 5), new("pre_induksi_tb", "Tinggi Badan", 5),
+            new("pre_induksi_bb", "Berat Badan", 5),
+            new("pre_induksi_kesadaran", "Kesadaran", Pilihan: ["Compos Mentis", "Somnolence", "Sopor", "Coma", "Alert", "Confusion", "Voice", "Pain", "Unresponsive", "Apatis", "Delirium"]),
+            new("pre_induksi_rhesus", "Rhesus", Pilihan: ["+", "-"]),
+            new("pre_induksi_hb", "Hemoglobin", 5), new("pre_induksi_ht", "Hematokrit", 5),
+            new("pre_induksi_leko", "Leukosit", 5), new("pre_induksi_trombo", "Trombosit", 5),
+            new("pre_induksi_btct", "BT / CT", 5), new("pre_induksi_gds", "Gula Darah Sewaktu", 5),
+            new("pre_induksi_lainlain", "Pemeriksaan Lain", 30),
+        };
+
+        void Enum(string kolom, string label, string? bagian, params string[] pilihan) =>
+            isian.Add(new(kolom, label, Pilihan: pilihan, Bagian: bagian));
+        void Teks(string kolom, string label, int maks, string? bagian = null) =>
+            isian.Add(new(kolom, label, maks, Bagian: bagian));
+
+        Enum("teknik_alat_hiopotensi", "Hiopotensi", "Teknik dan Alat", "Tidak", "Ya");
+        Enum("teknik_alat_tci", "TCI", null, "Tidak", "Ya");
+        Enum("teknik_alat_cpb", "CPB", null, "Tidak", "Ya");
+        Enum("teknik_alat_ventilasi", "Ventilasi", null, "Tidak", "Ya");
+        Enum("teknik_alat_broncoskopy", "Bronkoskopi", null, "Tidak", "Ya");
+        Enum("teknik_alat_glidescopi", "Glidescope", null, "Tidak", "Ya");
+        Enum("teknik_alat_usg", "USG", null, "Tidak", "Ya");
+        Enum("teknik_alat_stimulator_saraf", "Stimulator Saraf", null, "Tidak", "Ya");
+        Teks("teknik_alat_lainlain", "Alat Lain", 100);
+        Enum("monitoring_ekg", "EKG", "Monitoring", "Tidak", "Ya");
+        Teks("monitoring_ekg_keterangan", "Keterangan EKG", 50);
+        Enum("monitoring_arteri", "Arteri", null, "Tidak", "Ya");
+        Teks("monitoring_arteri_keterangan", "Keterangan Arteri", 50);
+        Enum("monitoring_cvp", "CVP", null, "Tidak", "Ya");
+        Teks("monitoring_cvp_keterangan", "Keterangan CVP", 50);
+        foreach (var (kolom, label) in new[] {
+            ("monitoring_etco", "EtCO2"), ("monitoring_stetoskop", "Stetoskop"), ("monitoring_nibp", "NIBP"),
+            ("monitoring_ngt", "NGT"), ("monitoring_bis", "BIS"), ("monitoring_cath_a_pulmo", "Cath A Pulmo"),
+            ("monitoring_spo2", "SpO2"), ("monitoring_kateter", "Kateter Urine"), ("monitoring_temp", "Temperatur") })
+            Enum(kolom, label, null, "Tidak", "Ya");
+        Teks("monitoring_lainlain", "Monitoring Lain", 100);
+        Enum("status_fisik_asa", "Status Fisik ASA", "Status Fisik", "1", "2", "3", "4", "5", "E");
+        isian.Add(new("status_fisik_alergi", "Alergi", Pilihan: ["Tidak", "Ya"], Wajib: true, Awal: "Tidak", Bagian: "Status Fisik"));
+        Teks("status_fisik_alergi_keterangan", "Keterangan Alergi", 50);
+        Teks("status_fisik_penyulit_sedasi", "Penyulit Pra Anestesi / Sedasi", 150, "Perencanaan Anestesi");
+        Enum("perencanaan_lanjut", "Lanjut Tindakan", null, "Ya", "Tidak");
+        Enum("perencanaan_lanjut_sedasi", "Sedasi", null, "Tidak", "Sedang", "Dalam", "Lain-lain");
+        Teks("perencanaan_lanjut_sedasi_keterangan", "Keterangan Sedasi", 30);
+        Enum("perencanaan_lanjut_spinal", "Spinal", null, "Tidak", "Ya");
+        Enum("perencanaan_lanjut_anestesi_umum", "Anestesi Umum", null, "Tidak", "Ya");
+        Teks("perencanaan_lanjut_anestesi_umum_keterangan", "Keterangan Anestesi Umum", 30);
+        Enum("perencanaan_lanjut_blok_perifer", "Blok Perifer", null, "Tidak", "Ya");
+        Teks("perencanaan_lanjut_blok_perifer_keterangan", "Keterangan Blok Perifer", 30);
+        Enum("perencanaan_lanjut_epidural", "Epidural", null, "Tidak", "Ya");
+        Enum("perencanaan_batal", "Batal Tindakan", "Keputusan", "Tidak", "Ya");
+        Teks("perencanaan_batal_alasan", "Alasan / Keterangan Batal Tindakan", 150);
+        return [.. isian];
+    }
+
+    private static IsianKlinis[] IsianSignInSebelumAnestesi() =>
+    [
+        new("sncn", "SN/CN", 25, Wajib: true, Bagian: "Identitas Pasien dan Tindakan"),
+        new("tindakan", "Tindakan", 50, Wajib: true),
+        new("kd_dokter_bedah", "Dokter Bedah", 20, Wajib: true,
+            LookupSql: "SELECT kd_dokter AS kode,nm_dokter AS nama FROM dokter ORDER BY nm_dokter"),
+        new("kd_dokter_anestesi", "Dokter Anestesi", 20, Wajib: true,
+            LookupSql: "SELECT kd_dokter AS kode,nm_dokter AS nama FROM dokter ORDER BY nm_dokter"),
+        new("identitas", "Identitas pasien dikonfirmasi", Pilihan: ["Ya", "Tidak"], Bagian: "Sign-In"),
+        new("penandaan_area_operasi", "Penandaan Area Operasi", Pilihan: ["Ada", "Tidak Ada", "Tidak Diperlukan"]),
+        new("alergi", "Alergi", 30),
+        new("resiko_aspirasi", "Risiko Aspirasi", Pilihan: ["Ada", "Tidak Ada"]),
+        new("resiko_aspirasi_rencana_antisipasi", "Rencana Antisipasi Risiko Aspirasi", 50),
+        new("resiko_kehilangan_darah", "Risiko Kehilangan Darah", Pilihan: ["Tidak Ada", "Ada"]),
+        new("resiko_kehilangan_darah_line", "Jalur IV Line", 30),
+        new("resiko_kehilangan_darah_rencana_antisipasi", "Rencana Antisipasi Kehilangan Darah", 50),
+        new("kesiapan_alat_obat_anestesi", "Kesiapan Alat dan Obat Anestesi", Pilihan: ["Lengkap", "Pulsa Oximetri", "Tidak Lengkap"]),
+        new("kesiapan_alat_obat_anestesi_rencana_antisipasi", "Rencana Antisipasi Kesiapan Alat", 50),
+    ];
+
     private static readonly string[][] SkalaAldrette =
     [
         ["Tidak Sanggup Menggerakan Satupun Anggota Gerak", "Sanggup Gerak 2 Anggota Tubuh", "Sanggup Gerak 4 Anggota Tubuh"],
@@ -1241,6 +1331,76 @@ internal static class FormLainLain
         CekWaktuRegistrasi = false,
     };
 
+    public static readonly FormKlinis PenilaianPreAnestesi = new(
+        "btnPenilaianPreAnastesi", "Pengkajian Pre Anestesi", "penilaian_pre_anestesi",
+        "penilaian_pre_anestesi", PemilikForm.Dokter,
+        [
+            new("tanggal_operasi", "Tanggal Operasi", 19, Bagian: "Rencana Operasi", TanggalJam: true),
+            new("diagnosa", "Diagnosis", 100, Wajib: true),
+            new("rencana_tindakan", "Rencana Tindakan", 100, Wajib: true),
+            new("tb", "Tinggi Badan (cm)", 5, Bagian: "Tanda Vital"),
+            new("bb", "Berat Badan (kg)", 5),
+            new("td", "Tekanan Darah (mmHg)", 8),
+            new("io2", "FiO2", 5),
+            new("nadi", "Nadi (x/menit)", 5),
+            new("pernapasan", "Pernapasan (x/menit)", 5),
+            new("suhu", "Suhu (°C)", 5),
+            new("fisik_cardiovasculer", "Kardiovaskular", 100, Bagian: "Pemeriksaan Fisik"),
+            new("fisik_paru", "Paru", 100),
+            new("fisik_abdomen", "Abdomen", 100),
+            new("fisik_extrimitas", "Ekstremitas", 100),
+            new("fisik_endokrin", "Endokrin", 100),
+            new("fisik_ginjal", "Ginjal", 100),
+            new("fisik_obatobatan", "Obat-obatan", 100),
+            new("fisik_laborat", "Laboratorium", 100),
+            new("fisik_penunjang", "Pemeriksaan Penunjang", 100),
+            new("riwayat_penyakit_alergiobat", "Alergi Obat", 50, Bagian: "Riwayat Penyakit"),
+            new("riwayat_penyakit_alergilainnya", "Alergi Lainnya", 50),
+            new("riwayat_penyakit_terapi", "Terapi yang Sedang Dijalani", 100),
+            new("riwayat_kebiasaan_merokok", "Merokok", Pilihan: ["Tidak", "Ya"], Bagian: "Riwayat Kebiasaan"),
+            new("riwayat_kebiasaan_ket_merokok", "Jumlah Rokok", 5),
+            new("riwayat_kebiasaan_alkohol", "Konsumsi Alkohol", Pilihan: ["Tidak", "Ya"]),
+            new("riwayat_kebiasaan_ket_alkohol", "Jumlah Alkohol", 5),
+            new("riwayat_kebiasaan_obat", "Konsumsi Obat", Pilihan: ["-", "Obat Obatan", "Vitamin", "Jamu Jamuan"]),
+            new("riwayat_kebiasaan_ket_obat", "Keterangan Obat", 100),
+            new("riwayat_medis_cardiovasculer", "Riwayat Kardiovaskular", 100, Bagian: "Riwayat Medis"),
+            new("riwayat_medis_respiratory", "Riwayat Respirasi", 100),
+            new("riwayat_medis_endocrine", "Riwayat Endokrin", 100),
+            new("riwayat_medis_lainnya", "Riwayat Medis Lainnya", 100),
+            new("asa", "Klasifikasi ASA", Pilihan: ["1", "2", "3", "4", "5", "E", "2E", "3E", "4E", "5E"]),
+            new("puasa", "Mulai Puasa", 19, Bagian: "Rencana Anestesi", TanggalJam: true),
+            new("rencana_anestesi", "Rencana Anestesi", Pilihan: ["GA", "RA Spinal", "RA Epidural", "RA Combined", "Blok Syaraf"]),
+            new("rencana_perawatan", "Rencana Perawatan", 40),
+            new("catatan_khusus", "Catatan Khusus", 100),
+        ])
+    {
+        Kelompok = FormKlinisKatalog.Operasi,
+        KolomCekWaktuRegistrasi = ["tanggal_operasi"],
+        KolomBatas48Jam = ["tanggal_operasi"],
+    };
+
+    public static readonly FormKlinis CatatanAnestesiSedasi = new(
+        "btnCatatanAnastesiSedasi", "Catatan Anestesi-Sedasi", "catatan_anestesi_sedasi",
+        "catatan_anestesi_sedasi", PemilikForm.Dokter, IsianCatatanAnestesiSedasi())
+    {
+        KolomPemilikKhusus = "kd_dokter_anestesi",
+        DaftarLengkap = true,
+        Kelompok = FormKlinisKatalog.Operasi,
+    };
+
+    public static readonly FormKlinis SignInSebelumAnestesi = new(
+        "btnSignInSebelumAnestesi", "Sign-In Sebelum Anestesi", "signin_sebelum_anestesi",
+        "signin_sebelum_anestesi", PemilikForm.Petugas, IsianSignInSebelumAnestesi())
+    {
+        KolomPemilikKhusus = "nip_perawat_ok",
+        KolomPemilikKedua = "kd_dokter_anestesi",
+        JenisPemilikKedua = PemilikForm.Dokter,
+        Batas48Jam = false,
+        CekWaktuRegistrasi = false,
+        IkutKunciTanggal = false,
+        Kelompok = FormKlinisKatalog.Operasi,
+    };
+
     public static readonly FormKlinis PenilaianPreOperasi = new(
         "btnPenilaianPreOperasi", "Pengkajian Pre Operasi", "penilaian_pre_operasi",
         "penilaian_pre_operasi", PemilikForm.Dokter,
@@ -1472,9 +1632,9 @@ internal static class FormLainLain
     };
 
     public static IReadOnlyList<FormKlinis> Semua =>
-        [PenilaianPasienTerminal, UjiFungsiKfr, PenatalaksanaanTerapiOkupasi, Hemodialisa, ChecklistKesiapanAnestesi, SkorAldrettePascaAnestesi,
+        [PenilaianPasienTerminal, UjiFungsiKfr, PenatalaksanaanTerapiOkupasi, Hemodialisa, ChecklistKesiapanAnestesi, CatatanAnestesiSedasi, SignInSebelumAnestesi, SkorAldrettePascaAnestesi,
             SkorStewardPascaAnestesi, SkorBromagePascaAnestesi, PenilaianTerapiWicara,
-            PenilaianPsikologi, PenilaianPsikologiKlinis, PenilaianPreInduksi, PenilaianPreOperasi, ChecklistPreOperasi, ChecklistPostOperasi,
+            PenilaianPsikologi, PenilaianPsikologiKlinis, PenilaianPreInduksi, PenilaianPreAnestesi, PenilaianPreOperasi, ChecklistPreOperasi, ChecklistPostOperasi,
             CatatanMpp, EvaluasiAwalMpp, PengkajianPaskaOperasi, EdukasiPasienKeluargaRalan, PenilaianUlangNyeri, CatatanAdimeGizi, AsuhanGizi,
             PasienImunitasRendah, PasienPenyakitMenular, PenilaianTambahanGeriatri, PenilaianPasienKeracunan,
             PenilaianDerajatDehidrasi, PenilaianGrace, PenilaianBishop, PenilaianKorbanKekerasan, PenilaianFisioterapi,

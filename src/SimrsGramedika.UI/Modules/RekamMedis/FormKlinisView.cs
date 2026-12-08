@@ -18,6 +18,49 @@ namespace SimrsGramedika.UI.Modules.RekamMedis;
 /// <summary>Layar isian satu formulir rekam medis untuk satu kunjungan, dibangun dari <see cref="FormKlinis"/>.</summary>
 public sealed class FormKlinisView : PageView
 {
+    private sealed class TanggalJamBox : StackPanel
+    {
+        private readonly CalendarDatePicker _tanggal = new()
+        {
+            SelectedDateFormat = CalendarDatePickerFormat.Custom,
+            CustomDateFormatString = "dd/MM/yyyy",
+            Width = 140,
+        };
+        private readonly TextBox _jam = new() { PlaceholderText = "HH:mm:ss", MaxLength = 8, Width = 95 };
+
+        public TanggalJamBox()
+        {
+            Orientation = Avalonia.Layout.Orientation.Horizontal;
+            Spacing = 8;
+            Children.Add(_tanggal);
+            Children.Add(_jam);
+        }
+
+        public string Nilai
+        {
+            get
+            {
+                var tanggal = _tanggal.SelectedDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? "";
+                var jam = (_jam.Text ?? "").Trim();
+                return tanggal.Length == 0 && jam.Length == 0 ? "" : $"{tanggal} {jam}";
+            }
+        }
+
+        public void Atur(string nilai)
+        {
+            if (DateTime.TryParseExact(nilai, "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture,
+                    DateTimeStyles.None, out var waktu))
+            {
+                _tanggal.SelectedDate = waktu.Date;
+                _jam.Text = waktu.ToString("HH:mm:ss", CultureInfo.InvariantCulture);
+                return;
+            }
+
+            _tanggal.SelectedDate = null;
+            _jam.Text = nilai;
+        }
+    }
+
     private readonly FormKlinis _form;
     private readonly string _noRawat;
     private readonly AuthenticatedUser _user;
@@ -240,6 +283,10 @@ public sealed class FormKlinisView : PageView
             pilihan.SelectionChanged += (_, _) => Hitung();
             kontrol = pilihan;
         }
+        else if (f.TanggalJam)
+        {
+            kontrol = new TanggalJamBox();
+        }
         else if (f.Tanggal)
         {
             kontrol = new CalendarDatePicker { SelectedDateFormat = CalendarDatePickerFormat.Custom, CustomDateFormatString = "dd/MM/yyyy" };
@@ -265,6 +312,7 @@ public sealed class FormKlinisView : PageView
     {
         LookupBox l => l.Kode,
         ComboBox c => c.SelectedItem as string ?? "",
+        TanggalJamBox d => d.Nilai,
         CalendarDatePicker p => p.SelectedDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? "",
         TextBox t => t.Text ?? "",
         _ => "",
@@ -273,6 +321,7 @@ public sealed class FormKlinisView : PageView
     private void Atur(IsianKlinis f, string nilai)
     {
         if (_editors[f.Kolom] is LookupBox l) l.Kode = nilai;
+        else if (_editors[f.Kolom] is TanggalJamBox d) d.Atur(nilai);
         else if (_editors[f.Kolom] is CalendarDatePicker p)
             p.SelectedDate = DateTime.TryParseExact(nilai, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var tanggal)
                 ? tanggal : null;
@@ -347,7 +396,9 @@ public sealed class FormKlinisView : PageView
         _grid.SelectedItem = null;
         _mengisi = true;
         foreach (var f in _form.Isian)
-            Atur(f, f.Tanggal ? DateTime.Today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) : f.Awal ?? f.Pilihan?[0] ?? "");
+            Atur(f, f.Tanggal ? DateTime.Today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
+                : f.TanggalJam ? DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)
+                : f.Awal ?? f.Pilihan?[0] ?? "");
         _mengisi = false;
         _usul = new();
         AturWaktu(DateTime.Now);
