@@ -8,7 +8,7 @@ public enum PemilikForm { Petugas, Dokter, Pegawai }
 /// </summary>
 public sealed record IsianKlinis(string Kolom, string Label, int Maks = 0, string[]? Pilihan = null,
     bool Wajib = false, string? Bagian = null, bool Otomatis = false, string? Awal = null, string? LookupSql = null,
-    bool KosongSebagaiNull = true, bool Tanggal = false, bool WajibUbah = false);
+    bool KosongSebagaiNull = true, bool Tanggal = false, bool WajibUbah = false, bool TanggalJam = false);
 
 /// <summary>
 /// Definisi satu formulir rekam medis Khanza berpola "satu tabel, banyak catatan per kunjungan":

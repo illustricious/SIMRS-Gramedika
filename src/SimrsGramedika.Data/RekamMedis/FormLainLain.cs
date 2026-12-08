@@ -1285,6 +1285,44 @@ internal static class FormLainLain
         ])
     { KolomPemilikKhusus = "nip_petugas_ruangan", KolomPemilikKedua = "nip_perawat_ok" };
 
+    public static readonly FormKlinis ChecklistPostOperasi = new(
+        "btnChecklistPostOperasi", "Check List Post Operasi", "checklist_post_operasi",
+        "checklist_post_operasi", PemilikForm.Petugas,
+        [
+            new("sncn", "SN/CN", 25, Wajib: true),
+            new("tindakan", "Tindakan", 50, Wajib: true),
+            new("kd_dokter_bedah", "Dokter Bedah", 20, Wajib: true, LookupSql: "SELECT kd_dokter AS kode,nm_dokter AS nama FROM dokter ORDER BY nm_dokter"),
+            new("kd_dokter_anestesi", "Dokter Anestesi", 20, Wajib: true, LookupSql: "SELECT kd_dokter AS kode,nm_dokter AS nama FROM dokter ORDER BY nm_dokter"),
+            new("keadaan_umum", "Keadaan Umum", Pilihan: ["Sadar", "Tidur", "Terintubasi"]),
+            new("pemeriksaan_penunjang_rontgen", "Rontgen", Pilihan: ["Ada", "Tidak Ada"], Bagian: "Pemeriksaan Penunjang"),
+            new("keterangan_pemeriksaan_penunjang_rontgen", "Keterangan Rontgen", 20),
+            new("pemeriksaan_penunjang_ekg", "EKG", Pilihan: ["Ada", "Tidak Ada"]),
+            new("keterangan_pemeriksaan_penunjang_ekg", "Keterangan EKG", 20),
+            new("pemeriksaan_penunjang_usg", "USG", Pilihan: ["Ada", "Tidak Ada"]),
+            new("keterangan_pemeriksaan_penunjang_usg", "Keterangan USG", 20),
+            new("pemeriksaan_penunjang_ctscan", "CT Scan", Pilihan: ["Ada", "Tidak Ada"]),
+            new("keterangan_pemeriksaan_penunjang_ctscan", "Keterangan CT Scan", 20),
+            new("pemeriksaan_penunjang_mri", "MRI", Pilihan: ["Ada", "Tidak Ada"]),
+            new("keterangan_pemeriksaan_penunjang_mri", "Keterangan MRI", 20),
+            new("jenis_cairan_infus", "Jenis Cairan Infus", 40),
+            new("kateter_urine", "Kateter Urine", Pilihan: ["Ada", "Tidak Ada"]),
+            new("tanggal_pemasangan_kateter", "Pemasangan Kateter (yyyy-MM-dd HH:mm:ss)", 19, TanggalJam: true),
+            new("warna_kateter", "Warna Kateter", Pilihan: ["Jernih", "Keruh", "-"]),
+            new("jumlah_kateter", "Jumlah Kateter", 4),
+            new("area_luka_operasi", "Area Luka Operasi", 120),
+            new("drain", "Drain", Pilihan: ["Ada", "Tidak Ada"]),
+            new("jumlah_drain", "Jumlah Drain", 2),
+            new("letak_drain", "Letak Drain", 40),
+            new("warna_drain", "Warna Drain", 30),
+            new("jaringan_pa", "Jaringan PA", Pilihan: ["Ada", "Tidak Ada"]),
+            new("nip_perawat_anestesi", "Perawat Anestesi", 20, Wajib: true, LookupSql: "SELECT nip AS kode,nama FROM petugas ORDER BY nama", Bagian: "Petugas"),
+        ])
+    {
+        KolomPemilikKhusus = "nip_perawat_ok", KolomPemilikKedua = "nip_perawat_anestesi", Kelompok = FormKlinisKatalog.Operasi, DaftarLengkap = true,
+        Periksa = isi => isi.GetValueOrDefault("kateter_urine") == "Ada" && string.IsNullOrWhiteSpace(isi.GetValueOrDefault("tanggal_pemasangan_kateter"))
+            ? "Isi tanggal dan jam pemasangan kateter." : null,
+    };
+
     public static readonly FormKlinis LaporanTindakan = new(
         "btnLaporanTindakan", "Laporan Tindakan Medis", "laporan_tindakan",
         "laporan_tindakan", PemilikForm.Dokter,
@@ -1436,7 +1474,7 @@ internal static class FormLainLain
     public static IReadOnlyList<FormKlinis> Semua =>
         [PenilaianPasienTerminal, UjiFungsiKfr, PenatalaksanaanTerapiOkupasi, Hemodialisa, ChecklistKesiapanAnestesi, SkorAldrettePascaAnestesi,
             SkorStewardPascaAnestesi, SkorBromagePascaAnestesi, PenilaianTerapiWicara,
-            PenilaianPsikologi, PenilaianPsikologiKlinis, PenilaianPreInduksi, PenilaianPreOperasi, ChecklistPreOperasi,
+            PenilaianPsikologi, PenilaianPsikologiKlinis, PenilaianPreInduksi, PenilaianPreOperasi, ChecklistPreOperasi, ChecklistPostOperasi,
             CatatanMpp, EvaluasiAwalMpp, PengkajianPaskaOperasi, EdukasiPasienKeluargaRalan, PenilaianUlangNyeri, CatatanAdimeGizi, AsuhanGizi,
             PasienImunitasRendah, PasienPenyakitMenular, PenilaianTambahanGeriatri, PenilaianPasienKeracunan,
             PenilaianDerajatDehidrasi, PenilaianGrace, PenilaianBishop, PenilaianKorbanKekerasan, PenilaianFisioterapi,

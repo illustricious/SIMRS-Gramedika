@@ -130,6 +130,11 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
         {
             kolom.Add(isian.Kolom);
             var teks = nilai[isian.Kolom];
+            if (isian.TanggalJam)
+            {
+                args.Add(teks.Length == 0 ? null : DateTime.ParseExact(teks, "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture));
+                continue;
+            }
             if (isian.Tanggal)
             {
                 args.Add(teks.Length == 0 ? null : DateOnly.ParseExact(teks, "yyyy-MM-dd", CultureInfo.InvariantCulture));
@@ -246,6 +251,9 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
                 (!DateOnly.TryParseExact(teks, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var tanggal) ||
                     tanggal.Year < 1000))
                 throw new ArgumentException($"{isian.Label} tidak valid.");
+            if (isian.TanggalJam && teks.Length > 0 &&
+                (!DateTime.TryParseExact(teks, "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture, DateTimeStyles.None, out var tanggalJam) || tanggalJam.Year < 1000))
+                throw new ArgumentException($"{isian.Label} harus berformat yyyy-MM-dd HH:mm:ss.");
             // Nilai lama di luar daftar (misalnya dari versi Khanza lain) boleh dipertahankan, tidak boleh dibuat baru.
             if (isian.Pilihan is { } pilihan && !pilihan.Contains(teks) && lama?.Isi.GetValueOrDefault(isian.Kolom) != teks)
                 throw new ArgumentException($"Pilih {isian.Label} dari daftar.");
@@ -287,7 +295,9 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
         var waktu = row.Dt(form.KolomTanggal) ?? throw new InvalidOperationException("Tanggal catatan tidak terbaca.");
         if (form.KolomJam is { } jam && row[jam] is TimeSpan t) waktu = waktu.Date + t;
         return new(waktu, row.S(form.KolomPemilik), row.S("nama_pemilik"),
-            form.Isian.ToDictionary(i => i.Kolom, i => i.Tanggal
+            form.Isian.ToDictionary(i => i.Kolom, i => i.TanggalJam
+                ? row.Dt(i.Kolom)?.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) ?? ""
+                : i.Tanggal
                 ? row.Dt(i.Kolom)?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? ""
                 : Convert.ToString(row[i.Kolom], CultureInfo.InvariantCulture) ?? ""))
         {

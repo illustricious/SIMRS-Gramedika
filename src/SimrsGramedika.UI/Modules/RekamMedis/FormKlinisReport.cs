@@ -30,7 +30,8 @@ public static class FormKlinisReport
         var qr = KodeQr.Png(TandaTanganSurat.Teks(kop.Nama, kop.Kota, catatan.NamaPemilik, cetak.IdPemilik,
             Tanggal(catatan.Waktu)));
         var sebutan = form.KolomPemilikKedua is null
-            ? char.ToUpperInvariant(form.SebutanPemilik[0]) + form.SebutanPemilik[1..] : "Petugas Ruangan";
+            ? char.ToUpperInvariant(form.SebutanPemilik[0]) + form.SebutanPemilik[1..]
+            : form.Tabel == "checklist_post_operasi" ? "Perawat OK" : "Petugas Ruangan";
 
         return Document.Create(container => container.Page(page =>
         {
@@ -106,7 +107,7 @@ public static class FormKlinisReport
                     {
                         TandaTangan(row.RelativeItem(), sebutan, catatan.NamaPemilik, qr);
                         var qrKedua = KodeQr.Png(TandaTanganSurat.Teks(kop.Nama, kop.Kota, namaKedua, idKedua, Tanggal(catatan.Waktu)));
-                        TandaTangan(row.RelativeItem(), "Perawat OK", namaKedua, qrKedua);
+                        TandaTangan(row.RelativeItem(), form.Tabel == "checklist_post_operasi" ? "Perawat Anestesi" : "Perawat OK", namaKedua, qrKedua);
                     }
                     else
                     {
