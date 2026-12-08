@@ -192,6 +192,19 @@ public class RegistrasiRepository(SimrsGramedikaDbContext db) : IRegistrasiRepos
     public async Task<IReadOnlyList<Core.Entities.Dokter>> GetDokterAsync(CancellationToken ct = default)
         => await db.DokterSet.OrderBy(d => d.NamaDokter).ToListAsync(ct);
 
+    /// <summary>DlgCariDokter2.tampil3: only active doctors scheduled for the selected poli and weekday.</summary>
+    public async Task<IReadOnlyList<Core.Entities.Dokter>> GetDokterTerjadwalAsync(string kodePoli, DateTime tanggal,
+        CancellationToken ct = default)
+    {
+        var hari = RegistrasiService.HariJadwal(tanggal);
+        return await db.DokterSet.FromSqlInterpolated($"""
+            SELECT DISTINCT d.* FROM dokter d
+            INNER JOIN jadwal j ON j.kd_dokter=d.kd_dokter
+            WHERE j.kd_poli={kodePoli} AND j.hari_kerja={hari} AND d.status='1'
+            ORDER BY d.nm_dokter
+            """).ToListAsync(ct);
+    }
+
     public async Task<IReadOnlyList<Core.Entities.Penjab>> GetPenjabAsync(CancellationToken ct = default)
         => await db.PenjabSet.OrderBy(p => p.NamaPenanggungJawab).ToListAsync(ct);
 

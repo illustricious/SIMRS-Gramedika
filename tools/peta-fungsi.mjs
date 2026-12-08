@@ -181,20 +181,26 @@ const manual = {
     ['resep_obat', [H]],
     // Ubah resep dilakukan dengan hapus lalu sisip dalam satu transaksi.
     ['resep_dokter resep_dokter_racikan resep_dokter_racikan_detail', [U, H]]],
-  'SimrsGramedika.Data/TindakanRalanInputService.cs': [['rawat_jl_dr rawat_jl_pr rawat_jl_drpr', [H]]],
+  // Table names are interpolated; service supports add, edit (including reverse/repost journal), and delete.
+  'SimrsGramedika.Data/TindakanRalanInputService.cs': [['rawat_jl_dr rawat_jl_pr rawat_jl_drpr', [T, U, H]]],
   'SimrsGramedika.Data/Farmasi/ValidasiResepService.cs': [['detail_obat_racikan obat_racikan detail_pemberian_obat', [H]], ['antriapotek2 antriapotek3', [T, H]]],
   'SimrsGramedika.Data/PemeriksaanObgynService.cs': [
     ['pemeriksaan_obstetri_ralan pemeriksaan_ginekologi_ralan pemeriksaan_obstetri_ranap pemeriksaan_ginekologi_ranap', [T, U, H]]],
   // Ubah dilakukan dengan hapus lalu sisip dalam satu transaksi.
   'SimrsGramedika.Data/TindakanRanapInputService.cs': [['rawat_inap_dr rawat_inap_pr rawat_inap_drpr', [U, H]]],
-  'SimrsGramedika.Data/Pengaturan/MenuURepository.cs': [['runtext runtextapotek', [T, U]]],
+  // Khanza's display setup deletes the single display row (and any duplicate rows) as one reset action.
+  'SimrsGramedika.Data/Pengaturan/MenuURepository.cs': [['runtext runtextapotek', [T, U, H]]],
   'SimrsGramedika.Data/PasienBaruService.cs': [['pasien', [T, U]], ['kelurahan kecamatan kabupaten propinsi', [T]]],
   'SimrsGramedika.Data/PasienRepository.cs': [['pasien', [T]]],
   'SimrsGramedika.Data/IgdRepository.cs': [['data_triase_igd', [T]]],
   'SimrsGramedika.Data/AntrianRepository.cs': [
     ['antrilabpk antrilabpk2 antrilabpa antrilabpa2 antrilabmb antrilabmb2 antriradiologi antriradiologi2', [T, H]],
     ['antriapotek2 antriapotek3', [U]]],
-  'SimrsGramedika.Data/LabPeriksaRepository.cs': [['antrilabpk2 antrilabpa2 antrilabmb2', [T, H]]],
+  'SimrsGramedika.Data/LabPeriksaRepository.cs': [
+    ['antrilabpk2 antrilabpa2 antrilabmb2', [T, H]],
+    // Replacing kesan/saran uses delete + insert in one transaction, equivalent to editing the keyed row.
+    ['saran_kesan_lab', [U]],
+  ],
   'SimrsGramedika.Data/LabPermintaanRepository.cs': [
     ['permintaan_lab permintaan_labpa permintaan_labmb', [U, H]],
     ['antrilabpk antrilabpa antrilabmb', [T, H]],

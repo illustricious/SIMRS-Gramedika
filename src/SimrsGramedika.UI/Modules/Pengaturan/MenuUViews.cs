@@ -171,7 +171,8 @@ internal sealed class MenuUDisplayView : PageView
         _apotek = apotek;
         _actions = Ui.Bar(Ui.Btn("Simpan Display", async (_, _) => await SimpanAsync()),
             Ui.Btn("Pilih Gambar", async (_, _) => await RunAsync(PilihGambarAsync)),
-            Ui.Btn("Hapus Gambar", (_, _) => { _gambarBaru = []; _gambarStatus.Text = "Gambar akan dihapus saat disimpan."; }));
+            Ui.Btn("Hapus Gambar", (_, _) => { _gambarBaru = []; _gambarStatus.Text = "Gambar akan dihapus saat disimpan."; }),
+            Ui.Btn("Hapus Pengumuman", async (_, _) => await HapusAsync()));
         _actions.IsEnabled = false;
         var boardLinks = apotek
             ? Ui.Bar(Ui.Btn("Buka Papan Apotek", (_, _) => AntrianBoards.Open(AntrianBoardKind.Apotek2)),
@@ -230,6 +231,26 @@ internal sealed class MenuUDisplayView : PageView
                     _gambarStatus.Text = _gambarBaru.Length > 0 ? "Gambar tersimpan." : "Gambar belum diatur.";
                 _gambarBaru = null;
             }, "Pengaturan display tersimpan.");
+        }
+        finally { _actions.IsEnabled = true; }
+    }
+
+    private async Task HapusAsync()
+    {
+        if (!_actions.IsEnabled) return;
+        var judul = _apotek ? "Hapus Pengumuman Display Apotek" : "Hapus Pengumuman Display Poli";
+        if (!await Dialogs.ConfirmAsync(this, judul, "Hapus pengumuman dan gambar yang tersimpan? Papan antrean kembali tanpa pengumuman.")) return;
+        _actions.IsEnabled = false;
+        try
+        {
+            await RunAsync(async () =>
+            {
+                await _repo.HapusDisplayAsync(_apotek);
+                _aktif.IsChecked = false;
+                _teks.Text = "";
+                _gambarBaru = null;
+                _gambarStatus.Text = "Gambar belum diatur.";
+            }, "Pengumuman display dihapus.");
         }
         finally { _actions.IsEnabled = true; }
     }

@@ -1,6 +1,6 @@
 Menu	Tile	Judul	Jendela Java	Java menulis	Layar Gramedika	Status jendela
 A	btnAnalisaKamar	Informasi Kamar	InformasiAnalisaKamin	tidak	khusus	baca ada
-A	BtnJadwal	Jadwal Praktek	DlgJadwal	ya	khusus	tulis sebagian
+A	BtnJadwal	Jadwal Praktek	DlgJadwal	ya	khusus	tulis ada
 A	btnRegistrasi	Registrasi	DlgReg	ya	khusus	tulis sebagian
 A	btnBookingPeriksa	Booking Periksa	DlgBookingPeriksa	ya	khusus	tulis sebagian
 A	btnBookingRegistrasi	Booking Registrasi	DlgBookingRegistrasi	ya	khusus	tulis sebagian
@@ -26,9 +26,9 @@ A	btnResepObat	No. Resep	DlgResepObat	ya	khusus	tulis sebagian
 A	btnDiet	Diet Pasien	DlgPemberianDiet	ya	master	tulis ada
 A	btnSkriningRawatJalan	Skrining Rawat Jalan	RMSKriningRawatJalan	ya	master	tulis ada
 A	btnDeteksiDiniCorona	Deteksi Dini Corona	RMDeteksiDiniCorona	ya	master	tulis ada
-A	btnLaboratorium	Periksa Lab PK	DlgCariPeriksaLab	ya	khusus	tulis sebagian
+A	btnLaboratorium	Periksa Lab PK	DlgCariPeriksaLab	ya	khusus	tulis ada
 A	btnLaboratoriumPA	Periksa Lab PA	DlgCariPeriksaLabPA	ya	khusus	tulis ada
-A	btnLaboratoriumMB	Periksa Lab MB	DlgCariPeriksaLabMB	ya	khusus	tulis sebagian
+A	btnLaboratoriumMB	Periksa Lab MB	DlgCariPeriksaLabMB	ya	khusus	tulis ada
 A	btnPeriksaRadiologi	Periksa Radiologi	DlgCariPeriksaRadiologi	ya	khusus	tulis ada
 A	btnKasir	Rawat Jalan		?	khusus	
 A	btnDeposit	Deposit Pasien	DlgDeposit	ya	master	tulis ada
@@ -746,7 +746,7 @@ M	btnDataTriaseIGD	Data Triase IGD	RMTriaseIGD	ya	baca saja	tulis sebagian
 M	btnResumePasien	Resume Pasien Ralan	RMDataResumePasien	ya	baca saja	tulis sebagian
 M	btnResumePasienRanap	Resume Pasien Ranap	RMDataResumePasienRanap	ya	baca saja	tulis sebagian
 M	btnSkriningGiziLanjut	Skrining Gizi Lanjut	RMDataSkriningGiziLanjut	ya	formulir	tulis ada
-M	btnAsuhanGizi	Asuhan Gizi	RMDataAsuhanGizi	ya	baca saja	hanya baca
+M	btnAsuhanGizi	Asuhan Gizi	RMDataAsuhanGizi	ya	formulir	tulis ada
 M	btnMonitoringAsuhanGizi	Monitoring Asuhan Gizi	RMDataMonitoringAsuhanGizi	ya	formulir	tulis ada
 M	btnCatatanADIMEGizi	Catatan ADIME Gizi	RMCatatanADIMEGizi	ya	formulir	tulis ada
 M	btnSkriningNutrisiDewasa	Skrining Nutrisi Pasien Dewasa	RMSkriningNutrisiDewasa	ya	formulir	tulis ada
@@ -861,7 +861,7 @@ M	btnPemantauanPEWSAnak	Pemantauan PEWS Pasien Anak	RMPemantauanPEWS	ya	formulir
 M	btnPemantauanPEWSDewasa	Pemantauan EWS Pasien Dewasa	RMPemantauanEWSD	ya	formulir	tulis ada
 M	btnPemantauanMEOWS	Pemantauan MEOWS Pasien Obstetri	RMPemantauanMEOWS	ya	formulir	tulis ada
 M	btnPemantauanEWSNeonatus	Pemantauan EWS Pasien Neonatus	RMPemantauanEWSNeonatus	ya	formulir	tulis ada
-M	btnHemodialisa	Hemodialisa	RMHemodialisa	ya	baca saja	hanya baca
+M	btnHemodialisa	Hemodialisa	RMHemodialisa	ya	formulir	tulis ada
 M	btnFisioterapi	Awal Fisioterapi	RMPenilaianFisioterapi	ya	formulir	tulis ada
 M	btnPenilaianTerapiWicara	Pengkajian Terapi Wicara	RMPenilaianTerapiWicara	ya	formulir	tulis ada
 M	btnPenatalaksanaanTerapiOkupasi	Penatalaksanaan Terapi Okupasi	RMPenatalaksanaanTerapiOkupasi	ya	formulir	tulis ada
@@ -875,11 +875,11 @@ M	btnSignOutSebelumMenutupLuka	Sign-Out Sebelum Menutup Luka	RMSignOutSebelumMen
 M	btnChecklistPostOperasi	Check List Post Operasi	RMChecklistPostOperasi	ya	baca saja	hanya baca
 M	btnPenilaianPreOperasi	Pengkajian Pre Operasi	RMPenilaianPreOperasi	ya	formulir	tulis ada
 M	btnPenilaianPreAnastesi	Pengkajian Pre Anestesi	RMPenilaianPreAnastesi	ya	baca saja	hanya baca
-M	btnChecklistKesiapanAnestesi	Check List Kesiapan Anestesi	RMChecklistKesiapanAnestesi	ya	baca saja	hanya baca
+M	btnChecklistKesiapanAnestesi	Check List Kesiapan Anestesi	RMChecklistKesiapanAnestesi	ya	formulir	tulis ada
 M	btnCatatanAnastesiSedasi	Catatan Anestesi-Sedasi	RMCatatanAnastesiSedasi	ya	baca saja	hanya baca
-M	btnSkorAldrettePascaAnestesi	Skor Aldrette Pasca Anestesi	RMMonitoringAldrettePascaAnestesi	ya	baca saja	hanya baca
-M	btnSkorStewardPascaAnestesi	Skor Steward Pasca Anestesi	RMMonitoringStewardPascaAnestesi	ya	baca saja	hanya baca
-M	btnSkorBromagePascaAnestesi	Skor Bromage Pasca Anestesi	RMMonitoringBromagePascaAnestesi	ya	baca saja	hanya baca
+M	btnSkorAldrettePascaAnestesi	Skor Aldrette Pasca Anestesi	RMMonitoringAldrettePascaAnestesi	ya	formulir	tulis ada
+M	btnSkorStewardPascaAnestesi	Skor Steward Pasca Anestesi	RMMonitoringStewardPascaAnestesi	ya	formulir	tulis ada
+M	btnSkorBromagePascaAnestesi	Skor Bromage Pasca Anestesi	RMMonitoringBromagePascaAnestesi	ya	formulir	tulis ada
 M	btnCatatanPengkajianPaskaOperasi	Catatan Pengkajian Paska Operasi	RMCatatanPengkajianPaskaOperasi	ya	formulir	tulis ada
 M	btnChecklistKriteriaMasukHCU	Check List Kriteria Masuk HCU	RMChecklistKriteriaMasukHCU	ya	formulir	tulis ada
 M	btnChecklistKriteriaKeluarHCU	Check List Kriteria Keluar HCU	RMChecklistKriteriaKeluarHCU	ya	formulir	tulis ada
@@ -1204,8 +1204,8 @@ U	btnUser	Set User	DlgUser	ya	khusus	tulis ada
 U	btnEEksekutif	Set E-Eksekutif	DlgEEksekutif	ya	khusus	tulis ada
 U	btnTracker	Tracker Login	DlgPenelusuranLogin	ya	khusus	tulis sebagian
 U	btnVakum	Vakum Table	DlgVakum	tidak	khusus	tanpa data
-U	btnDisplay	Display Antrian Registrasi & Poli	DlgRunTeks	ya	khusus	tulis sebagian
-U	btnDisplayApotek	Display Antrian Apotek	DlgRunTeksApotek	ya	khusus	tulis sebagian
+U	btnDisplay	Display Antrian Registrasi & Poli	DlgRunTeks	ya	khusus	tulis ada
+U	btnDisplayApotek	Display Antrian Apotek	DlgRunTeksApotek	ya	khusus	tulis ada
 U	btnSetupHarga	Set Harga Obat	DlgSetHarga	ya	master	tulis sebagian
 U	btnSetObatRalan	Set Obat Ralan	DlgSetHargaObatRalan	ya	master	tulis ada
 U	btnSetObatRanap	Set Obat Ranap	DlgSetHargaObatRanap	ya	master	tulis ada

@@ -10,9 +10,9 @@
       <TextBlock Text="Hari:" VerticalAlignment="Center"/><ComboBox Name="Hari" Width="100" Margin="5,0,10,0"><ComboBoxItem Content="SENIN"/><ComboBoxItem Content="SELASA"/><ComboBoxItem Content="RABU"/><ComboBoxItem Content="KAMIS"/><ComboBoxItem Content="JUMAT"/><ComboBoxItem Content="SABTU"/><ComboBoxItem Content="AKHAD"/></ComboBox>
       <TextBlock Text="Jam mulai:" VerticalAlignment="Center"/><TextBox Name="Mulai" Width="70" Text="08:00" Margin="5,0,10,0"/>
       <TextBlock Text="Selesai:" VerticalAlignment="Center"/><TextBox Name="Selesai" Width="70" Text="12:00" Margin="5,0,10,0"/>
-      <TextBlock Text="Kuota:" VerticalAlignment="Center"/><TextBox Name="Kuota" Width="55" Margin="5,0,10,0"/><Button Content="Simpan" Click="OnSimpan"/>
+      <TextBlock Text="Kuota:" VerticalAlignment="Center"/><TextBox Name="Kuota" Width="55" Margin="5,0,10,0"/><Button Content="Tambah" Click="OnSimpan"/><Button Content="Ubah pilihan" Click="OnUbah" Margin="6,0,0,0"/><Button Content="Hapus pilihan" Click="OnHapus" Margin="6,0,0,0"/>
     </WrapPanel>
-    <DataGrid Grid.Row="3" Name="Tabel" AutoGenerateColumns="True" IsReadOnly="True" CanUserResizeColumns="True" GridLinesVisibility="All" HeadersVisibility="Column" />
+    <DataGrid Grid.Row="3" Name="Tabel" AutoGenerateColumns="True" IsReadOnly="True" CanUserResizeColumns="True" GridLinesVisibility="All" HeadersVisibility="Column" SelectionChanged="OnPilihanJadwal" />
     <Border Grid.Row="4" Classes="servicePanel">
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                 <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="4"><TextBlock Text="Kata kunci:" VerticalAlignment="Center"/><TextBox Name="KataKunci" Width="220"/><Button Content="Cari" Click="OnCari"/><TextBlock Name="Status" VerticalAlignment="Center"/></WrapPanel>

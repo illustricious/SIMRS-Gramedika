@@ -138,8 +138,10 @@ public class RegistrasiService(DatabaseSettings settings)
             var kuota = await db.ScalarAsync(
                 "SELECT MAX(kuota) FROM jadwal WHERE kd_dokter=@p0 AND kd_poli=@p1 AND hari_kerja=@p2",
                 baru.KodeDokter, baru.KodePoli, HariJadwal(tanggal));
-            if (kuota is not null && await db.CountAsync(
-                    "SELECT COUNT(no_rawat) FROM reg_periksa WHERE kd_dokter=@p0 AND tgl_registrasi=@p1", baru.KodeDokter, tanggal) >= Convert.ToInt64(kuota))
+            if (kuota is null)
+                throw new InvalidOperationException("Dokter tidak memiliki jadwal pada poli dan tanggal registrasi yang dipilih.");
+            if (await db.CountAsync("SELECT COUNT(no_rawat) FROM reg_periksa WHERE kd_dokter=@p0 AND tgl_registrasi=@p1",
+                    baru.KodeDokter, tanggal) >= Convert.ToInt64(kuota))
                 throw new InvalidOperationException("Eiiits, Kuota registrasi penuh..!!!");
         }
 

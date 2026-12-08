@@ -98,7 +98,8 @@ Kode: `RegistrasiService.NomorAntreanAsync`, `DatabaseSettings`, `KoneksiDatabas
 - Profil koneksi memuat `URUTNOREG` (dokter, poli, dokter + poli), `BASENOREG` (registrasi, booking), dan `JADWALDOKTERDIREGISTRASI`. Bawaan tetap per dokter, dasar registrasi, tanpa kuota; samakan dengan `setting/database.xml` Khanza yang dipakai. Kuota tidak berlaku untuk Admin Utama dan poli IGDK.
 - Perbaikan: simpan registrasi IGD sebelumnya menomori dari jumlah baris hari itu (bisa bentrok setelah ada yang dihapus), selalu "Lama", dan melewati cek rawat inap. Sekarang memakai layanan registrasi yang sama; dokter wajib dan isian P.J. kosong mengikuti data pasien.
 - Pemeriksaan: MariaDB 11.4.8 sintetis untuk urutan nomor, booking, kuota, dan IGD; satu uji headless sementara untuk simpan IGD dan tampilan jendela koneksi. Dua loket bersamaan dan database RS belum diuji. Untuk mengulang, muat tabel terkait ke `simrs_antrean_fixture` kosong lalu set `SIMRS_ANTREAN_FIXTURE_PORT`.
-- Belum ada: daftar dokter dibatasi jadwal saat kuota aktif. Registrasi baru kini mendukung tanggal dan jam pilihan bila `TANGGALMUNDUR` mengizinkan; build berjalan, tetapi fixture dan klik UI khusus fitur ini belum dijalankan.
+- Filter dokter saat `JADWALDOKTERDIREGISTRASI=aktif` kini hanya menampilkan dokter aktif yang punya jadwal di poli dan hari pilihan, mengikuti `DlgCariDokter2.tampil3`. Admin Utama tetap dapat memilih semua dokter. Layanan juga menolak dokter tanpa jadwal yang sesuai sebelum memeriksa kuota; IGDK tetap mendapat pengecualian kuota seperti Java. Build Debug lulus; fixture dan klik UI fitur ini belum dijalankan.
+- Registrasi baru mendukung tanggal dan jam pilihan bila `TANGGALMUNDUR` mengizinkan; fixture dan klik UI khusus fitur tanggal/jam masih belum dijalankan.
 
 ## Tanggal dan jam mundur pada registrasi baru (7 Desember 2026)
 

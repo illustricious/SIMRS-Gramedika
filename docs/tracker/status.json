@@ -1817,7 +1817,7 @@
   },
   "aksi|simrskhanza/DlgReg.java|BtnDokter": {
     "status": "sebagian",
-    "bukti": "InputDokterCombo diisi src/SimrsGramedika.Data/RegistrasiRepository.cs GetDokterAsync; tidak ada dialog cari dan tidak ada cek jadwal/kuota dokter."
+    "bukti": "GetDokterTerjadwalAsync memfilter dokter aktif menurut poli/hari untuk JADWALDOKTERDIREGISTRASI; RegistrasiService memvalidasi jadwal dan kuota sebelum simpan. Build lulus; fixture dan klik UI belum dijalankan."
   },
   "aksi|simrskhanza/DlgReg.java|BtnUnit": {
     "status": "sebagian",

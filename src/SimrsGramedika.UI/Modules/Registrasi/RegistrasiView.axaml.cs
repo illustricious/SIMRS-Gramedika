@@ -17,6 +17,8 @@ public partial class RegistrasiView : UserControl
     private RegistrasiListItem? _selected;
     private bool _newMode;
     private bool _savingRegistration;
+    private int _doctorFilterVersion;
+    private IReadOnlyList<Dokter> _allDoctors = [];
     private RegistrasiPasien? _pasienBaru;
     private RujukanMasukData? _drafRujukan;
     private int _loadVersion;
@@ -36,6 +38,12 @@ public partial class RegistrasiView : UserControl
     public RegistrasiView()
     {
         InitializeComponent();
+
+        this.FindControl<ComboBox>("InputPoliCombo")!.SelectionChanged += async (_, _) => await RefreshScheduledDoctorsAsync();
+        this.FindControl<CalendarDatePicker>("InputTanggalPicker")!.PropertyChanged += async (_, e) =>
+        {
+            if (e.Property == CalendarDatePicker.SelectedDateProperty) await RefreshScheduledDoctorsAsync();
+        };
 
         PatientContextMenu.Attach<RegistrasiListItem>(this.FindControl<DataGrid>("RegistrasiGrid")!,
             row => new(row.NoRawat, row.NoRekamMedis, row.NamaPasien, row.StatusRawat == "Ranap"),
@@ -80,6 +88,7 @@ public partial class RegistrasiView : UserControl
             var repo = new RegistrasiRepository(db);
 
             var dokter = await repo.GetDokterAsync();
+            _allDoctors = dokter;
             var poli = await repo.GetPoliklinikAsync();
             var penjab = await repo.GetPenjabAsync();
 
@@ -105,6 +114,7 @@ public partial class RegistrasiView : UserControl
             if (filterPoli.SelectedIndex < 0) filterPoli.SelectedIndex = 0;
 
             if (_selected is { } row) SelectInputLookups(row);
+            await RefreshScheduledDoctorsAsync();
         }
         catch (Exception)
         {
@@ -315,6 +325,50 @@ public partial class RegistrasiView : UserControl
         penjab.SelectedItem = (penjab.ItemsSource as IEnumerable<Penjab>)?.FirstOrDefault(x => x.KodePenjab == row.KodePj);
     }
 
+    private async Task RefreshScheduledDoctorsAsync()
+    {
+        var version = ++_doctorFilterVersion;
+        var settings = DatabaseSettings.Load();
+        var user = AppSession.CurrentUser;
+        var poli = this.FindControl<ComboBox>("InputPoliCombo")!.SelectedItem as Poliklinik;
+        var tanggal = this.FindControl<CalendarDatePicker>("InputTanggalPicker")!.SelectedDate;
+        var dokterCombo = this.FindControl<ComboBox>("InputDokterCombo")!;
+        var selectedCode = (dokterCombo.SelectedItem as Dokter)?.KodeDokter;
+
+        if (!settings.JadwalDokterDiRegistrasi || user?.IsAdminUtama == true || !_newMode)
+        {
+            dokterCombo.ItemsSource = _allDoctors;
+            dokterCombo.SelectedItem = _allDoctors.FirstOrDefault(d => d.KodeDokter == selectedCode);
+            return;
+        }
+        if (poli is null || tanggal is null)
+        {
+            dokterCombo.ItemsSource = Array.Empty<Dokter>();
+            dokterCombo.SelectedIndex = -1;
+            return;
+        }
+
+        try
+        {
+            using var db = SimrsGramedikaDbContextFactory.Create(settings);
+            var repo = new RegistrasiRepository(db);
+            var scheduled = await repo.GetDokterTerjadwalAsync(poli.KodePoli, tanggal.Value.Date);
+            if (version != _doctorFilterVersion) return;
+            dokterCombo.ItemsSource = scheduled;
+            dokterCombo.SelectedItem = scheduled.FirstOrDefault(d => d.KodeDokter == selectedCode);
+        }
+        catch (Exception ex)
+        {
+            if (version == _doctorFilterVersion)
+            {
+                dokterCombo.ItemsSource = Array.Empty<Dokter>();
+                dokterCombo.SelectedIndex = -1;
+                var status = this.FindControl<TextBlock>("InputStatusText")!;
+                ShowInputError(status, $"Jadwal dokter tidak dapat dimuat: {ex.Message}");
+            }
+        }
+    }
+
     private void SetNewMode(bool on)
     {
         _newMode = on;
@@ -328,6 +382,7 @@ public partial class RegistrasiView : UserControl
         this.FindControl<Button>("PasienBaruButton")!.IsEnabled =
             on && AppSession.CurrentUser?.HasPermission(PasienBaruService.Izin) == true;
         UpdateRujukanMasukButton();
+        _ = RefreshScheduledDoctorsAsync();
     }
 
     private void OnBaruClick(object? sender, RoutedEventArgs e)

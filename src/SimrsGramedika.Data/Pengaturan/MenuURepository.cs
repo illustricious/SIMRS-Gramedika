@@ -36,6 +36,17 @@ public sealed class MenuURepository(DatabaseSettings settings)
         });
     }
 
+    public async Task HapusDisplayAsync(bool apotek)
+    {
+        Require(apotek ? "display_apotek" : "display");
+        await using var db = await Db.OpenAsync(settings);
+        var table = DisplayTable(apotek);
+        await db.WithSettingsLockAsync(table, async () =>
+        {
+            await db.ExecAsync($"DELETE FROM {table}");
+        });
+    }
+
     public async Task<IReadOnlyList<Row>> DaftarPenjaminAsync()
     {
         Require("password_asuransi");
