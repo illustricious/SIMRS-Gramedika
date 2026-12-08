@@ -118,11 +118,11 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
             throw new InvalidOperationException($"Waktu catatan minimal {kunjungan.Registrasi:dd-MM-yyyy HH:mm:ss}, sesuai waktu registrasi.");
         if (!user.IsAdminUtama)
         {
-            foreach (var kolom in form.KolomCekWaktuRegistrasi)
+            foreach (var kolomWaktu in form.KolomCekWaktuRegistrasi)
             {
-                var teksWaktu = nilai.GetValueOrDefault(kolom, "");
+                var teksWaktu = nilai.GetValueOrDefault(kolomWaktu, "");
                 if (teksWaktu.Length > 0 && DateTime.ParseExact(teksWaktu, "yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) < kunjungan.Registrasi)
-                    throw new InvalidOperationException($"{form.Isian.First(i => i.Kolom == kolom).Label} tidak boleh sebelum waktu registrasi {kunjungan.Registrasi:dd-MM-yyyy HH:mm:ss}.");
+                    throw new InvalidOperationException($"{form.Isian.First(i => i.Kolom == kolomWaktu).Label} tidak boleh sebelum waktu registrasi {kunjungan.Registrasi:dd-MM-yyyy HH:mm:ss}.");
             }
         }
 
