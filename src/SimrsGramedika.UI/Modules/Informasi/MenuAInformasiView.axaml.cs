@@ -1,23 +1,24 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Platform.Storage;
 using SimrsGramedika.UI.Modules.Shared;
 using SimrsGramedika.Config;
 using SimrsGramedika.Data;
 using SimrsGramedika.Core.Entities;
+using SimrsGramedika.Data.Sql;
 
 namespace SimrsGramedika.UI.Modules.Informasi;
 
 public partial class MenuAInformasiView : UserControl
 {
     private readonly bool _jadwal;
-    private JadwalPraktekItem? _jadwalDipilih;
-    private TextBlock Status => this.FindControl<TextBlock>("Status")!;
     public event EventHandler? BackRequested;
     public MenuAInformasiView(bool jadwal)
     {
         InitializeComponent();
         _jadwal = jadwal;
         this.FindControl<WrapPanel>("FormJadwal")!.IsVisible = jadwal;
+        CetakJadwal.IsVisible = jadwal;
         this.FindControl<TextBlock>("Judul")!.Text = jadwal ? "Jadwal Praktek" : "Informasi Kamar";
     }
     public async Task ReloadAsync()
@@ -44,6 +45,47 @@ public partial class MenuAInformasiView : UserControl
         catch (Exception ex) { this.FindControl<TextBlock>("Status")!.Text = $"Gagal memuat: {ex.Message}"; }
     }
     private async void OnCari(object? sender, RoutedEventArgs e) => await ReloadAsync();
+    private async void OnCetakJadwal(object? sender, RoutedEventArgs e)
+    {
+        CetakJadwal.IsEnabled = false;
+        string? path = null;
+        try
+        {
+            var keyword = KataKunci.Text?.Trim() ?? "";
+            var settings = DatabaseSettings.Load();
+            using var db = SimrsGramedikaDbContextFactory.Create(settings);
+            var jadwal = await new MenuARepository(db).JadwalAsync(keyword);
+            if (jadwal.Count == 0) { Status.Text = "Tidak ada jadwal untuk dicetak."; return; }
+            if (jadwal.Count > ReportPdf.BatasBaris) { Status.Text = "Terlalu banyak jadwal; persempit pencarian."; return; }
+            if (TopLevel.GetTopLevel(this) is not { } top) return;
+            var file = await top.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+            {
+                Title = "Simpan Jadwal Praktik",
+                SuggestedFileName = "Jadwal Praktik Dokter.pdf",
+                DefaultExtension = "pdf",
+                FileTypeChoices = [new FilePickerFileType("PDF") { Patterns = ["*.pdf"] }],
+            });
+            if (file is null) return;
+            var columns = new[] { new Col("kode", "Kode Dokter"), new Col("dokter", "Dokter"), new Col("poli", "Poliklinik"), new Col("hari", "Hari"), new Col("mulai", "Mulai"), new Col("selesai", "Selesai"), new Col("kuota", "Kuota") };
+            var rows = jadwal.Select(j => new Row(new Dictionary<string, object?>
+            {
+                ["kode"] = j.KodeDokter, ["dokter"] = j.Dokter, ["poli"] = j.Poli, ["hari"] = j.Hari,
+                ["mulai"] = j.Mulai.ToString(@"hh\:mm"), ["selesai"] = j.Selesai?.ToString(@"hh\:mm") ?? "", ["kuota"] = j.Kuota,
+            })).ToArray();
+            path = ReportPdf.GeneratePdf("Jadwal Praktik Dokter", keyword.Length == 0 ? "" : $"Pencarian: {keyword}", columns, rows, [], await KopInstansi.MuatAsync(settings));
+            await using var source = File.OpenRead(path);
+            await using var target = await file.OpenWriteAsync();
+            if (target.CanSeek) target.SetLength(0);
+            await source.CopyToAsync(target);
+            Status.Text = $"PDF jadwal tersimpan: {rows.Length} baris.";
+        }
+        catch (Exception ex) { Status.Text = $"Gagal menyimpan PDF jadwal: {ex.Message}"; }
+        finally
+        {
+            if (path is not null) { try { File.Delete(path); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
+            CetakJadwal.IsEnabled = true;
+        }
+    }
     private async void OnSimpan(object? sender, RoutedEventArgs e)
     {
         if (!TryBacaInput(out var dokter, out var poli, out var hari, out var mulai, out var selesai, out var kuota)) return;
@@ -57,7 +99,7 @@ public partial class MenuAInformasiView : UserControl
     }
     private async void OnUbah(object? sender, RoutedEventArgs e)
     {
-        if (_jadwalDipilih is not { } lama) { Status.Text = "Pilih jadwal yang akan diubah."; return; }
+        if (Tabel.SelectedItem is not JadwalPraktekItem lama) { Status.Text = "Pilih jadwal yang akan diubah."; return; }
         if (!TryBacaInput(out var dokter, out var poli, out var hari, out var mulai, out var selesai, out var kuota)) return;
         try
         {
@@ -69,13 +111,12 @@ public partial class MenuAInformasiView : UserControl
     }
     private async void OnHapus(object? sender, RoutedEventArgs e)
     {
-        if (_jadwalDipilih is not { } jadwal) { Status.Text = "Pilih jadwal yang akan dihapus."; return; }
+        if (Tabel.SelectedItem is not JadwalPraktekItem jadwal) { Status.Text = "Pilih jadwal yang akan dihapus."; return; }
         if (!await Dialogs.ConfirmAsync(this, "Hapus jadwal praktik", $"Hapus jadwal {jadwal.Dokter}, {jadwal.Hari} {jadwal.Mulai:hh\\:mm} di {jadwal.Poli}?")) return;
         try
         {
             using var db = SimrsGramedikaDbContextFactory.Create(DatabaseSettings.Load());
             var affected = await new MenuARepository(db).HapusJadwalAsync(jadwal);
-            _jadwalDipilih = null;
             await ReloadAsync(); this.FindControl<TextBlock>("Status")!.Text = affected == 1 ? "Jadwal berhasil dihapus." : "Jadwal tidak ditemukan; daftar dimuat ulang.";
         }
         catch (Exception ex) { this.FindControl<TextBlock>("Status")!.Text = $"Gagal menghapus jadwal: {ex.Message}"; }
@@ -96,7 +137,6 @@ public partial class MenuAInformasiView : UserControl
     private void OnPilihanJadwal(object? sender, SelectionChangedEventArgs e)
     {
         if (!_jadwal || this.FindControl<DataGrid>("Tabel")!.SelectedItem is not JadwalPraktekItem row) return;
-        _jadwalDipilih = row;
         this.FindControl<ComboBox>("Dokter")!.SelectedItem = (this.FindControl<ComboBox>("Dokter")!.ItemsSource as IEnumerable<Dokter>)?.FirstOrDefault(x => x.KodeDokter == row.KodeDokter);
         this.FindControl<ComboBox>("Poli")!.SelectedItem = (this.FindControl<ComboBox>("Poli")!.ItemsSource as IEnumerable<Poliklinik>)?.FirstOrDefault(x => x.KodePoli == row.KodePoli);
         this.FindControl<ComboBox>("Hari")!.SelectedItem = (this.FindControl<ComboBox>("Hari")!.Items as System.Collections.IEnumerable)?.Cast<ComboBoxItem>().FirstOrDefault(x => x.Content?.ToString() == row.Hari);

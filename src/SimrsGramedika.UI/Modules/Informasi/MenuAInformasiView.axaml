@@ -15,7 +15,7 @@
     <DataGrid Grid.Row="3" Name="Tabel" AutoGenerateColumns="True" IsReadOnly="True" CanUserResizeColumns="True" GridLinesVisibility="All" HeadersVisibility="Column" SelectionChanged="OnPilihanJadwal" />
     <Border Grid.Row="4" Classes="servicePanel">
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="4"><TextBlock Text="Kata kunci:" VerticalAlignment="Center"/><TextBox Name="KataKunci" Width="220"/><Button Content="Cari" Click="OnCari"/><TextBlock Name="Status" VerticalAlignment="Center"/></WrapPanel>
+                <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="4"><TextBlock Text="Kata kunci:" VerticalAlignment="Center"/><TextBox Name="KataKunci" Width="220"/><Button Content="Cari" Click="OnCari"/><Button Name="CetakJadwal" Content="Simpan Jadwal PDF" Click="OnCetakJadwal" IsVisible="False"/><TextBlock Name="Status" VerticalAlignment="Center"/></WrapPanel>
                 <Button Grid.Column="1" Content="Kembali ke Menu" Click="OnBack" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
             </Grid>
         </Border>

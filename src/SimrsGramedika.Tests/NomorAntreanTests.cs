@@ -197,6 +197,15 @@ public class NomorAntreanTests
 
         // Kuota jadwal (26-11-2026 hari Kamis): berlaku bila diaktifkan, tidak untuk Admin Utama maupun IGD.
         await db.ExecAsync("INSERT INTO jadwal(kd_dokter,hari_kerja,jam_mulai,jam_selesai,kd_poli,kuota) VALUES('D1','KAMIS','08:00','12:00','P1',1),('D1','KAMIS','13:00','14:00','IGDK',1)");
+        var tanpaJadwal = await Assert.ThrowsAsync<InvalidOperationException>(() => Daftar(Atur(kuota: true), "D2", "P1"));
+        Assert.Contains("tidak memiliki jadwal", tanpaJadwal.Message);
+        var salahPoli = await Assert.ThrowsAsync<InvalidOperationException>(() => Daftar(Atur(kuota: true), "D1", "P2"));
+        Assert.Contains("tidak memiliki jadwal", salahPoli.Message);
+        await db.ExecAsync("INSERT INTO jadwal(kd_dokter,hari_kerja,jam_mulai,jam_selesai,kd_poli,kuota) VALUES('D2','JUMAT','08:00','12:00','P1',10)");
+        var salahHari = await Assert.ThrowsAsync<InvalidOperationException>(() => Daftar(Atur(kuota: true), "D2", "P1"));
+        Assert.Contains("tidak memiliki jadwal", salahHari.Message);
+        await db.ExecAsync("INSERT INTO jadwal(kd_dokter,hari_kerja,jam_mulai,jam_selesai,kd_poli,kuota) VALUES('D2','KAMIS','08:00','12:00','P1',10)");
+        await Daftar(Atur(kuota: true), "D2", "P1");
         await Assert.ThrowsAsync<InvalidOperationException>(() => Daftar(Atur(kuota: true), "D1", "P1"));
         await Daftar(Atur(), "D1", "P1");
         await Daftar(Atur(kuota: true), "D1", "IGDK");
