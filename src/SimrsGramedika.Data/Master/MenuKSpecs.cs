@@ -28,7 +28,7 @@ public static class MenuKSpecs
 
     private static MasterField[] TarifFields(string key, string name, bool poli, string[]? classes) =>
     [
-        new(key, "Kode Tarif", MaxLen: 15, Key: true), new("nm_perawatan", "Nama Perawatan", MaxLen: 80, Required: true),
+        new MasterField(key, "Kode Tarif", MaxLen: 15, Key: true) { SuggestKey = poli }, new("nm_perawatan", "Nama Perawatan", MaxLen: 80, Required: true),
         new("kd_kategori", "Kategori", FieldKind.Lookup, Required: true, LookupSql: Kategori),
         Money("material", "Jasa Sarana"), Money("bhp", "BHP"),
         Money("tarif_tindakandr", "Jasa Dokter"), Money("tarif_tindakanpr", "Jasa Perawat"),
@@ -60,7 +60,12 @@ public static class MenuKSpecs
              ("total_byrdr", "Total Dokter"), ("total_byrpr", "Total Perawat"), ("total_byrdrpr", "Total Dokter+Perawat"),
              ("status", "Aktif")])
         {
+            AutoKeySql = poli ? "SELECT IFNULL(MAX(CONVERT(RIGHT(kd_jenis_prw,5),SIGNED)),0) FROM jns_perawatan WHERE @p0 IS NOT NULL" : null,
+            AutoKeyLen = poli ? 5 : 0,
+            AutoKeyPrefix = poli ? "RJ" : null,
             CanDelete = false,
+            Actions = poli ? [new MasterAction("Nonaktifkan Tarif", "UPDATE jns_perawatan SET status='0' WHERE kd_jenis_prw=@p0 AND status='1'",
+                "Nonaktifkan tarif Rawat Jalan terpilih? Tarif yang sudah dipakai tidak dihapus dari riwayat transaksi.", AllowMultiple: true)] : [],
             ComputedColumns = ["total_byrdr", "total_byrpr", "total_byrdrpr"],
             BeforeSave = (_, v, _) =>
             {

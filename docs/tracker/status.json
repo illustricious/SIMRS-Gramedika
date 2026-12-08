@@ -45,7 +45,7 @@
   },
   "aksi|keuangan/DlgBilingParsialRalan.java|BtnCari": {
     "status": "sebagian",
-    "bukti": "Daftar komponen Ralan dapat dimuat ulang di BillingParsialWindow; rincian lab PA belum tersedia. Lihat AUDIT_BILLING_PARSIAL.md."
+    "bukti": "Daftar komponen Ralan dapat dimuat ulang di BillingParsialWindow; tombol Rincian Tarif PA menampilkan komponen asal tarif jns_perawatan_lab untuk baris PA terpilih. Pembayaran tetap satu baris per pemeriksaan sesuai skema PA. Lihat AUDIT_BILLING_PARSIAL.md."
   },
   "aksi|rekammedis/RMDataCatatanKeperawatanRalan.java|BtnSimpan": {
     "status": "sebagian",
@@ -1893,7 +1893,7 @@
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnHapus": {
     "status": "sebagian",
-    "bukti": "TindakanRalanInputService.HapusAsync menghapus satu tindakan dokter/petugas/gabungan dan memposting jurnal pembalik dalam transaksi dengan izin, guard billing, batas 48 jam dan konflik data; TindakanRalanInputTests diuji di MariaDB sintetis. SOAPIE dan Catatan Dokter mendukung hapus satu; hapus massal belum tersedia. DiagnosaRalanService menghapus satu diagnosis atau prosedur dan membersihkan kode resume yang masih cocok; fixture MariaDB sintetis lulus."
+    "bukti": "TindakanRalanInputService.HapusAsync menghapus satu tindakan dokter/petugas/gabungan dan memposting jurnal pembalik dalam transaksi dengan izin, guard billing, batas 48 jam dan konflik data; TindakanRalanInputTests diuji di MariaDB sintetis. SOAPIE mendukung hapus satu atau beberapa pilihan secara atomik setelah pemeriksaan izin, pemilik, batas 48 jam dan konflik; build lulus, fixture dan klik UI belum dijalankan. Catatan Dokter mendukung hapus satu. DiagnosaRalanService menghapus satu diagnosis atau prosedur dan membersihkan kode resume yang masih cocok; fixture MariaDB sintetis lulus."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnEdit": {
     "status": "sebagian",
@@ -1921,7 +1921,7 @@
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnTambahTindakan": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka MasterView tarif Ralan dengan izin tarif_ralan; MenuCScreensTests memeriksa hak tombol. Master generik belum diaudit seluruhnya terhadap DlgJnsPerawatanRalan dan belum diuji manual."
+    "bukti": "RawatJalanKunjunganView membuka MasterView tarif Ralan dengan izin tarif_ralan; MenuCScreensTests memeriksa hak tombol. Kode RJxxxxx dan nonaktifkan massal pilihan aktif dengan transaksi atomik; build lulus. Parity penuh serta klik UI belum diuji (handover 99)."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnSeekDokter": {
     "status": "sebagian",

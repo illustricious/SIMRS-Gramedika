@@ -8,6 +8,10 @@ Menulis ulang SIMRS Khanza (Java Swing) menjadi aplikasi C#, .NET 10 dan Avaloni
 
 ## Posisi terbaru
 
+Master Tarif Rawat Jalan menyarankan kode `RJxxxxx` dan dapat menonaktifkan beberapa tarif terpilih dalam satu transaksi tanpa menghapus riwayat. Hasil PA di Billing Parsial memiliki tombol **Rincian Tarif PA**; item tagihan PA tetap satu per pemeriksaan sesuai skema. Build Debug lulus; tes/fixture dan klik UI belum dijalankan. Lihat [sesi 99](99-SESSION-2026-12-08.md), [sesi 98](98-SESSION-2026-12-08.md), dan [prioritas](../tracker/PRIORITAS.md).
+
+Hapus beberapa SOAPIE terpilih kini tersedia pada pemeriksaan Rawat Jalan. Pilihan dihapus dalam satu transaksi setelah izin, pemilik, batas 48 jam dan konflik data diperiksa. Build Debug lulus; fixture, klik UI dan pemakaian bersama Java belum diuji. Lihat [sesi 97](97-SESSION-2026-12-08.md) dan [audit Rawat Jalan](../tracker/AUDIT_RAWAT_JALAN.md#hapus-beberapa-soapie-terpilih--8-desember-2026).
+
 Registrasi baru menerima tanggal dan jam pilihan sesuai `TANGGALMUNDUR`; ketika terkunci, UI menonaktifkan kontrol dan layanan memakai waktu sekarang untuk non-Admin Utama. Edit kunjungan tetap mempertahankan waktu awal. Build Debug sesi 96 lulus dengan 0 error dan 6 warning lama. Lihat [sesi 96](96-SESSION-2026-12-07.md) dan [audit Registrasi](../tracker/AUDIT_REGISTRASI.md).
 
 Rujukan Keluar mendukung tambah, ubah, hapus terkonfirmasi, cetak surat per rujukan, daftar lintas kunjungan dengan periode/pencarian serta PDF daftar berkop, dan pencarian diagnosis master seperti DlgCariPenyakit. Daftar memakai filter seperti DlgRujuk Java; buka/ubah mempertahankan pilihan nomor rujuk. Build lulus; tes/fixture dan klik UI untuk daftar/pemilih diagnosis belum dijalankan ([sesi 93](93-SESSION-2026-12-07.md), [sesi 94](94-SESSION-2026-12-07.md), [sesi 95](95-SESSION-2026-12-07.md), [audit Registrasi](../tracker/AUDIT_REGISTRASI.md)).

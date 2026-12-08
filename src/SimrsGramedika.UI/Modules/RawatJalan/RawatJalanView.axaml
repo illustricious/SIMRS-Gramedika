@@ -36,7 +36,7 @@
 
                     <TextBlock Text="Pemeriksaan tersimpan (pilih baris untuk mengubah)" FontWeight="Medium" Margin="0,4,0,0"
                                Foreground="{DynamicResource ThemeTextBrush}" />
-                    <DataGrid Name="SoapGrid" AutoGenerateColumns="False" IsReadOnly="True" Height="140" Classes="compactColumns"
+                    <DataGrid Name="SoapGrid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Extended" Height="140" Classes="compactColumns"
                               x:DataType="local:SoapItem" SelectionChanged="OnSoapSelectionChanged">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Tanggal" Binding="{Binding Tanggal}" Width="90" />
@@ -149,6 +149,8 @@
                                 IsVisible="{ReflectionBinding #InputDataToggle.IsChecked, FallbackValue=False, TargetNullValue=False}" />
                         <Button Content="Baru" Click="OnBaruClick" />
                         <Button Name="HapusButton" Content="Hapus" Click="OnHapusClick" IsEnabled="False"
+                                IsVisible="{ReflectionBinding #InputDataToggle.IsChecked, FallbackValue=False, TargetNullValue=False}" />
+                        <Button Name="HapusTerpilihButton" Content="Hapus Terpilih" Click="OnHapusTerpilihClick" IsEnabled="False"
                                 IsVisible="{ReflectionBinding #InputDataToggle.IsChecked, FallbackValue=False, TargetNullValue=False}" />
                         <Button Name="UbahButton" Content="Ganti" Click="OnUbahClick" IsEnabled="False"
                                 IsVisible="{ReflectionBinding #InputDataToggle.IsChecked, FallbackValue=False, TargetNullValue=False}" />

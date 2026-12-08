@@ -170,3 +170,15 @@ Area kerja Rawat Jalan menyediakan **Master Tarif Ralan** dengan izin `tarif_ral
 Susunan filter, jumlah data, dan aksi utama mengacu pada panel bawah `DlgReg`, `DlgIGD`, `DlgRawatJalan`, dan `DlgKamarInap` Khanza. Gramedika menempatkan Keluar di kanan dan menaruh aksi tambahan di Lainnya pada Registrasi, pemeriksaan Rawat Jalan, serta Rawat Inap. Aksi ubah dan hapus tindakan pada halaman kunjungan tersedia di Tindakan Terpilih. IGD menaruh Simpan dan Baru di bawah tabel, mempertahankan pintasan Triase, dan menyembunyikan tombol Hapus dan Ganti yang sebelumnya hanya menampilkan pesan.
 
 Daftar dari tile Rawat Jalan dan Rawat Inap mengikuti tabel Registrasi dengan tinggi baris 26, garis horizontal, kolom proporsional yang dapat diubah lebarnya, dan ukuran kolom identitas pasien yang seragam. Daftar kunjungan pada layar pemeriksaan Rawat Jalan mengisi ruang utama saat formulir dilipat.
+
+## Hapus beberapa SOAPIE terpilih — 8 Desember 2026
+
+Daftar pemeriksaan menerima pilihan beberapa baris dan tombol **Hapus Terpilih**. Layanan mengunci tiap baris menurut urutan kunci yang stabil, memeriksa izin `tindakan_ralan`, kesesuaian isi yang dibuka dengan data terkini, kepemilikan catatan dan batas 48 jam untuk akun non-Admin Utama. Semua pilihan dihapus dalam satu transaksi hanya setelah seluruhnya lolos.
+
+Berbeda dari Java yang menghapus baris bertanda satu per satu dan dapat menyisakan sebagian bila ada baris terlarang, Gramedika membatalkan seluruh penghapusan bila satu baris gagal validasi. Build Debug berhasil; tes database, klik UI dan penggunaan bersama Java belum dijalankan.
+
+## Master Tarif Rawat Jalan — 8 Desember 2026
+
+Master generik `jns_perawatan` kini menyarankan kode `RJ` ditambah lima digit dari nomor terbesar, mengikuti `Valid.autoNomer3` di `DlgJnsPerawatanRalan`. Aksi **Nonaktifkan Tarif** mengubah status aktif menjadi nonaktif tanpa menghapus riwayat transaksi. Penyimpanan tetap menolak komponen tarif negatif dan menghitung total dokter, perawat, serta gabungan.
+
+Pilih beberapa baris dengan Ctrl/Shift untuk menonaktifkan tarif aktif secara massal. Seluruh update berada di satu transaksi; jika satu tarif sudah berubah atau tidak lagi aktif, seluruh batch dibatalkan. Java melakukan update per baris sehingga batch atomik ini menghindari hasil parsial. Build Debug berhasil. Tes, klik UI dan audit kesetaraan seluruh field/form Java belum dilakukan.

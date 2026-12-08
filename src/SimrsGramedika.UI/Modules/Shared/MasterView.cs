@@ -39,6 +39,7 @@ public class MasterView : PageView
         _cari.Text = noRawat ?? initialSearch;
         _cari.IsReadOnly = noRawat is not null;
         _grid = Ui.Grid(spec.Display.Select(d => new Col(d.Column, d.Header)).ToArray());
+        if (spec.Actions.Any(a => a.AllowMultiple)) _grid.SelectionMode = DataGridSelectionMode.Extended;
         _grid.SelectionChanged += (_, _) => { if (Ui.Selected<Row>(_grid) is { } r) Edit(r); };
         _cari.KeyDown += async (_, e) => { if (e.Key == Key.Enter) await LoadAsync(); };
         if (spec.Period != PeriodFilter.None) _period = new PeriodPicker(spec.Period == PeriodFilter.Month, initialFrom);
@@ -350,11 +351,21 @@ public class MasterView : PageView
 
     private async Task RunActionAsync(MasterAction a)
     {
-        if (_editingKeys is null || SelectedRow is null) { Ui.Err(StatusText, "Pilih data terlebih dahulu."); return; }
-        if (!await Dialogs.ConfirmAsync(this, a.Label, a.Confirm)) return;
+        Row[] selectedRows;
+        if (a.AllowMultiple)
+            selectedRows = _grid.SelectedItems.OfType<GridRow>().Select(r => r.Tag).OfType<Row>()
+                .Where(r => r.S("status") == "1").ToArray();
+        else
+            selectedRows = SelectedRow is { } selected ? [selected] : [];
+        var keys = selectedRows.Select(r => _spec.Keys.ToDictionary(f => f.Column, f => r[f.Column])).ToArray();
+        if (keys.Length == 0) { Ui.Err(StatusText, a.AllowMultiple ? "Pilih minimal satu tarif yang masih aktif." : "Pilih data terlebih dahulu."); return; }
+        var confirm = a.AllowMultiple ? $"{a.Confirm} ({keys.Length} data)." : a.Confirm;
+        if (!await Dialogs.ConfirmAsync(this, a.Label, confirm)) return;
         await RunCommandAsync(async () =>
         {
-            await _repo.RunActionAsync(a, _editingKeys, SimrsGramedika.Core.Auth.AppSession.CurrentUser?.KodeLegacy ?? "");
+            var petugas = SimrsGramedika.Core.Auth.AppSession.CurrentUser?.KodeLegacy ?? "";
+            if (a.AllowMultiple) await _repo.RunActionManyAsync(a, keys, petugas);
+            else await _repo.RunActionAsync(a, keys[0], petugas);
             await LoadAsync();
             await NewAsync();
             Ui.Ok(StatusText, "Selesai.");

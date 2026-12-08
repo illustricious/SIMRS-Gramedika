@@ -6,7 +6,7 @@ Acuan: `keuangan/DlgBilingParsialRalan.java` pada sumber Khanza dan `schema_sik.
 
 Kasir menampilkan tindakan dokter, paramedis dan gabungan, registrasi, permintaan laboratorium PK/PA/MB, rincian laboratorium PK/MB, radiologi, serta obat Ralan. Daftar menunjukkan status dan nilai yang belum dibayar, serta dapat dicetak sebagai PDF.
 
-Baris Laboratorium PA kini memiliki tombol **Rincian Tarif PA** yang membaca bagian RS, BHP, perujuk, dokter, petugas, KSO, manajemen, dan total dari `jns_perawatan_lab` untuk pemeriksaan dan kunjungan yang dipilih. Rincian ini hanya untuk memeriksa asal tarif; pembayaran tetap memakai satu baris pemeriksaan PA dan total tarifnya.
+Baris Laboratorium PA memiliki tombol **Rincian Tarif PA** yang membaca bagian RS, BHP, perujuk, dokter, petugas, KSO, manajemen, dan total dari `jns_perawatan_lab` untuk pemeriksaan dan kunjungan yang dipilih. Rincian ini hanya untuk memeriksa asal tarif; pembayaran tetap memakai satu baris pemeriksaan PA dan total tarifnya.
 
 Tombol Riwayat menampilkan pembayaran dan pembatalan yang tercatat oleh Gramedika untuk kunjungan tersebut, termasuk waktu, layanan, akun bayar, jumlah, status dan petugas. Catatan pembatalan tetap ada meskipun nota aktif sudah habis.
 

@@ -220,10 +220,12 @@ public partial class RawatJalanView : UserControl
 
     private void OnSoapSelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
-        _soap = this.FindControl<DataGrid>("SoapGrid")!.SelectedItem as SoapItem;
+        var grid = this.FindControl<DataGrid>("SoapGrid")!;
+        _soap = grid.SelectedItem as SoapItem;
         this.FindControl<Button>("UbahButton")!.IsEnabled = _soap is not null;
         this.FindControl<Button>("HapusButton")!.IsEnabled = _soap is not null;
         this.FindControl<Button>("CetakSoapButton")!.IsEnabled = _soap is not null;
+        this.FindControl<Button>("HapusTerpilihButton")!.IsEnabled = grid.SelectedItems.Count > 0;
         if (_soap is null) return;
 
         var d = _soap.Data;
@@ -428,6 +430,29 @@ public partial class RawatJalanView : UserControl
         catch (Exception ex)
         {
             Show(status, $"Gagal hapus: {ex.Message}", error: true);
+        }
+    }
+
+    private async void OnHapusTerpilihClick(object? sender, RoutedEventArgs e)
+    {
+        var status = this.FindControl<TextBlock>("SaveStatusText")!;
+        var pilihan = this.FindControl<DataGrid>("SoapGrid")!.SelectedItems.OfType<SoapItem>().ToArray();
+        if (pilihan.Length == 0)
+        {
+            Show(status, "Pilih satu atau lebih pemeriksaan yang akan dihapus.", error: true);
+            return;
+        }
+        if (!await Dialogs.ConfirmAsync(this, "Hapus SOAPIE Terpilih", $"Hapus {pilihan.Length} catatan SOAPIE terpilih? Penghapusan hanya berlanjut bila semua catatan memenuhi izin dan batas waktu.")) return;
+
+        try
+        {
+            await Service.HapusBanyakAsync(pilihan.Select(item => item.Data).ToArray(), Akses());
+            Show(status, $"{pilihan.Length} catatan SOAPIE dihapus.", error: false);
+            await RefreshAfterWriteAsync();
+        }
+        catch (Exception ex)
+        {
+            Show(status, $"Tidak ada catatan yang dihapus: {ex.Message}", error: true);
         }
     }
 

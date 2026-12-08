@@ -1,12 +1,12 @@
 # Handover SIMRS Gramedika
 
-Status 7 Desember 2026. Repo GitHub `illustricious/SIMRS-Gramedika`, branch `master`. Aplikasi desktop C#, .NET 10, dan Avalonia memakai skema MySQL/MariaDB Khanza. Folder `simrs-khanza` berada di samping repo Avalonia dan dipakai sebagai referensi sumber Java.
+Status 8 Desember 2026. Repo GitHub `illustricious/SIMRS-Gramedika`, branch `master`. Aplikasi desktop C#, .NET 10, dan Avalonia memakai skema MySQL/MariaDB Khanza. Folder `simrs-khanza` berada di samping repo Avalonia dan dipakai sebagai referensi sumber Java.
 
 ## Mulai sesi berikutnya
 
 Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOVER-AGEN-LAIN.md).
 
-1. Buka [handover terbaru](15-HANDOVER-AGEN-LAIN.md) dan [log sesi 96](96-SESSION-2026-12-07.md), [sesi 95](95-SESSION-2026-12-07.md), [sesi 94](94-SESSION-2026-12-07.md) untuk progres. Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
+1. Buka [handover terbaru](15-HANDOVER-AGEN-LAIN.md) dan [log sesi 99](99-SESSION-2026-12-08.md), [sesi 98](98-SESSION-2026-12-08.md), [sesi 97](97-SESSION-2026-12-08.md) untuk progres. Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
 2. Cek `git status --short` dan `git log -5 --oneline`. Commit source, EXE lokal di `dist/`, dan release GitHub adalah tiga hal terpisah.
 3. Jalankan `powershell -ExecutionPolicy Bypass -File tools\uji-fixture.ps1` untuk memastikan keadaan awal ([runbook](01-RUNBOOK.md#skrip-tes-fixture)).
 4. Buka [peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md), [tracker HTML](../tracker/GRAFIK.html) dan [prioritas](../tracker/PRIORITAS.md). Angka 1.041 dari 1.224 adalah cakupan tile yang punya layar, bukan kesetaraan fungsi. Tile Menu L yang ditunda berjumlah 183; pemilik menyiapkan bridging sebagai aplikasi terpisah ([log 12](12-SESSION-2026-11-27.md#bridging-di-aplikasi-terpisah)).
@@ -25,11 +25,18 @@ Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOV
 | [Log 19](19-SESSION-2026-11-29.md) | Komposer Piutang Obat & BHP |
 | [Log 20](20-SESSION-2026-11-29.md) | Subtotal pada cetak ulang nota Kasir |
 | [Log 21](21-SESSION-2026-11-29.md) | Nota Kasir berlayout Khanza dengan subtotal per kelompok |
+| [Log 97](97-SESSION-2026-12-08.md) | Hapus massal SOAPIE Rawat Jalan |
+| [Log 98](98-SESSION-2026-12-08.md) | Saran kode dan nonaktifkan Master Tarif Rawat Jalan |
+| [Log 99](99-SESSION-2026-12-08.md) | Nonaktifkan massal Master Tarif Ralan |
 | [Handover agen lain](15-HANDOVER-AGEN-LAIN.md) | Posisi, aturan pemilik, lingkungan, uji klik dan pekerjaan berikutnya |
 
 Sesi 38–39 mencatat billing parsial dan persiapan installer lintas platform.
 
 ## Posisi terakhir
+
+- Sesi 99 menambahkan nonaktifkan massal pilihan tarif secara atomik di Master Tarif Ralan ([log sesi 99](99-SESSION-2026-12-08.md)).
+- Sesi 98 menambahkan saran nomor `RJxxxxx` dan aksi nonaktifkan tarif pada Master Tarif Rawat Jalan. Audit juga mencocokkan tombol rincian tarif PA Billing Parsial yang sudah tersedia ([log sesi 98](98-SESSION-2026-12-08.md)).
+- Sesi 97 menambahkan penghapusan beberapa SOAPIE Rawat Jalan terpilih dalam satu transaksi dengan pemeriksaan izin, pemilik, batas 48 jam dan konflik data ([log sesi 97](97-SESSION-2026-12-08.md)).
 
 - Sesi 96 menambahkan tanggal dan jam registrasi baru yang mengikuti aturan `TANGGALMUNDUR` Khanza ([log sesi 96](96-SESSION-2026-12-07.md)).
 - Sesi 95 menambahkan pencarian master diagnosis pada formulir Rujukan Keluar ([log sesi 95](95-SESSION-2026-12-07.md)).

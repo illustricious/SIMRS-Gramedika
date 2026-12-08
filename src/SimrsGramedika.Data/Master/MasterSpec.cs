@@ -20,10 +20,10 @@ public record MasterField(string Column, string Label, FieldKind Kind = FieldKin
 }
 
 /// <summary>
-/// A per-row command (e.g. "Proses Pulang"); Sql gets the selected row's key values as @p0.. in key order,
-/// followed by the logged-in user's legacy code (akses.getkode()) as the next parameter.
+/// A master-list command (e.g. "Proses Pulang"); Sql gets selected key values as @p0.. in key order,
+/// followed by the logged-in user's legacy code (akses.getkode()) as the next parameter. Actions can opt into multi-row execution.
 /// </summary>
-public record MasterAction(string Label, string Sql, string Confirm);
+public record MasterAction(string Label, string Sql, string Confirm, bool AllowMultiple = false);
 
 /// <summary>How the list is filtered besides the search text.</summary>
 public enum PeriodFilter { None, DateRange, Month }
@@ -204,6 +204,20 @@ public class MasterRepository(DatabaseSettings settings)
         await using var db = await Db.OpenAsync(settings);
         await db.BeginAsync();
         await db.ExecAsync(action.Sql, [.. keys.Values, petugas]);
+        await db.CommitAsync();
+    }
+
+    public async Task RunActionManyAsync(MasterAction action, IReadOnlyList<Dictionary<string, object?>> keys, string petugas = "")
+    {
+        if (!action.AllowMultiple) throw new InvalidOperationException("Aksi ini tidak menerima banyak data.");
+        if (keys.Count == 0) throw new InvalidOperationException("Pilih minimal satu data.");
+        await using var db = await Db.OpenAsync(settings);
+        await db.BeginAsync();
+        foreach (var selected in keys)
+        {
+            var affected = await db.ExecAsync(action.Sql, [.. selected.Values, petugas]);
+            if (affected != 1) throw new InvalidOperationException("Sebagian data berubah atau sudah tidak aktif. Tidak ada perubahan yang disimpan; muat ulang daftar.");
+        }
         await db.CommitAsync();
     }
 }

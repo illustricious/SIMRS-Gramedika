@@ -230,6 +230,34 @@ public class RawatJalanService(DatabaseSettings settings)
         await db.CommitAsync();
     }
 
+    /// <summary>Hapus beberapa SOAPIE terpilih dalam satu transaksi, setelah semua data dan hak akses lolos pemeriksaan.</summary>
+    public async Task HapusBanyakAsync(IReadOnlyCollection<PemeriksaanRalanInput> pilihan, RawatJalanAkses akses)
+    {
+        akses.PastikanIzin();
+        if (pilihan.Count == 0) throw new InvalidOperationException("Pilih satu atau lebih pemeriksaan yang akan dihapus.");
+        if (pilihan.Any(x => string.IsNullOrWhiteSpace(x.NoRawat)) ||
+            pilihan.Select(x => (x.NoRawat, x.Tanggal.Date, x.Jam)).Distinct().Count() != pilihan.Count)
+            throw new InvalidOperationException("Pilihan pemeriksaan tidak valid atau memuat baris yang sama lebih dari sekali.");
+
+        await using var db = await Db.OpenAsync(settings);
+        await db.BeginAsync();
+        foreach (var asal in pilihan.OrderBy(x => x.NoRawat, StringComparer.Ordinal).ThenBy(x => x.Tanggal).ThenBy(x => x.Jam))
+        {
+            var row = await KunciPemeriksaanAsync(db, asal);
+            if (!akses.IsAdminUtama)
+            {
+                PastikanMilikSendiri(akses, row.S("nip"));
+                if (RegistrasiService.MelewatiBatasEdit(asal.Tanggal.Date + asal.Jam, row.Dt("sekarang")!.Value))
+                    throw new InvalidOperationException($"Pemeriksaan {asal.Tanggal:yyyy-MM-dd} {asal.Jam:hh\\:mm\\:ss} melewati batas 2 x 24 jam.");
+            }
+        }
+
+        foreach (var asal in pilihan)
+            await db.ExecAsync("DELETE FROM pemeriksaan_ralan WHERE no_rawat=@p0 AND tgl_perawatan=@p1 AND jam_rawat=@p2",
+                asal.NoRawat, asal.Tanggal.Date, asal.Jam.ToString(@"hh\:mm\:ss"));
+        await db.CommitAsync();
+    }
+
     private static async Task<Row> KunciPemeriksaanAsync(Db db, PemeriksaanRalanInput asal)
     {
         var row = await db.FirstAsync("SELECT pemeriksaan_ralan.*,NOW() AS sekarang FROM pemeriksaan_ralan WHERE no_rawat=@p0 AND tgl_perawatan=@p1 AND jam_rawat=@p2 FOR UPDATE",
