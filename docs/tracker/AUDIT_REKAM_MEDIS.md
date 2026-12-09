@@ -481,3 +481,23 @@ Belum ada: cetak, tombol Riwayat Perawatan dari layar ini, dan pemberitahuan per
 - **Laporan Reaksi Transfusi** dan **Transfer Pasien Antar Ruang** memakai mesin formulir (muncul di menu klik kanan dan tile). Mengikuti Java: reaksi transfusi mengikuti batas 48 jam, kunci tanggal dan waktu registrasi; komponen "Lainnya" wajib diisi komponennya dan volume hanya angka. Transfer tidak punya batas waktu; dua petugas (menyerahkan dan menerima) sama-sama boleh mengubah dan menghapus, dan selain admin salah satunya harus akun login (opsi baru `HarusSalahSatuPemilik`).
 - **Rekonsiliasi Obat** layar sendiri (`RekonsiliasiObat.cs`, `RekonsiliasiObatView.cs`): wawancara beserta daftar obat disimpan satu transaksi, nomor `RO` + tanggal + empat angka, tanpa ubah (seperti Java). Konfirmasi apoteker menimpa konfirmasi sebelumnya; yang sudah dikonfirmasi hanya bisa dihapus pemegang hak konfirmasi. Selain admin, petugas wawancara dan apoteker adalah akun login.
 - Batas: bukti persetujuan transfer (foto), cetak ketiganya, dan pengisian alergi otomatis dari data pasien belum ada. Layar belum diklik langsung.
+
+## Surat Kontrol — 9 Desember 2026
+
+Surat kontrol (`skdp_bpjs`) bisa dibuat, diubah dan dihapus (`SuratKontrol.cs`, `SuratKontrolView.cs`). Dibuka dari tile Surat Kontrol, menu klinis Rawat Jalan, dan klik kanan pasien (grup Permintaan); dari dua jalur terakhir daftar hanya memuat pasien itu.
+
+Mengikuti Java (SuratKontrol.java): "Tanggal Kontrol" disimpan sebagai tanggal_datang dan tanggal periksa booking, "Tanggal Surat" sebagai tanggal_rujukan; tahun mengikuti tanggal kontrol; nomor surat 6 angka per tahun; nomor antri booking 3 angka mengikuti URUTNOREG; booking dibuat hanya bila JADIKANBOOKINGSURATKONTROL=yes (dibaca dari properti Khanza yang diimpor); kuota jadwal dokter berlaku untuk selain Admin Utama bila JADWALDOKTERDIREGISTRASI aktif.
+
+Perbedaan: nomor surat dan antri dihitung ulang di server saat simpan (di bawah kunci) bukan memakai angka di layar; booking yang sudah berstatus Terdaftar tidak diubah atau dihapus saat surat diubah atau dihapus (Java menghapusnya); surat tidak bisa dipindah ke tahun lain; satu pasien hanya satu booking per tanggal kontrol (kunci tabel) dan ditolak dengan pesan jelas.
+
+Belum ada: cetak surat, pilihan jadwal dokter di dialog dokter (kuota dibaca langsung dari jadwal), dan layar belum diklik langsung. Surat Kontrol BPJS (VClaim) adalah bridging dan tidak termasuk.
+
+## Hasil pemeriksaan penunjang — 9 Desember 2026
+
+Empat belas formulir hasil dokter kini bisa diisi lewat mesin formulir (`FormPenunjang.cs`): USG Kandungan, Abdomen, Gynecologi, Neonatus, Urologi; EKG; Echo dan Echo Pediatrik; Treadmill; Slit Lamp; OCT; Endoskopi Faring/Laring, Hidung dan Telinga. Muncul di klik kanan pasien (grup "Hasil Pemeriksaan Penunjang") dan lewat tombol "Isi / Ubah Formulir" pada tile. Definisi dihasilkan dari source Java dan skema: label dari header tabel Java, urutan dari query Java, panjang yang lebih pendek antara Java dan skema, kolom wajib dari `textKosong`.
+
+Mengikuti Java: satu catatan per kunjungan, pemilik dokter (selain admin akun login), batas 48 jam, kunci tanggal TANGGALMUNDUR dan waktu registrasi. Treadmill: keterangan protokol hanya wajib saat ubah (begitu di Java).
+
+Perbedaan: izin USG Abdomen memakai `hasil_pemeriksaan_usg_abdomen` seperti hak tile-nya; layar Java memakai `hasil_usg_gynecologi` (kemungkinan salah salin).
+
+Belum ada: foto/gambar hasil (tabel `*_gambar` dan unggah ke webapps Khanza, tombol DICOM dan Ambil), cetak, serta layar belum diklik langsung. Tabel `*_gambar` tidak disentuh sehingga gambar yang dibuat Khanza tetap utuh.

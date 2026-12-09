@@ -3,7 +3,7 @@ A	btnAnalisaKamar	Informasi Kamar	InformasiAnalisaKamin	tidak	khusus	baca ada
 A	BtnJadwal	Jadwal Praktek	DlgJadwal	ya	khusus	tulis ada
 A	btnRegistrasi	Registrasi	DlgReg	ya	khusus	tulis sebagian
 A	btnBookingPeriksa	Booking Periksa	DlgBookingPeriksa	ya	khusus	tulis sebagian
-A	btnBookingRegistrasi	Booking Registrasi	DlgBookingRegistrasi	ya	khusus	tulis sebagian
+A	btnBookingRegistrasi	Booking Registrasi	DlgBookingRegistrasi	ya	khusus	tulis ada
 A	btnBookingMCUPerusahaan	Booking MCU Perusahaan	DlgBookingMCUPerusahaan	ya	khusus	tulis sebagian
 A	btnIGD	IGD/UGD	DlgIGD	ya	khusus	tulis sebagian
 A	btnRalan	Tindakan Ralan	DlgRawatJalan	ya	khusus	tulis ada
@@ -797,11 +797,11 @@ M	btnPenilaianAwalMedisRanapKandungan	Awal Medis Ranap Kandungan	RMPenilaianAwal
 M	btnPenilaianAwalMedisRalanJantung	Awal Medis Ralan Jantung	RMPenilaianAwalMedisRalanJantung	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisRanapJantung	Awal Medis Ranap Jantung	RMPenilaianAwalMedisRanapJantung	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisRalanUrologi	Awal Medis Ralan Urologi	RMPenilaianAwalMedisRalanUrologi	ya	formulir	tulis ada
-M	btnHasilPemeriksaanUSG	Hasil USG Kandungan	RMHasilPemeriksaanUSG	ya	baca saja	hanya baca
-M	btnHasilUSGUrologi	Hasil USG Urologi	RMHasilPemeriksaanUSGUrologi	ya	baca saja	hanya baca
-M	btnHasilUSGGynecologi	Hasil USG Gynecologi	RMHasilPemeriksaanUSGGynecologi	ya	baca saja	hanya baca
-M	btnHasilUSGNeonatus	Hasil USG Neonatus	RMHasilPemeriksaanUSGNeonatus	ya	baca saja	hanya baca
-M	btnHasilUSGAbdomen	Hasil USG Abdomen	RMHasilPemeriksaanUSGAbdomen	ya	baca saja	hanya baca
+M	btnHasilPemeriksaanUSG	Hasil USG Kandungan	RMHasilPemeriksaanUSG	ya	formulir	tulis sebagian
+M	btnHasilUSGUrologi	Hasil USG Urologi	RMHasilPemeriksaanUSGUrologi	ya	formulir	tulis sebagian
+M	btnHasilUSGGynecologi	Hasil USG Gynecologi	RMHasilPemeriksaanUSGGynecologi	ya	formulir	tulis sebagian
+M	btnHasilUSGNeonatus	Hasil USG Neonatus	RMHasilPemeriksaanUSGNeonatus	ya	formulir	tulis sebagian
+M	btnHasilUSGAbdomen	Hasil USG Abdomen	RMHasilPemeriksaanUSGAbdomen	ya	formulir	tulis sebagian
 M	btnPenilaianAwalMedisRalanTHT	Awal Medis Ralan THT	RMPenilaianAwalMedisRalanTHT	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisRalanPsikiatri	Awal Medis Ralan Psikiatri	RMPenilaianAwalMedisRalanPsikiatrik	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisRanapPsikiatri	Awal Medis Ranap Psikiatri	RMPenilaianAwalMedisRanapPsikiatrik	ya	formulir	tulis ada
@@ -816,15 +816,15 @@ M	btnPenilaianAwalMedisRalanKulitKelamin	Awal Medis Ralan Kulit & Kelamin	RMPeni
 M	btnPenilaianAwalMedisRalanParu	Awal Medis Ralan Paru	RMPenilaianAwalMedisRalanParu	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisRalanRehabMedik	Awal Medis Ralan Fisik & Rehabilitasi	RMPenilaianAwalMedisRalanRehabMedik	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisHemodialisa	Awal Medis Pasien Hemodialisa	RMPenilaianAwalMedisHemodialisa	ya	baca saja	hanya baca
-M	btnHasilPemeriksaanEKG	Hasil Pemeriksaan EKG	RMHasilPemeriksaanEKG	ya	baca saja	hanya baca
-M	btnHasilPemeriksaanTreadmill	Hasil Pemeriksaan Treadmill	RMHasilPemeriksaanTreadmill	ya	baca saja	hanya baca
-M	btnHasilPemeriksaanSlitLamp	Hasil Pemeriksaan Slit Lamp	RMHasilPemeriksaanSlitLamp	ya	baca saja	hanya baca
-M	btnHasilPemeriksaanOCT	Hasil Pemeriksaan OCT	RMHasilPemeriksaanOCT	ya	baca saja	hanya baca
-M	btnHasilPemeriksaanECHO	Hasil Pemeriksaan ECHO	RMHasilPemeriksaanEcho	ya	baca saja	hanya baca
-M	btnHasilPemeriksaanECHOPediatrik	Hasil Pemeriksaan ECHO Pediatrik	RMHasilPemeriksaanEchoPediatrik	ya	baca saja	hanya baca
-M	btnHasilEndoskopiFaringLaring	Hasil Endoskopi Faring/Laring	RMHasilEndoskopiFaringLaring	ya	baca saja	hanya baca
-M	btnHasilEndoskopiHidung	Hasil Endoskopi Hidung	RMHasilEndoskopiHidung	ya	baca saja	hanya baca
-M	btnHasilEndoskopiTelinga	Hasil Endoskopi Telinga	RMHasilEndoskopiTelinga	ya	baca saja	hanya baca
+M	btnHasilPemeriksaanEKG	Hasil Pemeriksaan EKG	RMHasilPemeriksaanEKG	ya	formulir	tulis sebagian
+M	btnHasilPemeriksaanTreadmill	Hasil Pemeriksaan Treadmill	RMHasilPemeriksaanTreadmill	ya	formulir	tulis sebagian
+M	btnHasilPemeriksaanSlitLamp	Hasil Pemeriksaan Slit Lamp	RMHasilPemeriksaanSlitLamp	ya	formulir	tulis sebagian
+M	btnHasilPemeriksaanOCT	Hasil Pemeriksaan OCT	RMHasilPemeriksaanOCT	ya	formulir	tulis sebagian
+M	btnHasilPemeriksaanECHO	Hasil Pemeriksaan ECHO	RMHasilPemeriksaanEcho	ya	formulir	tulis sebagian
+M	btnHasilPemeriksaanECHOPediatrik	Hasil Pemeriksaan ECHO Pediatrik	RMHasilPemeriksaanEchoPediatrik	ya	formulir	tulis sebagian
+M	btnHasilEndoskopiFaringLaring	Hasil Endoskopi Faring/Laring	RMHasilEndoskopiFaringLaring	ya	formulir	tulis sebagian
+M	btnHasilEndoskopiHidung	Hasil Endoskopi Hidung	RMHasilEndoskopiHidung	ya	formulir	tulis sebagian
+M	btnHasilEndoskopiTelinga	Hasil Endoskopi Telinga	RMHasilEndoskopiTelinga	ya	formulir	tulis sebagian
 M	btnPenilaianTambahanGeriatri	Pengkajian Tambahan Pasien Geriatri	RMPenilaianTambahanGeriatri	ya	formulir	tulis ada
 M	btnPenilaianTambahanBunuhDiri	Pengkajian Tambahan Bunuh Diri	RMPenilaianTambahanBunuhDiri	ya	formulir	tulis ada
 M	btnPenilaianTambahanPerilakuKekerasan	Pengkajian Tambahan Perilaku Kekerasan	RMPenilaianTambahanPerilakuKekerasan	ya	formulir	tulis ada
@@ -1096,7 +1096,7 @@ P	btnSuratSakit	Surat Keterangan Sakit	SuratSakit	ya	baca saja	tulis ada
 P	btnSuratSakitPihak2	Surat Keterangan Sakit Pihak 2	SuratSakitPihak2	ya	baca saja	hanya baca
 P	btnSuratHamil	Surat Hamil	SuratTidakHamil	ya	baca saja	hanya baca
 P	btnSuratCutiHamil	Surat Cuti Hamil	SuratCutiHamil	ya	baca saja	hanya baca
-P	btnSKDPBPJS	Surat Kontrol	SuratKontrol	ya	baca saja	hanya baca
+P	btnSKDPBPJS	Surat Kontrol	SuratKontrol	ya	khusus	tulis ada
 P	btnSuratBebasNarkoba	Surat Bebas Narkoba	SuratBebasNarkoba	ya	baca saja	hanya baca
 P	btnSuratKeteranganCovid	Surat Keterangan Covid	SuratKeteranganCovid	ya	baca saja	hanya baca
 P	btnSuratKeteranganRawatInap	Surat Keterangan Rawat Inap	SuratKeteranganRawatInap	ya	baca saja	hanya baca

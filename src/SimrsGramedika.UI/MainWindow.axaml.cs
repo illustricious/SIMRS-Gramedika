@@ -266,6 +266,8 @@ public partial class MainWindow : Window
             case "btnKonsultasiPerawat":
             case "btnPelayananInformasiObat":
                 await OpenPageAsync(new Modules.RekamMedis.KomunikasiView(SimrsGramedika.Data.KomunikasiKatalog.Cari(key)!, _user!)); return;
+            case "btnSKDPBPJS":
+                await OpenPageAsync(new Modules.RekamMedis.SuratKontrolView(_user!)); return;
             case "btnRekonsiliasiObat":
                 await OpenPageAsync(new Modules.RekamMedis.RekonsiliasiObatView(_user!)); return;
             case "btnRegistrasi": await OpenRegistrasiAsync(); return;
@@ -1560,6 +1562,15 @@ public partial class MainWindow : Window
             var layar = new Modules.RekamMedis.KomunikasiView(komunikasi, pengguna, request.NoRawat);
             layar.BackRequested += Back;
             await OpenFeatureAsync(layar, layar.ReloadAsync);
+            return;
+        }
+
+        if (request.TileKey == "btnSKDPBPJS" && !string.IsNullOrWhiteSpace(request.NoRekamMedis) && _user is { } dokterKontrol &&
+            dokterKontrol.HasPermission(SimrsGramedika.Data.SuratKontrolService.Izin))
+        {
+            var kontrol = new Modules.RekamMedis.SuratKontrolView(dokterKontrol, request.NoRekamMedis);
+            kontrol.BackRequested += Back;
+            await OpenFeatureAsync(kontrol, kontrol.ReloadAsync);
             return;
         }
 

@@ -266,7 +266,7 @@ public static class FormKlinisKatalog
     public static readonly IReadOnlyList<FormKlinis> Semua =
         [CatatanKeperawatanRalan, CatatanKeperawatanRanap, ObservasiIgd, SkriningGizi, RisikoJatuhDewasa, MedisRalan, .. FormKriteriaRuang.Semua,
             .. FormObservasi.Semua, .. FormEws.Semua, .. FormPenilaianAwalMedis.Semua,
-            .. FormSkrining.Semua, .. FormLainLain.Semua, KonselingFarmasi];
+            .. FormSkrining.Semua, .. FormLainLain.Semua, .. FormPenunjang.Semua, KonselingFarmasi];
 
     public static FormKlinis? Cari(string? tile) => Semua.FirstOrDefault(f => f.Tile == tile);
 }

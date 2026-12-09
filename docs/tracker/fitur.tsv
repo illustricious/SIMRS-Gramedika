@@ -8179,10 +8179,10 @@ aksi|rekammedis/RMEdukasiPasienKeluargaRawatJalan.java|ChkInput	aksi	.: Input Da
 aksi|rekammedis/RMEdukasiPasienKeluargaRawatJalan.java|btnPetugas	aksi	btnPetugas	rekammedis/RMEdukasiPasienKeluargaRawatJalan.java:756	belum diaudit	
 jendela|rekammedis/RMEdukasiPasienKeluargaRawatJalan.java|RMEdukasiPasienKeluargaRawatJalan	jendela	RMEdukasiPasienKeluargaRawatJalan	rekammedis/RMEdukasiPasienKeluargaRawatJalan.java:1	belum diaudit	
 popup|rekammedis/RMHasilEndoskopiFaringLaring.java|jPopupMenu1|MnPenilaianMedis	popup	jPopupMenu1 > Formulir Hasil Pemeriksaan Endoskopi Faring/Tele Laringoskopi	rekammedis/RMHasilEndoskopiFaringLaring.java:338	belum diaudit	
-aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilEndoskopiFaringLaring.java:368	belum diaudit	
+aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilEndoskopiFaringLaring.java:368	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnBatal	aksi	Baru	rekammedis/RMHasilEndoskopiFaringLaring.java:386	belum diaudit	
-aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilEndoskopiFaringLaring.java:404	belum diaudit	
-aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilEndoskopiFaringLaring.java:422	belum diaudit	
+aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilEndoskopiFaringLaring.java:404	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
+aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilEndoskopiFaringLaring.java:422	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnPrint	aksi	Cetak	rekammedis/RMHasilEndoskopiFaringLaring.java:440	belum diaudit	
 aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnAll	aksi	Semua	rekammedis/RMHasilEndoskopiFaringLaring.java:458	belum diaudit	
 aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnKeluar	aksi	Keluar	rekammedis/RMHasilEndoskopiFaringLaring.java:476	belum diaudit	
@@ -8193,12 +8193,12 @@ aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|btnAmbil	aksi	Ambil	rekammedis
 aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnRefreshPhoto1	aksi	Refresh	rekammedis/RMHasilEndoskopiFaringLaring.java:1074	belum diaudit	
 aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|btnDicom	aksi	Tampilkan DICOM	rekammedis/RMHasilEndoskopiFaringLaring.java:1121	belum diaudit	
 aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|btnUploud	aksi	Uploud Photo	rekammedis/RMHasilEndoskopiFaringLaring.java:1134	belum diaudit	
-jendela|rekammedis/RMHasilEndoskopiFaringLaring.java|RMHasilEndoskopiFaringLaring	jendela	RMHasilEndoskopiFaringLaring	rekammedis/RMHasilEndoskopiFaringLaring.java:1	belum diaudit	
+jendela|rekammedis/RMHasilEndoskopiFaringLaring.java|RMHasilEndoskopiFaringLaring	jendela	RMHasilEndoskopiFaringLaring	rekammedis/RMHasilEndoskopiFaringLaring.java:1	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 popup|rekammedis/RMHasilEndoskopiHidung.java|jPopupMenu1|MnPenilaianMedis	popup	jPopupMenu1 > Formulir Hasil Pemeriksaan Endoskopi Hidung	rekammedis/RMHasilEndoskopiHidung.java:346	belum diaudit	
-aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilEndoskopiHidung.java:376	belum diaudit	
+aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilEndoskopiHidung.java:376	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnBatal	aksi	Baru	rekammedis/RMHasilEndoskopiHidung.java:394	belum diaudit	
-aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilEndoskopiHidung.java:412	belum diaudit	
-aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilEndoskopiHidung.java:430	belum diaudit	
+aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilEndoskopiHidung.java:412	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
+aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilEndoskopiHidung.java:430	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnPrint	aksi	Cetak	rekammedis/RMHasilEndoskopiHidung.java:448	belum diaudit	
 aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnAll	aksi	Semua	rekammedis/RMHasilEndoskopiHidung.java:466	belum diaudit	
 aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnKeluar	aksi	Keluar	rekammedis/RMHasilEndoskopiHidung.java:484	belum diaudit	
@@ -8209,12 +8209,12 @@ aksi|rekammedis/RMHasilEndoskopiHidung.java|btnAmbil	aksi	Ambil	rekammedis/RMHas
 aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnRefreshPhoto1	aksi	Refresh	rekammedis/RMHasilEndoskopiHidung.java:1080	belum diaudit	
 aksi|rekammedis/RMHasilEndoskopiHidung.java|btnDicom	aksi	Tampilkan DICOM	rekammedis/RMHasilEndoskopiHidung.java:1127	belum diaudit	
 aksi|rekammedis/RMHasilEndoskopiHidung.java|btnUploud	aksi	Uploud Photo	rekammedis/RMHasilEndoskopiHidung.java:1140	belum diaudit	
-jendela|rekammedis/RMHasilEndoskopiHidung.java|RMHasilEndoskopiHidung	jendela	RMHasilEndoskopiHidung	rekammedis/RMHasilEndoskopiHidung.java:1	belum diaudit	
+jendela|rekammedis/RMHasilEndoskopiHidung.java|RMHasilEndoskopiHidung	jendela	RMHasilEndoskopiHidung	rekammedis/RMHasilEndoskopiHidung.java:1	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 popup|rekammedis/RMHasilEndoskopiTelinga.java|jPopupMenu1|MnPenilaianMedis	popup	jPopupMenu1 > Formulir Hasil Pemeriksaan Endoskopi Telinga	rekammedis/RMHasilEndoskopiTelinga.java:412	belum diaudit	
-aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilEndoskopiTelinga.java:442	belum diaudit	
+aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilEndoskopiTelinga.java:442	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnBatal	aksi	Baru	rekammedis/RMHasilEndoskopiTelinga.java:460	belum diaudit	
-aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilEndoskopiTelinga.java:478	belum diaudit	
-aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilEndoskopiTelinga.java:496	belum diaudit	
+aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilEndoskopiTelinga.java:478	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
+aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilEndoskopiTelinga.java:496	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnPrint	aksi	Cetak	rekammedis/RMHasilEndoskopiTelinga.java:514	belum diaudit	
 aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnAll	aksi	Semua	rekammedis/RMHasilEndoskopiTelinga.java:532	belum diaudit	
 aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnKeluar	aksi	Keluar	rekammedis/RMHasilEndoskopiTelinga.java:550	belum diaudit	
@@ -8225,12 +8225,12 @@ aksi|rekammedis/RMHasilEndoskopiTelinga.java|btnAmbil	aksi	Ambil	rekammedis/RMHa
 aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnRefreshPhoto1	aksi	Refresh	rekammedis/RMHasilEndoskopiTelinga.java:1335	belum diaudit	
 aksi|rekammedis/RMHasilEndoskopiTelinga.java|btnDicom	aksi	Tampilkan DICOM	rekammedis/RMHasilEndoskopiTelinga.java:1382	belum diaudit	
 aksi|rekammedis/RMHasilEndoskopiTelinga.java|btnUploud	aksi	Uploud Photo	rekammedis/RMHasilEndoskopiTelinga.java:1395	belum diaudit	
-jendela|rekammedis/RMHasilEndoskopiTelinga.java|RMHasilEndoskopiTelinga	jendela	RMHasilEndoskopiTelinga	rekammedis/RMHasilEndoskopiTelinga.java:1	belum diaudit	
+jendela|rekammedis/RMHasilEndoskopiTelinga.java|RMHasilEndoskopiTelinga	jendela	RMHasilEndoskopiTelinga	rekammedis/RMHasilEndoskopiTelinga.java:1	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 popup|rekammedis/RMHasilPemeriksaanEKG.java|jPopupMenu1|MnPenilaianMedis	popup	jPopupMenu1 > Formulir Hasil Pemeriksaan EKG	rekammedis/RMHasilPemeriksaanEKG.java:322	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPemeriksaanEKG.java:352	belum diaudit	
+aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPemeriksaanEKG.java:352	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnBatal	aksi	Baru	rekammedis/RMHasilPemeriksaanEKG.java:370	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilPemeriksaanEKG.java:388	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilPemeriksaanEKG.java:406	belum diaudit	
+aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilPemeriksaanEKG.java:388	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
+aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilPemeriksaanEKG.java:406	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnPrint	aksi	Cetak	rekammedis/RMHasilPemeriksaanEKG.java:424	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnAll	aksi	Semua	rekammedis/RMHasilPemeriksaanEKG.java:442	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnKeluar	aksi	Keluar	rekammedis/RMHasilPemeriksaanEKG.java:460	belum diaudit	
@@ -8241,12 +8241,12 @@ aksi|rekammedis/RMHasilPemeriksaanEKG.java|btnAmbil	aksi	Ambil	rekammedis/RMHasi
 aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnRefreshPhoto1	aksi	Refresh	rekammedis/RMHasilPemeriksaanEKG.java:937	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanEKG.java|btnDicom	aksi	Tampilkan DICOM	rekammedis/RMHasilPemeriksaanEKG.java:984	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanEKG.java|btnUploud	aksi	Uploud Photo	rekammedis/RMHasilPemeriksaanEKG.java:997	belum diaudit	
-jendela|rekammedis/RMHasilPemeriksaanEKG.java|RMHasilPemeriksaanEKG	jendela	RMHasilPemeriksaanEKG	rekammedis/RMHasilPemeriksaanEKG.java:1	belum diaudit	
+jendela|rekammedis/RMHasilPemeriksaanEKG.java|RMHasilPemeriksaanEKG	jendela	RMHasilPemeriksaanEKG	rekammedis/RMHasilPemeriksaanEKG.java:1	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 popup|rekammedis/RMHasilPemeriksaanEcho.java|jPopupMenu1|MnPenilaianMedis	popup	jPopupMenu1 > Formulir Hasil Pemeriksaan ECHOCARDIOGRAFI	rekammedis/RMHasilPemeriksaanEcho.java:310	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPemeriksaanEcho.java:340	belum diaudit	
+aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPemeriksaanEcho.java:340	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnBatal	aksi	Baru	rekammedis/RMHasilPemeriksaanEcho.java:358	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilPemeriksaanEcho.java:376	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilPemeriksaanEcho.java:394	belum diaudit	
+aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilPemeriksaanEcho.java:376	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
+aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilPemeriksaanEcho.java:394	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnPrint	aksi	Cetak	rekammedis/RMHasilPemeriksaanEcho.java:412	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnAll	aksi	Semua	rekammedis/RMHasilPemeriksaanEcho.java:430	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnKeluar	aksi	Keluar	rekammedis/RMHasilPemeriksaanEcho.java:448	belum diaudit	
@@ -8257,12 +8257,12 @@ aksi|rekammedis/RMHasilPemeriksaanEcho.java|btnAmbil	aksi	Ambil	rekammedis/RMHas
 aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnRefreshPhoto1	aksi	Refresh	rekammedis/RMHasilPemeriksaanEcho.java:896	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanEcho.java|btnDicom	aksi	Tampilkan DICOM	rekammedis/RMHasilPemeriksaanEcho.java:943	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanEcho.java|btnUploud	aksi	Uploud Photo	rekammedis/RMHasilPemeriksaanEcho.java:956	belum diaudit	
-jendela|rekammedis/RMHasilPemeriksaanEcho.java|RMHasilPemeriksaanEcho	jendela	RMHasilPemeriksaanEcho	rekammedis/RMHasilPemeriksaanEcho.java:1	belum diaudit	
+jendela|rekammedis/RMHasilPemeriksaanEcho.java|RMHasilPemeriksaanEcho	jendela	RMHasilPemeriksaanEcho	rekammedis/RMHasilPemeriksaanEcho.java:1	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 popup|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|jPopupMenu1|MnPenilaianMedis	popup	jPopupMenu1 > Formulir Hasil Pemeriksaan ECHOCARDIOGRAFI	rekammedis/RMHasilPemeriksaanEchoPediatrik.java:419	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPemeriksaanEchoPediatrik.java:449	belum diaudit	
+aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPemeriksaanEchoPediatrik.java:449	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnBatal	aksi	Baru	rekammedis/RMHasilPemeriksaanEchoPediatrik.java:467	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilPemeriksaanEchoPediatrik.java:485	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilPemeriksaanEchoPediatrik.java:503	belum diaudit	
+aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilPemeriksaanEchoPediatrik.java:485	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
+aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilPemeriksaanEchoPediatrik.java:503	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnPrint	aksi	Cetak	rekammedis/RMHasilPemeriksaanEchoPediatrik.java:521	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnAll	aksi	Semua	rekammedis/RMHasilPemeriksaanEchoPediatrik.java:539	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnKeluar	aksi	Keluar	rekammedis/RMHasilPemeriksaanEchoPediatrik.java:557	belum diaudit	
@@ -8273,12 +8273,12 @@ aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|btnAmbil	aksi	Ambil	rekamme
 aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnRefreshPhoto1	aksi	Refresh	rekammedis/RMHasilPemeriksaanEchoPediatrik.java:1412	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|btnDicom	aksi	Tampilkan DICOM	rekammedis/RMHasilPemeriksaanEchoPediatrik.java:1459	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|btnUploud	aksi	Uploud Photo	rekammedis/RMHasilPemeriksaanEchoPediatrik.java:1472	belum diaudit	
-jendela|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|RMHasilPemeriksaanEchoPediatrik	jendela	RMHasilPemeriksaanEchoPediatrik	rekammedis/RMHasilPemeriksaanEchoPediatrik.java:1	belum diaudit	
+jendela|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|RMHasilPemeriksaanEchoPediatrik	jendela	RMHasilPemeriksaanEchoPediatrik	rekammedis/RMHasilPemeriksaanEchoPediatrik.java:1	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 popup|rekammedis/RMHasilPemeriksaanOCT.java|jPopupMenu1|MnPenilaianMedis	popup	jPopupMenu1 > Formulir Hasil Pemeriksaan OCT	rekammedis/RMHasilPemeriksaanOCT.java:281	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPemeriksaanOCT.java:311	belum diaudit	
+aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPemeriksaanOCT.java:311	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnBatal	aksi	Baru	rekammedis/RMHasilPemeriksaanOCT.java:329	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilPemeriksaanOCT.java:347	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilPemeriksaanOCT.java:365	belum diaudit	
+aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilPemeriksaanOCT.java:347	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
+aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilPemeriksaanOCT.java:365	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnPrint	aksi	Cetak	rekammedis/RMHasilPemeriksaanOCT.java:383	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnAll	aksi	Semua	rekammedis/RMHasilPemeriksaanOCT.java:401	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnKeluar	aksi	Keluar	rekammedis/RMHasilPemeriksaanOCT.java:419	belum diaudit	
@@ -8289,12 +8289,12 @@ aksi|rekammedis/RMHasilPemeriksaanOCT.java|btnAmbil	aksi	Ambil	rekammedis/RMHasi
 aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnRefreshPhoto1	aksi	Refresh	rekammedis/RMHasilPemeriksaanOCT.java:774	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanOCT.java|btnDicom	aksi	Tampilkan DICOM	rekammedis/RMHasilPemeriksaanOCT.java:821	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanOCT.java|btnUploud	aksi	Uploud Photo	rekammedis/RMHasilPemeriksaanOCT.java:834	belum diaudit	
-jendela|rekammedis/RMHasilPemeriksaanOCT.java|RMHasilPemeriksaanOCT	jendela	RMHasilPemeriksaanOCT	rekammedis/RMHasilPemeriksaanOCT.java:1	belum diaudit	
+jendela|rekammedis/RMHasilPemeriksaanOCT.java|RMHasilPemeriksaanOCT	jendela	RMHasilPemeriksaanOCT	rekammedis/RMHasilPemeriksaanOCT.java:1	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 popup|rekammedis/RMHasilPemeriksaanSlitLamp.java|jPopupMenu1|MnPenilaianMedis	popup	jPopupMenu1 > Formulir Hasil Pemeriksaan Slit Lamp	rekammedis/RMHasilPemeriksaanSlitLamp.java:281	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPemeriksaanSlitLamp.java:311	belum diaudit	
+aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPemeriksaanSlitLamp.java:311	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnBatal	aksi	Baru	rekammedis/RMHasilPemeriksaanSlitLamp.java:329	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilPemeriksaanSlitLamp.java:347	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilPemeriksaanSlitLamp.java:365	belum diaudit	
+aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilPemeriksaanSlitLamp.java:347	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
+aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilPemeriksaanSlitLamp.java:365	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnPrint	aksi	Cetak	rekammedis/RMHasilPemeriksaanSlitLamp.java:383	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnAll	aksi	Semua	rekammedis/RMHasilPemeriksaanSlitLamp.java:401	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnKeluar	aksi	Keluar	rekammedis/RMHasilPemeriksaanSlitLamp.java:419	belum diaudit	
@@ -8305,12 +8305,12 @@ aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|btnAmbil	aksi	Ambil	rekammedis/R
 aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnRefreshPhoto1	aksi	Refresh	rekammedis/RMHasilPemeriksaanSlitLamp.java:774	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|btnDicom	aksi	Tampilkan DICOM	rekammedis/RMHasilPemeriksaanSlitLamp.java:821	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|btnUploud	aksi	Uploud Photo	rekammedis/RMHasilPemeriksaanSlitLamp.java:834	belum diaudit	
-jendela|rekammedis/RMHasilPemeriksaanSlitLamp.java|RMHasilPemeriksaanSlitLamp	jendela	RMHasilPemeriksaanSlitLamp	rekammedis/RMHasilPemeriksaanSlitLamp.java:1	belum diaudit	
+jendela|rekammedis/RMHasilPemeriksaanSlitLamp.java|RMHasilPemeriksaanSlitLamp	jendela	RMHasilPemeriksaanSlitLamp	rekammedis/RMHasilPemeriksaanSlitLamp.java:1	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 popup|rekammedis/RMHasilPemeriksaanTreadmill.java|jPopupMenu1|MnPenilaianMedis	popup	jPopupMenu1 > Formulir Hasil Pemeriksaan Treadmill	rekammedis/RMHasilPemeriksaanTreadmill.java:336	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPemeriksaanTreadmill.java:366	belum diaudit	
+aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPemeriksaanTreadmill.java:366	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnBatal	aksi	Baru	rekammedis/RMHasilPemeriksaanTreadmill.java:384	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilPemeriksaanTreadmill.java:402	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilPemeriksaanTreadmill.java:420	belum diaudit	
+aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilPemeriksaanTreadmill.java:402	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
+aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilPemeriksaanTreadmill.java:420	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnPrint	aksi	Cetak	rekammedis/RMHasilPemeriksaanTreadmill.java:438	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnAll	aksi	Semua	rekammedis/RMHasilPemeriksaanTreadmill.java:456	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnKeluar	aksi	Keluar	rekammedis/RMHasilPemeriksaanTreadmill.java:474	belum diaudit	
@@ -8321,12 +8321,12 @@ aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|btnAmbil	aksi	Ambil	rekammedis/
 aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnRefreshPhoto1	aksi	Refresh	rekammedis/RMHasilPemeriksaanTreadmill.java:1028	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|btnDicom	aksi	Tampilkan DICOM	rekammedis/RMHasilPemeriksaanTreadmill.java:1075	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|btnUploud	aksi	Uploud Photo	rekammedis/RMHasilPemeriksaanTreadmill.java:1088	belum diaudit	
-jendela|rekammedis/RMHasilPemeriksaanTreadmill.java|RMHasilPemeriksaanTreadmill	jendela	RMHasilPemeriksaanTreadmill	rekammedis/RMHasilPemeriksaanTreadmill.java:1	belum diaudit	
+jendela|rekammedis/RMHasilPemeriksaanTreadmill.java|RMHasilPemeriksaanTreadmill	jendela	RMHasilPemeriksaanTreadmill	rekammedis/RMHasilPemeriksaanTreadmill.java:1	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 popup|rekammedis/RMHasilPemeriksaanUSG.java|jPopupMenu1|MnPenilaianMedis	popup	jPopupMenu1 > Formulir Hasil Pemeriksaan USG	rekammedis/RMHasilPemeriksaanUSG.java:357	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPemeriksaanUSG.java:387	belum diaudit	
+aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPemeriksaanUSG.java:387	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnBatal	aksi	Baru	rekammedis/RMHasilPemeriksaanUSG.java:405	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilPemeriksaanUSG.java:423	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilPemeriksaanUSG.java:441	belum diaudit	
+aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilPemeriksaanUSG.java:423	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
+aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilPemeriksaanUSG.java:441	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnPrint	aksi	Cetak	rekammedis/RMHasilPemeriksaanUSG.java:459	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnAll	aksi	Semua	rekammedis/RMHasilPemeriksaanUSG.java:477	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnKeluar	aksi	Keluar	rekammedis/RMHasilPemeriksaanUSG.java:495	belum diaudit	
@@ -8337,12 +8337,12 @@ aksi|rekammedis/RMHasilPemeriksaanUSG.java|btnAmbil	aksi	Ambil	rekammedis/RMHasi
 aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnRefreshPhoto1	aksi	Refresh	rekammedis/RMHasilPemeriksaanUSG.java:1075	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanUSG.java|btnDicom	aksi	Tampilkan DICOM	rekammedis/RMHasilPemeriksaanUSG.java:1122	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanUSG.java|btnUploud	aksi	Uploud Photo	rekammedis/RMHasilPemeriksaanUSG.java:1135	belum diaudit	
-jendela|rekammedis/RMHasilPemeriksaanUSG.java|RMHasilPemeriksaanUSG	jendela	RMHasilPemeriksaanUSG	rekammedis/RMHasilPemeriksaanUSG.java:1	belum diaudit	
+jendela|rekammedis/RMHasilPemeriksaanUSG.java|RMHasilPemeriksaanUSG	jendela	RMHasilPemeriksaanUSG	rekammedis/RMHasilPemeriksaanUSG.java:1	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 popup|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|jPopupMenu1|MnPenilaianMedis	popup	jPopupMenu1 > Formulir Hasil Pemeriksaan USG	rekammedis/RMHasilPemeriksaanUSGAbdomen.java:338	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPemeriksaanUSGAbdomen.java:368	belum diaudit	
+aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPemeriksaanUSGAbdomen.java:368	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnBatal	aksi	Baru	rekammedis/RMHasilPemeriksaanUSGAbdomen.java:386	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilPemeriksaanUSGAbdomen.java:404	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilPemeriksaanUSGAbdomen.java:422	belum diaudit	
+aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilPemeriksaanUSGAbdomen.java:404	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
+aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilPemeriksaanUSGAbdomen.java:422	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnPrint	aksi	Cetak	rekammedis/RMHasilPemeriksaanUSGAbdomen.java:440	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnAll	aksi	Semua	rekammedis/RMHasilPemeriksaanUSGAbdomen.java:458	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnKeluar	aksi	Keluar	rekammedis/RMHasilPemeriksaanUSGAbdomen.java:476	belum diaudit	
@@ -8353,12 +8353,12 @@ aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|btnAmbil	aksi	Ambil	rekammedis
 aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnRefreshPhoto1	aksi	Refresh	rekammedis/RMHasilPemeriksaanUSGAbdomen.java:1029	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|btnDicom	aksi	Tampilkan DICOM	rekammedis/RMHasilPemeriksaanUSGAbdomen.java:1076	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|btnUploud	aksi	Uploud Photo	rekammedis/RMHasilPemeriksaanUSGAbdomen.java:1089	belum diaudit	
-jendela|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|RMHasilPemeriksaanUSGAbdomen	jendela	RMHasilPemeriksaanUSGAbdomen	rekammedis/RMHasilPemeriksaanUSGAbdomen.java:1	belum diaudit	
+jendela|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|RMHasilPemeriksaanUSGAbdomen	jendela	RMHasilPemeriksaanUSGAbdomen	rekammedis/RMHasilPemeriksaanUSGAbdomen.java:1	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 popup|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|jPopupMenu1|MnPenilaianMedis	popup	jPopupMenu1 > Formulir Hasil Pemeriksaan USG	rekammedis/RMHasilPemeriksaanUSGGynecologi.java:307	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPemeriksaanUSGGynecologi.java:337	belum diaudit	
+aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPemeriksaanUSGGynecologi.java:337	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnBatal	aksi	Baru	rekammedis/RMHasilPemeriksaanUSGGynecologi.java:355	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilPemeriksaanUSGGynecologi.java:373	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilPemeriksaanUSGGynecologi.java:391	belum diaudit	
+aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilPemeriksaanUSGGynecologi.java:373	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
+aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilPemeriksaanUSGGynecologi.java:391	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnPrint	aksi	Cetak	rekammedis/RMHasilPemeriksaanUSGGynecologi.java:409	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnAll	aksi	Semua	rekammedis/RMHasilPemeriksaanUSGGynecologi.java:427	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnKeluar	aksi	Keluar	rekammedis/RMHasilPemeriksaanUSGGynecologi.java:445	belum diaudit	
@@ -8369,12 +8369,12 @@ aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|btnAmbil	aksi	Ambil	rekamme
 aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnRefreshPhoto1	aksi	Refresh	rekammedis/RMHasilPemeriksaanUSGGynecologi.java:888	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|btnDicom	aksi	Tampilkan DICOM	rekammedis/RMHasilPemeriksaanUSGGynecologi.java:935	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|btnUploud	aksi	Uploud Photo	rekammedis/RMHasilPemeriksaanUSGGynecologi.java:948	belum diaudit	
-jendela|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|RMHasilPemeriksaanUSGGynecologi	jendela	RMHasilPemeriksaanUSGGynecologi	rekammedis/RMHasilPemeriksaanUSGGynecologi.java:1	belum diaudit	
+jendela|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|RMHasilPemeriksaanUSGGynecologi	jendela	RMHasilPemeriksaanUSGGynecologi	rekammedis/RMHasilPemeriksaanUSGGynecologi.java:1	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 popup|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|jPopupMenu1|MnPenilaianMedis	popup	jPopupMenu1 > Formulir Hasil Pemeriksaan USG	rekammedis/RMHasilPemeriksaanUSGNeonatus.java:310	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPemeriksaanUSGNeonatus.java:340	belum diaudit	
+aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPemeriksaanUSGNeonatus.java:340	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnBatal	aksi	Baru	rekammedis/RMHasilPemeriksaanUSGNeonatus.java:358	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilPemeriksaanUSGNeonatus.java:376	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilPemeriksaanUSGNeonatus.java:394	belum diaudit	
+aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilPemeriksaanUSGNeonatus.java:376	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
+aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilPemeriksaanUSGNeonatus.java:394	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnPrint	aksi	Cetak	rekammedis/RMHasilPemeriksaanUSGNeonatus.java:412	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnAll	aksi	Semua	rekammedis/RMHasilPemeriksaanUSGNeonatus.java:430	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnKeluar	aksi	Keluar	rekammedis/RMHasilPemeriksaanUSGNeonatus.java:448	belum diaudit	
@@ -8385,12 +8385,12 @@ aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|btnAmbil	aksi	Ambil	rekammedi
 aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnRefreshPhoto1	aksi	Refresh	rekammedis/RMHasilPemeriksaanUSGNeonatus.java:914	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|btnDicom	aksi	Tampilkan DICOM	rekammedis/RMHasilPemeriksaanUSGNeonatus.java:961	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|btnUploud	aksi	Uploud Photo	rekammedis/RMHasilPemeriksaanUSGNeonatus.java:974	belum diaudit	
-jendela|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|RMHasilPemeriksaanUSGNeonatus	jendela	RMHasilPemeriksaanUSGNeonatus	rekammedis/RMHasilPemeriksaanUSGNeonatus.java:1	belum diaudit	
+jendela|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|RMHasilPemeriksaanUSGNeonatus	jendela	RMHasilPemeriksaanUSGNeonatus	rekammedis/RMHasilPemeriksaanUSGNeonatus.java:1	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 popup|rekammedis/RMHasilPemeriksaanUSGUrologi.java|jPopupMenu1|MnPenilaianMedis	popup	jPopupMenu1 > Formulir Hasil Pemeriksaan USG	rekammedis/RMHasilPemeriksaanUSGUrologi.java:301	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPemeriksaanUSGUrologi.java:331	belum diaudit	
+aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPemeriksaanUSGUrologi.java:331	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnBatal	aksi	Baru	rekammedis/RMHasilPemeriksaanUSGUrologi.java:349	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilPemeriksaanUSGUrologi.java:367	belum diaudit	
-aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilPemeriksaanUSGUrologi.java:385	belum diaudit	
+aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnHapus	aksi	Hapus	rekammedis/RMHasilPemeriksaanUSGUrologi.java:367	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
+aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnEdit	aksi	Ganti	rekammedis/RMHasilPemeriksaanUSGUrologi.java:385	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnPrint	aksi	Cetak	rekammedis/RMHasilPemeriksaanUSGUrologi.java:403	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnAll	aksi	Semua	rekammedis/RMHasilPemeriksaanUSGUrologi.java:421	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnKeluar	aksi	Keluar	rekammedis/RMHasilPemeriksaanUSGUrologi.java:439	belum diaudit	
@@ -8401,7 +8401,7 @@ aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|btnAmbil	aksi	Ambil	rekammedis
 aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnRefreshPhoto1	aksi	Refresh	rekammedis/RMHasilPemeriksaanUSGUrologi.java:860	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|btnDicom	aksi	Tampilkan DICOM	rekammedis/RMHasilPemeriksaanUSGUrologi.java:907	belum diaudit	
 aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|btnUploud	aksi	Uploud Photo	rekammedis/RMHasilPemeriksaanUSGUrologi.java:920	belum diaudit	
-jendela|rekammedis/RMHasilPemeriksaanUSGUrologi.java|RMHasilPemeriksaanUSGUrologi	jendela	RMHasilPemeriksaanUSGUrologi	rekammedis/RMHasilPemeriksaanUSGUrologi.java:1	belum diaudit	
+jendela|rekammedis/RMHasilPemeriksaanUSGUrologi.java|RMHasilPemeriksaanUSGUrologi	jendela	RMHasilPemeriksaanUSGUrologi	rekammedis/RMHasilPemeriksaanUSGUrologi.java:1	sebagian	FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada.
 popup|rekammedis/RMHasilPersalinanTOLAC.java|jPopupMenu1|MnHasilPersalinanTOLAC	popup	jPopupMenu1 > Formulir Resume Hasil Persalinan TOLAC	rekammedis/RMHasilPersalinanTOLAC.java:309	sebagian	src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — satu resume per kunjungan, dengan validasi luaran dan APGAR, hak dokter/Admin Utama, serta cetak PDF satu catatan. Daftar terfilter dapat dicetak PDF atau diekspor CSV. Templat Jasper belum tersedia.
 aksi|rekammedis/RMHasilPersalinanTOLAC.java|BtnSimpan	aksi	Simpan	rekammedis/RMHasilPersalinanTOLAC.java:369	sebagian	src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — menyimpan satu resume per kunjungan dengan validasi luaran dan APGAR.
 aksi|rekammedis/RMHasilPersalinanTOLAC.java|BtnBatal	aksi	Baru	rekammedis/RMHasilPersalinanTOLAC.java:387	belum diaudit	
@@ -13400,10 +13400,10 @@ aksi|surat/SuratKlasifikasi.java|BtnPrint	aksi	Cetak	surat/SuratKlasifikasi.java
 aksi|surat/SuratKlasifikasi.java|BtnKeluar	aksi	Keluar	surat/SuratKlasifikasi.java:350	belum diaudit	
 jendela|surat/SuratKlasifikasi.java|SuratKlasifikasi	jendela	SuratKlasifikasi	surat/SuratKlasifikasi.java:1	belum diaudit	
 popup|surat/SuratKontrol.java|jPopupMenu1|MnSurat	popup	jPopupMenu1 > Surat Kontrol	surat/SuratKontrol.java:246	belum diaudit	
-aksi|surat/SuratKontrol.java|BtnSimpan	aksi	Simpan	surat/SuratKontrol.java:297	belum diaudit	
+aksi|surat/SuratKontrol.java|BtnSimpan	aksi	Simpan	surat/SuratKontrol.java:297	sebagian	SuratKontrol.cs, SuratKontrolView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md (Surat Kontrol). Layar belum diklik; cetak belum ada.
 aksi|surat/SuratKontrol.java|BtnBatal	aksi	Baru	surat/SuratKontrol.java:315	belum diaudit	
-aksi|surat/SuratKontrol.java|BtnHapus	aksi	Hapus	surat/SuratKontrol.java:333	belum diaudit	
-aksi|surat/SuratKontrol.java|BtnEdit	aksi	Ganti	surat/SuratKontrol.java:351	belum diaudit	
+aksi|surat/SuratKontrol.java|BtnHapus	aksi	Hapus	surat/SuratKontrol.java:333	sebagian	SuratKontrol.cs, SuratKontrolView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md (Surat Kontrol). Layar belum diklik; cetak belum ada.
+aksi|surat/SuratKontrol.java|BtnEdit	aksi	Ganti	surat/SuratKontrol.java:351	sebagian	SuratKontrol.cs, SuratKontrolView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md (Surat Kontrol). Layar belum diklik; cetak belum ada.
 aksi|surat/SuratKontrol.java|BtnPrint	aksi	Cetak	surat/SuratKontrol.java:369	belum diaudit	
 aksi|surat/SuratKontrol.java|BtnAll	aksi	Semua	surat/SuratKontrol.java:387	belum diaudit	
 aksi|surat/SuratKontrol.java|BtnKeluar	aksi	Keluar	surat/SuratKontrol.java:405	belum diaudit	
@@ -13412,7 +13412,7 @@ aksi|surat/SuratKontrol.java|ChkInput	aksi	.: Input Data	surat/SuratKontrol.java
 aksi|surat/SuratKontrol.java|BtnDokter	aksi	BtnDokter	surat/SuratKontrol.java:677	belum diaudit	
 aksi|surat/SuratKontrol.java|BtnPoli	aksi	BtnPoli	surat/SuratKontrol.java:716	belum diaudit	
 aksi|surat/SuratKontrol.java|btnDiagnosa	aksi	btnDiagnosa	surat/SuratKontrol.java:876	belum diaudit	
-jendela|surat/SuratKontrol.java|SuratKontrol	jendela	SuratKontrol	surat/SuratKontrol.java:1	belum diaudit	
+jendela|surat/SuratKontrol.java|SuratKontrol	jendela	SuratKontrol	surat/SuratKontrol.java:1	sebagian	SuratKontrol.cs, SuratKontrolView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md (Surat Kontrol). Layar belum diklik; cetak belum ada.
 aksi|surat/SuratMap.java|BtnCari	aksi	BtnCari	surat/SuratMap.java:205	belum diaudit	
 aksi|surat/SuratMap.java|BtnAll	aksi	BtnAll	surat/SuratMap.java:225	belum diaudit	
 aksi|surat/SuratMap.java|BtnSimpan	aksi	Simpan	surat/SuratMap.java:260	belum diaudit	
@@ -15715,7 +15715,7 @@ tile|P|btnSuratSakit	tile	P > Surat Keterangan Sakit	LegacyMenuCatalog.cs	layar 
 tile|P|btnSuratSakitPihak2	tile	P > Surat Keterangan Sakit Pihak 2	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|P|btnSuratHamil	tile	P > Surat Hamil	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|P|btnSuratCutiHamil	tile	P > Surat Cuti Hamil	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|P|btnSKDPBPJS	tile	P > Surat Kontrol	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|P|btnSKDPBPJS	tile	P > Surat Kontrol	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|P|btnSuratBebasNarkoba	tile	P > Surat Bebas Narkoba	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|P|btnSuratKeteranganCovid	tile	P > Surat Keterangan Covid	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|P|btnSuratKeteranganRawatInap	tile	P > Surat Keterangan Rawat Inap	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.

@@ -5898,5 +5898,245 @@
   "jendela|rekammedis/RMTransferPasienAntarRuang.java|RMTransferPasienAntarRuang": {
     "status": "sebagian",
     "bukti": "FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada."
+  },
+  "aksi|surat/SuratKontrol.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "SuratKontrol.cs, SuratKontrolView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md (Surat Kontrol). Layar belum diklik; cetak belum ada."
+  },
+  "aksi|surat/SuratKontrol.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "SuratKontrol.cs, SuratKontrolView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md (Surat Kontrol). Layar belum diklik; cetak belum ada."
+  },
+  "aksi|surat/SuratKontrol.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "SuratKontrol.cs, SuratKontrolView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md (Surat Kontrol). Layar belum diklik; cetak belum ada."
+  },
+  "jendela|surat/SuratKontrol.java|SuratKontrol": {
+    "status": "sebagian",
+    "bukti": "SuratKontrol.cs, SuratKontrolView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md (Surat Kontrol). Layar belum diklik; cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "jendela|rekammedis/RMHasilEndoskopiFaringLaring.java|RMHasilEndoskopiFaringLaring": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "jendela|rekammedis/RMHasilEndoskopiHidung.java|RMHasilEndoskopiHidung": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "jendela|rekammedis/RMHasilEndoskopiTelinga.java|RMHasilEndoskopiTelinga": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "jendela|rekammedis/RMHasilPemeriksaanEKG.java|RMHasilPemeriksaanEKG": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "jendela|rekammedis/RMHasilPemeriksaanEcho.java|RMHasilPemeriksaanEcho": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "jendela|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|RMHasilPemeriksaanEchoPediatrik": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "jendela|rekammedis/RMHasilPemeriksaanOCT.java|RMHasilPemeriksaanOCT": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "jendela|rekammedis/RMHasilPemeriksaanSlitLamp.java|RMHasilPemeriksaanSlitLamp": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "jendela|rekammedis/RMHasilPemeriksaanTreadmill.java|RMHasilPemeriksaanTreadmill": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "jendela|rekammedis/RMHasilPemeriksaanUSG.java|RMHasilPemeriksaanUSG": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "jendela|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|RMHasilPemeriksaanUSGAbdomen": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "jendela|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|RMHasilPemeriksaanUSGGynecologi": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "jendela|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|RMHasilPemeriksaanUSGNeonatus": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "jendela|rekammedis/RMHasilPemeriksaanUSGUrologi.java|RMHasilPemeriksaanUSGUrologi": {
+    "status": "sebagian",
+    "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
   }
 }

@@ -149,4 +149,49 @@ public sealed class KomunikasiTests
         await Sebagai("T2").UbahAsync(tersimpan, waktu, "T1", new Dictionary<string, string>(isi) { ["asal_ruang"] = "Ruang Baru" });
         await Assert.ThrowsAsync<InvalidOperationException>(() => Sebagai("T3").HapusAsync(tersimpan));
     }
+
+    [FixtureFact]
+    public async Task SuratKontrol_BookingKuotaUbahDanHapus()
+    {
+        var settings = new DatabaseSettings { Host = "127.0.0.1", User = "root", Database = "simrs_komunikasi_fixture",
+            Port = int.Parse(Environment.GetEnvironmentVariable("SIMRS_KOMUNIKASI_FIXTURE_PORT")!), JadwalDokterDiRegistrasi = true,
+            KhanzaProperties = new(StringComparer.Ordinal) { ["JADIKANBOOKINGSURATKONTROL"] = "yes" } };
+        await using var db = await Db.OpenAsync(settings);
+        await db.ExecAsync("SET SESSION sql_mode=''");
+        await db.ExecAsync("INSERT INTO pasien(no_rkm_medis,nm_pasien,kd_pj) VALUES ('K1','Pasien Satu','UMU'),('K2','Pasien Dua','UMU')");
+        await db.ExecAsync("INSERT INTO dokter(kd_dokter,nm_dokter) VALUES ('DK','Dokter Kontrol')");
+        await db.ExecAsync("INSERT INTO poliklinik(kd_poli,nm_poli) VALUES ('POL','Poli Uji')");
+        var kontrol = new DateTime(2026, 12, 14, 9, 0, 0); // Senin
+        await db.ExecAsync("INSERT INTO jadwal(kd_dokter,hari_kerja,kd_poli,kuota) VALUES ('DK','SENIN','POL',1)");
+        var admin = new SuratKontrolService(settings, new AuthenticatedUser { UserId = "admin", IsAdminUtama = true });
+        var biasa = new SuratKontrolService(settings, new AuthenticatedUser { UserId = "U1", Permissions = new HashSet<string> { SuratKontrolService.Izin } });
+        var tanpaHak = new SuratKontrolService(settings, new AuthenticatedUser { UserId = "U2" });
+        SuratKontrolIsi Isi(string rm) => new(rm, "DK", "POL", new DateTime(2026, 12, 9, 8, 0, 0), kontrol, "Hipertensi", "Amlodipin", "", "", "", "", "Menunggu");
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => tanpaHak.SimpanAsync(Isi("K1")));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => biasa.SimpanAsync(Isi("K1") with { Terapi = " " }));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => biasa.SimpanAsync(Isi("K1") with { KodeDokter = "XX" }));
+        var nomor = await biasa.SimpanAsync(Isi("K1"));
+        Assert.Equal(new("000001", "001"), nomor);
+        // Kuota jadwal satu: akun biasa ditolak, admin tetap boleh dan mendapat nomor berikutnya.
+        await Assert.ThrowsAsync<InvalidOperationException>(() => biasa.SimpanAsync(Isi("K2")));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => admin.SimpanAsync(Isi("K1")));
+        Assert.Equal(new("000002", "002"), await admin.SimpanAsync(Isi("K2")));
+
+        var daftar = await biasa.DaftarAsync(DaftarSuratKontrol.Menunggu, kontrol, kontrol);
+        Assert.Equal(2, daftar.Count);
+        Assert.Equal("Poli Uji", daftar.First().S("nm_poli"));
+        Assert.Single(await biasa.DaftarAsync(DaftarSuratKontrol.Menunggu, kontrol, kontrol, noRm: "K2"));
+
+        await biasa.UbahAsync(2026, "000001", Isi("K1") with { Status = "Sudah Periksa", Diagnosa = "Diagnosa baru" });
+        Assert.Single(await biasa.DaftarAsync(DaftarSuratKontrol.SudahDiproses, new DateTime(2026, 12, 9), new DateTime(2026, 12, 9)));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => biasa.UbahAsync(2025, "000001", Isi("K1")));
+
+        // Booking yang sudah menjadi registrasi dipertahankan saat surat dihapus.
+        await db.ExecAsync("UPDATE booking_registrasi SET status='Terdaftar' WHERE no_rkm_medis='K1'");
+        await biasa.HapusAsync(2026, "000001");
+        await biasa.HapusAsync(2026, "000002");
+        Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM booking_registrasi"));
+        Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM skdp_bpjs"));
+    }
 }

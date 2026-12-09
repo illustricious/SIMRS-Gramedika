@@ -156,7 +156,7 @@ public static class MenuPSpecs
               AND CONCAT_WS(' ',k.no_antrian,k.no_rkm_medis,p.nm_pasien,d.nm_dokter,k.diagnosa,k.status) LIKE @p0
             ORDER BY k.tanggal_rujukan DESC,k.no_antrian
             """,
-            [("tahun", "Tahun"), ("no_antrian", "No. Antrian"), ("tanggal_rujukan", "Tgl. Kontrol"), ("tanggal_datang", "Tgl. Datang"),
+            [("tahun", "Tahun"), ("no_antrian", "No. Antrian"), ("tanggal_rujukan", "Tgl. Surat"), ("tanggal_datang", "Tgl. Kontrol"),
              ("no_rkm_medis", "No. RM"), ("nm_pasien", "Pasien"), ("nm_dokter", "Dokter"), ("diagnosa", "Diagnosa"), ("terapi", "Terapi"),
              ("alasan", "Alasan"), ("rtl", "Rencana Tindak Lanjut"), ("status", "Status")], ReportPeriod.DateRange,
             "Daftar hanya-baca. Surat kontrol dibuat di Khanza.", []),

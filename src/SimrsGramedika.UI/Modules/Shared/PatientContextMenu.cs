@@ -226,6 +226,8 @@ public static class PatientContextMenu
                                 SimrsGramedika.Data.KomunikasiKatalog.InformasiObat }
                             .Select(k => ActionItem(k.Judul, PatientMenuAction.Report,
                                 hasVisit && (Can(k.Izin) || Can(k.IzinJawab)), k.Tile)),
+                        ActionItem("Surat Kontrol", PatientMenuAction.Report,
+                            !string.IsNullOrWhiteSpace(patient.NoRekamMedis) && Can(SimrsGramedika.Data.SuratKontrolService.Izin), "btnSKDPBPJS"),
                         ActionItem("Rekonsiliasi Obat", PatientMenuAction.Report,
                             hasVisit && (Can(RekonsiliasiObatService.Izin) || Can(RekonsiliasiObatService.IzinKonfirmasi)), "btnRekonsiliasiObat")]),
                     ActionItem("Kamar Inap", PatientMenuAction.KamarInap, hasVisit && !patient.IsInpatient && Can("kamar_inap")),

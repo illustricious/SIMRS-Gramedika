@@ -226,7 +226,8 @@ public sealed class RawatJalanKunjunganView : UserControl
             var input = item.Id is "BtnResepObat" or "BtnPermintaanLab" or "BtnPermintaanRad" or "BtnResume";
             var komunikasi = KomunikasiKatalog.Cari(item.ReportKey);
             var rekonsiliasi = item.Id == "BtnRekonsiliasiObat";
-            var available = input || komunikasi is not null || rekonsiliasi || spec is not null
+            var kontrol = item.Id == "BtnSKDP";
+            var available = input || komunikasi is not null || rekonsiliasi || kontrol || spec is not null
                 || FormKlinisKatalog.Cari(item.ReportKey) is { } isian && _user.HasPermission(isian.Izin);
             var label = new TextBlock
             {
@@ -238,6 +239,7 @@ public sealed class RawatJalanKunjunganView : UserControl
                 if (input && _ready && _user.HasPermission(item.Permission)) BukaAlurKunjungan(item.Id, item.Label);
                 else if (komunikasi is not null && _ready) await BukaKomunikasiAsync(komunikasi);
                 else if (rekonsiliasi && _ready) await BukaRekonsiliasiAsync();
+                else if (kontrol && _ready) await BukaSuratKontrolAsync();
                 else if (FormKlinisKatalog.Cari(item.ReportKey) is { } form && _ready && _user.HasPermission(form.Izin))
                     await BukaFormulirAsync(form);
                 else if (spec is not null) await BukaLaporanAsync(item.Label, spec);
@@ -264,6 +266,17 @@ public sealed class RawatJalanKunjunganView : UserControl
             _alurKunjungan[id] = view;
         }
         TampilkanMenu(judul, view);
+    }
+
+    private async Task BukaSuratKontrolAsync()
+    {
+        const string kunci = "BtnSKDP";
+        if (_alurKunjungan.TryGetValue(kunci, out var ada)) { TampilkanMenu("Surat Kontrol", ada); return; }
+        var layar = new Modules.RekamMedis.SuratKontrolView(_user, _patient.NoRekamMedis);
+        layar.BackRequested += (_, _) => TampilkanTab();
+        _alurKunjungan[kunci] = layar;
+        TampilkanMenu("Surat Kontrol", layar);
+        await layar.ReloadAsync();
     }
 
     private async Task BukaRekonsiliasiAsync()

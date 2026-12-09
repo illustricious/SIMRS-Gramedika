@@ -6733,12 +6733,12 @@ jendela|permintaan/DlgBookingPeriksa.java|DlgBookingPeriksa	indikasi sebagian	tu
 popup|permintaan/DlgBookingRegistrasi.java|Popup|ppBersihkan	cek manual: lainnya	
 popup|permintaan/DlgBookingRegistrasi.java|Popup|ppSemua	cek manual: lainnya	
 popup|permintaan/DlgBookingRegistrasi.java|Popup|ppCSVWARocket	cek manual: lainnya	
-aksi|permintaan/DlgBookingRegistrasi.java|BtnSimpan	indikasi sebagian	tambah: 1/2 tabel
+aksi|permintaan/DlgBookingRegistrasi.java|BtnSimpan	indikasi ada (tabel ditulis)	tambah: 2/2 tabel
 aksi|permintaan/DlgBookingRegistrasi.java|BtnBatal	cek manual: lainnya	
-aksi|permintaan/DlgBookingRegistrasi.java|BtnHapus	indikasi kurang	hapus: 0/1 tabel
+aksi|permintaan/DlgBookingRegistrasi.java|BtnHapus	indikasi ada (tabel ditulis)	hapus: 1/1 tabel
 aksi|permintaan/DlgBookingRegistrasi.java|BtnPrint	cek manual: lainnya	
 aksi|permintaan/DlgBookingRegistrasi.java|BtnAll	cek manual: lainnya	
-aksi|permintaan/DlgBookingRegistrasi.java|BtnEdit	indikasi sebagian	ubah: 1/3 tabel
+aksi|permintaan/DlgBookingRegistrasi.java|BtnEdit	indikasi ada (tabel ditulis)	ubah: 3/3 tabel
 aksi|permintaan/DlgBookingRegistrasi.java|BtnKeluar	cek manual: lainnya	
 aksi|permintaan/DlgBookingRegistrasi.java|BtnCari	cek manual: lainnya	
 aksi|permintaan/DlgBookingRegistrasi.java|ChkInput	cek manual: lainnya	
@@ -6746,7 +6746,7 @@ aksi|permintaan/DlgBookingRegistrasi.java|BtnDokter	cek manual: lainnya
 aksi|permintaan/DlgBookingRegistrasi.java|BtnPoli	cek manual: lainnya	
 aksi|permintaan/DlgBookingRegistrasi.java|BtnPasien	cek manual: lainnya	
 aksi|permintaan/DlgBookingRegistrasi.java|btnPenjab	cek manual: lainnya	
-jendela|permintaan/DlgBookingRegistrasi.java|DlgBookingRegistrasi	indikasi sebagian	tulis sebagian
+jendela|permintaan/DlgBookingRegistrasi.java|DlgBookingRegistrasi	indikasi ada (tabel ditulis)	tulis ada
 popup|permintaan/DlgCariBookingMCUPerusahaan.java|Popup1|ppRiwayatPerawatan	cek manual: lainnya	
 popup|permintaan/DlgCariBookingMCUPerusahaan.java|Popup1|ppPilih	cek manual: lainnya	
 popup|permintaan/DlgCariBookingMCUPerusahaan.java|Popup1|ppBersihkan	cek manual: lainnya	
@@ -8179,229 +8179,229 @@ aksi|rekammedis/RMEdukasiPasienKeluargaRawatJalan.java|ChkInput	cek manual: lain
 aksi|rekammedis/RMEdukasiPasienKeluargaRawatJalan.java|btnPetugas	cek manual: lainnya	
 jendela|rekammedis/RMEdukasiPasienKeluargaRawatJalan.java|RMEdukasiPasienKeluargaRawatJalan	indikasi ada (tabel ditulis)	tulis ada
 popup|rekammedis/RMHasilEndoskopiFaringLaring.java|jPopupMenu1|MnPenilaianMedis	cek manual: lainnya	
-aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnSimpan	indikasi kurang	tambah: 0/1 tabel
-aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnBatal	cek manual: lainnya	
-aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnHapus	indikasi kurang	hapus: 0/2 tabel
-aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnEdit	indikasi kurang	ubah: 0/1 tabel
+aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnSimpan	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnBatal	tercakup mesin layar	baru/kosongkan
+aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnHapus	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnEdit	sudah dinilai manual	sebagian
 aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnPrint	cek manual: lainnya	
-aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnAll	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnAll	cek manual: lainnya	
 aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnKeluar	tercakup mesin layar	tutup tab
 aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnDokter	cek manual: lainnya	
-aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnCari	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnCari	cek manual: lainnya	
 aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|ChkAccor	cek manual: lainnya	
 aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|btnAmbil	cek manual: lainnya	
 aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|BtnRefreshPhoto1	cek manual: lainnya	
 aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|btnDicom	cek manual: lainnya	
 aksi|rekammedis/RMHasilEndoskopiFaringLaring.java|btnUploud	cek manual: lainnya	
-jendela|rekammedis/RMHasilEndoskopiFaringLaring.java|RMHasilEndoskopiFaringLaring	indikasi kurang	tabel hanya dibaca
+jendela|rekammedis/RMHasilEndoskopiFaringLaring.java|RMHasilEndoskopiFaringLaring	sudah dinilai manual	sebagian
 popup|rekammedis/RMHasilEndoskopiHidung.java|jPopupMenu1|MnPenilaianMedis	cek manual: lainnya	
-aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnSimpan	indikasi kurang	tambah: 0/1 tabel
-aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnBatal	cek manual: lainnya	
-aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnHapus	indikasi kurang	hapus: 0/2 tabel
-aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnEdit	indikasi kurang	ubah: 0/1 tabel
+aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnSimpan	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnBatal	tercakup mesin layar	baru/kosongkan
+aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnHapus	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnEdit	sudah dinilai manual	sebagian
 aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnPrint	cek manual: lainnya	
-aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnAll	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnAll	cek manual: lainnya	
 aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnKeluar	tercakup mesin layar	tutup tab
 aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnDokter	cek manual: lainnya	
-aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnCari	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnCari	cek manual: lainnya	
 aksi|rekammedis/RMHasilEndoskopiHidung.java|ChkAccor	cek manual: lainnya	
 aksi|rekammedis/RMHasilEndoskopiHidung.java|btnAmbil	cek manual: lainnya	
 aksi|rekammedis/RMHasilEndoskopiHidung.java|BtnRefreshPhoto1	cek manual: lainnya	
 aksi|rekammedis/RMHasilEndoskopiHidung.java|btnDicom	cek manual: lainnya	
 aksi|rekammedis/RMHasilEndoskopiHidung.java|btnUploud	cek manual: lainnya	
-jendela|rekammedis/RMHasilEndoskopiHidung.java|RMHasilEndoskopiHidung	indikasi kurang	tabel hanya dibaca
+jendela|rekammedis/RMHasilEndoskopiHidung.java|RMHasilEndoskopiHidung	sudah dinilai manual	sebagian
 popup|rekammedis/RMHasilEndoskopiTelinga.java|jPopupMenu1|MnPenilaianMedis	cek manual: lainnya	
-aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnSimpan	indikasi kurang	tambah: 0/1 tabel
-aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnBatal	cek manual: lainnya	
-aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnHapus	indikasi kurang	hapus: 0/2 tabel
-aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnEdit	indikasi kurang	ubah: 0/1 tabel
+aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnSimpan	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnBatal	tercakup mesin layar	baru/kosongkan
+aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnHapus	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnEdit	sudah dinilai manual	sebagian
 aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnPrint	cek manual: lainnya	
-aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnAll	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnAll	cek manual: lainnya	
 aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnKeluar	tercakup mesin layar	tutup tab
 aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnDokter	cek manual: lainnya	
-aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnCari	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnCari	cek manual: lainnya	
 aksi|rekammedis/RMHasilEndoskopiTelinga.java|ChkAccor	cek manual: lainnya	
 aksi|rekammedis/RMHasilEndoskopiTelinga.java|btnAmbil	cek manual: lainnya	
 aksi|rekammedis/RMHasilEndoskopiTelinga.java|BtnRefreshPhoto1	cek manual: lainnya	
 aksi|rekammedis/RMHasilEndoskopiTelinga.java|btnDicom	cek manual: lainnya	
 aksi|rekammedis/RMHasilEndoskopiTelinga.java|btnUploud	cek manual: lainnya	
-jendela|rekammedis/RMHasilEndoskopiTelinga.java|RMHasilEndoskopiTelinga	indikasi kurang	tabel hanya dibaca
+jendela|rekammedis/RMHasilEndoskopiTelinga.java|RMHasilEndoskopiTelinga	sudah dinilai manual	sebagian
 popup|rekammedis/RMHasilPemeriksaanEKG.java|jPopupMenu1|MnPenilaianMedis	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnSimpan	indikasi kurang	tambah: 0/1 tabel
-aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnBatal	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnHapus	indikasi kurang	hapus: 0/2 tabel
-aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnEdit	indikasi kurang	ubah: 0/1 tabel
+aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnSimpan	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnBatal	tercakup mesin layar	baru/kosongkan
+aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnHapus	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnEdit	sudah dinilai manual	sebagian
 aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnPrint	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnAll	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnAll	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnKeluar	tercakup mesin layar	tutup tab
 aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnDokter	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnCari	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnCari	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanEKG.java|ChkAccor	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanEKG.java|btnAmbil	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanEKG.java|BtnRefreshPhoto1	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanEKG.java|btnDicom	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanEKG.java|btnUploud	cek manual: lainnya	
-jendela|rekammedis/RMHasilPemeriksaanEKG.java|RMHasilPemeriksaanEKG	indikasi kurang	tabel hanya dibaca
+jendela|rekammedis/RMHasilPemeriksaanEKG.java|RMHasilPemeriksaanEKG	sudah dinilai manual	sebagian
 popup|rekammedis/RMHasilPemeriksaanEcho.java|jPopupMenu1|MnPenilaianMedis	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnSimpan	indikasi kurang	tambah: 0/1 tabel
-aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnBatal	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnHapus	indikasi kurang	hapus: 0/2 tabel
-aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnEdit	indikasi kurang	ubah: 0/1 tabel
+aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnSimpan	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnBatal	tercakup mesin layar	baru/kosongkan
+aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnHapus	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnEdit	sudah dinilai manual	sebagian
 aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnPrint	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnAll	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnAll	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnKeluar	tercakup mesin layar	tutup tab
 aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnDokter	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnCari	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnCari	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanEcho.java|ChkAccor	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanEcho.java|btnAmbil	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanEcho.java|BtnRefreshPhoto1	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanEcho.java|btnDicom	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanEcho.java|btnUploud	cek manual: lainnya	
-jendela|rekammedis/RMHasilPemeriksaanEcho.java|RMHasilPemeriksaanEcho	indikasi kurang	tabel hanya dibaca
+jendela|rekammedis/RMHasilPemeriksaanEcho.java|RMHasilPemeriksaanEcho	sudah dinilai manual	sebagian
 popup|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|jPopupMenu1|MnPenilaianMedis	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnSimpan	indikasi kurang	tambah: 0/1 tabel
-aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnBatal	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnHapus	indikasi kurang	hapus: 0/2 tabel
-aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnEdit	indikasi kurang	ubah: 0/1 tabel
+aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnSimpan	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnBatal	tercakup mesin layar	baru/kosongkan
+aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnHapus	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnEdit	sudah dinilai manual	sebagian
 aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnPrint	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnAll	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnAll	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnKeluar	tercakup mesin layar	tutup tab
 aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnDokter	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnCari	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnCari	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|ChkAccor	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|btnAmbil	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|BtnRefreshPhoto1	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|btnDicom	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|btnUploud	cek manual: lainnya	
-jendela|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|RMHasilPemeriksaanEchoPediatrik	indikasi kurang	tabel hanya dibaca
+jendela|rekammedis/RMHasilPemeriksaanEchoPediatrik.java|RMHasilPemeriksaanEchoPediatrik	sudah dinilai manual	sebagian
 popup|rekammedis/RMHasilPemeriksaanOCT.java|jPopupMenu1|MnPenilaianMedis	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnSimpan	indikasi kurang	tambah: 0/1 tabel
-aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnBatal	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnHapus	indikasi kurang	hapus: 0/2 tabel
-aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnEdit	indikasi kurang	ubah: 0/1 tabel
+aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnSimpan	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnBatal	tercakup mesin layar	baru/kosongkan
+aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnHapus	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnEdit	sudah dinilai manual	sebagian
 aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnPrint	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnAll	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnAll	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnKeluar	tercakup mesin layar	tutup tab
 aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnDokter	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnCari	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnCari	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanOCT.java|ChkAccor	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanOCT.java|btnAmbil	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanOCT.java|BtnRefreshPhoto1	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanOCT.java|btnDicom	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanOCT.java|btnUploud	cek manual: lainnya	
-jendela|rekammedis/RMHasilPemeriksaanOCT.java|RMHasilPemeriksaanOCT	indikasi kurang	tabel hanya dibaca
+jendela|rekammedis/RMHasilPemeriksaanOCT.java|RMHasilPemeriksaanOCT	sudah dinilai manual	sebagian
 popup|rekammedis/RMHasilPemeriksaanSlitLamp.java|jPopupMenu1|MnPenilaianMedis	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnSimpan	indikasi kurang	tambah: 0/1 tabel
-aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnBatal	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnHapus	indikasi kurang	hapus: 0/2 tabel
-aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnEdit	indikasi kurang	ubah: 0/1 tabel
+aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnSimpan	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnBatal	tercakup mesin layar	baru/kosongkan
+aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnHapus	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnEdit	sudah dinilai manual	sebagian
 aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnPrint	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnAll	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnAll	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnKeluar	tercakup mesin layar	tutup tab
 aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnDokter	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnCari	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnCari	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|ChkAccor	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|btnAmbil	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|BtnRefreshPhoto1	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|btnDicom	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanSlitLamp.java|btnUploud	cek manual: lainnya	
-jendela|rekammedis/RMHasilPemeriksaanSlitLamp.java|RMHasilPemeriksaanSlitLamp	indikasi kurang	tabel hanya dibaca
+jendela|rekammedis/RMHasilPemeriksaanSlitLamp.java|RMHasilPemeriksaanSlitLamp	sudah dinilai manual	sebagian
 popup|rekammedis/RMHasilPemeriksaanTreadmill.java|jPopupMenu1|MnPenilaianMedis	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnSimpan	indikasi kurang	tambah: 0/1 tabel
-aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnBatal	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnHapus	indikasi kurang	hapus: 0/2 tabel
-aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnEdit	indikasi kurang	ubah: 0/1 tabel
+aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnSimpan	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnBatal	tercakup mesin layar	baru/kosongkan
+aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnHapus	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnEdit	sudah dinilai manual	sebagian
 aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnPrint	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnAll	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnAll	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnKeluar	tercakup mesin layar	tutup tab
 aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnDokter	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnCari	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnCari	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|ChkAccor	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|btnAmbil	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|BtnRefreshPhoto1	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|btnDicom	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanTreadmill.java|btnUploud	cek manual: lainnya	
-jendela|rekammedis/RMHasilPemeriksaanTreadmill.java|RMHasilPemeriksaanTreadmill	indikasi kurang	tabel hanya dibaca
+jendela|rekammedis/RMHasilPemeriksaanTreadmill.java|RMHasilPemeriksaanTreadmill	sudah dinilai manual	sebagian
 popup|rekammedis/RMHasilPemeriksaanUSG.java|jPopupMenu1|MnPenilaianMedis	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnSimpan	indikasi kurang	tambah: 0/1 tabel
-aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnBatal	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnHapus	indikasi kurang	hapus: 0/2 tabel
-aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnEdit	indikasi kurang	ubah: 0/1 tabel
+aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnSimpan	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnBatal	tercakup mesin layar	baru/kosongkan
+aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnHapus	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnEdit	sudah dinilai manual	sebagian
 aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnPrint	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnAll	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnAll	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnKeluar	tercakup mesin layar	tutup tab
 aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnDokter	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnCari	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnCari	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSG.java|ChkAccor	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSG.java|btnAmbil	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSG.java|BtnRefreshPhoto1	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSG.java|btnDicom	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSG.java|btnUploud	cek manual: lainnya	
-jendela|rekammedis/RMHasilPemeriksaanUSG.java|RMHasilPemeriksaanUSG	indikasi kurang	tabel hanya dibaca
+jendela|rekammedis/RMHasilPemeriksaanUSG.java|RMHasilPemeriksaanUSG	sudah dinilai manual	sebagian
 popup|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|jPopupMenu1|MnPenilaianMedis	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnSimpan	indikasi kurang	tambah: 0/1 tabel
-aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnBatal	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnHapus	indikasi kurang	hapus: 0/2 tabel
-aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnEdit	indikasi kurang	ubah: 0/1 tabel
+aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnSimpan	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnBatal	tercakup mesin layar	baru/kosongkan
+aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnHapus	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnEdit	sudah dinilai manual	sebagian
 aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnPrint	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnAll	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnAll	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnKeluar	tercakup mesin layar	tutup tab
 aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnDokter	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnCari	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnCari	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|ChkAccor	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|btnAmbil	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|BtnRefreshPhoto1	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|btnDicom	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|btnUploud	cek manual: lainnya	
-jendela|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|RMHasilPemeriksaanUSGAbdomen	indikasi kurang	tabel hanya dibaca
+jendela|rekammedis/RMHasilPemeriksaanUSGAbdomen.java|RMHasilPemeriksaanUSGAbdomen	sudah dinilai manual	sebagian
 popup|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|jPopupMenu1|MnPenilaianMedis	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnSimpan	indikasi kurang	tambah: 0/1 tabel
-aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnBatal	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnHapus	indikasi kurang	hapus: 0/2 tabel
-aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnEdit	indikasi kurang	ubah: 0/1 tabel
+aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnSimpan	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnBatal	tercakup mesin layar	baru/kosongkan
+aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnHapus	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnEdit	sudah dinilai manual	sebagian
 aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnPrint	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnAll	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnAll	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnKeluar	tercakup mesin layar	tutup tab
 aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnDokter	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnCari	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnCari	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|ChkAccor	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|btnAmbil	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|BtnRefreshPhoto1	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|btnDicom	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|btnUploud	cek manual: lainnya	
-jendela|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|RMHasilPemeriksaanUSGGynecologi	indikasi kurang	tabel hanya dibaca
+jendela|rekammedis/RMHasilPemeriksaanUSGGynecologi.java|RMHasilPemeriksaanUSGGynecologi	sudah dinilai manual	sebagian
 popup|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|jPopupMenu1|MnPenilaianMedis	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnSimpan	indikasi kurang	tambah: 0/1 tabel
-aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnBatal	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnHapus	indikasi kurang	hapus: 0/2 tabel
-aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnEdit	indikasi kurang	ubah: 0/1 tabel
+aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnSimpan	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnBatal	tercakup mesin layar	baru/kosongkan
+aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnHapus	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnEdit	sudah dinilai manual	sebagian
 aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnPrint	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnAll	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnAll	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnKeluar	tercakup mesin layar	tutup tab
 aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnDokter	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnCari	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnCari	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|ChkAccor	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|btnAmbil	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|BtnRefreshPhoto1	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|btnDicom	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|btnUploud	cek manual: lainnya	
-jendela|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|RMHasilPemeriksaanUSGNeonatus	indikasi kurang	tabel hanya dibaca
+jendela|rekammedis/RMHasilPemeriksaanUSGNeonatus.java|RMHasilPemeriksaanUSGNeonatus	sudah dinilai manual	sebagian
 popup|rekammedis/RMHasilPemeriksaanUSGUrologi.java|jPopupMenu1|MnPenilaianMedis	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnSimpan	indikasi kurang	tambah: 0/1 tabel
-aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnBatal	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnHapus	indikasi kurang	hapus: 0/2 tabel
-aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnEdit	indikasi kurang	ubah: 0/1 tabel
+aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnSimpan	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnBatal	tercakup mesin layar	baru/kosongkan
+aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnHapus	sudah dinilai manual	sebagian
+aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnEdit	sudah dinilai manual	sebagian
 aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnPrint	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnAll	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnAll	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnKeluar	tercakup mesin layar	tutup tab
 aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnDokter	cek manual: lainnya	
-aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnCari	tercakup mesin layar	cari
+aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnCari	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|ChkAccor	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|btnAmbil	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|BtnRefreshPhoto1	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|btnDicom	cek manual: lainnya	
 aksi|rekammedis/RMHasilPemeriksaanUSGUrologi.java|btnUploud	cek manual: lainnya	
-jendela|rekammedis/RMHasilPemeriksaanUSGUrologi.java|RMHasilPemeriksaanUSGUrologi	indikasi kurang	tabel hanya dibaca
+jendela|rekammedis/RMHasilPemeriksaanUSGUrologi.java|RMHasilPemeriksaanUSGUrologi	sudah dinilai manual	sebagian
 popup|rekammedis/RMHasilPersalinanTOLAC.java|jPopupMenu1|MnHasilPersalinanTOLAC	sudah dinilai manual	sebagian
 aksi|rekammedis/RMHasilPersalinanTOLAC.java|BtnSimpan	sudah dinilai manual	sebagian
 aksi|rekammedis/RMHasilPersalinanTOLAC.java|BtnBatal	tercakup mesin layar	baru/kosongkan
@@ -12043,7 +12043,7 @@ aksi|simrskhanza/DlgPasien.java|BtnCari1	cek manual: alur inti
 aksi|simrskhanza/DlgPasien.java|BtnSimpan	indikasi sebagian	tambah: 6/9 tabel
 aksi|simrskhanza/DlgPasien.java|BtnBatal	cek manual: alur inti	
 aksi|simrskhanza/DlgPasien.java|BtnHapus	indikasi sebagian	hapus: 1/4 tabel
-aksi|simrskhanza/DlgPasien.java|BtnEdit	indikasi sebagian	ubah: 7/32 tabel
+aksi|simrskhanza/DlgPasien.java|BtnEdit	indikasi sebagian	ubah: 9/32 tabel
 aksi|simrskhanza/DlgPasien.java|BtnPrint	cek manual: alur inti	
 aksi|simrskhanza/DlgPasien.java|BtnAll	cek manual: alur inti	
 aksi|simrskhanza/DlgPasien.java|BtnKeluar	cek manual: alur inti	
@@ -13400,19 +13400,19 @@ aksi|surat/SuratKlasifikasi.java|BtnPrint	cek manual: lainnya
 aksi|surat/SuratKlasifikasi.java|BtnKeluar	tercakup mesin layar	tutup tab
 jendela|surat/SuratKlasifikasi.java|SuratKlasifikasi	indikasi sebagian	tulis sebagian
 popup|surat/SuratKontrol.java|jPopupMenu1|MnSurat	cek manual: lainnya	
-aksi|surat/SuratKontrol.java|BtnSimpan	indikasi kurang	tambah: 0/2 tabel
+aksi|surat/SuratKontrol.java|BtnSimpan	sudah dinilai manual	sebagian
 aksi|surat/SuratKontrol.java|BtnBatal	cek manual: lainnya	
-aksi|surat/SuratKontrol.java|BtnHapus	indikasi kurang	hapus: 0/2 tabel
-aksi|surat/SuratKontrol.java|BtnEdit	indikasi kurang	ubah: 0/2 tabel
+aksi|surat/SuratKontrol.java|BtnHapus	sudah dinilai manual	sebagian
+aksi|surat/SuratKontrol.java|BtnEdit	sudah dinilai manual	sebagian
 aksi|surat/SuratKontrol.java|BtnPrint	cek manual: lainnya	
-aksi|surat/SuratKontrol.java|BtnAll	tercakup mesin layar	cari
-aksi|surat/SuratKontrol.java|BtnKeluar	tercakup mesin layar	tutup tab
-aksi|surat/SuratKontrol.java|BtnCari	tercakup mesin layar	cari
+aksi|surat/SuratKontrol.java|BtnAll	cek manual: lainnya	
+aksi|surat/SuratKontrol.java|BtnKeluar	cek manual: lainnya	
+aksi|surat/SuratKontrol.java|BtnCari	cek manual: lainnya	
 aksi|surat/SuratKontrol.java|ChkInput	cek manual: lainnya	
 aksi|surat/SuratKontrol.java|BtnDokter	cek manual: lainnya	
 aksi|surat/SuratKontrol.java|BtnPoli	cek manual: lainnya	
 aksi|surat/SuratKontrol.java|btnDiagnosa	cek manual: lainnya	
-jendela|surat/SuratKontrol.java|SuratKontrol	indikasi kurang	tabel hanya dibaca
+jendela|surat/SuratKontrol.java|SuratKontrol	sudah dinilai manual	sebagian
 aksi|surat/SuratMap.java|BtnCari	tercakup mesin layar	cari
 aksi|surat/SuratMap.java|BtnAll	tercakup mesin layar	cari
 aksi|surat/SuratMap.java|BtnSimpan	indikasi ada (tabel ditulis)	tambah: 1/1 tabel
