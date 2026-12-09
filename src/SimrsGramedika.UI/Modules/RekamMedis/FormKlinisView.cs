@@ -392,6 +392,8 @@ public sealed class FormKlinisView : PageView
         _pemilikNama.Text = kode.Length == 0 ? "(belum dipilih)" : $"{kode} · {nama}";
     }
 
+    private (string Kolom, int Maks, string Tercatat)? _alergi;
+
     private void Kosongkan()
     {
         _grid.SelectedItem = null;
@@ -400,6 +402,8 @@ public sealed class FormKlinisView : PageView
             Atur(f, f.Tanggal ? DateTime.Today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
                 : f.TanggalJam ? DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)
                 : f.Awal ?? f.Pilihan?[0] ?? "");
+        // Seperti Khanza, catatan baru diawali alergi pasien yang sudah tercatat.
+        if (_alergi is { Tercatat.Length: > 0 } a) Atur(_form.Isian.First(f => f.Kolom == a.Kolom), a.Tercatat);
         _mengisi = false;
         _usul = new();
         AturWaktu(DateTime.Now);
@@ -458,6 +462,8 @@ public sealed class FormKlinisView : PageView
         var (kunjungan, catatan) = await _service.MuatAsync();
         _kunjungan = kunjungan;
         _catatan = catatan;
+        _alergi = await _service.AlergiAsync();
+        if (_alergi is { } a && _editors[a.Kolom] is TextBox kotak) kotak.MaxLength = a.Maks;
         _pasien.Text = $"{kunjungan.Pasien} · RM {kunjungan.NoRekamMedis} · No. Rawat {_noRawat}";
         Ui.FillRows(_grid, catatan.Select(c => new GridRow(
             [c.Waktu.ToString(_form.TanggalSaja ? "dd-MM-yyyy" : "dd-MM-yyyy HH:mm:ss", CultureInfo.InvariantCulture), c.NamaPemilik,

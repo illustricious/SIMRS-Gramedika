@@ -757,5 +757,31 @@ public sealed class FormKlinisTests
         // Admin Utama tetap bisa memilih waktu.
         await new FormKlinisService(terkunci, admin, catatanForm, "R1").UbahAsync(sesudah, sekarang.AddDays(-1), "P1", sesudah.Isi);
         Assert.Equal(sekarang.AddDays(-1), Assert.Single((await dikunci.MuatAsync()).Catatan).Waktu);
+
+        // alergi_pasien: dilewati pada skema lama, dicatat pada skema baru, panjang mengikuti kolom database.
+        var medis = FormKlinisKatalog.Semua.First(f => f.Tabel == "penilaian_medis_ralan");
+        var penilaian = new FormKlinisService(settings, dokter, medis, "R1");
+        var isiMedis = medis.Isian.Where(i => !i.Otomatis).ToDictionary(i => i.Kolom, i =>
+            i.Pilihan?[0] ?? (i.Maks > 0 ? "1" : ""));
+        await db.ExecAsync("DROP TABLE IF EXISTS alergi_pasien");
+        await db.ExecAsync("ALTER TABLE penilaian_medis_ralan MODIFY alergi varchar(50) NOT NULL DEFAULT ''");
+        Assert.Equal(("alergi", 50, ""), await penilaian.AlergiAsync());
+        isiMedis["alergi"] = new string('a', 51);
+        await Assert.ThrowsAsync<ArgumentException>(() => penilaian.SimpanAsync(sekarang, "", isiMedis));
+        isiMedis["alergi"] = "Penisilin";
+        await penilaian.SimpanAsync(sekarang, "", isiMedis);
+
+        await db.ExecAsync("CREATE TABLE alergi_pasien (no_rkm_medis varchar(15) NOT NULL PRIMARY KEY, alergi varchar(80))");
+        await db.ExecAsync("ALTER TABLE penilaian_medis_ralan MODIFY alergi varchar(80) NOT NULL DEFAULT ''");
+        var alergi80 = new string('b', 80);
+        isiMedis["alergi"] = alergi80;
+        await penilaian.UbahAsync(Assert.Single((await penilaian.MuatAsync()).Catatan), sekarang, "", isiMedis);
+        Assert.Equal(("alergi", 80, alergi80), await penilaian.AlergiAsync());
+        isiMedis["alergi"] = "";
+        await penilaian.UbahAsync(Assert.Single((await penilaian.MuatAsync()).Catatan), sekarang, "", isiMedis);
+        Assert.Equal(alergi80, await AlergiPasien.BacaAsync(settings, "R1"));
+        await penilaian.HapusAsync(Assert.Single((await penilaian.MuatAsync()).Catatan));
+        Assert.Equal(alergi80, await AlergiPasien.BacaAsync(settings, "R1"));
+        await db.ExecAsync("DROP TABLE alergi_pasien");
     }
 }

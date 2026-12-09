@@ -47,6 +47,27 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
 {
     private static readonly TimeSpan Batas = TimeSpan.FromHours(48);
 
+    /// <summary>Kolom alergi penilaian medis, yang oleh Khanza juga dicatat sebagai alergi pasien.</summary>
+    private string? KolomAlergi => form.Tabel.StartsWith("penilaian_medis_", StringComparison.Ordinal)
+        ? form.Isian.FirstOrDefault(i => i.Kolom is "alergi" or "riwayat_alergi")?.Kolom
+        : null;
+
+    /// <summary>
+    /// Untuk penilaian medis: kolom alergi, panjangnya di database ini (50 pada skema lama, 80 pada yang baru)
+    /// dan alergi pasien yang sudah tercatat. Null untuk formulir lain.
+    /// </summary>
+    public async Task<(string Kolom, int Maks, string Tercatat)?> AlergiAsync()
+    {
+        PastikanIzin();
+        if (KolomAlergi is not { } kolom) return null;
+        await using var db = await Db.OpenAsync(settings);
+        return (kolom, await MaksKolomAsync(db, kolom), await AlergiPasien.BacaAsync(settings, noRawat));
+    }
+
+    private async Task<int> MaksKolomAsync(Db db, string kolom) => (int)await db.CountAsync(
+        "SELECT CHARACTER_MAXIMUM_LENGTH FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=@p0 AND COLUMN_NAME=@p1",
+        form.Tabel, kolom);
+
     public async Task<(KunjunganKlinis Kunjungan, IReadOnlyList<CatatanKlinis> Catatan)> MuatAsync()
     {
         PastikanIzin();
@@ -114,7 +135,8 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
         if (lama is not null) await KunciAsync(db, lama);
         waktu = await KunciTanggal.WaktuAsync(db, TanggalTerkunci, waktu, lama?.Waktu);
         var kunjungan = await KunjunganAsync(db);
-        var nilai = Periksa(isi, lama, kunjungan);
+        var maksAlergi = KolomAlergi is { } alergi ? await MaksKolomAsync(db, alergi) : 0;
+        var nilai = Periksa(isi, lama, kunjungan, maksAlergi);
         if (pemilik.Length == 0) throw new InvalidOperationException($"Pilih {form.SebutanPemilik} terlebih dahulu.");
         await NamaPemilikAsync(db, pemilik);
         if (!user.IsAdminUtama && form.CekWaktuRegistrasi && waktu < kunjungan.Registrasi)
@@ -183,6 +205,7 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
                 : "Sudah ada catatan pada waktu tersebut. Ganti jamnya.", ex);
         }
         if (form.Tabel == "mpp_evaluasi") await SimpanMasalahMppAsync(db, lama?.Waktu ?? waktu, waktu, masalahMpp ?? []);
+        if (KolomAlergi is { } kolomAlergi) await AlergiPasien.SimpanAsync(db, noRawat, nilai[kolomAlergi]);
         await db.CommitAsync();
     }
 
@@ -266,7 +289,7 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
     }
 
     private Dictionary<string, string> Periksa(IReadOnlyDictionary<string, string> isi, CatatanKlinis? lama,
-        KunjunganKlinis kunjungan)
+        KunjunganKlinis kunjungan, int maksAlergi)
     {
         var nilai = form.Isian.ToDictionary(i => i.Kolom, i => (isi.GetValueOrDefault(i.Kolom) ?? "").Trim());
         kunjungan.IsiKonteks(nilai);
@@ -276,8 +299,9 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
             var teks = nilai[isian.Kolom];
             if ((isian.Wajib || lama is not null && isian.WajibUbah) && teks.Length == 0)
                 throw new ArgumentException($"{isian.Label} wajib diisi.");
-            if (isian.Maks > 0 && teks.Length > isian.Maks)
-                throw new ArgumentException($"{isian.Label} maksimum {isian.Maks} karakter.");
+            var maks = maksAlergi > 0 && isian.Kolom == KolomAlergi ? maksAlergi : isian.Maks;
+            if (maks > 0 && teks.Length > maks)
+                throw new ArgumentException($"{isian.Label} maksimum {maks} karakter.");
             if (isian.Tanggal && teks.Length > 0 &&
                 (!DateOnly.TryParseExact(teks, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var tanggal) ||
                     tanggal.Year < 1000))

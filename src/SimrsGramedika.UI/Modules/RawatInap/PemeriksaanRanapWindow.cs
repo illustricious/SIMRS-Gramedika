@@ -36,6 +36,7 @@ internal sealed class PemeriksaanRanapWindow : GramedikaWindow
     private readonly TextBlock _editorTitle = Ui.Section("Catatan baru");
     private readonly Grid _content;
     private SoapRanap? _editing;
+    private string _alergiPasien = "";
     private bool _busy;
 
     public PemeriksaanRanapWindow(RawatInapListItem visit, AuthenticatedUser user)
@@ -95,6 +96,7 @@ internal sealed class PemeriksaanRanapWindow : GramedikaWindow
         Opened += async (_, _) => await JalankanAsync(async () =>
         {
             _pegawai.ItemsSource = await _service.PegawaiAsync();
+            await MuatAlergiAsync();
             IsiForm(null);
             await MuatRiwayatAsync();
         });
@@ -111,7 +113,11 @@ internal sealed class PemeriksaanRanapWindow : GramedikaWindow
         _pegawai.SelectedItem = (_pegawai.ItemsSource as IEnumerable<PegawaiPilihan>)?.FirstOrDefault(p =>
             string.Equals(p.Nik, _user.IsAdminUtama ? note?.Nip : _user.UserId, StringComparison.OrdinalIgnoreCase));
         for (var i = 0; i < _fields.Length; i++) _fields[i].Text = note?.Isian[i] ?? "";
+        if (note is null) _fields[PemeriksaanRanapService.IndeksAlergi].Text = _alergiPasien;
     }
+
+    private async Task MuatAlergiAsync() =>
+        _alergiPasien = await AlergiPasien.BacaAsync(DatabaseSettings.Load(), _visit.NoRawat);
 
     private async Task MuatRiwayatAsync()
     {
@@ -216,6 +222,9 @@ internal sealed class PemeriksaanRanapWindow : GramedikaWindow
         var note = new SoapRanap(_visit.NoRawat, tanggal.Date + jam.ToTimeSpan(), pegawai.Nik,
             _kesadaran.SelectedItem as string ?? "", _fields.Select(x => x.Text ?? "").ToArray());
         await _service.SimpanAsync(note, _editing);
+        // Nilai yang baru disimpan dipakai bila pembacaan ulang gagal.
+        var alergi = note.Isian[PemeriksaanRanapService.IndeksAlergi].Trim();
+        if (alergi.Length > 0) _alergiPasien = alergi;
         IsiForm(null);
         await MuatSesudahPerubahanAsync("Pemeriksaan tersimpan.");
     }

@@ -354,6 +354,24 @@ public partial class RawatJalanView : UserControl
                      "LingkarPerutBox", "KeluhanBox", "PemeriksaanBox", "PenilaianBox", "RtlBox", "InstruksiBox", "EvaluasiBox" })
             SetText(name, "");
         this.FindControl<ComboBox>("KesadaranCombo")!.SelectedItem = RawatJalanService.Kesadaran[0];
+        _ = IsiAlergiPasienAsync();
+    }
+
+    /// <summary>Draf baru diawali alergi pasien yang tercatat; ketikan pengguna tidak ditimpa.</summary>
+    private async Task IsiAlergiPasienAsync()
+    {
+        if (_selected is not { } kunjungan) return;
+        try
+        {
+            var alergi = await AlergiPasien.BacaAsync(DatabaseSettings.Load(), kunjungan.NoRawat);
+            if (_selected?.NoRawat == kunjungan.NoRawat && _soap is null && GetText("AlergiBox").Length == 0)
+                SetText("AlergiBox", alergi);
+        }
+        catch (Exception)
+        {
+            if (_selected?.NoRawat == kunjungan.NoRawat)
+                Show(this.FindControl<TextBlock>("SaveStatusText")!, "Alergi pasien tidak dapat dimuat. Periksa riwayat alergi.", error: true);
+        }
     }
 
     private void SetText(string name, string? value) => this.FindControl<TextBox>(name)!.Text = value ?? string.Empty;

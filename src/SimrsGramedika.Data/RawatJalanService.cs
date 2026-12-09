@@ -176,11 +176,14 @@ public class RawatJalanService(DatabaseSettings settings)
         var registrasi = await WaktuRegistrasiAsync(db, input.NoRawat);
         if (!akses.IsAdminUtama) PastikanTidakSebelumRegistrasi(registrasi, input.Tanggal.Date + input.Jam);
         await PastikanPegawaiAsync(db, input.Nip);
+        await db.BeginAsync();
         await db.ExecAsync("""
             INSERT INTO pemeriksaan_ralan(no_rawat,tgl_perawatan,jam_rawat,suhu_tubuh,tensi,nadi,respirasi,tinggi,berat,spo2,gcs,kesadaran,keluhan,pemeriksaan,
                 alergi,lingkar_perut,rtl,penilaian,instruksi,evaluasi,nip)
             VALUES(@p0,@p1,@p2,@p3,@p4,@p5,@p6,@p7,@p8,@p9,@p10,@p11,@p12,@p13,@p14,@p15,@p16,@p17,@p18,@p19,@p20)
             """, Args(input));
+        await AlergiPasien.SimpanAsync(db, input.NoRawat, input.Alergi);
+        await db.CommitAsync();
     }
 
     /// <summary>Ubah satu baris (kunci lama: no_rawat + tanggal + jam). Non-Admin Utama: milik sendiri, 48 jam, tidak sebelum registrasi.</summary>
@@ -210,6 +213,7 @@ public class RawatJalanService(DatabaseSettings settings)
                 kesadaran=@p11,keluhan=@p12,pemeriksaan=@p13,alergi=@p14,lingkar_perut=@p15,rtl=@p16,penilaian=@p17,instruksi=@p18,evaluasi=@p19,nip=@p20
             WHERE no_rawat=@p0 AND tgl_perawatan=@p21 AND jam_rawat=@p22
             """, [.. Args(input), asal.Tanggal.Date, asal.Jam.ToString(@"hh\:mm\:ss")]);
+        await AlergiPasien.SimpanAsync(db, input.NoRawat, input.Alergi);
         await db.CommitAsync();
     }
 

@@ -22,6 +22,8 @@ public sealed class PemeriksaanRanapService(DatabaseSettings settings, string no
             ("penilaian", "Asesmen", 2000), ("rtl", "Rencana", 2000), ("instruksi", "Instruksi", 2000), ("evaluasi", "Evaluasi", 2000),
         });
 
+    public static int IndeksAlergi { get; } = Isian.ToList().FindIndex(f => f.Kolom == "alergi");
+
     private static readonly string KolomIsian = string.Join(",", Isian.Select(f => f.Kolom));
     private static readonly string ParameterIsian = string.Join(",", Isian.Select((_, i) => $"@p{i + 5}"));
     private static readonly string SetIsian = string.Join(",", Isian.Select((f, i) => $"{f.Kolom}=@p{i + 5}"));
@@ -104,6 +106,7 @@ public sealed class PemeriksaanRanapService(DatabaseSettings settings, string no
         {
             throw new InvalidOperationException("Sudah ada pemeriksaan pada tanggal dan jam itu. Pilih waktu lain.", ex);
         }
+        await AlergiPasien.SimpanAsync(db, noRawat, input.Isian[IndeksAlergi]);
         await db.CommitAsync();
     }
 

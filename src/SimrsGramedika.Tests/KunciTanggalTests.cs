@@ -109,6 +109,17 @@ public sealed class KunciTanggalTests
         await soapRanap.SimpanAsync(catatanRanap with { Waktu = pilihan }, catatanRanap);
         Assert.Equal(catatanRanap.Waktu, Assert.Single(await soapRanap.DaftarAsync()).Waktu);
 
+        // SOAPIE juga mencatat alergi pasien bila tabelnya ada (Khanza terbaru).
+        await db.ExecAsync("CREATE TABLE IF NOT EXISTS alergi_pasien (no_rkm_medis varchar(15) NOT NULL PRIMARY KEY, alergi varchar(80))");
+        var soapAlergi = soap with { Tanggal = waktuSoap.Date, Jam = waktuSoap.TimeOfDay, Keluhan = "Diubah" };
+        await ralan.UbahAsync(soapAlergi, soapAlergi with { Alergi = "Penisilin" }, akses);
+        Assert.Equal("Penisilin", await AlergiPasien.BacaAsync(terkunci, Ralan));
+        var ranapAlergi = Assert.Single(await soapRanap.DaftarAsync());
+        var isianAlergi = ranapAlergi.Isian.ToArray();
+        isianAlergi[PemeriksaanRanapService.IndeksAlergi] = "Aspirin";
+        await soapRanap.SimpanAsync(ranapAlergi with { Isian = isianAlergi }, ranapAlergi);
+        Assert.Equal("Aspirin", await AlergiPasien.BacaAsync(terkunci, Ranap));
+
         // Catatan dokter.
         var catatan = new CatatanDokterService(terkunci, Ralan, user);
         await catatan.SimpanAsync(pilihan, Akun, "Catatan uji");
