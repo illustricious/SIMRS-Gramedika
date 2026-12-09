@@ -262,6 +262,12 @@ public partial class MainWindow : Window
             case "btnRujukPasien": await OpenRanapMenuAsync("Rujukan Keluar"); return;
             case "btnRujukMasuk": await OpenRanapMenuAsync("Rujukan Masuk"); return;
             case "btnBeriObat": await OpenRanapMenuAsync("Beri Obat/BHP"); return;
+            case "btnKonsultasiMedik":
+            case "btnKonsultasiPerawat":
+            case "btnPelayananInformasiObat":
+                await OpenPageAsync(new Modules.RekamMedis.KomunikasiView(SimrsGramedika.Data.KomunikasiKatalog.Cari(key)!, _user!)); return;
+            case "btnRekonsiliasiObat":
+                await OpenPageAsync(new Modules.RekamMedis.RekonsiliasiObatView(_user!)); return;
             case "btnRegistrasi": await OpenRegistrasiAsync(); return;
             case "btnIGD": await OpenIgdAsync(); return;
             case "btnRalan": await OpenTindakanRalanAsync(); return;
@@ -1545,6 +1551,25 @@ public partial class MainWindow : Window
         {
             host.Content = source;
             ShowPage(Page.Feature);
+        }
+
+        if (SimrsGramedika.Data.KomunikasiKatalog.Cari(request.TileKey) is { } komunikasi &&
+            !string.IsNullOrWhiteSpace(request.NoRawat) && _user is { } pengguna &&
+            (pengguna.HasPermission(komunikasi.Izin) || pengguna.HasPermission(komunikasi.IzinJawab)))
+        {
+            var layar = new Modules.RekamMedis.KomunikasiView(komunikasi, pengguna, request.NoRawat);
+            layar.BackRequested += Back;
+            await OpenFeatureAsync(layar, layar.ReloadAsync);
+            return;
+        }
+
+        if (request.TileKey == "btnRekonsiliasiObat" && !string.IsNullOrWhiteSpace(request.NoRawat) && _user is { } apoteker &&
+            (apoteker.HasPermission(SimrsGramedika.Data.RekonsiliasiObatService.Izin) || apoteker.HasPermission(SimrsGramedika.Data.RekonsiliasiObatService.IzinKonfirmasi)))
+        {
+            var rekon = new Modules.RekamMedis.RekonsiliasiObatView(apoteker, request.NoRawat);
+            rekon.BackRequested += Back;
+            await OpenFeatureAsync(rekon, rekon.ReloadAsync);
+            return;
         }
 
         // Formulir yang sudah bisa diisi menggantikan laporan baca-saja untuk kunjungan yang diklik.

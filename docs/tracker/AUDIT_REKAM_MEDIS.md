@@ -465,3 +465,19 @@ Formulir `penilaian_pasien_keracunan` mendukung satu catatan per kunjungan dan h
 `RMPenilaianDerajatDehidrasi.java` tersedia melalui Menu M, menu klinis Rawat Jalan, submenu Pengkajian Lain-lain pada Registrasi, serta katalog Formulir Rekam Medis pada Rawat Inap dan menu pasien. Enam pilihan klinis masing-masing menghasilkan nilai 1-3; total dan interpretasi mengikuti handler Java: 6 adalah Tanpa Dehidrasi, 7-12 Dehidrasi Ringan-Sedang, dan 13 ke atas Dehidrasi Berat. Daftar catatan menampilkan semua 14 kolom formulir, termasuk keenam kriteria dan skor per kriteria, seperti tabel Java. Hak dokter pemilik, izin `penilaian_derajat_dehidrasi`, batas ubah/hapus 48 jam, pemeriksaan waktu registrasi, dan kunci tanggal mundur mengikuti Java.
 
 Gramedika memakai PDF generik per catatan sebagai pengganti cetak Jasper Java. Total dihitung otomatis; hasil interpretasi disarankan dari total tetapi tetap dapat diketik, seperti Java. Tes pemetaan skor dan fixture umum sudah ditambahkan, tetapi test runner gagal tersambung ke proses `testhost` sebelum tes dimulai. Klik manual, perbandingan Jasper, database rumah sakit dan penggunaan bersama Java belum diuji.
+
+## Konsultasi dan informasi obat — 9 Desember 2026
+
+Konsultasi Medik, Konsultasi Perawat dan Pelayanan Informasi Obat kini bisa dibuat, diubah, dihapus dan dijawab. Dibuka dari tile, menu klinis Rawat Jalan, dan klik kanan pasien (grup Permintaan). Kode: `KomunikasiUnit.cs` dan `KomunikasiView.cs`.
+
+Mengikuti Java: nomor `KM`/`KP`/`PIO` + tanggal + empat angka; isian wajib; selain admin, pengirim dan apoteker adalah akun login; dokter yang dikonsuli bukan diri sendiri; jawaban konsultasi hanya oleh dokter yang dikonsuli atau admin; permintaan terjawab tidak bisa diubah; selain admin hanya melihat konsultasi yang ia kirim atau terima.
+
+Perbedaan: hapus mengikuti aturan ubah (Java menghapus tanpa pemeriksaan, padahal jawaban ikut terhapus). Daftar per kunjungan menampilkan seluruh riwayatnya dan daftar dibatasi 500 baris.
+
+Belum ada: cetak, tombol Riwayat Perawatan dari layar ini, dan pemberitahuan permintaan baru. Layar belum diklik langsung; tes fixture hanya mencakup layanan data.
+
+## Rekonsiliasi obat, reaksi transfusi, transfer antar ruang — 9 Desember 2026
+
+- **Laporan Reaksi Transfusi** dan **Transfer Pasien Antar Ruang** memakai mesin formulir (muncul di menu klik kanan dan tile). Mengikuti Java: reaksi transfusi mengikuti batas 48 jam, kunci tanggal dan waktu registrasi; komponen "Lainnya" wajib diisi komponennya dan volume hanya angka. Transfer tidak punya batas waktu; dua petugas (menyerahkan dan menerima) sama-sama boleh mengubah dan menghapus, dan selain admin salah satunya harus akun login (opsi baru `HarusSalahSatuPemilik`).
+- **Rekonsiliasi Obat** layar sendiri (`RekonsiliasiObat.cs`, `RekonsiliasiObatView.cs`): wawancara beserta daftar obat disimpan satu transaksi, nomor `RO` + tanggal + empat angka, tanpa ubah (seperti Java). Konfirmasi apoteker menimpa konfirmasi sebelumnya; yang sudah dikonfirmasi hanya bisa dihapus pemegang hak konfirmasi. Selain admin, petugas wawancara dan apoteker adalah akun login.
+- Batas: bukti persetujuan transfer (foto), cetak ketiganya, dan pengisian alergi otomatis dari data pasien belum ada. Layar belum diklik langsung.

@@ -139,6 +139,10 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
         var nilai = Periksa(isi, lama, kunjungan, maksAlergi);
         if (pemilik.Length == 0) throw new InvalidOperationException($"Pilih {form.SebutanPemilik} terlebih dahulu.");
         await NamaPemilikAsync(db, pemilik);
+        if (form.HarusSalahSatuPemilik && form.KolomPemilikKedua is { } kedua && !user.IsAdminUtama &&
+            !pemilik.Equals(user.UserId, StringComparison.OrdinalIgnoreCase) &&
+            !nilai[kedua].Equals(user.UserId, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("Harus salah satu petugas sesuai user login.");
         if (!user.IsAdminUtama && form.CekWaktuRegistrasi && waktu < kunjungan.Registrasi)
             throw new InvalidOperationException($"Waktu catatan minimal {kunjungan.Registrasi:dd-MM-yyyy HH:mm:ss}, sesuai waktu registrasi.");
         if (!user.IsAdminUtama)

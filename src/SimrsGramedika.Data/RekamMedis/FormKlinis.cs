@@ -82,6 +82,9 @@ public sealed record FormKlinis(string Tile, string Judul, string Tabel, string 
     /// <summary>Formulir dengan dua petugas yang dapat dipilih dan berhak mengubah catatan.</summary>
     public string? KolomPemilikKedua { get; init; }
 
+    /// <summary>Selain admin, salah satu dari dua petugas harus akun yang sedang login (aturan simpan Khanza).</summary>
+    public bool HarusSalahSatuPemilik { get; init; }
+
     /// <summary>Jenis master untuk pemilik kedua bila berbeda dari pemilik utama.</summary>
     public PemilikForm? JenisPemilikKedua { get; init; }
 

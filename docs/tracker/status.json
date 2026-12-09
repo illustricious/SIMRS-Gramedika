@@ -5782,5 +5782,121 @@
   "tile|M|btnPenilaianAwalMedisRalanRehabMedik": {
     "status": "sebagian",
     "bukti": "FormPenilaianAwalMedis menyediakan tambah, ubah, hapus dan PDF generik pada penilaian awal per nomor rawat, dengan hak dokter pemilik."
+  },
+  "aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnSimpanJawaban": {
+    "status": "sebagian",
+    "bukti": "KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik."
+  },
+  "aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik."
+  },
+  "aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik."
+  },
+  "aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik."
+  },
+  "aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnJawabanDikonsuli": {
+    "status": "sebagian",
+    "bukti": "KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik."
+  },
+  "jendela|permintaan/DlgPermintaanKonsultasiMedik.java|DlgPermintaanKonsultasiMedik": {
+    "status": "sebagian",
+    "bukti": "KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik."
+  },
+  "aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnSimpanJawaban": {
+    "status": "sebagian",
+    "bukti": "KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik."
+  },
+  "aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik."
+  },
+  "aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik."
+  },
+  "aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik."
+  },
+  "aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnJawabanDikonsuli": {
+    "status": "sebagian",
+    "bukti": "KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik."
+  },
+  "jendela|permintaan/DlgPermintaanKonsultasiPerawat.java|DlgPermintaanKonsultasiPerawat": {
+    "status": "sebagian",
+    "bukti": "KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik."
+  },
+  "aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnSimpanJawaban": {
+    "status": "sebagian",
+    "bukti": "KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik."
+  },
+  "aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik."
+  },
+  "aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik."
+  },
+  "aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik."
+  },
+  "aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnJawabanApoteker": {
+    "status": "sebagian",
+    "bukti": "KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik."
+  },
+  "jendela|permintaan/DlgPermintaanPelayananInformasiObat.java|DlgPermintaanPelayananInformasiObat": {
+    "status": "sebagian",
+    "bukti": "KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik."
+  },
+  "aksi|rekammedis/RMReaksiTransfusi.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada."
+  },
+  "aksi|rekammedis/RMReaksiTransfusi.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada."
+  },
+  "aksi|rekammedis/RMReaksiTransfusi.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada."
+  },
+  "jendela|rekammedis/RMReaksiTransfusi.java|RMReaksiTransfusi": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada."
+  },
+  "aksi|rekammedis/RMRekonsiliasiObat.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada."
+  },
+  "aksi|rekammedis/RMRekonsiliasiObat.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada."
+  },
+  "jendela|rekammedis/RMRekonsiliasiObat.java|RMRekonsiliasiObat": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada."
+  },
+  "aksi|rekammedis/RMTransferPasienAntarRuang.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada."
+  },
+  "aksi|rekammedis/RMTransferPasienAntarRuang.java|BtnHapus": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada."
+  },
+  "aksi|rekammedis/RMTransferPasienAntarRuang.java|BtnEdit": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada."
+  },
+  "jendela|rekammedis/RMTransferPasienAntarRuang.java|RMTransferPasienAntarRuang": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada."
   }
 }

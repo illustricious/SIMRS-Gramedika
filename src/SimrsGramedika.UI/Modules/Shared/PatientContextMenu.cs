@@ -56,9 +56,9 @@ public static class PatientContextMenu
             bool Can(string permission) => user?.HasPermission(permission) == true;
             var hasVisit = !string.IsNullOrWhiteSpace(patient.NoRawat);
             var registrasiRalan = kind == PatientMenuKind.Registration && hasVisit && !patient.IsInpatient;
-            MenuItem ActionItem(string text, PatientMenuAction action, bool allowed) =>
+            MenuItem ActionItem(string text, PatientMenuAction action, bool allowed, string? key = null) =>
                 Entry(text, allowed ? () => Run(() => execute(
-                    new(patient.NoRawat, patient.NoRekamMedis, patient.NamaPasien, action, Ranap: patient.IsInpatient))) : null);
+                    new(patient.NoRawat, patient.NoRekamMedis, patient.NamaPasien, action, key, Ranap: patient.IsInpatient))) : null);
 
             // Order dibuka dari daftar registrasi untuk rawat jalan, dan dari daftar mana pun untuk pasien rawat inap.
             var bisaOrder = hasVisit && (patient.IsInpatient || kind == PatientMenuKind.Registration);
@@ -215,13 +215,19 @@ public static class PatientContextMenu
                                 ? new[] { OperasiMenu(), CatatanMonitoringMenu() }
                                 : Array.Empty<MenuItem>()), identity,
                         kind == PatientMenuKind.Registration ? PatientReport("Resume Pasien", "btnResumePasien") : Entry("Resume Pasien"), history, FormulirMenu()]),
-                    Group("Permintaan", kind == PatientMenuKind.Registration
+                    Group("Permintaan", [kind == PatientMenuKind.Registration
                             ? ActionItem("Jadwal Operasi", PatientMenuAction.JadwalOperasi, registrasiRalan && Can("booking_operasi")) : Entry("Jadwal Operasi"),
                         ActionItem("Permintaan Lab", PatientMenuAction.PermintaanLab, bisaOrder && Can("permintaan_lab")),
                         ActionItem("Permintaan Radiologi", PatientMenuAction.PermintaanRadiologi,
                             bisaOrder && Can("permintaan_radiologi")),
                         kind == PatientMenuKind.Registration
-                            ? ActionItem("Permintaan Rawat Inap", PatientMenuAction.PermintaanRanap, registrasiRalan && Can("permintaan_ranap")) : Entry("Permintaan Rawat Inap")),
+                            ? ActionItem("Permintaan Rawat Inap", PatientMenuAction.PermintaanRanap, registrasiRalan && Can("permintaan_ranap")) : Entry("Permintaan Rawat Inap"),
+                        .. new[] { SimrsGramedika.Data.KomunikasiKatalog.Medik, SimrsGramedika.Data.KomunikasiKatalog.Perawat,
+                                SimrsGramedika.Data.KomunikasiKatalog.InformasiObat }
+                            .Select(k => ActionItem(k.Judul, PatientMenuAction.Report,
+                                hasVisit && (Can(k.Izin) || Can(k.IzinJawab)), k.Tile)),
+                        ActionItem("Rekonsiliasi Obat", PatientMenuAction.Report,
+                            hasVisit && (Can(RekonsiliasiObatService.Izin) || Can(RekonsiliasiObatService.IzinKonfirmasi)), "btnRekonsiliasiObat")]),
                     ActionItem("Kamar Inap", PatientMenuAction.KamarInap, hasVisit && !patient.IsInpatient && Can("kamar_inap")),
                     Group("Tindakan & Pemeriksaan", [
                         ActionItem(kind == PatientMenuKind.Registration ? "Tindakan Rawat Jalan" : "Pemeriksaan Rawat Jalan",

@@ -854,7 +854,7 @@ M	btnCatatanKeperawatanRalan	Catatan Keperawatan Ralan	RMDataCatatanKeperawatanR
 M	btnCatatanKeperawatanRanap	Catatan Keperawatan Ranap	RMDataCatatanKeperawatanRanap	ya	formulir	tulis ada
 M	btnCatatanPersalinan	Catatan Persalinan	RMCatatanPersalinan	ya	formulir	tulis ada
 M	btnMonitoringReaksiTranfusi	Monitoring Reaksi Tranfusi	RMDataMonitoringReaksiTranfusi	ya	formulir	tulis ada
-M	btnLaporanReaksiTranfusi	Laporan Reaksi Tranfusi	RMReaksiTransfusi	ya	baca saja	hanya baca
+M	btnLaporanReaksiTranfusi	Laporan Reaksi Tranfusi	RMReaksiTransfusi	ya	formulir	tulis ada
 M	btnPenilaianGRACEScore	Penilaian GRACE Score	RMPenilaianGRACE	ya	formulir	tulis ada
 M	btnPenilaianBISHOPScore	Penilaian BISHOP Score	RMPenilaianBishop	ya	formulir	tulis ada
 M	btnPemantauanPEWSAnak	Pemantauan PEWS Pasien Anak	RMPemantauanPEWS	ya	formulir	tulis ada
@@ -910,13 +910,13 @@ M	btnDokumentasiTindakanESWL	Dokumentasi Tindakan ESWL	RMHasilTindakanESWL	ya	fo
 M	btnMasterKesimpulanAnjuranMCU	Master Kesimpulan & Anjuran MCU	RMMasterKesimpulanAnjuranMCU	ya	master	tulis sebagian
 M	btnPenilaianMCU	Pengkajian MCU	RMMCU	ya	baca saja	hanya baca
 M	btnKonselingFarmasi	Konseling Farmasi	RMKonselingFarmasi	ya	formulir	tulis ada
-M	btnPelayananInformasiObat	Pelayanan Informasi Obat	DlgPermintaanPelayananInformasiObat	ya	baca saja	hanya baca
-M	btnKonsultasiMedik	Konsultasi Medik	DlgPermintaanKonsultasiMedik	ya	baca saja	hanya baca
-M	btnKonsultasiPerawat	Konsultasi Perawat	DlgPermintaanKonsultasiPerawat	ya	baca saja	hanya baca
-M	btnTransferPasienAntarRuang	Transfer Pasien Antar Ruang	RMTransferPasienAntarRuang	ya	baca saja	hanya baca
+M	btnPelayananInformasiObat	Pelayanan Informasi Obat	DlgPermintaanPelayananInformasiObat	ya	khusus	tulis ada
+M	btnKonsultasiMedik	Konsultasi Medik	DlgPermintaanKonsultasiMedik	ya	khusus	tulis ada
+M	btnKonsultasiPerawat	Konsultasi Perawat	DlgPermintaanKonsultasiPerawat	ya	khusus	tulis ada
+M	btnTransferPasienAntarRuang	Transfer Pasien Antar Ruang	RMTransferPasienAntarRuang	ya	formulir	tulis sebagian
 M	btnPengkajianRestrain	Pengkajian Restrain	RMPengkajianRestrain	ya	baca saja	hanya baca
 M	btnCatatanCekGDS	Catatan Cek GDS	RMDataCatatanCekGDS	ya	formulir	tulis ada
-M	btnRekonsiliasiObat	Rekonsiliasi Obat	RMCariRekonsiliasiObat	ya	baca saja	hanya baca
+M	btnRekonsiliasiObat	Rekonsiliasi Obat	RMCariRekonsiliasiObat	ya	khusus	tulis ada
 M	btnChecklistPemberianFibrinolitik	Check List Pemberian Fibrinolitik	RMChecklistPemberianFibrinolitik	ya	formulir	tulis ada
 M	btnSkriningManagerPelayananPasien	Skrining Manajer Pelayanan Pasien	RMSkriningMPP	ya	formulir	tulis ada
 M	btnSkriningMPPFormA	Evaluasi Awal Manajer Pelayanan Pasien	RMSkriningMPPFormA	ya	formulir	tulis ada

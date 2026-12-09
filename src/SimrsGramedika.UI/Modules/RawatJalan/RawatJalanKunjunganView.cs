@@ -224,7 +224,9 @@ public sealed class RawatJalanKunjunganView : UserControl
         {
             var spec = CariLaporan(item);
             var input = item.Id is "BtnResepObat" or "BtnPermintaanLab" or "BtnPermintaanRad" or "BtnResume";
-            var available = input || spec is not null
+            var komunikasi = KomunikasiKatalog.Cari(item.ReportKey);
+            var rekonsiliasi = item.Id == "BtnRekonsiliasiObat";
+            var available = input || komunikasi is not null || rekonsiliasi || spec is not null
                 || FormKlinisKatalog.Cari(item.ReportKey) is { } isian && _user.HasPermission(isian.Izin);
             var label = new TextBlock
             {
@@ -234,6 +236,8 @@ public sealed class RawatJalanKunjunganView : UserControl
             var button = Ui.Btn("", async (_, _) =>
             {
                 if (input && _ready && _user.HasPermission(item.Permission)) BukaAlurKunjungan(item.Id, item.Label);
+                else if (komunikasi is not null && _ready) await BukaKomunikasiAsync(komunikasi);
+                else if (rekonsiliasi && _ready) await BukaRekonsiliasiAsync();
                 else if (FormKlinisKatalog.Cari(item.ReportKey) is { } form && _ready && _user.HasPermission(form.Izin))
                     await BukaFormulirAsync(form);
                 else if (spec is not null) await BukaLaporanAsync(item.Label, spec);
@@ -260,6 +264,31 @@ public sealed class RawatJalanKunjunganView : UserControl
             _alurKunjungan[id] = view;
         }
         TampilkanMenu(judul, view);
+    }
+
+    private async Task BukaRekonsiliasiAsync()
+    {
+        const string kunci = "BtnRekonsiliasiObat";
+        if (_alurKunjungan.TryGetValue(kunci, out var ada)) { TampilkanMenu("Rekonsiliasi Obat", ada); return; }
+        var layar = new Modules.RekamMedis.RekonsiliasiObatView(_user, _patient.NoRawat);
+        layar.BackRequested += (_, _) => TampilkanTab();
+        _alurKunjungan[kunci] = layar;
+        TampilkanMenu("Rekonsiliasi Obat", layar);
+        await layar.ReloadAsync();
+    }
+
+    private async Task BukaKomunikasiAsync(Komunikasi jenis)
+    {
+        if (!_alurKunjungan.TryGetValue(jenis.Tile, out var view))
+        {
+            var layar = new Modules.RekamMedis.KomunikasiView(jenis, _user, _patient.NoRawat);
+            layar.BackRequested += (_, _) => TampilkanTab();
+            _alurKunjungan[jenis.Tile] = view = layar;
+            TampilkanMenu(jenis.Judul, view);
+            await layar.ReloadAsync();
+            return;
+        }
+        TampilkanMenu(jenis.Judul, view);
     }
 
     private async Task CariFormulirAsync()

@@ -6889,12 +6889,12 @@ aksi|permintaan/DlgPasienBaruMCUPerusahaan.java|BtnKeluar	aksi	Keluar	permintaan
 jendela|permintaan/DlgPasienBaruMCUPerusahaan.java|DlgPasienBaruMCUPerusahaan	jendela	DlgPasienBaruMCUPerusahaan	permintaan/DlgPasienBaruMCUPerusahaan.java:1	belum diaudit	
 popup|permintaan/DlgPermintaanKonsultasiMedik.java|jPopupMenu1|MnGenerateSBAR	popup	jPopupMenu1 > Gunakan Format SBAR	permintaan/DlgPermintaanKonsultasiMedik.java:405	belum diaudit	
 aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnCloseIn	aksi	Tutup	permintaan/DlgPermintaanKonsultasiMedik.java:267	belum diaudit	
-aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnSimpanJawaban	aksi	Simpan	permintaan/DlgPermintaanKonsultasiMedik.java:290	belum diaudit	
+aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnSimpanJawaban	aksi	Simpan	permintaan/DlgPermintaanKonsultasiMedik.java:290	sebagian	KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik.
 aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnBatalJawaban	aksi	Batal	permintaan/DlgPermintaanKonsultasiMedik.java:308	belum diaudit	
-aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnSimpan	aksi	Simpan	permintaan/DlgPermintaanKonsultasiMedik.java:455	belum diaudit	
+aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnSimpan	aksi	Simpan	permintaan/DlgPermintaanKonsultasiMedik.java:455	sebagian	KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik.
 aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnBatal	aksi	Baru	permintaan/DlgPermintaanKonsultasiMedik.java:473	belum diaudit	
-aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnHapus	aksi	Hapus	permintaan/DlgPermintaanKonsultasiMedik.java:491	belum diaudit	
-aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnEdit	aksi	Ganti	permintaan/DlgPermintaanKonsultasiMedik.java:509	belum diaudit	
+aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnHapus	aksi	Hapus	permintaan/DlgPermintaanKonsultasiMedik.java:491	sebagian	KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik.
+aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnEdit	aksi	Ganti	permintaan/DlgPermintaanKonsultasiMedik.java:509	sebagian	KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik.
 aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnPrint	aksi	Cetak	permintaan/DlgPermintaanKonsultasiMedik.java:527	belum diaudit	
 aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnKeluar	aksi	Keluar	permintaan/DlgPermintaanKonsultasiMedik.java:545	belum diaudit	
 aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnCari	aksi	BtnCari	permintaan/DlgPermintaanKonsultasiMedik.java:581	belum diaudit	
@@ -6904,16 +6904,16 @@ aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnDokter	aksi	BtnDokter	permi
 aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnDokterDIkonsuli	aksi	BtnDokterDIkonsuli	permintaan/DlgPermintaanKonsultasiMedik.java:881	belum diaudit	
 aksi|permintaan/DlgPermintaanKonsultasiMedik.java|ChkAccor	aksi	ChkAccor	permintaan/DlgPermintaanKonsultasiMedik.java:966	belum diaudit	
 aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnRiwayatPasien	aksi	Riwayat Perawatan	permintaan/DlgPermintaanKonsultasiMedik.java:993	belum diaudit	
-aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnJawabanDikonsuli	aksi	Jawaban Konsul	permintaan/DlgPermintaanKonsultasiMedik.java:1010	belum diaudit	
+aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnJawabanDikonsuli	aksi	Jawaban Konsul	permintaan/DlgPermintaanKonsultasiMedik.java:1010	sebagian	KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik.
 aksi|permintaan/DlgPermintaanKonsultasiMedik.java|BtnDokumentasiKonsul	aksi	Dokumentasi Konsul	permintaan/DlgPermintaanKonsultasiMedik.java:1027	belum diaudit	
-jendela|permintaan/DlgPermintaanKonsultasiMedik.java|DlgPermintaanKonsultasiMedik	jendela	DlgPermintaanKonsultasiMedik	permintaan/DlgPermintaanKonsultasiMedik.java:1	belum diaudit	
+jendela|permintaan/DlgPermintaanKonsultasiMedik.java|DlgPermintaanKonsultasiMedik	jendela	DlgPermintaanKonsultasiMedik	permintaan/DlgPermintaanKonsultasiMedik.java:1	sebagian	KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik.
 aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnCloseIn	aksi	Tutup	permintaan/DlgPermintaanKonsultasiPerawat.java:280	belum diaudit	
-aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnSimpanJawaban	aksi	Simpan	permintaan/DlgPermintaanKonsultasiPerawat.java:303	belum diaudit	
+aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnSimpanJawaban	aksi	Simpan	permintaan/DlgPermintaanKonsultasiPerawat.java:303	sebagian	KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik.
 aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnBatalJawaban	aksi	Batal	permintaan/DlgPermintaanKonsultasiPerawat.java:321	belum diaudit	
-aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnSimpan	aksi	Simpan	permintaan/DlgPermintaanKonsultasiPerawat.java:475	belum diaudit	
+aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnSimpan	aksi	Simpan	permintaan/DlgPermintaanKonsultasiPerawat.java:475	sebagian	KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik.
 aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnBatal	aksi	Baru	permintaan/DlgPermintaanKonsultasiPerawat.java:493	belum diaudit	
-aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnHapus	aksi	Hapus	permintaan/DlgPermintaanKonsultasiPerawat.java:511	belum diaudit	
-aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnEdit	aksi	Ganti	permintaan/DlgPermintaanKonsultasiPerawat.java:529	belum diaudit	
+aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnHapus	aksi	Hapus	permintaan/DlgPermintaanKonsultasiPerawat.java:511	sebagian	KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik.
+aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnEdit	aksi	Ganti	permintaan/DlgPermintaanKonsultasiPerawat.java:529	sebagian	KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik.
 aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnPrint	aksi	Cetak	permintaan/DlgPermintaanKonsultasiPerawat.java:547	belum diaudit	
 aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnKeluar	aksi	Keluar	permintaan/DlgPermintaanKonsultasiPerawat.java:565	belum diaudit	
 aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnCari	aksi	BtnCari	permintaan/DlgPermintaanKonsultasiPerawat.java:601	belum diaudit	
@@ -6923,9 +6923,9 @@ aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnPerawat	aksi	BtnPerawat	p
 aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnDokterDIkonsuli	aksi	BtnDokterDIkonsuli	permintaan/DlgPermintaanKonsultasiPerawat.java:854	belum diaudit	
 aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|ChkAccor	aksi	ChkAccor	permintaan/DlgPermintaanKonsultasiPerawat.java:1007	belum diaudit	
 aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnRiwayatPasien	aksi	Riwayat Perawatan	permintaan/DlgPermintaanKonsultasiPerawat.java:1034	belum diaudit	
-aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnJawabanDikonsuli	aksi	Jawaban Konsul	permintaan/DlgPermintaanKonsultasiPerawat.java:1051	belum diaudit	
+aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnJawabanDikonsuli	aksi	Jawaban Konsul	permintaan/DlgPermintaanKonsultasiPerawat.java:1051	sebagian	KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik.
 aksi|permintaan/DlgPermintaanKonsultasiPerawat.java|BtnDokumentasiKonsul	aksi	Dokumentasi Konsul	permintaan/DlgPermintaanKonsultasiPerawat.java:1068	belum diaudit	
-jendela|permintaan/DlgPermintaanKonsultasiPerawat.java|DlgPermintaanKonsultasiPerawat	jendela	DlgPermintaanKonsultasiPerawat	permintaan/DlgPermintaanKonsultasiPerawat.java:1	belum diaudit	
+jendela|permintaan/DlgPermintaanKonsultasiPerawat.java|DlgPermintaanKonsultasiPerawat	jendela	DlgPermintaanKonsultasiPerawat	permintaan/DlgPermintaanKonsultasiPerawat.java:1	sebagian	KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik.
 popup|permintaan/DlgPermintaanLaboratorium.java|Popup|ppBersihkan	popup	Popup > Bersihkan Pilihan	permintaan/DlgPermintaanLaboratorium.java:430	belum diaudit	
 popup|permintaan/DlgPermintaanLaboratorium.java|Popup|ppSemua	popup	Popup > Pilih Semua	permintaan/DlgPermintaanLaboratorium.java:446	belum diaudit	
 popup|permintaan/DlgPermintaanLaboratorium.java|PopupMB|ppBersihkan1	popup	PopupMB > Bersihkan Pilihan	permintaan/DlgPermintaanLaboratorium.java:476	belum diaudit	
@@ -6945,13 +6945,13 @@ aksi|permintaan/DlgPermintaanLaboratorium.java|BtnCari	aksi	Cari	permintaan/DlgP
 aksi|permintaan/DlgPermintaanLaboratorium.java|BtnKeluar	aksi	Keluar	permintaan/DlgPermintaanLaboratorium.java:1229	belum diaudit	
 jendela|permintaan/DlgPermintaanLaboratorium.java|DlgPermintaanLaboratorium	jendela	DlgPermintaanLaboratorium	permintaan/DlgPermintaanLaboratorium.java:1	belum diaudit	
 aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnCloseIn	aksi	Tutup	permintaan/DlgPermintaanPelayananInformasiObat.java:294	belum diaudit	
-aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnSimpanJawaban	aksi	Simpan	permintaan/DlgPermintaanPelayananInformasiObat.java:317	belum diaudit	
+aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnSimpanJawaban	aksi	Simpan	permintaan/DlgPermintaanPelayananInformasiObat.java:317	sebagian	KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik.
 aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnBatalJawaban	aksi	Batal	permintaan/DlgPermintaanPelayananInformasiObat.java:335	belum diaudit	
 aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|btnPetugas	aksi	btnPetugas	permintaan/DlgPermintaanPelayananInformasiObat.java:383	belum diaudit	
-aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnSimpan	aksi	Simpan	permintaan/DlgPermintaanPelayananInformasiObat.java:539	belum diaudit	
+aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnSimpan	aksi	Simpan	permintaan/DlgPermintaanPelayananInformasiObat.java:539	sebagian	KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik.
 aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnBatal	aksi	Baru	permintaan/DlgPermintaanPelayananInformasiObat.java:557	belum diaudit	
-aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnHapus	aksi	Hapus	permintaan/DlgPermintaanPelayananInformasiObat.java:575	belum diaudit	
-aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnEdit	aksi	Ganti	permintaan/DlgPermintaanPelayananInformasiObat.java:593	belum diaudit	
+aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnHapus	aksi	Hapus	permintaan/DlgPermintaanPelayananInformasiObat.java:575	sebagian	KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik.
+aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnEdit	aksi	Ganti	permintaan/DlgPermintaanPelayananInformasiObat.java:593	sebagian	KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik.
 aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnPrint	aksi	Cetak	permintaan/DlgPermintaanPelayananInformasiObat.java:611	belum diaudit	
 aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnKeluar	aksi	Keluar	permintaan/DlgPermintaanPelayananInformasiObat.java:629	belum diaudit	
 aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnCari	aksi	BtnCari	permintaan/DlgPermintaanPelayananInformasiObat.java:665	belum diaudit	
@@ -6959,9 +6959,9 @@ aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnAll	aksi	BtnAll	perm
 aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|ChkInput	aksi	.: Input Data	permintaan/DlgPermintaanPelayananInformasiObat.java:784	belum diaudit	
 aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|ChkAccor	aksi	ChkAccor	permintaan/DlgPermintaanPelayananInformasiObat.java:1012	belum diaudit	
 aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnRiwayatPasien	aksi	Riwayat Perawatan	permintaan/DlgPermintaanPelayananInformasiObat.java:1039	belum diaudit	
-aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnJawabanApoteker	aksi	Jawaban Apoteker	permintaan/DlgPermintaanPelayananInformasiObat.java:1056	belum diaudit	
+aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnJawabanApoteker	aksi	Jawaban Apoteker	permintaan/DlgPermintaanPelayananInformasiObat.java:1056	sebagian	KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik.
 aksi|permintaan/DlgPermintaanPelayananInformasiObat.java|BtnDokumentasiPIO	aksi	Dokumentasi PIO	permintaan/DlgPermintaanPelayananInformasiObat.java:1073	belum diaudit	
-jendela|permintaan/DlgPermintaanPelayananInformasiObat.java|DlgPermintaanPelayananInformasiObat	jendela	DlgPermintaanPelayananInformasiObat	permintaan/DlgPermintaanPelayananInformasiObat.java:1	belum diaudit	
+jendela|permintaan/DlgPermintaanPelayananInformasiObat.java|DlgPermintaanPelayananInformasiObat	jendela	DlgPermintaanPelayananInformasiObat	permintaan/DlgPermintaanPelayananInformasiObat.java:1	sebagian	KomunikasiUnit.cs, KomunikasiView.cs, KomunikasiTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik.
 aksi|permintaan/DlgPermintaanRadiologi.java|BtnSimpan	aksi	Simpan	permintaan/DlgPermintaanRadiologi.java:234	sebagian	Kirim dan ubah permintaan radiologi rawat jalan dan rawat inap selama belum diproses atau dibayar. Cetak belum. Diuji pada MariaDB sintetis; database RS belum diuji. Lihat AUDIT_RAWAT_INAP.md.
 aksi|permintaan/DlgPermintaanRadiologi.java|BtnBatal	aksi	Baru	permintaan/DlgPermintaanRadiologi.java:252	belum diaudit	
 aksi|permintaan/DlgPermintaanRadiologi.java|BtnPrint	aksi	Cetak	permintaan/DlgPermintaanRadiologi.java:270	belum diaudit	
@@ -9588,10 +9588,10 @@ aksi|rekammedis/RMPerencanaanPemulangan.java|BtnRefreshPhoto1	aksi	Refresh	rekam
 aksi|rekammedis/RMPerencanaanPemulangan.java|BtnPrint1	aksi	Surat	rekammedis/RMPerencanaanPemulangan.java:1225	belum diaudit	
 jendela|rekammedis/RMPerencanaanPemulangan.java|RMPerencanaanPemulangan	jendela	RMPerencanaanPemulangan	rekammedis/RMPerencanaanPemulangan.java:1	belum diaudit	
 popup|rekammedis/RMReaksiTransfusi.java|jPopupMenu1|MnFormulir	popup	jPopupMenu1 > Formulir Reaksi Transfusi Darah	rekammedis/RMReaksiTransfusi.java:274	belum diaudit	
-aksi|rekammedis/RMReaksiTransfusi.java|BtnSimpan	aksi	Simpan	rekammedis/RMReaksiTransfusi.java:334	belum diaudit	
+aksi|rekammedis/RMReaksiTransfusi.java|BtnSimpan	aksi	Simpan	rekammedis/RMReaksiTransfusi.java:334	sebagian	FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada.
 aksi|rekammedis/RMReaksiTransfusi.java|BtnBatal	aksi	Baru	rekammedis/RMReaksiTransfusi.java:352	belum diaudit	
-aksi|rekammedis/RMReaksiTransfusi.java|BtnHapus	aksi	Hapus	rekammedis/RMReaksiTransfusi.java:370	belum diaudit	
-aksi|rekammedis/RMReaksiTransfusi.java|BtnEdit	aksi	Ganti	rekammedis/RMReaksiTransfusi.java:388	belum diaudit	
+aksi|rekammedis/RMReaksiTransfusi.java|BtnHapus	aksi	Hapus	rekammedis/RMReaksiTransfusi.java:370	sebagian	FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada.
+aksi|rekammedis/RMReaksiTransfusi.java|BtnEdit	aksi	Ganti	rekammedis/RMReaksiTransfusi.java:388	sebagian	FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada.
 aksi|rekammedis/RMReaksiTransfusi.java|BtnPrint	aksi	Cetak	rekammedis/RMReaksiTransfusi.java:406	belum diaudit	
 aksi|rekammedis/RMReaksiTransfusi.java|BtnKeluar	aksi	Keluar	rekammedis/RMReaksiTransfusi.java:435	belum diaudit	
 aksi|rekammedis/RMReaksiTransfusi.java|BtnCari	aksi	BtnCari	rekammedis/RMReaksiTransfusi.java:497	belum diaudit	
@@ -9600,17 +9600,17 @@ aksi|rekammedis/RMReaksiTransfusi.java|ChkInput	aksi	.: Input Data	rekammedis/RM
 aksi|rekammedis/RMReaksiTransfusi.java|BtnDokter	aksi	BtnDokter	rekammedis/RMReaksiTransfusi.java:696	belum diaudit	
 aksi|rekammedis/RMReaksiTransfusi.java|btnPetugas	aksi	btnPetugas	rekammedis/RMReaksiTransfusi.java:730	belum diaudit	
 aksi|rekammedis/RMReaksiTransfusi.java|KomponenDarah	aksi	KomponenDarah	rekammedis/RMReaksiTransfusi.java:800	belum diaudit	
-jendela|rekammedis/RMReaksiTransfusi.java|RMReaksiTransfusi	jendela	RMReaksiTransfusi	rekammedis/RMReaksiTransfusi.java:1	belum diaudit	
+jendela|rekammedis/RMReaksiTransfusi.java|RMReaksiTransfusi	jendela	RMReaksiTransfusi	rekammedis/RMReaksiTransfusi.java:1	sebagian	FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada.
 aksi|rekammedis/RMRekonsiliasiObat.java|BtnKeluarRekon	aksi	Tutup	rekammedis/RMRekonsiliasiObat.java:206	belum diaudit	
 aksi|rekammedis/RMRekonsiliasiObat.java|BtnSimpanRekon	aksi	Simpan	rekammedis/RMRekonsiliasiObat.java:219	belum diaudit	
 aksi|rekammedis/RMRekonsiliasiObat.java|BtnTambah	aksi	Tambah	rekammedis/RMRekonsiliasiObat.java:376	belum diaudit	
-aksi|rekammedis/RMRekonsiliasiObat.java|BtnHapus	aksi	Hapus	rekammedis/RMRekonsiliasiObat.java:394	belum diaudit	
-aksi|rekammedis/RMRekonsiliasiObat.java|BtnSimpan	aksi	Simpan	rekammedis/RMRekonsiliasiObat.java:417	belum diaudit	
+aksi|rekammedis/RMRekonsiliasiObat.java|BtnHapus	aksi	Hapus	rekammedis/RMRekonsiliasiObat.java:394	sebagian	FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada.
+aksi|rekammedis/RMRekonsiliasiObat.java|BtnSimpan	aksi	Simpan	rekammedis/RMRekonsiliasiObat.java:417	sebagian	FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada.
 aksi|rekammedis/RMRekonsiliasiObat.java|BtnBatal	aksi	Clear	rekammedis/RMRekonsiliasiObat.java:435	belum diaudit	
 aksi|rekammedis/RMRekonsiliasiObat.java|BtnCari	aksi	Cari	rekammedis/RMRekonsiliasiObat.java:453	belum diaudit	
 aksi|rekammedis/RMRekonsiliasiObat.java|BtnKeluar	aksi	Keluar	rekammedis/RMRekonsiliasiObat.java:471	belum diaudit	
 aksi|rekammedis/RMRekonsiliasiObat.java|BtnPetugas	aksi	BtnPetugas	rekammedis/RMRekonsiliasiObat.java:573	belum diaudit	
-jendela|rekammedis/RMRekonsiliasiObat.java|RMRekonsiliasiObat	jendela	RMRekonsiliasiObat	rekammedis/RMRekonsiliasiObat.java:1	belum diaudit	
+jendela|rekammedis/RMRekonsiliasiObat.java|RMRekonsiliasiObat	jendela	RMRekonsiliasiObat	rekammedis/RMRekonsiliasiObat.java:1	sebagian	FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada.
 aksi|rekammedis/RMRiwayatKamarPasien.java|btnCari	aksi	btnCari	rekammedis/RMRiwayatKamarPasien.java:147	belum diaudit	
 aksi|rekammedis/RMRiwayatKamarPasien.java|BtnAll	aksi	BtnAll	rekammedis/RMRiwayatKamarPasien.java:164	belum diaudit	
 aksi|rekammedis/RMRiwayatKamarPasien.java|BtnPrint	aksi	Cetak	rekammedis/RMRiwayatKamarPasien.java:187	belum diaudit	
@@ -10147,10 +10147,10 @@ aksi|rekammedis/RMTimeOutSebelumInsisi.java|BtnDokter	aksi	BtnDokter	rekammedis/
 aksi|rekammedis/RMTimeOutSebelumInsisi.java|BtnDokter2	aksi	BtnDokter2	rekammedis/RMTimeOutSebelumInsisi.java:733	belum diaudit	
 aksi|rekammedis/RMTimeOutSebelumInsisi.java|BtnPetugas	aksi	BtnPetugas	rekammedis/RMTimeOutSebelumInsisi.java:823	belum diaudit	
 jendela|rekammedis/RMTimeOutSebelumInsisi.java|RMTimeOutSebelumInsisi	jendela	RMTimeOutSebelumInsisi	rekammedis/RMTimeOutSebelumInsisi.java:1	belum diaudit	
-aksi|rekammedis/RMTransferPasienAntarRuang.java|BtnSimpan	aksi	Simpan	rekammedis/RMTransferPasienAntarRuang.java:386	belum diaudit	
+aksi|rekammedis/RMTransferPasienAntarRuang.java|BtnSimpan	aksi	Simpan	rekammedis/RMTransferPasienAntarRuang.java:386	sebagian	FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada.
 aksi|rekammedis/RMTransferPasienAntarRuang.java|BtnBatal	aksi	Baru	rekammedis/RMTransferPasienAntarRuang.java:404	belum diaudit	
-aksi|rekammedis/RMTransferPasienAntarRuang.java|BtnHapus	aksi	Hapus	rekammedis/RMTransferPasienAntarRuang.java:422	belum diaudit	
-aksi|rekammedis/RMTransferPasienAntarRuang.java|BtnEdit	aksi	Ganti	rekammedis/RMTransferPasienAntarRuang.java:440	belum diaudit	
+aksi|rekammedis/RMTransferPasienAntarRuang.java|BtnHapus	aksi	Hapus	rekammedis/RMTransferPasienAntarRuang.java:422	sebagian	FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada.
+aksi|rekammedis/RMTransferPasienAntarRuang.java|BtnEdit	aksi	Ganti	rekammedis/RMTransferPasienAntarRuang.java:440	sebagian	FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada.
 aksi|rekammedis/RMTransferPasienAntarRuang.java|BtnPrint	aksi	Cetak	rekammedis/RMTransferPasienAntarRuang.java:458	belum diaudit	
 aksi|rekammedis/RMTransferPasienAntarRuang.java|BtnAll	aksi	Semua	rekammedis/RMTransferPasienAntarRuang.java:476	belum diaudit	
 aksi|rekammedis/RMTransferPasienAntarRuang.java|BtnKeluar	aksi	Keluar	rekammedis/RMTransferPasienAntarRuang.java:494	belum diaudit	
@@ -10160,7 +10160,7 @@ aksi|rekammedis/RMTransferPasienAntarRuang.java|BtnCari	aksi	BtnCari	rekammedis/
 aksi|rekammedis/RMTransferPasienAntarRuang.java|ChkAccor	aksi	ChkAccor	rekammedis/RMTransferPasienAntarRuang.java:1401	belum diaudit	
 aksi|rekammedis/RMTransferPasienAntarRuang.java|btnAmbil	aksi	Ambil	rekammedis/RMTransferPasienAntarRuang.java:1425	belum diaudit	
 aksi|rekammedis/RMTransferPasienAntarRuang.java|BtnRefreshPhoto1	aksi	Refresh	rekammedis/RMTransferPasienAntarRuang.java:1438	belum diaudit	
-jendela|rekammedis/RMTransferPasienAntarRuang.java|RMTransferPasienAntarRuang	jendela	RMTransferPasienAntarRuang	rekammedis/RMTransferPasienAntarRuang.java:1	belum diaudit	
+jendela|rekammedis/RMTransferPasienAntarRuang.java|RMTransferPasienAntarRuang	jendela	RMTransferPasienAntarRuang	rekammedis/RMTransferPasienAntarRuang.java:1	sebagian	FormLainLain.cs / RekonsiliasiObat.cs, KomunikasiTests dan FormKlinisTests; AUDIT_REKAM_MEDIS.md. Layar belum diklik; cetak belum ada.
 aksi|rekammedis/RMTriaseIGD.java|PrimerNadi	aksi	PrimerNadi	rekammedis/RMTriaseIGD.java:713	belum diaudit	
 aksi|rekammedis/RMTriaseIGD.java|btnPrimerPetugas	aksi	btnPrimerPetugas	rekammedis/RMTriaseIGD.java:798	belum diaudit	
 aksi|rekammedis/RMTriaseIGD.java|BtnCariPemeriksaan	aksi	BtnCariPemeriksaan	rekammedis/RMTriaseIGD.java:911	belum diaudit	
@@ -15529,13 +15529,13 @@ tile|M|btnDokumentasiTindakanESWL	tile	M > Dokumentasi Tindakan ESWL	LegacyMenuC
 tile|M|btnMasterKesimpulanAnjuranMCU	tile	M > Master Kesimpulan & Anjuran MCU	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnPenilaianMCU	tile	M > Pengkajian MCU	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnKonselingFarmasi	tile	M > Konseling Farmasi	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|M|btnPelayananInformasiObat	tile	M > Pelayanan Informasi Obat	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|M|btnKonsultasiMedik	tile	M > Konsultasi Medik	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|M|btnKonsultasiPerawat	tile	M > Konsultasi Perawat	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|M|btnPelayananInformasiObat	tile	M > Pelayanan Informasi Obat	LegacyMenuCatalog.cs	layar tersedia	Rute layar di KomunikasiUnit.cs. Kesetaraan fungsi belum diaudit.
+tile|M|btnKonsultasiMedik	tile	M > Konsultasi Medik	LegacyMenuCatalog.cs	layar tersedia	Rute layar di KomunikasiUnit.cs. Kesetaraan fungsi belum diaudit.
+tile|M|btnKonsultasiPerawat	tile	M > Konsultasi Perawat	LegacyMenuCatalog.cs	layar tersedia	Rute layar di KomunikasiUnit.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnTransferPasienAntarRuang	tile	M > Transfer Pasien Antar Ruang	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnPengkajianRestrain	tile	M > Pengkajian Restrain	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnCatatanCekGDS	tile	M > Catatan Cek GDS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|M|btnRekonsiliasiObat	tile	M > Rekonsiliasi Obat	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|M|btnRekonsiliasiObat	tile	M > Rekonsiliasi Obat	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnChecklistPemberianFibrinolitik	tile	M > Check List Pemberian Fibrinolitik	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnSkriningManagerPelayananPasien	tile	M > Skrining Manajer Pelayanan Pasien	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnSkriningMPPFormA	tile	M > Evaluasi Awal Manajer Pelayanan Pasien	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.

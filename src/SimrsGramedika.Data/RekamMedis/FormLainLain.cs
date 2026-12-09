@@ -1778,8 +1778,87 @@ internal static class FormLainLain
         },
     };
 
+    private const string DaftarPetugas = "SELECT nip AS kode,nama AS nama FROM petugas ORDER BY nama";
+
+    public static readonly FormKlinis LaporanReaksiTransfusi = new(
+        "btnLaporanReaksiTranfusi", "Laporan Reaksi Transfusi", "laporan_reaksi_transfusi",
+        "laporan_reaksi_transfusi", PemilikForm.Petugas,
+        [
+            new("diagnosis_klinis", "Diagnosis Klinis", 255),
+            new("indikasi_transfusi", "Indikasi Transfusi", 255),
+            new("komponen_darah", "Komponen Darah", Pilihan: ["WB", "PRC", "WRC", "TC", "WE", "Lainnya"]),
+            new("komponen_lainnya", "Komponen Darah Lainnya", 50),
+            new("volume_cc", "Volume (cc)", 4),
+            new("nokantong", "No. Kantong", 25),
+            new("jenis_reaksi", "Jenis Reaksi Transfusi", 500, Wajib: true),
+            new("penanganan", "Penanganan Setelah Reaksi", 500, Wajib: true),
+            new("kd_dokter", "Dokter Penanggung Jawab", 20, Wajib: true,
+                LookupSql: "SELECT kd_dokter AS kode,nm_dokter AS nama FROM dokter ORDER BY nm_dokter"),
+        ])
+    {
+        Periksa = isi => isi["komponen_darah"] == "Lainnya" && isi["komponen_lainnya"].Length == 0
+                ? "Komponen Darah Lainnya wajib diisi."
+                : isi["volume_cc"].Any(c => !char.IsAsciiDigit(c)) ? "Volume hanya boleh angka." : null,
+        Kelompok = FormKlinisKatalog.Pengkajian,
+    };
+
+    private static readonly string[] KeadaanUmum = ["Compos Mentis", "Gelisah", "Delirium", "Koma"];
+
+    public static readonly FormKlinis TransferPasienAntarRuang = new(
+        "btnTransferPasienAntarRuang", "Transfer Pasien Antar Ruang", "transfer_pasien_antar_ruang",
+        "transfer_pasien_antar_ruang", PemilikForm.Petugas,
+        [
+            new("nip_menerima", "Petugas Yang Menerima", 20, Wajib: true, Bagian: "Pemindahan", LookupSql: DaftarPetugas),
+            new("tanggal_pindah", "Tanggal Pindah", TanggalJam: true),
+            new("asal_ruang", "Asal Ruang", 30, Wajib: true),
+            new("ruang_selanjutnya", "Ruang Selanjutnya", 30, Wajib: true),
+            new("diagnosa_utama", "Diagnosa Utama", 50, Wajib: true),
+            new("diagnosa_sekunder", "Diagnosa Sekunder", 100),
+            new("indikasi_pindah_ruang", "Indikasi Pindah Ruang", Pilihan:
+            [
+                "Kondisi Pasien Stabil", "Kondisi Pasien Tidak Ada Perubahan", "Kondisi Pasien Memburuk", "Fasilitas Kurang Memadai",
+                "Fasilitas Butuh Lebih Baik", "Tenaga Membutuhkan Yang Lebih Ahli", "Tenaga Kurang", "Lain-lain",
+            ]),
+            new("keterangan_indikasi_pindah_ruang", "Keterangan Indikasi", 50),
+            new("prosedur_yang_sudah_dilakukan", "Prosedur Yang Sudah Dilakukan", 800, Wajib: true),
+            new("obat_yang_telah_diberikan", "Obat Yang Telah Diberikan", 800, Wajib: true),
+            new("pemeriksaan_penunjang_yang_dilakukan", "Pemeriksaan Penunjang", 500),
+            new("metode_pemindahan_pasien", "Metode Pemindahan", Pilihan: ["Kursi Roda", "Tempat Tidur", "Brankar", "Jalan Sendiri", "-"]),
+            new("peralatan_yang_menyertai", "Peralatan Yang Menyertai",
+                Pilihan: ["Oksigen Portable", "Infus", "NGT", "Syringe Pump", "Suction", "Kateter Urin", "Tidak Ada"]),
+            new("keterangan_peralatan_yang_menyertai", "Keterangan Peralatan", 50),
+            new("pasien_keluarga_menyetujui", "Pasien/Keluarga Menyetujui", Pilihan: ["Ya", "Tidak"], Bagian: "Persetujuan"),
+            new("nama_menyetujui", "Nama Yang Menyetujui", 50),
+            new("hubungan_menyetujui", "Hubungan", Pilihan:
+            [
+                "Kakak", "Adik", "Saudara", "Keluarga", "Kakek", "Nenek", "Orang Tua", "Suami", "Istri", "Penanggung Jawab",
+                "Menantu", "Ipar", "Mertua", "-",
+            ]),
+            new("keluhan_utama_sebelum_transfer", "Keluhan Utama", 200, Wajib: true, Bagian: "Sebelum Transfer"),
+            new("keadaan_umum_sebelum_transfer", "Keadaan Umum", Pilihan: KeadaanUmum),
+            new("td_sebelum_transfer", "TD (mmHg)", 7, Wajib: true),
+            new("nadi_sebelum_transfer", "Nadi (x/menit)", 5, Wajib: true),
+            new("rr_sebelum_transfer", "RR (x/menit)", 5, Wajib: true),
+            new("suhu_sebelum_transfer", "Suhu (C)", 5, Wajib: true),
+            new("keluhan_utama_sesudah_transfer", "Keluhan Utama", 200, Wajib: true, Bagian: "Sesudah Transfer"),
+            new("keadaan_umum_sesudah_transfer", "Keadaan Umum", Pilihan: KeadaanUmum),
+            new("td_sesudah_transfer", "TD (mmHg)", 7, Wajib: true),
+            new("nadi_sesudah_transfer", "Nadi (x/menit)", 5, Wajib: true),
+            new("rr_sesudah_transfer", "RR (x/menit)", 5, Wajib: true),
+            new("suhu_sesudah_transfer", "Suhu (C)", 5, Wajib: true),
+        ])
+    {
+        KolomTanggal = "tanggal_masuk",
+        KolomPemilikKhusus = "nip_menyerahkan",
+        KolomPemilikKedua = "nip_menerima",
+        HarusSalahSatuPemilik = true,
+        Batas48Jam = false,
+        CekWaktuRegistrasi = false,
+        IkutKunciTanggal = false,
+    };
+
     public static IReadOnlyList<FormKlinis> Semua =>
-        [PenilaianPasienTerminal, UjiFungsiKfr, PenatalaksanaanTerapiOkupasi, Hemodialisa, ChecklistKesiapanAnestesi, CatatanAnestesiSedasi,
+        [LaporanReaksiTransfusi, TransferPasienAntarRuang, PenilaianPasienTerminal, UjiFungsiKfr, PenatalaksanaanTerapiOkupasi, Hemodialisa, ChecklistKesiapanAnestesi, CatatanAnestesiSedasi,
         SignInSebelumAnestesi, TimeOutSebelumInsisi, SignOutSebelumMenutupLuka, SkorAldrettePascaAnestesi,
             SkorStewardPascaAnestesi, SkorBromagePascaAnestesi, PenilaianTerapiWicara,
             PenilaianPsikologi, PenilaianPsikologiKlinis, PenilaianPreInduksi, PenilaianPreAnestesi, PenilaianPreOperasi, ChecklistPreOperasi, ChecklistPostOperasi,
