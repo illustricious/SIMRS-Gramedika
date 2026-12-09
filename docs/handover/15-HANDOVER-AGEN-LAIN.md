@@ -1,8 +1,10 @@
 # Handover SIMRS Gramedika
 
-Status 8 Desember 2026. Repo `illustricious/SIMRS-Gramedika`, branch `master`. Aplikasi desktop C#, .NET 10, Avalonia, dengan skema MySQL/MariaDB SIMRS Khanza. Rujuk `AGENTS.md` untuk aturan pemilik dan larangan yang mengikat.
+Status 9 Desember 2026. Repo `illustricious/SIMRS-Gramedika`, branch `master`. Aplikasi desktop C#, .NET 10, Avalonia, dengan skema MySQL/MariaDB SIMRS Khanza. Rujuk `AGENTS.md` untuk aturan pemilik dan larangan yang mengikat.
 
 ## Posisi saat ini
+
+Dashboard baca-saja Perjalanan Pasien ditambahkan pada sesi 113: Rawat Jalan hari ini dan Rawat Inap dengan kamar aktif, berikut indikator catatan klinis, order lab/radiologi, resep, serta pembayaran. Build Debug lulus; fixture, klik UI dan verifikasi dengan database operasional belum dilakukan. Rincian batas indikator ada di [audit dashboard](../tracker/AUDIT_PERJALANAN_PASIEN.md) dan [sesi 113](113-SESSION-2026-12-09.md).
 
 Peta statis mencatat 1.206/2.202 pasangan tabel-aksi tulis (55%); semua aksi untuk 400/743 jendela Java dan sedikitnya sebagian untuk 535. Angka adalah batas atas, bukan bukti setara alur. Detail di [audit peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md).
 

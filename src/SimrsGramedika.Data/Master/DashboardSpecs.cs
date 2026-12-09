@@ -17,6 +17,56 @@ public static class DashboardSpecs
         FROM kamar WHERE statusdata='1' GROUP BY kelas ORDER BY kelas
         """, [("kelas", "Kelas"), ("total", "Total"), ("isi", "Terisi"), ("kosong", "Kosong")], ReportPeriod.None);
 
+    public static readonly ReportSpec PerjalananPasien = new("Perjalanan Pasien Hari Ini dan Rawat Inap Aktif", """
+        SELECT r.tgl_registrasi,r.jam_reg,r.no_rawat,r.no_rkm_medis,p.nm_pasien,
+            r.status_lanjut AS jenis_rawat,
+            CASE WHEN r.status_lanjut='Ralan' THEN COALESCE(pol.nm_poli,'-')
+                 ELSE COALESCE((SELECT CONCAT(ki.kd_kamar,' / ',b.nm_bangsal)
+                     FROM kamar_inap ki JOIN kamar k ON k.kd_kamar=ki.kd_kamar
+                     JOIN bangsal b ON b.kd_bangsal=k.kd_bangsal
+                     WHERE ki.no_rawat=r.no_rawat AND ki.stts_pulang='-'
+                     ORDER BY ki.tgl_masuk DESC,ki.jam_masuk DESC LIMIT 1),'Belum masuk kamar') END AS lokasi,
+            COALESCE(d.nm_dokter,'-') AS dokter,COALESCE(r.stts,'-') AS status_kunjungan,
+            CASE WHEN (r.status_lanjut='Ralan' AND EXISTS(SELECT 1 FROM pemeriksaan_ralan x WHERE x.no_rawat=r.no_rawat))
+                       OR (r.status_lanjut='Ranap' AND EXISTS(SELECT 1 FROM pemeriksaan_ranap x WHERE x.no_rawat=r.no_rawat))
+                 THEN 'Ada catatan' ELSE 'Belum tercatat' END AS catatan_klinis,
+            CONCAT(
+                (SELECT COUNT(*) FROM permintaan_lab x WHERE x.no_rawat=r.no_rawat) +
+                (SELECT COUNT(*) FROM permintaan_labpa x WHERE x.no_rawat=r.no_rawat) +
+                (SELECT COUNT(*) FROM permintaan_labmb x WHERE x.no_rawat=r.no_rawat),
+                ' order; ',
+                (SELECT COUNT(*) FROM permintaan_lab x WHERE x.no_rawat=r.no_rawat AND (x.tgl_hasil='0000-00-00' OR x.tgl_hasil IS NULL)) +
+                (SELECT COUNT(*) FROM permintaan_labpa x WHERE x.no_rawat=r.no_rawat AND (x.tgl_hasil='0000-00-00' OR x.tgl_hasil IS NULL)) +
+                (SELECT COUNT(*) FROM permintaan_labmb x WHERE x.no_rawat=r.no_rawat AND (x.tgl_hasil='0000-00-00' OR x.tgl_hasil IS NULL)),
+                ' belum hasil') AS laboratorium,
+            CONCAT((SELECT COUNT(*) FROM permintaan_radiologi x WHERE x.no_rawat=r.no_rawat),
+                ' order; ',
+                (SELECT COUNT(*) FROM permintaan_radiologi x WHERE x.no_rawat=r.no_rawat AND (x.tgl_hasil='0000-00-00' OR x.tgl_hasil IS NULL)),
+                ' belum hasil') AS radiologi,
+            CONCAT((SELECT COUNT(*) FROM resep_obat x WHERE x.no_rawat=r.no_rawat),
+                ' resep; ',
+                (SELECT COUNT(*) FROM resep_obat x WHERE x.no_rawat=r.no_rawat AND x.tgl_penyerahan='0000-00-00'),
+                ' belum diserahkan') AS farmasi,
+            r.status_bayar
+        FROM reg_periksa r
+        JOIN pasien p ON p.no_rkm_medis=r.no_rkm_medis
+        LEFT JOIN poliklinik pol ON pol.kd_poli=r.kd_poli
+        LEFT JOIN dokter d ON d.kd_dokter=r.kd_dokter
+        WHERE COALESCE(r.stts,'')<>'Batal'
+          AND ((r.status_lanjut='Ralan' AND r.tgl_registrasi=CURRENT_DATE)
+               OR (r.status_lanjut='Ranap' AND EXISTS(
+                   SELECT 1 FROM kamar_inap aktif WHERE aktif.no_rawat=r.no_rawat AND aktif.stts_pulang='-')))
+        ORDER BY CASE WHEN r.status_lanjut='Ranap' AND EXISTS(
+                     SELECT 1 FROM kamar_inap aktif WHERE aktif.no_rawat=r.no_rawat AND aktif.stts_pulang='-') THEN 0 ELSE 1 END,
+                 r.tgl_registrasi DESC,r.jam_reg,r.no_rawat
+        """, [
+            ("tgl_registrasi", "Tgl Daftar"), ("jam_reg", "Jam"), ("no_rawat", "No. Rawat"),
+            ("no_rkm_medis", "No. RM"), ("nm_pasien", "Pasien"), ("jenis_rawat", "Jenis"),
+            ("lokasi", "Poli / Kamar"), ("dokter", "Dokter"), ("status_kunjungan", "Status Kunjungan"),
+            ("catatan_klinis", "Catatan Klinis"), ("laboratorium", "Laboratorium"),
+            ("radiologi", "Radiologi"), ("farmasi", "Farmasi"), ("status_bayar", "Pembayaran"),
+        ], ReportPeriod.None, "Rawat jalan hari ini dan pasien rawat inap yang masih menempati kamar. Indikator hanya membaca catatan/status yang tersimpan; konfirmasi klinis tetap dilakukan di modul pelayanan.");
+
     public static readonly ReportSpec JadwalDokter = new("Info Jadwal Dokter Hari Ini", """
         SELECT d.nm_dokter,p.nm_poli,j.jam_mulai,j.jam_selesai
         FROM jadwal j JOIN dokter d ON d.kd_dokter=j.kd_dokter JOIN poliklinik p ON p.kd_poli=j.kd_poli

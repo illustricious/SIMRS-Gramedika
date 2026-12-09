@@ -6,6 +6,8 @@ Status 8 Desember 2026. Repo GitHub `illustricious/SIMRS-Gramedika`, branch `mas
 
 Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOVER-AGEN-LAIN.md).
 
+Sesi terbaru: [log 113](113-SESSION-2026-12-09.md) menambah dashboard baca-saja Perjalanan Pasien untuk kunjungan Rawat Jalan hari ini dan Rawat Inap aktif. Build berhasil; fixture dan UI belum diuji.
+
 1. Buka [handover terbaru](15-HANDOVER-AGEN-LAIN.md) dan [log sesi 105](105-SESSION-2026-12-08.md), [sesi 104](104-SESSION-2026-12-08.md), [sesi 103](103-SESSION-2026-12-08.md) untuk progres. Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
 2. Cek `git status --short` dan `git log -5 --oneline`. Commit source, EXE lokal di `dist/`, dan release GitHub adalah tiga hal terpisah.
 3. Jalankan `powershell -ExecutionPolicy Bypass -File tools\uji-fixture.ps1` untuk memastikan keadaan awal ([runbook](01-RUNBOOK.md#skrip-tes-fixture)).
@@ -38,6 +40,7 @@ Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOV
 | [Log 110](110-SESSION-2026-12-08.md) | Catatan Anestesi-Sedasi melalui FormKlinis |
 | [Log 111](111-SESSION-2026-12-08.md) | Pintasan RM Operasi di menu pasien |
 | [Log 112](112-SESSION-2026-12-08.md) | Sign-In Sebelum Anestesi melalui FormKlinis |
+| [Log 113](113-SESSION-2026-12-09.md) | Dashboard Perjalanan Pasien |
 | [Handover agen lain](15-HANDOVER-AGEN-LAIN.md) | Posisi, aturan pemilik, lingkungan, uji klik dan pekerjaan berikutnya |
 
 ## Posisi terakhir

@@ -1289,6 +1289,9 @@ public partial class MainWindow : Window
 
         var dashboard = new MenuItem { Header = "Dashboard" };
         dashboard.Items.Add(TopbarItem("Jadwal Praktek Dokter", () => _ = OpenMenuAInformasiAsync(true)));
+        if (_user is not null && LegacyTilePermissions.CanSeeTile(_user, "btnRegistrasi"))
+            dashboard.Items.Add(TopbarItem("Perjalanan Pasien Hari Ini + Ranap Aktif", () =>
+                _ = OpenDashboardInfoAsync("Perjalanan Pasien", DashboardSpecs.PerjalananPasien)));
         dashboard.Items.Add(TopbarItem("Info Bed 1", () => _ = OpenDashboardInfoAsync("Info Bed per Bangsal", DashboardSpecs.BedBangsal)));
         dashboard.Items.Add(TopbarItem("Info Bed 2", () => _ = OpenDashboardInfoAsync("Info Bed per Kelas", DashboardSpecs.BedKelas)));
         dashboard.Items.Add(TopbarItem("Info Jadwal Dokter", () => _ = OpenDashboardInfoAsync("Info Jadwal Dokter", DashboardSpecs.JadwalDokter)));
