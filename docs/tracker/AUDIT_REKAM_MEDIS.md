@@ -1,5 +1,36 @@
 # Audit formulir rekam medis (29 November 2026)
 
+## Penilaian Awal Medis Ralan Fisik & Rehabilitasi - 9 Desember 2026
+
+FormKlinis membuka tambah, ubah, hapus dan cetak PDF dari Menu M, sidebar Rawat Jalan dan Formulir Rekam Medis pada kunjungan terpilih. Satu nomor rawat memiliki satu penilaian. Keluhan utama dan dua riwayat penyakit wajib, serta lima tanggal terapi diisi sesuai kolom wajib pada skema. Dokter pemilik dan Admin Utama boleh mengubah atau menghapus. Formulir ini mengikuti handler Java yang tidak menambahkan batas 48 jam atau pembatasan waktu berdasarkan registrasi.
+
+Pilihan kesadaran mengikuti enum basis data `Compos Mentis`, `Apatis`, `Delirum`. Pilihan Java `Somnolen`, `Sopor`, dan `Koma` tidak tersedia pada enum skema dan berisiko ditolak atau disimpan sebagai nilai kosong. Temuan fisik dimulai dari pilihan Tidak Diperiksa seperti di Java. Cetak memakai PDF umum Gramedika. Transaksi MariaDB dan PDF belum diuji.
+
+## Dokumentasi Tindakan ESWL - 9 Desember 2026
+
+Formulir tambah, ubah, hapus dan PDF tersedia di Menu M, sidebar klinis Rawat Jalan dan konteks kunjungan. Catatan memakai kunci nomor rawat dan waktu mulai, sehingga satu kunjungan bisa memiliki beberapa catatan. Pilihan dokter, asisten/perawat, diagnosis, tindakan dan uraian wajib seperti pada `RMHasilTindakanESWL.java`. Isian lain mencakup obat dan parameter tindakan.
+
+Dokter pemilik dapat mengubah atau menghapus catatan dalam 48 jam sejak waktu selesai. Waktu mulai untuk akun biasa diperiksa terhadap waktu registrasi. Admin Utama dapat memilih dokter dan mengoreksi catatan lama. PDF memakai templat umum Gramedika dan QR pemilik catatan. Transaksi MariaDB dan keluaran PDF belum diverifikasi.
+
+## Catatan Persalinan - 9 Desember 2026
+
+Menu M, sidebar Rawat Jalan, serta Catatan & Monitoring dari konteks Registrasi, IGD dan Rawat Inap membuka Catatan Persalinan untuk kunjungan terpilih. FormKlinis menyimpan satu catatan per nomor rawat, dengan waktu mulai dan selesai, dokter penanggung jawab, bidan, waktu tiap kala, data bayi dan plasenta, perdarahan, kondisi ibu, dan pengobatan. Pilihan dan batas isian mengikuti skema serta form Java.
+
+Akun biasa memakai kode petugasnya sendiri. Untuk ubah/hapus, bidan pemilik dibatasi 48 jam sejak catatan mulai. Waktu mulai catatan akun biasa harus lolos pemeriksaan terhadap waktu registrasi. Admin Utama dapat memilih bidan dan mengoreksi catatan lama. PDF memakai templat umum Gramedika, dengan kode dokter pada isian dan QR petugas pemilik.
+
+Build Debug, pemeriksaan skema dan izin tile, serta konstruksi layar Avalonia headless lulus. Transaksi dan PDF Catatan Persalinan belum diuji pada fixture MariaDB.
+
+## Time-Out Sebelum Insisi dan Sign-Out Sebelum Menutup Luka - 9 Desember 2026
+
+Kedua formulir tersedia dari daftar Menu M, sidebar klinis Rawat Jalan, serta submenu **Data Rekam Medis → RM Operasi** di Registrasi, IGD dan konteks kunjungan Rawat Inap. Formulir memakai kolom, panjang isian, pilihan enum dan kunci `no_rawat + tanggal` dari skema Khanza. SN/CN, tindakan dan dua dokter wajib seperti di Java. FormKlinis juga meminta perawat OK dari master petugas agar catatan memiliki pemilik.
+
+- **Time-Out** mencatat verifikasi verbal, penandaan area, penayangan pemeriksaan, antibiotik, antisipasi perdarahan, sterilisasi dan verifikasi preoperatif. Admin Utama, perawat OK dan dokter anestesi yang tercatat dapat mengubah atau menghapus.
+- **Sign-Out** mencatat konfirmasi tindakan, kasa, instrumen, alat tajam, spesimen, peninjauan tim dan perhatian fase pemulihan. Dokter bedah yang tercatat juga bisa mengubah atau menghapus.
+
+Kedua formulir punya izin masing-masing dan mengikuti handler Java yang tidak menerapkan batas 48 jam, batas waktu registrasi, atau penguncian tanggal mundur. Ubah dan hapus memeriksa pemilik dan versi baris yang masih tersimpan. Cetakan per catatan memakai PDF generik Gramedika dengan identitas QR untuk perawat OK dan dokter anestesi, ditambah dokter bedah pada Sign-Out. Format dan cetakan daftar Jasper belum dipadankan.
+
+Build Debug dan pemeriksaan DDL, daftar, serta izin tile lulus. MariaDB fixture melaporkan siap, tetapi pemeriksaan koneksi loopback gagal di lingkungan pengujian. Uji simpan, ubah, hapus, PDF dan klik UI belum terverifikasi.
+
 ## Pengkajian Pre Anestesi - 8 Desember 2026
 
 `btnPenilaianPreAnastesi` kini memakai FormKlinis untuk seluruh kolom tabel `penilaian_pre_anestesi`. Diagnosis dan rencana tindakan wajib diisi; pemilik adalah dokter, sesuai izin `penilaian_pre_anestesi`. Pilihan kebiasaan, ASA, dan rencana anestesi memakai nilai enum yang tercantum di skema Khanza. Tanggal operasi dan waktu mulai puasa menggunakan editor tanggal-jam; tanggal operasi juga tidak boleh mendahului registrasi dan ikut diperiksa pada batas ubah/hapus 48 jam.

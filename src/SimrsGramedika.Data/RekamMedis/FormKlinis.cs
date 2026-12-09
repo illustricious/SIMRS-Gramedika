@@ -85,6 +85,9 @@ public sealed record FormKlinis(string Tile, string Judul, string Tabel, string 
     /// <summary>Jenis master untuk pemilik kedua bila berbeda dari pemilik utama.</summary>
     public PemilikForm? JenisPemilikKedua { get; init; }
 
+    /// <summary>Kolom isian tambahan yang pemiliknya juga berhak mengubah atau menghapus catatan.</summary>
+    public string? KolomPemilikKetiga { get; init; }
+
     public string KolomPemilik => KolomPemilikKhusus
         ?? Pemilik switch { PemilikForm.Dokter => "kd_dokter", PemilikForm.Pegawai => "nik", _ => "nip" };
     public string SebutanPemilik => Pemilik switch { PemilikForm.Dokter => "dokter", PemilikForm.Pegawai => "pegawai", _ => "petugas" };

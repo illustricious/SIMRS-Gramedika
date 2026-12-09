@@ -814,7 +814,7 @@ M	btnPenilaianAwalMedisRalanBedahMulut	Awal Medis Ralan Bedah Mulut	RMPenilaianA
 M	btnPenilaianAwalMedisRalanGeriatri	Awal Medis Ralan Geriatri	RMPenilaianAwalMedisRalanGeriatri	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisRalanKulitKelamin	Awal Medis Ralan Kulit & Kelamin	RMPenilaianAwalMedisRalanKulitDanKelamin	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisRalanParu	Awal Medis Ralan Paru	RMPenilaianAwalMedisRalanParu	ya	formulir	tulis ada
-M	btnPenilaianAwalMedisRalanRehabMedik	Awal Medis Ralan Fisik & Rehabilitasi	RMPenilaianAwalMedisRalanRehabMedik	ya	baca saja	hanya baca
+M	btnPenilaianAwalMedisRalanRehabMedik	Awal Medis Ralan Fisik & Rehabilitasi	RMPenilaianAwalMedisRalanRehabMedik	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisHemodialisa	Awal Medis Pasien Hemodialisa	RMPenilaianAwalMedisHemodialisa	ya	baca saja	hanya baca
 M	btnHasilPemeriksaanEKG	Hasil Pemeriksaan EKG	RMHasilPemeriksaanEKG	ya	baca saja	hanya baca
 M	btnHasilPemeriksaanTreadmill	Hasil Pemeriksaan Treadmill	RMHasilPemeriksaanTreadmill	ya	baca saja	hanya baca
@@ -852,7 +852,7 @@ M	btnCatatanCairanHemodialisa	Catatan Cairan Hemodialisa	RMDataCatatanCairanHemo
 M	btnDataFollowUpDBD	Follow Up DBD	RMDataFollowUpDBD	ya	formulir	tulis ada
 M	btnCatatanKeperawatanRalan	Catatan Keperawatan Ralan	RMDataCatatanKeperawatanRalan	ya	formulir	tulis ada
 M	btnCatatanKeperawatanRanap	Catatan Keperawatan Ranap	RMDataCatatanKeperawatanRanap	ya	formulir	tulis ada
-M	btnCatatanPersalinan	Catatan Persalinan	RMCatatanPersalinan	ya	baca saja	hanya baca
+M	btnCatatanPersalinan	Catatan Persalinan	RMCatatanPersalinan	ya	formulir	tulis ada
 M	btnMonitoringReaksiTranfusi	Monitoring Reaksi Tranfusi	RMDataMonitoringReaksiTranfusi	ya	formulir	tulis ada
 M	btnLaporanReaksiTranfusi	Laporan Reaksi Tranfusi	RMReaksiTransfusi	ya	baca saja	hanya baca
 M	btnPenilaianGRACEScore	Penilaian GRACE Score	RMPenilaianGRACE	ya	formulir	tulis ada
@@ -869,14 +869,14 @@ M	btnPenilaianPsikologi	Pengkajian Psikologi	RMPenilaianPsikologi	ya	formulir	tu
 M	btnPenilaianPsikologiKlinis	Pengkajian Psikologi Klinis	RMPenilaianPsikologiKlinis	ya	formulir	tulis ada
 M	btnPenilaianPreInduksi	Pengkajian Pre Induksi	RMPenilaianPreInduksi	ya	formulir	tulis ada
 M	btnChecklistPreOperasi	Check List Pre Operasi	RMChecklistPreOperasi	ya	formulir	tulis ada
-M	btnSignInSebelumAnestesi	Sign-In Sebelum Anestesi	RMSignInSebelumAnastesi	ya	baca saja	hanya baca
-M	btnTimeOutSebelumInsisi	Time-Out Sebelum Insisi	RMTimeOutSebelumInsisi	ya	baca saja	hanya baca
-M	btnSignOutSebelumMenutupLuka	Sign-Out Sebelum Menutup Luka	RMSignOutSebelumMenutupLuka	ya	baca saja	hanya baca
-M	btnChecklistPostOperasi	Check List Post Operasi	RMChecklistPostOperasi	ya	baca saja	hanya baca
+M	btnSignInSebelumAnestesi	Sign-In Sebelum Anestesi	RMSignInSebelumAnastesi	ya	formulir	tulis ada
+M	btnTimeOutSebelumInsisi	Time-Out Sebelum Insisi	RMTimeOutSebelumInsisi	ya	formulir	tulis ada
+M	btnSignOutSebelumMenutupLuka	Sign-Out Sebelum Menutup Luka	RMSignOutSebelumMenutupLuka	ya	formulir	tulis ada
+M	btnChecklistPostOperasi	Check List Post Operasi	RMChecklistPostOperasi	ya	formulir	tulis ada
 M	btnPenilaianPreOperasi	Pengkajian Pre Operasi	RMPenilaianPreOperasi	ya	formulir	tulis ada
-M	btnPenilaianPreAnastesi	Pengkajian Pre Anestesi	RMPenilaianPreAnastesi	ya	baca saja	hanya baca
+M	btnPenilaianPreAnastesi	Pengkajian Pre Anestesi	RMPenilaianPreAnastesi	ya	formulir	tulis ada
 M	btnChecklistKesiapanAnestesi	Check List Kesiapan Anestesi	RMChecklistKesiapanAnestesi	ya	formulir	tulis ada
-M	btnCatatanAnastesiSedasi	Catatan Anestesi-Sedasi	RMCatatanAnastesiSedasi	ya	baca saja	hanya baca
+M	btnCatatanAnastesiSedasi	Catatan Anestesi-Sedasi	RMCatatanAnastesiSedasi	ya	formulir	tulis ada
 M	btnSkorAldrettePascaAnestesi	Skor Aldrette Pasca Anestesi	RMMonitoringAldrettePascaAnestesi	ya	formulir	tulis ada
 M	btnSkorStewardPascaAnestesi	Skor Steward Pasca Anestesi	RMMonitoringStewardPascaAnestesi	ya	formulir	tulis ada
 M	btnSkorBromagePascaAnestesi	Skor Bromage Pasca Anestesi	RMMonitoringBromagePascaAnestesi	ya	formulir	tulis ada
@@ -906,7 +906,7 @@ M	btnPenilaianRisikoDekubitus	Pengkajian Risiko Dekubitus	RMPenilaianRisikoDekub
 M	btnLayananKedokteranFisikRehabilitasi	Layanan Kedokteran Fisik & Rehabilitasi	RMLayananKedokteranFisikRehabilitasi	ya	formulir	tulis sebagian
 M	btnLayananProgramKFR	Layanan Program KFR	RMLayananProgramKFR	ya	baca saja	tulis sebagian
 M	btnUjiFungsiKFR	Uji Fungsi/Prosedur KFR	RMUjiFungsiKFR	ya	formulir	tulis ada
-M	btnDokumentasiTindakanESWL	Dokumentasi Tindakan ESWL	RMHasilTindakanESWL	ya	baca saja	hanya baca
+M	btnDokumentasiTindakanESWL	Dokumentasi Tindakan ESWL	RMHasilTindakanESWL	ya	formulir	tulis ada
 M	btnMasterKesimpulanAnjuranMCU	Master Kesimpulan & Anjuran MCU	RMMasterKesimpulanAnjuranMCU	ya	master	tulis sebagian
 M	btnPenilaianMCU	Pengkajian MCU	RMMCU	ya	baca saja	hanya baca
 M	btnKonselingFarmasi	Konseling Farmasi	RMKonselingFarmasi	ya	formulir	tulis ada

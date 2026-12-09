@@ -447,7 +447,7 @@ public sealed class FormKlinisTests
             VALUES ('R1','RM',CURRENT_DATE - INTERVAL 5 DAY,'08:00:00',36,'Th')
             """);
         await db.ExecAsync("INSERT INTO petugas(nip,nama) VALUES ('P1','Petugas Satu'),('P2','Petugas Dua')");
-        await db.ExecAsync("INSERT INTO dokter(kd_dokter,nm_dokter) VALUES ('D1','Dokter Satu')");
+        await db.ExecAsync("INSERT INTO dokter(kd_dokter,nm_dokter) VALUES ('D1','Dokter Satu'),('D2','Dokter Bedah Uji')");
         await db.ExecAsync("INSERT INTO penyakit(kd_penyakit,nm_penyakit,status,validcode,accpdx,asterisk,im) VALUES ('DX1','Diagnosis Uji','Tidak Menular','1','Y','0','0')");
         await db.ExecAsync("INSERT INTO pegawai(nik,nama) VALUES ('P1','Pegawai Satu'),('P2','Pegawai Dua')");
         await db.ExecAsync("INSERT INTO master_sekolah(kd_sekolah,nm_sekolah) VALUES ('S1','Sekolah Uji')");
@@ -473,6 +473,7 @@ public sealed class FormKlinisTests
                 "nip" => ("P1", "Petugas Satu"),
                 "kd_penyakit" => ("DX1", "Diagnosis Uji"),
                 _ when i.LookupSql?.Contains("FROM dokter", StringComparison.OrdinalIgnoreCase) == true => ("D1", "Dokter Satu"),
+                _ when i.LookupSql?.Contains("FROM petugas", StringComparison.OrdinalIgnoreCase) == true => ("P1", "Petugas Satu"),
                 _ => ("S1", "Sekolah Uji"),
             };
             foreach (var lookup in form.Isian.Where(i => i.LookupSql is not null))
@@ -482,7 +483,8 @@ public sealed class FormKlinisTests
             }
             // Nilai antropometri wajar agar hitungan IMT masuk rentang valid dan muat di kolom.
             var isi = form.Isian.Where(i => !i.Otomatis).ToDictionary(i => i.Kolom,
-                i => i.Tanggal ? "2026-01-15" : i.LookupSql is not null ? PilihanUji(i).Kode :
+                i => i.TanggalJam ? sekarang.AddMinutes(1).ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) :
+                    i.Tanggal ? "2026-01-15" : i.LookupSql is not null ? PilihanUji(i).Kode :
                     i.Pilihan?[^1] ?? (i.Kolom == "antropometri_tb" ? "150" : i.Kolom == "antropometri_bb" ? "50" :
                         i.Kolom == "tinggi_badan" ? "100" : i.Maks > 0 ? "1" : ""));
             if (form.Periksa is not null)
@@ -548,7 +550,9 @@ public sealed class FormKlinisTests
             // Bukan pemilik ditolak, termasuk bila ia berhak atas menunya.
             // Formulir tanpa isian teks diubah lewat pilihan pertamanya.
             var kolomUbah = form.Isian.FirstOrDefault(i => i is { Otomatis: false, Pilihan: null, LookupSql: null }) ?? form.Isian.First(i => !i.Otomatis);
-            var nilaiBaru = kolomUbah.Pilihan?[0] ?? "2";
+            var nilaiBaru = kolomUbah.TanggalJam
+                ? sekarang.AddMinutes(2).ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)
+                : kolomUbah.Pilihan?[0] ?? "2";
             var baru = new Dictionary<string, string>(isi) { [kolomUbah.Kolom] = nilaiBaru };
             await Assert.ThrowsAsync<InvalidOperationException>(() => Layanan(lain).UbahAsync(catatan, sekarang, "", baru));
             await Assert.ThrowsAsync<InvalidOperationException>(() => Layanan(lain).HapusAsync(catatan));
@@ -629,9 +633,12 @@ public sealed class FormKlinisTests
 
             // Catatan lebih dari 2 x 24 jam: pemilik ditolak (kecuali formulir tanpa batas), Admin Utama boleh.
             var lama = sekarang.AddDays(-3);
-            await service.SimpanAsync(lama, "", isi);
+            var isiLama = new Dictionary<string, string>(isi);
+            foreach (var kolomWaktu in form.KolomBatas48Jam)
+                isiLama[kolomWaktu] = lama.AddMinutes(1).ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+            await service.SimpanAsync(lama, "", isiLama);
             var usang = Assert.Single((await service.MuatAsync()).Catatan);
-            if (form.Batas48Jam)
+            if (form.Batas48Jam || form.KolomBatas48Jam.Length > 0)
             {
                 await Assert.ThrowsAsync<InvalidOperationException>(() => service.UbahAsync(usang, lama, "", baru));
                 await Assert.ThrowsAsync<InvalidOperationException>(() => service.HapusAsync(usang));
@@ -670,6 +677,41 @@ public sealed class FormKlinisTests
         var cLama = Assert.Single((await Checklist(petugas).MuatAsync()).Catatan);
         await Assert.ThrowsAsync<InvalidOperationException>(() => Checklist(lain).HapusAsync(cLama));
         await Checklist(admin).HapusAsync(cLama);
+
+        var bedah = new AuthenticatedUser { UserId = "D2", Permissions = izin };
+        foreach (var tile in new[] { "btnTimeOutSebelumInsisi", "btnSignOutSebelumMenutupLuka" })
+        {
+            var form = Assert.IsType<FormKlinis>(FormKlinisKatalog.Cari(tile));
+            FormKlinisService Layanan(AuthenticatedUser u) => new(settings, u, form, "R1");
+            var isi = form.Isian.ToDictionary(i => i.Kolom, i => i.Pilihan?.First() ?? "");
+            isi["sncn"] = "SN-UJI";
+            isi["tindakan"] = "Tindakan sintetis";
+            isi["kd_dokter_bedah"] = "D2";
+            isi["kd_dokter_anestesi"] = "D1";
+            if (isi.ContainsKey("tanggal_steril")) isi["tanggal_steril"] = "2026-01-01";
+            await Layanan(petugas).SimpanAsync(sekarang, "P1", isi);
+            var lama = Assert.Single((await Layanan(petugas).MuatAsync()).Catatan);
+            await Assert.ThrowsAsync<InvalidOperationException>(() => Layanan(lain).HapusAsync(lama));
+            var pengubah = dokter;
+            if (form.KolomPemilikKetiga is not null)
+                pengubah = bedah;
+            else
+                await Assert.ThrowsAsync<InvalidOperationException>(() => Layanan(bedah).HapusAsync(lama));
+
+            isi["tindakan"] = "Koreksi tindakan sintetis";
+            await Layanan(pengubah).UbahAsync(lama, sekarang.AddMinutes(1), "P1", isi);
+            var baru = Assert.Single((await Layanan(petugas).MuatAsync()).Catatan);
+            Assert.Equal(sekarang.AddMinutes(1), baru.Waktu);
+            Assert.Equal(isi["tindakan"], baru.Isi["tindakan"]);
+            var cetak = await Layanan(dokter).CetakAsync(baru);
+            Assert.Equal("Dokter Satu", cetak.NamaPemilikKedua);
+            Assert.Equal(form.KolomPemilikKetiga is null ? null : "Dokter Bedah Uji", cetak.DokterBedah?.Nama);
+            var pdf = FormKlinisReport.GeneratePdf(form, cetak, kop);
+            Assert.True(new FileInfo(pdf).Length > 1000);
+            File.Delete(pdf);
+            await Layanan(pengubah).HapusAsync(baru);
+            Assert.Empty((await Layanan(petugas).MuatAsync()).Catatan);
+        }
 
         // Catatan ranap memakai kunci tanggal dan jam: satu kunjungan dapat punya beberapa catatan.
         var ranap = new FormKlinisService(settings, petugas, FormKlinisKatalog.CatatanKeperawatanRanap, "R1");

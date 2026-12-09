@@ -492,8 +492,8 @@
     "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMRawatJalan|MnDokumentasiTindakanESWL": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu membuka FormKlinis lewat RM Rawat Jalan pada kunjungan terpilih."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMRawatJalan|MnPenilaianPsikolog": {
     "status": "sebagian",
@@ -576,16 +576,16 @@
     "bukti": "PatientContextMenu RM Operasi membuka Sign-In Sebelum Anestesi melalui FormKlinis untuk kunjungan terpilih. Fixture dan klik UI belum diverifikasi."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMOperasi|MnTimeOutSebelumInsisi": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu RM Operasi membuka FormKlinis dari kunjungan terpilih."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMOperasi|MnSignOutSebelumMenutupLuka": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu RM Operasi membuka FormKlinis dari kunjungan terpilih."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMOperasi|MnChecklistPostOperasi": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu.cs membuka FormKlinis lewat RM Operasi dari kunjungan Registrasi terpilih sesuai izin formulir."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMOperasi|MnPenilaianPreOp": {
     "status": "sebagian",
@@ -620,12 +620,12 @@
     "bukti": "PatientContextMenu.cs menambahkan Skor Bromage Pasca Anestesi ke RM Operasi dan membuka laporan isi/ubah FormKlinis. Simpan sintetis dan klik UI belum diverifikasi."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMOperasi|MnCatatanPengkajianPaskaOperasi": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu.cs membuka FormKlinis lewat RM Operasi dari kunjungan Registrasi terpilih sesuai izin formulir."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMOperasi|MnCatatanObservasiRuangOperasi": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu.cs membuka FormKlinis lewat RM Operasi dari kunjungan Registrasi terpilih sesuai izin formulir."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMHCU|MnCheckListKriteriaMasukHCU": {
     "status": "sebagian",
@@ -776,8 +776,8 @@
     "bukti": "PatientContextMenu membuka formulir dari kunjungan terpilih di Observasi & Pemantauan."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMCatatanMonitoring|MnCatatanPersalinan": {
-    "status": "kurang",
-    "bukti": "src/SimrsGramedika.UI/Modules/Shared/PatientContextMenu.cs — pilihan ini belum memiliki aksi dari submenu Data Rekam Medis di Registrasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu membuka FormKlinis dari Catatan & Monitoring pada kunjungan terpilih."
   },
   "popup|simrskhanza/DlgReg.java|jPopupMenu1|MnDataRM|MnRMCatatanMonitoring|MnCatatanObservasi|MnCatatanCekGDS": {
     "status": "kurang",
@@ -2141,7 +2141,7 @@
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnAwalMedisRehabMedik": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnPenilaianAwalMedisRalanRehabMedik baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "Sidebar klinis membuka FormKlinis Penilaian Awal Medis Ralan Fisik & Rehabilitasi pada kunjungan terpilih."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnAwalMedisHemodialisa": {
     "status": "sebagian",
@@ -2213,11 +2213,11 @@
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnTimeOutSebelumInsisi": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnTimeOutSebelumInsisi baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "Sidebar klinis Rawat Jalan membuka FormKlinis dari kunjungan terpilih."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnSignOutSebelumMenutupLuka": {
     "status": "sebagian",
-    "bukti": "RawatJalanKunjunganView membuka btnSignOutSebelumMenutupLuka baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
+    "bukti": "Sidebar klinis Rawat Jalan membuka FormKlinis dari kunjungan terpilih."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnChecklistPostOperasi": {
     "status": "sebagian",
@@ -2276,12 +2276,12 @@
     "bukti": "RawatJalanKunjunganView membuka btnHasilPemeriksaanUSG baca-saja pada area kerja dari kunjungan terpilih. Uji EXPLAIN lulus. Alur tulis Java belum setara."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnDokumentasiESWL": {
-    "status": "kurang",
-    "bukti": "Tombol input/ubah formulir per kunjungan tidak ada di src/SimrsGramedika.UI/Modules/RawatJalan/RawatJalanView.axaml.cs. Menu M menyediakan daftar baca-saja untuk sebagian besar formulir (lihat docs/audit/MENU_M_STATUS.md), tetapi belum dipetakan per tombol dan tidak bisa menyimpan."
+    "status": "sebagian",
+    "bukti": "Sidebar klinis membuka FormKlinis dari kunjungan terpilih."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnCatatanPersalinanan": {
-    "status": "kurang",
-    "bukti": "Tombol input/ubah formulir per kunjungan tidak ada di src/SimrsGramedika.UI/Modules/RawatJalan/RawatJalanView.axaml.cs. Menu M menyediakan daftar baca-saja untuk sebagian besar formulir (lihat docs/audit/MENU_M_STATUS.md), tetapi belum dipetakan per tombol dan tidak bisa menyimpan."
+    "status": "sebagian",
+    "bukti": "Sidebar klinis membuka Catatan Persalinan melalui FormKlinis."
   },
   "aksi|simrskhanza/DlgRawatJalan.java|BtnSkriningNutrisiDewasa": {
     "status": "sebagian",
@@ -3088,40 +3088,40 @@
     "bukti": "simrskhanza/DlgRawatInap.java:7970 - Handler membuka RMPenilaianAwalMedisHemodialisa dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnChecklistPreOperasi": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:7511 - Handler membuka RMChecklistPreOperasi dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu.cs membuka FormKlinis lewat submenu RM Operasi dari kunjungan Rawat Inap terpilih sesuai izin formulir."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnSignInSebelumAnestesi": {
     "status": "sebagian",
     "bukti": "PatientContextMenu RM Operasi membuka Sign-In Sebelum Anestesi melalui FormKlinis untuk kunjungan rawat inap terpilih. Hak petugas OK atau dokter anestesi mengikuti Java; UI dan fixture belum diverifikasi."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnTimeOutSebelumInsisi": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:7545 - Handler membuka RMTimeOutSebelumInsisi dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "Alur catatan tersedia dari submenu RM Operasi pada konteks kunjungan Rawat Inap."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnSignOutSebelumMenutupLuka": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:7562 - Handler membuka RMSignOutSebelumMenutupLuka dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "Alur catatan tersedia dari submenu RM Operasi pada konteks kunjungan Rawat Inap."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnChecklistPostOperasi": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:7579 - Handler membuka RMChecklistPostOperasi dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu.cs membuka FormKlinis lewat submenu RM Operasi dari kunjungan Rawat Inap terpilih sesuai izin formulir."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnPenilaianPreOperasi": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:7210 - Handler membuka RMPenilaianPreOperasi dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu.cs membuka FormKlinis lewat submenu RM Operasi dari kunjungan Rawat Inap terpilih sesuai izin formulir."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnPenilaianPreAnestesi": {
     "status": "sebagian",
     "bukti": "PatientContextMenu RM Operasi kini membuka FormKlinis Pengkajian Pre Anestesi dari kunjungan rawat inap terpilih. Klik UI dan fixture belum diverifikasi."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnSkorAldrettePascaAnestesi": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:8090 - Handler membuka RMMonitoringAldrettePascaAnestesi dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu.cs membuka FormKlinis lewat submenu RM Operasi dari kunjungan Rawat Inap terpilih sesuai izin formulir."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnSkorStewardPascaAnestesi": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:8107 - Handler membuka RMMonitoringStewardPascaAnestesi dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu.cs membuka FormKlinis lewat submenu RM Operasi dari kunjungan Rawat Inap terpilih sesuai izin formulir."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnPenilaianPsikolog": {
     "status": "kurang",
@@ -3168,12 +3168,12 @@
     "bukti": "simrskhanza/DlgRawatInap.java:7375 - Handler membuka RMHasilPemeriksaanUSG dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnDokumentasiESWL": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:7851 - Handler membuka RMHasilTindakanESWL dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "Konteks Rawat Inap membuka FormKlinis lewat Formulir Rekam Medis dan Observasi & Pemantauan."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnCatatanPersalinan": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:8073 - Handler membuka RMCatatanPersalinan dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "Konteks Rawat Inap membuka Catatan Persalinan melalui Catatan & Monitoring."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnCatatan": {
     "status": "kurang",
@@ -3328,8 +3328,8 @@
     "bukti": "simrskhanza/DlgRawatInap.java:8148 - Handler membuka RMMonitoringBromagePascaAnestesi dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnPenilaianPreInduksi": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:8165 - Handler membuka RMPenilaianPreInduksi dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu.cs membuka FormKlinis lewat submenu RM Operasi dari kunjungan Rawat Inap terpilih sesuai izin formulir."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnHasilPemeriksaanUSGUrologi": {
     "status": "kurang",
@@ -3396,8 +3396,8 @@
     "bukti": "simrskhanza/DlgRawatInap.java:8353 - Handler membuka RMDataCatatanObservasiCHBP dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnCatatanPengkajianPaskaOperasi": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:8646 - Handler membuka RMCatatanPengkajianPaskaOperasi dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu.cs membuka FormKlinis lewat submenu RM Operasi dari kunjungan Rawat Inap terpilih sesuai izin formulir."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnCatatanObservasiInduksiPersalinan": {
     "status": "kurang",
@@ -3408,8 +3408,8 @@
     "bukti": "simrskhanza/DlgRawatInap.java:8611 - Handler membuka RMDataCatatanObservasiHemodialisa dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnCatatanObservasiRuangOperasi": {
-    "status": "kurang",
-    "bukti": "simrskhanza/DlgRawatInap.java:8917 - Handler membuka RMDataCatatanObservasiRuangOperasi dari konteks klinis. RawatInapView tidak menyediakan rute itu dari kunjungan. Kesetaraan tile terpisah belum diverifikasi."
+    "status": "sebagian",
+    "bukti": "PatientContextMenu.cs membuka FormKlinis lewat submenu RM Operasi dari kunjungan Rawat Inap terpilih sesuai izin formulir."
   },
   "aksi|simrskhanza/DlgRawatInap.java|BtnCatatanCairanHemodialisa": {
     "status": "kurang",
@@ -5762,5 +5762,25 @@
   "tile|M|btnSignInSebelumAnestesi": {
     "status": "sebagian",
     "bukti": "FormLainLain.SignInSebelumAnestesi memakai FormKlinis untuk semua kolom DDL; petugas OK dan dokter anestesi dapat mengubah/menghapus. Tidak menambah batas 48 jam, registrasi atau tanggal mundur yang tidak ada di Java. Menu M, pintasan Rawat Jalan dan RM Operasi terhubung; UI, fixture dan cetak belum diverifikasi."
+  },
+  "tile|M|btnTimeOutSebelumInsisi": {
+    "status": "sebagian",
+    "bukti": "Time-Out dapat diisi, diubah, dihapus dan dicetak lewat FormKlinis. Petugas OK dan dokter anestesi yang tercatat dapat mengubah atau menghapus. Menu M menampilkan daftar dan membuka formulir dari kunjungan terpilih. Cetakan menggunakan PDF generik."
+  },
+  "tile|M|btnSignOutSebelumMenutupLuka": {
+    "status": "sebagian",
+    "bukti": "Sign-Out dapat diisi, diubah, dihapus dan dicetak lewat FormKlinis. Petugas OK, dokter anestesi dan dokter bedah yang tercatat dapat mengubah atau menghapus. Menu M menampilkan daftar dan membuka formulir dari kunjungan terpilih. Cetakan menggunakan PDF generik."
+  },
+  "tile|M|btnCatatanPersalinan": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.CatatanPersalinan menyediakan tambah, ubah, hapus dan PDF generik per nomor rawat, dengan aturan pemilik dan waktu."
+  },
+  "tile|M|btnDokumentasiTindakanESWL": {
+    "status": "sebagian",
+    "bukti": "FormLainLain.DokumentasiTindakanEswl mendukung tambah, ubah, hapus dan PDF umum, dengan kunci waktu mulai dan batas perubahan dari waktu selesai."
+  },
+  "tile|M|btnPenilaianAwalMedisRalanRehabMedik": {
+    "status": "sebagian",
+    "bukti": "FormPenilaianAwalMedis menyediakan tambah, ubah, hapus dan PDF generik pada penilaian awal per nomor rawat, dengan hak dokter pemilik."
   }
 }

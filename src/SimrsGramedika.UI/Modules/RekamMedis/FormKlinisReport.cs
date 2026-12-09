@@ -31,7 +31,7 @@ public static class FormKlinisReport
             Tanggal(catatan.Waktu)));
         var sebutan = form.KolomPemilikKedua is null
             ? char.ToUpperInvariant(form.SebutanPemilik[0]) + form.SebutanPemilik[1..]
-            : form.Tabel == "checklist_post_operasi" ? "Perawat OK" : "Petugas Ruangan";
+            : form.KolomPemilik == "nip_perawat_ok" ? "Perawat OK" : "Petugas Ruangan";
 
         return Document.Create(container => container.Page(page =>
         {
@@ -107,7 +107,13 @@ public static class FormKlinisReport
                     {
                         TandaTangan(row.RelativeItem(), sebutan, catatan.NamaPemilik, qr);
                         var qrKedua = KodeQr.Png(TandaTanganSurat.Teks(kop.Nama, kop.Kota, namaKedua, idKedua, Tanggal(catatan.Waktu)));
-                        TandaTangan(row.RelativeItem(), form.Tabel == "checklist_post_operasi" ? "Perawat Anestesi" : "Perawat OK", namaKedua, qrKedua);
+                        var labelKedua = form.Isian.First(i => i.Kolom == form.KolomPemilikKedua).Label;
+                        TandaTangan(row.RelativeItem(), labelKedua, namaKedua, qrKedua);
+                        if (cetak.DokterBedah is { } bedah)
+                        {
+                            var qrBedah = KodeQr.Png(TandaTanganSurat.Teks(kop.Nama, kop.Kota, bedah.Nama, bedah.Id, Tanggal(catatan.Waktu)));
+                            TandaTangan(row.RelativeItem(), "Dokter Bedah", bedah.Nama, qrBedah);
+                        }
                     }
                     else
                     {

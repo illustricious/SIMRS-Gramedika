@@ -6,7 +6,7 @@ Status 8 Desember 2026. Repo GitHub `illustricious/SIMRS-Gramedika`, branch `mas
 
 Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOVER-AGEN-LAIN.md).
 
-Sesi terbaru: [log 113](113-SESSION-2026-12-09.md) menambah dashboard baca-saja Perjalanan Pasien untuk kunjungan Rawat Jalan hari ini dan Rawat Inap aktif. Build berhasil; fixture dan UI belum diuji.
+Sesi terbaru: [log 114](114-SESSION-2026-12-09.md) merangkum formulir operasi/ESWL/persalinan dan rehabilitasi serta pemeriksaan build. Fixture terhalang koneksi loopback MariaDB di sandbox. [Log 113](113-SESSION-2026-12-09.md) menambah dashboard baca-saja Perjalanan Pasien.
 
 1. Buka [handover terbaru](15-HANDOVER-AGEN-LAIN.md) dan [log sesi 105](105-SESSION-2026-12-08.md), [sesi 104](104-SESSION-2026-12-08.md), [sesi 103](103-SESSION-2026-12-08.md) untuk progres. Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
 2. Cek `git status --short` dan `git log -5 --oneline`. Commit source, EXE lokal di `dist/`, dan release GitHub adalah tiga hal terpisah.
@@ -41,6 +41,7 @@ Sesi terbaru: [log 113](113-SESSION-2026-12-09.md) menambah dashboard baca-saja 
 | [Log 111](111-SESSION-2026-12-08.md) | Pintasan RM Operasi di menu pasien |
 | [Log 112](112-SESSION-2026-12-08.md) | Sign-In Sebelum Anestesi melalui FormKlinis |
 | [Log 113](113-SESSION-2026-12-09.md) | Dashboard Perjalanan Pasien |
+| [Log 114](114-SESSION-2026-12-09.md) | Formulir operasi, ESWL, persalinan dan rehabilitasi; hasil verifikasi |
 | [Handover agen lain](15-HANDOVER-AGEN-LAIN.md) | Posisi, aturan pemilik, lingkungan, uji klik dan pekerjaan berikutnya |
 
 ## Posisi terakhir

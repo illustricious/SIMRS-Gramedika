@@ -99,7 +99,8 @@ public sealed class FormKlinisView : PageView
             .Where(i => i.Kolom.Contains("total") || i.Kolom is "hasil_skrining" or "keputusan" or "indikasi_isolasi")
             .Concat(form.Isian.Where(i => !i.Otomatis)).Distinct().Take(6).ToArray();
         var sebutan = form.KolomPemilikKedua is null
-            ? char.ToUpperInvariant(form.SebutanPemilik[0]) + form.SebutanPemilik[1..] : "Petugas Ruangan";
+            ? char.ToUpperInvariant(form.SebutanPemilik[0]) + form.SebutanPemilik[1..]
+            : form.KolomPemilik == "nip_perawat_ok" ? "Perawat OK" : "Petugas Ruangan";
         _grid = Ui.Grid([new("waktu", "Waktu", 145), new("pemilik", sebutan, 160),
             .. _kolomDaftar.Select(i => new Col(i.Kolom, i.Label, 150)),
             .. (form.Tabel == "mpp_evaluasi" ? new[] { new Col("masalah_mpp", "Masalah MPP", 200) } : Array.Empty<Col>())]);

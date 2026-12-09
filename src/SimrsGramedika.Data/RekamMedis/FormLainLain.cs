@@ -1401,6 +1401,76 @@ internal static class FormLainLain
         Kelompok = FormKlinisKatalog.Operasi,
     };
 
+    public static readonly FormKlinis TimeOutSebelumInsisi = new(
+        "btnTimeOutSebelumInsisi", "Time-Out Sebelum Insisi", "timeout_sebelum_insisi",
+        "timeout_sebelum_insisi", PemilikForm.Petugas,
+        [
+            new("sncn", "SN/CN", 25, Wajib: true, Bagian: "Identitas dan Tim Operasi"),
+            new("tindakan", "Tindakan", 50, Wajib: true),
+            new("kd_dokter_bedah", "Dokter Bedah", 20, Wajib: true,
+                LookupSql: "SELECT kd_dokter AS kode,nm_dokter AS nama FROM dokter ORDER BY nm_dokter"),
+            new("kd_dokter_anestesi", "Dokter Anestesi", 20, Wajib: true,
+                LookupSql: "SELECT kd_dokter AS kode,nm_dokter AS nama FROM dokter ORDER BY nm_dokter"),
+            new("verbal_identitas", "Konfirmasi Verbal Identitas", Pilihan: ["Ya", "Tidak"], Bagian: "Verifikasi Operasi"),
+            new("verbal_tindakan", "Konfirmasi Verbal Tindakan", Pilihan: ["Ya", "Tidak"]),
+            new("verbal_area_insisi", "Konfirmasi Verbal Area Insisi", Pilihan: ["Ya", "Tidak"]),
+            new("penandaan_area_operasi", "Penandaan Area Operasi", Pilihan: ["Ada", "Tidak Ada", "Tidak Diperlukan"]),
+            new("lama_operasi", "Perkiraan Lama Operasi", 10),
+            new("penayangan_radiologi", "Penayangan Radiologi", Pilihan: ["Ditayangkan", "Benar", "Tidak Diperlukan"], Bagian: "Pemeriksaan Penunjang"),
+            new("penayangan_ctscan", "Penayangan CT Scan", Pilihan: ["Ditayangkan", "Benar", "Tidak Diperlukan"]),
+            new("penayangan_mri", "Penayangan MRI", Pilihan: ["Ditayangkan", "Benar", "Tidak Diperlukan"]),
+            new("antibiotik_profilaks", "Pemberian Antibiotik Profilaksis", Pilihan: ["Ya", "Tidak"], Bagian: "Persiapan dan Antisipasi"),
+            new("nama_antibiotik", "Nama Antibiotik", 50),
+            new("jam_pemberian", "Jam Pemberian Antibiotik", 10),
+            new("antisipasi_kehilangan_darah", "Antisipasi Kehilangan Darah", 50),
+            new("hal_khusus", "Ada Hal Khusus", Pilihan: ["Ada", "Tidak Ada"]),
+            new("hal_khusus_diperhatikan", "Hal Khusus yang Perlu Diperhatikan", 100),
+            new("tanggal_steril", "Tanggal Sterilisasi", Tanggal: true),
+            new("petujuk_sterilisasi", "Petunjuk Sterilisasi", Pilihan: ["Ya", "Tidak"]),
+            new("verifikasi_preoperatif", "Verifikasi Preoperatif", Pilihan: ["Ya", "Tidak"]),
+        ])
+    {
+        KolomPemilikKhusus = "nip_perawat_ok",
+        KolomPemilikKedua = "kd_dokter_anestesi",
+        JenisPemilikKedua = PemilikForm.Dokter,
+        Batas48Jam = false,
+        CekWaktuRegistrasi = false,
+        IkutKunciTanggal = false,
+        Kelompok = FormKlinisKatalog.Operasi,
+    };
+
+    public static readonly FormKlinis SignOutSebelumMenutupLuka = new(
+        "btnSignOutSebelumMenutupLuka", "Sign-Out Sebelum Menutup Luka", "signout_sebelum_menutup_luka",
+        "signout_sebelum_menutup_luka", PemilikForm.Petugas,
+        [
+            new("sncn", "SN/CN", 25, Wajib: true, Bagian: "Identitas dan Tim Operasi"),
+            new("tindakan", "Tindakan", 50, Wajib: true),
+            new("kd_dokter_bedah", "Dokter Bedah", 20, Wajib: true,
+                LookupSql: "SELECT kd_dokter AS kode,nm_dokter AS nama FROM dokter ORDER BY nm_dokter"),
+            new("kd_dokter_anestesi", "Dokter Anestesi", 20, Wajib: true,
+                LookupSql: "SELECT kd_dokter AS kode,nm_dokter AS nama FROM dokter ORDER BY nm_dokter"),
+            new("verbal_tindakan", "Konfirmasi Verbal Tindakan", Pilihan: ["Ya", "Tidak"], Bagian: "Verifikasi Penutupan Luka"),
+            new("verbal_kelengkapan_kasa", "Konfirmasi Verbal Kelengkapan Kasa", Pilihan: ["Ya", "Tidak"]),
+            new("verbal_instrumen", "Konfirmasi Verbal Instrumen", Pilihan: ["Ya", "Tidak"]),
+            new("verbal_alat_tajam", "Konfirmasi Verbal Alat Tajam", Pilihan: ["Ya", "Tidak"]),
+            new("kelengkapan_specimen_label", "Kelengkapan Label Spesimen", Pilihan: ["Lengkap", "Tidak Lengkap", "Tidak Ada Pemeriksaan Spesimen"]),
+            new("kelengkapan_specimen_formulir", "Kelengkapan Formulir Spesimen", Pilihan: ["Lengkap", "Tidak Lengkap", "Tidak Ada Pemeriksaan Spesimen"]),
+            new("peninjauan_kegiatan_dokter_bedah", "Peninjauan oleh Dokter Bedah", Pilihan: ["Ya", "Tidak"], Bagian: "Peninjauan dan Pemulihan"),
+            new("peninjauan_kegiatan_dokter_anestesi", "Peninjauan oleh Dokter Anestesi", Pilihan: ["Ya", "Tidak"]),
+            new("peninjauan_kegiatan_perawat_kamar_ok", "Peninjauan oleh Perawat Kamar OK", Pilihan: ["Ya", "Tidak"]),
+            new("perhatian_utama_fase_pemulihan", "Perhatian Utama Fase Pemulihan", 100),
+        ])
+    {
+        KolomPemilikKhusus = "nip_perawat_ok",
+        KolomPemilikKedua = "kd_dokter_anestesi",
+        JenisPemilikKedua = PemilikForm.Dokter,
+        KolomPemilikKetiga = "kd_dokter_bedah",
+        Batas48Jam = false,
+        CekWaktuRegistrasi = false,
+        IkutKunciTanggal = false,
+        Kelompok = FormKlinisKatalog.Operasi,
+    };
+
     public static readonly FormKlinis PenilaianPreOperasi = new(
         "btnPenilaianPreOperasi", "Pengkajian Pre Operasi", "penilaian_pre_operasi",
         "penilaian_pre_operasi", PemilikForm.Dokter,
@@ -1520,6 +1590,83 @@ internal static class FormLainLain
         PeringatanHapus = "Sesi Program KFR yang tertaut ke layanan ini juga akan dihapus.",
     };
 
+    public static readonly FormKlinis DokumentasiTindakanEswl = new(
+        "btnDokumentasiTindakanESWL", "Dokumentasi Tindakan ESWL", "hasil_tindakan_eswl",
+        "hasil_tindakan_eswl", PemilikForm.Dokter,
+        [
+            new("selesai", "Waktu Selesai", 19, Wajib: true, TanggalJam: true),
+            new("nip", "Asisten / Perawat", 20, Wajib: true,
+                LookupSql: "SELECT nip AS kode,nama FROM petugas ORDER BY nama"),
+            new("diagnosa", "Diagnosis", 50, Wajib: true),
+            new("tindakan", "Tindakan", 50, Wajib: true),
+            new("obat_analgesik", "Obat Analgesik / Anestesi", 150, Bagian: "Obat"),
+            new("obat_lain", "Obat Lain", 150),
+            new("uraian_tindakan", "Uraian Tindakan", 300, Wajib: true, Bagian: "Dokumentasi ESWL"),
+            new("uraian_tindakan_focus", "Fokus", 50),
+            new("uraian_tindakan_rate", "Rate", 50),
+            new("uraian_tindakan_power", "Power", 50),
+            new("uraian_tindakan_shock", "Shock", 50),
+            new("diintegrasi", "Diintegrasi", 50),
+            new("kekurangan", "Kekurangan", 50),
+            new("anjungan", "Anjungan", 50),
+        ])
+    {
+        KolomTanggal = "mulai",
+        Batas48Jam = false,
+        KolomBatas48Jam = ["selesai"],
+        IkutKunciTanggal = false,
+        Kelompok = FormKlinisKatalog.Observasi,
+    };
+
+    public static readonly FormKlinis CatatanPersalinan = new(
+        "btnCatatanPersalinan", "Catatan Persalinan", "catatan_persalinan",
+        "catatan_persalinan", PemilikForm.Petugas,
+        [
+            new("selesai", "Waktu Selesai Persalinan", 19, Wajib: true, Bagian: "Persalinan", TanggalJam: true),
+            new("kd_dokter", "Dokter Penanggung Jawab", 20, Wajib: true,
+                LookupSql: "SELECT kd_dokter AS kode,nm_dokter AS nama FROM dokter ORDER BY nm_dokter"),
+            new("catatan", "Catatan Persalinan", 2000, Wajib: true),
+            new("waktu_persalinan_kala_1", "Waktu Kala I", 5),
+            new("waktu_persalinan_kala_2", "Waktu Kala II", 5),
+            new("waktu_persalinan_kala_3", "Waktu Kala III", 5),
+            new("waktu_persalinan_jumlah", "Jumlah Waktu Persalinan", 5),
+            new("perineum", "Perineum", Pilihan: ["Utuh", "Rupture", "Episiotomi"], Bagian: "Perineum dan Jahitan"),
+            new("jahitan_luar_1", "Jahitan Luar 1", 5),
+            new("jahitan_luar_2", "Jahitan Luar 2", 5),
+            new("jahitan_dalam_1", "Jahitan Dalam 1", 5),
+            new("jahitan_dalam_2", "Jahitan Dalam 2", 5),
+            new("anak", "Jenis Kelamin Bayi", Pilihan: ["Laki-laki", "Perempuan"], Bagian: "Bayi dan Plasenta"),
+            new("status_lahir", "Status Lahir", Pilihan: ["Hidup", "Mati"]),
+            new("apgar_score", "Skor Apgar", 20),
+            new("bb", "Berat Badan Bayi", 5),
+            new("pb", "Panjang Badan Bayi", 5),
+            new("kelainan", "Kelainan", 100),
+            new("ketuban", "Ketuban", 20),
+            new("placenta", "Plasenta", 20),
+            new("ukuran", "Ukuran Plasenta", 5),
+            new("tali_pusat", "Panjang Tali Pusat", 5),
+            new("insertio", "Insersio Tali Pusat", 20),
+            new("darah_keluar_kala_1", "Darah Keluar Kala I", 5, Bagian: "Perdarahan dan Kondisi Ibu"),
+            new("darah_keluar_kala_2", "Darah Keluar Kala II", 5),
+            new("darah_keluar_kala_3", "Darah Keluar Kala III", 5),
+            new("darah_keluar_kala_4", "Darah Keluar Kala IV", 5),
+            new("darah_keluar_jumlah", "Jumlah Darah Keluar", 5),
+            new("kondisi_umum", "Kondisi Umum", 100),
+            new("td", "Tekanan Darah", 8),
+            new("nadi", "Nadi", 5),
+            new("rr", "Frekuensi Napas", 5),
+            new("suhu", "Suhu", 5),
+            new("kontraksi_uterus", "Kontraksi Uterus", 100),
+            new("ppv", "Perdarahan per Vaginam", 100),
+            new("pengobatan", "Pengobatan", 600, Wajib: true),
+        ])
+    {
+        KolomTanggal = "mulai",
+        SatuPerKunjungan = true,
+        IkutKunciTanggal = false,
+        Kelompok = FormKlinisKatalog.Observasi,
+    };
+
     public static readonly FormKlinis AdmisiSkoringTolac = new(
         "btnAdmisiSkoringTOLAC", "Admisi & Skoring TOLAC", "admisi_skoring_tolac",
         "admisi_skoring_tolac", PemilikForm.Dokter,
@@ -1632,7 +1779,8 @@ internal static class FormLainLain
     };
 
     public static IReadOnlyList<FormKlinis> Semua =>
-        [PenilaianPasienTerminal, UjiFungsiKfr, PenatalaksanaanTerapiOkupasi, Hemodialisa, ChecklistKesiapanAnestesi, CatatanAnestesiSedasi, SignInSebelumAnestesi, SkorAldrettePascaAnestesi,
+        [PenilaianPasienTerminal, UjiFungsiKfr, PenatalaksanaanTerapiOkupasi, Hemodialisa, ChecklistKesiapanAnestesi, CatatanAnestesiSedasi,
+        SignInSebelumAnestesi, TimeOutSebelumInsisi, SignOutSebelumMenutupLuka, SkorAldrettePascaAnestesi,
             SkorStewardPascaAnestesi, SkorBromagePascaAnestesi, PenilaianTerapiWicara,
             PenilaianPsikologi, PenilaianPsikologiKlinis, PenilaianPreInduksi, PenilaianPreAnestesi, PenilaianPreOperasi, ChecklistPreOperasi, ChecklistPostOperasi,
             CatatanMpp, EvaluasiAwalMpp, PengkajianPaskaOperasi, EdukasiPasienKeluargaRalan, PenilaianUlangNyeri, CatatanAdimeGizi, AsuhanGizi,
@@ -1640,7 +1788,7 @@ internal static class FormLainLain
             PenilaianDerajatDehidrasi, PenilaianGrace, PenilaianBishop, PenilaianKorbanKekerasan, PenilaianFisioterapi,
             PenilaianTambahanBunuhDiri, PenilaianTambahanMelarikanDiri, PenilaianTambahanPerilakuKekerasan,
             ChecklistPemberianFibrinolitik,
-            LaporanTindakan, LayananKfr, AdmisiSkoringTolac, HasilPersalinanTolac];
+            LaporanTindakan, LayananKfr, DokumentasiTindakanEswl, CatatanPersalinan, AdmisiSkoringTolac, HasilPersalinanTolac];
 
     private static int Angka(IDictionary<string, string> isi, string kolom) =>
         isi.TryGetValue(kolom, out var teks) && int.TryParse(teks, out var nilai) ? nilai : 0;

@@ -76,7 +76,7 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | RM Rawat Jalan → Hasil Endoskopi → Hasil Endoskopi Faring/Laring | kurang | 19656 |
 | RM Rawat Jalan → Hasil Endoskopi → Hasil Endoskopi Hidung | kurang | 19657 |
 | RM Rawat Jalan → Hasil Endoskopi → Hasil Endoskopi Telinga | kurang | 19658 |
-| RM Rawat Jalan → Dokumentasi Tindakan ESWL | kurang | 19660 |
+| RM Rawat Jalan → Dokumentasi Tindakan ESWL | sebagian | 19660 |
 | RM Rawat Jalan → Pengkajian Psikologi | sebagian | 19661 |
 | RM Rawat Jalan → Pengkajian Psikologi Klinis | sebagian | 19662 |
 | RM Gawat Darurat → Triase Gawat Darurat | kurang | 1608 |
@@ -94,9 +94,9 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | RM Operasi → Pengkajian Pre Induksi | sebagian | 19592 |
 | RM Operasi → Check List Pre Operasi | sebagian | 19593 |
 | RM Operasi → Sign-In Sebelum Anestesi | sebagian | 19594 |
-| RM Operasi → Time-Out Sebelum Insisi | kurang | 19595 |
-| RM Operasi → Sign-Out Sebelum Menutup Luka | kurang | 19596 |
-| RM Operasi → Check List Post Operasi | kurang | 19597 |
+| RM Operasi → Time-Out Sebelum Insisi | sebagian | 19595 |
+| RM Operasi → Sign-Out Sebelum Menutup Luka | sebagian | 19596 |
+| RM Operasi → Check List Post Operasi | sebagian | 19597 |
 | RM Operasi → Pengkajian Pre Operasi | sebagian | 19598 |
 | RM Operasi → Catatan Anestesi-Sedasi | sebagian | 19599 |
 | RM Operasi → Pengkajian Pre Anestesi | sebagian | 19600 |
@@ -104,8 +104,8 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | RM Operasi → Skor Aldrette Pasca Anestesi | sebagian | 19602 |
 | RM Operasi → Skor Steward Pasca Anestesi | sebagian | 19603 |
 | RM Operasi → Skor Bromage Pasca Anestesi | sebagian | 19604 |
-| RM Operasi → Catatan Pengkajian Paska Operasi | kurang | 19605 |
-| RM Operasi → Catatan Observasi Ruang Operasi | kurang | 19606 |
+| RM Operasi → Catatan Pengkajian Paska Operasi | sebagian | 19605 |
+| RM Operasi → Catatan Observasi Ruang Operasi | sebagian | 19606 |
 | RM Unit Perawatan Khusus → Check List Kriteria Masuk HCU | sebagian | 1938 |
 | RM Unit Perawatan Khusus → Check List Kriteria Masuk ICU | sebagian | 1954 |
 | RM Unit Perawatan Khusus → Check List Kriteria Masuk NICU | sebagian | 19820 |
@@ -142,7 +142,7 @@ Sumber Java: simrskhanza/DlgReg.java. Nomor baris menunjukkan lokasi pemasangan 
 | Catatan & Monitoring → Intervensi Nyeri Non Farmakologi | kurang | 19698 |
 | Catatan & Monitoring → Catatan Keperawatan | kurang | 19699 |
 | Catatan & Monitoring → Admisi & Skoring TOLAC | sebagian | 19700 |
-| Catatan & Monitoring → Catatan Persalinan | kurang | 19701 |
+| Catatan & Monitoring → Catatan Persalinan | sebagian | 19701 |
 | Catatan & Monitoring → Observasi → Catatan Cek GDS | kurang | 19704 |
 | Catatan & Monitoring → Observasi → Monitoring Reaksi Tranfusi | kurang | 19705 |
 | Catatan & Monitoring → Observasi → Keseimbangan Cairan | kurang | 19706 |

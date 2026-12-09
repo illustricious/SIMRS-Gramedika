@@ -92,7 +92,9 @@ public class MenuCScreensTests
                     new AuthenticatedUser { IsAdminUtama = true })))
                 .Concat(SimrsGramedika.Data.RekamMedis.FormKlinisKatalog.Semua
                     .Where(f => f.Tile is "btnHemodialisa" or "btnChecklistKesiapanAnestesi" or "btnSkorAldrettePascaAnestesi"
-                        or "btnSkorStewardPascaAnestesi" or "btnSkorBromagePascaAnestesi")
+                        or "btnSkorStewardPascaAnestesi" or "btnSkorBromagePascaAnestesi"
+                        or "btnTimeOutSebelumInsisi" or "btnSignOutSebelumMenutupLuka" or "btnCatatanPersalinan"
+                        or "btnDokumentasiTindakanESWL" or "btnPenilaianAwalMedisRalanRehabMedik")
                     .Select(f => ("M_" + f.Tile, (PageView)new SimrsGramedika.UI.Modules.RekamMedis.FormKlinisView(
                         f, "R1", new AuthenticatedUser { IsAdminUtama = true }))))
                 .Append(("D_btnPermintaanStokObatPasien", (PageView)new SimrsGramedika.UI.Modules.Farmasi.PermintaanStokPasienView()))
@@ -624,7 +626,11 @@ public class MenuCScreensTests
             window.RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Dark;
             var izinAwal = AppSession.CurrentUser!.Permissions;
             AppSession.CurrentUser.Permissions = new HashSet<string>(izinAwal)
-                { "resep_obat", "resep_dokter", "bpjs_sep", "penilaian_psikologi", "penilaian_psikologi_klinis", "penilaian_pre_induksi", "penilaian_pre_operasi", "checklist_pre_operasi" };
+                {
+                    "resep_obat", "resep_dokter", "bpjs_sep", "penilaian_psikologi", "penilaian_psikologi_klinis",
+                    "penilaian_pre_induksi", "penilaian_pre_operasi", "checklist_pre_operasi",
+                    "checklist_post_operasi", "catatan_pengkajian_paska_operasi", "catatan_observasi_ruang_ok",
+                };
             grid.SelectedItem = second;
             grid.RaiseEvent(new ContextRequestedEventArgs { RoutedEvent = InputElement.ContextRequestedEvent });
             Dispatcher.UIThread.RunJobs();
@@ -632,7 +638,16 @@ public class MenuCScreensTests
             VerifyPopupStyle(menu, Assert.IsType<MenuItem>(menu.Items[0]), "#222E3B", "#2B3D53", "#9AC0F0");
             var operasi = Assert.IsType<MenuItem>(menu.Items[0]).Items.OfType<MenuItem>()
                 .Single(item => Equals(item.Header, "RM Operasi"));
-            foreach (var (label, tile) in new[] { ("Pengkajian Pre Induksi", "btnPenilaianPreInduksi"), ("Pengkajian Pre Operasi", "btnPenilaianPreOperasi"), ("Check List Pre Operasi", "btnChecklistPreOperasi") })
+            Assert.False(operasi.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Skor Steward Pasca Anestesi")).IsEnabled);
+            foreach (var (label, tile) in new[]
+            {
+                ("Pengkajian Pre Induksi", "btnPenilaianPreInduksi"),
+                ("Pengkajian Pre Operasi", "btnPenilaianPreOperasi"),
+                ("Check List Pre Operasi", "btnChecklistPreOperasi"),
+                ("Check List Post Operasi", "btnChecklistPostOperasi"),
+                ("Pengkajian Paska Operasi", "btnCatatanPengkajianPaskaOperasi"),
+                ("Observasi Ruang Operasi", "btnCatatanObservasiRuangOperasi"),
+            })
             {
                 var pilihanOperasi = operasi.Items.OfType<MenuItem>().Single(item => Equals(item.Header, label));
                 Assert.True(pilihanOperasi.IsEnabled);

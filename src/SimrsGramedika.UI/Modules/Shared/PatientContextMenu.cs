@@ -150,16 +150,27 @@ public static class PatientContextMenu
                 Screen("Penatalaksanaan Terapi Okupasi", "btnPenatalaksanaanTerapiOkupasi"));
 
             MenuItem OperasiMenu() => Group("RM Operasi",
-                Screen("Sign-In Sebelum Anestesi", "btnSignInSebelumAnestesi"),
-                Screen("Pengkajian Pre Anestesi", "btnPenilaianPreAnastesi"),
-                Screen("Catatan Anestesi-Sedasi", "btnCatatanAnastesiSedasi"),
-                Screen("Check List Kesiapan Anestesi", "btnChecklistKesiapanAnestesi"),
                 Screen("Pengkajian Pre Induksi", "btnPenilaianPreInduksi"),
-                Screen("Pengkajian Pre Operasi", "btnPenilaianPreOperasi"),
                 Screen("Check List Pre Operasi", "btnChecklistPreOperasi"),
+                Screen("Sign-In Sebelum Anestesi", "btnSignInSebelumAnestesi"),
+                Screen("Time-Out Sebelum Insisi", "btnTimeOutSebelumInsisi"),
+                Screen("Sign-Out Sebelum Menutup Luka", "btnSignOutSebelumMenutupLuka"),
+                Screen("Check List Post Operasi", "btnChecklistPostOperasi"),
+                Screen("Pengkajian Pre Operasi", "btnPenilaianPreOperasi"),
+                Screen("Catatan Anestesi-Sedasi", "btnCatatanAnastesiSedasi"),
+                Screen("Pengkajian Pre Anestesi", "btnPenilaianPreAnastesi"),
+                Screen("Check List Kesiapan Anestesi", "btnChecklistKesiapanAnestesi"),
                 Screen("Skor Aldrette Pasca Anestesi", "btnSkorAldrettePascaAnestesi"),
                 Screen("Skor Steward Pasca Anestesi", "btnSkorStewardPascaAnestesi"),
-                Screen("Skor Bromage Pasca Anestesi", "btnSkorBromagePascaAnestesi"));
+                Screen("Skor Bromage Pasca Anestesi", "btnSkorBromagePascaAnestesi"),
+                Screen("Pengkajian Paska Operasi", "btnCatatanPengkajianPaskaOperasi"),
+                Screen("Observasi Ruang Operasi", "btnCatatanObservasiRuangOperasi"));
+
+            MenuItem CatatanMonitoringMenu() => Group("Catatan & Monitoring",
+                Screen("Catatan Persalinan", "btnCatatanPersalinan"));
+
+            MenuItem DokumentasiEswlMenu() => Group("RM Rawat Jalan",
+                Screen("Dokumentasi Tindakan ESWL", "btnDokumentasiTindakanESWL"));
 
             var history = ActionItem("Riwayat Perawatan", PatientMenuAction.RiwayatPerawatan, Can("resume_pasien"));
             var identity = ActionItem("Identitas Pasien", PatientMenuAction.DataRekamMedis, Can("pasien"));
@@ -199,14 +210,9 @@ public static class PatientContextMenu
                 :
                 [
                     Group("Data Rekam Medis", [.. (kind is PatientMenuKind.Registration or PatientMenuKind.Emergency
-                            ? new[] { ScreeningMenu(), PenilaianLainMenu(), RehabilitasiMenu(), OperasiMenu() }
+                            ? new[] { ScreeningMenu(), PenilaianLainMenu(), RehabilitasiMenu(), OperasiMenu(), CatatanMonitoringMenu(), DokumentasiEswlMenu() }
                             : kind == PatientMenuKind.Visit && patient.IsInpatient
-                                ? new[] { Group("RM Operasi",
-                                    Screen("Sign-In Sebelum Anestesi", "btnSignInSebelumAnestesi"),
-                                    Screen("Pengkajian Pre Anestesi", "btnPenilaianPreAnastesi"),
-                                    Screen("Catatan Anestesi-Sedasi", "btnCatatanAnastesiSedasi"),
-                                    Screen("Check List Kesiapan Anestesi", "btnChecklistKesiapanAnestesi"),
-                                    Screen("Skor Bromage Pasca Anestesi", "btnSkorBromagePascaAnestesi")) }
+                                ? new[] { OperasiMenu(), CatatanMonitoringMenu() }
                                 : Array.Empty<MenuItem>()), identity,
                         kind == PatientMenuKind.Registration ? PatientReport("Resume Pasien", "btnResumePasien") : Entry("Resume Pasien"), history, FormulirMenu()]),
                     Group("Permintaan", kind == PatientMenuKind.Registration

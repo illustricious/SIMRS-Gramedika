@@ -4,9 +4,21 @@ Status 9 Desember 2026. Repo `illustricious/SIMRS-Gramedika`, branch `master`. A
 
 ## Posisi saat ini
 
+Penilaian Awal Medis Ralan Fisik & Rehabilitasi sudah mendukung tambah, ubah, hapus dan PDF melalui FormKlinis. Menu M, sidebar Rawat Jalan dan Formulir Rekam Medis membuka penilaian dari kunjungan terpilih. Perbedaan pilihan kesadaran antara Java dan skema tercatat di [audit rehabilitasi](../tracker/AUDIT_REKAM_MEDIS.md#penilaian-awal-medis-ralan-fisik--rehabilitasi---9-desember-2026). Transaksi MariaDB dan PDF belum diuji.
+
+Dokumentasi Tindakan ESWL sekarang bisa ditambah, diubah, dihapus dan dicetak dari Menu M atau kunjungan terpilih. Izin dokter pemilik dan batas 48 jam dari waktu selesai mengikuti Java. Build Debug, pemeriksaan skema dan izin tile, serta layar headless lulus. Transaksi MariaDB dan cetakan belum terverifikasi. Lihat [audit ESWL](../tracker/AUDIT_REKAM_MEDIS.md#dokumentasi-tindakan-eswl---9-desember-2026).
+
+Catatan Persalinan sudah bisa ditambah, diubah, dihapus dan dicetak dari kunjungan terpilih. Jalur akses tersedia lewat Menu M, sidebar Rawat Jalan serta Catatan & Monitoring di konteks pasien. Build, pemeriksaan skema dan layar headless lulus. CRUD pada fixture MariaDB belum diuji. Lihat [audit Catatan Persalinan](../tracker/AUDIT_REKAM_MEDIS.md#catatan-persalinan---9-desember-2026).
+
+Time-Out Sebelum Insisi dan Sign-Out Sebelum Menutup Luka sudah mendukung tambah, ubah, hapus dan PDF melalui FormKlinis. Keduanya bisa dibuka dari Menu M, sidebar Rawat Jalan dan submenu RM Operasi. Rincian akses dan cetak ada di [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md#time-out-sebelum-insisi-dan-sign-out-sebelum-menutup-luka---9-desember-2026).
+
+Submenu RM Operasi di Registrasi, IGD dan konteks Rawat Inap memakai daftar yang sama, mengikuti urutan 15 pilihan DlgReg Khanza. Formulir yang kini terhubung dari Registrasi mencakup Check List Post Operasi, Pengkajian Paska Operasi dan Observasi Ruang Operasi. Setiap pilihan tetap memakai izin formulir dan nomor rawat terpilih.
+
 Dashboard baca-saja Perjalanan Pasien ditambahkan pada sesi 113: Rawat Jalan hari ini dan Rawat Inap dengan kamar aktif, berikut indikator catatan klinis, order lab/radiologi, resep, serta pembayaran. Build Debug lulus; fixture, klik UI dan verifikasi dengan database operasional belum dilakukan. Rincian batas indikator ada di [audit dashboard](../tracker/AUDIT_PERJALANAN_PASIEN.md) dan [sesi 113](113-SESSION-2026-12-09.md).
 
-Peta statis mencatat 1.206/2.202 pasangan tabel-aksi tulis (55%); semua aksi untuk 400/743 jendela Java dan sedikitnya sebagian untuk 535. Angka adalah batas atas, bukan bukti setara alur. Detail di [audit peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md).
+Build Debug sesi 114 berhasil, dan `tools/uji-fixture.ps1` kemudian lulus seluruhnya di luar sandbox (fixture 118, alur 1, skema penuh 49, tanpa database 269).
+
+Peta statis mencatat 1.233/2.202 pasangan tabel-aksi tulis (56% dibulatkan), semua aksi untuk 409/743 jendela Java dan sedikitnya sebagian untuk 544. Angka ini merupakan batas atas pada tingkat tabel–aksi. Detail di [audit peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md).
 
 Perubahan terbaru yang belum dibangun atau diuji:
 
