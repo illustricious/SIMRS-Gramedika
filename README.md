@@ -51,7 +51,7 @@ Measured from tracked source files at commit `c2fd764` (9 December 2026). Line c
 First commit: 3 November 2026. The line counts of the two code bases are not a progress measure: many screens here are generated from
 short specifications, and covering a screen is far less than matching its behaviour.
 
-The current source version is `0.5.5-alpha`. It is tagged but has no published installers; see [Download](#download).
+The current source version is `0.5.5-alpha`. Only a Windows x64 installer is published for it; see [Download](#download).
 
 ## Progress
 
@@ -233,10 +233,11 @@ GitHub Actions checks that the tracker reports are up to date on each push. Pack
 
 ### Download
 
-Packages are on the [Releases page](https://github.com/illustricious/SIMRS-Gramedika/releases). The latest published
-[0.5.0 alpha](https://github.com/illustricious/SIMRS-Gramedika/releases/tag/v0.5.0-alpha.202612050856) has Windows x64, Linux x64 (DEB and RPM)
-and macOS (Intel and Apple Silicon) installers. They have not been installation-tested and predate this source tree. The Windows installer
-requires the .NET 10 runtime; macOS builds are not notarized. There is no 0.5.5 release yet.
+Packages are on the [Releases page](https://github.com/illustricious/SIMRS-Gramedika/releases). The latest,
+[0.5.5 alpha](https://github.com/illustricious/SIMRS-Gramedika/releases/tag/v0.5.5-alpha.202612091033), is a Windows x64 installer only.
+It needs the [.NET 10 Runtime (x64)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) installed separately and has not been
+installation-tested. Linux and macOS packages are available from the older
+[0.5.0 alpha](https://github.com/illustricious/SIMRS-Gramedika/releases/tag/v0.5.0-alpha.202612050856).
 
 To package it yourself, see [installer/README.md](installer/README.md).
 
