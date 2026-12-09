@@ -37,21 +37,21 @@ Measured on the upstream source snapshot `6da4e15` (2 November 2026) used as the
 
 ### The rewrite so far
 
-Measured from tracked source files at commit `528d326` (5 December 2026). Line counts include blank lines and comments.
+Measured from tracked source files at commit `c2fd764` (9 December 2026). Line counts include blank lines and comments.
 
 | Project | C# files | C# lines | Contents |
 |---|---:|---:|---|
-| `SimrsGramedika.UI` | 142 | 26,257 | Avalonia desktop app, plus 40 AXAML files (4,258 lines) |
-| `SimrsGramedika.Data` | 168 | 32,936 | Repositories, services, screen specifications, journals |
-| `SimrsGramedika.Tests` | 64 | 9,310 | xUnit tests, headless UI tests, database fixtures |
+| `SimrsGramedika.UI` | 143 | 26,856 | Avalonia desktop app, plus 40 AXAML files (4,304 lines) |
+| `SimrsGramedika.Data` | 168 | 34,366 | Repositories, services, screen specifications, journals |
+| `SimrsGramedika.Tests` | 64 | 9,442 | xUnit tests, headless UI tests, database fixtures |
 | `SimrsGramedika.Core` | 13 | 1,987 | Entities, authentication, legacy permission map (partly generated) |
 | `SimrsGramedika.Config` | 3 | 368 | Per-user connection profiles |
-| **Total** | **390** | **70,858** | 75,116 lines including AXAML |
+| **Total** | **391** | **73,019** | 77,323 lines including AXAML |
 
 First commit: 3 November 2026. The line counts of the two code bases are not a progress measure: many screens here are generated from
 short specifications, and covering a screen is far less than matching its behaviour.
 
-The [v0.5.0 alpha installer build](https://github.com/illustricious/SIMRS-Gramedika/actions/runs/47464508431) completed successfully for Windows x64, Linux x64 (DEB and RPM), and macOS Intel and Apple Silicon. Installers are available as GitHub Actions artifacts; installation has not yet been verified. The Windows installer requires the .NET 10 runtime; macOS builds are not notarized.
+The current source version is `0.5.5-alpha`. It is tagged but has no published installers; see [Download](#download).
 
 ## Progress
 
@@ -89,12 +89,12 @@ each category where they appear.
 ### 2. Feature parity: the long road
 
 The [feature tracker](docs/tracker/README.md) inventories the Java source and records evidence for every item that has been assessed.
-Status on 7 December 2026:
+Status on 9 December 2026:
 
 | Item type | Total | Complete | Partial | Missing | Deferred | Not yet audited |
 |---|---:|---:|---:|---:|---:|---:|
-| Actions (buttons and controls) | 10,673 | 13 | 753 | 180 | 1 | 9,726 |
-| Popup menu entries | 2,652 | 0 | 221 | 203 | 0 | 2,228 |
+| Actions (buttons and controls) | 10,673 | 13 | 770 | 163 | 1 | 9,726 |
+| Popup menu entries | 2,652 | 0 | 232 | 192 | 0 | 2,228 |
 | Windows | 1,294 | 0 | 49 | 0 | 0 | 1,245 |
 
 That is **1,420 of 14,619 non-tile items assessed (about 9.7%)**, and 13 marked complete. "Complete" requires evidence for the whole
@@ -104,10 +104,9 @@ flow, so working features often stay "partial". Current numbers are in the [gene
 ### 3. Static mapping of database writes
 
 The [function map](docs/tracker/PETA_FUNGSI.md) matches Java windows and write operations to code in this project.
-It identifies **1,182 of 2,202 table-and-write-operation pairs (54%)**, and all mapped writes for **389 of 743**
-Java windows that write data (529 have at least a partial mapping). The map was regenerated on 7 December 2026. This is an upper bound, not proven functional equivalence: matching a table and operation
-does not establish the same validation, workflow, accounting, permissions, or print output. The map predates the Asuhan Gizi
-form added in session 83, Hemodialisa in session 85, anesthesia readiness checklist in session 86, Aldrette and Steward scores in sessions 87–88, and Bromage score in session 89. Bridging, journals and stock history are excluded from this measure.
+It identifies **1,233 of 2,202 table-and-write-operation pairs (56%)**, and all mapped writes for **409 of 743**
+Java windows that write data (544 have at least a partial mapping). The map was regenerated on 9 December 2026. This is an upper bound, not proven functional equivalence: matching a table and operation
+does not establish the same validation, workflow, accounting, permissions, or print output. Bridging, journals and stock history are excluded from this measure.
 
 Menu L is deferred in this application; a separate bridging project exists, but its capabilities have not been mapped
 one by one against all 183 Menu L tiles.
@@ -122,8 +121,9 @@ have limits that are described in the audit documents.
 | Registration ([audit](docs/tracker/AUDIT_REGISTRASI.md)) | Register visits with Khanza queue numbering; new patients with Khanza medical record numbers; patient notes and status; deceased record; internal, incoming and outgoing referrals; sick-leave letter; letterhead printing |
 | Emergency | Registration and triage entry |
 | Outpatient ([audit](docs/tracker/AUDIT_RAWAT_JALAN.md)) | a tabbed visit page like the Java one; SOAPIE notes; doctor notes; doctor and staff procedures with journals; ICD-10/ICD-9 entry; send, edit and cancel prescriptions including compounded ones, lab and radiology requests; write and print the medical resume |
+| Dashboard ([audit](docs/tracker/AUDIT_PERJALANAN_PASIEN.md)) | Read-only patient journey view for today's outpatients and current inpatients, with indicators for clinical notes, orders, prescriptions and payment |
 | Inpatient ([audit](docs/tracker/AUDIT_RAWAT_INAP.md)) | Admission; SOAPIE; procedures with journals, including correction and deletion; obstetric and gynaecology exams; removal of wrongly entered room stays; mother and baby rooming-in with a combined bill; surgery charges with theatre drugs and operative reports; discharge summary and room release; discharge prescriptions from request to validation, handover, and full or partial return |
-| Medical records ([audit](docs/tracker/AUDIT_REKAM_MEDIS.md)) | Fill, edit, delete and print clinical forms, including Bromage, Steward and Aldrette recovery scores, specialty assessments, screenings, observation sheets, anesthesia readiness checklists, hemodialysis records, nutrition care, ADIME nutrition notes, geriatric, poisoning, infectious disease and low-immunity assessments, initial physiotherapy, fibrinolytic checklist, and suicide, elopement and violence risk assessments. Nutrition care follows Java for daily entries and BMI calculation. Hemodialysis entries follow Java for timestamped sessions and doctor ownership. The audit records each form's limits; manual and hospital-database validation remain open |
+| Medical records ([audit](docs/tracker/AUDIT_REKAM_MEDIS.md)) | Fill, edit, delete and print clinical forms, including Bromage, Steward and Aldrette recovery scores, specialty assessments, screenings, observation sheets, anesthesia readiness checklists, hemodialysis records, nutrition care, ADIME nutrition notes, geriatric, poisoning, infectious disease and low-immunity assessments, initial physiotherapy, fibrinolytic checklist, and suicide, elopement and violence risk assessments; pre-anesthesia assessment, anesthesia-sedation record, sign-in, time-out and sign-out surgical checklists, post-operative checklist, delivery record, ESWL documentation and the rehabilitation medical assessment. Nutrition care follows Java for daily entries and BMI calculation. Hemodialysis entries follow Java for timestamped sessions and doctor ownership. The audit records each form's limits; manual and hospital-database validation remain open |
 | Pharmacy | Validate outpatient and inpatient prescriptions including compounded ones, add or substitute drugs, cancel a validation, record outpatient handover; direct sales to registered patients, including batch and non-batch stock at one location; purchase drugs and supplies, return to supplier, and accept limited customer returns for paid over-the-counter sales. Stock transfer, stocktake, outgoing stock and requests are also available. Sales and returns have limits for VAT, compounded items, discounts and extra charges |
 | Laboratory and radiology | Record results; post journals on save and reverse them on delete |
 | Cashier ([audit](docs/tracker/AUDIT_PELAYANAN_INTI.md)) | Combined outpatient and inpatient billing and receipt reprint, for one payment account without admin fee; save a bill as a patient receivable with a down payment, record and cancel installments, discounts and write-offs; inpatient deposits, additional and reduced charges, direct medicine charges, and medicine returns/cancellation before billing in both visit types. Outpatient return is an extension because Khanza has no matching cashier action; reconcile its accounts before use. Returns after billing and rooming-in baby returns still need Khanza |
@@ -143,7 +143,7 @@ Referral letters, sick-leave letters and the outpatient resume carry a QR code i
 1. Run the transactions on a safe copy of a real hospital database and compare journals and stock with Khanza Java.
 2. Test concurrent use alongside Java clients.
 3. Close remaining core workflow gaps: outpatient deposits, partial billing, returns after billing and rooming-in baby returns.
-4. Continue the remaining medical record forms and close print/report parity; the latest addition is the Bromage recovery score. Verify clinical forms with synthetic fixtures and manual UI review ([session 89](docs/handover/89-SESSION-2026-12-07.md)).
+4. Continue the remaining medical record forms and close print/report parity; the latest additions are surgical, delivery, ESWL and rehabilitation forms. They still need manual UI and print review ([session 114](docs/handover/114-SESSION-2026-12-09.md)).
 5. Bridging (menu L), once specifications and test credentials are available.
 
 The working list is in [PRIORITAS.md](docs/tracker/PRIORITAS.md) (Indonesian).
@@ -213,15 +213,12 @@ On first start the app asks for the database connection (host, port, user, passw
 
 ### Tests
 
-Latest full local suite (5 December 2026):
+Latest full local suite (9 December 2026):
 
-- Synthetic MariaDB: **5 backup tests passed (1 skipped), 113 fixture tests, 1 outpatient support-flow test, and 49 full-schema tests passed**.
-- Without a database: **264 passed, 0 failed, 67 skipped**.
+- Synthetic MariaDB: **5 backup tests passed (1 skipped), 118 fixture tests, 1 outpatient support-flow test, and 49 full-schema tests passed**.
+- Without a database: **269 passed, 0 failed, 67 skipped**.
 
-On 7 December, regenerating the static function map ran the filtered `PetaFungsiDumpTests`: **1 passed**. The full fixture suite was not rerun.
-The session 83 Debug build also succeeded with **0 errors and 2 existing warnings** (CS8601, EF1002); no tests were run for that change.
-Session 84 published the local Windows x64 self-contained EXE `0.5.0-alpha.202612071212`; it remained running for a five-second startup check. Publish produced 6 existing warnings (CS8601, EF1002, four AVLN3001); no tests were run. The EXE and its SHA-256 are recorded in [handover 84](docs/handover/84-SESSION-2026-12-07.md); the artifact remains local and is not a GitHub release.
-The session 85 Debug build succeeded with **0 errors and 8 existing warnings**. The [session 86](docs/handover/86-SESSION-2026-12-07.md) incremental Debug build succeeded with **0 errors and 2 reported warnings** (CS8601, EF1002); the full compilation earlier in that session reported 8 existing warnings. No tests or fixtures were run for those changes.
+Passing tests do not cover every form or branch; screens were not clicked through and printed output was not reviewed.
 
 On Windows, `tools\uji-fixture.ps1` starts a temporary MariaDB and runs those suites and then the whole test project.
 Fixture tests are enabled with `SIMRS_<NAME>_FIXTURE_PORT` and expect empty local databases named `simrs_<name>_fixture`; see the
@@ -236,10 +233,10 @@ GitHub Actions checks that the tracker reports are up to date on each push. Pack
 
 ### Download
 
-Older packages are on the [Releases page](https://github.com/illustricious/SIMRS-Gramedika/releases). The latest published
-[0.4.5 alpha](https://github.com/illustricious/SIMRS-Gramedika/releases/tag/v0.4.5-alpha.202612011220) is Windows-only and predates this source tree.
-Builds for 0.5 alpha are available as [Actions artifacts](https://github.com/illustricious/SIMRS-Gramedika/actions/workflows/release.yml)
-when their workflow succeeds; the tag itself does not create a GitHub Release. Check the individual run for available packages.
+Packages are on the [Releases page](https://github.com/illustricious/SIMRS-Gramedika/releases). The latest published
+[0.5.0 alpha](https://github.com/illustricious/SIMRS-Gramedika/releases/tag/v0.5.0-alpha.202612050856) has Windows x64, Linux x64 (DEB and RPM)
+and macOS (Intel and Apple Silicon) installers. They have not been installation-tested and predate this source tree. The Windows installer
+requires the .NET 10 runtime; macOS builds are not notarized. There is no 0.5.5 release yet.
 
 To package it yourself, see [installer/README.md](installer/README.md).
 
