@@ -1,5 +1,29 @@
 # Audit formulir rekam medis (29 November 2026)
 
+## Pengkajian Awal Keperawatan Ralan Geriatri — 10 Desember 2026
+
+Form `penilaian_awal_keperawatan_ralan_geriatri` memakai FormKlinis untuk satu catatan per kunjungan, pemilik petugas, hak `penilaian_awal_keperawatan_ralan_geriatri`, dan 77 isian sesuai seluruh kolom non-kunci pada skema. Daftar masalah dan rencana memakai tabel relasi Geriatri; rencana disaring menurut masalah yang dipilih.
+
+Pilihan edukasi dan Frailty Phenotype mengikuti `RMPenilaianAwalKeperawatanRalanGeriatri.java`. Nilai setiap item Frailty memakai indeks pilihan Java, skor total dijumlahkan, dan statusnya mengikuti batas Java: 0 Sehat, 1–2 Sedikit Lemah, 3–4 Lemah, di atas 4 Sangat Lemah. BMI dan skor skrining gizi juga mengikuti pola form Keperawatan Ralan umum. Java mewajibkan Keluhan Utama, RPD, RPO dan petugas; waktu registrasi, pemilik, izin, dan batas perubahan mengikuti FormKlinis. Cetak menggunakan PDF umum, bukan Jasper khusus.
+
+Pemetaan statis dilengkapi dump spesifikasi sementara untuk tabel utama dan dua relasi, karena parser belum menurunkan `FormKlinis.Rincian` secara otomatis. Build Data Debug berhasil; fixture, PDF, dan klik UI belum diverifikasi.
+
+## Pengkajian Awal Keperawatan IGD — 10 Desember 2026
+
+Form `penilaian_awal_keperawatan_igd` memakai FormKlinis untuk satu catatan per kunjungan, pemilik petugas, izin `penilaian_awal_keperawatan_igd`, dan 66 isian yang tersimpan oleh `RMPenilaianAwalKeperawatanIGD.java`. Daftar masalah dan rencana ditulis ke `penilaian_awal_keperawatan_igd_masalah` dan `penilaian_awal_keperawatan_ralan_rencana_igd` dalam transaksi yang sama dengan catatan utama; rencana mengikuti masalah terpilih.
+
+Kolom tambahan FHIR pada tabel utama dibiarkan mengikuti default skema, seperti isi kosong yang dikirim Java. Relasi masalah mengisi `id_condition_masalah` dan rencana mengisi `id_careplan_rencana` dengan `-`, sesuai literal SQL Java. Mesin `RincianKlinis` kini mendukung nilai tetap untuk kolom tambahan. Isian wajib, pilihan enum, batas teks, kepemilikan petugas, batas 48 jam, waktu registrasi, dan kunci tanggal mengikuti Java.
+
+Build Debug lulus dengan tujuh peringatan di berkas lain. Ke-66 kolom isian cocok dengan urutan simpan Java. Peta statis ditambah spesifikasi sementara untuk relasi anak. Fixture MariaDB, PDF khusus Jasper, dan klik UI belum diuji.
+
+## Pengkajian Awal Keperawatan Gigi — 10 Desember 2026
+
+Form `penilaian_awal_keperawatan_gigi` memakai FormKlinis untuk satu catatan per kunjungan, pemilik petugas, hak `penilaian_awal_keperawatan_gigi`, dan 57 kolom sesuai urutan simpan `RMPenilaianAwalKeperawatanGigi.java`. Dua daftar anak menyimpan masalah (`penilaian_awal_keperawatan_gigi_masalah`) dan rencana (`penilaian_awal_keperawatan_ralan_rencana_gigi`) dalam transaksi yang sama dengan formulir. Rencana keperawatan disaring menurut masalah yang dipilih; relasi dan master memakai FK yang sesuai pada skema.
+
+Enum, panjang kolom, label, Keluhan Utama dan Petugas wajib, serta batas ubah/hapus 48 jam, pemeriksaan waktu registrasi, dan kunci tanggal mengikuti handler Java. BMI dihitung dari BB dan TB, dibulatkan satu desimal; hasil risiko jatuh tetap dipilih manual. Form tersedia lewat katalog Formulir Rekam Medis dan memakai PDF umum FormKlinis, bukan Jasper khusus gigi.
+
+Build Debug lulus dengan tujuh peringatan di berkas lain. Regenerasi peta fungsi menjalankan satu tes layar headless dan lulus. Fixture MariaDB, CRUD terisolasi, PDF dan klik UI belum diuji. Peta statis belum mengenali konfigurasi tabel anak generik `Rincian`, sehingga dua tabel anak masih ditandai belum disentuh.
+
 ## Pengkajian Level Kecemasan Rawat Inap Anak — 9 Desember 2026
 
 Formulir `penilaian_level_kecemasan_ranap_anak` kini memakai FormKlinis untuk mencatat 84 gejala bernilai 0–4, total skor, dan keterangan. Definisi kolom, urutan simpan, bagian formulir, serta batas kategori mengikuti `RMPenilaianLevelKecemasanRanapAnak.java`; pemiliknya petugas dengan izin `penilaian_level_kecemasan_ranap_anak`. Seperti handler Java, ubah/hapus mengikuti kepemilikan petugas dan tidak menambahkan batas 48 jam, pemeriksaan waktu registrasi, atau kunci tanggal mundur.

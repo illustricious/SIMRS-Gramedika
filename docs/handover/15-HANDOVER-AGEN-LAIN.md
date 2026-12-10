@@ -4,7 +4,7 @@ Status 10 Desember 2026. Repo `illustricious/SIMRS-Gramedika`, branch `master`. 
 
 ## Posisi saat ini
 
-Commit setelah sesi 114: `53af194` menambah komunikasi antarunit, rekonsiliasi obat, reaksi transfusi dan transfer antar ruang; `58c3d88` menambah Surat Kontrol serta 14 formulir hasil pemeriksaan penunjang. `58c3d88` lokal dan belum di-push. Sesi 115 menambahkan Pengkajian Level Kecemasan Rawat Inap Anak; sesi 116 Penilaian MCU; sesi 117 Penilaian Awal Medis Hemodialisa; sesi 118 Keperawatan Ralan Mata; sesi 119 Keperawatan Ralan Umum dengan dua relasi anak. Perubahan sesi 115–119 belum di-commit. Build Debug lulus; fixture MariaDB, PDF dan klik UI belum dijalankan. Lihat [sesi 115](115-SESSION-2026-12-09.md), [sesi 116](116-SESSION-2026-12-09.md), [sesi 117](117-SESSION-2026-12-09.md), [sesi 118](118-SESSION-2026-12-10.md), [sesi 119](119-SESSION-2026-12-10.md) dan [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md).
+Commit setelah sesi 114: `53af194` menambah komunikasi antarunit, rekonsiliasi obat, reaksi transfusi dan transfer antar ruang; `58c3d88` menambah Surat Kontrol serta 14 formulir hasil pemeriksaan penunjang. Commit `b7587a2` memuat sesi 115–119: kecemasan anak, MCU, Hemodialisa, Keperawatan Mata dan Keperawatan Ralan Umum. Commit terbaru `7c932f9` memuat sesi 120–122: Keperawatan Gigi, Keperawatan IGD beserta sentinel Care Plan, dan Keperawatan Ralan Geriatri. Build Data Debug sesi 122 lulus; fixture, PDF, dan klik UI Geriatri belum dijalankan. Lihat [sesi 115](115-SESSION-2026-12-09.md), [sesi 116](116-SESSION-2026-12-09.md), [sesi 117](117-SESSION-2026-12-09.md), [sesi 118](118-SESSION-2026-12-10.md), [sesi 119](119-SESSION-2026-12-10.md), [sesi 120](120-SESSION-2026-12-10.md), [sesi 121](121-SESSION-2026-12-10.md), [sesi 122](122-SESSION-2026-12-10.md) dan [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md).
 
 Penilaian Awal Medis Ralan Fisik & Rehabilitasi sudah mendukung tambah, ubah, hapus dan PDF melalui FormKlinis. Menu M, sidebar Rawat Jalan dan Formulir Rekam Medis membuka penilaian dari kunjungan terpilih. Perbedaan pilihan kesadaran antara Java dan skema tercatat di [audit rehabilitasi](../tracker/AUDIT_REKAM_MEDIS.md#penilaian-awal-medis-ralan-fisik--rehabilitasi---9-desember-2026). Transaksi MariaDB dan PDF belum diuji.
 
@@ -20,20 +20,11 @@ Dashboard baca-saja Perjalanan Pasien ditambahkan pada sesi 113: Rawat Jalan har
 
 Build Debug sesi 114 berhasil, dan `tools/uji-fixture.ps1` kemudian lulus seluruhnya di luar sandbox (fixture 118, alur 1, skema penuh 49, tanpa database 269).
 
-Peta statis terbaru mencatat 1.328/2.202 pasangan tabel-aksi tulis (60%), seluruh aksi untuk 422/743 jendela Java dan minimal sebagian untuk 571. Peta memasukkan Keperawatan Mata dan Keperawatan Ralan Umum beserta tabel anaknya. Angka merupakan batas atas: tabel-aksi yang sama belum membuktikan kesetaraan validasi atau cetak. Detail di [audit peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md).
+Peta statis terbaru mencatat 1.340/2.202 pasangan tabel-aksi tulis (61%), seluruh aksi untuk 423/743 jendela Java dan minimal sebagian untuk 574. Peta memasukkan aksi tabel anak Gigi, IGD, dan Geriatri dari dump spesifikasi sementara karena parser belum membaca `RincianKlinis` otomatis. Angka merupakan batas atas: tabel-aksi yang sama belum membuktikan kesetaraan validasi atau cetak. Detail di [audit peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md) dan [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md).
 
-Perubahan terbaru yang belum dibangun atau diuji:
+Verifikasi lanjutan untuk sesi 120–122 masih terbuka: fixture MariaDB sintetis, klik UI, dan tampilan PDF untuk tiga formulir keperawatan. Build Debug telah berhasil; peta fungsi menambahkan tabel relasi dari dump sementara sebab parser belum membaca `FormKlinis.Rincian` secara langsung. Satu test layar headless sempat terpicu otomatis saat peta dibuat di sesi 120 dan lulus; sesi 122 tidak menjalankan test. Jangan jalankan generator peta tanpa `--spek` bila tidak ingin pemanggilan test otomatisnya.
 
-- Registrasi dapat membatasi dokter menurut poli dan hari praktik jika `JADWALDOKTERDIREGISTRASI=aktif`.
-- Jadwal Praktik mendukung tambah, ubah dan hapus. Update menggunakan kunci jadwal lama; hapus meminta konfirmasi.
-- Display antrean mendukung hapus pengumuman dan gambar, dengan pemeriksaan izin serta konfirmasi.
-- Peta mengenali aksi tabel dinamis `runtext` dan `runtextapotek`.
-- Pengkajian Pre Anestesi kini memakai FormKlinis untuk tambah, ubah, hapus dan cetak; sesi 109 belum dibangun atau diuji.
-- Catatan Anestesi-Sedasi kini memakai FormKlinis dengan data tim operasi, pemeriksaan, monitoring, ASA dan rencana anestesi; sesi 110 belum dibangun atau diuji.
-- Pintasan tiga form anestesi kini tersedia di menu sidebar Rawat Jalan dan submenu RM Operasi pada konteks Registrasi/IGD dan Rawat Inap; sesi 111 belum dibangun atau diuji.
-- Sign-In Sebelum Anestesi kini mendukung tambah/ubah/hapus di FormKlinis, dengan pemilik Petugas OK atau dokter anestesi; sesi 112 belum dibangun atau diuji.
-
-Lihat [sesi 100-105 dan 109-112](README.md#mulai-sesi-berikutnya), [audit Registrasi](../tracker/AUDIT_REGISTRASI.md), [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md), dan [prioritas](../tracker/PRIORITAS.md). Perubahan sesi 100-112 menjadi bagian workspace saat ini. EXE dan beberapa direktori publish lama masih ada di `dist/` (diabaikan Git); jangan hapus tanpa diminta. Folder fixture sekitar 3 GB juga tidak disentuh karena proses `mysqld` sedang berjalan. EXE tidak disimpan di Git.
+EXE dan beberapa direktori publish lama masih ada di `dist/` (diabaikan Git); jangan hapus tanpa diminta. Folder fixture sekitar 3 GB tidak disentuh karena proses `mysqld` sedang berjalan. EXE tidak disimpan di Git.
 
 ## Mulai bekerja
 
@@ -54,7 +45,7 @@ Lihat [sesi 100-105 dan 109-112](README.md#mulai-sesi-berikutnya), [audit Regist
 
 ## Batas verifikasi saat ini
 
-Fitur sesi 100-105 dan 109 belum dibangun, dijalankan lewat UI, atau diuji fixture pada sesi ini. Database rumah sakit dan penggunaan berdampingan dengan klien Java belum diuji. Peta fungsi membaca pasangan tabel-aksi secara statis; ia tidak memastikan validasi, jurnal, cetak, izin, atau semua cabang alur setara.
+Fixture MariaDB, cetak PDF, klik UI, database rumah sakit, dan penggunaan berdampingan dengan klien Java untuk sesi 120–122 belum diverifikasi. Peta fungsi membaca pasangan tabel-aksi secara statis; ia tidak memastikan validasi, jurnal, cetak, izin, atau semua cabang alur setara.
 
 ## Keputusan pemilik
 

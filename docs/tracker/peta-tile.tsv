@@ -774,16 +774,16 @@ M	btnMasterRencanaKeperawatanGeriatri	Master Rencana Keperawatan Geriatri	Master
 M	btnMasterMasalahKeperawatanNeonatus	Master Masalah Keperawatan Neonatus	MasterMasalahKeperawatanNeonatus	ya	master	tulis ada
 M	btnMasterRencanaKeperawatanNeonatus	Master Rencana Keperawatan Neonatus	MasterRencanaKeperawatanNeonatus	ya	master	tulis ada
 M	btnMasterImunisasi	Master Imunisasi	MasterImunisasi	ya	master	tulis ada
-M	btnPenilaianAwalKeperawatanRalan	Awal Keperawatan Ralan Umum	RMPenilaianAwalKeperawatanRalan	ya	formulir	tulis ada
+M	btnPenilaianAwalKeperawatanRalan	Awal Keperawatan Ralan Umum	RMPenilaianAwalKeperawatanRalan	ya	formulir	tulis sebagian
 M	btnPenilaianAwalKeperawatanRanap	Awal Keperawatan Ranap Umum	RMPenilaianAwalKeperawatanRanap	ya	baca saja	hanya baca
-M	btnPenilaianAwalKeperawatanIGD	Awal Keperawatan IGD	RMPenilaianAwalKeperawatanIGD	ya	baca saja	hanya baca
-M	btnPenilaianAwalKeperawatanGigi	Awal Keperawatan Gigi	RMPenilaianAwalKeperawatanGigi	ya	baca saja	hanya baca
+M	btnPenilaianAwalKeperawatanIGD	Awal Keperawatan IGD	RMPenilaianAwalKeperawatanIGD	ya	formulir	tulis ada
+M	btnPenilaianAwalKeperawatanGigi	Awal Keperawatan Gigi	RMPenilaianAwalKeperawatanGigi	ya	formulir	tulis ada
 M	btnPenilaianAwalKeperawatanKebidanan	Awal Keperawatan Ralan Kebidanan	RMPenilaianAwalKeperawatanKebidanan	ya	baca saja	hanya baca
 M	btnPenilaianAwalKeperawatanKebidananRanap	Awal Keperawatan Ranap Kebidanan	RMPenilaianAwalKeperawatanKebidananRanap	ya	baca saja	hanya baca
 M	btnPenilaianAwalRalanBayi	Awal Keperawatan Ralan Bayi/Anak	RMPenilaianAwalKeperawatanBayiAnak	ya	baca saja	hanya baca
 M	btnPenilaianAwalKeperawatanRanapBayiAnak	Awal Keperawatan Ranap Bayi/Anak	RMPenilaianAwalKeperawatanRanapBayiAnak	ya	baca saja	hanya baca
 M	btnPenilaianAwalKeperawatanRalanPsikiatri	Awal Keperawatan Ralan Psikiatri	RMPenilaianAwalKeperawatanRalanPsikiatri	ya	baca saja	hanya baca
-M	btnPenilaianAwalKeperawatanRalanGeriatri	Awal Keperawatan Ralan Geriatri	RMPenilaianAwalKeperawatanRalanGeriatri	ya	baca saja	hanya baca
+M	btnPenilaianAwalKeperawatanRalanGeriatri	Awal Keperawatan Ralan Geriatri	RMPenilaianAwalKeperawatanRalanGeriatri	ya	formulir	tulis ada
 M	btnPenilaianAwalKeperawatanRanapNeonatus	Awal Keperawatan Ranap Neonatus	RMPenilaianAwalKeperawatanRanapNeonatus	ya	baca saja	hanya baca
 M	btnPenilaianAwalMedisIGD	Awal Medis IGD	RMPenilaianAwalMedisIGD	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisRalanIGDPsikiatri	Awal Medis IGD Psikiatri	RMPenilaianAwalMedisIGDPsikiatri	ya	formulir	tulis ada

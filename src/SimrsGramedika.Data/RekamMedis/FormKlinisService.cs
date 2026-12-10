@@ -238,7 +238,11 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
             {
                 try
                 {
-                    await db.ExecAsync($"INSERT INTO {rincian.Tabel} (no_rawat,{rincian.KolomKode}) VALUES (@p0,@p1)", noRawat, item);
+                    if (rincian.KolomNilaiTambahan is { Length: > 0 } kolomTambahan)
+                        await db.ExecAsync($"INSERT INTO {rincian.Tabel} (no_rawat,{rincian.KolomKode},{kolomTambahan}) VALUES (@p0,@p1,@p2)",
+                            noRawat, item, rincian.NilaiTambahan ?? "");
+                    else
+                        await db.ExecAsync($"INSERT INTO {rincian.Tabel} (no_rawat,{rincian.KolomKode}) VALUES (@p0,@p1)", noRawat, item);
                 }
                 catch (MySqlException ex) when (ex.Number == 1452)
                 {

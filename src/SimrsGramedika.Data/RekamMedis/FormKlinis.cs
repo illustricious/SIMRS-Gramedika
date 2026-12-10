@@ -14,7 +14,8 @@ public sealed record IsianKlinis(string Kolom, string Label, int Maks = 0, strin
 
 /// <summary>Daftar kode pilihan yang disimpan pada tabel anak berkunci no_rawat.</summary>
 public sealed record RincianKlinis(string Tabel, string KolomKode, string Judul, string LookupSql,
-    string? TileMaster = null, string? TerkaitDenganTabel = null);
+    string? TileMaster = null, string? TerkaitDenganTabel = null, string? KolomNilaiTambahan = null,
+    string? NilaiTambahan = null);
 
 /// <summary>
 /// Definisi satu formulir rekam medis Khanza berpola "satu tabel, banyak catatan per kunjungan":
@@ -277,7 +278,9 @@ public static class FormKlinisKatalog
             .. FormObservasi.Semua, .. FormEws.Semua, .. FormPenilaianAwalMedis.Semua,
             .. FormSkrining.Semua, .. FormLainLain.Semua, .. FormPenunjang.Semua, FormKecemasan.LevelKecemasanRanapAnak,
             FormMcu.PenilaianMcu, FormHemodialisa.PenilaianAwal, FormKeperawatanMata.PenilaianAwal,
-            FormKeperawatanRalan.PenilaianAwal, KonselingFarmasi];
+            FormKeperawatanRalan.PenilaianAwal, FormKeperawatanGigi.PenilaianAwal, FormKeperawatanIgd.PenilaianAwal,
+            FormKeperawatanGeriatri.PenilaianAwal,
+            KonselingFarmasi];
 
     public static FormKlinis? Cari(string? tile) => Semua.FirstOrDefault(f => f.Tile == tile);
 }

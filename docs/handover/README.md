@@ -6,9 +6,9 @@ Status 8 Desember 2026. Repo GitHub `illustricious/SIMRS-Gramedika`, branch `mas
 
 Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOVER-AGEN-LAIN.md).
 
-Sesi terbaru: [log 119](119-SESSION-2026-12-10.md) mencatat Keperawatan Ralan Umum dengan dua daftar relasi. Build Debug lulus; fixture, PDF dan klik UI belum dijalankan. Log 115–118 mencatat formulir kecemasan anak, MCU, Hemodialisa dan Keperawatan Mata yang masih lokal.
+Sesi terbaru: [log 122](122-SESSION-2026-12-10.md) mencatat Keperawatan Ralan Geriatri. [Log 121](121-SESSION-2026-12-10.md) mencatat Keperawatan IGD dan dukungan sentinel pada kolom tambahan relasi; [log 120](120-SESSION-2026-12-10.md) mencatat Keperawatan Gigi. Build Data Debug sesi 122 lulus; fixture, PDF dan klik UI Geriatri belum dijalankan. Satu tes headless pada sesi 120 dijalankan otomatis generator peta dan lulus; tidak ada tes dijalankan sesi 122. Log 115–119 tercakup di commit `b7587a2`; sesi 120–122 di commit `7c932f9`.
 
-1. Buka [handover terbaru](15-HANDOVER-AGEN-LAIN.md) dan [log sesi 105](105-SESSION-2026-12-08.md), [sesi 104](104-SESSION-2026-12-08.md), [sesi 103](103-SESSION-2026-12-08.md) untuk progres. Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
+1. Buka [handover terbaru](15-HANDOVER-AGEN-LAIN.md) dan [log sesi terbaru](122-SESSION-2026-12-10.md). Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
 2. Cek `git status --short` dan `git log -5 --oneline`. Commit source, EXE lokal di `dist/`, dan release GitHub adalah tiga hal terpisah.
 3. Jalankan `powershell -ExecutionPolicy Bypass -File tools\uji-fixture.ps1` untuk memastikan keadaan awal ([runbook](01-RUNBOOK.md#skrip-tes-fixture)).
 4. Buka [peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md), [tracker HTML](../tracker/GRAFIK.html) dan [prioritas](../tracker/PRIORITAS.md). Angka 1.041 dari 1.224 adalah cakupan tile yang punya layar, bukan kesetaraan fungsi. Tile Menu L yang ditunda berjumlah 183; pemilik menyiapkan bridging sebagai aplikasi terpisah ([log 12](12-SESSION-2026-11-27.md#bridging-di-aplikasi-terpisah)).
@@ -47,10 +47,13 @@ Sesi terbaru: [log 119](119-SESSION-2026-12-10.md) mencatat Keperawatan Ralan Um
 | [Log 117](117-SESSION-2026-12-09.md) | Penilaian Awal Medis Hemodialisa dan tanggal kondisional |
 | [Log 118](118-SESSION-2026-12-10.md) | Pengkajian Awal Keperawatan Ralan Mata dengan daftar masalah |
 | [Log 119](119-SESSION-2026-12-10.md) | Pengkajian Awal Keperawatan Ralan Umum dengan masalah dan rencana |
+| [Log 120](120-SESSION-2026-12-10.md) | Pengkajian Awal Keperawatan Gigi dengan masalah dan rencana |
+| [Log 121](121-SESSION-2026-12-10.md) | Pengkajian Awal Keperawatan IGD dengan masalah dan rencana |
+| [Log 122](122-SESSION-2026-12-10.md) | Pengkajian Awal Keperawatan Ralan Geriatri dengan Frailty Phenotype |
 | [Handover agen lain](15-HANDOVER-AGEN-LAIN.md) | Posisi, aturan pemilik, lingkungan, uji klik dan pekerjaan berikutnya |
 
 ## Posisi terakhir
 
-Peta statis terakhir mencatat 1.206/2.202 pasangan tabel-aksi (55%) dan belum mencakup sesi 109-112. Sesi terbaru menambahkan Sign-In Sebelum Anestesi ke FormKlinis; sesi 111 menambahkan pintasan konteks RM Operasi. Perubahan belum dibangun atau diuji. Rincian ada di [sesi 112](112-SESSION-2026-12-08.md), [sesi 111](111-SESSION-2026-12-08.md), dan [sesi 110](110-SESSION-2026-12-08.md).
+Peta statis terakhir mencatat 1.340/2.202 pasangan tabel-aksi tulis (61%), dengan 423/743 jendela selesai dan 574/743 minimal sebagian. Aksi anak Gigi, IGD, dan Geriatri dilengkapi spesifikasi sementara karena generator belum membaca `RincianKlinis` langsung dari katalog. Perubahan terbaru ada di [sesi 122](122-SESSION-2026-12-10.md).
 
 Build lama masih berada di `dist/` dan belum masuk Git; penghapusannya diblokir kebijakan otomatis. Data fixture lokal tidak dihapus karena proses `mysqld` masih berjalan. Log sesi terindeks di atas dipertahankan sebagai arsip, sementara ringkasan status lama yang berulang telah diringkas.
