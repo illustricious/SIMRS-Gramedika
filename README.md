@@ -108,6 +108,35 @@ It identifies **1,345 of 2,202 table-and-write-operation pairs (61%)**, and all 
 Java windows that write data (576 have at least a partial mapping). The map was regenerated on 10 December 2026. The per-tile view (all 1,224 dashboard tiles with their Java window, whether Java writes data, and the Gramedika screen) is in [peta-tile.tsv](docs/tracker/peta-tile.tsv). This is an upper bound, not proven functional equivalence: matching a table and operation
 does not establish the same validation, workflow, accounting, permissions, or print output. Bridging, journals and stock history are excluded from this measure.
 
+#### Tiles by write capability, per menu
+
+Only tiles whose Java window writes data are counted. "Generic form" means an editable master or form screen; "custom screen" means a purpose-built screen (see its audit for write coverage); "display only" means Java writes data but Gramedika only shows it; "deferred" is Menu L; "?" means the Java window could not be traced from `frmUtama`. The per-tile list is [peta-tile.tsv](docs/tracker/peta-tile.tsv).
+
+| Menu | Tiles | Java writes data | Generic form | Custom screen | Display only | Deferred | ? |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A | 34 | 32 | 8 | 23 | 1 | 0 | 1 |
+| B | 16 | 14 | 0 | 14 | 0 | 0 | 0 |
+| C | 61 | 41 | 39 | 2 | 0 | 0 | 2 |
+| D | 75 | 33 | 11 | 12 | 10 | 0 | 0 |
+| E | 33 | 15 | 5 | 0 | 10 | 0 | 0 |
+| F | 27 | 13 | 4 | 0 | 9 | 0 | 0 |
+| G | 28 | 27 | 16 | 0 | 11 | 0 | 0 |
+| H | 3 | 2 | 1 | 1 | 0 | 0 | 0 |
+| I | 60 | 2 | 1 | 0 | 1 | 0 | 1 |
+| J | 96 | 6 | 4 | 0 | 2 | 0 | 0 |
+| K | 87 | 54 | 22 | 0 | 32 | 0 | 0 |
+| L | 183 | 97 | 0 | 0 | 0 | 97 | 3 |
+| M | 255 | 242 | 216 | 6 | 20 | 0 | 1 |
+| N | 11 | 11 | 2 | 0 | 9 | 0 | 0 |
+| O | 113 | 0 | 0 | 0 | 0 | 0 | 0 |
+| P | 45 | 43 | 12 | 1 | 30 | 0 | 0 |
+| Q | 16 | 12 | 10 | 0 | 2 | 0 | 0 |
+| R | 10 | 10 | 9 | 0 | 1 | 0 | 0 |
+| S | 25 | 18 | 5 | 0 | 13 | 0 | 0 |
+| T | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
+| U | 30 | 29 | 21 | 8 | 0 | 0 | 0 |
+| **Total** | **1224** | **717** | **402** | **67** | **151** | **97** | **8** |
+
 Menu L is deferred in this application; a separate bridging project exists, but its capabilities have not been mapped
 one by one against all 183 Menu L tiles.
 
