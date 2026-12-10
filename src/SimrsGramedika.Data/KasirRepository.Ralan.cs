@@ -92,10 +92,7 @@ public partial class KasirRepository
                 EXISTS(SELECT 1 FROM temporary_tambahan_potongan WHERE no_rawat={noRawat})
             ) AS Value
             """).SingleAsync(ct);
-        var bhpTidakDicentang = operasi.Any(r => r.Jenis == Obat && r.Total > 0) && await db.Database.SqlQuery<bool>($"""
-            SELECT (centangobatralan='No') IS TRUE AS Value FROM set_nota LIMIT 1
-            """).FirstOrDefaultAsync(ct);
-        var alasan = unsupported || bhpTidakDicentang || rows.Any(NilaiTidakWajar) ? BayarDiKhanza
+        var alasan = unsupported || rows.Any(NilaiTidakWajar) ? BayarDiKhanza
             : rows.Sum(r => r.Total) < 0 ? PotonganBerlebih
             : pending ? "Resep atau permintaan penunjang masih menunggu proses. Selesaikan atau batalkan permintaan sebelum pelunasan."
             : null;

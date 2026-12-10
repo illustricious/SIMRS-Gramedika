@@ -88,17 +88,21 @@ public partial class KasirRepository
         if (nomor.Length > 20 || !nomor.StartsWith(noRawat, StringComparison.Ordinal))
             throw new ArgumentException("Nomor retur tidak cocok dengan kunjungan.");
 
+        // Bayi rawat gabung ditagih lewat kunjungan ibu: kunci ibu lebih dulu, lalu bayi, agar urutan kunci selalu sama.
+        var ibu = await IbuRawatGabungAsync(noRawat, ct);
+        if (ibu is not null)
+        {
+            if (!ranap) throw new InvalidOperationException("Bayi rawat gabung hanya memiliki kunjungan rawat inap.");
+            var regIbu = await KunjunganRanap.KunciAsync(db, ibu, ct);
+            if (regIbu.Status == SimrsGramedika.Core.Entities.StatusRegistrasi.Batal || await SudahDiverifikasiAsync(ibu, regIbu.StatusBayar, ct))
+                throw new InvalidOperationException("Tagihan ibu sudah diverifikasi; retur obat bayi harus diselesaikan di Khanza.");
+        }
         var reg = await KunjunganRanap.KunciAsync(db, noRawat, ct);
         var statusKunjungan = ranap ? SimrsGramedika.Core.Entities.StatusLanjut.RawatInap : SimrsGramedika.Core.Entities.StatusLanjut.RawatJalan;
         if (reg.StatusLanjut != statusKunjungan || reg.Status == SimrsGramedika.Core.Entities.StatusRegistrasi.Batal)
             throw new InvalidOperationException($"Retur obat ini hanya dapat dibuat untuk kunjungan {(ranap ? "rawat inap" : "rawat jalan")} yang aktif.");
         if (reg.NoRekamMedis != noRm) throw new InvalidOperationException("Data pasien berubah. Muat ulang kunjungan.");
-        if (reg.StatusBayar == SimrsGramedika.Core.Entities.StatusBayar.SudahBayar
-            || await TagihanKunjungan.SudahDitagihAsync(db, noRawat, ct)
-            || await db.Database.SqlQuery<bool>($"""
-                SELECT (EXISTS(SELECT 1 FROM nota_inap WHERE no_rawat={noRawat}) OR
-                        EXISTS(SELECT 1 FROM nota_jalan WHERE no_rawat={noRawat})) AS Value
-                """).SingleAsync(ct))
+        if (await SudahDiverifikasiAsync(noRawat, reg.StatusBayar, ct))
             throw new InvalidOperationException("Tagihan sudah diverifikasi; retur obat harus diselesaikan di Khanza.");
 
         var noReturRows = await db.Database.SqlQuery<string>($"""
@@ -157,6 +161,18 @@ public partial class KasirRepository
         }
     }
 
+    private Task<string?> IbuRawatGabungAsync(string noRawat, CancellationToken ct) =>
+        db.Database.SqlQuery<string>($"SELECT no_rawat AS Value FROM ranap_gabung WHERE no_rawat2={noRawat}")
+            .Cast<string?>().FirstOrDefaultAsync(ct);
+
+    private async Task<bool> SudahDiverifikasiAsync(string noRawat, SimrsGramedika.Core.Entities.StatusBayar? statusBayar, CancellationToken ct) =>
+        statusBayar == SimrsGramedika.Core.Entities.StatusBayar.SudahBayar
+        || await TagihanKunjungan.SudahDitagihAsync(db, noRawat, ct)
+        || await db.Database.SqlQuery<bool>($"""
+            SELECT (EXISTS(SELECT 1 FROM nota_inap WHERE no_rawat={noRawat}) OR
+                    EXISTS(SELECT 1 FROM nota_jalan WHERE no_rawat={noRawat})) AS Value
+            """).SingleAsync(ct);
+
     public async Task<IReadOnlyList<ReturObatDokumen>> DaftarReturObatKunjunganAsync(string noRawat,
         CancellationToken ct = default) => await db.Database.SqlQuery<ReturObatDokumen>($"""
             SELECT h.no_retur_jual AS Nomor,h.tgl_retur AS Tanggal,h.kd_bangsal AS Lokasi,
@@ -176,16 +192,18 @@ public partial class KasirRepository
             throw new ArgumentException("Nomor retur tidak cocok dengan kunjungan.");
 
         await using var tx = await db.Database.BeginTransactionAsync(ct);
+        var ibu = await IbuRawatGabungAsync(noRawat, ct);
+        if (ibu is not null)
+        {
+            var regIbu = await KunjunganRanap.KunciAsync(db, ibu, ct);
+            if (await SudahDiverifikasiAsync(ibu, regIbu.StatusBayar, ct))
+                throw new InvalidOperationException("Retur tidak dapat dibatalkan setelah tagihan ibu disimpan.");
+        }
         var reg = await KunjunganRanap.KunciAsync(db, noRawat, ct);
         var statusKunjungan = ranap ? SimrsGramedika.Core.Entities.StatusLanjut.RawatInap : SimrsGramedika.Core.Entities.StatusLanjut.RawatJalan;
         if (reg.StatusLanjut != statusKunjungan || reg.Status == SimrsGramedika.Core.Entities.StatusRegistrasi.Batal)
             throw new InvalidOperationException("Jenis kunjungan berubah atau registrasi sudah dibatalkan.");
-        if (reg.StatusBayar == SimrsGramedika.Core.Entities.StatusBayar.SudahBayar
-            || await TagihanKunjungan.SudahDitagihAsync(db, noRawat, ct)
-            || await db.Database.SqlQuery<bool>($"""
-                SELECT (EXISTS(SELECT 1 FROM nota_inap WHERE no_rawat={noRawat}) OR
-                        EXISTS(SELECT 1 FROM nota_jalan WHERE no_rawat={noRawat})) AS Value
-                """).SingleAsync(ct))
+        if (await SudahDiverifikasiAsync(noRawat, reg.StatusBayar, ct))
             throw new InvalidOperationException("Retur tidak dapat dibatalkan setelah tagihan disimpan.");
 
         var header = await db.Database.SqlQuery<string>($"""

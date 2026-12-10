@@ -268,7 +268,9 @@ public partial class KasirView : UserControl
         var hakRetur = AppSession.CurrentUser?.HasPermission(SimrsGramedika.Data.Farmasi.ReturJualRepository.Permission) == true;
         var koreksiRetur = hakRetur && bill is { NoNota.Length: > 0, StatusBayar: "Sudah Bayar", NoRawatIbu: null, StatusPiutang: null }
             && AppSession.CurrentUser is { } petugas && KasirRepository.BolehBatalkanNota(petugas, bill.Ranap);
-        var returObat = bisaDiubah && hakRetur;
+        // Bayi rawat gabung: retur obat bayi dicatat pada kunjungan bayi; layanan memeriksa tagihan ibu belum diverifikasi.
+        var returBayi = hakRetur && bill is { NoRawatIbu: not null, NoNota: null };
+        var returObat = (bisaDiubah && hakRetur) || returBayi;
         this.FindControl<Button>("ObatLangsungButton")!.IsVisible = obatLangsung;
         var tombolRetur = this.FindControl<Button>("ReturObatButton")!;
         tombolRetur.IsVisible = returObat || koreksiRetur;
@@ -296,7 +298,7 @@ public partial class KasirView : UserControl
 
     private async void OnReturObatClick(object? sender, RoutedEventArgs e)
     {
-        if (_loading || _paying || _current is not { NoRawatIbu: null } bill
+        if (_loading || _paying || _current is not { } bill
             || AppSession.CurrentUser is not { } user || TopLevel.GetTopLevel(this) is not Window owner) return;
         _paying = true;
         try
@@ -317,17 +319,17 @@ public partial class KasirView : UserControl
         }
         catch (Exception ex) { Status(ex.Message); return; }
         finally { _paying = false; }
-        await CariAsync(bill.NoRawat);
+        await CariAsync(bill.NoRawatIbu ?? bill.NoRawat);
         if (bill.NoNota is not null) Status("Nota dibatalkan dan retur tersimpan. Tagihan siap dihitung ulang.");
     }
 
     private async void OnBatalkanReturClick(object? sender, RoutedEventArgs e)
     {
-        if (_loading || _paying || _current is not { NoRawatIbu: null } bill
+        if (_loading || _paying || _current is not { } bill
             || AppSession.CurrentUser is not { } user || TopLevel.GetTopLevel(this) is not Window owner) return;
         var dialog = new BatalkanReturObatWindow(user, bill.NoRawat, bill.Ranap);
         await dialog.ShowDialog(owner);
-        if (dialog.Saved) await CariAsync(bill.NoRawat);
+        if (dialog.Saved) await CariAsync(bill.NoRawatIbu ?? bill.NoRawat);
     }
 
     private async Task UbahBiayaAsync(JenisPenyesuaian jenis)

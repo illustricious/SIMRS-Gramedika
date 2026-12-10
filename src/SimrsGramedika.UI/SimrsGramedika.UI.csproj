@@ -15,7 +15,7 @@
     <Description>Sistem Informasi Manajemen Rumah Sakit — SIMRS Gramedika</Description>
     <Company>illustricious</Company>
     <Copyright>RSU Gramedika</Copyright>
-    <Version>0.5.5-alpha.202612091033</Version>
+    <Version>0.6.0-alpha.202612102107</Version>
   </PropertyGroup>
 
   <ItemGroup>

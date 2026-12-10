@@ -56,6 +56,22 @@ public sealed class DiagnosaRalanService(DatabaseSettings settings, string noRaw
         await db.CommitAsync();
     }
 
+    /// <summary>Menandai diagnosis sebagai Baru atau Lama, setara menu klik kanan "Status Baru/Lama" pada PanelDiagnosa Java.</summary>
+    public async Task UbahStatusAsync(string kode, int prioritas, string status)
+    {
+        Izin();
+        if (string.IsNullOrWhiteSpace(kode) || prioritas < 1 || prioritas > 5) throw new ArgumentException("Kode atau prioritas tidak valid.");
+        if (status is not ("Baru" or "Lama")) throw new ArgumentException("Status harus Baru atau Lama.");
+        await using var db = await Db.OpenAsync(settings);
+        await db.BeginAsync();
+        if (await db.FirstAsync("SELECT no_rawat FROM reg_periksa WHERE no_rawat=@p0 AND status_lanjut='Ralan' AND stts<>'Batal' FOR UPDATE", noRawat) is null)
+            throw new InvalidOperationException("Kunjungan tidak ditemukan atau dibatalkan.");
+        if (await db.CountAsync("SELECT COUNT(*) FROM diagnosa_pasien WHERE no_rawat=@p0 AND kd_penyakit=@p1 AND status='Ralan' AND prioritas=@p2", noRawat, kode, prioritas) != 1)
+            throw new InvalidOperationException("Data berubah atau tidak ditemukan. Muat ulang daftar.");
+        await db.ExecAsync("UPDATE diagnosa_pasien SET status_penyakit=@p3 WHERE no_rawat=@p0 AND kd_penyakit=@p1 AND status='Ralan' AND prioritas=@p2", noRawat, kode, prioritas, status);
+        await db.CommitAsync();
+    }
+
     public async Task HapusAsync(bool prosedur, string kode, int prioritas)
     {
         Izin();

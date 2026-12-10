@@ -28,7 +28,9 @@ internal sealed class DiagnosaRalanView : UserControl
         var bar = Ui.Bar(_jenis, _cari, Ui.Btn("Cari", async (_, _) => await JalankanAsync(CariAsync)),
             new TextBlock { Text = "Prioritas" }, _prioritas, new TextBlock { Text = "Jumlah prosedur" }, _jumlah,
             Ui.Btn("Tambah", async (_, _) => await JalankanAsync(TambahAsync)),
-            Ui.Btn("Hapus terpilih", async (_, _) => await JalankanAsync(HapusAsync)));
+            Ui.Btn("Hapus terpilih", async (_, _) => await JalankanAsync(HapusAsync)),
+            Ui.Btn("Tandai Baru", async (_, _) => await JalankanAsync(() => UbahStatusAsync("Baru"))),
+            Ui.Btn("Tandai Lama", async (_, _) => await JalankanAsync(() => UbahStatusAsync("Lama"))));
         _layout = new Grid { RowDefinitions = new("Auto,Auto,*,Auto,*,Auto"), RowSpacing = 8, Margin = new Avalonia.Thickness(12) };
         Control[] controls = [Ui.Title("Diagnosa dan Prosedur"), bar, _hasil, Ui.Section("Tercatat pada kunjungan"), _tersimpan, _status];
         for (var i = 0; i < controls.Length; i++) { Grid.SetRow(controls[i], i); _layout.Children.Add(controls[i]); }
@@ -55,6 +57,14 @@ internal sealed class DiagnosaRalanView : UserControl
         if (!await Dialogs.ConfirmAsync(this, "Hapus data", $"Hapus {row.S("kode")} dari kunjungan ini?")) return;
         await _service.HapusAsync(Prosedur, row.S("kode"), prioritas);
         await MuatAsync(); Ui.Ok(_status, "Data dihapus.");
+    }
+    private async Task UbahStatusAsync(string status)
+    {
+        if (Prosedur) throw new InvalidOperationException("Status Baru/Lama hanya untuk diagnosa.");
+        var row = Ui.Selected<Row>(_tersimpan) ?? throw new InvalidOperationException("Pilih diagnosa yang akan diubah.");
+        if (!int.TryParse(row.S("prioritas"), out var prioritas)) throw new InvalidOperationException("Prioritas data tidak valid.");
+        await _service.UbahStatusAsync(row.S("kode"), prioritas, status);
+        await MuatAsync(); Ui.Ok(_status, $"Status {row.S("kode")} menjadi {status}.");
     }
     private async Task JalankanAsync(Func<Task> action)
     {

@@ -51,6 +51,13 @@ public class DiagnosaRalanTests
         Assert.Equal("Baru", await db.StrAsync("SELECT status_penyakit FROM diagnosa_pasien WHERE no_rawat='RAWAT-UJI' AND kd_penyakit='B00'"));
         Assert.Equal("A00", await db.StrAsync("SELECT kd_diagnosa_utama FROM resume_pasien WHERE no_rawat='RAWAT-UJI'"));
         Assert.Equal("B00", await db.StrAsync("SELECT kd_diagnosa_sekunder FROM resume_pasien WHERE no_rawat='RAWAT-UJI'"));
+        await service.UbahStatusAsync("A00", 1, "Baru");
+        Assert.Equal("Baru", await db.StrAsync("SELECT status_penyakit FROM diagnosa_pasien WHERE no_rawat='RAWAT-UJI' AND kd_penyakit='A00'"));
+        await service.UbahStatusAsync("A00", 1, "Lama");
+        Assert.Equal("Lama", await db.StrAsync("SELECT status_penyakit FROM diagnosa_pasien WHERE no_rawat='RAWAT-UJI' AND kd_penyakit='A00'"));
+        await Assert.ThrowsAsync<ArgumentException>(() => service.UbahStatusAsync("A00", 1, "Lain"));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => service.UbahStatusAsync("A00", 3, "Baru"));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => new DiagnosaRalanService(settings, "RAWAT-UJI", new AuthenticatedUser()).UbahStatusAsync("A00", 1, "Baru"));
         var staff = new AuthenticatedUser { UserId = "UJI", Permissions = new HashSet<string> { "tindakan_ralan" } };
         foreach (var obstetri in new[] { true, false })
         {

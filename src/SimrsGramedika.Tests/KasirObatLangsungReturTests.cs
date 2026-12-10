@@ -186,6 +186,32 @@ public sealed class KasirObatLangsungReturTests
         await kasir.BatalkanReturObatAsync(noRawatRalan, nomorRalan, false, user);
         Assert.Equal(2m, Assert.Single(await kasir.DaftarObatBisaDireturAsync(noRawatRalan, ranap: false)).Sisa);
 
+        // Bayi rawat gabung: retur dicatat pada kunjungan bayi dan ikut tagihan ibu; ditolak bila tagihan ibu sudah diverifikasi.
+        var noRawatBayi = "RI/" + Guid.NewGuid().ToString("N")[..14].ToUpperInvariant();
+        await db.ExecAsync("""
+            INSERT INTO reg_periksa(no_reg,no_rawat,tgl_registrasi,jam_reg,kd_dokter,no_rkm_medis,biaya_reg,stts,status_lanjut,kd_pj,status_bayar)
+            VALUES('003',@p0,CURRENT_DATE,'11:00:00','DR',@p1,0,'Sudah','Ranap','BPJ','Belum Bayar')
+            """, noRawatBayi, noRm);
+        await db.ExecAsync("INSERT INTO ranap_gabung(no_rawat,no_rawat2) VALUES(@p0,@p1)", noRawat, noRawatBayi);
+        await db.ExecAsync("INSERT INTO detail_pemberian_obat(tgl_perawatan,jam,no_rawat,kode_brng,h_beli,jml,total,status,kd_bangsal,no_batch,no_faktur) VALUES(CURRENT_DATE,'11:30:00',@p0,@p1,3000,2,6000,'Ranap',@p2,'','')", noRawatBayi, barang, lokasi);
+        var barangBayi = Assert.Single(await kasir.DaftarObatBisaDireturAsync(noRawatBayi));
+        var nomorBayi = await kasir.NomorReturObatBerikutnyaAsync(noRawatBayi);
+        await kasir.SimpanReturObatAsync(noRawatBayi, noRm, nomorBayi, DateTime.Today, [new(barangBayi, 1)], true, user);
+        Assert.Equal(1m, Assert.Single(await kasir.DaftarObatBisaDireturAsync(noRawatBayi)).Sisa);
+        Assert.Single(await kasir.DaftarReturObatKunjunganAsync(noRawatBayi));
+        Assert.Equal(-3000m, Assert.Single((await kasir.GetBillAsync(noRawat))!.Rincian, x => x.Jenis == "Retur Obat" && x.Nama.StartsWith("Bayi")).Total);
+        await kasir.BatalkanReturObatAsync(noRawatBayi, nomorBayi, true, user);
+        Assert.Equal(2m, Assert.Single(await kasir.DaftarObatBisaDireturAsync(noRawatBayi)).Sisa);
+        var nomorBayi2 = await kasir.NomorReturObatBerikutnyaAsync(noRawatBayi);
+        await kasir.SimpanReturObatAsync(noRawatBayi, noRm, nomorBayi2, DateTime.Today, [new(barangBayi, 1)], true, user);
+        await db.ExecAsync("UPDATE reg_periksa SET status_bayar='Sudah Bayar' WHERE no_rawat=@p0", noRawat);
+        ctx.ChangeTracker.Clear();
+        var nomorBayi3 = await kasir.NomorReturObatBerikutnyaAsync(noRawatBayi);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => kasir.SimpanReturObatAsync(noRawatBayi, noRm, nomorBayi3, DateTime.Today, [new(barangBayi, 1)], true, user));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => kasir.BatalkanReturObatAsync(noRawatBayi, nomorBayi2, true, user));
+        await db.ExecAsync("UPDATE reg_periksa SET status_bayar='Belum Bayar' WHERE no_rawat=@p0", noRawat);
+        ctx.ChangeTracker.Clear();
+
         await kasir.SimpanTagihanObatLangsungAsync(noRawat, 0, user);
         Assert.Equal(0m, await kasir.MuatTagihanObatLangsungAsync(noRawat));
         await db.ExecAsync("UPDATE reg_periksa SET status_bayar='Sudah Bayar' WHERE no_rawat=@p0", noRawat);

@@ -136,8 +136,11 @@ public sealed class OperasiTests
             await using var ctx = SimrsGramedikaDbContextFactory.Create(settings);
             return (await new KasirRepository(ctx).GetBillAsync(rawat))!;
         }
+        // Centang obat hanya menentukan baris yang tercetak pada nota Khanza; tagihan dan jurnal tidak berubah.
         await db.ExecAsync("UPDATE set_nota SET centangobatranap='No'");
-        Assert.NotNull((await TagihanAsync()).AlasanBelumBisaBayar);
+        var tanpaCentang = await TagihanAsync();
+        Assert.Null(tanpaCentang.AlasanBelumBisaBayar);
+        Assert.Equal(260000m, tanpaCentang.Total);
         await db.ExecAsync("UPDATE set_nota SET centangobatranap='Yes',rincianoperasi='No'");
         Assert.Equal(150000m, Assert.Single((await TagihanAsync()).Rincian, r => r.Jenis == "Operasi").Total);
         await db.ExecAsync("UPDATE set_nota SET rincianoperasi='Yes'");
@@ -190,6 +193,11 @@ public sealed class OperasiTests
         var tagihanJalan = Assert.IsType<KasirBillItem>(await kasirJalan.GetBillAsync(jalan));
         Assert.Null(tagihanJalan.AlasanBelumBisaBayar);
         Assert.Equal(140000m, tagihanJalan.Total);
+        await db.ExecAsync("UPDATE set_nota SET centangobatralan='No'");
+        ctxJalan.ChangeTracker.Clear();
+        var tanpaCentangJalan = Assert.IsType<KasirBillItem>(await kasirJalan.GetBillAsync(jalan));
+        Assert.Null(tanpaCentangJalan.AlasanBelumBisaBayar);
+        Assert.Equal(140000m, tanpaCentangJalan.Total);
         await kasirJalan.BayarRalanAsync(tagihanJalan, "Tunai Uji", user);
         Assert.Equal((0L, -300000L, 400000L), (await Saldo("SUS"), await Saldo("OPR"), await Saldo("KAS")));
         await Assert.ThrowsAsync<InvalidOperationException>(() => operasiJalan.HapusAsync(catatanJalan));
