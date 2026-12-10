@@ -451,7 +451,7 @@ K	btnAkunPenagihanPiutang	Akun Penagihan Piutang	DlgAkunPenagihanPiutang	ya	mast
 K	btnAkunAsetInventaris	Akun Jenis Aset/Inventaris	DlgAkunAsetInventaris	ya	master	tulis ada
 K	btnPengaturanRekening	Pengaturan Rekening	DlgPengaturanRekening	ya	baca saja	hanya baca
 K	btnKategoriPengeluaranHarian	Kategori Pengeluaran Harian	DlgKategoriPengeluaran	ya	master	tulis ada
-K	btnPengeluaran	Pengeluaran Harian	DlgPengeluaranHarian	ya	baca saja	hanya baca
+K	btnPengeluaran	Pengeluaran Harian	DlgPengeluaranHarian	ya	baca saja	tulis sebagian
 K	btnKategoriPemasukanLian	Kategori Pemasukan Lain-lain	DlgKategoriPemasukan	ya	master	tulis ada
 K	btnPemasukanLain	Pemasukan Lain-Lain	DlgPemasukanLain	ya	baca saja	tulis sebagian
 K	btnKategoriPiutangJasaPerusahaan	Kategori Piutang Jasa Perusahaan	DlgKategoriPiutangJasaPerusahaan	ya	master	tulis sebagian
@@ -509,8 +509,8 @@ K	btnBebanHutangLain	Beban Hutang Lain	KeuanganBebanHutangLain	ya	baca saja	hany
 K	btnRingkasanBebanHutangLain	Ringkasan Beban Hutang Lain	KeuanganRingkasanBebanHutangLain	tidak	baca saja	baca ada
 K	btnBayarBebanHutangLain	Bayar Beban Hutang Lain	KeuanganBayarBebanHutangLain	ya	baca saja	hanya baca
 K	btnBayarJMDokter	Bayar JM Dokter	KeuanganBayarJMDokter	ya	baca saja	hanya baca
-K	btnPengajuanBiayaKuangan	Pengajuan Biaya	KeuanganPengajuanBiaya	ya	baca saja	hanya baca
-K	btnPersetujuanPengajuanBiaya	Persetujuan Pengajuan Biaya	KeuanganPersetujuanPengajuanBiaya	ya	baca saja	hanya baca
+K	btnPengajuanBiayaKuangan	Pengajuan Biaya	KeuanganPengajuanBiaya	ya	master	tulis ada
+K	btnPersetujuanPengajuanBiaya	Persetujuan Pengajuan Biaya	KeuanganPersetujuanPengajuanBiaya	ya	master	tulis ada
 K	btnValidasiPersetujuanPengajuanBiaya	Validasi Persetujuan Pengajuan Biaya	KeuanganValidasiPersetujuanPengajuanBiaya	tidak	baca saja	baca ada
 K	btnRekapPengajuanBiaya	Rekap Pengajuan Biaya	KeuanganRekapPengajuanBiaya	tidak	baca saja	baca ada
 K	btnPengeluaranPengeluaran	Pengeluaran-pengeluaran/Kas Keluar	DlgPengeluaranPengeluaran	tidak	baca saja	baca ada
@@ -1092,21 +1092,21 @@ P	btnSuratSifat	Sifat Surat	SuratSifat	ya	master	tulis sebagian
 P	btnSuratBalas	Stts Balas Surat	SuratBalas	ya	master	tulis sebagian
 P	btnSuratMasuk	Surat Masuk	SuratMasuk	tidak	master	tanpa data
 P	btnSuratKeluar	Surat Keluar	SuratKeluar	tidak	master	tanpa data
-P	btnSuratSakit	Surat Keterangan Sakit	SuratSakit	ya	baca saja	tulis ada
-P	btnSuratSakitPihak2	Surat Keterangan Sakit Pihak 2	SuratSakitPihak2	ya	baca saja	hanya baca
-P	btnSuratHamil	Surat Hamil	SuratTidakHamil	ya	baca saja	hanya baca
-P	btnSuratCutiHamil	Surat Cuti Hamil	SuratCutiHamil	ya	baca saja	hanya baca
+P	btnSuratSakit	Surat Keterangan Sakit	SuratSakit	ya	master	tulis ada
+P	btnSuratSakitPihak2	Surat Keterangan Sakit Pihak 2	SuratSakitPihak2	ya	master	tulis ada
+P	btnSuratHamil	Surat Hamil	SuratTidakHamil	ya	master	tulis ada
+P	btnSuratCutiHamil	Surat Cuti Hamil	SuratCutiHamil	ya	master	tulis ada
 P	btnSKDPBPJS	Surat Kontrol	SuratKontrol	ya	khusus	tulis ada
-P	btnSuratBebasNarkoba	Surat Bebas Narkoba	SuratBebasNarkoba	ya	baca saja	hanya baca
-P	btnSuratKeteranganCovid	Surat Keterangan Covid	SuratKeteranganCovid	ya	baca saja	hanya baca
-P	btnSuratKeteranganRawatInap	Surat Keterangan Rawat Inap	SuratKeteranganRawatInap	ya	baca saja	hanya baca
-P	btnSuratKeteranganSehat	Surat Keterangan Sehat	SuratKeteranganSehat	ya	baca saja	hanya baca
-P	btnSuratBebasTBC	Surat Bebas TBC	SuratKeteranganBebasTBC	ya	baca saja	hanya baca
-P	btnSuratButaWarna	Surat Keterangan Buta Warna	SuratButaWarna	ya	baca saja	hanya baca
-P	btnSuratBebasTato	Surat Bebas Tato	SuratBebasTato	ya	baca saja	hanya baca
-P	btnSuratKeteranganLayakTerbang	Surat Keterangan Layak Terbang	SuratKeteranganLayakTerbang	ya	baca saja	hanya baca
-P	btnSuratKeteranganBerobat	Surat Keterangan Berobat	SuratKeteranganBerobat	ya	baca saja	hanya baca
-P	btnSuratKewaspadaanKesehatan	Surat Kewaspadaan Kesehatan	SuratKewaspadaanKesehatan	ya	baca saja	hanya baca
+P	btnSuratBebasNarkoba	Surat Bebas Narkoba	SuratBebasNarkoba	ya	master	tulis ada
+P	btnSuratKeteranganCovid	Surat Keterangan Covid	SuratKeteranganCovid	ya	master	tulis ada
+P	btnSuratKeteranganRawatInap	Surat Keterangan Rawat Inap	SuratKeteranganRawatInap	ya	master	tulis ada
+P	btnSuratKeteranganSehat	Surat Keterangan Sehat	SuratKeteranganSehat	ya	master	tulis ada
+P	btnSuratBebasTBC	Surat Bebas TBC	SuratKeteranganBebasTBC	ya	master	tulis ada
+P	btnSuratButaWarna	Surat Keterangan Buta Warna	SuratButaWarna	ya	master	tulis ada
+P	btnSuratBebasTato	Surat Bebas Tato	SuratBebasTato	ya	master	tulis ada
+P	btnSuratKeteranganLayakTerbang	Surat Keterangan Layak Terbang	SuratKeteranganLayakTerbang	ya	master	tulis ada
+P	btnSuratKeteranganBerobat	Surat Keterangan Berobat	SuratKeteranganBerobat	ya	master	tulis ada
+P	btnSuratKewaspadaanKesehatan	Surat Kewaspadaan Kesehatan	SuratKewaspadaanKesehatan	ya	master	tulis ada
 P	btnPengumumanEPasien	Pengumuman E-Pasien	PengumumanEPasien	ya	master	tulis ada
 P	btnTemplatePersetujuanPenolakanTindakan	Template Persetujuan Penolakan Tindakan	MasterTemplatePersetujuanPenolakanTindakan	ya	master	tulis ada
 P	btnPersetujuanPenolakanTindakan	Persetujuan/Penolakan Tindakan	SuratPersetujuanPenolakanTindakan	ya	baca saja	hanya baca

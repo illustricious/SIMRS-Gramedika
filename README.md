@@ -79,7 +79,7 @@ each category where they appear.
 | M | Patient records | 255/255 | Clinical forms and reports; many other records remain read-only ([audit](docs/tracker/AUDIT_REKAM_MEDIS.md)) |
 | N | Blood transfusion unit | 11/11 | Editable references; donations and stock read-only ([notes](docs/audit/MENU_NR_STATUS.md)) |
 | O | Analytics and infographics | 113/113 | Aggregate tables; charts not drawn yet ([notes](docs/audit/MENU_O_STATUS.md)) |
-| P | Letters, consent forms, patient announcements | 45/45 | Editable registers; patient letters read-only ([notes](docs/audit/MENU_P_STATUS.md)) |
+| P | Letters, consent forms, patient announcements | 45/45 | Editable registers and 14 patient letters (medical certificates and test-result letters); the consent and statement forms are still read-only ([notes](docs/audit/MENU_P_STATUS.md)) |
 | Q | Library and digital collection | 16/16 | Editable catalogue; loans read-only ([notes](docs/audit/MENU_Q_STATUS.md)) |
 | R | Construction and infection-control risk assessment | 10/10 | Editable references; project lists read-only ([notes](docs/audit/MENU_NR_STATUS.md)) |
 | S | Store, minimarket, cooperative | 25/25 | Editable masters; transaction reports read-only ([notes](docs/audit/MENU_S_STATUS.md)) |
@@ -104,7 +104,7 @@ flow, so working features often stay "partial". Current numbers are in the [gene
 ### 3. Static mapping of database writes
 
 The [function map](docs/tracker/PETA_FUNGSI.md) matches Java windows and write operations to code in this project.
-It identifies **1,345 of 2,202 table-and-write-operation pairs (61%)**, and all mapped writes for **425 of 743**
+It identifies **1,375 of 2,202 table-and-write-operation pairs (61%)**, and all mapped writes for **440 of 743**
 Java windows that write data (576 have at least a partial mapping). The map was regenerated on 10 December 2026. The per-tile view (all 1,224 dashboard tiles with their Java window, whether Java writes data, and the Gramedika screen) is in [peta-tile.tsv](docs/tracker/peta-tile.tsv). This is an upper bound, not proven functional equivalence: matching a table and operation
 does not establish the same validation, workflow, accounting, permissions, or print output. Bridging, journals and stock history are excluded from this measure.
 
@@ -124,18 +124,18 @@ Only tiles whose Java window writes data are counted. "Generic form" means an ed
 | H | 3 | 2 | 1 | 1 | 0 | 0 | 0 |
 | I | 60 | 2 | 1 | 0 | 1 | 0 | 1 |
 | J | 96 | 6 | 4 | 0 | 2 | 0 | 0 |
-| K | 87 | 54 | 22 | 0 | 32 | 0 | 0 |
+| K | 87 | 54 | 24 | 0 | 30 | 0 | 0 |
 | L | 183 | 97 | 0 | 0 | 0 | 97 | 3 |
 | M | 255 | 242 | 216 | 6 | 20 | 0 | 1 |
 | N | 11 | 11 | 2 | 0 | 9 | 0 | 0 |
 | O | 113 | 0 | 0 | 0 | 0 | 0 | 0 |
-| P | 45 | 43 | 12 | 1 | 30 | 0 | 0 |
+| P | 45 | 43 | 26 | 1 | 16 | 0 | 0 |
 | Q | 16 | 12 | 10 | 0 | 2 | 0 | 0 |
 | R | 10 | 10 | 9 | 0 | 1 | 0 | 0 |
 | S | 25 | 18 | 5 | 0 | 13 | 0 | 0 |
 | T | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
 | U | 30 | 29 | 21 | 8 | 0 | 0 | 0 |
-| **Total** | **1224** | **717** | **402** | **67** | **151** | **97** | **8** |
+| **Total** | **1224** | **717** | **418** | **67** | **135** | **97** | **8** |
 
 Menu L is deferred in this application; a separate bridging project exists, but its capabilities have not been mapped
 one by one against all 183 Menu L tiles.

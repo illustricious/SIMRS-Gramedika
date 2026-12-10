@@ -105,6 +105,81 @@ public static class MenuKSpecs
 
     public static readonly IReadOnlyDictionary<string, MasterSpec> Masters = new Dictionary<string, MasterSpec>
     {
+        ["btnPengajuanBiayaKuangan"] = new("Pengajuan Biaya", "pengajuan_biaya",
+            [
+                new("no_pengajuan", "No. Pengajuan", Key: true, AutoKey: true),
+                new("tanggal", "Tanggal", FieldKind.Date),
+                new("nik", "Yang Mengajukan", FieldKind.Lookup, Required: true, LookupSql: MasterLookups.PegawaiNik),
+                new("urgensi", "Urgensi", FieldKind.Choice, Choices: ["Cito", "Emergensi", "Biasa"], Required: true) { Default = "Biasa" },
+                new("uraian_latar_belakang", "Uraian Latar Belakang", MaxLen: 200, Required: true),
+                new("tujuan_pengajuan", "Tujuan Pengajuan", MaxLen: 200, Required: true),
+                new("target_sasaran", "Target Sasaran", MaxLen: 70, Required: true),
+                new("lokasi_kegiatan", "Lokasi Kegiatan", MaxLen: 70, Required: true),
+                Money("jumlah", "Jumlah"), Money("harga", "Harga"),
+                new("keterangan", "Keterangan", MaxLen: 70, Required: true),
+                new("nik_pj", "P.J. Terkait Pengajuan", FieldKind.Lookup, Required: true, LookupSql: MasterLookups.PegawaiNik),
+            ],
+            PengajuanSql("") ,
+            [("no_pengajuan", "No. Pengajuan"), ("tanggal", "Tanggal"), ("pemohon", "Pemohon"), ("urgensi", "Urgensi"),
+             ("tujuan_pengajuan", "Tujuan"), ("jumlah", "Jumlah"), ("harga", "Harga"), ("total", "Total"),
+             ("penanggung", "Penanggung Jawab"), ("status", "Status"), ("keterangan", "Keterangan")],
+            "SELECT IFNULL(MAX(CONVERT(RIGHT(no_pengajuan,3),SIGNED)),0) FROM pengajuan_biaya WHERE tanggal=@p0", 3)
+        {
+            Period = PeriodFilter.DateRange, AutoKeyPrefix = "PK{0:yyyyMMdd}", AutoKeyDateField = "tanggal",
+            ComputedColumns = ["total", "status"],
+            BeforeSave = (_, v, original) =>
+            {
+                if (D(v, "jumlah") <= 0) throw new ArgumentException("Jumlah harus lebih dari nol.");
+                if (D(v, "harga") <= 0) throw new ArgumentException("Harga harus lebih dari nol.");
+                v["total"] = D(v, "jumlah") * D(v, "harga");
+                // Seperti Java: pengajuan baru berstatus "Proses Pengajuan"; ubah data tidak mengubah status.
+                if (original is null) v["status"] = "Proses Pengajuan"; else v.Remove("status");
+                return Task.CompletedTask;
+            },
+            BeforeDelete = async (db, keys) =>
+            {
+                if (keys.GetValueOrDefault("no_pengajuan") is not string no || no.Length == 0)
+                    throw new InvalidOperationException("No. pengajuan tidak ditemukan.");
+                if (await db.CountAsync("SELECT COUNT(*) FROM pengajuan_biaya_disetujui WHERE no_pengajuan=@p0", [no]) > 0)
+                    throw new InvalidOperationException("Pengajuan ini sudah memiliki data persetujuan dan tidak dapat dihapus.");
+            },
+            Hint = "Status diatur oleh Persetujuan dan Validasi Pengajuan Biaya. Pengajuan yang sudah memiliki data persetujuan tidak dapat dihapus.",
+        },
+        ["btnPersetujuanPengajuanBiaya"] = new("Persetujuan Pengajuan Biaya", "pengajuan_biaya_disetujui",
+            [
+                new("no_pengajuan", "No. Pengajuan", Key: true),
+                Money("jumlah", "Jumlah Disetujui"), Money("harga", "Harga Disetujui"),
+            ],
+            """
+            SELECT h.no_pengajuan,h.tanggal,p.nama AS pemohon,p.bidang,p.departemen,h.urgensi,h.uraian_latar_belakang,h.tujuan_pengajuan,
+                   h.target_sasaran,h.lokasi_kegiatan,h.jumlah,h.harga,h.total,h.keterangan,h.nik_pj,q.nama AS penanggung
+            FROM pengajuan_biaya h LEFT JOIN pegawai p ON p.nik=h.nik LEFT JOIN pegawai q ON q.nik=h.nik_pj
+            WHERE h.status='Proses Pengajuan'
+              AND CONCAT_WS(' ',h.no_pengajuan,h.nik,p.nama,p.bidang,p.departemen,h.urgensi,h.uraian_latar_belakang,h.tujuan_pengajuan,
+                              h.lokasi_kegiatan,h.keterangan,h.nik_pj,q.nama) LIKE @p0
+            ORDER BY h.tanggal,h.no_pengajuan LIMIT 3000
+            """,
+            [("no_pengajuan", "No. Pengajuan"), ("tanggal", "Tanggal"), ("pemohon", "Pemohon"), ("bidang", "Bidang"), ("departemen", "Departemen"),
+             ("urgensi", "Urgensi"), ("tujuan_pengajuan", "Tujuan"), ("lokasi_kegiatan", "Lokasi"), ("jumlah", "Jumlah"), ("harga", "Harga"),
+             ("total", "Total"), ("keterangan", "Keterangan"), ("penanggung", "P.J. Pengajuan")])
+        {
+            Upsert = true, CanInsert = false, CanEdit = true, CanDelete = false, ComputedColumns = ["total"],
+            Actions = [new MasterAction("Tolak Pengajuan",
+                "UPDATE pengajuan_biaya SET status='Ditolak' WHERE no_pengajuan=@p0 AND status='Proses Pengajuan'",
+                "Tolak pengajuan terpilih? Statusnya menjadi Ditolak dan hilang dari daftar ini.")],
+            BeforeSave = async (db, v, _) =>
+            {
+                var no = v.GetValueOrDefault("no_pengajuan") as string ?? "";
+                if (D(v, "jumlah") <= 0) throw new ArgumentException("Jumlah harus lebih dari nol.");
+                if (D(v, "harga") <= 0) throw new ArgumentException("Harga harus lebih dari nol.");
+                v["total"] = D(v, "jumlah") * D(v, "harga");
+                if (await db.CountAsync("SELECT COUNT(*) FROM pengajuan_biaya WHERE no_pengajuan=@p0 AND status='Proses Pengajuan'", [no]) != 1)
+                    throw new InvalidOperationException("Pengajuan tidak ditemukan atau sudah diproses.");
+                if (await db.ExecAsync("UPDATE pengajuan_biaya SET status='Disetujui' WHERE no_pengajuan=@p0 AND status='Proses Pengajuan'", [no]) != 1)
+                    throw new InvalidOperationException("Status pengajuan gagal diubah.");
+            },
+            Hint = "Pilih pengajuan, sesuaikan jumlah dan harga yang disetujui, lalu Simpan untuk menyetujui; atau pilih Tolak Pengajuan. Cari nama P.J. untuk menyaring seperti pilihan P.J. di Khanza.",
+        },
         ["btnKamar"] = new("Kamar", "kamar",
             [
                 new("kd_kamar", "Kode Kamar", MaxLen: 15, Key: true),
@@ -355,10 +430,6 @@ public static class MenuKSpecs
             [("tgl_bayar", "Tgl. Bayar"), ("no_faktur", "No. Faktur"), ("nama_suplier", "Suplier"), ("besar_bayar", "Dibayar"),
              ("nama_bayar", "Akun Bayar"), ("no_bukti", "No. Bukti"), ("nip", "NIP"), ("keterangan", "Keterangan")],
             ReportPeriod.DateRange, totals: ["besar_bayar"]),
-        ["btnPengajuanBiayaKuangan"] = Report("Pengajuan Biaya", PengajuanSql(""), PengajuanColumns, ReportPeriod.DateRange,
-            totals: ["total"]),
-        ["btnPersetujuanPengajuanBiaya"] = Report("Persetujuan Pengajuan Biaya", PengajuanSql("AND h.status IN ('Disetujui','Ditolak')"),
-            PengajuanColumns, ReportPeriod.DateRange, totals: ["total"]),
         ["btnValidasiPersetujuanPengajuanBiaya"] = Report("Validasi Persetujuan Pengajuan Biaya",
             PengajuanSql("AND h.status IN ('Disetujui','Divalidasi')"), PengajuanColumns, ReportPeriod.DateRange, totals: ["total"]),
         ["btnRekapPengajuanBiaya"] = Report("Rekap Pengajuan Biaya", """

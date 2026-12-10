@@ -57,8 +57,144 @@ public static class MenuPSpecs
         };
     }
 
+    private const string VisitLookup = """
+        SELECT r.no_rawat AS kode, CONCAT(r.no_rawat,' - ',p.nm_pasien,' (',r.no_rkm_medis,')') AS nama
+        FROM reg_periksa r JOIN pasien p ON p.no_rkm_medis=r.no_rkm_medis
+        WHERE r.tgl_registrasi>=CURDATE()-INTERVAL 90 DAY
+        ORDER BY r.tgl_registrasi DESC,r.jam_reg DESC LIMIT 3000
+        """;
+
+    /// <summary>Editable patient letter register, same numbering as Khanza: prefix + yyyyMMdd + 3 digits per document date.</summary>
+    private static MasterSpec LetterForm(string title, string table, string prefix, string date, string dateLabel, MasterField[] extras,
+        (string Column, string Header)[] extraColumns, string? autoKeySql = null)
+    {
+        var visits = VisitLookup.Replace("WHERE r.tgl_registrasi>=CURDATE()-INTERVAL 90 DAY",
+            $"WHERE r.tgl_registrasi>=CURDATE()-INTERVAL 90 DAY OR r.no_rawat IN (SELECT no_rawat FROM `{table}`)");
+        MasterField[] fields =
+        [
+            new("no_surat", "No. Surat", Key: true, AutoKey: true),
+            new("no_rawat", "Pasien (kunjungan 90 hari terakhir)", FieldKind.Lookup, Required: true, LookupSql: visits),
+            new(date, dateLabel, FieldKind.Date),
+            .. extras,
+        ];
+        var list = $"""
+            SELECT h.*,r.no_rkm_medis,p.nm_pasien FROM `{table}` h
+            LEFT JOIN reg_periksa r ON r.no_rawat=h.no_rawat LEFT JOIN pasien p ON p.no_rkm_medis=r.no_rkm_medis
+            WHERE h.{date} BETWEEN @p1 AND @p2
+              AND CONCAT_WS(' ',h.no_surat,h.no_rawat,r.no_rkm_medis,p.nm_pasien{string.Concat(extraColumns.Select(c => ",h." + c.Column))}) LIKE @p0
+            ORDER BY h.{date} DESC,h.no_surat DESC
+            """;
+        return new(title, table, fields, list,
+            [("no_surat", "No. Surat"), (date, dateLabel), ("no_rawat", "No. Rawat"), ("no_rkm_medis", "No. RM"), ("nm_pasien", "Pasien"), .. extraColumns],
+            autoKeySql ?? $"SELECT IFNULL(MAX(CONVERT(RIGHT(no_surat,3),SIGNED)),0) FROM `{table}` WHERE `{date}`=@p0", 3)
+        {
+            Period = PeriodFilter.DateRange, AutoKeyPrefix = prefix + "{0:yyyyMMdd}", AutoKeyDateField = date,
+            Hint = "Pilih kunjungan pasien, isi surat, lalu Simpan. Cetak surat tetap dilakukan di Khanza.",
+        };
+    }
+
+    private const string DokterLookup = "SELECT kd_dokter AS kode,nm_dokter AS nama FROM dokter WHERE status='1' ORDER BY nm_dokter";
+    private const string PetugasLookup = "SELECT nip AS kode,nama FROM petugas WHERE status='1' ORDER BY nama";
+    private static MasterField Txt(string column, string label, int len, bool required = true) => new(column, label, MaxLen: len, Required: required);
+    private static MasterField Dr(string column = "kd_dokter") => new(column, "Dokter", FieldKind.Lookup, Required: true, LookupSql: DokterLookup);
+
+    private static string UmurText(DateTime born, DateTime today)
+    {
+        var years = today.Year - born.Year;
+        if (born.AddYears(years) > today) years--;
+        var afterYears = born.AddYears(years);
+        var months = (today.Year - afterYears.Year) * 12 + today.Month - afterYears.Month;
+        if (afterYears.AddMonths(months) > today) months--;
+        var days = (today - afterYears.AddMonths(months)).Days;
+        return $"{years} Th {months} Bl {days} Hr";
+    }
+
+    private static MasterField Dt(string column, string label) => new(column, label, FieldKind.Date);
+    private static MasterField Pick(string column, string label, params string[] choices) =>
+        new(column, label, FieldKind.Choice, Choices: choices, Required: true) { Default = choices[0] };
+
+    private static string Roman(int month) => new[] { "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII" }[month - 1];
+
+    private static MasterSpec SakitPihak2()
+    {
+        var spec = LetterForm("Surat Keterangan Sakit Pihak 2", "suratsakitpihak2", "SKP", "tanggalawal", "Mulai",
+        [Dt("tanggalakhir", "Sampai"), Txt("lamasakit", "Lama Sakit", 20), Txt("nama2", "Nama Pihak Ke 2", 50), Dt("tgl_lahir", "Tgl. Lahir Pihak Ke 2"),
+         Pick("jk", "Jenis Kelamin", "Laki-laki", "Perempuan"), Txt("alamat", "Alamat Pihak Ke 2", 200),
+         Pick("hubungan", "Hubungan", "Suami", "Istri", "Anak", "Ayah", "Saudara", "Keponakan"),
+         Pick("pekerjaan", "Pekerjaan", "Karyawan Swasta", "PNS", "Wiraswasta", "Pelajar", "Mahasiswa", "Buruh", "Lain-lain"),
+         Txt("instansi", "Instansi Pihak Ke 2", 50)],
+        [("tanggalakhir", "Sampai"), ("lamasakit", "Lama Sakit"), ("nama2", "Nama Pihak 2"), ("hubungan", "Hubungan"), ("instansi", "Instansi")]);
+        return spec with
+        {
+            // Java menyusun "yyyy/SKS-2/<bulan romawi>/NNN" tetapi urutannya tidak andal; di sini nomor disarankan dan dapat diubah.
+            AutoKeySql = null, AutoKeyPrefix = null, AutoKeyDateField = null,
+            Fields = [new("no_surat", "No. Surat", MaxLen: 20, Key: true) { DefaultFactory = () => $"{DateTime.Today:yyyy}/SKS-2/{Roman(DateTime.Today.Month)}/001" },
+                      .. spec.Fields.Skip(1)],
+            ComputedColumns = ["umur"],
+            BeforeSave = (_, v, _) =>
+            {
+                // Seperti Java: umur pihak ke-2 dihitung dari tanggal lahir sampai hari ini ("n Th n Bl n Hr").
+                v["umur"] = v.GetValueOrDefault("tgl_lahir") is DateTime born ? UmurText(born.Date, DateTime.Today) : "0 Th 0 Bl 0 Hr";
+                return Task.CompletedTask;
+            },
+        };
+    }
+
     public static readonly IReadOnlyDictionary<string, MasterSpec> Masters = new Dictionary<string, MasterSpec>
     {
+        ["btnSuratKeteranganBerobat"] = LetterForm("Surat Keterangan Berobat", "surat_keterangan_berobat", "SKB", "tanggal_surat", "Tanggal Surat", [], []),
+        ["btnSuratSakit"] = LetterForm("Surat Keterangan Sakit", "suratsakit", "SKS", "tanggalawal", "Mulai",
+            [Dt("tanggalakhir", "Sampai"), new("lamasakit", "Lama Sakit", MaxLen: 20, Required: true)],
+            [("tanggalakhir", "Sampai"), ("lamasakit", "Lama Sakit")]),
+        ["btnSuratHamil"] = LetterForm("Surat Hamil", "surat_hamil", "SKH", "tanggalperiksa", "Tanggal Periksa",
+            [Pick("hasilperiksa", "Hasil Pemeriksaan", "tidak ditemukan tanda-tanda kehamilan", "ditemukan tanda-tanda kehamilan")],
+            [("hasilperiksa", "Hasil Pemeriksaan")]),
+        ["btnSuratButaWarna"] = LetterForm("Surat Keterangan Buta Warna", "surat_buta_warna", "SBW", "tanggalperiksa", "Tanggal Periksa",
+            [Pick("hasilperiksa", "Hasil Pemeriksaan", "Tidak Buta Warna", "Buta Warna")], [("hasilperiksa", "Hasil Pemeriksaan")]),
+        ["btnSuratBebasTato"] = LetterForm("Surat Bebas Tato", "surat_bebas_tato", "SBT", "tanggalperiksa", "Tanggal Periksa",
+            [Pick("hasilperiksa", "Hasil Pemeriksaan", "Bebas Tato", "Bertato"), new("keperluan", "Keperluan", MaxLen: 50)],
+            [("hasilperiksa", "Hasil Pemeriksaan"), ("keperluan", "Keperluan")]),
+        ["btnSuratKeteranganRawatInap"] = LetterForm("Surat Keterangan Rawat Inap", "surat_keterangan_rawat_inap", "SKR", "tanggalawal", "Mulai",
+            [Dt("tanggalakhir", "Sampai")], [("tanggalakhir", "Sampai")]),
+        ["btnSuratSakitPihak2"] = SakitPihak2(),
+        ["btnSuratCutiHamil"] = LetterForm("Surat Cuti Hamil", "surat_cuti_hamil", "SCH", "terhitung_mulai", "Terhitung Mulai",
+            [Txt("keterangan_hamil", "Dalam Keadaan Hamil", 25), Dt("perkiraan_lahir", "Perkiraan Lahir")],
+            [("keterangan_hamil", "Keterangan"), ("perkiraan_lahir", "Perkiraan Lahir")],
+            "SELECT IFNULL(MAX(CONVERT(RIGHT(s.no_surat,3),SIGNED)),0) FROM surat_cuti_hamil s JOIN reg_periksa r ON r.no_rawat=s.no_rawat WHERE r.tgl_registrasi=@p0")
+            with
+            {
+                BeforeSave = async (db, v, original) =>
+                {
+                    // Tabel memakai no_rawat sebagai kunci utama: satu kunjungan hanya satu surat cuti hamil.
+                    var rawat = v.GetValueOrDefault("no_rawat") as string ?? "";
+                    var self = original?.GetValueOrDefault("no_surat") as string ?? "";
+                    if (await db.CountAsync("SELECT COUNT(*) FROM surat_cuti_hamil WHERE no_rawat=@p0 AND IFNULL(no_surat,'')<>@p1", [rawat, self]) > 0)
+                        throw new InvalidOperationException("Kunjungan ini sudah memiliki surat cuti hamil.");
+                },
+            },
+        ["btnSuratBebasNarkoba"] = LetterForm("Surat Bebas Narkoba", "surat_skbn", "SKBN", "tanggalsurat", "Tanggal Surat",
+            [Pick("kategori", "Kategori", "UMUM", "POLRI", "TNI"), Dr(), Txt("keperluan", "Keperluan", 300),
+             Pick("opiat", "Opiat", "NEGATIF", "POSITIF"), Pick("ganja", "Ganja", "NEGATIF", "POSITIF"), Pick("amphetamin", "Amphetamin", "NEGATIF", "POSITIF"),
+             Pick("methamphetamin", "Methamphetamin", "NEGATIF", "POSITIF"), Pick("benzodiazepin", "Benzodiazepin", "NEGATIF", "POSITIF"),
+             Pick("cocain", "Cocain", "NEGATIF", "POSITIF")],
+            [("kategori", "Kategori"), ("keperluan", "Keperluan"), ("opiat", "Opiat"), ("ganja", "Ganja"), ("amphetamin", "Amphetamin"),
+             ("methamphetamin", "Methamphetamin"), ("benzodiazepin", "Benzodiazepin"), ("cocain", "Cocain")]),
+        ["btnSuratKeteranganCovid"] = LetterForm("Surat Keterangan Covid", "surat_keterangan_covid", "SKRT", "berlakumulai", "Berlaku Mulai",
+            [Dr(), new("nip", "Petugas", FieldKind.Lookup, Required: true, LookupSql: PetugasLookup),
+             Pick("igm", "IgM", "NON REAKTIF", "REAKTIF"), Pick("igg", "IgG", "NON REAKTIF", "REAKTIF"),
+             Pick("sehat", "Sehat (V/X)", "V", "X"), Pick("tidaksehat", "Tidak Sehat (V/X)", "X", "V"), Dt("berlakuselsai", "Berlaku Sampai")],
+            [("igm", "IgM"), ("igg", "IgG"), ("sehat", "Sehat"), ("tidaksehat", "Tidak Sehat"), ("berlakuselsai", "Berlaku Sampai")]),
+        ["btnSuratKeteranganSehat"] = LetterForm("Surat Keterangan Sehat", "surat_keterangan_sehat", "SKD", "tanggalsurat", "Tanggal Surat",
+            [Txt("berat", "Berat Badan (kg)", 3), Txt("tinggi", "Tinggi Badan (cm)", 3), Txt("tensi", "Tensi", 8), Txt("suhu", "Suhu", 4),
+             Pick("butawarna", "Buta Warna", "Tidak", "Ya"), Txt("keperluan", "Keperluan", 100), Pick("kesimpulan", "Kesimpulan", "Sehat", "Tidak Sehat")],
+            [("berat", "BB"), ("tinggi", "TB"), ("tensi", "Tensi"), ("suhu", "Suhu"), ("butawarna", "Buta Warna"), ("keperluan", "Keperluan"), ("kesimpulan", "Kesimpulan")]),
+        ["btnSuratBebasTBC"] = LetterForm("Surat Bebas TBC", "surat_bebas_tbc", "STBC", "tanggalsurat", "Tanggal Surat",
+            [Dr(), Txt("keperluan", "Keperluan", 50)], [("keperluan", "Keperluan")]),
+        ["btnSuratKeteranganLayakTerbang"] = LetterForm("Surat Keterangan Layak Terbang", "surat_keterangan_layak_terbang", "SKLT", "tanggal_periksa", "Tanggal Periksa",
+            [Txt("kehamilan", "Kehamilan", 4)], [("kehamilan", "Kehamilan")]),
+        ["btnSuratKewaspadaanKesehatan"] = LetterForm("Surat Kewaspadaan Kesehatan", "surat_kewaspadaan_kesehatan", "SKK", "tanggalperiksa", "Tanggal Periksa",
+            [Txt("keluhan_saat_ini", "Keluhan Saat Ini", 50, false), Txt("keperluan", "Keperluan", 50, false)],
+            [("keluhan_saat_ini", "Keluhan"), ("keperluan", "Keperluan")]),
         ["btnSuratIndeks"] = Reference("Indeks Surat", "surat_indeks", "indeks"),
         ["btnSuratMap"] = Reference("Map Surat", "surat_map", "map"),
         ["btnSuratAlmari"] = Reference("Almari Surat", "surat_lemari", "lemari"),
@@ -140,14 +276,6 @@ public static class MenuPSpecs
 
     public static readonly IReadOnlyDictionary<string, ReportSpec> Reports = new Dictionary<string, ReportSpec>
     {
-        ["btnSuratSakit"] = Letter("Surat Keterangan Sakit", "suratsakit", "no_surat", "tanggalawal", false,
-            X("tanggalawal", "Mulai"), X("tanggalakhir", "Sampai"), X("lamasakit", "Lama Sakit")),
-        ["btnSuratSakitPihak2"] = Letter("Surat Keterangan Sakit Pihak 2", "suratsakitpihak2", "no_surat", "tanggalawal", false,
-            X("nama2", "Nama Pihak 2"), X("hubungan", "Hubungan"), X("pekerjaan", "Pekerjaan"), X("instansi", "Instansi"),
-            X("tanggalawal", "Mulai"), X("tanggalakhir", "Sampai"), X("lamasakit", "Lama Sakit")),
-        ["btnSuratHamil"] = Letter("Surat Hamil", "surat_hamil", "no_surat", "tanggalperiksa", false, X("hasilperiksa", "Hasil Pemeriksaan")),
-        ["btnSuratCutiHamil"] = Letter("Surat Cuti Hamil", "surat_cuti_hamil", "no_surat", "terhitung_mulai", false,
-            X("keterangan_hamil", "Keterangan"), X("terhitung_mulai", "Terhitung Mulai"), X("perkiraan_lahir", "Perkiraan Lahir")),
         ["btnSKDPBPJS"] = MenuKSpecs.Report("Surat Kontrol", """
             SELECT k.tahun,k.no_antrian,k.tanggal_rujukan,k.tanggal_datang,k.no_rkm_medis,p.nm_pasien,d.nm_dokter,k.diagnosa,k.terapi,
                    CONCAT_WS(' / ',NULLIF(k.alasan1,''),NULLIF(k.alasan2,'')) AS alasan,CONCAT_WS(' / ',NULLIF(k.rtl1,''),NULLIF(k.rtl2,'')) AS rtl,k.status
@@ -160,28 +288,6 @@ public static class MenuPSpecs
              ("no_rkm_medis", "No. RM"), ("nm_pasien", "Pasien"), ("nm_dokter", "Dokter"), ("diagnosa", "Diagnosa"), ("terapi", "Terapi"),
              ("alasan", "Alasan"), ("rtl", "Rencana Tindak Lanjut"), ("status", "Status")], ReportPeriod.DateRange,
             "Daftar hanya-baca. Surat kontrol dibuat di Khanza.", []),
-        ["btnSuratBebasNarkoba"] = Letter("Surat Bebas Narkoba", "surat_skbn", "no_surat", "tanggalsurat", true,
-            X("kategori", "Kategori"), X("keperluan", "Keperluan"), X("opiat", "Opiat"), X("ganja", "Ganja"), X("amphetamin", "Amphetamin"),
-            X("methamphetamin", "Methamphetamin"), X("benzodiazepin", "Benzodiazepin"), X("cocain", "Cocain")),
-        ["btnSuratKeteranganCovid"] = Letter("Surat Keterangan Covid", "surat_keterangan_covid", "no_surat", "berlakumulai", true,
-            X("igm", "IgM"), X("igg", "IgG"), X("sehat", "Sehat"), X("tidaksehat", "Tidak Sehat"), X("berlakumulai", "Berlaku Mulai"),
-            X("berlakuselsai", "Berlaku Sampai")),
-        ["btnSuratKeteranganRawatInap"] = Letter("Surat Keterangan Rawat Inap", "surat_keterangan_rawat_inap", "no_surat", "tanggalawal", false,
-            X("tanggalawal", "Mulai"), X("tanggalakhir", "Sampai")),
-        ["btnSuratKeteranganSehat"] = Letter("Surat Keterangan Sehat", "surat_keterangan_sehat", "no_surat", "tanggalsurat", false,
-            X("berat", "BB"), X("tinggi", "TB"), X("tensi", "Tensi"), X("suhu", "Suhu"), X("butawarna", "Buta Warna"),
-            X("keperluan", "Keperluan"), X("kesimpulan", "Kesimpulan")),
-        ["btnSuratBebasTBC"] = Letter("Surat Bebas TBC", "surat_bebas_tbc", "no_surat", "tanggalsurat", true, X("keperluan", "Keperluan")),
-        ["btnSuratButaWarna"] = Letter("Surat Keterangan Buta Warna", "surat_buta_warna", "no_surat", "tanggalperiksa", false,
-            X("hasilperiksa", "Hasil Pemeriksaan")),
-        ["btnSuratBebasTato"] = Letter("Surat Bebas Tato", "surat_bebas_tato", "no_surat", "tanggalperiksa", false,
-            X("hasilperiksa", "Hasil Pemeriksaan"), X("keperluan", "Keperluan")),
-        ["btnSuratKeteranganLayakTerbang"] = Letter("Surat Keterangan Layak Terbang", "surat_keterangan_layak_terbang", "no_surat", "tanggal_periksa", false,
-            X("kehamilan", "Kehamilan")),
-        ["btnSuratKeteranganBerobat"] = Letter("Surat Keterangan Berobat", "surat_keterangan_berobat", "no_surat", "tanggal_surat", false),
-        ["btnSuratKewaspadaanKesehatan"] = Letter("Surat Kewaspadaan Kesehatan", "surat_kewaspadaan_kesehatan", "no_surat", "tanggalperiksa", false,
-            X("keluhan_saat_ini", "Keluhan"), X("keperluan", "Keperluan")),
-
         ["btnPersetujuanPenolakanTindakan"] = Letter("Persetujuan/Penolakan Tindakan", "persetujuan_penolakan_tindakan", "no_pernyataan", "tanggal", true,
             X("diagnosa", "Diagnosa"), X("tindakan", "Tindakan"), X("tujuan", "Tujuan"), X("risiko", "Risiko"),
             X("penerima_informasi", "Penerima Informasi"), X("hubungan_penerima_informasi", "Hubungan"), X("pernyataan", "Pernyataan"),
