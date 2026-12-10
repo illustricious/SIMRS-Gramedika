@@ -35,6 +35,21 @@ public static class MenuMSpecs
         Hint = "Kode referensi yang sudah dipakai data pasien tidak dihapus dari layar ini.",
     };
 
+    private static MasterSpec AutoPatientReference(string title, string table, string nameColumn, string nameLabel,
+        string patientColumn) => AutoReference(title, table, nameColumn, nameLabel) with
+    {
+        CanDelete = true,
+        Hint = "Data referensi yang masih dipakai pasien tidak dapat dihapus.",
+        BeforeDelete = async (db, keys) =>
+        {
+            if (!keys.TryGetValue("id", out var id) || id is null)
+                throw new InvalidOperationException("ID referensi tidak ditemukan.");
+            var dipakai = await db.CountAsync($"SELECT COUNT(*) FROM pasien WHERE `{patientColumn}`=@p0", [id]);
+            if (dipakai > 0)
+                throw new InvalidOperationException("Data ini masih dipakai pada data pasien dan tidak dapat dihapus.");
+        },
+    };
+
     private static ReportSpec ReadOnly(string title, string sql, (string Column, string Header)[] columns,
         ReportPeriod period = ReportPeriod.None, string? hint = null) => new(title, sql, columns, period,
             hint ?? "Daftar baca-saja. Pencatatan dan perubahan dilakukan dari alur pelayanan Khanza.")
@@ -216,10 +231,19 @@ public static class MenuMSpecs
              new("alamat", "Alamat", MaxLen: 100), new("kota", "Kota", MaxLen: 40), new("no_telp", "Telepon", MaxLen: 27)],
             "SELECT kode_perusahaan,nama_perusahaan,alamat,kota,no_telp FROM perusahaan_pasien WHERE CONCAT_WS(' ',kode_perusahaan,nama_perusahaan,alamat,kota,no_telp) LIKE @p0 ORDER BY nama_perusahaan,kode_perusahaan",
             [("kode_perusahaan", "Kode"), ("nama_perusahaan", "Perusahaan"), ("alamat", "Alamat"), ("kota", "Kota"), ("no_telp", "Telepon")])
-        { CanDelete = false, Hint = "Perusahaan yang terhubung dengan pasien tidak dihapus dari layar ini." },
+        {
+            BeforeDelete = async (db, keys) =>
+            {
+                if (!keys.TryGetValue("kode_perusahaan", out var kode) || kode is null)
+                    throw new InvalidOperationException("Kode perusahaan tidak ditemukan.");
+                if (await db.CountAsync("SELECT COUNT(*) FROM pasien WHERE perusahaan_pasien=@p0", [kode]) > 0)
+                    throw new InvalidOperationException("Perusahaan ini masih dipakai pada data pasien dan tidak dapat dihapus.");
+            },
+            Hint = "Perusahaan yang masih dipakai pasien tidak dapat dihapus.",
+        },
 
-        ["btnSuku"] = AutoReference("Suku/Bangsa Pasien", "suku_bangsa", "nama_suku_bangsa", "Suku/Bangsa"),
-        ["btnBahasa"] = AutoReference("Bahasa Pasien", "bahasa_pasien", "nama_bahasa", "Bahasa"),
+        ["btnSuku"] = AutoPatientReference("Suku/Bangsa Pasien", "suku_bangsa", "nama_suku_bangsa", "Suku/Bangsa", "suku_bangsa"),
+        ["btnBahasa"] = AutoPatientReference("Bahasa Pasien", "bahasa_pasien", "nama_bahasa", "Bahasa", "bahasa_pasien"),
         ["btnGolonganTNI"] = AutoReference("Golongan TNI", "golongan_tni", "nama_golongan", "Golongan"),
         ["btnSatuanTNI"] = AutoReference("Satuan TNI", "satuan_tni", "nama_satuan", "Satuan"),
         ["btnJabatanTNI"] = AutoReference("Jabatan TNI", "jabatan_tni", "nama_jabatan", "Jabatan"),
@@ -228,7 +252,7 @@ public static class MenuMSpecs
         ["btnSatuanPolri"] = AutoReference("Satuan POLRI", "satuan_polri", "nama_satuan", "Satuan"),
         ["btnJabatanPolri"] = AutoReference("Jabatan POLRI", "jabatan_polri", "nama_jabatan", "Jabatan"),
         ["btnPangkatPolri"] = AutoReference("Pangkat POLRI", "pangkat_polri", "nama_pangkat", "Pangkat"),
-        ["btnCacatFisik"] = AutoReference("Cacat Fisik", "cacat_fisik", "nama_cacat", "Cacat Fisik"),
+        ["btnCacatFisik"] = AutoPatientReference("Cacat Fisik", "cacat_fisik", "nama_cacat", "Cacat Fisik", "cacat_fisik"),
 
         ["btnInsidenKeselamatan"] = new("Master Insiden Keselamatan", "insiden_keselamatan",
             [Key("kode_insiden", "Kode Insiden", 5), new("nama_insiden", "Nama Insiden", MaxLen: 100, Required: true),

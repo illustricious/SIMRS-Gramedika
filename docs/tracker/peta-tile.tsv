@@ -703,8 +703,8 @@ L	btnReferensiPoliMobileJKNFKTP	Referensi Poli Mobile JKN FKTP	MobileJKNFKTPRefe
 L	btnReferensiDokterMobileJKNFKTP	Referensi Dokter Mobile JKN FKTP	MobileJKNFKTPReferensiDokter	tidak	ditunda	bridging
 L	btnRekapKeluarDutaParking	Rekap Keluar Duta Parking	DutaParkingRekapKeluar	tidak	ditunda	bridging
 M	btnPerusahaan	Instansi/Perusahaan Pasien	DlgPerusahaan	ya	master	tulis sebagian
-M	btnSuku	Suku/Bangsa Pasien	DlgSuku	ya	master	tulis sebagian
-M	btnBahasa	Bahasa Pasien	DlgBahasa	ya	master	tulis sebagian
+M	btnSuku	Suku/Bangsa Pasien	DlgSuku	ya	master	tulis ada
+M	btnBahasa	Bahasa Pasien	DlgBahasa	ya	master	tulis ada
 M	btnGolonganTNI	Golongan TNI	DlgGolonganTNI	ya	master	tulis sebagian
 M	btnSatuanTNI	Satuan TNI	DlgSatuanTNI	ya	master	tulis sebagian
 M	btnJabatanTNI	Jabatan TNI	DlgJabatanTNI	ya	master	tulis sebagian
@@ -713,7 +713,7 @@ M	btnGolonganPolri	Golongan POLRI	DlgGolonganPolri	ya	master	tulis sebagian
 M	btnSatuanPolri	Satuan POLRI	DlgSatuanPolri	ya	master	tulis sebagian
 M	btnJabatanPolri	Jabatan POLRI	DlgJabatanPolri	ya	master	tulis sebagian
 M	btnPangkatPolri	Pangkat POLRI	DlgPangkatPolri	ya	master	tulis sebagian
-M	btnCacatFisik	Cacat Fisik	DlgCacatFisik	ya	master	tulis sebagian
+M	btnCacatFisik	Cacat Fisik	DlgCacatFisik	ya	master	tulis ada
 M	btnPasien	Pasien	DlgPasien	ya	khusus	tulis sebagian
 M	btnLahir	Kelahiran Bayi	DlgIKBBayi	ya	khusus	tulis sebagian
 M	btnCatatanPasien	Catatan Pasien	DlgLhtCatatanPasien	tidak	baca saja	baca ada
@@ -743,8 +743,8 @@ M	btnMasterTriaseSkala3	Master Triase Skala 3	MasterTriaseSkala3	ya	master	tulis
 M	btnMasterTriaseSkala4	Master Triase Skala 4	MasterTriaseSkala4	ya	master	tulis ada
 M	btnMasterTriaseSkala5	Master Triase Skala 5	MasterTriaseSkala5	ya	master	tulis ada
 M	btnDataTriaseIGD	Data Triase IGD	RMTriaseIGD	ya	baca saja	tulis sebagian
-M	btnResumePasien	Resume Pasien Ralan	RMDataResumePasien	ya	baca saja	tulis sebagian
-M	btnResumePasienRanap	Resume Pasien Ranap	RMDataResumePasienRanap	ya	baca saja	tulis sebagian
+M	btnResumePasien	Resume Pasien Ralan	RMDataResumePasien	ya	baca saja	tulis ada
+M	btnResumePasienRanap	Resume Pasien Ranap	RMDataResumePasienRanap	ya	baca saja	tulis ada
 M	btnSkriningGiziLanjut	Skrining Gizi Lanjut	RMDataSkriningGiziLanjut	ya	formulir	tulis ada
 M	btnAsuhanGizi	Asuhan Gizi	RMDataAsuhanGizi	ya	formulir	tulis ada
 M	btnMonitoringAsuhanGizi	Monitoring Asuhan Gizi	RMDataMonitoringAsuhanGizi	ya	formulir	tulis ada

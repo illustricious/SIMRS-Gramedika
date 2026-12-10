@@ -4,6 +4,10 @@ Status 10 Desember 2026. Repo `illustricious/SIMRS-Gramedika`, branch `master`. 
 
 ## Posisi saat ini
 
+Sesi 131 menambah hapus aman pada Instansi/Perusahaan Pasien bila belum dipakai pasien. Build, fixture, dan klik UI belum dijalankan. Lihat [sesi 131](131-SESSION-2026-12-10.md).
+
+Sesi 130 mengaktifkan hapus pada master Suku/Bangsa, Bahasa, dan Cacat Fisik dengan pengecekan agar referensi yang dipakai pasien tidak terhapus. Implementasi menambah tiga aksi tabel; build, fixture, dan klik UI belum dijalankan. Lihat [sesi 130](130-SESSION-2026-12-10.md).
+
 Sesi 129 menambahkan hapus resume Ralan dan Ranap; lihat [sesi 129](129-SESSION-2026-12-10.md) untuk aturan dan verifikasi.
 
 Sesi 128 memperbaiki penyimpanan rincian agar ID integrasi pada pilihan yang tetap dipilih tidak hilang; lihat [sesi 128](128-SESSION-2026-12-10.md).

@@ -18,6 +18,10 @@ Cetak daftar Piutang Obat tersedia sebagai PDF berkop dari hasil pencarian yang 
 
 Audit statis terbatas pada jalur berikut, bukan audit seluruh tombol. Sumber pembanding adalah Java di `../simrs-khanza/src` dan kode kerja Avalonia. Status di bawah tidak menyatakan siap produksi. Uji transaksi memakai data sintetis; belum diuji pada salinan database RS.
 
+## Hapus referensi pasien yang belum dipakai - 10 Desember 2026
+
+Master Instansi/Perusahaan Pasien, Suku/Bangsa, Bahasa, dan Cacat Fisik kini menyediakan hapus seperti handler Java. Sebelum menghapus, Gramedika memeriksa kolom terkait di tabel `pasien` dalam transaksi yang sama; data yang masih dipakai ditolak dengan pesan. Perusahaan yang tidak punya pasien terkait dapat dihapus dan baris `password_perusahaan_pasien` mengikuti FK cascade skema. Ini lebih ketat dari handler Java dan menjaga referensi pasien. Aksi hapus untuk empat tabel sudah diimplementasikan, tetapi belum dijalankan pada fixture atau UI.
+
 | Alur | Bukti dan temuan | Pekerjaan berikutnya |
 |---|---|---|
 | Farmasi: pembelian langsung | `inventory/DlgPembelian.java` menyimpan `pembelian`/`detailbeli`, stok gudang, riwayat `Pengadaan`, data batch, opsi pembaruan harga, dan jurnal debit `Pengadaan_Obat` + PPN Masukan / kredit akun bayar. `PembelianRepository` dan `PembelianView` kini mengimplementasikan alur tersebut dari tile `btnPembelian`; pemesanan/penerimaan kredit tetap di `btnPemesanan`. | `PembelianTests` lulus pada MariaDB sintetis; klik layar, pemakaian bersama Java dan database RS belum diuji. Pembelian langsung dibayar penuh melalui akun bayar dan tidak membuat utang supplier. Saat batch aktif, layar baru mewajibkan tanggal kedaluwarsa agar stok tidak tercatat tanpa `data_batch`; handler Java hanya memeriksa nomor batch dan melewatkan pembuatan `data_batch` bila tanggal kosong. |

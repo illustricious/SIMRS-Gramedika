@@ -11,14 +11,14 @@ Gramedika, tetapi validasi, jurnal, cetak dan cabang layarnya belum tentu setara
 
 | Ukuran | Ada | Total | Persen |
 |---|---:|---:|---:|
-| Pasangan tabel dan aksi tulis (tambah/ubah/hapus) yang dilakukan jendela Java | 1340 | 2202 | 61% |
+| Pasangan tabel dan aksi tulis (tambah/ubah/hapus) yang dilakukan jendela Java | 1345 | 2202 | 61% |
 | Tabel yang ditulis jendela Java dan juga ditulis Gramedika | 590 | 980 | 60% |
-| Jendela Java yang menulis data, seluruh tulisannya ada | 420 | 743 | 57% |
+| Jendela Java yang menulis data, seluruh tulisannya ada | 425 | 743 | 57% |
 | Jendela Java yang menulis data, minimal sebagian ada | 576 | 743 | 78% |
 
 Angka di atas tidak memasukkan bridging, tabel sementara, catatan sistem, jurnal dan riwayat stok.
 
-Dari 420 jendela yang seluruh tulisannya ada, 181 tercakup oleh layar master generik (tambah/ubah/hapus satu tabel).
+Dari 425 jendela yang seluruh tulisannya ada, 184 tercakup oleh layar master generik (tambah/ubah/hapus satu tabel).
 
 ## Jendela alur inti
 
@@ -41,24 +41,24 @@ Aksi tulis adalah pasangan tabel dan tambah/ubah/hapus. "Ada" di sini juga batas
 
 ## Sisa pekerjaan menurut jenis
 
-Jendela yang menulis data dan belum seluruhnya ada: 323. Setiap jendela dihitung sekali, pada baris pertama yang cocok.
+Jendela yang menulis data dan belum seluruhnya ada: 318. Setiap jendela dihitung sekali, pada baris pertama yang cocok.
 
 | Jenis | Jendela | Di antaranya sebagian | Dibuka dari alur inti |
 |---|---:|---:|---:|
 | Transaksi stok (riwayat stok, sebagian besar juga jurnal) | 56 | 32 | 4 |
 | Pembayaran, tagihan dan jurnal tanpa stok | 40 | 11 | 6 |
-| Formulir rekam medis dengan satu tabel isi | 8 | 6 | 6 |
+| Formulir rekam medis dengan satu tabel isi | 6 | 4 | 4 |
 | Formulir rekam medis dengan tabel tambahan | 33 | 24 | 29 |
 | Surat dan persetujuan | 38 | 11 | 29 |
 | Restore data terhapus | 15 | 13 | 0 |
-| Lainnya (master, permintaan, pengaturan, pelayanan) | 133 | 59 | 21 |
+| Lainnya (master, permintaan, pengaturan, pelayanan) | 130 | 56 | 21 |
 
 ## Semua jendela Java
 
 | Status | Jendela |
 |---|---:|
-| tulis ada | 420 |
-| tulis sebagian | 156 |
+| tulis ada | 425 |
+| tulis sebagian | 151 |
 | hanya baca | 164 |
 | baca ada | 505 |
 | baca sebagian | 12 |
@@ -85,10 +85,10 @@ Jendela yang menulis data dan belum seluruhnya ada: 323. Setiap jendela dihitung
 | pcraicra | 12 | 10 | 0 | 9 | 1 | 0 | 51% |
 | permintaan | 17 | 17 | 11 | 6 | 0 | 0 | 79% |
 | perpustakaan | 16 | 12 | 9 | 2 | 1 | 0 | 70% |
-| rekammedis | 252 | 228 | 187 | 30 | 11 | 0 | 83% |
+| rekammedis | 252 | 228 | 189 | 28 | 11 | 0 | 83% |
 | restore | 18 | 18 | 3 | 13 | 2 | 0 | 54% |
 | setting | 34 | 30 | 18 | 11 | 1 | 0 | 79% |
-| simrskhanza | 71 | 54 | 22 | 25 | 7 | 0 | 48% |
+| simrskhanza | 71 | 54 | 25 | 22 | 7 | 0 | 49% |
 | smsui | 3 | 0 | 0 | 0 | 0 | 0 | - |
 | surat | 47 | 43 | 5 | 11 | 27 | 0 | 20% |
 | toko | 34 | 24 | 3 | 16 | 5 | 0 | 18% |
@@ -165,7 +165,6 @@ membuka jendela itu, lalu jumlah pembuka. Urutan ini ukuran keterhubungan, bukan
 | DlgCariTagihanOperasi | simrskhanza | 4 | 6 | operasi ubah |
 | SuratPernyataanMemilihDPJP | surat | 4 | 6 | antripernyataanmemilihdpjp tambah, bukti_surat_pernyataan_memilih_dpjp_saksikeluarga hapus, bukti_surat_pernyataan_memilih_dpjp hapus, surat_pernyataan_memilih_dpjp hapus, surat_pernyataan_memilih_dpjp tambah (+1) |
 | DlgDataInsidenKeselamatan | laporan | 4 | 5 | insiden_keselamatan_pasien hapus, insiden_keselamatan_pasien tambah, insiden_keselamatan_pasien ubah |
-| RMDataResumePasien | rekammedis | 4 | 5 | resume_pasien hapus |
 | RMPenilaianAwalKeperawatanIGD | rekammedis | 4 | 5 | penilaian_awal_keperawatan_igd_masalah hapus, penilaian_awal_keperawatan_igd_masalah tambah, penilaian_awal_keperawatan_ralan_rencana_igd hapus, penilaian_awal_keperawatan_ralan_rencana_igd tambah |
 | RMTriaseIGD | rekammedis | 4 | 5 | data_triase_igddetail_skala1 hapus, data_triase_igddetail_skala2 hapus, data_triase_igddetail_skala3 hapus, data_triase_igddetail_skala4 hapus, data_triase_igddetail_skala5 hapus (+4) |
 | SuratPengajuanCutiPerawatan | surat | 4 | 5 | antripengajuancutiperawatan hapus, antripengajuancutiperawatan tambah, bukti_surat_pengajuan_cuti_pasien hapus, surat_pengajuan_cuti_pasien hapus, surat_pengajuan_cuti_pasien tambah (+1) |
@@ -196,6 +195,7 @@ membuka jendela itu, lalu jumlah pembuka. Urutan ini ukuran keterhubungan, bukan
 | RMPenilaianAwalKeperawatanRalan | rekammedis | 3 | 4 | penilaian_awal_keperawatan_ralan_masalah hapus, penilaian_awal_keperawatan_ralan_masalah tambah, penilaian_awal_keperawatan_ralan_rencana hapus, penilaian_awal_keperawatan_ralan_rencana tambah |
 | RMPenilaianAwalKeperawatanRalanGeriatri | rekammedis | 3 | 4 | penilaian_awal_keperawatan_ralan_masalah_geriatri hapus, penilaian_awal_keperawatan_ralan_masalah_geriatri tambah, penilaian_awal_keperawatan_ralan_rencana_geriatri hapus, penilaian_awal_keperawatan_ralan_rencana_geriatri tambah |
 | RMPenilaianAwalKeperawatanRalanPsikiatri | rekammedis | 3 | 4 | penilaian_awal_keperawatan_ralan_masalah_psikiatri hapus, penilaian_awal_keperawatan_ralan_masalah_psikiatri tambah, penilaian_awal_keperawatan_ralan_psikiatri hapus, penilaian_awal_keperawatan_ralan_psikiatri tambah, penilaian_awal_keperawatan_ralan_psikiatri ubah (+2) |
+| SuratBebasNarkoba | surat | 3 | 4 | surat_skbn tambah, surat_skbn ubah |
 
 ## Jurnal atau riwayat stok belum terlihat
 

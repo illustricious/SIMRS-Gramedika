@@ -1117,8 +1117,8 @@ rekammedis	RMDataIntervensiNyeriNonFarmakologi	tulis ada		intervensi_nyeri_nonfa
 rekammedis	RMDataMonitoringAsuhanGizi	tulis ada		monitoring_asuhan_gizi|hapus monitoring_asuhan_gizi|tambah monitoring_asuhan_gizi|ubah			2	DlgIGD DlgKamarInap DlgKasirRalan DlgRawatInap DlgRawatJalan DlgReg	M:btnMonitoringAsuhanGizi	rekammedis/RMDataMonitoringAsuhanGizi.java
 rekammedis	RMDataMonitoringReaksiTranfusi	tulis ada		monitoring_reaksi_tranfusi|hapus monitoring_reaksi_tranfusi|tambah monitoring_reaksi_tranfusi|ubah			1	DlgIGD DlgKamarInap DlgKasirRalan DlgRawatInap DlgRawatJalan DlgReg	M:btnMonitoringReaksiTranfusi	rekammedis/RMDataMonitoringReaksiTranfusi.java
 rekammedis	RMDataMonitoringTOLAC	tulis ada		monitoring_tolac|hapus monitoring_tolac|tambah monitoring_tolac|ubah			2	DlgIGD DlgKamarInap DlgKasirRalan DlgRawatInap DlgRawatJalan DlgReg	M:btnMonitoringTOLAC	rekammedis/RMDataMonitoringTOLAC.java
-rekammedis	RMDataResumePasien	tulis sebagian		resume_pasien|tambah resume_pasien|ubah	resume_pasien|hapus	sidikjaripasien	4	DlgIGD DlgKasirRalan DlgRawatJalan DlgReg	M:btnResumePasien	rekammedis/RMDataResumePasien.java
-rekammedis	RMDataResumePasienRanap	tulis sebagian		resume_pasien_ranap|tambah resume_pasien_ranap|ubah	resume_pasien_ranap|hapus		3	DlgKamarInap DlgRawatInap	M:btnResumePasienRanap	rekammedis/RMDataResumePasienRanap.java
+rekammedis	RMDataResumePasien	tulis ada		resume_pasien|hapus resume_pasien|tambah resume_pasien|ubah		sidikjaripasien	4	DlgIGD DlgKasirRalan DlgRawatJalan DlgReg	M:btnResumePasien	rekammedis/RMDataResumePasien.java
+rekammedis	RMDataResumePasienRanap	tulis ada		resume_pasien_ranap|hapus resume_pasien_ranap|tambah resume_pasien_ranap|ubah			3	DlgKamarInap DlgRawatInap	M:btnResumePasienRanap	rekammedis/RMDataResumePasienRanap.java
 rekammedis	RMDataSkriningGiziKehamilan	tulis ada		skrining_gizi_kehamilan|hapus skrining_gizi_kehamilan|tambah skrining_gizi_kehamilan|ubah			2	DlgIGD DlgKamarInap DlgKasirRalan DlgRawatInap DlgRawatJalan DlgReg	M:btnSkriningGiziKehamilan	rekammedis/RMDataSkriningGiziKehamilan.java
 rekammedis	RMDataSkriningGiziLanjut	tulis ada		skrining_gizi|hapus skrining_gizi|tambah skrining_gizi|ubah			2	DlgIGD DlgKamarInap DlgKasirRalan DlgRawatInap DlgRawatJalan DlgReg	M:btnSkriningGiziLanjut	rekammedis/RMDataSkriningGiziLanjut.java
 rekammedis	RMDeteksiDiniCorona	tulis ada		deteksi_dini_corona|hapus deteksi_dini_corona|tambah deteksi_dini_corona|ubah			2	DlgIGD DlgKasirRalan DlgReg	A:btnDeteksiDiniCorona	rekammedis/RMDeteksiDiniCorona.java
@@ -1326,9 +1326,9 @@ setting	DlgUser	tulis ada		user|hapus user|tambah user|ubah			1		U:btnUser	setti
 setting	DlgVakum	tanpa data					0		U:btnVakum	setting/DlgVakum.java
 setting	WindowInputPassword	tulis ada		user|ubah			0			setting/WindowInputPassword.java
 simrskhanza	DlgAbout	tanpa data					0			simrskhanza/DlgAbout.java
-simrskhanza	DlgBahasa	tulis sebagian		bahasa_pasien|tambah	bahasa_pasien|hapus		0		M:btnBahasa	simrskhanza/DlgBahasa.java
+simrskhanza	DlgBahasa	tulis ada		bahasa_pasien|hapus bahasa_pasien|tambah			0		M:btnBahasa	simrskhanza/DlgBahasa.java
 simrskhanza	DlgBangsal	hanya baca			bangsal|tambah bangsal|ubah		1			simrskhanza/DlgBangsal.java
-simrskhanza	DlgCacatFisik	tulis sebagian		cacat_fisik|tambah	cacat_fisik|hapus		0		M:btnCacatFisik	simrskhanza/DlgCacatFisik.java
+simrskhanza	DlgCacatFisik	tulis ada		cacat_fisik|hapus cacat_fisik|tambah			0		M:btnCacatFisik	simrskhanza/DlgCacatFisik.java
 simrskhanza	DlgCariBahasa	baca ada					0	DlgPasien		simrskhanza/DlgCariBahasa.java
 simrskhanza	DlgCariBangsal	baca ada					0	DlgDaftarPermintaanResep DlgKamarInap		simrskhanza/DlgCariBangsal.java
 simrskhanza	DlgCariCacatFisik	baca ada					0	DlgPasien		simrskhanza/DlgCariCacatFisik.java
@@ -1391,7 +1391,7 @@ simrskhanza	DlgRujukanPoliInternal	tulis ada		rujukan_internal_poli|tambah			0	D
 simrskhanza	DlgSatuanPolri	tulis sebagian		satuan_polri|tambah	satuan_polri|hapus		0	DlgPasien	M:btnSatuanPolri	simrskhanza/DlgSatuanPolri.java
 simrskhanza	DlgSatuanTNI	tulis sebagian		satuan_tni|tambah	satuan_tni|hapus		0	DlgPasien	M:btnSatuanTNI	simrskhanza/DlgSatuanTNI.java
 simrskhanza	DlgSpesialis	hanya baca			spesialis|tambah		0			simrskhanza/DlgSpesialis.java
-simrskhanza	DlgSuku	tulis sebagian		suku_bangsa|tambah	suku_bangsa|hapus		0		M:btnSuku	simrskhanza/DlgSuku.java
+simrskhanza	DlgSuku	tulis ada		suku_bangsa|hapus suku_bangsa|tambah			0		M:btnSuku	simrskhanza/DlgSuku.java
 simrskhanza	DlgTagihanOperasi	tulis ada		beri_obat_operasi|tambah laporan_operasi|tambah operasi|tambah			0	DlgBilingRalan DlgBilingRanap DlgIGD DlgKamarInap DlgKasirRalan DlgReg		simrskhanza/DlgTagihanOperasi.java
 simrskhanza	DlgUbahNilaiLab	tulis sebagian		permintaan_lab|ubah	detail_periksa_lab|ubah periksa_lab|ubah		0			simrskhanza/DlgUbahNilaiLab.java
 simrskhanza	DlgUbahPeriksaLab	tulis ada		detail_periksa_lab|hapus detail_periksa_lab|tambah periksa_lab|hapus periksa_lab|tambah			0			simrskhanza/DlgUbahPeriksaLab.java
