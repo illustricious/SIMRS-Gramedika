@@ -54,6 +54,21 @@ public sealed class PulangRanapTests
         await Assert.ThrowsAsync<InvalidOperationException>(() => other.SimpanAsync(input, null, saved));
         await service.SimpanAsync(input, null, saved);
         await Assert.ThrowsAsync<InvalidOperationException>(() => service.SimpanAsync(input, kontrol, saved));
+        var hapusSnapshot = (await service.MuatAsync())!;
+        await Assert.ThrowsAsync<InvalidOperationException>(() => new ResumePulangRanapService(settings, "RANAP-UJI", "RM", new()).HapusAsync(hapusSnapshot));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => other.HapusAsync(hapusSnapshot));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => new ResumePulangRanapService(settings, "RANAP-UJI", "RM-LAIN", doctor).HapusAsync(hapusSnapshot));
+        await db.ExecAsync("UPDATE resume_pasien_ranap SET diagnosa_utama='Diubah sesi lain' WHERE no_rawat='RANAP-UJI'");
+        await Assert.ThrowsAsync<InvalidOperationException>(() => service.HapusAsync(hapusSnapshot));
+        hapusSnapshot = (await service.MuatAsync())!;
+        await service.HapusAsync(hapusSnapshot);
+        Assert.Null(await service.MuatAsync());
+        Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM diagnosa_pasien WHERE no_rawat='RANAP-UJI' AND kd_penyakit='R69'"));
+        await service.SimpanAsync(input, null, null);
+        var admin = new ResumePulangRanapService(settings, "RANAP-UJI", "RM", new AuthenticatedUser { IsAdminUtama = true });
+        await admin.HapusAsync((await admin.MuatAsync())!);
+        Assert.Null(await service.MuatAsync());
+        await service.SimpanAsync(input, null, null);
 
         var key = new RawatInapKey("RANAP-UJI", "KM", new DateOnly(2026, 1, 1), new TimeOnly(8, 0));
         await using var ctx = SimrsGramedikaDbContextFactory.Create(settings);

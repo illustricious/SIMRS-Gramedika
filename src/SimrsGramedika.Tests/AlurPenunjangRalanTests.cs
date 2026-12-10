@@ -148,6 +148,18 @@ public sealed class AlurPenunjangRalanTests
         Assert.Equal("Diagnosis Tambahan", await db.StrAsync("SELECT diagnosa_sekunder FROM resume_pasien WHERE no_rawat=@p0", rawat));
         await diagnosaService.HapusAsync(false, "B00", 2);
         Assert.Equal("", await db.StrAsync("SELECT diagnosa_sekunder FROM resume_pasien WHERE no_rawat=@p0", rawat));
+        var hapusSnapshot = (await resume.MuatAsync()).Resume!;
+        await Assert.ThrowsAsync<InvalidOperationException>(() => new ResumeRalanService(settings, rawat, rm, denied).HapusAsync(hapusSnapshot));
+        await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            new ResumeRalanService(settings, rawat, rm, new AuthenticatedUser { UserId = "DR", Permissions = user.Permissions }).HapusAsync(hapusSnapshot));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => new ResumeRalanService(settings, rawat, "RM-LAIN", user).HapusAsync(hapusSnapshot));
+        await db.ExecAsync("UPDATE resume_pasien SET diagnosa_utama='Diubah sesi lain' WHERE no_rawat=@p0", rawat);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => resume.HapusAsync(hapusSnapshot));
+        hapusSnapshot = (await resume.MuatAsync()).Resume!;
+        await resume.HapusAsync(hapusSnapshot);
+        Assert.Null((await resume.MuatAsync()).Resume);
+        Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM diagnosa_pasien WHERE no_rawat=@p0 AND kd_penyakit='A00'", rawat));
+        await resume.SimpanAsync(narasi, null);
         // Ubah resep: dokter lain ditolak, kegagalan satu baris membatalkan semua, data lama ditolak.
         var drafResep = await resep.MuatOrderAsync(noResep);
         var baru = drafResep.Baris[0] with { Jumlah = 5, Aturan = "Aturan baru" };

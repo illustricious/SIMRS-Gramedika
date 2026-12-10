@@ -76,6 +76,17 @@ public static class FormKeperawatanIgd
         ])
     {
         SatuPerKunjungan = true,
+        KolomIntegrasi = [
+            "id_observation_informasi", "id_observation_keluhan_utama", "id_observation_rpd", "id_observation_rpo",
+            "id_observation_status_kehamilan", "id_observation_gravida", "id_observation_para", "id_observation_abortus",
+            "id_observation_hpht", "id_observation_tekanan", "id_observation_pupil", "id_observation_neurosensorik",
+            "id_observation_integumen", "id_observation_turgor", "id_observation_edema", "id_observation_mukosa",
+            "id_observation_perdarahan", "id_observation_intoksikasi", "id_observation_eliminasi", "id_observation_psikologis",
+            "id_observation_jiwa", "id_observation_perilaku", "id_observation_hubungan", "id_observation_tinggal_dengan",
+            "id_observation_budaya", "id_observation_pendidikan_pj", "id_observation_edukasi", "id_observation_kemampuan",
+            "id_observation_aktifitas", "id_observation_alat_bantu", "id_observation_nyeri", "id_observation_resiko_jatuh",
+            "id_careplan_rencana", "id_composition"
+        ],
         Rincian =
         [
             new("penilaian_awal_keperawatan_igd_masalah", "kode_masalah", "Masalah Keperawatan IGD",

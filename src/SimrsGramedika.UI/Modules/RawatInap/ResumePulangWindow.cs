@@ -38,8 +38,11 @@ internal sealed class ResumePulangWindow : GramedikaWindow
         var jamKontrol = new TextBox { PlaceholderText = "HH:mm", Width = 90 };
         Tambah("Jadwal kontrol (opsional)", Ui.Bar(tanggalKontrol, jamKontrol));
         var cetak = Ui.Btn("Simpan PDF", async (_, _) => await JalankanAsync(CetakAsync), false);
+        Button hapus = null!;
+        hapus = Ui.Btn("Hapus Resume", async (_, _) => await JalankanAsync(HapusAsync), false);
+        hapus.IsEnabled = false;
         form.Children.Add(Ui.Bar(Ui.Btn("Simpan Resume", async (_, _) => await JalankanAsync(SimpanAsync)),
-            cetak, Ui.Btn("Tutup", (_, _) => Close())));
+            cetak, hapus, Ui.Btn("Tutup", (_, _) => Close())));
         form.Children.Add(status);
         Content = new ScrollViewer { Content = form };
         Closing += (_, args) => args.Cancel = busy;
@@ -57,6 +60,7 @@ internal sealed class ResumePulangWindow : GramedikaWindow
                 tanggalKontrol.SelectedDate = snapshot?.Kontrol;
                 jamKontrol.Text = snapshot?.Kontrol?.ToString("HH:mm");
                 cetak.IsEnabled = snapshot is not null && !visit.BelumPulang;
+                hapus.IsEnabled = snapshot is not null;
                 form.IsEnabled = true;
             });
         };
@@ -82,7 +86,26 @@ internal sealed class ResumePulangWindow : GramedikaWindow
             await service.SimpanAsync(values, kontrol, snapshot);
             snapshot = await service.MuatAsync();
             cetak.IsEnabled = snapshot is not null && !visit.BelumPulang;
+            hapus.IsEnabled = snapshot is not null;
             Ui.Ok(status, "Resume pulang tersimpan.");
+        }
+
+        async Task HapusAsync()
+        {
+            if (snapshot is null) throw new InvalidOperationException("Resume belum tersimpan.");
+            if (!await Dialogs.ConfirmAsync(this, "Hapus resume", "Hapus resume pasien yang tersimpan? Tindakan ini tidak dapat dibatalkan.")) return;
+            await service.HapusAsync(snapshot);
+            snapshot = null;
+            foreach (var field in fields)
+            {
+                if (field is TextBox box) box.Text = "";
+                if (field is ComboBox combo) combo.SelectedIndex = -1;
+            }
+            tanggalKontrol.SelectedDate = null;
+            jamKontrol.Text = "";
+            cetak.IsEnabled = false;
+            hapus.IsEnabled = false;
+            Ui.Ok(status, "Resume pulang terhapus.");
         }
 
         async Task CetakAsync()

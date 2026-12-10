@@ -128,7 +128,10 @@ public static class FormMcu
                 !double.IsFinite(bb) || !double.IsFinite(tb) || bb <= 0 || tb <= 0) return;
 
             var bmi = Math.Round(bb / Math.Pow(tb / 100d, 2), 1, MidpointRounding.AwayFromZero);
-            isi["bmi"] = bmi.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
+            var bmiTeks = bmi.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
+            // Kolom BMI Khanza varchar(6); hasil yang tidak muat tidak boleh disimpan terpotong.
+            if (!double.IsFinite(bmi) || bmiTeks.Length > 6) return;
+            isi["bmi"] = bmiTeks;
             var klasifikasi = bmi switch
             {
                 < 18.5 => "Berat Badan Kurang",

@@ -5,7 +5,7 @@ public static class FormKeperawatanBayiAnak
 {
     public static readonly FormKlinis PenilaianAwal = new(
         "btnPenilaianAwalRalanBayi", "Pengkajian Awal Keperawatan Bayi/Anak",
-        "penilaian_awal_keperawatan_ralan_bayi", "penilaian_awal_keperawatan_ralan_bayi", PemilikForm.Petugas,
+        "penilaian_awal_keperawatan_ralan_bayi", "penilaian_awal_keperawatan_anak", PemilikForm.Petugas,
         [
             new("informasi", "Informasi", Pilihan: ["Autoanamnesis", "Alloanamnesis"], Bagian: "I. Informasi & Tanda Vital"),
             new("td", "TD", Maks: 8), new("nadi", "Nadi", Maks: 5), new("rr", "RR", Maks: 5),

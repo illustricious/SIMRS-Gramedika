@@ -807,7 +807,7 @@ public static partial class LegacyTilePermissions
         ["btnPenilaianAwalMedisRalanKulitKelamin"] = ["penilaian_awal_medis_ralan_kulit_kelamin"],
         ["btnPenilaianAwalMedisRalanParu"] = ["penilaian_awal_medis_ralan_paru"],
         ["btnPenilaianAwalMedisRalanRehabMedik"] = ["penilaian_medis_ralan_rehab_medik"],
-        ["btnPenilaianAwalMedisHemodialisa"] = ["penilaian_medis_hemodialisa"],
+        ["btnPenilaianAwalMedisHemodialisa"] = ["penilaian_medis_ralan_hemodialisa"],
         ["btnHasilPemeriksaanEKG"] = ["hasil_pemeriksaan_ekg"],
         ["btnHasilPemeriksaanTreadmill"] = ["hasil_pemeriksaan_treadmill"],
         ["btnHasilPemeriksaanSlitLamp"] = ["hasil_pemeriksaan_slit_lamp"],

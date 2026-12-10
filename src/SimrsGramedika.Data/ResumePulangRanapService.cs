@@ -5,7 +5,10 @@ using SimrsGramedika.Data.Sql;
 namespace SimrsGramedika.Data;
 
 public sealed record IsianResumePulang(string Kolom, string Label, int Max, string[]? Pilihan = null);
-public sealed record ResumePulangRanap(string Dokter, IReadOnlyList<string> Nilai, DateTime? Kontrol, IReadOnlyList<string> KodeKlinis);
+public sealed record ResumePulangRanap(string Dokter, IReadOnlyList<string> Nilai, DateTime? Kontrol, IReadOnlyList<string> KodeKlinis)
+{
+    public string VersiKode { get; init; } = "";
+}
 
 public sealed class ResumePulangRanapService(DatabaseSettings settings, string noRawat, string noRm, AuthenticatedUser user)
 {
@@ -56,7 +59,7 @@ public sealed class ResumePulangRanapService(DatabaseSettings settings, string n
             SELECT kd_dokter FROM reg_periksa WHERE no_rawat=@p0 AND no_rkm_medis=@p1 AND status_lanjut='Ranap' AND stts<>'Batal' FOR UPDATE
             """, noRawat, noRm) ?? throw new InvalidOperationException("Kunjungan rawat inap tidak ditemukan.");
         var saved = Baca(await db.FirstAsync(SqlBaca + " FOR UPDATE", noRawat, noRm));
-        if (saved?.Dokter != snapshot?.Dokter || saved?.Kontrol != snapshot?.Kontrol ||
+        if (saved?.Dokter != snapshot?.Dokter || saved?.Kontrol != snapshot?.Kontrol || saved?.VersiKode != snapshot?.VersiKode ||
             (saved is not null && (snapshot is null || !saved.Nilai.SequenceEqual(snapshot.Nilai))))
             throw new InvalidOperationException("Resume sudah berubah. Muat ulang sebelum menyimpan.");
         var dokter = saved?.Dokter ?? (user.IsAdminUtama ? visit.S("kd_dokter") : user.UserId);
@@ -101,10 +104,29 @@ public sealed class ResumePulangRanapService(DatabaseSettings settings, string n
         await db.CommitAsync();
     }
 
+    public async Task HapusAsync(ResumePulangRanap snapshot)
+    {
+        PastikanIzin();
+        ArgumentNullException.ThrowIfNull(snapshot);
+        await using var db = await Db.OpenAsync(settings);
+        await db.BeginAsync();
+        if (await db.FirstAsync("SELECT no_rawat FROM reg_periksa WHERE no_rawat=@p0 AND no_rkm_medis=@p1 FOR UPDATE", noRawat, noRm) is null)
+            throw new InvalidOperationException("Kunjungan tidak ditemukan.");
+        var saved = Baca(await db.FirstAsync(SqlBaca + " FOR UPDATE", noRawat, noRm));
+        if (saved is null || saved.Dokter != snapshot.Dokter || saved.Kontrol != snapshot.Kontrol ||
+            saved.VersiKode != snapshot.VersiKode || !saved.Nilai.SequenceEqual(snapshot.Nilai))
+            throw new InvalidOperationException("Resume sudah berubah atau dihapus. Muat ulang sebelum menghapus.");
+        if (!user.IsAdminUtama && !string.Equals(saved.Dokter, user.UserId, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("Resume hanya dapat dihapus oleh dokter yang mencatatnya atau Admin Utama.");
+        await db.ExecAsync("DELETE FROM resume_pasien_ranap WHERE no_rawat=@p0", noRawat);
+        await db.CommitAsync();
+    }
+
     private static ResumePulangRanap? Baca(Row? row) => row is null ? null :
         new(row.S("kd_dokter"), Isian.Select(x => row.S(x.Kolom)).ToArray(), row.Dt("kontrol"),
             KodeDiagnosa.Concat(KodeProsedur).Select(col => $"{row.S("kd_" + col)} {row.S(col)}".Trim())
-                .Where(value => value.Length > 0).ToArray());
+                .Where(value => value.Length > 0).ToArray())
+        { VersiKode = System.Text.Json.JsonSerializer.Serialize(KodeDiagnosa.Concat(KodeProsedur).SelectMany(k => new[] { row.S(k), row.S("kd_" + k) })) };
 
     private void PastikanIzin()
     {

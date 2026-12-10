@@ -569,3 +569,20 @@ Form `penilaian_awal_keperawatan_ralan` tersedia lewat Formulir Rekam Medis dan 
 Masalah keperawatan dan rencana merupakan dua daftar terpilih yang disimpan dalam transaksi sama dengan catatan utama. Rencana yang tersedia mengikuti masalah yang dipilih, seperti Java; pilihan lama yang sudah tersimpan tetap ditampilkan walau masalah pasangannya dihapus. Ketiga tabel anak dan kedua master memakai FK yang sejalan. Hapus menghapus kedua tabel anak sebelum induknya. Pemilik, waktu registrasi, batas 48 jam, dan penguncian tanggal mengikuti handler Java.
 
 Cetak memakai PDF umum FormKlinis dan menampilkan nama masalah serta rencana. Jasper Java memuat hash sidik jari petugas; tanda tangan elektronik itu belum ditambahkan pada PDF Gramedika. Build Debug seluruh solusi lulus. Fixture MariaDB, PDF dan klik UI belum dijalankan.
+# Verifikasi BMI MCU dan hak Bayi/Anak — 10 Desember 2026
+
+- Formulir Bayi/Anak memakai izin `penilaian_awal_keperawatan_anak`, sesuai peta tile Khanza.
+- Pada MCU, jika hasil BMI tidak muat pada kolom Khanza `varchar(6)`, formulir menolak penyimpanan dengan meminta pemeriksaan berat dan tinggi badan. Ini pengaman tambahan pada rewrite untuk mencegah nilai terpotong; kesetaraan dengan perilaku Java untuk input ekstrem belum diverifikasi.
+- Tes sintetis terarah untuk kedua perubahan dan pemeriksaan hitungan lulus. Pengujian klinis dan penggunaan database rumah sakit belum dilakukan.
+
+## Hapus resume rawat jalan dan rawat inap — 10 Desember 2026
+
+- Java `RMDataResumePasien` dan `RMDataResumePasienRanap` mengizinkan dokter penulis atau Admin Utama menghapus resume melalui hak `data_resume_pasien`, dengan menghapus baris `resume_pasien` atau `resume_pasien_ranap` berdasarkan nomor rawat.
+- Editor rewrite sekarang menyediakan tombol hapus dengan konfirmasi. Layanan memeriksa nomor RM, mengunci kunjungan dan resume, serta menolak snapshot lama termasuk ketika diagnosis/prosedur yang tersalin ke resume berubah. Konfirmasi dan pemeriksaan perubahan merupakan pengaman tambahan terhadap Java. Diagnosis dan prosedur kunjungan tidak dihapus.
+- Pengujian menggunakan data sintetis; pengujian klik UI manual, klien Java bersamaan, dan database operasional belum dilakukan.
+
+## Akses Hemodialisa dan ID integrasi IGD — 10 Desember 2026
+
+- `frmUtama`, `DlgRawatJalan`, dan tombol simpan/ubah/hapus `RMPenilaianAwalMedisHemodialisa` memakai izin `penilaian_medis_ralan_hemodialisa`. Peta tile dan menu rewrite diperbaiki mengikuti Java; peta yang dihasilkan sebelumnya menunjuk izin berbeda.
+- Pada keperawatan IGD, Java mengisi ID integrasi kosong saat menambah dan tidak menimpanya saat mengubah. Skema memberi default string kosong, dan layanan rewrite memakai default pada insert serta tidak memasukkan kolom-kolom tersebut ke update. Ini bukan implementasi pengiriman SATUSEHAT. Sejak sesi 128, rincian yang masih dipilih tidak dibuat ulang, sehingga ID Condition/CarePlan-nya tetap ada; rincian yang dilepas dihapus dan rincian baru memakai sentinel `-`. Ini perbedaan dari implementasi rewrite sebelumnya dan berlaku pada semua formulir dengan rincian. Fixture sintetis memeriksa ID yang dipertahankan, penambahan dan penghapusan, tanpa menguji sinkronisasi eksternal.
+- Ditambahkan daftar pengkajian keperawatan mata melalui katalog laporan. Uji klik dan transaksi pada data produksi belum dilakukan.

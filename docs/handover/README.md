@@ -6,9 +6,9 @@ Status 10 Desember 2026. Repo GitHub `illustricious/SIMRS-Gramedika`, branch `ma
 
 Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOVER-AGEN-LAIN.md).
 
-Sesi terbaru: [log 125](125-SESSION-2026-12-10.md) mencatat Triase IGD multi-tabel; [log 124](124-SESSION-2026-12-10.md) mencatat rewrite Keperawatan Bayi/Anak. [Log 123](123-SESSION-2026-12-10.md) mencatat verifikasi Geriatri, yang CRUD relasi dan PDF sintetisnya lulus. Dua alur fixture Triase primer/sekunder lulus. Skrip fixture lengkap masih gagal pada lima pemeriksaan FormKlinis dan empat pemeriksaan tanpa database; 51 fixture skema penuh lulus. Log 115–119 tercakup di commit `b7587a2`; sesi 120–123 tercakup di rangkaian commit sebelumnya; sesi 124–125 dirangkum dalam log sesi di atas.
+Sesi terbaru: [log 129](129-SESSION-2026-12-10.md) menambah hapus resume Ralan dan Ranap; [log 128](128-SESSION-2026-12-10.md) mempertahankan ID integrasi pada rincian klinis yang tetap dipilih; [log 127](127-SESSION-2026-12-10.md) dan [log 126](126-SESSION-2026-12-10.md) memuat perbaikan FormKlinis dan fixture. Fixture lengkap sesi 129 lulus: backup 5 lulus/1 dilewati, fixture 127/127, alur 1/1, skema penuh 51/51, tanpa database 272 lulus/75 dilewati. Klik UI manual dan penggunaan bersamaan dengan Java belum diverifikasi.
 
-1. Buka [handover terbaru](15-HANDOVER-AGEN-LAIN.md) dan [log sesi terbaru](125-SESSION-2026-12-10.md). Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
+1. Buka [handover terbaru](15-HANDOVER-AGEN-LAIN.md) dan [log sesi terbaru](129-SESSION-2026-12-10.md). Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
 2. Cek `git status --short` dan `git log -5 --oneline`. Commit source, EXE lokal di `dist/`, dan release GitHub adalah tiga hal terpisah.
 3. Jalankan `powershell -ExecutionPolicy Bypass -File tools\uji-fixture.ps1` untuk memastikan keadaan awal ([runbook](01-RUNBOOK.md#skrip-tes-fixture)).
 4. Buka [peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md), [tracker HTML](../tracker/GRAFIK.html) dan [prioritas](../tracker/PRIORITAS.md). Angka 1.041 dari 1.224 adalah cakupan tile yang punya layar, bukan kesetaraan fungsi. Tile Menu L yang ditunda berjumlah 183; pemilik menyiapkan bridging sebagai aplikasi terpisah ([log 12](12-SESSION-2026-11-27.md#bridging-di-aplikasi-terpisah)).
@@ -53,6 +53,10 @@ Sesi terbaru: [log 125](125-SESSION-2026-12-10.md) mencatat Triase IGD multi-tab
 | [Log 123](123-SESSION-2026-12-10.md) | Verifikasi fixture, layar dan PDF Keperawatan Ralan Geriatri |
 | [Log 124](124-SESSION-2026-12-10.md) | Rewrite Keperawatan Bayi/Anak dan riwayat imunisasi |
 | [Log 125](125-SESSION-2026-12-10.md) | Triase IGD multi-tabel dan fixture primer/sekunder |
+| [Log 126](126-SESSION-2026-12-10.md) | Verifikasi FormKlinis, izin bayi/anak dan BMI MCU |
+| [Log 127](127-SESSION-2026-12-10.md) | Izin Hemodialisa dan fixture FormKlinis |
+| [Log 128](128-SESSION-2026-12-10.md) | Mempertahankan ID integrasi rincian klinis |
+| [Log 129](129-SESSION-2026-12-10.md) | Hapus resume rawat jalan dan rawat inap |
 | [Handover agen lain](15-HANDOVER-AGEN-LAIN.md) | Posisi, aturan pemilik, lingkungan, uji klik dan pekerjaan berikutnya |
 
 ## Posisi terakhir

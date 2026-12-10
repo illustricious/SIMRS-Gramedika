@@ -5,7 +5,10 @@ using SimrsGramedika.Data.Sql;
 namespace SimrsGramedika.Data;
 
 public sealed record IsiResumeRalan(string Keluhan, string Perjalanan, string Penunjang, string Laborat, string Kondisi, string Obat);
-public sealed record ResumeRalan(string Dokter, IsiResumeRalan Isi);
+public sealed record ResumeRalan(string Dokter, IsiResumeRalan Isi)
+{
+    public string VersiKode { get; init; } = "";
+}
 public sealed record RingkasanKodeResume(string Kode, string Nama, int Prioritas, bool Prosedur);
 
 /// <summary>Isi rptLaporanResume Khanza. Diagnosis dan prosedur diambil dari kolom resume yang tersimpan.</summary>
@@ -18,12 +21,13 @@ public sealed record ResumeRalanCetak(string NoRawat, string NoRekamMedis, strin
 
 public sealed class ResumeRalanService(DatabaseSettings settings, string noRawat, string noRm, AuthenticatedUser user)
 {
-    private const string Select = """
-        SELECT s.kd_dokter,s.keluhan_utama,s.jalannya_penyakit,s.pemeriksaan_penunjang,s.hasil_laborat,s.kondisi_pulang,s.obat_pulang
-        FROM resume_pasien s JOIN reg_periksa r ON r.no_rawat=s.no_rawat WHERE s.no_rawat=@p0 AND r.no_rkm_medis=@p1
-        """;
     private static readonly string[] KolomDiagnosa = ["diagnosa_utama", "diagnosa_sekunder", "diagnosa_sekunder2", "diagnosa_sekunder3", "diagnosa_sekunder4"];
     private static readonly string[] KolomProsedur = ["prosedur_utama", "prosedur_sekunder", "prosedur_sekunder2", "prosedur_sekunder3"];
+    private static readonly string Select = $"""
+        SELECT s.kd_dokter,s.keluhan_utama,s.jalannya_penyakit,s.pemeriksaan_penunjang,s.hasil_laborat,s.kondisi_pulang,s.obat_pulang,
+               {string.Join(',', KolomDiagnosa.Concat(KolomProsedur).SelectMany(k => new[] { "s." + k, "s.kd_" + k }))}
+        FROM resume_pasien s JOIN reg_periksa r ON r.no_rawat=s.no_rawat WHERE s.no_rawat=@p0 AND r.no_rkm_medis=@p1
+        """;
 
     public async Task<(ResumeRalan? Resume, IReadOnlyList<RingkasanKodeResume> Kode)> MuatAsync()
     {
@@ -121,6 +125,23 @@ public sealed class ResumeRalanService(DatabaseSettings settings, string noRawat
         await db.CommitAsync();
     }
 
+    public async Task HapusAsync(ResumeRalan snapshot)
+    {
+        PastikanIzin();
+        ArgumentNullException.ThrowIfNull(snapshot);
+        await using var db = await Db.OpenAsync(settings);
+        await db.BeginAsync();
+        if (await db.FirstAsync("SELECT no_rawat FROM reg_periksa WHERE no_rawat=@p0 AND no_rkm_medis=@p1 FOR UPDATE", noRawat, noRm) is null)
+            throw new InvalidOperationException("Kunjungan tidak ditemukan.");
+        var tersimpan = Baca(await db.FirstAsync(Select + " FOR UPDATE", noRawat, noRm));
+        if (tersimpan is null || tersimpan != snapshot)
+            throw new InvalidOperationException("Resume sudah berubah atau dihapus. Muat ulang sebelum menghapus.");
+        if (!user.IsAdminUtama && !user.UserId.Equals(tersimpan.Dokter, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("Resume hanya dapat dihapus oleh dokter yang mencatatnya atau Admin Utama.");
+        await db.ExecAsync("DELETE FROM resume_pasien WHERE no_rawat=@p0", noRawat);
+        await db.CommitAsync();
+    }
+
     private async Task<IReadOnlyList<RingkasanKodeResume>> KodeAsync(Db db)
     {
         var rows = await db.QueryAsync("""
@@ -137,7 +158,8 @@ public sealed class ResumeRalanService(DatabaseSettings settings, string noRawat
 
     private static ResumeRalan? Baca(Row? row) => row is null ? null : new(row.S("kd_dokter"), new(
         row.S("keluhan_utama"), row.S("jalannya_penyakit"), row.S("pemeriksaan_penunjang"), row.S("hasil_laborat"),
-        row.S("kondisi_pulang"), row.S("obat_pulang")));
+        row.S("kondisi_pulang"), row.S("obat_pulang")))
+        { VersiKode = System.Text.Json.JsonSerializer.Serialize(KolomDiagnosa.Concat(KolomProsedur).SelectMany(k => new[] { row.S(k), row.S("kd_" + k) })) };
 
     private void PastikanIzin()
     {

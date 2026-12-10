@@ -55,7 +55,7 @@ internal static class MenuKlinisRalanCatalog
         new("BtnAwalMedisJantung", "Awal Medis Jantung", "btnPenilaianAwalMedisRalanJantung", Permission: "penilaian_awal_medis_ralan_jantung"),
         new("BtnAwalMedisUrologi", "Awal Medis Urologi", "btnPenilaianAwalMedisRalanUrologi", Permission: "penilaian_awal_medis_ralan_urologi"),
         new("BtnAwalMedisRehabMedik", "Awal Medis Fisik & Rehabilitasi", "btnPenilaianAwalMedisRalanRehabMedik", Permission: "penilaian_medis_ralan_rehab_medik"),
-        new("BtnAwalMedisHemodialisa", "Awal Medis Hemodialisa", "btnPenilaianAwalMedisHemodialisa", Permission: "penilaian_medis_hemodialisa"),
+        new("BtnAwalMedisHemodialisa", "Awal Medis Hemodialisa", "btnPenilaianAwalMedisHemodialisa", Permission: "penilaian_medis_ralan_hemodialisa"),
         new("BtnRujukKeluar", "Rujuk Keluar", Permission: "rujukan_keluar"),
         new("BtnPenilaianBISHOPScore", "Penilaian BISHOP Score", "btnPenilaianBISHOPScore", Permission: "penilaian_bishop_scor"),
         new("BtnAdmisiSkoringTOLAC", "Admisi & Skoring TOLAC", "btnAdmisiSkoringTOLAC", Permission: "admisi_skoring_tolac"),

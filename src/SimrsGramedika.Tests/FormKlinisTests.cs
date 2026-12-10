@@ -213,6 +213,44 @@ public sealed class FormKlinisTests
     }
 
     [FixtureFact]
+    public async Task RincianIgdMempertahankanIdIntegrasiDanMenerapkanPerubahan()
+    {
+        var settings = new DatabaseSettings { Host = "127.0.0.1", User = "root", Database = "simrs_formklinis_fixture",
+            Port = int.Parse(Environment.GetEnvironmentVariable("SIMRS_FORMKLINIS_FIXTURE_PORT")!) };
+        await using var db = await Db.OpenAsync(settings);
+        await db.ExecAsync("SET SESSION FOREIGN_KEY_CHECKS=0,sql_mode=''");
+        await db.ExecAsync("INSERT INTO pasien(no_rkm_medis,nm_pasien,jk,tgl_lahir) VALUES ('IGDUJI','Pasien Uji','P','1990-01-02')");
+        await db.ExecAsync("INSERT INTO reg_periksa(no_rawat,no_rkm_medis,tgl_registrasi,jam_reg,umurdaftar,sttsumur) VALUES ('IGDUJI1','IGDUJI',CURRENT_DATE,'00:00:00',36,'Th')");
+        await db.ExecAsync("INSERT INTO petugas(nip,nama) VALUES ('PIGDUJI','Perawat Uji')");
+        await db.ExecAsync("INSERT INTO master_masalah_keperawatan_igd(kode_masalah,nama_masalah) VALUES ('I01','Masalah satu'),('I02','Masalah dua'),('I03','Masalah tiga')");
+        await db.ExecAsync("INSERT INTO master_rencana_keperawatan_igd(kode_masalah,kode_rencana,rencana_keperawatan) VALUES ('I01','J01','Rencana satu'),('I02','J02','Rencana dua'),('I03','J03','Rencana tiga')");
+
+        var form = FormKeperawatanIgd.PenilaianAwal;
+        var service = new FormKlinisService(settings, new AuthenticatedUser { UserId = "PIGDUJI", Permissions = new HashSet<string> { form.Izin } }, form, "IGDUJI1");
+        var sekarang = (DateTime)(await db.ScalarAsync("SELECT NOW()"))!;
+        sekarang = sekarang.AddTicks(-(sekarang.Ticks % TimeSpan.TicksPerSecond));
+        var isi = form.Isian.Where(i => !i.Otomatis).ToDictionary(i => i.Kolom,
+            i => i.Pilihan?.FirstOrDefault() ?? (i.Wajib ? "uji" : ""));
+        const string masalah = "penilaian_awal_keperawatan_igd_masalah", rencana = "penilaian_awal_keperawatan_ralan_rencana_igd";
+        var awal = new Dictionary<string, IReadOnlyCollection<string>> { [masalah] = ["I01", "I02"], [rencana] = ["J01", "J02"] };
+        await service.SimpanAsync(sekarang, "PIGDUJI", isi, kodeRincian: awal);
+        await db.ExecAsync($"UPDATE {masalah} SET id_condition_masalah='condition-sintetis' WHERE no_rawat='IGDUJI1' AND kode_masalah='I01'");
+        await db.ExecAsync($"UPDATE {rencana} SET id_careplan_rencana='careplan-sintetis' WHERE no_rawat='IGDUJI1' AND kode_rencana='J01'");
+        await db.ExecAsync("UPDATE penilaian_awal_keperawatan_igd SET id_composition='composition-sintetis' WHERE no_rawat='IGDUJI1'");
+
+        var catatan = Assert.Single((await service.MuatAsync()).Catatan);
+        var baru = new Dictionary<string, IReadOnlyCollection<string>> { [masalah] = ["I01", "I03"], [rencana] = ["J01", "J03"] };
+        await service.UbahAsync(catatan, sekarang, "PIGDUJI", isi, kodeRincian: baru);
+        Assert.Equal("condition-sintetis", await db.StrAsync($"SELECT id_condition_masalah FROM {masalah} WHERE no_rawat='IGDUJI1' AND kode_masalah='I01'"));
+        Assert.Equal("careplan-sintetis", await db.StrAsync($"SELECT id_careplan_rencana FROM {rencana} WHERE no_rawat='IGDUJI1' AND kode_rencana='J01'"));
+        Assert.Equal("composition-sintetis", await db.StrAsync("SELECT id_composition FROM penilaian_awal_keperawatan_igd WHERE no_rawat='IGDUJI1'"));
+        Assert.Equal(0L, await db.CountAsync($"SELECT COUNT(*) FROM {masalah} WHERE no_rawat='IGDUJI1' AND kode_masalah='I02'"));
+        Assert.Equal(0L, await db.CountAsync($"SELECT COUNT(*) FROM {rencana} WHERE no_rawat='IGDUJI1' AND kode_rencana='J02'"));
+        Assert.Equal("-", await db.StrAsync($"SELECT id_condition_masalah FROM {masalah} WHERE no_rawat='IGDUJI1' AND kode_masalah='I03'"));
+        Assert.Equal("-", await db.StrAsync($"SELECT id_careplan_rencana FROM {rencana} WHERE no_rawat='IGDUJI1' AND kode_rencana='J03'"));
+    }
+
+    [FixtureFact]
     public async Task KeperawatanGeriatriSimpanUbahHapusDanCetakDenganRincian()
     {
         var settings = new DatabaseSettings { Host = "127.0.0.1", User = "root", Database = "simrs_formklinis_fixture",
@@ -380,6 +418,26 @@ public sealed class FormKlinisTests
         Assert.False(PilihFormulir.Ada(new AuthenticatedUser { UserId = "u" }));
     }
 
+    [Fact]
+    public void FormulirBayiMemakaiIzinKhanza()
+    {
+        var form = FormKlinisKatalog.Cari("btnPenilaianAwalRalanBayi")!;
+        var akun = new AuthenticatedUser { UserId = "u", Permissions = new HashSet<string> { "penilaian_awal_keperawatan_anak" } };
+        Assert.Equal("penilaian_awal_keperawatan_anak", form.Izin);
+        Assert.True(LegacyTilePermissions.CanSeeTile(akun, form.Tile));
+        Assert.Contains(PilihFormulir.Cari(akun, ""), f => f.Tile == form.Tile);
+    }
+
+    [Fact]
+    public void BmiMcuYangTidakMuatDitolak()
+    {
+        var form = FormKlinisKatalog.Cari("btnPenilaianMCU")!;
+        var isi = new Dictionary<string, string> { ["bb"] = "160", ["tb"] = "1", ["lingkar_pinggang"] = "80", [FormKlinis.KunciJk] = "L" };
+        form.Hitung!(isi);
+        Assert.Equal("", isi["bmi"]);
+        Assert.NotNull(form.Periksa!(isi));
+    }
+
     /// <summary>Tile formulir harus punya daftar Menu M yang membawa No. Rawat dan permission tile yang sama.</summary>
     [Fact]
     public void SetiapFormulirTerhubungKeDaftarDanHakTile()
@@ -418,7 +476,15 @@ public sealed class FormKlinisTests
                 Assert.Equal("enum", tipe);
                 Assert.Contains(awal.Nilai, Enum(rinci));
             }
-            Assert.Equal(kolom.Keys.Order(), kunci.Concat(form.Isian.Select(i => i.Kolom)).Order());
+            foreach (var integrasi in form.KolomIntegrasi)
+                Assert.Matches($@"`{Regex.Escape(integrasi)}`\s+varchar\(\d+\)\s+DEFAULT\s+''", ddl);
+            var semuaKolomForm = kunci.Concat(form.Isian.Select(i => i.Kolom)).Concat(form.KolomIntegrasi).ToArray();
+            var diForm = semuaKolomForm.ToHashSet();
+            Assert.Equal(semuaKolomForm.Length, diForm.Count);
+            var kurang = kolom.Keys.Except(diForm).Order().ToArray();
+            var berlebih = diForm.Except(kolom.Keys).Order().ToArray();
+            Assert.True(kurang.Length == 0 && berlebih.Length == 0,
+                $"{form.Tabel}: kolom belum ditangani [{string.Join(", ", kurang)}]; kolom tidak ada [{string.Join(", ", berlebih)}]");
             Assert.Equal(form.KolomJam is null && !form.TanggalSaja ? "datetime" : "date", kolom[form.KolomTanggal].Tipe);
             var utama = Regex.Match(ddl, @"PRIMARY KEY \(([^)]*)\)").Groups[1].Value.Replace("`", "").Split(',');
             Assert.Equal(form.SatuPerKunjungan, utama.Length == 1);
@@ -444,6 +510,11 @@ public sealed class FormKlinisTests
                     // Beberapa JComboBox Java (mis. Status Nutrisi) disimpan sebagai teks, bukan enum.
                     Assert.All(pilihan, nilai => Assert.True(nilai.Length <= int.Parse(rinci), $"{form.Tabel}.{isian.Kolom}: {nilai}"));
                     if (isian.Awal is not null) Assert.Contains(isian.Awal, pilihan);
+                }
+                else if (tipe == "tinyint" && isian.Pilihan is { } angka)
+                {
+                    Assert.All(angka, nilai => Assert.True(sbyte.TryParse(nilai, out _), $"{form.Tabel}.{isian.Kolom}: {nilai}"));
+                    if (isian.Awal is not null) Assert.Contains(isian.Awal, angka);
                 }
                 else if (isian.Otomatis && isian.Pilihan is { } otomatis) Assert.NotEmpty(otomatis);
                 else Assert.Null(isian.Pilihan);
@@ -485,6 +556,7 @@ public sealed class FormKlinisTests
                     var (tipe, rinci) = kolom[nama];
                     if (tipe == "enum") Assert.True(Enum(rinci).Contains(nilai), $"{form.Tabel}.{nama} = {nilai}");
                     else if (tipe == "varchar") Assert.True(nilai.Length <= int.Parse(rinci), $"{form.Tabel}.{nama} = {nilai}");
+                    else if (tipe == "tinyint") Assert.True(sbyte.TryParse(nilai, out _), $"{form.Tabel}.{nama} = {nilai}");
                 }
             }
         }
@@ -568,7 +640,8 @@ public sealed class FormKlinisTests
                 i => i.TanggalJam ? sekarang.AddMinutes(1).ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) :
                     i.Tanggal ? "2026-01-15" : i.LookupSql is not null ? PilihanUji(i).Kode :
                     i.Pilihan?[^1] ?? (i.Kolom == "antropometri_tb" ? "150" : i.Kolom == "antropometri_bb" ? "50" :
-                        i.Kolom == "tinggi_badan" ? "100" : i.Maks > 0 ? "1" : ""));
+                        i.Kolom == "tinggi_badan" ? "100" : i.Maks > 0 || i.Wajib ? "1" : ""));
+            if (form.Tabel == "penilaian_mcu") { isi["tb"] = "170"; isi["bb"] = "70"; }
             if (form.Periksa is not null)
                 Assert.Null(form.Periksa(Hitungan(form, isi)));
 

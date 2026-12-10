@@ -317,6 +317,7 @@ public static class MenuMSpecs
 
     public static readonly IReadOnlyDictionary<string, ReportSpec> Reports = new Dictionary<string, ReportSpec>
     {
+        ["btnPenilaianAwalKeperawatanMata"] = LaporanPetugas(FormKeperawatanMata.PenilaianAwal),
         ["btnCatatanPasien"] = ReadOnly("Catatan Pasien",
             "SELECT c.no_rkm_medis,p.nm_pasien,c.catatan FROM catatan_pasien c LEFT JOIN pasien p ON p.no_rkm_medis=c.no_rkm_medis WHERE CONCAT_WS(' ',c.no_rkm_medis,p.nm_pasien,c.catatan) LIKE @p0 ORDER BY p.nm_pasien,c.no_rkm_medis",
             [("no_rkm_medis", "No. RM"), ("nm_pasien", "Pasien"), ("catatan", "Catatan")]),

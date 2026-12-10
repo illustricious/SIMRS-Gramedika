@@ -232,9 +232,14 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
     {
         foreach (var rincian in form.Rincian)
         {
-            await db.ExecAsync($"DELETE FROM {rincian.Tabel} WHERE no_rawat=@p0", noRawat);
-            if (!pilihan.TryGetValue(rincian.Tabel, out var kode)) continue;
-            foreach (var item in kode.Select(x => x.Trim()).Where(x => x.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase))
+            var dipilih = (pilihan.TryGetValue(rincian.Tabel, out var kode) ? kode : [])
+                .Select(x => x.Trim()).Where(x => x.Length > 0).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var ada = (await db.QueryAsync($"SELECT {rincian.KolomKode} AS kode FROM {rincian.Tabel} WHERE no_rawat=@p0 FOR UPDATE", noRawat))
+                .Select(row => row.S("kode")).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            foreach (var dihapus in ada.Except(dipilih, StringComparer.OrdinalIgnoreCase))
+                await db.ExecAsync($"DELETE FROM {rincian.Tabel} WHERE no_rawat=@p0 AND {rincian.KolomKode}=@p1", noRawat, dihapus);
+            // Pertahankan baris yang masih dipilih agar ID integrasi yang telah diisi tidak hilang.
+            foreach (var item in dipilih.Except(ada, StringComparer.OrdinalIgnoreCase))
             {
                 try
                 {

@@ -16,7 +16,7 @@ internal sealed class ResumeRalanView : UserControl
     private readonly TextBlock _kode = new() { TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _status = Ui.Status();
     private readonly StackPanel _layout = new() { Spacing = 7, Margin = new Thickness(12) };
-    private readonly Button _simpan, _cetak;
+    private readonly Button _simpan, _cetak, _hapus;
     private ResumeRalan? _snapshot;
     private bool _busy;
 
@@ -25,9 +25,11 @@ internal sealed class ResumeRalanView : UserControl
         _service = new(DatabaseSettings.Load(), noRawat, noRm, user);
         _simpan = Ui.Btn("Simpan Resume", async (_, _) => await JalankanAsync(SimpanAsync), false);
         _cetak = Ui.Btn("Cetak Resume", async (_, _) => await JalankanAsync(CetakAsync), false);
+        _hapus = Ui.Btn("Hapus Resume", async (_, _) => await JalankanAsync(HapusAsync), false);
         _cetak.IsEnabled = false;
+        _hapus.IsEnabled = false;
         _layout.Children.Add(Ui.Title("Resume Medis Rawat Jalan"));
-        _layout.Children.Add(Ui.Bar(_simpan, _cetak, Ui.Btn("Muat Ulang", async (_, _) => await JalankanAsync(async () =>
+        _layout.Children.Add(Ui.Bar(_simpan, _cetak, _hapus, Ui.Btn("Muat Ulang", async (_, _) => await JalankanAsync(async () =>
         {
             if (await Dialogs.ConfirmAsync(this, "Muat ulang resume", "Muat ulang data dan buang perubahan yang belum disimpan?"))
                 await MuatAsync();
@@ -67,6 +69,16 @@ internal sealed class ResumeRalanView : UserControl
             string.Join(Environment.NewLine, kode.Select(c => $"{(c.Prosedur ? "ICD-9" : "ICD-10")} {c.Prioritas} · {c.Kode} · {c.Nama}"));
         _simpan.IsEnabled = true;
         _cetak.IsEnabled = resume is not null;
+        _hapus.IsEnabled = resume is not null;
+    }
+
+    private async Task HapusAsync()
+    {
+        if (_snapshot is null) throw new InvalidOperationException("Resume belum tersimpan.");
+        if (!await Dialogs.ConfirmAsync(this, "Hapus resume", "Hapus resume pasien yang tersimpan? Tindakan ini tidak dapat dibatalkan.")) return;
+        await _service.HapusAsync(_snapshot);
+        await MuatAsync();
+        Ui.Ok(_status, "Resume terhapus.");
     }
 
     private async Task CetakAsync()

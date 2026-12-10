@@ -39,6 +39,9 @@ public sealed record FormKlinis(string Tile, string Judul, string Tabel, string 
     /// <summary>Nilai awal kolom yang setelah dibuat dikelola dari alur lain.</summary>
     public (string Kolom, string Nilai)? NilaiSaatTambah { get; init; }
 
+    /// <summary>Kolom integrasi dengan default skema, dikelola di luar formulir dan dipertahankan saat mengubah.</summary>
+    public string[] KolomIntegrasi { get; init; } = [];
+
     public string? PeringatanHapus { get; init; }
 
     /// <summary>Selain Admin Utama hanya boleh mengubah atau menghapus sampai 2 x 24 jam dari waktu catatan.</summary>
