@@ -27,15 +27,18 @@ public sealed record CatatanKlinis(DateTime Waktu, string Pemilik, string NamaPe
     IReadOnlyDictionary<string, string> Isi)
 {
     public IReadOnlyList<string> MasalahMpp { get; init; } = [];
+    public IReadOnlyDictionary<string, IReadOnlyList<string>> KodeRincian { get; init; } = new Dictionary<string, IReadOnlyList<string>>();
     internal bool SamaDengan(CatatanKlinis lain) => Waktu == lain.Waktu && Pemilik == lain.Pemilik &&
         Isi.Count == lain.Isi.Count && Isi.All(x => lain.Isi.TryGetValue(x.Key, out var v) && v == x.Value) &&
-        MasalahMpp.SequenceEqual(lain.MasalahMpp);
+        MasalahMpp.SequenceEqual(lain.MasalahMpp) && KodeRincian.Count == lain.KodeRincian.Count &&
+        KodeRincian.All(x => lain.KodeRincian.TryGetValue(x.Key, out var kode) && x.Value.SequenceEqual(kode));
 }
 
 public sealed record CetakKlinis(KunjunganKlinis Kunjungan, CatatanKlinis Catatan, string IdPemilik,
     string? NamaPemilikKedua = null, string? IdPemilikKedua = null)
 {
     public (string Nama, string Id)? DokterBedah { get; init; }
+    public IReadOnlyDictionary<string, string> NamaRincian { get; init; } = new Dictionary<string, string>();
 }
 
 /// <summary>
@@ -114,17 +117,26 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
             .Select(r => (r.S("kode"), r.S("nama"))).ToList();
     }
 
+    public async Task<List<(string Kode, string Nama, string Induk)>> LookupRincianAsync(string sql)
+    {
+        PastikanIzin();
+        await using var db = await Db.OpenAsync(settings);
+        return (await db.QueryAsync(sql)).Select(r => (r.S("kode"), r.S("nama"), r.S("induk"))).ToList();
+    }
+
     /// <summary>Akun ini tidak boleh memilih tanggal dan jam catatan.</summary>
     public bool TanggalTerkunci => form.IkutKunciTanggal && KunciTanggal.Aktif(settings, user.IsAdminUtama);
 
     public Task SimpanAsync(DateTime waktu, string pemilik, IReadOnlyDictionary<string, string> isi,
-        IReadOnlyCollection<string>? masalahMpp = null) => TulisAsync(null, waktu, pemilik, isi, masalahMpp);
+        IReadOnlyCollection<string>? masalahMpp = null, IReadOnlyDictionary<string, IReadOnlyCollection<string>>? kodeRincian = null) =>
+        TulisAsync(null, waktu, pemilik, isi, masalahMpp, kodeRincian);
 
     public Task UbahAsync(CatatanKlinis lama, DateTime waktu, string pemilik, IReadOnlyDictionary<string, string> isi,
-        IReadOnlyCollection<string>? masalahMpp = null) => TulisAsync(lama, waktu, pemilik, isi, masalahMpp);
+        IReadOnlyCollection<string>? masalahMpp = null, IReadOnlyDictionary<string, IReadOnlyCollection<string>>? kodeRincian = null) =>
+        TulisAsync(lama, waktu, pemilik, isi, masalahMpp, kodeRincian);
 
     private async Task TulisAsync(CatatanKlinis? lama, DateTime waktu, string pemilik, IReadOnlyDictionary<string, string> isi,
-        IReadOnlyCollection<string>? masalahMpp)
+        IReadOnlyCollection<string>? masalahMpp, IReadOnlyDictionary<string, IReadOnlyCollection<string>>? kodeRincian)
     {
         PastikanIzin();
         waktu = waktu.AddTicks(-(waktu.Ticks % TimeSpan.TicksPerSecond));
@@ -175,7 +187,9 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
             }
             if (isian.Tanggal)
             {
-                args.Add(teks.Length == 0 ? null : DateOnly.ParseExact(teks, "yyyy-MM-dd", CultureInfo.InvariantCulture));
+                args.Add(teks.Length == 0
+                    ? isian.NilaiTanggalKosong
+                    : DateOnly.ParseExact(teks, "yyyy-MM-dd", CultureInfo.InvariantCulture));
                 continue;
             }
             // Pilihan dan angka hitungan yang kosong disimpan NULL; teks kosong tetap string kosong seperti Khanza.
@@ -209,8 +223,29 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
                 : "Sudah ada catatan pada waktu tersebut. Ganti jamnya.", ex);
         }
         if (form.Tabel == "mpp_evaluasi") await SimpanMasalahMppAsync(db, lama?.Waktu ?? waktu, waktu, masalahMpp ?? []);
+        if (form.Rincian.Length > 0) await SimpanRincianAsync(db, kodeRincian ?? new Dictionary<string, IReadOnlyCollection<string>>());
         if (KolomAlergi is { } kolomAlergi) await AlergiPasien.SimpanAsync(db, noRawat, nilai[kolomAlergi]);
         await db.CommitAsync();
+    }
+
+    private async Task SimpanRincianAsync(Db db, IReadOnlyDictionary<string, IReadOnlyCollection<string>> pilihan)
+    {
+        foreach (var rincian in form.Rincian)
+        {
+            await db.ExecAsync($"DELETE FROM {rincian.Tabel} WHERE no_rawat=@p0", noRawat);
+            if (!pilihan.TryGetValue(rincian.Tabel, out var kode)) continue;
+            foreach (var item in kode.Select(x => x.Trim()).Where(x => x.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase))
+            {
+                try
+                {
+                    await db.ExecAsync($"INSERT INTO {rincian.Tabel} (no_rawat,{rincian.KolomKode}) VALUES (@p0,@p1)", noRawat, item);
+                }
+                catch (MySqlException ex) when (ex.Number == 1452)
+                {
+                    throw new InvalidOperationException($"Kode {rincian.Judul} {item} tidak ditemukan pada master yang dirujuk skema. Penyimpanan dibatalkan.", ex);
+                }
+            }
+        }
     }
 
     private async Task SimpanMasalahMppAsync(Db db, DateTime waktuLama, DateTime waktuBaru, IReadOnlyCollection<string> kode)
@@ -238,6 +273,8 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
         var (syarat, kunci) = Kunci(lama, 0);
         if (form.Tabel == "mpp_evaluasi")
             await db.ExecAsync("DELETE FROM mpp_evaluasi_masalah WHERE no_rawat=@p0 AND tanggal=@p1", noRawat, lama.Waktu);
+        foreach (var rincian in form.Rincian)
+            await db.ExecAsync($"DELETE FROM {rincian.Tabel} WHERE no_rawat=@p0", noRawat);
         await db.ExecAsync($"DELETE FROM {form.Tabel} WHERE {syarat}", kunci);
         await db.CommitAsync();
     }
@@ -254,10 +291,19 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
         var namaKedua = kodeKedua.Length > 0 ? await NamaAnggotaTimAsync(db, kodeKedua, form.JenisPemilikKedua ?? form.Pemilik) : null;
         var idKedua = kodeKedua.Length > 0 ? await TandaTanganSurat.IdAsync(db, kodeKedua) : null;
         var kodeBedah = form.KolomPemilikKetiga is { } ketiga ? terbaru.Isi.GetValueOrDefault(ketiga, "") : "";
+        var namaRincian = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var rincian in form.Rincian)
+        {
+            if (!terbaru.KodeRincian.TryGetValue(rincian.Tabel, out var kode) || kode.Count == 0) continue;
+            namaRincian[rincian.Tabel] = (await db.FirstAsync(
+                $"SELECT GROUP_CONCAT(d.nama ORDER BY d.kode SEPARATOR ', ') AS nama FROM {rincian.Tabel} x " +
+                $"JOIN ({rincian.LookupSql}) d ON d.kode=x.{rincian.KolomKode} WHERE x.no_rawat=@p0", noRawat))?.S("nama") ?? "";
+        }
         return new(await KunjunganAsync(db), terbaru, await TandaTanganSurat.IdAsync(db, terbaru.Pemilik), namaKedua, idKedua)
         {
             DokterBedah = kodeBedah.Length == 0 ? null :
                 (await NamaAnggotaTimAsync(db, kodeBedah, PemilikForm.Dokter), await TandaTanganSurat.IdAsync(db, kodeBedah)),
+            NamaRincian = namaRincian,
         };
     }
 
@@ -298,10 +344,15 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
         var nilai = form.Isian.ToDictionary(i => i.Kolom, i => (isi.GetValueOrDefault(i.Kolom) ?? "").Trim());
         kunjungan.IsiKonteks(nilai);
         form.Hitung?.Invoke(nilai);
+        foreach (var isian in form.Isian.Where(i => i.Tanggal && i.AktifJikaKolom is not null))
+            if (nilai.GetValueOrDefault(isian.AktifJikaKolom!) != (isian.AktifJikaNilai ?? "Ya"))
+                nilai[isian.Kolom] = "";
         foreach (var isian in form.Isian.Where(i => !i.Otomatis))
         {
             var teks = nilai[isian.Kolom];
-            if ((isian.Wajib || lama is not null && isian.WajibUbah) && teks.Length == 0)
+            var tanggalWajibSaatAktif = isian.Tanggal && isian.AktifJikaKolom is { } kolomAktif &&
+                nilai.GetValueOrDefault(kolomAktif) == (isian.AktifJikaNilai ?? "Ya");
+            if ((isian.Wajib || lama is not null && isian.WajibUbah || tanggalWajibSaatAktif) && teks.Length == 0)
                 throw new ArgumentException($"{isian.Label} wajib diisi.");
             var maks = maksAlergi > 0 && isian.Kolom == KolomAlergi ? maksAlergi : isian.Maks;
             if (maks > 0 && teks.Length > maks)
@@ -329,7 +380,17 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
             var masalah = form.Tabel == "mpp_evaluasi"
                 ? ",(SELECT GROUP_CONCAT(x.kode_masalah ORDER BY x.kode_masalah SEPARATOR ',') FROM mpp_evaluasi_masalah x WHERE x.no_rawat=s.no_rawat AND x.tanggal=s.tanggal) AS __masalah_mpp"
                 : "";
-            return $"SELECT s.*,m.{nama} AS nama_pemilik{masalah} FROM {form.Tabel} s LEFT JOIN {tabel} m ON m.{kode}=s.{form.KolomPemilik}";
+            var relasi = string.Concat(form.Rincian.Select((rincian, index) =>
+                $",(SELECT GROUP_CONCAT(x.{rincian.KolomKode} ORDER BY x.{rincian.KolomKode} SEPARATOR ',') FROM {rincian.Tabel} x WHERE x.no_rawat=s.no_rawat) AS __rincian{index}"));
+            if (!form.Isian.Any(i => i.NilaiTanggalKosong is not null))
+                return $"SELECT s.*,m.{nama} AS nama_pemilik{masalah}{relasi} FROM {form.Tabel} s LEFT JOIN {tabel} m ON m.{kode}=s.{form.KolomPemilik}";
+            var kolom = new List<string> { $"s.no_rawat AS no_rawat", $"s.{form.KolomTanggal} AS {form.KolomTanggal}" };
+            if (form.KolomJam is { } jam) kolom.Add($"s.{jam} AS {jam}");
+            kolom.Add($"s.{form.KolomPemilik} AS {form.KolomPemilik}");
+            kolom.AddRange(form.Isian.Select(i => i.NilaiTanggalKosong is null
+                ? $"s.{i.Kolom} AS {i.Kolom}"
+                : $"DATE_FORMAT(s.{i.Kolom},'%Y-%m-%d') AS {i.Kolom}"));
+            return $"SELECT {string.Join(",", kolom.Distinct(StringComparer.OrdinalIgnoreCase))},m.{nama} AS nama_pemilik{masalah}{relasi} FROM {form.Tabel} s LEFT JOIN {tabel} m ON m.{kode}=s.{form.KolomPemilik}";
         }
     }
 
@@ -368,6 +429,8 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
         return new(waktu, row.S(form.KolomPemilik), row.S("nama_pemilik"),
             form.Isian.ToDictionary(i => i.Kolom, i => i.TanggalJam
                 ? row.Dt(i.Kolom)?.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture) ?? ""
+                : i.Tanggal && i.NilaiTanggalKosong is { } sentinel
+                    ? row.S(i.Kolom) == sentinel ? "" : row.S(i.Kolom)
                 : i.Tanggal
                 ? row.Dt(i.Kolom)?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? ""
                 : Convert.ToString(row[i.Kolom], CultureInfo.InvariantCulture) ?? ""))
@@ -375,6 +438,12 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
             MasalahMpp = form.Tabel == "mpp_evaluasi" && row.S("__masalah_mpp").Length > 0
                 ? row.S("__masalah_mpp").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
                 : [],
+            KodeRincian = form.Rincian.Select((rincian, index) => new
+                {
+                    rincian.Tabel,
+                    Kode = row.S($"__rincian{index}").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries),
+                })
+                .ToDictionary(x => x.Tabel, x => (IReadOnlyList<string>)x.Kode, StringComparer.OrdinalIgnoreCase),
         };
     }
 

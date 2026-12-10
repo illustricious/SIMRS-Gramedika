@@ -90,6 +90,12 @@ public static class FormKlinisReport
                         var masalah = string.Join(", ", catatan.MasalahMpp);
                         table.Cell().BorderBottom(0.4f).BorderColor(Colors.Grey.Lighten2).PaddingVertical(2).Text(masalah.Length == 0 ? "-" : masalah);
                     }
+                    foreach (var rincian in form.Rincian)
+                    {
+                        table.Cell().BorderBottom(0.4f).BorderColor(Colors.Grey.Lighten2).PaddingVertical(2).PaddingRight(6).Text(rincian.Judul);
+                        table.Cell().BorderBottom(0.4f).BorderColor(Colors.Grey.Lighten2).PaddingVertical(2)
+                            .Text(cetak.NamaRincian.GetValueOrDefault(rincian.Tabel, "-") is { Length: > 0 } nama ? nama : "-");
+                    }
                 });
 
                 if (form.Keterangan?.Invoke(catatan.Isi) is { Length: > 0 } keterangan)

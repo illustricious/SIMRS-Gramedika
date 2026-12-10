@@ -5,10 +5,16 @@ public enum PemilikForm { Petugas, Dokter, Pegawai }
 /// <summary>
 /// Satu kolom isian. <paramref name="Otomatis"/> dihitung layanan dari isian lain dan tidak bisa diketik.
 /// <paramref name="Awal"/> adalah pilihan pada catatan baru bila bukan pilihan pertama.
+/// Tanggal dapat diaktifkan oleh pilihan lain dan memakai sentinel skema saat kosong.
 /// </summary>
 public sealed record IsianKlinis(string Kolom, string Label, int Maks = 0, string[]? Pilihan = null,
     bool Wajib = false, string? Bagian = null, bool Otomatis = false, string? Awal = null, string? LookupSql = null,
-    bool KosongSebagaiNull = true, bool Tanggal = false, bool WajibUbah = false, bool TanggalJam = false);
+    bool KosongSebagaiNull = true, bool Tanggal = false, bool WajibUbah = false, bool TanggalJam = false,
+    string? AktifJikaKolom = null, string? AktifJikaNilai = null, string? NilaiTanggalKosong = null);
+
+/// <summary>Daftar kode pilihan yang disimpan pada tabel anak berkunci no_rawat.</summary>
+public sealed record RincianKlinis(string Tabel, string KolomKode, string Judul, string LookupSql,
+    string? TileMaster = null, string? TerkaitDenganTabel = null);
 
 /// <summary>
 /// Definisi satu formulir rekam medis Khanza berpola "satu tabel, banyak catatan per kunjungan":
@@ -90,6 +96,9 @@ public sealed record FormKlinis(string Tile, string Judul, string Tabel, string 
 
     /// <summary>Kolom isian tambahan yang pemiliknya juga berhak mengubah atau menghapus catatan.</summary>
     public string? KolomPemilikKetiga { get; init; }
+
+    /// <summary>Relasi kode pilihan majemuk yang ikut berubah dalam transaksi formulir.</summary>
+    public RincianKlinis[] Rincian { get; init; } = [];
 
     public string KolomPemilik => KolomPemilikKhusus
         ?? Pemilik switch { PemilikForm.Dokter => "kd_dokter", PemilikForm.Pegawai => "nik", _ => "nip" };
@@ -266,7 +275,9 @@ public static class FormKlinisKatalog
     public static readonly IReadOnlyList<FormKlinis> Semua =
         [CatatanKeperawatanRalan, CatatanKeperawatanRanap, ObservasiIgd, SkriningGizi, RisikoJatuhDewasa, MedisRalan, .. FormKriteriaRuang.Semua,
             .. FormObservasi.Semua, .. FormEws.Semua, .. FormPenilaianAwalMedis.Semua,
-            .. FormSkrining.Semua, .. FormLainLain.Semua, .. FormPenunjang.Semua, KonselingFarmasi];
+            .. FormSkrining.Semua, .. FormLainLain.Semua, .. FormPenunjang.Semua, FormKecemasan.LevelKecemasanRanapAnak,
+            FormMcu.PenilaianMcu, FormHemodialisa.PenilaianAwal, FormKeperawatanMata.PenilaianAwal,
+            FormKeperawatanRalan.PenilaianAwal, KonselingFarmasi];
 
     public static FormKlinis? Cari(string? tile) => Semua.FirstOrDefault(f => f.Tile == tile);
 }

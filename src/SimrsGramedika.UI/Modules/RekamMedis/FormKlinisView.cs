@@ -18,6 +18,16 @@ namespace SimrsGramedika.UI.Modules.RekamMedis;
 /// <summary>Layar isian satu formulir rekam medis untuk satu kunjungan, dibangun dari <see cref="FormKlinis"/>.</summary>
 public sealed class FormKlinisView : PageView
 {
+    private sealed class PanelRincian(RincianKlinis definisi)
+    {
+        public RincianKlinis Definisi { get; } = definisi;
+        public TextBox Cari { get; } = Ui.Text($"Cari kode atau nama {definisi.Judul.ToLowerInvariant()}");
+        public StackPanel Pilihan { get; } = new() { Spacing = 2 };
+        public Dictionary<string, CheckBox> Cek { get; } = new(StringComparer.OrdinalIgnoreCase);
+        public HashSet<string> Terpilih { get; } = new(StringComparer.OrdinalIgnoreCase);
+        public List<(string Kode, string Nama, string Induk)> Daftar { get; set; } = [];
+    }
+
     private sealed class TanggalJamBox : StackPanel
     {
         private readonly CalendarDatePicker _tanggal = new()
@@ -77,6 +87,7 @@ public sealed class FormKlinisView : PageView
     private readonly Dictionary<string, CheckBox> _cekMasalahMpp = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> _masalahMppTerpilih = new(StringComparer.OrdinalIgnoreCase);
     private List<(string Kode, string Nama)> _daftarMasalahMpp = [];
+    private readonly Dictionary<string, PanelRincian> _panelRincian = new(StringComparer.OrdinalIgnoreCase);
     private readonly DataGrid _grid;
     private readonly IsianKlinis[] _kolomDaftar;
     private readonly WrapPanel _commands;
@@ -84,6 +95,7 @@ public sealed class FormKlinisView : PageView
     private KunjunganKlinis? _kunjungan;
     private IReadOnlyList<CatatanKlinis> _catatan = [];
     private Dictionary<string, string> _usul = new();
+    private readonly Dictionary<string, bool> _tanggalAktif = new(StringComparer.OrdinalIgnoreCase);
     private string _pemilik = "";
     private bool _mengisi, _sibuk, _siap;
 
@@ -103,7 +115,8 @@ public sealed class FormKlinisView : PageView
             : form.KolomPemilik == "nip_perawat_ok" ? "Perawat OK" : "Petugas Ruangan";
         _grid = Ui.Grid([new("waktu", "Waktu", 145), new("pemilik", sebutan, 160),
             .. _kolomDaftar.Select(i => new Col(i.Kolom, i.Label, 150)),
-            .. (form.Tabel == "mpp_evaluasi" ? new[] { new Col("masalah_mpp", "Masalah MPP", 200) } : Array.Empty<Col>())]);
+            .. (form.Tabel == "mpp_evaluasi" ? new[] { new Col("masalah_mpp", "Masalah MPP", 200) } : Array.Empty<Col>()),
+            .. form.Rincian.Select((r, i) => new Col($"rincian{i}", r.Judul, 220))]);
         _grid.SelectionChanged += (_, _) => { if (Ui.Selected<CatatanKlinis>(_grid) is { } c) Tampilkan(c); };
 
         var isi = new StackPanel { Spacing = 8, Margin = new Thickness(0, 0, 24, 0) };
@@ -127,6 +140,15 @@ public sealed class FormKlinisView : PageView
             isi.Children.Add(_cariMasalahMpp);
             _pilihanMasalahMpp = new StackPanel { Spacing = 2 };
             isi.Children.Add(new ScrollViewer { Content = _pilihanMasalahMpp, MaxHeight = 180, VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto });
+        }
+        foreach (var relasi in form.Rincian)
+        {
+            var panelRelasi = new PanelRincian(relasi);
+            _panelRincian[relasi.Tabel] = panelRelasi;
+            isi.Children.Add(Ui.Section(relasi.Judul));
+            panelRelasi.Cari.TextChanged += (_, _) => TampilkanPilihanRincian(panelRelasi);
+            isi.Children.Add(panelRelasi.Cari);
+            isi.Children.Add(new ScrollViewer { Content = panelRelasi.Pilihan, MaxHeight = 180, VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto });
         }
 
         var (panel, toggle) = Ui.InputPanel(new ScrollViewer { Content = isi, MaxHeight = 390 });
@@ -152,6 +174,8 @@ public sealed class FormKlinisView : PageView
             _commands.Children.Add(Ui.Btn("Master Sekolah", async (_, _) => await JalankanAsync(BukaMasterSekolahAsync)));
         if (form.Tabel == "mpp_evaluasi")
             _commands.Children.Add(Ui.Btn("Kelola Master Masalah MPP", async (_, _) => await JalankanAsync(BukaMasterMasalahMppAsync)));
+        foreach (var rincian in form.Rincian.Where(r => r.TileMaster is not null))
+            _commands.Children.Add(Ui.Btn($"Kelola {rincian.Judul}", async (_, _) => await JalankanAsync(() => BukaMasterRincianAsync(rincian))));
         if (form.Tile == "btnLayananKedokteranFisikRehabilitasi")
         {
             _commands.Children.Add(Ui.Btn("Bukti Foto", async (_, _) => await JalankanAsync(BukaFotoKfrAsync)));
@@ -195,6 +219,20 @@ public sealed class FormKlinisView : PageView
         TampilkanPilihanMasalahMpp();
     }
 
+    private async Task BukaMasterRincianAsync(RincianKlinis rincian)
+    {
+        if (TopLevel.GetTopLevel(this) is not Window owner || rincian.TileMaster is not { } tile ||
+            !SimrsGramedika.Data.Master.MenuMSpecs.Masters.TryGetValue(tile, out var spec)) return;
+        var view = new MasterView(spec, settings: _settings);
+        var dialog = new Window { Title = spec.Title, Width = 760, Height = 560, Content = view, WindowStartupLocation = WindowStartupLocation.CenterOwner };
+        view.BackRequested += (_, _) => dialog.Close();
+        await view.ReloadAsync();
+        await dialog.ShowDialog(owner);
+        var panel = _panelRincian[rincian.Tabel];
+        panel.Daftar = await _service.LookupRincianAsync(rincian.LookupSql);
+        TampilkanPilihanRincian(panel);
+    }
+
     public override async Task ReloadAsync() => await JalankanAsync(async () =>
     {
         _akun = await _service.PemilikAkunAsync();
@@ -204,6 +242,12 @@ public sealed class FormKlinisView : PageView
         {
             _daftarMasalahMpp = await _service.MasalahMppAsync();
             TampilkanPilihanMasalahMpp();
+        }
+        foreach (var relasi in _form.Rincian)
+        {
+            var panel = _panelRincian[relasi.Tabel];
+            panel.Daftar = await _service.LookupRincianAsync(relasi.LookupSql);
+            TampilkanPilihanRincian(panel);
         }
         await MuatAsync();
         _siap = true;
@@ -280,7 +324,7 @@ public sealed class FormKlinisView : PageView
         }
         else if (f.Pilihan is not null)
         {
-            var pilihan = new ComboBox { MinWidth = 160, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch };
+            var pilihan = new ComboBox { MinWidth = 160, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Stretch, IsEnabled = !f.Otomatis };
             pilihan.SelectionChanged += (_, _) => Hitung();
             kontrol = pilihan;
         }
@@ -349,7 +393,23 @@ public sealed class FormKlinisView : PageView
             if (_editors[f.Kolom] is ComboBox pilihan) pilihan.SelectedItem = hasil.Length == 0 ? null : hasil;
             else if (_editors[f.Kolom] is TextBox teks) teks.Text = hasil;
         }
+        SinkronkanTanggalAktif(nilai, aturTanggalSaatDiaktifkan: true);
         _keterangan.Text = _form.Keterangan?.Invoke(nilai) ?? "";
+    }
+
+    private void SinkronkanTanggalAktif(IReadOnlyDictionary<string, string> nilai, bool aturTanggalSaatDiaktifkan)
+    {
+        foreach (var f in _form.Isian.Where(i => i.Tanggal && i.AktifJikaKolom is not null))
+        {
+            if (_editors[f.Kolom] is not CalendarDatePicker tanggal) continue;
+            var aktif = nilai.GetValueOrDefault(f.AktifJikaKolom!) == (f.AktifJikaNilai ?? "Ya");
+            var sebelumnyaAktif = _tanggalAktif.GetValueOrDefault(f.Kolom);
+            tanggal.IsEnabled = aktif;
+            if (!aktif) tanggal.SelectedDate = null;
+            else if (aturTanggalSaatDiaktifkan && !sebelumnyaAktif && tanggal.SelectedDate is null)
+                tanggal.SelectedDate = DateTime.Today;
+            _tanggalAktif[f.Kolom] = aktif;
+        }
     }
 
     private Dictionary<string, string> NilaiHitung()
@@ -409,6 +469,7 @@ public sealed class FormKlinisView : PageView
         AturWaktu(DateTime.Now);
         AturPemilik(_akun?.Kode ?? "", _akun?.Nama ?? "");
         AturMasalahMpp([]);
+        AturRincian(new Dictionary<string, IReadOnlyList<string>>());
         Hitung();
     }
 
@@ -418,7 +479,9 @@ public sealed class FormKlinisView : PageView
         foreach (var f in _form.Isian) Atur(f, catatan.Isi.GetValueOrDefault(f.Kolom, ""));
         _mengisi = false;
         // Catatan tersimpan ditampilkan apa adanya; saran baru berlaku sesudah isian sumbernya diubah.
+        SinkronkanTanggalAktif(NilaiHitung(), aturTanggalSaatDiaktifkan: false);
         _usul = _form.Usul?.Invoke(NilaiHitung()) ?? new();
+        AturRincian(catatan.KodeRincian);
         AturWaktu(catatan.Waktu);
         AturPemilik(catatan.Pemilik, catatan.NamaPemilik);
         AturMasalahMpp(catatan.MasalahMpp);
@@ -457,6 +520,56 @@ public sealed class FormKlinisView : PageView
 
     private string[] MasalahMppTerpilih() => _masalahMppTerpilih.ToArray();
 
+    private void TampilkanPilihanRincian(PanelRincian panel)
+    {
+        panel.Cek.Clear();
+        panel.Pilihan.Children.Clear();
+        var kata = (panel.Cari.Text ?? "").Trim();
+        var daftar = panel.Daftar.AsEnumerable();
+        if (panel.Definisi.TerkaitDenganTabel is { } indukTabel)
+        {
+            var parent = _panelRincian.GetValueOrDefault(indukTabel);
+            var kodeInduk = parent?.Terpilih ?? new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            daftar = daftar.Where(x => panel.Terpilih.Contains(x.Kode) || kodeInduk.Contains(x.Induk, StringComparer.OrdinalIgnoreCase));
+        }
+        foreach (var (kode, nama, _) in daftar.Where(x => kata.Length == 0 ||
+                     x.Kode.Contains(kata, StringComparison.OrdinalIgnoreCase) || x.Nama.Contains(kata, StringComparison.OrdinalIgnoreCase)))
+        {
+            var cek = new CheckBox { Content = $"{kode} — {nama}", Tag = kode, IsChecked = panel.Terpilih.Contains(kode) };
+            cek.IsCheckedChanged += (_, _) =>
+            {
+                if (cek.IsChecked == true) panel.Terpilih.Add(kode);
+                else panel.Terpilih.Remove(kode);
+                foreach (var bergantung in _panelRincian.Values.Where(x => x.Definisi.TerkaitDenganTabel == panel.Definisi.Tabel))
+                    TampilkanPilihanRincian(bergantung);
+            };
+            panel.Cek[kode] = cek;
+            panel.Pilihan.Children.Add(cek);
+        }
+        if (panel.Pilihan.Children.Count == 0)
+            panel.Pilihan.Children.Add(new TextBlock { Text = kata.Length == 0 ? "Master belum memiliki data." : "Tidak ada data yang cocok." });
+    }
+
+    private void AturRincian(IReadOnlyDictionary<string, IReadOnlyList<string>> kodeTerpilih)
+    {
+        foreach (var panel in _panelRincian.Values)
+        {
+            panel.Terpilih.Clear();
+            if (kodeTerpilih.TryGetValue(panel.Definisi.Tabel, out var kode)) panel.Terpilih.UnionWith(kode);
+            TampilkanPilihanRincian(panel);
+        }
+    }
+
+    private IReadOnlyDictionary<string, IReadOnlyCollection<string>> RincianTerpilih() =>
+        _panelRincian.ToDictionary(x => x.Key, x => (IReadOnlyCollection<string>)x.Value.Terpilih.ToArray(), StringComparer.OrdinalIgnoreCase);
+
+    private string NamaRincian(CatatanKlinis catatan, RincianKlinis rincian)
+    {
+        var panel = _panelRincian[rincian.Tabel];
+        var nama = panel.Daftar.ToDictionary(x => x.Kode, x => x.Nama, StringComparer.OrdinalIgnoreCase);
+        return string.Join(", ", catatan.KodeRincian.GetValueOrDefault(rincian.Tabel, []).Select(k => nama.GetValueOrDefault(k, k)));
+    }
+
     private async Task MuatAsync()
     {
         var (kunjungan, catatan) = await _service.MuatAsync();
@@ -468,7 +581,8 @@ public sealed class FormKlinisView : PageView
         Ui.FillRows(_grid, catatan.Select(c => new GridRow(
             [c.Waktu.ToString(_form.TanggalSaja ? "dd-MM-yyyy" : "dd-MM-yyyy HH:mm:ss", CultureInfo.InvariantCulture), c.NamaPemilik,
              .. _kolomDaftar.Select(f => c.Isi.GetValueOrDefault(f.Kolom, "")),
-             .. (_form.Tabel == "mpp_evaluasi" ? new[] { string.Join(", ", c.MasalahMpp) } : Array.Empty<string>())], c)));
+             .. (_form.Tabel == "mpp_evaluasi" ? new[] { string.Join(", ", c.MasalahMpp) } : Array.Empty<string>()),
+             .. _form.Rincian.Select(r => NamaRincian(c, r))], c)));
         Kosongkan();
         if (_form.SatuPerKunjungan && catatan.Count == 1)
             _grid.SelectedItem = _grid.ItemsSource!.Cast<GridRow>().First();
@@ -487,7 +601,7 @@ public sealed class FormKlinisView : PageView
 
     private async Task SimpanAsync()
     {
-        await _service.SimpanAsync(BacaWaktu(), _pemilik, BacaIsian(), MasalahMppTerpilih());
+        await _service.SimpanAsync(BacaWaktu(), _pemilik, BacaIsian(), MasalahMppTerpilih(), RincianTerpilih());
         await SelesaiAsync("Catatan tersimpan.");
     }
 
@@ -499,7 +613,7 @@ public sealed class FormKlinisView : PageView
         var pemilik = _pemilik;
         if (!await Dialogs.ConfirmAsync(this, "Ubah catatan",
                 $"Ganti catatan {lama.Waktu:dd-MM-yyyy HH:mm:ss} oleh {lama.NamaPemilik}?")) return;
-        await _service.UbahAsync(lama, waktu, pemilik, isi, MasalahMppTerpilih());
+        await _service.UbahAsync(lama, waktu, pemilik, isi, MasalahMppTerpilih(), RincianTerpilih());
         await SelesaiAsync("Perubahan tersimpan.");
     }
 

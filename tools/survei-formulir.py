@@ -63,7 +63,9 @@ def survei():
             continue
         t = tabel[0]
         k, pk, own = kolom(t), kunci(t), pemilik(t)
-        waktu = [c for c in k if c[1] in ('datetime', 'date', 'timestamp')]
+        # Date-only exam history fields can live in an otherwise one-datetime form;
+        # the form engine renders them as independent date inputs.
+        waktu = [c for c in k if c[1] in ('datetime', 'timestamp')]
         utama = [c for c in waktu if c[0] in ('tanggal', 'tgl_perawatan', 'tgl_asuhan', 'tgl_penilaian', 'tgl_skrining', 'waktu')]
         masalah = []
         if len(own) != 1:

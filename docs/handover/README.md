@@ -6,7 +6,7 @@ Status 8 Desember 2026. Repo GitHub `illustricious/SIMRS-Gramedika`, branch `mas
 
 Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOVER-AGEN-LAIN.md).
 
-Sesi terbaru: [log 114](114-SESSION-2026-12-09.md) merangkum formulir operasi/ESWL/persalinan dan rehabilitasi serta pemeriksaan build. Fixture terhalang koneksi loopback MariaDB di sandbox. [Log 113](113-SESSION-2026-12-09.md) menambah dashboard baca-saja Perjalanan Pasien.
+Sesi terbaru: [log 119](119-SESSION-2026-12-10.md) mencatat Keperawatan Ralan Umum dengan dua daftar relasi. Build Debug lulus; fixture, PDF dan klik UI belum dijalankan. Log 115–118 mencatat formulir kecemasan anak, MCU, Hemodialisa dan Keperawatan Mata yang masih lokal.
 
 1. Buka [handover terbaru](15-HANDOVER-AGEN-LAIN.md) dan [log sesi 105](105-SESSION-2026-12-08.md), [sesi 104](104-SESSION-2026-12-08.md), [sesi 103](103-SESSION-2026-12-08.md) untuk progres. Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
 2. Cek `git status --short` dan `git log -5 --oneline`. Commit source, EXE lokal di `dist/`, dan release GitHub adalah tiga hal terpisah.
@@ -42,6 +42,11 @@ Sesi terbaru: [log 114](114-SESSION-2026-12-09.md) merangkum formulir operasi/ES
 | [Log 112](112-SESSION-2026-12-08.md) | Sign-In Sebelum Anestesi melalui FormKlinis |
 | [Log 113](113-SESSION-2026-12-09.md) | Dashboard Perjalanan Pasien |
 | [Log 114](114-SESSION-2026-12-09.md) | Formulir operasi, ESWL, persalinan dan rehabilitasi; hasil verifikasi |
+| [Log 115](115-SESSION-2026-12-09.md) | Surat Kontrol, hasil penunjang dan formulir kecemasan anak |
+| [Log 116](116-SESSION-2026-12-09.md) | Penilaian MCU dengan rumus BMI dan risiko lingkar pinggang |
+| [Log 117](117-SESSION-2026-12-09.md) | Penilaian Awal Medis Hemodialisa dan tanggal kondisional |
+| [Log 118](118-SESSION-2026-12-10.md) | Pengkajian Awal Keperawatan Ralan Mata dengan daftar masalah |
+| [Log 119](119-SESSION-2026-12-10.md) | Pengkajian Awal Keperawatan Ralan Umum dengan masalah dan rencana |
 | [Handover agen lain](15-HANDOVER-AGEN-LAIN.md) | Posisi, aturan pemilik, lingkungan, uji klik dan pekerjaan berikutnya |
 
 ## Posisi terakhir

@@ -774,7 +774,7 @@ M	btnMasterRencanaKeperawatanGeriatri	Master Rencana Keperawatan Geriatri	Master
 M	btnMasterMasalahKeperawatanNeonatus	Master Masalah Keperawatan Neonatus	MasterMasalahKeperawatanNeonatus	ya	master	tulis ada
 M	btnMasterRencanaKeperawatanNeonatus	Master Rencana Keperawatan Neonatus	MasterRencanaKeperawatanNeonatus	ya	master	tulis ada
 M	btnMasterImunisasi	Master Imunisasi	MasterImunisasi	ya	master	tulis ada
-M	btnPenilaianAwalKeperawatanRalan	Awal Keperawatan Ralan Umum	RMPenilaianAwalKeperawatanRalan	ya	baca saja	hanya baca
+M	btnPenilaianAwalKeperawatanRalan	Awal Keperawatan Ralan Umum	RMPenilaianAwalKeperawatanRalan	ya	formulir	tulis ada
 M	btnPenilaianAwalKeperawatanRanap	Awal Keperawatan Ranap Umum	RMPenilaianAwalKeperawatanRanap	ya	baca saja	hanya baca
 M	btnPenilaianAwalKeperawatanIGD	Awal Keperawatan IGD	RMPenilaianAwalKeperawatanIGD	ya	baca saja	hanya baca
 M	btnPenilaianAwalKeperawatanGigi	Awal Keperawatan Gigi	RMPenilaianAwalKeperawatanGigi	ya	baca saja	hanya baca
@@ -815,7 +815,7 @@ M	btnPenilaianAwalMedisRalanGeriatri	Awal Medis Ralan Geriatri	RMPenilaianAwalMe
 M	btnPenilaianAwalMedisRalanKulitKelamin	Awal Medis Ralan Kulit & Kelamin	RMPenilaianAwalMedisRalanKulitDanKelamin	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisRalanParu	Awal Medis Ralan Paru	RMPenilaianAwalMedisRalanParu	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisRalanRehabMedik	Awal Medis Ralan Fisik & Rehabilitasi	RMPenilaianAwalMedisRalanRehabMedik	ya	formulir	tulis ada
-M	btnPenilaianAwalMedisHemodialisa	Awal Medis Pasien Hemodialisa	RMPenilaianAwalMedisHemodialisa	ya	baca saja	hanya baca
+M	btnPenilaianAwalMedisHemodialisa	Awal Medis Pasien Hemodialisa	RMPenilaianAwalMedisHemodialisa	ya	formulir	tulis ada
 M	btnHasilPemeriksaanEKG	Hasil Pemeriksaan EKG	RMHasilPemeriksaanEKG	ya	formulir	tulis sebagian
 M	btnHasilPemeriksaanTreadmill	Hasil Pemeriksaan Treadmill	RMHasilPemeriksaanTreadmill	ya	formulir	tulis sebagian
 M	btnHasilPemeriksaanSlitLamp	Hasil Pemeriksaan Slit Lamp	RMHasilPemeriksaanSlitLamp	ya	formulir	tulis sebagian
@@ -835,7 +835,7 @@ M	btnPenilaianPasienPenyakitMenular	Pengkajian Pasien Penyakit Menular	RMPenilai
 M	btnPenilaianPasienImunitasRendah	Pengkajian Pasien Imunitas Rendah	RMPenilaianPasienImunitasRendah	ya	formulir	tulis ada
 M	btnPenilaianDerajatDehidrasi	Pengkajian Derajat Dehidrasi	RMPenilaianDerajatDehidrasi	ya	formulir	tulis ada
 M	btnPenilaianPasienKeracunan	Pengkajian Pasien Keracunan	RMPenilaianPasienKeracunan	ya	formulir	tulis ada
-M	btnPenilaianLevelKecemasanRanapAnak	Pengkajian Level Kecemasan Ranap Anak	RMPenilaianLevelKecemasanRanapAnak	ya	baca saja	hanya baca
+M	btnPenilaianLevelKecemasanRanapAnak	Pengkajian Level Kecemasan Ranap Anak	RMPenilaianLevelKecemasanRanapAnak	ya	formulir	tulis ada
 M	btnCatatanObservasiIGD	Catatan Observasi IGD	RMDataCatatanObservasiIGD	ya	formulir	tulis ada
 M	btnCatatanObservasiRanap	Catatan Observasi Ranap	RMDataCatatanObservasiRanap	ya	formulir	tulis ada
 M	btnCatatanObservasiRanapKebidanan	Catatan Observasi Ranap Kebidanan	RMDataCatatanObservasiRanapKebidanan	ya	formulir	tulis ada
@@ -908,7 +908,7 @@ M	btnLayananProgramKFR	Layanan Program KFR	RMLayananProgramKFR	ya	baca saja	tuli
 M	btnUjiFungsiKFR	Uji Fungsi/Prosedur KFR	RMUjiFungsiKFR	ya	formulir	tulis ada
 M	btnDokumentasiTindakanESWL	Dokumentasi Tindakan ESWL	RMHasilTindakanESWL	ya	formulir	tulis ada
 M	btnMasterKesimpulanAnjuranMCU	Master Kesimpulan & Anjuran MCU	RMMasterKesimpulanAnjuranMCU	ya	master	tulis sebagian
-M	btnPenilaianMCU	Pengkajian MCU	RMMCU	ya	baca saja	hanya baca
+M	btnPenilaianMCU	Pengkajian MCU	RMMCU	ya	formulir	tulis ada
 M	btnKonselingFarmasi	Konseling Farmasi	RMKonselingFarmasi	ya	formulir	tulis ada
 M	btnPelayananInformasiObat	Pelayanan Informasi Obat	DlgPermintaanPelayananInformasiObat	ya	khusus	tulis ada
 M	btnKonsultasiMedik	Konsultasi Medik	DlgPermintaanKonsultasiMedik	ya	khusus	tulis ada

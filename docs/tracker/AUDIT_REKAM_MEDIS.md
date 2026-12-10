@@ -1,5 +1,11 @@
 # Audit formulir rekam medis (29 November 2026)
 
+## Pengkajian Level Kecemasan Rawat Inap Anak — 9 Desember 2026
+
+Formulir `penilaian_level_kecemasan_ranap_anak` kini memakai FormKlinis untuk mencatat 84 gejala bernilai 0–4, total skor, dan keterangan. Definisi kolom, urutan simpan, bagian formulir, serta batas kategori mengikuti `RMPenilaianLevelKecemasanRanapAnak.java`; pemiliknya petugas dengan izin `penilaian_level_kecemasan_ranap_anak`. Seperti handler Java, ubah/hapus mengikuti kepemilikan petugas dan tidak menambahkan batas 48 jam, pemeriksaan waktu registrasi, atau kunci tanggal mundur.
+
+Kategori skor mengikuti Java: <14 tidak mengalami kecemasan; 14–20 ringan; 21–27 sedang; 28–41 berat; >41 sangat berat. Formulir tersedia lewat tile Menu M dan katalog Formulir Rekam Medis/konteks pasien. Cetak memakai PDF umum FormKlinis. Build Debug lulus; masih ada 9 peringatan kompilasi di berkas lain. Fixture MariaDB, PDF, dan klik UI belum diverifikasi.
+
 ## Penilaian Awal Medis Ralan Fisik & Rehabilitasi - 9 Desember 2026
 
 FormKlinis membuka tambah, ubah, hapus dan cetak PDF dari Menu M, sidebar Rawat Jalan dan Formulir Rekam Medis pada kunjungan terpilih. Satu nomor rawat memiliki satu penilaian. Keluhan utama dan dua riwayat penyakit wajib, serta lima tanggal terapi diisi sesuai kolom wajib pada skema. Dokter pemilik dan Admin Utama boleh mengubah atau menghapus. Formulir ini mengikuti handler Java yang tidak menambahkan batas 48 jam atau pembatasan waktu berdasarkan registrasi.
@@ -501,3 +507,37 @@ Mengikuti Java: satu catatan per kunjungan, pemilik dokter (selain admin akun lo
 Perbedaan: izin USG Abdomen memakai `hasil_pemeriksaan_usg_abdomen` seperti hak tile-nya; layar Java memakai `hasil_usg_gynecologi` (kemungkinan salah salin).
 
 Belum ada: foto/gambar hasil (tabel `*_gambar` dan unggah ke webapps Khanza, tombol DICOM dan Ambil), cetak, serta layar belum diklik langsung. Tabel `*_gambar` tidak disentuh sehingga gambar yang dibuat Khanza tetap utuh.
+
+## Penilaian MCU — 9 Desember 2026
+
+Penilaian MCU rawat jalan (`penilaian_mcu`) kini memakai mesin FormKlinis (`FormMcu.cs`), dengan 98 kolom isi dari tabel, satu catatan per kunjungan, pemilik dokter, izin `penilaian_mcu`, tile Penilaian MCU, dan menu Formulir Rekam Medis/konteks pasien. Label dan urutan isian mengikuti header serta urutan simpan `RMMCU.java`; batas teks tidak melebihi panjang kolom skema. Kesimpulan, anjuran, dokter, dan hasil hitung BMI/risiko merupakan syarat simpan di Java.
+
+Rumus BMI mengikuti Java: BB/(TB/100)², dibulatkan satu angka desimal; kelasnya `<18,5`, `18,5–22,9`, `23–24,9`, `25–29,9`, dan `≥30`. Risiko lingkar pinggang mengikuti ambang 90 cm untuk laki-laki dan 80 cm untuk perempuan, lalu matriks berdasarkan kelas BMI. Ubah/hapus mengikuti pemilik, kunci tanggal `TANGGALMUNDUR`, batas 48 jam, dan waktu registrasi seperti handler Java; Admin Utama mengikuti pengecualian mesin.
+
+Perbedaan skema dan pilihan Java yang dipertahankan agar nilai baru valid untuk enum database: `sinus_frontalis` memakai sentinel skema `=` (Java menampilkan `-`); `bibir` tidak menawarkan `-` karena skema tidak menerimanya; `perkusi_dada` dan `bunyi_tambahan` menawarkan `-` sesuai skema meski Java tidak; nilai `ictus_cordis` mengikuti spasi awal pada enum skema (` Teraba`). Perbedaan ini perlu direkonsiliasi terhadap skema Khanza yang benar-benar dipakai sebelum mengubah sentinel.
+
+Build Debug seluruh solusi lulus. Belum diverifikasi dengan fixture MariaDB, PDF, atau klik UI.
+
+## Penilaian Awal Medis Hemodialisa — 9 Desember 2026
+
+Form Penilaian Awal Medis Hemodialisa (`penilaian_medis_hemodialisa`) memakai FormKlinis dengan 86 kolom isian, satu catatan per kunjungan, pemilik dokter, izin simpan `penilaian_medis_ralan_hemodialisa`, tile `btnPenilaianAwalMedisHemodialisa`, dan kelompok Penilaian Awal Medis. Label, panjang, pilihan enum dan kolom wajib mengikuti `RMPenilaianAwalMedisHemodialisa.java` serta skema. Semua pilihan enum cocok dengan skema.
+
+Tiga tanggal riwayat (`dialisis_pertama`, `tanggal_cpad`, `tanggal_transplantasi`) memakai tanggal mandiri. Sepuluh tanggal pemeriksaan hanya aktif bila pilihan pemeriksaannya `Ya`; bila `Tidak`, tanggal dikosongkan di layar dan disimpan sebagai `0000-00-00`, mengikuti SQL Java. Pembacaan menggunakan `DATE_FORMAT` untuk mempertahankan sentinel nol tanpa meminta driver mengubahnya menjadi `DateTime`. Tanggal kondisional yang aktif wajib diisi. Perubahan mesin menangani aturan ini untuk formulir mana pun yang mendeklarasikannya.
+
+Handler Java juga menerapkan kunci tanggal `TANGGALMUNDUR`, kepemilikan dokter, batas 48 jam dan waktu registrasi; form memakai aturan bawaan FormKlinis yang sama. Build Debug seluruh solusi lulus. Fixture MariaDB, PDF dan klik UI belum dijalankan.
+
+## Pengkajian Awal Keperawatan Ralan Mata — 10 Desember 2026
+
+`RMPenilaianAwalKeperawatanMata.java` kini tersedia melalui katalog Formulir Rekam Medis dan konteks kunjungan, dengan satu catatan per kunjungan, petugas pemilik, izin `penilaian_awal_keperawatan_mata`, 83 isian, serta daftar masalah keperawatan yang dapat dipilih majemuk. Simpan dan ubah menulis catatan utama dan daftar masalah di satu transaksi; hapus menghapus relasi sebelum catatan induk. Label, pilihan, panjang skema dan syarat simpan mengikuti Java. BMI memakai rumus BB/(TB/100)² satu desimal; nilai skrining gizi dan total dihitung otomatis. Pilihan risiko jatuh tetap manual seperti Java.
+
+Ada ketidaksamaan pada skema acuan: `penilaian_awal_keperawatan_mata_masalah.kode_masalah` memiliki FK ke `master_masalah_keperawatan`, sementara UI Java memilih dari `master_masalah_keperawatan_mata`. Form desktop hanya menampilkan kode mata yang juga ada pada master umum agar relasi baru pasti memenuhi FK; bila master tidak memiliki kode bersama, masalah tersebut tidak dapat dipilih sampai skema/master diselaraskan. Struktur tidak diubah. Ini perbedaan yang dibatasi oleh integritas referensial dan perlu diperiksa pada skema Khanza rumah sakit sebelum pemakaian.
+
+PDF memakai laporan bersama Gramedika dengan nama masalah yang dipilih; belum setara dengan Jasper mata Java yang menyertakan aset ilustrasi mata/sidik jari. Build Debug seluruh solusi lulus. Fixture MariaDB, perbandingan PDF/Jasper dan klik UI belum dijalankan.
+
+## Pengkajian Awal Keperawatan Ralan Umum — 10 Desember 2026
+
+Form `penilaian_awal_keperawatan_ralan` tersedia lewat Formulir Rekam Medis dan konteks kunjungan. Ada 54 isian, satu catatan per kunjungan, pemilik petugas dan izin `penilaian_awal_keperawatan_ralan`. Keluhan utama, riwayat penyakit dahulu, riwayat pengobatan, dan petugas wajib seperti handler Java. BMI serta skor dua komponen skrining gizi dihitung otomatis dengan pemetaan nilai dan urutan pilihan Java.
+
+Masalah keperawatan dan rencana merupakan dua daftar terpilih yang disimpan dalam transaksi sama dengan catatan utama. Rencana yang tersedia mengikuti masalah yang dipilih, seperti Java; pilihan lama yang sudah tersimpan tetap ditampilkan walau masalah pasangannya dihapus. Ketiga tabel anak dan kedua master memakai FK yang sejalan. Hapus menghapus kedua tabel anak sebelum induknya. Pemilik, waktu registrasi, batas 48 jam, dan penguncian tanggal mengikuti handler Java.
+
+Cetak memakai PDF umum FormKlinis dan menampilkan nama masalah serta rencana. Jasper Java memuat hash sidik jari petugas; tanda tangan elektronik itu belum ditambahkan pada PDF Gramedika. Build Debug seluruh solusi lulus. Fixture MariaDB, PDF dan klik UI belum dijalankan.

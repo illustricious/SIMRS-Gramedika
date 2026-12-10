@@ -1,4 +1,8 @@
 {
+  "tile|M|btnPenilaianLevelKecemasanRanapAnak": {
+    "status": "sebagian",
+    "bukti": "FormKecemasan.LevelKecemasanRanapAnak memakai FormKlinis untuk tambah, ubah, hapus dan PDF; 84 gejala, total dan kategori mengikuti RMPenilaianLevelKecemasanRanapAnak.java. Build Debug lulus; fixture MariaDB, PDF dan klik UI belum diverifikasi."
+  },
   "popup|simrskhanza/DlgKamarInap.java|jPopupMenu1|MnGabungkanRanap": {
     "status": "sebagian",
     "bukti": "RawatGabungService.GabungKunjunganAsync dan RanapGabungWindow menggabungkan dua kunjungan aktif, menutup kamar bayi dan mengalihkan segmennya ke kunjungan ibu. Lihat AUDIT_RAWAT_INAP.md."

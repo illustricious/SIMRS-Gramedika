@@ -1,8 +1,10 @@
 # Handover SIMRS Gramedika
 
-Status 9 Desember 2026. Repo `illustricious/SIMRS-Gramedika`, branch `master`. Aplikasi desktop C#, .NET 10, Avalonia, dengan skema MySQL/MariaDB SIMRS Khanza. Rujuk `AGENTS.md` untuk aturan pemilik dan larangan yang mengikat.
+Status 10 Desember 2026. Repo `illustricious/SIMRS-Gramedika`, branch `master`. Aplikasi desktop C#, .NET 10, Avalonia, dengan skema MySQL/MariaDB SIMRS Khanza. Rujuk `AGENTS.md` untuk aturan pemilik dan larangan yang mengikat.
 
 ## Posisi saat ini
+
+Commit setelah sesi 114: `53af194` menambah komunikasi antarunit, rekonsiliasi obat, reaksi transfusi dan transfer antar ruang; `58c3d88` menambah Surat Kontrol serta 14 formulir hasil pemeriksaan penunjang. `58c3d88` lokal dan belum di-push. Sesi 115 menambahkan Pengkajian Level Kecemasan Rawat Inap Anak; sesi 116 Penilaian MCU; sesi 117 Penilaian Awal Medis Hemodialisa; sesi 118 Keperawatan Ralan Mata; sesi 119 Keperawatan Ralan Umum dengan dua relasi anak. Perubahan sesi 115–119 belum di-commit. Build Debug lulus; fixture MariaDB, PDF dan klik UI belum dijalankan. Lihat [sesi 115](115-SESSION-2026-12-09.md), [sesi 116](116-SESSION-2026-12-09.md), [sesi 117](117-SESSION-2026-12-09.md), [sesi 118](118-SESSION-2026-12-10.md), [sesi 119](119-SESSION-2026-12-10.md) dan [audit rekam medis](../tracker/AUDIT_REKAM_MEDIS.md).
 
 Penilaian Awal Medis Ralan Fisik & Rehabilitasi sudah mendukung tambah, ubah, hapus dan PDF melalui FormKlinis. Menu M, sidebar Rawat Jalan dan Formulir Rekam Medis membuka penilaian dari kunjungan terpilih. Perbedaan pilihan kesadaran antara Java dan skema tercatat di [audit rehabilitasi](../tracker/AUDIT_REKAM_MEDIS.md#penilaian-awal-medis-ralan-fisik--rehabilitasi---9-desember-2026). Transaksi MariaDB dan PDF belum diuji.
 
@@ -18,7 +20,7 @@ Dashboard baca-saja Perjalanan Pasien ditambahkan pada sesi 113: Rawat Jalan har
 
 Build Debug sesi 114 berhasil, dan `tools/uji-fixture.ps1` kemudian lulus seluruhnya di luar sandbox (fixture 118, alur 1, skema penuh 49, tanpa database 269).
 
-Peta statis mencatat 1.233/2.202 pasangan tabel-aksi tulis (56% dibulatkan), semua aksi untuk 409/743 jendela Java dan sedikitnya sebagian untuk 544. Angka ini merupakan batas atas pada tingkat tabel–aksi. Detail di [audit peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md).
+Peta statis terbaru mencatat 1.328/2.202 pasangan tabel-aksi tulis (60%), seluruh aksi untuk 422/743 jendela Java dan minimal sebagian untuk 571. Peta memasukkan Keperawatan Mata dan Keperawatan Ralan Umum beserta tabel anaknya. Angka merupakan batas atas: tabel-aksi yang sama belum membuktikan kesetaraan validasi atau cetak. Detail di [audit peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md).
 
 Perubahan terbaru yang belum dibangun atau diuji:
 
