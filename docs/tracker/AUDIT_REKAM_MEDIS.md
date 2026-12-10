@@ -6,7 +6,7 @@ Form `penilaian_awal_keperawatan_ralan_geriatri` memakai FormKlinis untuk satu c
 
 Pilihan edukasi dan Frailty Phenotype mengikuti `RMPenilaianAwalKeperawatanRalanGeriatri.java`. Nilai setiap item Frailty memakai indeks pilihan Java, skor total dijumlahkan, dan statusnya mengikuti batas Java: 0 Sehat, 1–2 Sedikit Lemah, 3–4 Lemah, di atas 4 Sangat Lemah. BMI dan skor skrining gizi juga mengikuti pola form Keperawatan Ralan umum. Java mewajibkan Keluhan Utama, RPD, RPO dan petugas; waktu registrasi, pemilik, izin, dan batas perubahan mengikuti FormKlinis. Cetak menggunakan PDF umum, bukan Jasper khusus.
 
-Pemetaan statis dilengkapi dump spesifikasi sementara untuk tabel utama dan dua relasi, karena parser belum menurunkan `FormKlinis.Rincian` secara otomatis. Build Data Debug berhasil; fixture, PDF, dan klik UI belum diverifikasi.
+Pemetaan statis dilengkapi dump spesifikasi sementara untuk tabel utama dan dua relasi, karena parser belum menurunkan `FormKlinis.Rincian` secara otomatis. Build Data Debug berhasil. Verifikasi sintetis sesi 123: simpan, ubah, hapus, muat relasi dan pembuatan PDF lulus; uji headless membangun layar serta mengaktifkan tombol Kosongkan. PDF umum tiga halaman dirender dan ditinjau; seluruh isian, kedua relasi, dan tanda tangan terbaca tanpa terpotong, tetapi halaman ketiga hanya berisi baris rencana terakhir dan tanda tangan. Suite fixture keseluruhan masih memiliki kegagalan pada formulir lain dan satu tabel fixture yang belum disertakan.
 
 ## Pengkajian Awal Keperawatan IGD — 10 Desember 2026
 

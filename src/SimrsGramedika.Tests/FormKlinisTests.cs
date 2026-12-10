@@ -24,6 +24,36 @@ public sealed class FormKlinisTests
         Assert.False(form.Batas48Jam || form.IkutKunciTanggal || form.CekWaktuRegistrasi);
     }
 
+    [Fact]
+    public void KeperawatanGeriatriMenghitungBmiGiziDanFrailty()
+    {
+        var form = FormKeperawatanGeriatri.PenilaianAwal;
+        var isi = form.Isian.ToDictionary(i => i.Kolom, i => i.Pilihan?.FirstOrDefault() ?? "");
+        isi["bb"] = "60";
+        isi["tb"] = "160";
+        isi["sg1"] = "Ya, 6-10 Kg";
+        isi["sg2"] = "Ya";
+        isi["fraily_phenotype_berat_badan"] = "Ya";
+        isi["fraily_phenotype_aktifitas_fisik"] = "Sangat Terbatas";
+        isi["fraily_phenotype_kelelahan"] = "3 - 7 Hari";
+        isi["fraily_phenotype_kekuatan"] = "Melemah > 20 %";
+        isi["fraily_phenotype_waktu_berjalan"] = "Melambat";
+
+        form.Hitung!(isi);
+
+        Assert.Equal("23.4", isi["bmi"]);
+        Assert.Equal("2", isi["nilai1"]);
+        Assert.Equal("1", isi["nilai2"]);
+        Assert.Equal("3", isi["total_hasil"]);
+        Assert.Equal("1", isi["fraily_phenotype_berat_badan_nilai"]);
+        Assert.Equal("1", isi["fraily_phenotype_aktifitas_fisik_nilai"]);
+        Assert.Equal("1", isi["fraily_phenotype_kelelahan_nilai"]);
+        Assert.Equal("1", isi["fraily_phenotype_kekuatan_nilai"]);
+        Assert.Equal("1", isi["fraily_phenotype_waktu_berjalan_nilai"]);
+        Assert.Equal("5", isi["fraily_phenotype_nilai_total"]);
+        Assert.Equal("Sangat Lemah", isi["fraily_phenotype_status"]);
+    }
+
     [Theory]
     [InlineData(1, 3, 1, 2, 1, "0", "42-49")]
     [InlineData(1, 2, 1, 1, 1, "2", "42-49")]
@@ -180,6 +210,58 @@ public sealed class FormKlinisTests
             if (!int.TryParse(Environment.GetEnvironmentVariable("SIMRS_FORMKLINIS_FIXTURE_PORT"), out _))
                 Skip = "Memerlukan skema sintetis simrs_formklinis_fixture.";
         }
+    }
+
+    [FixtureFact]
+    public async Task KeperawatanGeriatriSimpanUbahHapusDanCetakDenganRincian()
+    {
+        var settings = new DatabaseSettings { Host = "127.0.0.1", User = "root", Database = "simrs_formklinis_fixture",
+            Port = int.Parse(Environment.GetEnvironmentVariable("SIMRS_FORMKLINIS_FIXTURE_PORT")!) };
+        await using var db = await Db.OpenAsync(settings);
+        await db.ExecAsync("SET SESSION FOREIGN_KEY_CHECKS=0,sql_mode=''");
+        await db.ExecAsync("INSERT INTO pasien(no_rkm_medis,nm_pasien,jk,tgl_lahir) VALUES ('RG','Pasien Geriatri Uji','P','1940-01-02')");
+        await db.ExecAsync("INSERT INTO reg_periksa(no_rawat,no_rkm_medis,tgl_registrasi,jam_reg,umurdaftar,sttsumur) VALUES ('RG1','RG',CURRENT_DATE,'08:00:00',86,'Th')");
+        await db.ExecAsync("INSERT INTO petugas(nip,nama) VALUES ('PG1','Perawat Geriatri Uji')");
+        await db.ExecAsync("INSERT INTO master_masalah_keperawatan_geriatri(kode_masalah,nama_masalah) VALUES ('M01','Gangguan mobilitas sintetis')");
+        await db.ExecAsync("INSERT INTO master_rencana_keperawatan_geriatri(kode_masalah,kode_rencana,rencana_keperawatan) VALUES ('M01','R01','Latihan mobilisasi bertahap')");
+
+        var form = FormKeperawatanGeriatri.PenilaianAwal;
+        var service = new FormKlinisService(settings, new AuthenticatedUser { UserId = "PG1", Permissions = new HashSet<string> { form.Izin } }, form, "RG1");
+        var sekarang = (DateTime)(await db.ScalarAsync("SELECT NOW()"))!;
+        sekarang = sekarang.AddTicks(-(sekarang.Ticks % TimeSpan.TicksPerSecond));
+        var isi = form.Isian.Where(i => !i.Otomatis).ToDictionary(i => i.Kolom,
+            i => i.Pilihan?.FirstOrDefault() ?? (i.Wajib ? "Keluhan sintetis" : ""));
+        isi["keluhan_utama"] = "Kesulitan berjalan";
+        isi["rpd"] = "Hipertensi";
+        isi["rpo"] = "Obat rutin sintetis";
+        isi["bb"] = "60";
+        isi["tb"] = "160";
+        isi["fraily_phenotype_berat_badan"] = "Ya";
+        var rincian = new Dictionary<string, IReadOnlyCollection<string>>
+        {
+            ["penilaian_awal_keperawatan_ralan_masalah_geriatri"] = ["M01"],
+            ["penilaian_awal_keperawatan_ralan_rencana_geriatri"] = ["R01"],
+        };
+
+        await service.SimpanAsync(sekarang, "PG1", isi, kodeRincian: rincian);
+        var catatan = Assert.Single((await service.MuatAsync()).Catatan);
+        Assert.Equal("M01", Assert.Single(catatan.KodeRincian["penilaian_awal_keperawatan_ralan_masalah_geriatri"]));
+        Assert.Equal("R01", Assert.Single(catatan.KodeRincian["penilaian_awal_keperawatan_ralan_rencana_geriatri"]));
+        Assert.Equal("23.4", catatan.Isi["bmi"]);
+        var pdf = FormKlinisReport.GeneratePdf(form, await service.CetakAsync(catatan), new KopInstansi("RS UJI", "Jalan Uji", "000", "", null));
+        Assert.True(new FileInfo(pdf).Length > 1000);
+        File.Delete(pdf);
+
+        isi["ket_psiko"] = "Catatan perubahan sintetis";
+        await service.UbahAsync(catatan, sekarang.AddMinutes(1), "PG1", isi, kodeRincian: rincian);
+        var diubah = Assert.Single((await service.MuatAsync()).Catatan);
+        Assert.Equal("Catatan perubahan sintetis", diubah.Isi["ket_psiko"]);
+        Assert.Single(diubah.KodeRincian["penilaian_awal_keperawatan_ralan_masalah_geriatri"]);
+        Assert.Single(diubah.KodeRincian["penilaian_awal_keperawatan_ralan_rencana_geriatri"]);
+        await service.HapusAsync(diubah);
+        Assert.Empty((await service.MuatAsync()).Catatan);
+        Assert.Equal(0L, Convert.ToInt64(await db.ScalarAsync("SELECT COUNT(*) FROM penilaian_awal_keperawatan_ralan_masalah_geriatri WHERE no_rawat='RG1'")));
+        Assert.Equal(0L, Convert.ToInt64(await db.ScalarAsync("SELECT COUNT(*) FROM penilaian_awal_keperawatan_ralan_rencana_geriatri WHERE no_rawat='RG1'")));
     }
 
     [Fact]

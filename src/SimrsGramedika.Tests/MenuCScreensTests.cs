@@ -65,6 +65,9 @@ public class MenuCScreensTests
                 .Append(("M_PengkajianPaskaOperasi", (PageView)new SimrsGramedika.UI.Modules.RekamMedis.FormKlinisView(
                     SimrsGramedika.Data.RekamMedis.FormKlinisKatalog.Cari("btnCatatanPengkajianPaskaOperasi")!, "R1",
                     new AuthenticatedUser { IsAdminUtama = true })))
+                .Append(("M_KeperawatanGeriatri", (PageView)new SimrsGramedika.UI.Modules.RekamMedis.FormKlinisView(
+                    SimrsGramedika.Data.RekamMedis.FormKeperawatanGeriatri.PenilaianAwal, "R1",
+                    new AuthenticatedUser { IsAdminUtama = true })))
                 .Append(("M_EdukasiPasienKeluargaRJ", (PageView)new SimrsGramedika.UI.Modules.RekamMedis.FormKlinisView(
                     SimrsGramedika.Data.RekamMedis.FormKlinisKatalog.Cari("btnEdukasiPasienKeluargaRJ")!, "R1",
                     new AuthenticatedUser { IsAdminUtama = true })))
@@ -135,6 +138,12 @@ public class MenuCScreensTests
                 {
                     var w = new Window { Width = 1400, Height = 820, Content = view };
                     w.Show();
+                    if (key == "M_KeperawatanGeriatri")
+                    {
+                        var kosongkan = w.GetVisualDescendants().OfType<Button>()
+                            .Single(b => b.Content?.ToString() == "Kosongkan");
+                        kosongkan.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    }
                     if (withDb)
                     {
                         var t = view.ReloadAsync();
