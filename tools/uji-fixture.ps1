@@ -87,6 +87,7 @@ $lain = [ordered]@{
     PIUTANG_OBAT = 'PiutangObatTests'
     RETUR_JUAL = 'ReturJualTests'
     OBAT_KASIR = 'KasirObatLangsungReturTests'
+    IGD = 'TriaseIgdTests'
 }
 $tabelPenuh = New-Object 'System.Collections.Generic.HashSet[string]'
 $ddlPenuh = ''

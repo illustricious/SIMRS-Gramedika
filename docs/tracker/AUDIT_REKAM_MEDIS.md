@@ -1,5 +1,9 @@
 # Audit formulir rekam medis (29 November 2026)
 
+## Pengkajian Awal Keperawatan Bayi/Anak — 10 Desember 2026
+
+`penilaian_awal_keperawatan_ralan_bayi` tersedia sebagai FormKlinis satu catatan per kunjungan dengan pemilik petugas dan izin Java `penilaian_awal_keperawatan_anak`. Form mencakup pengkajian, skrining gizi empat item, dan skala nyeri lima komponen; tabel masalah/rencana memakai master anak dan relasi yang sama dengan Java. Riwayat imunisasi pasien memakai tabel terpisah `riwayat_imunisasi`, berdasarkan nomor RM, dengan pilihan master dan dosis 1–6 seperti Java. Keluhan utama, RPD, RPO, dan petugas wajib sesuai handler Java. PDF memakai laporan umum. Build dan uji fixture/UI/PDF belum dijalankan.
+
 ## Pengkajian Awal Keperawatan Ralan Geriatri — 10 Desember 2026
 
 Form `penilaian_awal_keperawatan_ralan_geriatri` memakai FormKlinis untuk satu catatan per kunjungan, pemilik petugas, hak `penilaian_awal_keperawatan_ralan_geriatri`, dan 77 isian sesuai seluruh kolom non-kunci pada skema. Daftar masalah dan rencana memakai tabel relasi Geriatri; rencana disaring menurut masalah yang dipilih.

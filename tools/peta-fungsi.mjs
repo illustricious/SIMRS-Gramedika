@@ -192,7 +192,8 @@ const manual = {
   'SimrsGramedika.Data/Pengaturan/MenuURepository.cs': [['runtext runtextapotek', [T, U, H]]],
   'SimrsGramedika.Data/PasienBaruService.cs': [['pasien', [T, U]], ['kelurahan kecamatan kabupaten propinsi', [T]]],
   'SimrsGramedika.Data/PasienRepository.cs': [['pasien', [T]]],
-  'SimrsGramedika.Data/IgdRepository.cs': [['data_triase_igd', [T]]],
+  'SimrsGramedika.Data/IgdRepository.cs': [
+    ['data_triase_igd data_triase_igdprimer data_triase_igdsekunder data_triase_igddetail_skala1 data_triase_igddetail_skala2 data_triase_igddetail_skala3 data_triase_igddetail_skala4 data_triase_igddetail_skala5', [T]]],
   'SimrsGramedika.Data/AntrianRepository.cs': [
     ['antrilabpk antrilabpk2 antrilabpa antrilabpa2 antrilabmb antrilabmb2 antriradiologi antriradiologi2', [T, H]],
     ['antriapotek2 antriapotek3', [U]]],

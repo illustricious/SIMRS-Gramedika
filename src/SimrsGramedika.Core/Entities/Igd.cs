@@ -63,3 +63,8 @@ public class TriaseIgd
     public string SaturasiO2 { get; set; } = string.Empty;
     public string Nyeri { get; set; } = string.Empty;
 }
+
+public sealed record TriaseIgdLanjutan(bool Primer, string Keluhan, string KebutuhanKhusus,
+    string Catatan, string Plan, string NikPetugas, IReadOnlyList<string> KodeSkala);
+
+public sealed record TriaseKriteria(string Kode, string Nama);

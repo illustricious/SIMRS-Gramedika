@@ -88,6 +88,10 @@ public sealed class FormKlinisView : PageView
     private readonly HashSet<string> _masalahMppTerpilih = new(StringComparer.OrdinalIgnoreCase);
     private List<(string Kode, string Nama)> _daftarMasalahMpp = [];
     private readonly Dictionary<string, PanelRincian> _panelRincian = new(StringComparer.OrdinalIgnoreCase);
+    private readonly StackPanel _imunisasiDaftar = new() { Spacing = 3 };
+    private readonly ComboBox _imunisasiPilih = new() { Width = 260 };
+    private readonly ComboBox _imunisasiDosis = new() { Width = 90, ItemsSource = Enumerable.Range(1, 6).Select(x => x.ToString()).ToArray(), SelectedIndex = 0 };
+    private readonly List<(string Kode, string Nama)> _imunisasiMaster = [];
     private readonly DataGrid _grid;
     private readonly IsianKlinis[] _kolomDaftar;
     private readonly WrapPanel _commands;
@@ -121,6 +125,14 @@ public sealed class FormKlinisView : PageView
 
         var isi = new StackPanel { Spacing = 8, Margin = new Thickness(0, 0, 24, 0) };
         isi.Children.Add(_pasien);
+        if (form.Tile == "btnPenilaianAwalRalanBayi")
+        {
+            isi.Children.Add(Ui.Section("Riwayat Imunisasi Pasien"));
+            isi.Children.Add(Ui.Bar(_imunisasiPilih, _imunisasiDosis,
+                Ui.Btn("Tambah Dosis", async (_, _) => await JalankanAsync(TambahImunisasiAsync)),
+                Ui.Btn("Hapus Dosis Terpilih", async (_, _) => await JalankanAsync(HapusImunisasiAsync))));
+            isi.Children.Add(Ui.Box(_imunisasiDaftar));
+        }
         AutomationProperties.SetName(_tanggal, "Tanggal catatan");
         AutomationProperties.SetName(_jam, "Jam catatan");
         var sekarang = Ui.Btn("Sekarang", (_, _) => AturWaktu(DateTime.Now));
@@ -574,10 +586,13 @@ public sealed class FormKlinisView : PageView
     {
         var (kunjungan, catatan) = await _service.MuatAsync();
         _kunjungan = kunjungan;
+        if (kunjungan is null) throw new InvalidOperationException("Kunjungan tidak ditemukan.");
+        if (_form.Tile == "btnPenilaianAwalRalanBayi" && kunjungan is not null)
+            await MuatImunisasiAsync(kunjungan.NoRekamMedis);
         _catatan = catatan;
         _alergi = await _service.AlergiAsync();
         if (_alergi is { } a && _editors[a.Kolom] is TextBox kotak) kotak.MaxLength = a.Maks;
-        _pasien.Text = $"{kunjungan.Pasien} · RM {kunjungan.NoRekamMedis} · No. Rawat {_noRawat}";
+        _pasien.Text = $"{kunjungan!.Pasien} · RM {kunjungan.NoRekamMedis} · No. Rawat {_noRawat}";
         Ui.FillRows(_grid, catatan.Select(c => new GridRow(
             [c.Waktu.ToString(_form.TanggalSaja ? "dd-MM-yyyy" : "dd-MM-yyyy HH:mm:ss", CultureInfo.InvariantCulture), c.NamaPemilik,
              .. _kolomDaftar.Select(f => c.Isi.GetValueOrDefault(f.Kolom, "")),
@@ -586,6 +601,40 @@ public sealed class FormKlinisView : PageView
         Kosongkan();
         if (_form.SatuPerKunjungan && catatan.Count == 1)
             _grid.SelectedItem = _grid.ItemsSource!.Cast<GridRow>().First();
+    }
+
+    private async Task MuatImunisasiAsync(string noRm)
+    {
+        var service = new RiwayatImunisasiService(_settings);
+        _imunisasiMaster.Clear();
+        _imunisasiMaster.AddRange(await service.MasterAsync());
+        _imunisasiPilih.ItemsSource = _imunisasiMaster.Select(x => $"{x.Kode} — {x.Nama}").ToArray();
+        if (_imunisasiPilih.SelectedIndex < 0 && _imunisasiMaster.Count > 0) _imunisasiPilih.SelectedIndex = 0;
+        _imunisasiDaftar.Children.Clear();
+        foreach (var item in await service.MuatAsync(noRm))
+        {
+            var baris = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Spacing = 8 };
+            baris.Children.Add(new TextBlock { Text = $"{item.Kode} — {item.Nama}: dosis {string.Join(", ", item.Dosis)}", VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center });
+            _imunisasiDaftar.Children.Add(baris);
+        }
+        if (_imunisasiDaftar.Children.Count == 0) _imunisasiDaftar.Children.Add(new TextBlock { Text = "Belum ada riwayat imunisasi." });
+    }
+
+    private async Task TambahImunisasiAsync()
+    {
+        if (_kunjungan is null || _imunisasiPilih.SelectedIndex < 0) throw new InvalidOperationException("Pilih kunjungan dan imunisasi.");
+        var service = new RiwayatImunisasiService(_settings);
+        var item = _imunisasiMaster[_imunisasiPilih.SelectedIndex];
+        await service.TambahAsync(_kunjungan.NoRekamMedis, item.Kode, _imunisasiDosis.SelectedIndex + 1);
+        await MuatImunisasiAsync(_kunjungan.NoRekamMedis);
+    }
+
+    private async Task HapusImunisasiAsync()
+    {
+        if (_kunjungan is null || _imunisasiPilih.SelectedIndex < 0) throw new InvalidOperationException("Pilih kunjungan dan imunisasi.");
+        var item = _imunisasiMaster[_imunisasiPilih.SelectedIndex];
+        await new RiwayatImunisasiService(_settings).HapusAsync(_kunjungan.NoRekamMedis, item.Kode, _imunisasiDosis.SelectedIndex + 1);
+        await MuatImunisasiAsync(_kunjungan.NoRekamMedis);
     }
 
     private async Task PilihPemilikAsync()

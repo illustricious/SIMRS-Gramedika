@@ -29,6 +29,26 @@
                     <TextBlock Name="SelectedPatientText" Text="(belum ada pasien dipilih dari antrian)"
                                FontWeight="Medium" Foreground="{DynamicResource ThemeTextBrush}" />
 
+                    <Grid ColumnDefinitions="Auto,*,Auto,*" RowDefinitions="Auto,Auto,Auto" Margin="0,6,0,0">
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Kategori :" VerticalAlignment="Center" />
+                        <ComboBox Grid.Row="0" Grid.Column="1" Name="KategoriTriaseCombo" Margin="4" />
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="Keputusan :" VerticalAlignment="Center" />
+                        <ComboBox Grid.Row="0" Grid.Column="3" Name="PlanTriaseCombo" Margin="4" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Petugas NIK :" VerticalAlignment="Center" />
+                        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                            <TextBox Name="NikTriaseBox" Width="160" Margin="4" />
+                            <Button Name="CariPetugasTriaseButton" Content="Pilih" Click="OnCariPetugasTriaseClick" />
+                        </StackPanel>
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="Kebutuhan :" VerticalAlignment="Center" />
+                        <ComboBox Grid.Row="1" Grid.Column="3" Name="KebutuhanTriaseCombo" Margin="4" />
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Keluhan / Anamnesa :" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Name="KeluhanTriaseBox" Margin="4" />
+                    </Grid>
+                    <TextBlock Text="Catatan Triase :" />
+                    <TextBox Name="CatatanTriaseBox" />
+                    <TextBlock Text="Kriteria skala triase (pilih satu atau lebih) :" />
+                    <ListBox Name="KriteriaSkalaList" SelectionMode="Multiple" Height="110" />
+
                     <Grid ColumnDefinitions="Auto,*,16,Auto,*" RowDefinitions="Auto,Auto" Margin="0,8,0,0">
                         <TextBlock Grid.Row="0" Grid.Column="0" Text="Cara Masuk :" VerticalAlignment="Center" />
                         <ComboBox Grid.Row="0" Grid.Column="1" Name="CaraMasukCombo" Margin="4" HorizontalAlignment="Stretch" />

@@ -2,8 +2,10 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
 using SimrsGramedika.Config;
+using SimrsGramedika.Core.Auth;
 using SimrsGramedika.Core.Entities;
 using SimrsGramedika.Data;
+using SimrsGramedika.UI.Controls;
 using SimrsGramedika.UI.Modules.Shared;
 
 namespace SimrsGramedika.UI.Modules.Igd;
@@ -33,12 +35,54 @@ public partial class IgdTriaseView : UserControl
 
         this.FindControl<ComboBox>("AlasanKedatanganCombo")!.ItemsSource = Enum.GetValues<AlasanKedatanganIgd>();
         this.FindControl<ComboBox>("AlasanKedatanganCombo")!.SelectedItem = AlasanKedatanganIgd.DatangSendiri;
+        var kategori = this.FindControl<ComboBox>("KategoriTriaseCombo")!;
+        kategori.ItemsSource = new[] { "Primer", "Sekunder" };
+        kategori.SelectedIndex = 0;
+        this.FindControl<ComboBox>("PlanTriaseCombo")!.ItemsSource = new[] { "Ruang Resusitasi", "Ruang Kritis" };
+        this.FindControl<ComboBox>("PlanTriaseCombo")!.SelectedIndex = 0;
+        this.FindControl<ComboBox>("KebutuhanTriaseCombo")!.ItemsSource = new[] { "-", "UPPA", "Airborne", "Dekontaminan" };
+        this.FindControl<ComboBox>("KebutuhanTriaseCombo")!.SelectedIndex = 0;
+        this.FindControl<TextBox>("NikTriaseBox")!.Text = AppSession.CurrentUser is { IsAdminUtama: false } u ? u.UserId : "";
+        kategori.SelectionChanged += (_, _) =>
+        {
+            var primer = kategori.SelectedIndex == 0;
+            var plan = this.FindControl<ComboBox>("PlanTriaseCombo")!;
+            plan.ItemsSource = primer ? new[] { "Ruang Resusitasi", "Ruang Kritis" } : new[] { "Zona Kuning", "Zona Hijau" };
+            plan.SelectedIndex = 0;
+            this.FindControl<ComboBox>("KebutuhanTriaseCombo")!.IsEnabled = primer;
+            _ = MuatSkalaAsync(primer ? new[] { 1, 2 } : new[] { 3, 4, 5 });
+        };
+    }
+
+    private async Task MuatSkalaAsync(int[] levels)
+    {
+        var list = this.FindControl<ListBox>("KriteriaSkalaList")!;
+        try
+        {
+            using var db = SimrsGramedikaDbContextFactory.Create(DatabaseSettings.Load());
+            var items = new List<TriaseKriteria>();
+            foreach (var level in levels)
+                items.AddRange(await new IgdRepository(db).GetKriteriaSkalaAsync(level));
+            list.ItemsSource = items;
+            list.DisplayMemberBinding = new Avalonia.Data.Binding(nameof(TriaseKriteria.Nama));
+        }
+        catch (Exception ex) { ShowError(this.FindControl<TextBlock>("StatusText")!, $"Gagal memuat kriteria skala: {ex.Message}"); }
+    }
+
+    private async void OnCariPetugasTriaseClick(object? sender, RoutedEventArgs e)
+    {
+        if (TopLevel.GetTopLevel(this) is not Window owner) return;
+        using var db = SimrsGramedikaDbContextFactory.Create(DatabaseSettings.Load());
+        var petugas = await SearchPickerDialog.ShowAsync<PegawaiPilihan>(owner, "Pilih Petugas Triase",
+            q => new IgdRepository(db).CariPetugasTriaseAsync(q), p => $"{p.Nik} · {p.Nama}");
+        if (petugas is not null) this.FindControl<TextBox>("NikTriaseBox")!.Text = petugas.Nik;
     }
 
     public async System.Threading.Tasks.Task ReloadAsync()
     {
         await LoadAntrianAsync();
         await LoadKasusAsync();
+        await MuatSkalaAsync(new[] { 1, 2 });
     }
 
     private async System.Threading.Tasks.Task LoadAntrianAsync()
@@ -140,11 +184,19 @@ public partial class IgdTriaseView : UserControl
             SaturasiO2 = spo2,
             Nyeri = nyeri,
         };
+        var primer = this.FindControl<ComboBox>("KategoriTriaseCombo")!.SelectedIndex == 0;
+        var detail = new TriaseIgdLanjutan(primer,
+            this.FindControl<TextBox>("KeluhanTriaseBox")!.Text ?? "",
+            this.FindControl<ComboBox>("KebutuhanTriaseCombo")!.SelectedItem?.ToString() ?? "-",
+            this.FindControl<TextBox>("CatatanTriaseBox")!.Text ?? "",
+            this.FindControl<ComboBox>("PlanTriaseCombo")!.SelectedItem?.ToString() ?? "",
+            this.FindControl<TextBox>("NikTriaseBox")!.Text?.Trim() ?? "",
+            (this.FindControl<ListBox>("KriteriaSkalaList")!.SelectedItems?.OfType<TriaseKriteria>().Select(x => x.Kode).ToArray() ?? []));
 
         try
         {
             using var db = SimrsGramedikaDbContextFactory.Create(DatabaseSettings.Load());
-            await new IgdRepository(db).SaveTriaseAsync(triase);
+            await new IgdRepository(db).SaveTriaseAsync(triase, detail);
 
             status.Foreground = Avalonia.Media.Brushes.Green;
             status.Text = $"Triase {_selected.NamaPasien} tersimpan. Lanjutkan pemeriksaan dokter lewat layar Rawat Jalan.";

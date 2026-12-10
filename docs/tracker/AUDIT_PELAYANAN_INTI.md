@@ -1,5 +1,9 @@
 # Audit awal pelayanan inti — 24 November 2026
 
+## Triase IGD multi-tabel — 10 Desember 2026
+
+Penyimpanan Triase IGD kini memakai satu transaksi untuk `data_triase_igd`, `data_triase_igdprimer` atau `data_triase_igdsekunder`, dan rincian `data_triase_igddetail_skala1`–`skala5`. Kriteria ditampilkan dari master skala sesuai kategori. NIK pengguna biasa terisi otomatis; tombol Pilih menelusuri master pegawai; keputusan mengikuti enum Java/skema. Build berhasil; dua alur primer/sekunder pada fixture MariaDB sintetis lulus, termasuk FK master dan tabel rincian. Klik UI manual belum dilakukan. `id_observation_*` tetap kosong seperti SQL Java tanpa bridging FHIR.
+
 ## Cetak daftar retur pembelian — 30 November 2026
 
 Tab Daftar Retur menampilkan rincian barang dari dokumen terpilih dan menyediakan PDF berkop untuk daftar yang dimuat serta PDF rincian satu dokumen. Periode daftar mengacu pada hasil yang dimuat dan dibatasi 3.000 dokumen. Khanza mencetak daftar baris barang melalui Jasper dan tabel sementara; PDF daftar Gramedika merangkum per dokumen dan PDF rincian dicetak per dokumen tanpa tabel sementara. Pemeriksaan manual PDF dan printer masih terbuka.

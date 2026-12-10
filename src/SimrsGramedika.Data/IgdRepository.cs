@@ -16,7 +16,7 @@ public interface IIgdRepository
     Task<IReadOnlyList<MasterTriaseKasus>> GetMacamKasusAsync(CancellationToken ct = default);
 
     /// <summary>Real INSERT into data_triase_igd.</summary>
-    Task SaveTriaseAsync(TriaseIgd triase, CancellationToken ct = default);
+    Task SaveTriaseAsync(TriaseIgd triase, TriaseIgdLanjutan lanjutan, CancellationToken ct = default);
 }
 
 public class IgdRepository(SimrsGramedikaDbContext db) : IIgdRepository
@@ -53,9 +53,78 @@ public class IgdRepository(SimrsGramedikaDbContext db) : IIgdRepository
     public async Task<IReadOnlyList<MasterTriaseKasus>> GetMacamKasusAsync(CancellationToken ct = default)
         => await db.MasterTriaseKasusSet.OrderBy(m => m.MacamKasus).ToListAsync(ct);
 
-    public async Task SaveTriaseAsync(TriaseIgd triase, CancellationToken ct = default)
+    public async Task<IReadOnlyList<PegawaiPilihan>> CariPetugasTriaseAsync(string pencarian, CancellationToken ct = default)
     {
+        var kata = pencarian.Trim();
+        return await db.PegawaiSet.AsNoTracking().Where(p => p.Nik != "-" &&
+                (kata == "" || p.Nik.Contains(kata) || p.Nama.Contains(kata)))
+            .OrderBy(p => p.Nama).ThenBy(p => p.Nik).Take(50)
+            .Select(p => new PegawaiPilihan(p.Nik, p.Nama)).ToListAsync(ct);
+    }
+
+    public async Task<IReadOnlyList<TriaseKriteria>> GetKriteriaSkalaAsync(int tingkat, CancellationToken ct = default)
+    {
+        var query = tingkat switch
+        {
+            1 => db.Database.SqlQuery<TriaseKriteria>($"SELECT kode_skala1 AS Kode,pengkajian_skala1 AS Nama FROM master_triase_skala1 ORDER BY kode_skala1"),
+            2 => db.Database.SqlQuery<TriaseKriteria>($"SELECT kode_skala2 AS Kode,pengkajian_skala2 AS Nama FROM master_triase_skala2 ORDER BY kode_skala2"),
+            3 => db.Database.SqlQuery<TriaseKriteria>($"SELECT kode_skala3 AS Kode,pengkajian_skala3 AS Nama FROM master_triase_skala3 ORDER BY kode_skala3"),
+            4 => db.Database.SqlQuery<TriaseKriteria>($"SELECT kode_skala4 AS Kode,pengkajian_skala4 AS Nama FROM master_triase_skala4 ORDER BY kode_skala4"),
+            5 => db.Database.SqlQuery<TriaseKriteria>($"SELECT kode_skala5 AS Kode,pengkajian_skala5 AS Nama FROM master_triase_skala5 ORDER BY kode_skala5"),
+            _ => throw new ArgumentOutOfRangeException(nameof(tingkat))
+        };
+        return await query.ToListAsync(ct);
+    }
+
+    public async Task SaveTriaseAsync(TriaseIgd triase, TriaseIgdLanjutan lanjutan, CancellationToken ct = default)
+    {
+        var skala = lanjutan.Primer ? new[] { 1, 2 } : new[] { 3, 4, 5 };
+        if (string.IsNullOrWhiteSpace(lanjutan.Keluhan) || string.IsNullOrWhiteSpace(lanjutan.Catatan) ||
+            string.IsNullOrWhiteSpace(lanjutan.NikPetugas) || lanjutan.KodeSkala.Count == 0 ||
+            lanjutan.KodeSkala.Any(k => k.Length != 3))
+            throw new InvalidOperationException("Isi anamnesa/keluhan, catatan, petugas dan pilih setidaknya satu kriteria triase.");
+        if (lanjutan.Primer && lanjutan.Plan is not ("Ruang Resusitasi" or "Ruang Kritis") ||
+            !lanjutan.Primer && lanjutan.Plan is not ("Zona Kuning" or "Zona Hijau"))
+            throw new InvalidOperationException("Keputusan triase tidak sesuai kategori.");
+
+        await using var tx = await db.Database.BeginTransactionAsync(ct);
         db.TriaseIgdSet.Add(triase);
         await db.SaveChangesAsync(ct);
+        if (lanjutan.Primer)
+            await db.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO data_triase_igdprimer(no_rawat,keluhan_utama,kebutuhan_khusus,catatan,plan,tanggaltriase,nik,id_observation_skala) VALUES({triase.NoRawat},{lanjutan.Keluhan},{lanjutan.KebutuhanKhusus},{lanjutan.Catatan},{lanjutan.Plan},{triase.TanggalKunjungan},{lanjutan.NikPetugas},'')", ct);
+        else
+            await db.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO data_triase_igdsekunder(no_rawat,anamnesa_singkat,catatan,plan,tanggaltriase,nik,id_observation_skala) VALUES({triase.NoRawat},{lanjutan.Keluhan},{lanjutan.Catatan},{lanjutan.Plan},{triase.TanggalKunjungan},{lanjutan.NikPetugas},'')", ct);
+
+        foreach (var kode in lanjutan.KodeSkala.Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            var tersimpan = false;
+            foreach (var tingkat in skala)
+            {
+                var ada = tingkat switch
+                {
+                    1 => await db.Database.SqlQuery<int>($"SELECT COUNT(*) AS Value FROM master_triase_skala1 WHERE kode_skala1 = {kode}").SingleAsync(ct),
+                    2 => await db.Database.SqlQuery<int>($"SELECT COUNT(*) AS Value FROM master_triase_skala2 WHERE kode_skala2 = {kode}").SingleAsync(ct),
+                    3 => await db.Database.SqlQuery<int>($"SELECT COUNT(*) AS Value FROM master_triase_skala3 WHERE kode_skala3 = {kode}").SingleAsync(ct),
+                    4 => await db.Database.SqlQuery<int>($"SELECT COUNT(*) AS Value FROM master_triase_skala4 WHERE kode_skala4 = {kode}").SingleAsync(ct),
+                    5 => await db.Database.SqlQuery<int>($"SELECT COUNT(*) AS Value FROM master_triase_skala5 WHERE kode_skala5 = {kode}").SingleAsync(ct),
+                    _ => 0
+                };
+                if (ada > 0)
+                {
+                    switch (tingkat)
+                    {
+                        case 1: await db.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO data_triase_igddetail_skala1(no_rawat,kode_skala1) VALUES({triase.NoRawat},{kode})", ct); break;
+                        case 2: await db.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO data_triase_igddetail_skala2(no_rawat,kode_skala2) VALUES({triase.NoRawat},{kode})", ct); break;
+                        case 3: await db.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO data_triase_igddetail_skala3(no_rawat,kode_skala3) VALUES({triase.NoRawat},{kode})", ct); break;
+                        case 4: await db.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO data_triase_igddetail_skala4(no_rawat,kode_skala4) VALUES({triase.NoRawat},{kode})", ct); break;
+                        case 5: await db.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO data_triase_igddetail_skala5(no_rawat,kode_skala5) VALUES({triase.NoRawat},{kode})", ct); break;
+                    }
+                    tersimpan = true;
+                    break;
+                }
+            }
+            if (!tersimpan) throw new InvalidOperationException($"Kriteria skala {kode} tidak ditemukan pada kategori triase yang dipilih.");
+        }
+        await tx.CommitAsync(ct);
     }
 }

@@ -1,14 +1,14 @@
 # Handover SIMRS Gramedika
 
-Status 8 Desember 2026. Repo GitHub `illustricious/SIMRS-Gramedika`, branch `master`. Aplikasi desktop C#, .NET 10, dan Avalonia memakai skema MySQL/MariaDB Khanza. Folder `simrs-khanza` berada di samping repo Avalonia dan dipakai sebagai referensi sumber Java.
+Status 10 Desember 2026. Repo GitHub `illustricious/SIMRS-Gramedika`, branch `master`. Aplikasi desktop C#, .NET 10, dan Avalonia memakai skema MySQL/MariaDB Khanza. Folder `simrs-khanza` berada di samping repo Avalonia dan dipakai sebagai referensi sumber Java.
 
 ## Mulai sesi berikutnya
 
 Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOVER-AGEN-LAIN.md).
 
-Sesi terbaru: [log 123](123-SESSION-2026-12-10.md) mencatat verifikasi Keperawatan Ralan Geriatri. [Log 122](122-SESSION-2026-12-10.md) mencatat implementasinya; [log 121](121-SESSION-2026-12-10.md) mencatat Keperawatan IGD; [log 120](120-SESSION-2026-12-10.md) mencatat Keperawatan Gigi. CRUD relasi dan PDF Geriatri lulus pada fixture; build layar, klik Kosongkan, rumus, dan render PDF juga diperiksa. Skrip fixture keseluruhan tetap gagal pada beberapa tes lama formulir lain dan tabel fixture kecemasan anak yang belum dimasukkan. Log 115–119 tercakup di commit `b7587a2`; sesi 120–123 tercatat pada rangkaian commit lokal terakhir.
+Sesi terbaru: [log 125](125-SESSION-2026-12-10.md) mencatat Triase IGD multi-tabel; [log 124](124-SESSION-2026-12-10.md) mencatat rewrite Keperawatan Bayi/Anak. [Log 123](123-SESSION-2026-12-10.md) mencatat verifikasi Geriatri, yang CRUD relasi dan PDF sintetisnya lulus. Dua alur fixture Triase primer/sekunder lulus. Skrip fixture lengkap masih gagal pada lima pemeriksaan FormKlinis dan empat pemeriksaan tanpa database; 51 fixture skema penuh lulus. Log 115–119 tercakup di commit `b7587a2`; sesi 120–123 tercakup di rangkaian commit sebelumnya; sesi 124–125 dirangkum dalam log sesi di atas.
 
-1. Buka [handover terbaru](15-HANDOVER-AGEN-LAIN.md) dan [log sesi terbaru](123-SESSION-2026-12-10.md). Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
+1. Buka [handover terbaru](15-HANDOVER-AGEN-LAIN.md) dan [log sesi terbaru](125-SESSION-2026-12-10.md). Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
 2. Cek `git status --short` dan `git log -5 --oneline`. Commit source, EXE lokal di `dist/`, dan release GitHub adalah tiga hal terpisah.
 3. Jalankan `powershell -ExecutionPolicy Bypass -File tools\uji-fixture.ps1` untuk memastikan keadaan awal ([runbook](01-RUNBOOK.md#skrip-tes-fixture)).
 4. Buka [peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md), [tracker HTML](../tracker/GRAFIK.html) dan [prioritas](../tracker/PRIORITAS.md). Angka 1.041 dari 1.224 adalah cakupan tile yang punya layar, bukan kesetaraan fungsi. Tile Menu L yang ditunda berjumlah 183; pemilik menyiapkan bridging sebagai aplikasi terpisah ([log 12](12-SESSION-2026-11-27.md#bridging-di-aplikasi-terpisah)).
@@ -51,11 +51,13 @@ Sesi terbaru: [log 123](123-SESSION-2026-12-10.md) mencatat verifikasi Keperawat
 | [Log 121](121-SESSION-2026-12-10.md) | Pengkajian Awal Keperawatan IGD dengan masalah dan rencana |
 | [Log 122](122-SESSION-2026-12-10.md) | Pengkajian Awal Keperawatan Ralan Geriatri dengan Frailty Phenotype |
 | [Log 123](123-SESSION-2026-12-10.md) | Verifikasi fixture, layar dan PDF Keperawatan Ralan Geriatri |
+| [Log 124](124-SESSION-2026-12-10.md) | Rewrite Keperawatan Bayi/Anak dan riwayat imunisasi |
+| [Log 125](125-SESSION-2026-12-10.md) | Triase IGD multi-tabel dan fixture primer/sekunder |
 | [Handover agen lain](15-HANDOVER-AGEN-LAIN.md) | Posisi, aturan pemilik, lingkungan, uji klik dan pekerjaan berikutnya |
 
 ## Posisi terakhir
 
-Peta statis terakhir mencatat 1.340/2.202 pasangan tabel-aksi tulis (61%), dengan 423/743 jendela selesai dan 574/743 minimal sebagian. Aksi anak Gigi, IGD, dan Geriatri dilengkapi spesifikasi sementara karena generator belum membaca `RincianKlinis` langsung dari katalog. Perubahan terbaru ada di [sesi 122](122-SESSION-2026-12-10.md).
+Peta statis terakhir mencatat 1.340/2.202 pasangan tabel-aksi tulis (61%), dengan 420/743 jendela selesai dan 576/743 minimal sebagian. Perubahan terbaru ada di [sesi 125](125-SESSION-2026-12-10.md).
 
 Build lama masih berada di `dist/` dan belum masuk Git; penghapusannya diblokir kebijakan otomatis. Data fixture lokal tidak dihapus karena proses `mysqld` masih berjalan. Log sesi terindeks di atas dipertahankan sebagai arsip, sementara ringkasan status lama yang berulang telah diringkas.
 
