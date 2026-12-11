@@ -15348,7 +15348,7 @@ tile|M|btnSOAPRalanAnggotaTNI	tile	M > SOAP Ralan Anggota TNI	LegacyMenuCatalog.
 tile|M|btnSOAPRanapAnggotaTNI	tile	M > SOAP Ranap Anggota TNI	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnRiwayatKamarPasien	tile	M > Riwayat Kamar Pasien	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnInsidenKeselamatanPasien	tile	M > Data Insiden Keselamatan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|M|btnSirkulasiBerkas	tile	M > Peminjaman Berkas RM	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|M|btnSirkulasiBerkas	tile	M > Peminjaman Berkas RM	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnResume	tile	M > Riwayat Perawatan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnRetensiRM	tile	M > Retensi Berkas R.M.	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnMutasiBerkas	tile	M > Mutasi Berkas RM	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.

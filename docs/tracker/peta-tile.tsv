@@ -729,7 +729,7 @@ M	btnSOAPRalanAnggotaTNI	SOAP Ralan Anggota TNI	DlgSOAPRalanAggotaTNI	tidak	baca
 M	btnSOAPRanapAnggotaTNI	SOAP Ranap Anggota TNI	DlgSOAPRanapAggotaTNI	tidak	baca saja	baca ada
 M	btnRiwayatKamarPasien	Riwayat Kamar Pasien	RMRiwayatKamarPasien	tidak	baca saja	baca ada
 M	btnInsidenKeselamatanPasien	Data Insiden Keselamatan	DlgDataInsidenKeselamatan	ya	baca saja	tulis sebagian
-M	btnSirkulasiBerkas	Peminjaman Berkas RM	DlgSirkulasiBerkas	ya	baca saja	hanya baca
+M	btnSirkulasiBerkas	Peminjaman Berkas RM	DlgSirkulasiBerkas	ya	khusus	tulis ada
 M	btnResume	Riwayat Perawatan	RMRiwayatPerawatan	tidak	baca saja	baca sebagian
 M	btnRetensiRM	Retensi Berkas R.M.	DlgRetensi	tidak	baca saja	tanpa data
 M	btnMutasiBerkas	Mutasi Berkas RM	DlgMutasiBerkas	tidak	baca saja	tanpa data

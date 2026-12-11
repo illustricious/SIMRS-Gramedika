@@ -640,6 +640,8 @@ public partial class MainWindow : Window
             if (FormKlinisUntuk(key) is { } formulir) PasangFormulir(daftar, formulir);
             if (SimrsGramedika.Data.RekamMedis.CatatanRanap.Cari(key) is { } catatan && _user?.HasPermission(catatan.Izin) == true)
                 PasangCatatanRanap(daftar, catatan);
+            if (key == "btnSirkulasiBerkas" && _user?.HasPermission(SimrsGramedika.Data.RekamMedis.PeminjamanBerkasService.Izin) == true)
+                PasangPeminjamanBerkas(daftar);
             if (key == "btnSkriningMPPFormA")
                 daftar.TambahAksi("Kelola Master Masalah MPP", async _ =>
                 {
@@ -738,6 +740,38 @@ public partial class MainWindow : Window
                 await daftar.ReloadAsync();
             });
         });
+
+    /// <summary>Pinjam, kembalikan dan hapus berkas rekam medis di atas daftar peminjaman.</summary>
+    private void PasangPeminjamanBerkas(Modules.Shared.ReportView daftar)
+    {
+        var svc = new SimrsGramedika.Data.RekamMedis.PeminjamanBerkasService(SimrsGramedika.Config.DatabaseSettings.Load());
+
+        daftar.TambahAksi("Pinjam", async _ =>
+        {
+            var queries = new SimrsGramedika.Data.MenuA.MenuAQueries(SimrsGramedika.Config.DatabaseSettings.Load());
+            var pasien = await Controls.SearchPickerDialog.ShowAsync<SimrsGramedika.Data.Sql.Row>(this, "Pilih Berkas Pasien",
+                q => queries.CariPasienAsync(q, false),
+                r => $"{r.S("no_rkm_medis")}  •  {r.S("nm_pasien")}");
+            if (pasien is null) return;
+            if (await Modules.RekamMedis.PeminjamanBerkasDialog.TampilkanAsync(this, svc, _user!, pasien.S("no_rkm_medis"), pasien.S("nm_pasien"), null))
+                await daftar.ReloadAsync();
+        });
+
+        daftar.TambahAksi("Kembalikan", async row =>
+        {
+            if (row is null || row.S("no_rkm_medis").Length == 0) throw new InvalidOperationException("Pilih baris yang akan dikembalikan.");
+            if (await Modules.RekamMedis.PeminjamanBerkasDialog.TampilkanAsync(this, svc, _user!, row.S("no_rkm_medis"), row.S("nm_pasien"), row))
+                await daftar.ReloadAsync();
+        });
+
+        daftar.TambahAksi("Hapus", async row =>
+        {
+            if (row is null || row.S("no_rkm_medis").Length == 0) throw new InvalidOperationException("Pilih baris yang akan dihapus.");
+            if (!await Modules.Shared.Dialogs.ConfirmAsync(this, "Hapus Data", $"Hapus peminjaman berkas {row.S("no_rkm_medis")} ({row.S("nm_pasien")})?")) return;
+            await svc.HapusAsync(_user!, row);
+            await daftar.ReloadAsync();
+        });
+    }
 
     /// <summary>Tambah, ubah dan hapus catatan ranap tanpa pemilik (HAIs, klasifikasi, insiden) di atas daftar baca-saja.</summary>
     private void PasangCatatanRanap(Modules.Shared.ReportView daftar, SimrsGramedika.Data.RekamMedis.CatatanRanap spec)
