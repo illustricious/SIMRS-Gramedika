@@ -163,6 +163,27 @@ public class IgdRepository(SimrsGramedikaDbContext db) : IIgdRepository
             throw new InvalidOperationException($"Hanya bisa {aksi} oleh petugas yang bersangkutan.");
     }
 
+    private sealed record BarisLanjutan(string Keluhan, string Kebutuhan, string Catatan, string Plan, string Nik);
+
+    /// <summary>Triase yang tersimpan beserta kategori, petugas dan kode skalanya, untuk diubah. <c>null</c> bila tidak ada.</summary>
+    public async Task<(TriaseIgd Triase, TriaseIgdLanjutan Lanjutan)?> GetTriaseAsync(string noRawat, CancellationToken ct = default)
+    {
+        var triase = await db.TriaseIgdSet.AsNoTracking().SingleOrDefaultAsync(t => t.NoRawat == noRawat, ct);
+        if (triase is null) return null;
+        var primer = (await db.Database.SqlQuery<BarisLanjutan>($"SELECT keluhan_utama AS Keluhan,kebutuhan_khusus AS Kebutuhan,catatan AS Catatan,plan AS Plan,nik AS Nik FROM data_triase_igdprimer WHERE no_rawat = {noRawat}").ToListAsync(ct)).FirstOrDefault();
+        var sekunder = primer is null
+            ? (await db.Database.SqlQuery<BarisLanjutan>($"SELECT anamnesa_singkat AS Keluhan,'-' AS Kebutuhan,catatan AS Catatan,plan AS Plan,nik AS Nik FROM data_triase_igdsekunder WHERE no_rawat = {noRawat}").ToListAsync(ct)).FirstOrDefault()
+            : null;
+        var baris = primer ?? sekunder ?? new BarisLanjutan("", "-", "", "", "");
+        var kode = new List<string>();
+        kode.AddRange(await db.Database.SqlQuery<string>($"SELECT kode_skala1 AS Value FROM data_triase_igddetail_skala1 WHERE no_rawat = {noRawat}").ToListAsync(ct));
+        kode.AddRange(await db.Database.SqlQuery<string>($"SELECT kode_skala2 AS Value FROM data_triase_igddetail_skala2 WHERE no_rawat = {noRawat}").ToListAsync(ct));
+        kode.AddRange(await db.Database.SqlQuery<string>($"SELECT kode_skala3 AS Value FROM data_triase_igddetail_skala3 WHERE no_rawat = {noRawat}").ToListAsync(ct));
+        kode.AddRange(await db.Database.SqlQuery<string>($"SELECT kode_skala4 AS Value FROM data_triase_igddetail_skala4 WHERE no_rawat = {noRawat}").ToListAsync(ct));
+        kode.AddRange(await db.Database.SqlQuery<string>($"SELECT kode_skala5 AS Value FROM data_triase_igddetail_skala5 WHERE no_rawat = {noRawat}").ToListAsync(ct));
+        return (triase, new TriaseIgdLanjutan(sekunder is null, baris.Keluhan, baris.Kebutuhan, baris.Catatan, baris.Plan, baris.Nik, kode));
+    }
+
     /// <summary>Mengganti isi triase; seperti Java, baris primer, sekunder dan skala lama dihapus lalu ditulis ulang.</summary>
     public async Task UbahTriaseAsync(TriaseIgd triase, TriaseIgdLanjutan lanjutan, string userId, bool adminUtama, CancellationToken ct = default)
     {

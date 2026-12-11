@@ -65,6 +65,13 @@ public sealed class TriaseIgdTests
         await Assert.ThrowsAsync<InvalidOperationException>(() => repo.HapusTriaseAsync("TRI-UBAH", "ORANG-LAIN", false));
         await Assert.ThrowsAsync<InvalidOperationException>(() => repo.HapusTriaseAsync("TIDAK-ADA", "NIK-UJI", true));
 
+        var dibaca = await repo.GetTriaseAsync("TRI-UBAH");
+        Assert.NotNull(dibaca);
+        Assert.True(dibaca!.Value.Lanjutan.Primer);
+        Assert.Equal("NIK-UJI", dibaca.Value.Lanjutan.NikPetugas);
+        Assert.Equal(["S1B"], dibaca.Value.Lanjutan.KodeSkala);
+        Assert.Null(await repo.GetTriaseAsync("TIDAK-ADA"));
+
         // Ganti dari primer ke sekunder: baris primer dan skala lama diganti, data utama ikut berubah.
         await repo.UbahTriaseAsync(ubah, sekunder, "NIK-UJI", false);
         Assert.Equal("99", await db.StrAsync("SELECT nadi FROM data_triase_igd WHERE no_rawat='TRI-UBAH'"));

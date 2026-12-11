@@ -643,6 +643,13 @@ public partial class MainWindow : Window
             if (key == "btnSirkulasiBerkas" && _user?.HasPermission(SimrsGramedika.Data.RekamMedis.PeminjamanBerkasService.Izin) == true)
                 PasangPeminjamanBerkas(daftar);
             if (key == "btnDataTriaseIGD" && _user?.HasPermission("data_triase_igd") == true)
+            {
+                daftar.TambahAksi("Ubah", async row =>
+                {
+                    if (row is null || row.S("no_rawat").Length == 0) throw new InvalidOperationException("Pilih baris yang akan diubah.");
+                    if (await Modules.Igd.IgdTriaseUbahDialog.TampilkanAsync(this, _user!, row.S("no_rawat"), row.S("nm_pasien")))
+                        await daftar.ReloadAsync();
+                });
                 daftar.TambahAksi("Hapus", async row =>
                 {
                     if (row is null || row.S("no_rawat").Length == 0) throw new InvalidOperationException("Pilih baris yang akan dihapus.");
@@ -651,6 +658,7 @@ public partial class MainWindow : Window
                     await new SimrsGramedika.Data.IgdRepository(db).HapusTriaseAsync(row.S("no_rawat"), _user!.UserId, _user.IsAdminUtama);
                     await daftar.ReloadAsync();
                 });
+            }
             if (key == "btnSkriningMPPFormA")
                 daftar.TambahAksi("Kelola Master Masalah MPP", async _ =>
                 {
