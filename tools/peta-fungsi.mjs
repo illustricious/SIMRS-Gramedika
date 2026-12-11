@@ -209,6 +209,24 @@ const manual = {
   'SimrsGramedika.Data/RawatInapRepository.cs': [['kamar_inap', [T, U, H]], ['reg_periksa kamar', [U]]],
   'SimrsGramedika.Data/RegistrasiRepository.cs': [['reg_periksa', [U]]],
   'SimrsGramedika.Data/KasirRepository.cs': [['reg_periksa', [U]]],
+  // Titip faktur: tagihan baru, rincian faktur, dan status pesanan menjadi Titip Faktur; satu implementasi untuk empat jenis.
+  'SimrsGramedika.Data/Keuangan/TitipFakturRepository.cs': [
+    ['titip_faktur ipsrs_titip_faktur inventaris_titip_faktur dapur_titip_faktur detail_titip_faktur ipsrs_detail_titip_faktur inventaris_detail_titip_faktur dapur_detail_titip_faktur', [T]],
+    ['pemesanan ipsrspemesanan inventaris_pemesanan dapurpemesanan', [U]]],
+  // Beban hutang lain: hutang baru/hapus, cicilan bayar/batal; sisa dan status hutang diubah saat bayar.
+  'SimrsGramedika.Data/Keuangan/BebanHutangLainRepository.cs': [
+    ['beban_hutang_lain', [T, U, H]], ['bayar_beban_hutang_lain', [T, H]]],
+  // Piutang jasa perusahaan: piutang baru dengan rincian; bayar/batal cicilan mengubah sisa dan status piutang.
+  'SimrsGramedika.Data/Keuangan/PiutangJasaPerusahaanRepository.cs': [
+    ['piutang_jasa_perusahaan', [T, U]], ['detail_piutang_jasa_perusahaan', [T]], ['bayar_piutang_jasa_perusahaan', [T, H]]],
+  // Validasi tagihan: membayar faktur dalam tagihan (baris bayar), status pesanan, dan menutup tagihan titip faktur.
+  'SimrsGramedika.Data/Keuangan/ValidasiTagihanRepository.cs': [
+    ['bayar_pemesanan bayar_pemesanan_non_medis bayar_pemesanan_inventaris bayar_pemesanan_dapur', [T]],
+    ['pemesanan ipsrspemesanan inventaris_pemesanan dapurpemesanan titip_faktur ipsrs_titip_faktur inventaris_titip_faktur dapur_titip_faktur', [U]]],
+  // Bayar pesan: pembayaran dan pembatalan hutang pesanan, status pesanan ikut berubah; jurnal lewat JurnalPoster.
+  'SimrsGramedika.Data/Keuangan/BayarPemesananRepository.cs': [
+    ['bayar_pemesanan bayar_pemesanan_non_medis bayar_pemesanan_inventaris bayar_pemesanan_dapur', [T, H]],
+    ['pemesanan ipsrspemesanan inventaris_pemesanan dapurpemesanan', [U]]],
 };
 // Berkas baru yang merakit nama tabel harus didaftar di atas, supaya petanya tidak diam-diam kurang hitung.
 const generik = ['Master/MasterSpec.cs', 'RekamMedis/FormKlinisService.cs', 'Inventaris/LogisticsMasterSpecs.cs'].map(f => 'SimrsGramedika.Data/' + f);

@@ -258,7 +258,7 @@ public sealed class FormKlinisTests
         await using var db = await Db.OpenAsync(settings);
         await db.ExecAsync("SET SESSION FOREIGN_KEY_CHECKS=0,sql_mode=''");
         await db.ExecAsync("INSERT INTO pasien(no_rkm_medis,nm_pasien,jk,tgl_lahir) VALUES ('RG','Pasien Geriatri Uji','P','1940-01-02')");
-        await db.ExecAsync("INSERT INTO reg_periksa(no_rawat,no_rkm_medis,tgl_registrasi,jam_reg,umurdaftar,sttsumur) VALUES ('RG1','RG',CURRENT_DATE,'08:00:00',86,'Th')");
+        await db.ExecAsync("INSERT INTO reg_periksa(no_rawat,no_rkm_medis,tgl_registrasi,jam_reg,umurdaftar,sttsumur) VALUES ('RG1','RG',CURRENT_DATE,'00:00:00',86,'Th')");
         await db.ExecAsync("INSERT INTO petugas(nip,nama) VALUES ('PG1','Perawat Geriatri Uji')");
         await db.ExecAsync("INSERT INTO master_masalah_keperawatan_geriatri(kode_masalah,nama_masalah) VALUES ('M01','Gangguan mobilitas sintetis')");
         await db.ExecAsync("INSERT INTO master_rencana_keperawatan_geriatri(kode_masalah,kode_rencana,rencana_keperawatan) VALUES ('M01','R01','Latihan mobilisasi bertahap')");

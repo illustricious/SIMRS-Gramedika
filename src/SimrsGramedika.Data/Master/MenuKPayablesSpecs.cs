@@ -20,12 +20,6 @@ public static class MenuKPayablesSpecs
         ("nip", "NIP"), ("nama", "Petugas"), ("keterangan", "Keterangan"),
     ];
 
-    private static readonly (string, string)[] PayColumns =
-    [
-        ("tgl_bayar", "Tgl. Bayar"), ("no_faktur", "No. Faktur"), ("nama_suplier", "Suplier"), ("besar_bayar", "Dibayar"),
-        ("nama_bayar", "Akun Bayar"), ("no_bukti", "No. Bukti"), ("nip", "NIP"), ("keterangan", "Keterangan"),
-    ];
-
     private static string TitipSql(string titip, string detail, string filter) => $"""
         SELECT h.no_tagihan,h.tanggal,h.status,(SELECT COUNT(*) FROM `{detail}` d WHERE d.no_tagihan=h.no_tagihan) AS jumlah,
                h.nip,p.nama,h.keterangan
@@ -53,20 +47,6 @@ public static class MenuKPayablesSpecs
         """,
         [("nama_suplier", "Suplier"), ("jumlah", "Jumlah Faktur"), ("tagihan", "Tagihan"), ("dibayar", "Sudah Dibayar"), ("sisa", "Sisa Hutang")],
         ["jumlah", "tagihan", "dibayar", "sisa"]);
-
-    private static ReportSpec Titip(string label, string titip, string detail) =>
-        R($"Titip Faktur/Tagihan {label}", TitipSql(titip, detail, ""), TitipColumns);
-
-    private static ReportSpec Validasi(string label, string titip, string detail) =>
-        R($"Validasi Titip Faktur/Tagihan {label}", TitipSql(titip, detail, "AND h.status='Ditagihkan'"), TitipColumns,
-            hint: "Tagihan yang masih berstatus Ditagihkan. Validasi dan pembayaran dicatat di Khanza.");
-
-    private static ReportSpec Bayar(string label, string order, string supplier, string pay) => R($"Bayar Pesan {label}", $"""
-        SELECT b.tgl_bayar,b.no_faktur,s.nama_suplier,b.besar_bayar,b.nama_bayar,b.no_bukti,b.nip,b.keterangan
-        FROM `{pay}` b LEFT JOIN `{order}` h ON h.no_faktur=b.no_faktur LEFT JOIN `{supplier}` s ON s.kode_suplier=h.kode_suplier
-        WHERE b.tgl_bayar BETWEEN @p1 AND @p2 AND CONCAT_WS(' ',b.no_faktur,s.nama_suplier,b.nama_bayar,b.no_bukti,b.keterangan) LIKE @p0
-        ORDER BY b.tgl_bayar DESC,b.no_faktur
-        """, PayColumns, ["besar_bayar"]);
 
     private static readonly (string, string)[] BankColumns =
     [
@@ -124,24 +104,14 @@ public static class MenuKPayablesSpecs
     {
         ["btnHutangNonMedis"] = Hutang("Non Medis", "ipsrspemesanan", "ipsrssuplier", "bayar_pemesanan_non_medis"),
         ["btnRingkasanHutangVendorBarangNonMedis"] = Ringkasan("Non Medis", "ipsrspemesanan", "ipsrssuplier", "bayar_pemesanan_non_medis"),
-        ["btnTagihanHutangNonMedis"] = Titip("Non Medis", "ipsrs_titip_faktur", "ipsrs_detail_titip_faktur"),
-        ["btnValidasiTagihanNonMedis"] = Validasi("Non Medis", "ipsrs_titip_faktur", "ipsrs_detail_titip_faktur"),
-        ["btnBayarPesanNonMedis"] = Bayar("Non Medis", "ipsrspemesanan", "ipsrssuplier", "bayar_pemesanan_non_medis"),
 
         ["btnHutangAsetInventaris"] = Hutang("Aset/Inventaris", "inventaris_pemesanan", "inventaris_suplier", "bayar_pemesanan_inventaris"),
         ["btnRingkasanHutangVendorAsetInventaris"] = Ringkasan("Aset/Inventaris", "inventaris_pemesanan", "inventaris_suplier", "bayar_pemesanan_inventaris"),
-        ["btnTagihanHutangAset"] = Titip("Aset/Inventaris", "inventaris_titip_faktur", "inventaris_detail_titip_faktur"),
-        ["btnValidasiTagihanAset"] = Validasi("Aset/Inventaris", "inventaris_titip_faktur", "inventaris_detail_titip_faktur"),
-        ["btnBayarPemesananInventaris"] = Bayar("Aset/Inventaris", "inventaris_pemesanan", "inventaris_suplier", "bayar_pemesanan_inventaris"),
 
         ["btnHutangDapur"] = Hutang("Barang Dapur", "dapurpemesanan", "dapursuplier", "bayar_pemesanan_dapur"),
         ["btnRingkasanHutangVendorBarangDapur"] = Ringkasan("Dapur", "dapurpemesanan", "dapursuplier", "bayar_pemesanan_dapur"),
-        ["btnTagihanHutangDapur"] = Titip("Dapur", "dapur_titip_faktur", "dapur_detail_titip_faktur"),
-        ["btnValidasiTagihanDapur"] = Validasi("Dapur", "dapur_titip_faktur", "dapur_detail_titip_faktur"),
-        ["btnBayarPesanDapur"] = Bayar("Dapur", "dapurpemesanan", "dapursuplier", "bayar_pemesanan_dapur"),
 
         ["btnRingkasanHutangVendorFarmasi"] = Ringkasan("Farmasi", "pemesanan", "datasuplier", "bayar_pemesanan"),
-        ["btnValidasiTagihanObatBHP"] = Validasi("Obat & BHP", "titip_faktur", "detail_titip_faktur"),
 
         ["btnPembayaranBankJateng"] = Bank("Pembayaran Bank Jateng", "tagihan_bpd_jateng", "no_nota", "status_lanjut"),
         ["btnPembayaranBankPapua"] = Bank("Pembayaran Bank Papua", "tagihan_bpd_papua", "no_nota", "status_lanjut"),
@@ -161,18 +131,7 @@ public static class MenuKPayablesSpecs
              ("nominal_pembayaran", "Nominal"), ("status_transaksi", "Status"), ("kode_bank", "Kode Bank"), ("kode_metode", "Metode")],
             ["nominal_pembayaran"]),
 
-        ["btnPiutangJasaPerusahaan"] = Company("Piutang Jasa Perusahaan", ""),
         ["btnPiutangJasaPerusahaanBelumLunas"] = Company("Piutang Jasa Perusahaan Belum Lunas", "AND h.status='Belum Lunas'"),
-        ["btnBayarPiutangJasaPerusahaan"] = R("Bayar Piutang Jasa Perusahaan", """
-            SELECT b.tgl_bayar,b.no_piutang,c.nama_perusahaan,b.besar_cicilan,b.nama_bayar,b.kd_rek,b.keterangan
-            FROM bayar_piutang_jasa_perusahaan b LEFT JOIN perusahaan_pasien c ON c.kode_perusahaan=b.kode_perusahaan
-            WHERE b.tgl_bayar BETWEEN @p1 AND @p2 AND CONCAT_WS(' ',b.no_piutang,c.nama_perusahaan,b.nama_bayar,b.keterangan) LIKE @p0
-            ORDER BY b.tgl_bayar DESC,b.no_piutang
-            """,
-            [("tgl_bayar", "Tgl. Bayar"), ("no_piutang", "No. Piutang"), ("nama_perusahaan", "Perusahaan"), ("besar_cicilan", "Cicilan"),
-             ("nama_bayar", "Akun Bayar"), ("kd_rek", "Rekening"), ("keterangan", "Keterangan")], ["besar_cicilan"]),
-
-        ["btnBebanHutangLain"] = Debt("Beban Hutang Lain", ""),
         ["btnRingkasanBebanHutangLain"] = R("Ringkasan Beban Hutang Lain", """
             SELECT COALESCE(m.nama_pemberi_hutang,h.kode_pemberi_hutang) AS pemberi,COUNT(*) AS jumlah,SUM(h.nominal) AS nominal,
                    SUM(h.sisahutang) AS sisahutang
@@ -182,14 +141,6 @@ public static class MenuKPayablesSpecs
             """,
             [("pemberi", "Pemberi Hutang"), ("jumlah", "Jumlah Hutang"), ("nominal", "Nominal"), ("sisahutang", "Sisa Hutang")],
             ["jumlah", "nominal", "sisahutang"]),
-        ["btnBayarBebanHutangLain"] = R("Bayar Beban Hutang Lain", """
-            SELECT b.tgl_bayar,b.no_hutang,m.nama_pemberi_hutang,b.besar_cicilan,b.nama_bayar,b.no_bukti,b.kd_rek,b.keterangan
-            FROM bayar_beban_hutang_lain b LEFT JOIN pemberi_hutang_lain m ON m.kode_pemberi_hutang=b.kode_pemberi_hutang
-            WHERE b.tgl_bayar BETWEEN @p1 AND @p2 AND CONCAT_WS(' ',b.no_hutang,m.nama_pemberi_hutang,b.nama_bayar,b.no_bukti,b.keterangan) LIKE @p0
-            ORDER BY b.tgl_bayar DESC,b.no_hutang
-            """,
-            [("tgl_bayar", "Tgl. Bayar"), ("no_hutang", "No. Hutang"), ("nama_pemberi_hutang", "Pemberi Hutang"), ("besar_cicilan", "Cicilan"),
-             ("nama_bayar", "Akun Bayar"), ("no_bukti", "No. Bukti"), ("kd_rek", "Rekening"), ("keterangan", "Keterangan")], ["besar_cicilan"]),
         ["btnBayarJMDokter"] = R("Bayar JM Dokter", """
             SELECT b.no_bayar,b.tanggal,d.nm_dokter,b.rawatjalan,b.rawatinap,b.labrawatjalan,b.labrawatinap,
                    b.radrawatjalan,b.radrawatinap,b.operasiralan,b.operasiranap,b.besar_bayar,b.nama_bayar,b.keterangan

@@ -455,9 +455,9 @@ K	btnPengeluaran	Pengeluaran Harian	DlgPengeluaranHarian	ya	baca saja	tulis seba
 K	btnKategoriPemasukanLian	Kategori Pemasukan Lain-lain	DlgKategoriPemasukan	ya	master	tulis ada
 K	btnPemasukanLain	Pemasukan Lain-Lain	DlgPemasukanLain	ya	baca saja	tulis sebagian
 K	btnKategoriPiutangJasaPerusahaan	Kategori Piutang Jasa Perusahaan	DlgKategoriPiutangJasaPerusahaan	ya	master	tulis sebagian
-K	btnPiutangJasaPerusahaan	Piutang Jasa Perusahaan	KeuanganPiutangJasaPerusahaan	ya	baca saja	hanya baca
-K	btnPiutangJasaPerusahaanBelumLunas	Piutang Jasa Perusahaan Belum Lunas	KeuanganPiutangJasaPerusahaanBelumLunas	ya	baca saja	hanya baca
-K	btnBayarPiutangJasaPerusahaan	Bayar Piutang Jasa Perusahaan	KeuanganBayarPiutangJasaPerusahaan	ya	baca saja	hanya baca
+K	btnPiutangJasaPerusahaan	Piutang Jasa Perusahaan	KeuanganPiutangJasaPerusahaan	ya	khusus	tulis ada
+K	btnPiutangJasaPerusahaanBelumLunas	Piutang Jasa Perusahaan Belum Lunas	KeuanganPiutangJasaPerusahaanBelumLunas	ya	baca saja	tulis ada
+K	btnBayarPiutangJasaPerusahaan	Bayar Piutang Jasa Perusahaan	KeuanganBayarPiutangJasaPerusahaan	ya	khusus	tulis ada
 K	btnDeposit	Deposit Pasien	DlgDeposit	ya	master	tulis ada
 K	btnLihatPiutang	Piutang Pasien	DlgLhtPiutang	tidak	baca saja	baca ada
 K	btnRincianPiutangPasien	Rincian Piutang Pasien	KeuanganRincianPiutangPasien	tidak	baca saja	baca ada
@@ -481,33 +481,33 @@ K	btnPembayaranBankJabar	Pembayaran Bank Jabar	DlgLhtBankJabar	tidak	baca saja	b
 K	btnPembayaranBankMandiri	Pembayaran Bank Mandiri	DlgLhtBankMandiri	tidak	baca saja	baca ada
 K	btnPembayaranPihakKe3BankMandiri	Pembayaran Pihak Ke 3 Bank Mandiri	DlgLhtPembayaranPihakKe3BankMandiri	ya	baca saja	hanya baca
 K	btnRingkasanHutangVendorFarmasi	Ringkasan Hutang Vendor Farmasi	KeuanganRingkasanHutangVendorFarmasi	tidak	baca saja	baca ada
-K	btnHutangObat	Hutang Obat & BHP	KeuanganHutangObatBelumLunas	ya	baca saja	hanya baca
-K	btnTagihanHutangObat	Titip Faktur/Tagihan Obat & BHP	KeuanganTagihanObatBHP	ya	baca saja	hanya baca
-K	btnValidasiTagihanObatBHP	Validasi Titip Faktur/Tagihan Obat & BHP	KeuanganValidasiTagihanObatBHP	tidak	baca saja	baca ada
-K	btnbayar_pemesanan	Bayar Pesan Obat/BHP	KeuanganBayarPemesananFarmasi	ya	baca saja	hanya baca
+K	btnHutangObat	Hutang Obat & BHP	KeuanganHutangObatBelumLunas	ya	baca saja	tulis sebagian
+K	btnTagihanHutangObat	Titip Faktur/Tagihan Obat & BHP	KeuanganTagihanObatBHP	ya	khusus	tulis ada
+K	btnValidasiTagihanObatBHP	Validasi Titip Faktur/Tagihan Obat & BHP	KeuanganValidasiTagihanObatBHP	tidak	khusus	baca ada
+K	btnbayar_pemesanan	Bayar Pesan Obat/BHP	KeuanganBayarPemesananFarmasi	ya	khusus	tulis sebagian
 K	btnRingkasanHutangVendorBarangNonMedis	Ringkasan Hutang Vendor Non Medis	KeuanganRingkasanHutangVendorNonMedis	tidak	baca saja	baca ada
-K	btnHutangNonMedis	Hutang Non Medis	KeuanganHutangNonMedisBelumLunas	ya	baca saja	hanya baca
-K	btnTagihanHutangNonMedis	Titip Faktur/Tagihan Non Medis	KeuanganTagihanNonMedis	ya	baca saja	hanya baca
-K	btnValidasiTagihanNonMedis	Validasi Titip Faktur/Tagihan Non Medis	KeuanganValidasiTagihanNonMedis	tidak	baca saja	baca ada
-K	btnBayarPesanNonMedis	Bayar Pesan Non Medis	KeuanganBayarPemesananNonMedis	ya	baca saja	hanya baca
-K	btnHutangAsetInventaris	Hutang Aset/Inventaris	KeuanganHutangAsetIventarisBelumLunas	ya	baca saja	hanya baca
-K	btnTagihanHutangAset	Titip Faktur/Tagihan Aset/Inventaris	KeuanganTagihanAset	ya	baca saja	hanya baca
-K	btnValidasiTagihanAset	Validasi Titip Faktur/Tagihan Aset/Inventaris	KeuanganValidasiTagihanAset	tidak	baca saja	baca ada
-K	btnBayarPemesananInventaris	Bayar Pesan Aset/Inventaris	KeuanganBayarPemesananAset	ya	baca saja	hanya baca
+K	btnHutangNonMedis	Hutang Non Medis	KeuanganHutangNonMedisBelumLunas	ya	baca saja	tulis sebagian
+K	btnTagihanHutangNonMedis	Titip Faktur/Tagihan Non Medis	KeuanganTagihanNonMedis	ya	khusus	tulis ada
+K	btnValidasiTagihanNonMedis	Validasi Titip Faktur/Tagihan Non Medis	KeuanganValidasiTagihanNonMedis	tidak	khusus	baca ada
+K	btnBayarPesanNonMedis	Bayar Pesan Non Medis	KeuanganBayarPemesananNonMedis	ya	khusus	tulis sebagian
+K	btnHutangAsetInventaris	Hutang Aset/Inventaris	KeuanganHutangAsetIventarisBelumLunas	ya	baca saja	tulis sebagian
+K	btnTagihanHutangAset	Titip Faktur/Tagihan Aset/Inventaris	KeuanganTagihanAset	ya	khusus	tulis ada
+K	btnValidasiTagihanAset	Validasi Titip Faktur/Tagihan Aset/Inventaris	KeuanganValidasiTagihanAset	tidak	khusus	baca ada
+K	btnBayarPemesananInventaris	Bayar Pesan Aset/Inventaris	KeuanganBayarPemesananAset	ya	khusus	tulis sebagian
 K	btnRingkasanHutangVendorAsetInventaris	Ringkasan Hutang Vendor Aset/Inventaris	KeuanganRingkasanHutangVendorAsetInventaris	tidak	baca saja	baca ada
 K	btnRingkasanHutangVendorBarangDapur	Ringkasan Hutang Vendor Dapur	KeuanganRingkasanHutangVendorDapur	tidak	baca saja	baca ada
-K	btnHutangDapur	Hutang Barang Dapur	KeuanganHutangDapurBelumLunas	ya	baca saja	hanya baca
-K	btnTagihanHutangDapur	Titip Faktur/Tagihan Dapur	KeuanganTagihanDapur	ya	baca saja	hanya baca
-K	btnValidasiTagihanDapur	Validasi Titip Faktur/Tagihan Dapur	KeuanganValidasiTagihanDapur	tidak	baca saja	baca ada
-K	btnBayarPesanDapur	Bayar Pesan Dapur	KeuanganBayarPemesananDapur	ya	baca saja	hanya baca
+K	btnHutangDapur	Hutang Barang Dapur	KeuanganHutangDapurBelumLunas	ya	baca saja	tulis sebagian
+K	btnTagihanHutangDapur	Titip Faktur/Tagihan Dapur	KeuanganTagihanDapur	ya	khusus	tulis ada
+K	btnValidasiTagihanDapur	Validasi Titip Faktur/Tagihan Dapur	KeuanganValidasiTagihanDapur	tidak	khusus	baca ada
+K	btnBayarPesanDapur	Bayar Pesan Dapur	KeuanganBayarPemesananDapur	ya	khusus	tulis sebagian
 K	btnPeminjamPiutang	Peminjam Piutang	KeuanganPeminjamPiutang	ya	master	tulis ada
 K	btnPiutangLainLain	Piutang Peminjaman Uang	KeuanganPiutangPeminjamanUang	ya	baca saja	hanya baca
 K	btnPiutangPeminjamanUangBelumLunas	Piutang Peminjaman Uang Belum Lunas	KeuanganPiutangPeminjamanUangBelumLunas	ya	baca saja	hanya baca
 K	btnBayarPiutangLainLain	Bayar Piutang Peminjaman Uang	KeuanganBayarPiutangPeminjamanUang	ya	baca saja	hanya baca
 K	btnPemberiHutangLain	Pemberi Hutang Lain	KeuanganPemberiHutangLain	ya	master	tulis ada
-K	btnBebanHutangLain	Beban Hutang Lain	KeuanganBebanHutangLain	ya	baca saja	hanya baca
+K	btnBebanHutangLain	Beban Hutang Lain	KeuanganBebanHutangLain	ya	khusus	tulis ada
 K	btnRingkasanBebanHutangLain	Ringkasan Beban Hutang Lain	KeuanganRingkasanBebanHutangLain	tidak	baca saja	baca ada
-K	btnBayarBebanHutangLain	Bayar Beban Hutang Lain	KeuanganBayarBebanHutangLain	ya	baca saja	hanya baca
+K	btnBayarBebanHutangLain	Bayar Beban Hutang Lain	KeuanganBayarBebanHutangLain	ya	khusus	tulis sebagian
 K	btnBayarJMDokter	Bayar JM Dokter	KeuanganBayarJMDokter	ya	baca saja	hanya baca
 K	btnPengajuanBiayaKuangan	Pengajuan Biaya	KeuanganPengajuanBiaya	ya	master	tulis ada
 K	btnPersetujuanPengajuanBiaya	Persetujuan Pengajuan Biaya	KeuanganPersetujuanPengajuanBiaya	ya	master	tulis ada

@@ -15074,9 +15074,9 @@ tile|K|btnPengeluaran	tile	K > Pengeluaran Harian	LegacyMenuCatalog.cs	layar ter
 tile|K|btnKategoriPemasukanLian	tile	K > Kategori Pemasukan Lain-lain	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnPemasukanLain	tile	K > Pemasukan Lain-Lain	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnKategoriPiutangJasaPerusahaan	tile	K > Kategori Piutang Jasa Perusahaan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKExtraSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnPiutangJasaPerusahaan	tile	K > Piutang Jasa Perusahaan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnPiutangJasaPerusahaan	tile	K > Piutang Jasa Perusahaan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di PiutangJasaPerusahaanRepository.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnPiutangJasaPerusahaanBelumLunas	tile	K > Piutang Jasa Perusahaan Belum Lunas	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnBayarPiutangJasaPerusahaan	tile	K > Bayar Piutang Jasa Perusahaan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnBayarPiutangJasaPerusahaan	tile	K > Bayar Piutang Jasa Perusahaan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di PiutangJasaPerusahaanRepository.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnDeposit	tile	K > Deposit Pasien	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuASpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnLihatPiutang	tile	K > Piutang Pasien	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuIReports.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnRincianPiutangPasien	tile	K > Rincian Piutang Pasien	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
@@ -15101,32 +15101,32 @@ tile|K|btnPembayaranBankMandiri	tile	K > Pembayaran Bank Mandiri	LegacyMenuCatal
 tile|K|btnPembayaranPihakKe3BankMandiri	tile	K > Pembayaran Pihak Ke 3 Bank Mandiri	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnRingkasanHutangVendorFarmasi	tile	K > Ringkasan Hutang Vendor Farmasi	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnHutangObat	tile	K > Hutang Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnTagihanHutangObat	tile	K > Titip Faktur/Tagihan Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnValidasiTagihanObatBHP	tile	K > Validasi Titip Faktur/Tagihan Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnbayar_pemesanan	tile	K > Bayar Pesan Obat/BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnTagihanHutangObat	tile	K > Titip Faktur/Tagihan Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di TitipFakturRepository.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnValidasiTagihanObatBHP	tile	K > Validasi Titip Faktur/Tagihan Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di ValidasiTagihanRepository.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnbayar_pemesanan	tile	K > Bayar Pesan Obat/BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BayarPemesananRepository.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnRingkasanHutangVendorBarangNonMedis	tile	K > Ringkasan Hutang Vendor Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnHutangNonMedis	tile	K > Hutang Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnTagihanHutangNonMedis	tile	K > Titip Faktur/Tagihan Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnValidasiTagihanNonMedis	tile	K > Validasi Titip Faktur/Tagihan Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnBayarPesanNonMedis	tile	K > Bayar Pesan Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnTagihanHutangNonMedis	tile	K > Titip Faktur/Tagihan Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di TitipFakturRepository.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnValidasiTagihanNonMedis	tile	K > Validasi Titip Faktur/Tagihan Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di ValidasiTagihanRepository.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnBayarPesanNonMedis	tile	K > Bayar Pesan Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BayarPemesananRepository.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnHutangAsetInventaris	tile	K > Hutang Aset/Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnTagihanHutangAset	tile	K > Titip Faktur/Tagihan Aset/Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnValidasiTagihanAset	tile	K > Validasi Titip Faktur/Tagihan Aset/Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnBayarPemesananInventaris	tile	K > Bayar Pesan Aset/Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnTagihanHutangAset	tile	K > Titip Faktur/Tagihan Aset/Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di TitipFakturRepository.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnValidasiTagihanAset	tile	K > Validasi Titip Faktur/Tagihan Aset/Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di ValidasiTagihanRepository.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnBayarPemesananInventaris	tile	K > Bayar Pesan Aset/Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BayarPemesananRepository.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnRingkasanHutangVendorAsetInventaris	tile	K > Ringkasan Hutang Vendor Aset/Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnRingkasanHutangVendorBarangDapur	tile	K > Ringkasan Hutang Vendor Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnHutangDapur	tile	K > Hutang Barang Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnTagihanHutangDapur	tile	K > Titip Faktur/Tagihan Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnValidasiTagihanDapur	tile	K > Validasi Titip Faktur/Tagihan Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnBayarPesanDapur	tile	K > Bayar Pesan Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnTagihanHutangDapur	tile	K > Titip Faktur/Tagihan Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di TitipFakturRepository.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnValidasiTagihanDapur	tile	K > Validasi Titip Faktur/Tagihan Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di ValidasiTagihanRepository.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnBayarPesanDapur	tile	K > Bayar Pesan Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BayarPemesananRepository.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnPeminjamPiutang	tile	K > Peminjam Piutang	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKExtraSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnPiutangLainLain	tile	K > Piutang Peminjaman Uang	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnPiutangPeminjamanUangBelumLunas	tile	K > Piutang Peminjaman Uang Belum Lunas	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnBayarPiutangLainLain	tile	K > Bayar Piutang Peminjaman Uang	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnPemberiHutangLain	tile	K > Pemberi Hutang Lain	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKExtraSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnBebanHutangLain	tile	K > Beban Hutang Lain	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnBebanHutangLain	tile	K > Beban Hutang Lain	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BebanHutangLainRepository.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnRingkasanBebanHutangLain	tile	K > Ringkasan Beban Hutang Lain	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnBayarBebanHutangLain	tile	K > Bayar Beban Hutang Lain	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnBayarBebanHutangLain	tile	K > Bayar Beban Hutang Lain	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BebanHutangLainRepository.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnBayarJMDokter	tile	K > Bayar JM Dokter	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnPengajuanBiayaKuangan	tile	K > Pengajuan Biaya	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnPersetujuanPengajuanBiaya	tile	K > Persetujuan Pengajuan Biaya	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.

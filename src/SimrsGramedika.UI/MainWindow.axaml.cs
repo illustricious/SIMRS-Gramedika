@@ -550,6 +550,46 @@ public partial class MainWindow : Window
             return;
         }
 
+        if (SimrsGramedika.Data.Keuangan.TitipFakturRepository.Cari(key) is { } titipFaktur)
+        {
+            await OpenPageAsync(new Modules.Keuangan.TitipFakturView(titipFaktur));
+            return;
+        }
+
+        if (key == SimrsGramedika.Data.Keuangan.BebanHutangLainRepository.HutangKey)
+        {
+            await OpenPageAsync(new Modules.Keuangan.BebanHutangLainView());
+            return;
+        }
+        if (key == SimrsGramedika.Data.Keuangan.BebanHutangLainRepository.BayarKey)
+        {
+            await OpenPageAsync(new Modules.Keuangan.BayarBebanHutangLainView());
+            return;
+        }
+
+        if (key == SimrsGramedika.Data.Keuangan.PiutangJasaPerusahaanRepository.PiutangKey)
+        {
+            await OpenPageAsync(new Modules.Keuangan.PiutangJasaPerusahaanView());
+            return;
+        }
+        if (key == SimrsGramedika.Data.Keuangan.PiutangJasaPerusahaanRepository.BayarKey)
+        {
+            await OpenPageAsync(new Modules.Keuangan.BayarPiutangJasaPerusahaanView());
+            return;
+        }
+
+        if (SimrsGramedika.Data.Keuangan.ValidasiTagihanRepository.Cari(key) is { } validasiTagihan)
+        {
+            await OpenPageAsync(new Modules.Keuangan.ValidasiTagihanView(validasiTagihan));
+            return;
+        }
+
+        if (SimrsGramedika.Data.Keuangan.BayarPemesananRepository.Cari(key) is { } bayarPemesanan)
+        {
+            await OpenPageAsync(new Modules.Keuangan.BayarPemesananView(bayarPemesanan));
+            return;
+        }
+
         if (SimrsGramedika.Data.Master.MenuKSpecs.Masters.TryGetValue(key, out var masterK))
         {
             await OpenPageAsync(new Modules.Shared.MasterView(masterK));

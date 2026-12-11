@@ -74,7 +74,7 @@ each category where they appear.
 | H | Parking | 3/3 | Tariffs, cards, check-in; no checkout or fees |
 | I | Billing, deposits, receivables, drug and procedure reports | 60/60 | Read-only reports; fee summaries cover procedures only ([notes](docs/audit/MENU_BELUM_DAN_PELAJARAN_I.md)) |
 | J | ICD masters, visit, diagnosis and operational reports | 96/96 | ([notes](docs/audit/MENU_J_STATUS.md)) |
-| K | Tariffs, finance masters, payables, receivables, journals | 87/87 | Editable tariffs and accounts, manual journal; ledgers read-only ([notes](docs/audit/MENU_K_STATUS.md)) |
+| K | Tariffs, finance masters, payables, receivables, journals | 87/87 | Editable tariffs and accounts, manual journal, supplier invoice consignment and payment; other ledgers read-only ([notes](docs/audit/MENU_K_STATUS.md)) |
 | L | Bridging (BPJS VClaim, Aplicare, PCare, INA-CBG, Ministry of Health, third parties) | 0/183 | Deferred: needs credentials and external test environments |
 | M | Patient records | 255/255 | Clinical forms and reports; many other records remain read-only ([audit](docs/tracker/AUDIT_REKAM_MEDIS.md)) |
 | N | Blood transfusion unit | 11/11 | Editable references; donations and stock read-only ([notes](docs/audit/MENU_NR_STATUS.md)) |
@@ -104,8 +104,8 @@ flow, so working features often stay "partial". Current numbers are in the [gene
 ### 3. Static mapping of database writes
 
 The [function map](docs/tracker/PETA_FUNGSI.md) matches Java windows and write operations to code in this project.
-It identifies **1,375 of 2,202 table-and-write-operation pairs (61%)**, and all mapped writes for **440 of 743**
-Java windows that write data (576 have at least a partial mapping). The map was regenerated on 10 December 2026. The per-tile view (all 1,224 dashboard tiles with their Java window, whether Java writes data, and the Gramedika screen) is in [peta-tile.tsv](docs/tracker/peta-tile.tsv). This is an upper bound, not proven functional equivalence: matching a table and operation
+It identifies **1,410 of 2,202 table-and-write-operation pairs (64%)**, and all mapped writes for **448 of 743**
+Java windows that write data (613 have at least a partial mapping). The map was regenerated on 10 December 2026. The per-tile view (all 1,224 dashboard tiles with their Java window, whether Java writes data, and the Gramedika screen) is in [peta-tile.tsv](docs/tracker/peta-tile.tsv). This is an upper bound, not proven functional equivalence: matching a table and operation
 does not establish the same validation, workflow, accounting, permissions, or print output. Bridging, journals and stock history are excluded from this measure.
 
 #### Tiles by write capability, per menu
@@ -124,7 +124,7 @@ Only tiles whose Java window writes data are counted. "Generic form" means an ed
 | H | 3 | 2 | 1 | 1 | 0 | 0 | 0 |
 | I | 60 | 2 | 1 | 0 | 1 | 0 | 1 |
 | J | 96 | 6 | 4 | 0 | 2 | 0 | 0 |
-| K | 87 | 54 | 24 | 0 | 30 | 0 | 0 |
+| K | 87 | 54 | 24 | 12 | 18 | 0 | 0 |
 | L | 183 | 97 | 0 | 0 | 0 | 97 | 3 |
 | M | 255 | 242 | 216 | 6 | 20 | 0 | 1 |
 | N | 11 | 11 | 2 | 0 | 9 | 0 | 0 |
@@ -135,7 +135,7 @@ Only tiles whose Java window writes data are counted. "Generic form" means an ed
 | S | 25 | 18 | 5 | 0 | 13 | 0 | 0 |
 | T | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
 | U | 30 | 29 | 21 | 8 | 0 | 0 | 0 |
-| **Total** | **1224** | **717** | **418** | **67** | **135** | **97** | **8** |
+| **Total** | **1224** | **717** | **418** | **79** | **123** | **97** | **8** |
 
 Menu L is deferred in this application; a separate bridging project exists, but its capabilities have not been mapped
 one by one against all 183 Menu L tiles.

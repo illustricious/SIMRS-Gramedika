@@ -413,23 +413,6 @@ public static class MenuKSpecs
             [("no_faktur", "No. Faktur"), ("tgl_faktur", "Tgl. Faktur"), ("tgl_tempo", "Jatuh Tempo"), ("nama_suplier", "Suplier"),
              ("tagihan", "Tagihan"), ("dibayar", "Sudah Dibayar"), ("status", "Status")], ReportPeriod.DateRange,
             totals: ["tagihan", "dibayar"]),
-        ["btnTagihanHutangObat"] = Report("Titip Faktur/Tagihan Obat & BHP", """
-            SELECT h.no_tagihan,h.tanggal,h.status,h.nip,p.nama,h.keterangan
-            FROM titip_faktur h LEFT JOIN pegawai p ON p.nik=h.nip
-            WHERE h.tanggal BETWEEN @p1 AND @p2 AND CONCAT_WS(' ',h.no_tagihan,h.status,h.nip,p.nama,h.keterangan) LIKE @p0
-            ORDER BY h.tanggal DESC,h.no_tagihan
-            """,
-            [("no_tagihan", "No. Tagihan"), ("tanggal", "Tanggal"), ("status", "Status"), ("nip", "NIP"),
-             ("nama", "Petugas"), ("keterangan", "Keterangan")], ReportPeriod.DateRange),
-        ["btnbayar_pemesanan"] = Report("Bayar Pesan Obat/BHP", """
-            SELECT b.tgl_bayar,b.no_faktur,s.nama_suplier,b.besar_bayar,b.nama_bayar,b.no_bukti,b.nip,b.keterangan
-            FROM bayar_pemesanan b LEFT JOIN pemesanan h ON h.no_faktur=b.no_faktur LEFT JOIN datasuplier s ON s.kode_suplier=h.kode_suplier
-            WHERE b.tgl_bayar BETWEEN @p1 AND @p2 AND CONCAT_WS(' ',b.no_faktur,s.nama_suplier,b.nama_bayar,b.no_bukti,b.keterangan) LIKE @p0
-            ORDER BY b.tgl_bayar DESC,b.no_faktur
-            """,
-            [("tgl_bayar", "Tgl. Bayar"), ("no_faktur", "No. Faktur"), ("nama_suplier", "Suplier"), ("besar_bayar", "Dibayar"),
-             ("nama_bayar", "Akun Bayar"), ("no_bukti", "No. Bukti"), ("nip", "NIP"), ("keterangan", "Keterangan")],
-            ReportPeriod.DateRange, totals: ["besar_bayar"]),
         ["btnValidasiPersetujuanPengajuanBiaya"] = Report("Validasi Persetujuan Pengajuan Biaya",
             PengajuanSql("AND h.status IN ('Disetujui','Divalidasi')"), PengajuanColumns, ReportPeriod.DateRange, totals: ["total"]),
         ["btnRekapPengajuanBiaya"] = Report("Rekap Pengajuan Biaya", """
