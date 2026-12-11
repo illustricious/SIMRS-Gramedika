@@ -460,6 +460,26 @@ public sealed class FormKlinisTests
     }
 
     [Fact]
+    public void KeperawatanRanapBayiAnakMenghitungHumptyGiziDanNyeri()
+    {
+        var form = FormKlinisKatalog.Cari("btnPenilaianAwalKeperawatanRanapBayiAnak")!;
+        var isi = new Dictionary<string, string>
+        {
+            ["penilaian_humptydumpty_skala1"] = "0 - 3 Tahun", ["penilaian_humptydumpty_skala2"] = "Perempuan",
+            ["penilaian_humptydumpty_skala3"] = "Diagnosa Lain", ["penilaian_humptydumpty_skala4"] = "Mengetahui Kemampuan Diri",
+            ["skrining_gizi1"] = "Ya", ["skrining_gizi3"] = "Ya",
+            ["nyeri_wajah"] = "Sering menggetarkan dagu dan mengatupkan rahang", ["nyeri_kaki"] = "Tidak tenang/tegang",
+        };
+        form.Hitung!(isi);
+        Assert.Equal("4", isi["penilaian_humptydumpty_nilai1"]);
+        Assert.Equal("1", isi["penilaian_humptydumpty_nilai2"]);
+        Assert.Equal("1", isi["penilaian_humptydumpty_nilai3"]);
+        Assert.Equal("1", isi["penilaian_humptydumpty_nilai4"]);
+        Assert.Equal("2", isi["total_nilai"]);
+        Assert.Equal("3", isi["nyeri_nilai_total"]);
+    }
+
+    [Fact]
     public void SetiapFormulirTerhubungKeDaftarDanHakTile()
     {
         Assert.Equal(FormKlinisKatalog.Semua.Count, FormKlinisKatalog.Semua.Select(f => f.Tile).Distinct().Count());
