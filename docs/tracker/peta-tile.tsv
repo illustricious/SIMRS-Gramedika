@@ -891,7 +891,7 @@ M	btnChecklistKriteriaMasukICU	Check List Kriteria Masuk ICU	RMChecklistKriteria
 M	btnChecklistKriteriaKeluarICU	Check List Kriteria Keluar ICU	RMChecklistKriteriaKeluarICU	ya	formulir	tulis ada
 M	btnChecklistKriteriaMasukIsolasi	Check List Kriteria Masuk Isolasi	RMChecklistKriteriaMasukIsolasi	ya	formulir	tulis ada
 M	btnChecklistKriteriaKeluarIsolasi	Check List Kriteria Keluar Isolasi	RMChecklistKriteriaKeluarIsolasi	ya	formulir	tulis ada
-M	btnPerencanaanPemulangan	Perencanaan Pemulangan	RMPerencanaanPemulangan	ya	baca saja	hanya baca
+M	btnPerencanaanPemulangan	Perencanaan Pemulangan	RMPerencanaanPemulangan	ya	formulir	tulis sebagian
 M	btnPenilaianRisikoJatuhDewasa	Pengkajian Lanjutan Risiko Jatuh Dewasa	RMPenilaianLanjutanRisikoJatuhDewasa	ya	formulir	tulis ada
 M	btnPenilaianRisikoJatuhAnak	Pengkajian Lanjutan Risiko Jatuh Anak	RMPenilaianLanjutanRisikoJatuhAnak	ya	formulir	tulis ada
 M	btnPenilaianRisikoJatuhLansia	Pengkajian Lanjutan Risiko Jatuh Lansia	RMPenilaianLanjutanRisikoJatuhLansia	ya	formulir	tulis ada
@@ -914,7 +914,7 @@ M	btnPelayananInformasiObat	Pelayanan Informasi Obat	DlgPermintaanPelayananInfor
 M	btnKonsultasiMedik	Konsultasi Medik	DlgPermintaanKonsultasiMedik	ya	khusus	tulis ada
 M	btnKonsultasiPerawat	Konsultasi Perawat	DlgPermintaanKonsultasiPerawat	ya	khusus	tulis ada
 M	btnTransferPasienAntarRuang	Transfer Pasien Antar Ruang	RMTransferPasienAntarRuang	ya	formulir	tulis sebagian
-M	btnPengkajianRestrain	Pengkajian Restrain	RMPengkajianRestrain	ya	baca saja	hanya baca
+M	btnPengkajianRestrain	Pengkajian Restrain	RMPengkajianRestrain	ya	formulir	tulis sebagian
 M	btnCatatanCekGDS	Catatan Cek GDS	RMDataCatatanCekGDS	ya	formulir	tulis ada
 M	btnRekonsiliasiObat	Rekonsiliasi Obat	RMCariRekonsiliasiObat	ya	khusus	tulis ada
 M	btnChecklistPemberianFibrinolitik	Check List Pemberian Fibrinolitik	RMChecklistPemberianFibrinolitik	ya	formulir	tulis ada
@@ -922,7 +922,7 @@ M	btnSkriningManagerPelayananPasien	Skrining Manajer Pelayanan Pasien	RMSkrining
 M	btnSkriningMPPFormA	Evaluasi Awal Manajer Pelayanan Pasien	RMSkriningMPPFormA	ya	formulir	tulis ada
 M	btnSkriningMPPFormB	Catatan Implementasi Manajer Pelayanan Pasien	RMSkriningMPPFormB	ya	formulir	tulis ada
 M	btnEdukasiPasienKeluargaRJ	Edukasi Pasien & Keluarga Rawat Jalan	RMEdukasiPasienKeluargaRawatJalan	ya	formulir	tulis ada
-M	btnPelaksanaanInformasiEdukasi	Pelaksanaan Informasi & Edukasi	RMPelaksanaanInformasiEdukasi	ya	baca saja	hanya baca
+M	btnPelaksanaanInformasiEdukasi	Pelaksanaan Informasi & Edukasi	RMPelaksanaanInformasiEdukasi	ya	formulir	tulis sebagian
 M	btnSkriningMerokokUsiaSekolah	Skrining Merokok Usia Sekolah & Remaja	RMSkriningMerokokUsiaSekolahRemaja	ya	formulir	tulis ada
 M	btnSkriningKekerasanPadaPerempuan	Skrining Kekerasan Pada Perempuan	RMSkriningKekerasanPadaPerempuan	ya	formulir	tulis ada
 M	btnSkriningObesitas	Skrining Obesitas	RMSkriningObesitas	ya	formulir	tulis ada

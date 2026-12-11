@@ -1857,6 +1857,76 @@ internal static class FormLainLain
         IkutKunciTanggal = false,
     };
 
+    public static readonly FormKlinis PelaksanaanInformasiEdukasi = new(
+        "btnPelaksanaanInformasiEdukasi", "Pelaksanaan Informasi & Edukasi", "pelaksanaan_informasi_edukasi",
+        "pelaksanaan_informasi_edukasi", PemilikForm.Petugas,
+        [
+            new("materi_edukasi", "Materi Edukasi", 1000), new("keterangan", "Keterangan", 50),
+            new("diberikan_pada", "Edukasi Diberikan Kepada", Pilihan: ["Pasien", "Keluarga", "Lain-lain"]),
+            new("keterangan_diberikan_pada", "Keterangan Diberikan Kepada", 40, KosongSebagaiNull: false),
+            new("lama_edukasi", "Lama Edukasi", 10),
+            new("metode_edukasi", "Metode", Pilihan: ["Ceramah", "Diskusi", "Demonstrasi"]),
+            new("hasil_verifikasi", "Hasil Edukasi", Pilihan: ["Sudah Mengerti", "Re-Edukasi", "Re-Demonstrasi"]),
+            new("status", "Status", Pilihan: ["Awal", "Ulang"]),
+        ])
+    { KolomPemilikKhusus = "nik" };
+
+    public static readonly FormKlinis PengkajianRestrain = new(
+        "btnPengkajianRestrain", "Pengkajian Restrain", "pengkajian_restrain", "pengkajian_restrain", PemilikForm.Petugas,
+        [
+            new("gcs", "GCS", 5, Bagian: "Observasi"), new("refleka_cahaya_ka", "Refleks Cahaya Kanan", 3), new("refleka_cahaya_ki", "Refleks Cahaya Kiri", 3),
+            new("ukuran_pupil_ka", "Ukuran Pupil Kanan", 3), new("ukuran_pupil_ki", "Ukuran Pupil Kiri", 3),
+            new("td", "TD (mmHg)", 8), new("suhu", "Suhu (°C)", 5), new("rr", "RR (x/menit)", 5), new("nadi", "Nadi (x/menit)", 5),
+            new("hasil_observasi", "Hasil Observasi", Pilihan: ["Pasien Gelisah/Delirium Dan Berontak", "Pasien Tidak Kooperatif",
+                "Ketidakmampuan Dalam Mengikuti Perintah Untuk Tidak Meninggalkan Tempat Tidur"], Bagian: "Pertimbangan Restrain"),
+            new("pertimbangan_klinis", "Pertimbangan Klinis", Pilihan: ["Membahayakan Diri Sendiri", "Membahayakan Orang Lain"]),
+            new("restrain_non_farmakologi", "Restrain Non Farmakologi", Pilihan: ["Restrain Pergelangan Tangan", "Restrain Pergelangan Kaki", "Restrain Badan", "Lain-lain"]),
+            new("restrain_non_farmakologi_keterangan", "Keterangan Non Farmakologi", 50),
+            new("restrain_farmakologi", "Restrain Farmakologi", 200),
+            new("sudah_dijelaskan_keluarga", "Sudah Dijelaskan ke Keluarga", Pilihan: ["Sudah", "Belum"], Bagian: "Persetujuan"),
+            new("keluarga_yang_menyetujui", "Keluarga yang Menyetujui", 100),
+        ])
+    { SatuPerKunjungan = true };
+
+    private static IsianKlinis[] PasanganTidakYa(string kolom, string label, string? bagian = null) =>
+    [
+        new(kolom, label, Pilihan: ["Tidak", "Ya"], Bagian: bagian),
+        new("keterangan_" + kolom, "Keterangan " + label, 100, KosongSebagaiNull: false),
+    ];
+
+    public static readonly FormKlinis PerencanaanPemulangan = new(
+        "btnPerencanaanPemulangan", "Perencanaan Pemulangan", "perencanaan_pemulangan", "perencanaan_pemulangan", PemilikForm.Petugas,
+        [
+            new("alasan_masuk", "Alasan Masuk / Dirawat", 150, Wajib: true, Bagian: "Rencana Pulang"),
+            new("diagnosa_medis", "Diagnosa Medis", 50, Wajib: true),
+            .. PasanganTidakYa("pengaruh_ri_pasien_dan_keluarga", "Pengaruh Rawat Inap pada Pasien/Keluarga", "Pengaruh Rawat Inap"),
+            .. PasanganTidakYa("pengaruh_ri_pekerjaan_sekolah", "Pengaruh pada Pekerjaan/Sekolah"),
+            .. PasanganTidakYa("pengaruh_ri_keuangan", "Pengaruh pada Keuangan"),
+            .. PasanganTidakYa("antisipasi_masalah_saat_pulang", "Antisipasi Masalah Saat Pulang"),
+            new("bantuan_diperlukan_dalam", "Bantuan Diperlukan Dalam", Pilihan: ["Menyiapkan Makanan", "Edukasi Kesehatan", "Makan", "Mandi", "Diet",
+                "Berpakaian", "Menyiapkan Obat", "Transportasi", "Minum Obat"], Bagian: "Kebutuhan Setelah Pulang"),
+            new("keterangan_bantuan_diperlukan_dalam", "Keterangan Bantuan", 100, KosongSebagaiNull: false),
+            new("adakah_yang_membantu_keperluan", "Adakah yang Membantu Keperluan", Pilihan: ["Tidak", "Ada"]),
+            new("keterangan_adakah_yang_membantu_keperluan", "Keterangan yang Membantu", 100, KosongSebagaiNull: false),
+            .. PasanganTidakYa("pasien_tinggal_sendiri", "Pasien Tinggal Sendiri"),
+            .. PasanganTidakYa("pasien_menggunakan_peralatan_medis", "Menggunakan Peralatan Medis"),
+            .. PasanganTidakYa("pasien_memerlukan_alat_bantu", "Memerlukan Alat Bantu"),
+            .. PasanganTidakYa("memerlukan_perawatan_khusus", "Memerlukan Perawatan Khusus"),
+            .. PasanganTidakYa("bermasalah_memenuhi_kebutuhan", "Bermasalah Memenuhi Kebutuhan"),
+            .. PasanganTidakYa("memiliki_nyeri_kronis", "Memiliki Nyeri Kronis"),
+            .. PasanganTidakYa("memerlukan_edukasi_kesehatan", "Memerlukan Edukasi Kesehatan"),
+            .. PasanganTidakYa("memerlukan_keterampilkan_khusus", "Memerlukan Keterampilan Khusus"),
+            new("nama_pasien_keluarga", "Pasien/Keluarga", 50, Wajib: true, Bagian: "Penandatangan"),
+        ])
+    {
+        KolomTanggal = "rencana_pulang",
+        TanggalSaja = true,
+        SatuPerKunjungan = true,
+        Batas48Jam = false,
+        CekWaktuRegistrasi = false,
+        IkutKunciTanggal = false,
+    };
+
     public static IReadOnlyList<FormKlinis> Semua =>
         [LaporanReaksiTransfusi, TransferPasienAntarRuang, PenilaianPasienTerminal, UjiFungsiKfr, PenatalaksanaanTerapiOkupasi, Hemodialisa, ChecklistKesiapanAnestesi, CatatanAnestesiSedasi,
         SignInSebelumAnestesi, TimeOutSebelumInsisi, SignOutSebelumMenutupLuka, SkorAldrettePascaAnestesi,
@@ -1867,6 +1937,7 @@ internal static class FormLainLain
             PenilaianDerajatDehidrasi, PenilaianGrace, PenilaianBishop, PenilaianKorbanKekerasan, PenilaianFisioterapi,
             PenilaianTambahanBunuhDiri, PenilaianTambahanMelarikanDiri, PenilaianTambahanPerilakuKekerasan,
             ChecklistPemberianFibrinolitik,
+            PelaksanaanInformasiEdukasi, PengkajianRestrain, PerencanaanPemulangan,
             LaporanTindakan, LayananKfr, DokumentasiTindakanEswl, CatatanPersalinan, AdmisiSkoringTolac, HasilPersalinanTolac];
 
     private static int Angka(IDictionary<string, string> isi, string kolom) =>
