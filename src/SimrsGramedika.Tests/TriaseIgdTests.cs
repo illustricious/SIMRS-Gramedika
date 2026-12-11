@@ -48,6 +48,42 @@ public sealed class TriaseIgdTests
         Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM data_triase_igddetail_skala3 WHERE no_rawat='TRI-SEKUNDER' AND kode_skala3='S3A'"));
     }
 
+    [FixtureFact]
+    public async Task UbahDanHapus_MengikutiAturanJava()
+    {
+        await SiapkanAsync("TRI-UBAH", "S1B", "master_triase_skala1");
+        await SiapkanAsync("TRI-UBAH", "S3B", "master_triase_skala3");
+        using var ctx = SimrsGramedikaDbContextFactory.Create(Settings);
+        var repo = new IgdRepository(ctx);
+        await repo.SaveTriaseAsync(Triase("TRI-UBAH"), new(true, "Sesak napas", "-", "Catatan awal", "Ruang Kritis", "NIK-UJI", ["S1B"]));
+        await using var db = await Db.OpenAsync(Settings);
+
+        // Hanya pengisi triase atau Admin Utama yang boleh mengganti dan menghapus.
+        var ubah = Triase("TRI-UBAH"); ubah.Nadi = "99";
+        var sekunder = new TriaseIgdLanjutan(false, "Demam", "-", "Catatan baru", "Zona Hijau", "NIK-UJI", ["S3B"]);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => repo.UbahTriaseAsync(ubah, sekunder, "ORANG-LAIN", false));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => repo.HapusTriaseAsync("TRI-UBAH", "ORANG-LAIN", false));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => repo.HapusTriaseAsync("TIDAK-ADA", "NIK-UJI", true));
+
+        // Ganti dari primer ke sekunder: baris primer dan skala lama diganti, data utama ikut berubah.
+        await repo.UbahTriaseAsync(ubah, sekunder, "NIK-UJI", false);
+        Assert.Equal("99", await db.StrAsync("SELECT nadi FROM data_triase_igd WHERE no_rawat='TRI-UBAH'"));
+        Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM data_triase_igdprimer WHERE no_rawat='TRI-UBAH'"));
+        Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM data_triase_igddetail_skala1 WHERE no_rawat='TRI-UBAH'"));
+        Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM data_triase_igdsekunder WHERE no_rawat='TRI-UBAH' AND plan='Zona Hijau'"));
+        Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM data_triase_igddetail_skala3 WHERE no_rawat='TRI-UBAH' AND kode_skala3='S3B'"));
+
+        // Isian tidak sah tidak menyentuh data lama.
+        var salah = new TriaseIgdLanjutan(false, "", "-", "x", "Zona Hijau", "NIK-UJI", ["S3B"]);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => repo.UbahTriaseAsync(ubah, salah, "NIK-UJI", false));
+        Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM data_triase_igdsekunder WHERE no_rawat='TRI-UBAH'"));
+
+        // Admin Utama boleh menghapus milik petugas lain; semua tabel anak ikut terhapus.
+        await repo.HapusTriaseAsync("TRI-UBAH", "admin", true);
+        foreach (var tabel in new[] { "data_triase_igd", "data_triase_igdsekunder", "data_triase_igddetail_skala3" })
+            Assert.Equal(0, await db.CountAsync($"SELECT COUNT(*) FROM {tabel} WHERE no_rawat='TRI-UBAH'"));
+    }
+
     private static TriaseIgd Triase(string noRawat) => new()
     {
         NoRawat = noRawat, TanggalKunjungan = DateTime.Now, CaraMasuk = CaraMasukIgd.Jalan,

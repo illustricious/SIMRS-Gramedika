@@ -76,9 +76,8 @@ public class IgdRepository(SimrsGramedikaDbContext db) : IIgdRepository
         return await query.ToListAsync(ct);
     }
 
-    public async Task SaveTriaseAsync(TriaseIgd triase, TriaseIgdLanjutan lanjutan, CancellationToken ct = default)
+    private static void PeriksaLanjutan(TriaseIgdLanjutan lanjutan)
     {
-        var skala = lanjutan.Primer ? new[] { 1, 2 } : new[] { 3, 4, 5 };
         if (string.IsNullOrWhiteSpace(lanjutan.Keluhan) || string.IsNullOrWhiteSpace(lanjutan.Catatan) ||
             string.IsNullOrWhiteSpace(lanjutan.NikPetugas) || lanjutan.KodeSkala.Count == 0 ||
             lanjutan.KodeSkala.Any(k => k.Length != 3))
@@ -86,10 +85,21 @@ public class IgdRepository(SimrsGramedikaDbContext db) : IIgdRepository
         if (lanjutan.Primer && lanjutan.Plan is not ("Ruang Resusitasi" or "Ruang Kritis") ||
             !lanjutan.Primer && lanjutan.Plan is not ("Zona Kuning" or "Zona Hijau"))
             throw new InvalidOperationException("Keputusan triase tidak sesuai kategori.");
+    }
 
+    public async Task SaveTriaseAsync(TriaseIgd triase, TriaseIgdLanjutan lanjutan, CancellationToken ct = default)
+    {
+        PeriksaLanjutan(lanjutan);
         await using var tx = await db.Database.BeginTransactionAsync(ct);
         db.TriaseIgdSet.Add(triase);
         await db.SaveChangesAsync(ct);
+        await TulisLanjutanAsync(triase, lanjutan, ct);
+        await tx.CommitAsync(ct);
+    }
+
+    private async Task TulisLanjutanAsync(TriaseIgd triase, TriaseIgdLanjutan lanjutan, CancellationToken ct)
+    {
+        var skala = lanjutan.Primer ? new[] { 1, 2 } : new[] { 3, 4, 5 };
         if (lanjutan.Primer)
             await db.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO data_triase_igdprimer(no_rawat,keluhan_utama,kebutuhan_khusus,catatan,plan,tanggaltriase,nik,id_observation_skala) VALUES({triase.NoRawat},{lanjutan.Keluhan},{lanjutan.KebutuhanKhusus},{lanjutan.Catatan},{lanjutan.Plan},{triase.TanggalKunjungan},{lanjutan.NikPetugas},'')", ct);
         else
@@ -125,6 +135,66 @@ public class IgdRepository(SimrsGramedikaDbContext db) : IIgdRepository
             }
             if (!tersimpan) throw new InvalidOperationException($"Kriteria skala {kode} tidak ditemukan pada kategori triase yang dipilih.");
         }
+    }
+
+    private static readonly string[] TabelAnak =
+    [
+        "data_triase_igdprimer", "data_triase_igdsekunder", "data_triase_igddetail_skala1", "data_triase_igddetail_skala2",
+        "data_triase_igddetail_skala3", "data_triase_igddetail_skala4", "data_triase_igddetail_skala5",
+    ];
+
+    private async Task HapusAnakAsync(string noRawat, CancellationToken ct)
+    {
+        foreach (var tabel in TabelAnak)
+            await db.Database.ExecuteSqlRawAsync($"DELETE FROM {tabel} WHERE no_rawat = {{0}}", [noRawat], ct);
+    }
+
+    /// <summary>Petugas (nik) yang mengisi triase, dari baris primer atau sekunder.</summary>
+    private async Task<string> PemilikAsync(string noRawat, CancellationToken ct)
+    {
+        var nik = await db.Database.SqlQuery<string>($"SELECT nik AS Value FROM data_triase_igdprimer WHERE no_rawat = {noRawat} UNION SELECT nik AS Value FROM data_triase_igdsekunder WHERE no_rawat = {noRawat}").ToListAsync(ct);
+        return nik.FirstOrDefault() ?? "";
+    }
+
+    private async Task PastikanBolehAsync(string noRawat, string userId, bool adminUtama, string aksi, CancellationToken ct)
+    {
+        if (!await db.TriaseIgdSet.AnyAsync(t => t.NoRawat == noRawat, ct)) throw new InvalidOperationException("Data triase tidak ditemukan.");
+        if (!adminUtama && !string.Equals(await PemilikAsync(noRawat, ct), userId, StringComparison.Ordinal))
+            throw new InvalidOperationException($"Hanya bisa {aksi} oleh petugas yang bersangkutan.");
+    }
+
+    /// <summary>Mengganti isi triase; seperti Java, baris primer, sekunder dan skala lama dihapus lalu ditulis ulang.</summary>
+    public async Task UbahTriaseAsync(TriaseIgd triase, TriaseIgdLanjutan lanjutan, string userId, bool adminUtama, CancellationToken ct = default)
+    {
+        PeriksaLanjutan(lanjutan);
+        await PastikanBolehAsync(triase.NoRawat, userId, adminUtama, "diganti", ct);
+        await using var tx = await db.Database.BeginTransactionAsync(ct);
+        var lama = await db.TriaseIgdSet.SingleAsync(t => t.NoRawat == triase.NoRawat, ct);
+        lama.TanggalKunjungan = triase.TanggalKunjungan;
+        lama.CaraMasuk = triase.CaraMasuk;
+        lama.AlatTransportasi = triase.AlatTransportasi;
+        lama.AlasanKedatangan = triase.AlasanKedatangan;
+        lama.KeteranganKedatangan = triase.KeteranganKedatangan;
+        lama.KodeKasus = triase.KodeKasus;
+        lama.TekananDarah = triase.TekananDarah;
+        lama.Nadi = triase.Nadi;
+        lama.Pernapasan = triase.Pernapasan;
+        lama.Suhu = triase.Suhu;
+        lama.SaturasiO2 = triase.SaturasiO2;
+        lama.Nyeri = triase.Nyeri;
+        await db.SaveChangesAsync(ct);
+        await HapusAnakAsync(triase.NoRawat, ct);
+        await TulisLanjutanAsync(lama, lanjutan, ct);
+        await tx.CommitAsync(ct);
+    }
+
+    /// <summary>Menghapus triase beserta baris primer, sekunder dan skala; hanya Admin Utama atau petugas pengisinya.</summary>
+    public async Task HapusTriaseAsync(string noRawat, string userId, bool adminUtama, CancellationToken ct = default)
+    {
+        await PastikanBolehAsync(noRawat, userId, adminUtama, "dihapus", ct);
+        await using var tx = await db.Database.BeginTransactionAsync(ct);
+        await HapusAnakAsync(noRawat, ct);
+        await db.Database.ExecuteSqlRawAsync("DELETE FROM data_triase_igd WHERE no_rawat = {0}", [noRawat], ct);
         await tx.CommitAsync(ct);
     }
 }

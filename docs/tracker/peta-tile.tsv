@@ -742,7 +742,7 @@ M	btnMasterTriaseSkala2	Master Triase Skala 2	MasterTriaseSkala2	ya	master	tulis
 M	btnMasterTriaseSkala3	Master Triase Skala 3	MasterTriaseSkala3	ya	master	tulis ada
 M	btnMasterTriaseSkala4	Master Triase Skala 4	MasterTriaseSkala4	ya	master	tulis ada
 M	btnMasterTriaseSkala5	Master Triase Skala 5	MasterTriaseSkala5	ya	master	tulis ada
-M	btnDataTriaseIGD	Data Triase IGD	RMTriaseIGD	ya	baca saja	tulis sebagian
+M	btnDataTriaseIGD	Data Triase IGD	RMTriaseIGD	ya	khusus	tulis sebagian
 M	btnResumePasien	Resume Pasien Ralan	RMDataResumePasien	ya	baca saja	tulis ada
 M	btnResumePasienRanap	Resume Pasien Ranap	RMDataResumePasienRanap	ya	baca saja	tulis ada
 M	btnSkriningGiziLanjut	Skrining Gizi Lanjut	RMDataSkriningGiziLanjut	ya	formulir	tulis ada

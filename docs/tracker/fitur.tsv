@@ -15361,7 +15361,7 @@ tile|M|btnMasterTriaseSkala2	tile	M > Master Triase Skala 2	LegacyMenuCatalog.cs
 tile|M|btnMasterTriaseSkala3	tile	M > Master Triase Skala 3	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnMasterTriaseSkala4	tile	M > Master Triase Skala 4	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnMasterTriaseSkala5	tile	M > Master Triase Skala 5	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|M|btnDataTriaseIGD	tile	M > Data Triase IGD	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|M|btnDataTriaseIGD	tile	M > Data Triase IGD	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnResumePasien	tile	M > Resume Pasien Ralan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnResumePasienRanap	tile	M > Resume Pasien Ranap	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnSkriningGiziLanjut	tile	M > Skrining Gizi Lanjut	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
