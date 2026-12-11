@@ -4,7 +4,7 @@ Status 10 Desember 2026. Repo `illustricious/SIMRS-Gramedika`, branch `master`. 
 
 ## Posisi saat ini
 
-Sesi 131 menambah hapus aman pada Instansi/Perusahaan Pasien bila belum dipakai pasien. Build, fixture, dan klik UI belum dijalankan. Lihat [sesi 131](131-SESSION-2026-12-10.md).
+Sesi 134 (terbaru) menyelesaikan keluarga hutang/piutang menu K (titip faktur, bayar pesan, validasi tagihan, beban hutang lain, piutang jasa perusahaan, bayar JM dokter) dan menambah empat formulir menu M (edukasi, restrain, perencanaan pemulangan, awal keperawatan ranap umum). Fixture lengkap lulus: fixture 127, skema penuh 65, tanpa database 280 lulus/81 dilewati. Peta fungsi 1.440/2.202 pasangan (65%), 618 dari 743 jendela minimal sebagian. Klik UI dan data RS belum diverifikasi; rekening hutang dan jasa medik perlu dicocokkan dengan keuangan. Lihat [sesi 134](134-SESSION-2026-12-10.md). Sebelumnya, sesi 131 menambah hapus aman pada Instansi/Perusahaan Pasien bila belum dipakai pasien. Build, fixture, dan klik UI belum dijalankan. Lihat [sesi 131](131-SESSION-2026-12-10.md).
 
 Sesi 130 mengaktifkan hapus pada master Suku/Bangsa, Bahasa, dan Cacat Fisik dengan pengecekan agar referensi yang dipakai pasien tidak terhapus. Implementasi menambah tiga aksi tabel; build, fixture, dan klik UI belum dijalankan. Lihat [sesi 130](130-SESSION-2026-12-10.md).
 
