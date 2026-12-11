@@ -510,6 +510,21 @@ public sealed class FormKlinisTests
     }
 
     [Fact]
+    public void KeperawatanKebidananRanapMenghitungJatuhDanGizi()
+    {
+        var form = FormKlinisKatalog.Cari("btnPenilaianAwalKeperawatanKebidananRanap")!;
+        var isi = new Dictionary<string, string>
+        {
+            ["penilaian_jatuh_skala1"] = "Ya", ["penilaian_jatuh_skala3"] = "Tongkat/Alat Penopang", ["penilaian_jatuh_skala5"] = "Terganggu",
+            ["skrining_gizi1"] = "Ya 6-10 kg", ["skrining_gizi2"] = "Ya",
+        };
+        form.Hitung!(isi);
+        Assert.Equal("60", isi["penilaian_jatuh_totalnilai"]);
+        Assert.Equal("3", isi["nilai_total_gizi"]);
+        Assert.Contains("Risiko Tinggi", form.Keterangan!(isi));
+    }
+
+    [Fact]
     public void SetiapFormulirTerhubungKeDaftarDanHakTile()
     {
         Assert.Equal(FormKlinisKatalog.Semua.Count, FormKlinisKatalog.Semua.Select(f => f.Tile).Distinct().Count());
