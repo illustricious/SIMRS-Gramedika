@@ -480,6 +480,26 @@ public sealed class FormKlinisTests
     }
 
     [Fact]
+    public void KeperawatanRanapNeonatusMenghitungHumptyGiziDanNips()
+    {
+        var form = FormKlinisKatalog.Cari("btnPenilaianAwalKeperawatanRanapNeonatus")!;
+        var isi = new Dictionary<string, string>
+        {
+            ["penilaian_humptydumpty_skala1"] = "0 - 3 Tahun", ["penilaian_humptydumpty_skala2"] = "Laki-laki",
+            ["nilai_gizi1"] = "1", ["nilai_gizi2"] = "1", ["nilai_gizi3"] = "0",
+            ["skala_nips1"] = "Meringis / Otot Wajah Tegang / Alis Berkerut (Ekspresi Wajah Negatif)",
+            ["skala_nips2"] = "Menangis Keras / Melengking Terus Menerus / Menangis Tanpa Suara Bila Bayi Intubasi",
+        };
+        form.Hitung!(isi);
+        Assert.Equal("6", isi["penilaian_humptydumpty_totalnilai"]);
+        Assert.Equal("Risiko Rendah 7 - 11", isi["penilaian_humptydumpty_hasil"]);
+        Assert.Equal("2", isi["totalgizi"]);
+        Assert.Equal("3", isi["skala_nips_total"]);
+        Assert.Equal("3-4 : Nyeri Sedang", isi["skala_nips_keterangan"]);
+        Assert.Contains("Ahli Gizi", form.Keterangan!(isi));
+    }
+
+    [Fact]
     public void SetiapFormulirTerhubungKeDaftarDanHakTile()
     {
         Assert.Equal(FormKlinisKatalog.Semua.Count, FormKlinisKatalog.Semua.Select(f => f.Tile).Distinct().Count());
