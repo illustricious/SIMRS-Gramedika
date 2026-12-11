@@ -500,6 +500,16 @@ public sealed class FormKlinisTests
     }
 
     [Fact]
+    public void KeperawatanKebidananMenghitungBmiDanTotalGizi()
+    {
+        var form = FormKlinisKatalog.Cari("btnPenilaianAwalKeperawatanKebidanan")!;
+        var isi = new Dictionary<string, string> { ["bb"] = "60", ["tb"] = "150", ["nilai1"] = "3", ["nilai2"] = "1" };
+        form.Hitung!(isi);
+        Assert.Equal("26.7", isi["bmi"]);
+        Assert.Equal("4", isi["total_hasil"]);
+    }
+
+    [Fact]
     public void SetiapFormulirTerhubungKeDaftarDanHakTile()
     {
         Assert.Equal(FormKlinisKatalog.Semua.Count, FormKlinisKatalog.Semua.Select(f => f.Tile).Distinct().Count());
