@@ -1,0 +1,131 @@
+namespace SimrsGramedika.Data.RekamMedis;
+
+/// <summary>Penilaian awal medis rawat inap neonatus (<c>RMPenilaianAwalMedisRanapNeonatus.java</c>), dengan Down Score. Riwayat persalinan ibu (per pasien) belum.</summary>
+public static class FormMedisRanapNeonatus
+{
+    private const string Kode = "btnPenilaianAwalMedisRanapNeonatus";
+
+    public static readonly FormKlinis PenilaianAwal = new(
+        Kode, "Penilaian Awal Medis Rawat Inap Neonatus", "penilaian_medis_ranap_neonatus",
+        "penilaian_awal_medis_ranap_neonatus", PemilikForm.Dokter,
+        [
+            new("no_rkm_medis_ibu", "No. RM Ibu", Maks: 15, Wajib: true),
+            new("g", "G", Maks: 10),
+            new("p", "P", Maks: 10),
+            new("a", "A", Maks: 10),
+            new("hidup", "Hidup", Maks: 10),
+            new("usiahamil", "Usiahamil", Maks: 10),
+            new("hbsag", "Hbsag", Pilihan: ["Negatif (-)", "Positif (+)", "Tidak Ada Keterangan"]),
+            new("hiv", "Hiv", Pilihan: ["Negatif (-)", "Positif (+)", "Tidak Ada Keterangan"]),
+            new("syphilis", "Syphilis", Pilihan: ["Negatif (-)", "Positif (+)", "Tidak Ada Keterangan"]),
+            new("riwayat_obstetri_ibu", "Obstetri Ibu", Pilihan: ["Tidak Ada", "Demam Pada Ibu > 38°C", "Ketuban Pecah Dini", "Ada Ketuban Berbau/Keruh", "Nyeri Berkemih/ISK", "Ibu DM", "Ibu Hipertensi", "Ibu Perdarahan", "Ibu Eklamsia/Pre Eklamsia", "Lainnya"]),
+            new("keterangan_riwayat_obstetri_ibu", "Keterangan Riwayat Obstetri Ibu", Maks: 70),
+            new("faktor_risiko_neonatal", "Faktor Risiko Neonatal", Pilihan: ["Tidak Ada", "Kelahiran Preterm", "Kelahiran Post Date", "DJJ Abnormal", "Lainnya"]),
+            new("keterangan_faktor_risiko_neonatal", "Keterangan Faktor Risiko Neonatal", Maks: 70),
+            new("tanggal_persalinan", "Tanggal Persalinan", 19, Wajib: true, TanggalJam: true),
+            new("bersalin_di", "Bersalin Di", Maks: 70),
+            new("inisiasi_menyusui", "Inisiasi Menyusui", Pilihan: ["Ya", "Tidak"]),
+            new("jenis_persalinan", "Jenis Persalinan", Pilihan: ["Spontan/Normal", "Induksi", "Sectio Caesaria", "Vacum Ekstraksi"]),
+            new("indikasi", "Indikasi", Maks: 70),
+            new("aterm", "Aterm", Pilihan: ["Ya", "Tidak"]),
+            new("bernafas", "Bernafas", Pilihan: ["Ya", "Tidak"]),
+            new("tanus_otot", "Tanus Otot", Pilihan: ["Ya", "Tidak"]),
+            new("cairan_amnion", "Cairan Amnion", Pilihan: ["Ya", "Tidak"]),
+            new("f1", "F1", Maks: 1),
+            new("u1", "U1", Maks: 1),
+            new("t1", "T1", Maks: 1),
+            new("r1", "R1", Maks: 1),
+            new("w1", "W1", Maks: 1),
+            new("n1", "N1", Maks: 2),
+            new("f5", "F5", Maks: 1),
+            new("u5", "U5", Maks: 1),
+            new("t5", "T5", Maks: 1),
+            new("r5", "R5", Maks: 1),
+            new("w5", "W5", Maks: 1),
+            new("n5", "N5", Maks: 2),
+            new("f10", "F10", Maks: 1),
+            new("u10", "U10", Maks: 1),
+            new("t10", "T10", Maks: 1),
+            new("r10", "R10", Maks: 1),
+            new("w10", "W10", Maks: 1),
+            new("n10", "N10", Maks: 2),
+            new("frekuensi_napas", "Frekuensi Napas", Pilihan: ["< 60", "60 - 80", "> 80"]),
+            new("nilai_frekuensi_napas", "Nilai Frekuensi Napas", Otomatis: true),
+            new("retraksi", "Retraksi", Pilihan: ["Tidak Ada", "Retraksi Ringan", "Retraksi Berat"]),
+            new("nilai_retraksi", "Nilai Retraksi", Otomatis: true),
+            new("sianosis", "Sianosis", Pilihan: ["Tidak Ada", "Hilang Dengan O2", "Tidak Hilang Dengan O2"]),
+            new("nilai_sianosis", "Nilai Sianosis", Otomatis: true),
+            new("jalan_masuk_udara", "Jalan Masuk Udara", Pilihan: ["Baik", "Penurunan Ringan Udara Masuk", "Tidak Ada Udara Masuk"]),
+            new("nilai_jalan_masuk_udara", "Nilai Jalan Masuk Udara", Otomatis: true),
+            new("grunting", "Grunting", Pilihan: ["Tidak Ada", "Dapat Didengar Dengan Stetoskop", "Dapat Didengar Tanpa Stetoskop"]),
+            new("nilai_grunting", "Nilai Grunting", Otomatis: true),
+            new("total_down_score", "Total Down Score", Otomatis: true),
+            new("keterangan_down_Score", "Keterangan Down Score", Maks: 40),
+            new("nadi", "Nadi", Maks: 5),
+            new("rr", "Rr", Maks: 5),
+            new("suhu", "Suhu", Maks: 5),
+            new("saturasi", "Saturasi", Maks: 5),
+            new("bb", "Bb", Maks: 5),
+            new("pb", "Pb", Maks: 5),
+            new("lk", "Lk", Maks: 5),
+            new("ld", "Ld", Maks: 5),
+            new("keadaan_umum", "Keadaan Umum", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_keadaan_umum", "Keterangan Keadaan Umum", Maks: 50),
+            new("kulit", "Kulit", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_kulit", "Keterangan Kulit", Maks: 50),
+            new("kepala", "Kepala", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_kepala", "Keterangan Kepala", Maks: 50),
+            new("mata", "Mata", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_mata", "Keterangan Mata", Maks: 50),
+            new("telinga", "Telinga", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_telinga", "Keterangan Telinga", Maks: 50),
+            new("hidung", "Hidung", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_hidung", "Keterangan Hidung", Maks: 50),
+            new("mulut", "Mulut", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_mulut", "Keterangan Mulut", Maks: 50),
+            new("tenggorokan", "Tenggorokan", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_tenggorokan", "Keterangan Tenggorokan", Maks: 50),
+            new("leher", "Leher", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_leher", "Keterangan Leher", Maks: 50),
+            new("thorax", "Thorax", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_thorax", "Keterangan Thorax", Maks: 50),
+            new("abdomen", "Abdomen", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_abdomen", "Keterangan Abdomen", Maks: 50),
+            new("genitalia", "Genitalia", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_genitalia", "Keterangan Genitalia", Maks: 50),
+            new("anus", "Anus", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_anus", "Keterangan Anus", Maks: 50),
+            new("muskulos", "Muskulos", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_muskulos", "Keterangan Muskulos", Maks: 50),
+            new("ekstrimitas", "Ekstrimitas", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_ekstrimitas", "Keterangan Ekstrimitas", Maks: 50),
+            new("paru", "Paru", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_paru", "Keterangan Paru", Maks: 50),
+            new("refleks", "Refleks", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_refleks", "Keterangan Refleks", Maks: 50),
+            new("kelainan_lainnya", "Kelainan Lainnya", Maks: 80),
+            new("pemeriksaan_regional", "Regional", Maks: 500),
+            new("lab", "Lab", Maks: 500),
+            new("radiologi", "Radiologi", Maks: 500),
+            new("penunjanglainnya", "Penunjanglainnya", Maks: 500),
+            new("diagnosis", "Diagnosis", Maks: 500),
+            new("tata", "Tata", Maks: 2000),
+            new("edukasi", "Edukasi", Maks: 1000),
+        ])
+    {
+        SatuPerKunjungan = true,
+        Hitung = isi =>
+        {
+            var form = FormKlinisKatalog.Cari(Kode)!;
+            var total = 0;
+            foreach (var kolom in new[] { "frekuensi_napas", "retraksi", "sianosis", "jalan_masuk_udara", "grunting" })
+            {
+                var pilihan = form.Isian.First(x => x.Kolom == kolom).Pilihan!;
+                var nilai = Math.Max(0, Array.IndexOf(pilihan, isi.TryGetValue(kolom, out var v) ? v : ""));
+                isi["nilai_" + kolom] = nilai.ToString();
+                total += nilai;
+            }
+            isi["total_down_score"] = total.ToString();
+        },
+    };
+}

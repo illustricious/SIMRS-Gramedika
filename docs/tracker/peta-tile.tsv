@@ -789,7 +789,7 @@ M	btnPenilaianAwalMedisIGD	Awal Medis IGD	RMPenilaianAwalMedisIGD	ya	formulir	tu
 M	btnPenilaianAwalMedisRalanIGDPsikiatri	Awal Medis IGD Psikiatri	RMPenilaianAwalMedisIGDPsikiatri	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisRalan	Awal Medis Ralan Umum	RMPenilaianAwalMedisRalanDewasa	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisRanap	Awal Medis Ranap Umum	RMPenilaianAwalMedisRanapDewasa	ya	formulir	tulis ada
-M	btnPenilaianAwalMedisRanapNeonatus	Awal Medis Ranap Neonatus	RMPenilaianAwalMedisRanapNeonatus	ya	baca saja	hanya baca
+M	btnPenilaianAwalMedisRanapNeonatus	Awal Medis Ranap Neonatus	RMPenilaianAwalMedisRanapNeonatus	ya	formulir	tulis sebagian
 M	btnPenilaianBayiBaruLahir	Pengkajian Bayi Baru Lahir	RMPenilaianBayiBaruLahir	ya	baca saja	hanya baca
 M	btnPenilaianAwalMedisRalanBayi	Awal Medis Ralan Bayi/Anak	RMPenilaianAwalMedisRalanAnak	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisRalanKandungan	Awal Medis Ralan Kandungan	RMPenilaianAwalMedisRalanKandungan	ya	formulir	tulis ada

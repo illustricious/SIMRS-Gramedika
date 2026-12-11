@@ -535,6 +535,16 @@ public sealed class FormKlinisTests
     }
 
     [Fact]
+    public void MedisRanapNeonatusMenghitungDownScore()
+    {
+        var form = FormKlinisKatalog.Cari("btnPenilaianAwalMedisRanapNeonatus")!;
+        var isi = new Dictionary<string, string> { ["frekuensi_napas"] = "> 80", ["retraksi"] = "Retraksi Ringan", ["grunting"] = "Dapat Didengar Dengan Stetoskop" };
+        form.Hitung!(isi);
+        Assert.Equal("2", isi["nilai_frekuensi_napas"]);
+        Assert.Equal("4", isi["total_down_score"]);
+    }
+
+    [Fact]
     public void SetiapFormulirTerhubungKeDaftarDanHakTile()
     {
         Assert.Equal(FormKlinisKatalog.Semua.Count, FormKlinisKatalog.Semua.Select(f => f.Tile).Distinct().Count());
