@@ -11,14 +11,14 @@ Gramedika, tetapi validasi, jurnal, cetak dan cabang layarnya belum tentu setara
 
 | Ukuran | Ada | Total | Persen |
 |---|---:|---:|---:|
-| Pasangan tabel dan aksi tulis (tambah/ubah/hapus) yang dilakukan jendela Java | 1461 | 2202 | 66% |
-| Tabel yang ditulis jendela Java dan juga ditulis Gramedika | 654 | 980 | 67% |
-| Jendela Java yang menulis data, seluruh tulisannya ada | 448 | 743 | 60% |
-| Jendela Java yang menulis data, minimal sebagian ada | 625 | 743 | 84% |
+| Pasangan tabel dan aksi tulis (tambah/ubah/hapus) yang dilakukan jendela Java | 1469 | 2202 | 67% |
+| Tabel yang ditulis jendela Java dan juga ditulis Gramedika | 657 | 980 | 67% |
+| Jendela Java yang menulis data, seluruh tulisannya ada | 450 | 743 | 61% |
+| Jendela Java yang menulis data, minimal sebagian ada | 628 | 743 | 85% |
 
 Angka di atas tidak memasukkan bridging, tabel sementara, catatan sistem, jurnal dan riwayat stok.
 
-Dari 448 jendela yang seluruh tulisannya ada, 200 tercakup oleh layar master generik (tambah/ubah/hapus satu tabel).
+Dari 450 jendela yang seluruh tulisannya ada, 200 tercakup oleh layar master generik (tambah/ubah/hapus satu tabel).
 
 ## Jendela alur inti
 
@@ -26,12 +26,12 @@ Aksi tulis adalah pasangan tabel dan tambah/ubah/hapus. "Ada" di sini juga batas
 
 | Jendela | Status | Aksi tulis ada | Contoh tabel yang aksinya belum ada |
 |---|---:|---:|---:|
-| DlgReg | tulis sebagian | 81/187 | aturan_pakai, bayar_detail_periksa_lab_perujuk, bayar_detail_periksa_lab, bayar_operasi_dokter_anak, bayar_operasi_dokter_anestesi, bayar_operasi_dokter_pjanak |
-| DlgIGD | tulis sebagian | 79/165 | aturan_pakai, bayar_detail_periksa_lab_perujuk, bayar_detail_periksa_lab, bayar_operasi_dokter_anak, bayar_operasi_dokter_anestesi, bayar_operasi_dokter_pjanak |
+| DlgReg | tulis sebagian | 83/187 | aturan_pakai, bayar_detail_periksa_lab_perujuk, bayar_detail_periksa_lab, bayar_operasi_dokter_anak, bayar_operasi_dokter_anestesi, bayar_operasi_dokter_pjanak |
+| DlgIGD | tulis sebagian | 81/165 | aturan_pakai, bayar_detail_periksa_lab_perujuk, bayar_detail_periksa_lab, bayar_operasi_dokter_anak, bayar_operasi_dokter_anestesi, bayar_operasi_dokter_pjanak |
 | DlgRawatJalan | tulis ada | 20/20 | - |
 | DlgRawatInap | tulis ada | 18/18 | - |
 | DlgKamarInap | tulis ada | 11/11 | - |
-| DlgKasirRalan | tulis sebagian | 127/236 | aturan_pakai, bayar_detail_periksa_lab_perujuk, bayar_detail_periksa_lab, bayar_operasi_dokter_anak, bayar_operasi_dokter_anestesi, bayar_operasi_dokter_pjanak |
+| DlgKasirRalan | tulis sebagian | 129/236 | aturan_pakai, bayar_detail_periksa_lab_perujuk, bayar_detail_periksa_lab, bayar_operasi_dokter_anak, bayar_operasi_dokter_anestesi, bayar_operasi_dokter_pjanak |
 | DlgBilingRalan | tulis sebagian | 22/27 | tagihan_bpd_jabar, tagihan_bpd_jateng, tagihan_bpd_papua, tagihan_briva, tagihan_mandiri |
 | DlgBilingRanap | tulis sebagian | 25/30 | tagihan_bpd_jabar, tagihan_bpd_jateng, tagihan_bpd_papua, tagihan_briva, tagihan_mandiri |
 | DlgPeriksaLaboratorium | tulis ada | 6/6 | - |
@@ -41,7 +41,7 @@ Aksi tulis adalah pasangan tabel dan tambah/ubah/hapus. "Ada" di sini juga batas
 
 ## Sisa pekerjaan menurut jenis
 
-Jendela yang menulis data dan belum seluruhnya ada: 295. Setiap jendela dihitung sekali, pada baris pertama yang cocok.
+Jendela yang menulis data dan belum seluruhnya ada: 293. Setiap jendela dihitung sekali, pada baris pertama yang cocok.
 
 | Jenis | Jendela | Di antaranya sebagian | Dibuka dari alur inti |
 |---|---:|---:|---:|
@@ -51,15 +51,15 @@ Jendela yang menulis data dan belum seluruhnya ada: 295. Setiap jendela dihitung
 | Formulir rekam medis dengan tabel tambahan | 33 | 33 | 29 |
 | Surat dan persetujuan | 25 | 11 | 16 |
 | Restore data terhapus | 15 | 13 | 0 |
-| Lainnya (master, permintaan, pengaturan, pelayanan) | 124 | 60 | 21 |
+| Lainnya (master, permintaan, pengaturan, pelayanan) | 122 | 61 | 19 |
 
 ## Semua jendela Java
 
 | Status | Jendela |
 |---|---:|
-| tulis ada | 448 |
-| tulis sebagian | 177 |
-| hanya baca | 115 |
+| tulis ada | 450 |
+| tulis sebagian | 178 |
+| hanya baca | 112 |
 | baca ada | 506 |
 | baca sebagian | 11 |
 | belum ada | 4 |
@@ -80,7 +80,7 @@ Jendela yang menulis data dan belum seluruhnya ada: 295. Setiap jendela dihitung
 | ipsrs | 43 | 22 | 3 | 0 | 19 | 0 | 13% |
 | kepegawaian | 73 | 44 | 44 | 0 | 0 | 0 | 100% |
 | keuangan | 168 | 71 | 34 | 23 | 12 | 2 | 74% |
-| laporan | 107 | 11 | 3 | 1 | 7 | 0 | 26% |
+| laporan | 107 | 11 | 5 | 2 | 4 | 0 | 56% |
 | parkir | 3 | 2 | 2 | 0 | 0 | 0 | 100% |
 | pcraicra | 12 | 10 | 0 | 9 | 1 | 0 | 51% |
 | permintaan | 17 | 17 | 11 | 6 | 0 | 0 | 79% |
@@ -88,7 +88,7 @@ Jendela yang menulis data dan belum seluruhnya ada: 295. Setiap jendela dihitung
 | rekammedis | 252 | 228 | 189 | 39 | 0 | 0 | 88% |
 | restore | 18 | 18 | 3 | 13 | 2 | 0 | 54% |
 | setting | 34 | 30 | 18 | 11 | 1 | 0 | 79% |
-| simrskhanza | 71 | 54 | 25 | 22 | 7 | 0 | 52% |
+| simrskhanza | 71 | 54 | 25 | 22 | 7 | 0 | 53% |
 | smsui | 3 | 0 | 0 | 0 | 0 | 0 | - |
 | surat | 47 | 43 | 18 | 11 | 14 | 0 | 36% |
 | toko | 34 | 24 | 3 | 16 | 5 | 0 | 18% |
@@ -164,7 +164,7 @@ membuka jendela itu, lalu jumlah pembuka. Urutan ini ukuran keterhubungan, bukan
 | DlgCariObat2 | inventory | 4 | 6 | pcare_obat_diberikan tambah |
 | DlgCariTagihanOperasi | simrskhanza | 4 | 6 | operasi ubah |
 | SuratPernyataanMemilihDPJP | surat | 4 | 6 | antripernyataanmemilihdpjp tambah, bukti_surat_pernyataan_memilih_dpjp_saksikeluarga hapus, bukti_surat_pernyataan_memilih_dpjp hapus, surat_pernyataan_memilih_dpjp hapus, surat_pernyataan_memilih_dpjp tambah (+1) |
-| DlgDataInsidenKeselamatan | laporan | 4 | 5 | insiden_keselamatan_pasien hapus, insiden_keselamatan_pasien tambah, insiden_keselamatan_pasien ubah |
+| DlgDataInsidenKeselamatan | laporan | 4 | 5 | insiden_keselamatan_pasien ubah |
 | RMPenilaianAwalKeperawatanIGD | rekammedis | 4 | 5 | penilaian_awal_keperawatan_igd_masalah hapus, penilaian_awal_keperawatan_igd_masalah tambah, penilaian_awal_keperawatan_ralan_rencana_igd hapus, penilaian_awal_keperawatan_ralan_rencana_igd tambah |
 | RMTriaseIGD | rekammedis | 4 | 5 | data_triase_igddetail_skala1 hapus, data_triase_igddetail_skala2 hapus, data_triase_igddetail_skala3 hapus, data_triase_igddetail_skala4 hapus, data_triase_igddetail_skala5 hapus (+4) |
 | SuratPengajuanCutiPerawatan | surat | 4 | 5 | antripengajuancutiperawatan hapus, antripengajuancutiperawatan tambah, bukti_surat_pengajuan_cuti_pasien hapus, surat_pengajuan_cuti_pasien hapus, surat_pengajuan_cuti_pasien tambah (+1) |
@@ -223,7 +223,7 @@ melakukannya. Perlu diperiksa satu per satu; 16 jendela.
 
 ## Tabel yang sama sekali belum pernah ditulis
 
-326 tabel. Tiga puluh yang paling banyak dipakai jendela Java: `pembayaran_pihak_ke3_bankmandiri` (15), `utd_stok_medis` (7), `utd_stok_penunjang` (7), `riwayat_persalinan_pasien` (6), `inventaris` (5), `pcare_obat_diberikan` (5), `resep_luar` (5), `returpasien` (5), `data_hais` (4), `data_klasifikasi_pasien_ranap` (4), `detail_penagihan_piutang` (4), `insiden_keselamatan_pasien` (4), `pcare_tindakan_ralan_diberikan` (4), `pcare_tindakan_ranap_diberikan` (4), `penilaian_awal_keperawatan_gigi_masalah` (4), `penilaian_awal_keperawatan_igd_masalah` (4), `penilaian_awal_keperawatan_mata_masalah` (4), `penilaian_awal_keperawatan_ralan_bayi_masalah` (4), `penilaian_awal_keperawatan_ralan_masalah` (4), `penilaian_awal_keperawatan_ralan_rencana` (4), `tokopemesanan` (4), `utd_stok_darah` (4), `berkas_digital_perawatan` (3), `booking_mcu_perusahaan` (3), `bridging_inhealth` (3), `bridging_sep` (3), `bridging_sep_internal` (3), `bridging_surat_pri_bpjs` (3), `data_tb` (3), `inacbg_klaim_baru2` (3).
+323 tabel. Tiga puluh yang paling banyak dipakai jendela Java: `pembayaran_pihak_ke3_bankmandiri` (15), `utd_stok_medis` (7), `utd_stok_penunjang` (7), `riwayat_persalinan_pasien` (6), `inventaris` (5), `pcare_obat_diberikan` (5), `resep_luar` (5), `returpasien` (5), `detail_penagihan_piutang` (4), `pcare_tindakan_ralan_diberikan` (4), `pcare_tindakan_ranap_diberikan` (4), `penilaian_awal_keperawatan_gigi_masalah` (4), `penilaian_awal_keperawatan_igd_masalah` (4), `penilaian_awal_keperawatan_mata_masalah` (4), `penilaian_awal_keperawatan_ralan_bayi_masalah` (4), `penilaian_awal_keperawatan_ralan_masalah` (4), `penilaian_awal_keperawatan_ralan_rencana` (4), `tokopemesanan` (4), `utd_stok_darah` (4), `berkas_digital_perawatan` (3), `booking_mcu_perusahaan` (3), `bridging_inhealth` (3), `bridging_sep` (3), `bridging_sep_internal` (3), `bridging_surat_pri_bpjs` (3), `data_tb` (3), `inacbg_klaim_baru2` (3), `inacbg_noklaim_corona` (3), `pcare_kunjungan_umum` (3), `pcare_pendaftaran` (3).
 
 ## Batas analisis
 

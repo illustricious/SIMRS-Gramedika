@@ -720,15 +720,15 @@ M	btnCatatanPasien	Catatan Pasien	DlgLhtCatatanPasien	tidak	baca saja	baca ada
 M	btnPasienMati	Pasien Meninggal	DlgPasienMati	ya	baca saja	tulis ada
 M	btnDiagnosa	Diagnosa Pasien	DlgDiagnosaPenyakit	tidak	baca saja	baca ada
 M	btnInsidenKeselamatan	Insiden Keselamatan	DlgInsidenKeselamatan	ya	master	tulis sebagian
-M	btnDataHAIs	Data HAIs	DlgDataHAIs	ya	baca saja	hanya baca
-M	btnKlasifikasiPasienRanap	Klasifikasi Pasien Ranap	DlgDataKlasifikasiPasienRanap	ya	baca saja	hanya baca
+M	btnDataHAIs	Data HAIs	DlgDataHAIs	ya	baca saja	tulis ada
+M	btnKlasifikasiPasienRanap	Klasifikasi Pasien Ranap	DlgDataKlasifikasiPasienRanap	ya	baca saja	tulis ada
 M	btnSOAPPerawatan	SOAP Perawatan	DlgSOAPPerawatan	tidak	baca saja	baca ada
 M	btnSOAPRalanAnggotaPolri	SOAP Ralan Anggota POLRI	DlgSOAPRalanAggotaPolri	tidak	baca saja	baca ada
 M	btnSOAPRanapAnggotaPolri	SOAP Ranap Anggota POLRI	DlgSOAPRanapAggotaPolri	tidak	baca saja	baca ada
 M	btnSOAPRalanAnggotaTNI	SOAP Ralan Anggota TNI	DlgSOAPRalanAggotaTNI	tidak	baca saja	baca ada
 M	btnSOAPRanapAnggotaTNI	SOAP Ranap Anggota TNI	DlgSOAPRanapAggotaTNI	tidak	baca saja	baca ada
 M	btnRiwayatKamarPasien	Riwayat Kamar Pasien	RMRiwayatKamarPasien	tidak	baca saja	baca ada
-M	btnInsidenKeselamatanPasien	Data Insiden Keselamatan	DlgDataInsidenKeselamatan	ya	baca saja	hanya baca
+M	btnInsidenKeselamatanPasien	Data Insiden Keselamatan	DlgDataInsidenKeselamatan	ya	baca saja	tulis sebagian
 M	btnSirkulasiBerkas	Peminjaman Berkas RM	DlgSirkulasiBerkas	ya	baca saja	hanya baca
 M	btnResume	Riwayat Perawatan	RMRiwayatPerawatan	tidak	baca saja	baca sebagian
 M	btnRetensiRM	Retensi Berkas R.M.	DlgRetensi	tidak	baca saja	tanpa data

@@ -638,6 +638,8 @@ public partial class MainWindow : Window
         {
             var daftar = new Modules.Shared.ReportView(reportM);
             if (FormKlinisUntuk(key) is { } formulir) PasangFormulir(daftar, formulir);
+            if (SimrsGramedika.Data.RekamMedis.CatatanRanap.Cari(key) is { } catatan && _user?.HasPermission(catatan.Izin) == true)
+                PasangCatatanRanap(daftar, catatan);
             if (key == "btnSkriningMPPFormA")
                 daftar.TambahAksi("Kelola Master Masalah MPP", async _ =>
                 {
@@ -736,6 +738,40 @@ public partial class MainWindow : Window
                 await daftar.ReloadAsync();
             });
         });
+
+    /// <summary>Tambah, ubah dan hapus catatan ranap tanpa pemilik (HAIs, klasifikasi, insiden) di atas daftar baca-saja.</summary>
+    private void PasangCatatanRanap(Modules.Shared.ReportView daftar, SimrsGramedika.Data.RekamMedis.CatatanRanap spec)
+    {
+        var repo = new SimrsGramedika.Data.RekamMedis.CatatanRanapRepository(SimrsGramedika.Config.DatabaseSettings.Load());
+
+        daftar.TambahAksi("Tambah", async _ =>
+        {
+            var queries = new SimrsGramedika.Data.MenuA.MenuAQueries(SimrsGramedika.Config.DatabaseSettings.Load());
+            var pasien = await Controls.SearchPickerDialog.ShowAsync<SimrsGramedika.Data.Sql.Row>(this, "Pilih Kunjungan",
+                q => queries.CariPasienAsync(q, true),
+                r => $"{r.S("no_rawat")}  •  {r.S("no_rkm_medis")}  •  {r.S("nm_pasien")}");
+            if (pasien is null) return;
+            if (await Modules.RekamMedis.CatatanRanapDialog.TampilkanAsync(this, spec, repo, _user!, pasien.S("no_rawat"), pasien.S("nm_pasien"), null))
+                await daftar.ReloadAsync();
+        });
+
+        if (spec.BisaUbah)
+            daftar.TambahAksi("Ubah", async row =>
+            {
+                if (row is null || row.S("no_rawat").Length == 0) throw new InvalidOperationException("Pilih baris yang akan diubah.");
+                if (await Modules.RekamMedis.CatatanRanapDialog.TampilkanAsync(this, spec, repo, _user!, row.S("no_rawat"), row.S("nm_pasien"), row))
+                    await daftar.ReloadAsync();
+            });
+
+        daftar.TambahAksi("Hapus", async row =>
+        {
+            if (row is null || row.S("no_rawat").Length == 0) throw new InvalidOperationException("Pilih baris yang akan dihapus.");
+            if (!await Modules.Shared.Dialogs.ConfirmAsync(this, "Hapus Data", $"Hapus {spec.Judul} untuk {row.S("no_rawat")} ({row.S("nm_pasien")})?")) return;
+            var kunci = spec.Kunci.ToDictionary(k => k, k => row.S(k));
+            await repo.HapusAsync(_user!, spec, row.S("no_rawat"), kunci);
+            await daftar.ReloadAsync();
+        });
+    }
 
     private async System.Threading.Tasks.Task OpenPageAsync(Modules.Shared.PageView view)
     {

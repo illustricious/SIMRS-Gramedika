@@ -223,6 +223,10 @@ const manual = {
   'SimrsGramedika.Data/Keuangan/ValidasiTagihanRepository.cs': [
     ['bayar_pemesanan bayar_pemesanan_non_medis bayar_pemesanan_inventaris bayar_pemesanan_dapur', [T]],
     ['pemesanan ipsrspemesanan inventaris_pemesanan dapurpemesanan titip_faktur ipsrs_titip_faktur inventaris_titip_faktur dapur_titip_faktur', [U]]],
+  // Catatan ranap tanpa pemilik (HAIs, klasifikasi, insiden): tabel dari spesifikasi tetap CatatanRanap; HAIs dan klasifikasi bisa diubah, insiden tidak.
+  'SimrsGramedika.Data/RekamMedis/CatatanRanap.cs': [
+    ['data_hais data_klasifikasi_pasien_ranap', [T, U, H]],
+    ['insiden_keselamatan_pasien', [T, H]]],
   // Bayar JM dokter: header bayar_jm_dokter dan 17 jenis baris bayar_* (ralan, ranap, lab, radiologi, operasi); nama tabel dari daftar tetap.
   'SimrsGramedika.Data/Keuangan/BayarJMDokterRepository.cs': [
     ['bayar_jm_dokter', [T]],
