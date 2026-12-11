@@ -1,0 +1,163 @@
+namespace SimrsGramedika.Data.RekamMedis;
+
+/// <summary>Pengkajian awal keperawatan rawat jalan psikiatri (<c>RMPenilaianAwalKeperawatanRalanPsikiatri.java</c>).</summary>
+public static class FormKeperawatanRalanPsikiatri
+{
+    private static string Ambil(IDictionary<string, string> isi, string kolom) => isi.TryGetValue(kolom, out var v) ? v : "";
+
+    public static readonly FormKlinis PenilaianAwal = new(
+        "btnPenilaianAwalKeperawatanRalanPsikiatri", "Pengkajian Awal Keperawatan Rawat Jalan Psikiatri",
+        "penilaian_awal_keperawatan_ralan_psikiatri", "penilaian_awal_keperawatan_psikiatri", PemilikForm.Petugas,
+        [
+            new("informasi", "Informasi", Pilihan: ["Autoanamnesis", "Alloanamnesis"], Bagian: "I. Riwayat Kesehatan"),
+            new("keluhan_utama", "Keluhan Utama", Maks: 500, Wajib: true),
+            new("rkd_sakit_sejak", "Rkd Sakit Sejak", Maks: 8),
+            new("rkd_keluhan", "Keluhan (Riwayat Kejiwaan)", Maks: 500, Wajib: true),
+            new("rkd_berobat", "Rkd Berobat", Pilihan: ["Tidak", "Ya, Alternatif", "Ya, RS", "Ya, Puskesmas"]),
+            new("rkd_hasil_pengobatan", "Rkd Hasil Pengobatan", Pilihan: ["Berhasil", "Tidak Berhasil"]),
+            new("fp_putus_obat", "Fp Putus Obat", Pilihan: ["Tidak", "Ya"]),
+            new("ket_putus_obat", "Ket Putus Obat", Maks: 50),
+            new("fp_ekonomi", "Fp Ekonomi", Pilihan: ["Tidak", "Ya"]),
+            new("ket_masalah_ekonomi", "Ket Masalah Ekonomi", Maks: 50),
+            new("fp_masalah_fisik", "Fp Masalah Fisik", Pilihan: ["Tidak", "Ya"]),
+            new("ket_masalah_fisik", "Ket Masalah Fisik", Maks: 50),
+            new("fp_masalah_psikososial", "Fp Masalah Psikososial", Pilihan: ["Tidak", "Ya"]),
+            new("ket_masalah_psikososial", "Ket Masalah Psikososial", Maks: 50),
+            new("rh_keluarga", "Rh Keluarga", Pilihan: ["Tidak", "Ya"]),
+            new("ket_rh_keluarga", "Ket Rh Keluarga", Maks: 50),
+            new("resiko_bunuh_diri", "Resiko Bunuh Diri", Pilihan: ["Tidak", "Ya"]),
+            new("rbd_ide", "Rbd Ide", Pilihan: ["Tidak", "Ya"]),
+            new("ket_rbd_ide", "Ket Rbd Ide", Maks: 50),
+            new("rbd_rencana", "Rbd Rencana", Pilihan: ["Tidak", "Ya"]),
+            new("ket_rbd_rencana", "Ket Rbd Rencana", Maks: 50),
+            new("rbd_alat", "Rbd Alat", Pilihan: ["Tidak", "Ya"]),
+            new("ket_rbd_alat", "Ket Rbd Alat", Maks: 50),
+            new("rbd_percobaan", "Rbd Percobaan", Pilihan: ["Tidak", "Ya"]),
+            new("ket_rbd_percobaan", "Ket Rbd Percobaan", Maks: 15),
+            new("rbd_keinginan", "Rbd Keinginan", Pilihan: ["Tidak", "Ya"]),
+            new("ket_rbd_keinginan", "Ket Rbd Keinginan", Maks: 100),
+            new("rpo_penggunaan", "Rpo Penggunaan", Pilihan: ["Tidak", "Ya"]),
+            new("ket_rpo_penggunaan", "Ket Rpo Penggunaan", Maks: 20),
+            new("rpo_efek_samping", "Rpo Efek Samping", Pilihan: ["Tidak", "Ya"]),
+            new("ket_rpo_efek_samping", "Ket Rpo Efek Samping", Maks: 20),
+            new("rpo_napza", "Rpo Napza", Pilihan: ["Tidak", "Ya"]),
+            new("ket_rpo_napza", "Ket Rpo Napza", Maks: 25),
+            new("ket_lama_pemakaian", "Ket Lama Pemakaian", Maks: 8),
+            new("ket_cara_pemakaian", "Ket Cara Pemakaian", Maks: 15),
+            new("ket_latar_belakang_pemakaian", "Ket Latar Belakang Pemakaian", Maks: 60),
+            new("rpo_penggunaan_obat_lainnya", "Rpo Penggunaan Obat Lainnya", Pilihan: ["Tidak", "Ya"]),
+            new("ket_penggunaan_obat_lainnya", "Ket Penggunaan Obat Lainnya", Maks: 20),
+            new("ket_alasan_penggunaan", "Ket Alasan Penggunaan", Maks: 65),
+            new("rpo_alergi_obat", "Rpo Alergi Obat", Pilihan: ["Tidak", "Ya"]),
+            new("ket_alergi_obat", "Ket Alergi Obat", Maks: 25),
+            new("rpo_merokok", "Rpo Merokok", Pilihan: ["Tidak", "Ya"]),
+            new("ket_merokok", "Ket Merokok", Maks: 25),
+            new("rpo_minum_kopi", "Rpo Minum Kopi", Pilihan: ["Tidak", "Ya"]),
+            new("ket_minum_kopi", "Ket Minum Kopi", Maks: 25),
+            new("td", "Td", Maks: 8),
+            new("nadi", "Nadi", Maks: 5),
+            new("gcs", "Gcs", Maks: 5),
+            new("rr", "Rr", Maks: 5),
+            new("suhu", "Suhu", Maks: 5),
+            new("pf_keluhan_fisik", "Pf Keluhan Fisik", Pilihan: ["Tidak", "Ya"]),
+            new("ket_keluhan_fisik", "Ket Keluhan Fisik", Maks: 100),
+            new("skala_nyeri", "Skala Nyeri", Pilihan: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]),
+            new("durasi", "Durasi", Maks: 25),
+            new("nyeri", "Nyeri", Pilihan: ["Tidak Ada Nyeri", "Nyeri Akut", "Nyeri Kronis"]),
+            new("provokes", "Provokes", Pilihan: ["Proses Penyakit", "Benturan", "Lain-lain"]),
+            new("ket_provokes", "Ket Provokes", Maks: 40),
+            new("quality", "Quality", Pilihan: ["Seperti Tertusuk", "Berdenyut", "Teriris", "Tertindih", "Tertiban", "Lain-lain"]),
+            new("ket_quality", "Ket Quality", Maks: 50),
+            new("lokasi", "Lokasi", Maks: 50),
+            new("menyebar", "Menyebar", Pilihan: ["Tidak", "Ya"]),
+            new("pada_dokter", "Pada Dokter", Pilihan: ["Tidak", "Ya"]),
+            new("ket_dokter", "Ket Dokter", Maks: 15),
+            new("nyeri_hilang", "Nyeri Hilang", Pilihan: ["Istirahat", "Medengar Musik", "Minum Obat"]),
+            new("ket_nyeri", "Ket Nyeri", Maks: 40),
+            new("bb", "BB (Kg)", Maks: 5),
+            new("tb", "TB (Cm)", Maks: 5),
+            new("bmi", "BMI (Kg/m²)", Maks: 5, Otomatis: true),
+            new("lapor_status_nutrisi", "Lapor Status Nutrisi", Pilihan: ["Ya", "Tidak"]),
+            new("ket_lapor_status_nutrisi", "Ket Lapor Status Nutrisi", Maks: 15),
+            new("sg1", "Sg1", Pilihan: ["Tidak", "Tidak Yakin", "Ya, 1-5 Kg", "Ya, 6-10 Kg", "Ya, 11-15 Kg", "Ya, >15 Kg"]),
+            new("nilai1", "Skrining Gizi 1 (nilai)", Pilihan: ["0", "1", "2", "3", "4"], Awal: "0"),
+            new("sg2", "Sg2", Pilihan: ["Ya", "Tidak"]),
+            new("nilai2", "Skrining Gizi 2 (nilai)", Pilihan: ["0", "1"], Awal: "0"),
+            new("total_hasil", "Total Hasil Skrining Gizi", Otomatis: true),
+            new("resikojatuh", "Resikojatuh", Pilihan: ["Ya", "Tidak"]),
+            new("bjm", "Bjm", Pilihan: ["Ya", "Tidak"]),
+            new("msa", "Msa", Pilihan: ["Ya", "Tidak"]),
+            new("hasil", "Hasil", Pilihan: ["Tidak beresiko (tidak ditemukan a dan b)", "Resiko rendah (ditemukan a/b)", "Resiko tinggi (ditemukan a dan b)"]),
+            new("lapor", "Lapor", Pilihan: ["Ya", "Tidak"]),
+            new("ket_lapor", "Ket Lapor", Maks: 15),
+            new("adl_mandi", "Adl Mandi", Pilihan: ["Mandiri", "Bantuan Minimal", "Bantuan Total"]),
+            new("adl_berpakaian", "Adl Berpakaian", Pilihan: ["Mandiri", "Bantuan Minimal", "Bantuan Total"]),
+            new("adl_makan", "Adl Makan", Pilihan: ["Mandiri", "Bantuan Minimal", "Bantuan Total"]),
+            new("adl_bak", "Adl Bak", Pilihan: ["Mandiri", "Bantuan Minimal", "Bantuan Total"]),
+            new("adl_bab", "Adl Bab", Pilihan: ["Mandiri", "Bantuan Minimal", "Bantuan Total"]),
+            new("adl_hobi", "Adl Hobi", Pilihan: ["Ya", "Tidak"]),
+            new("ket_adl_hobi", "Ket Adl Hobi", Maks: 50),
+            new("adl_sosialisasi", "Adl Sosialisasi", Pilihan: ["Ya", "Tidak"]),
+            new("ket_adl_sosialisasi", "Ket Adl Sosialisasi", Maks: 50),
+            new("adl_kegiatan", "Adl Kegiatan", Pilihan: ["Ya", "Tidak"]),
+            new("ket_adl_kegiatan", "Ket Adl Kegiatan", Maks: 50),
+            new("sk_penampilan", "Sk Penampilan", Pilihan: ["Bersih", "Rapi", "Tidak Rapi", "Kotor", "Tidak Seperti Biasanya", "Pakaian Tidak Sesuai"]),
+            new("sk_alam_perasaan", "Sk Alam Perasaan", Pilihan: ["Sesuai", "Marah", "Putus Asa", "Tertekan", "Sedih", "Labil", "Malu", "Khawatir", "Gembira Berlebihan", "Merasa Tidak Mampu", "Ketakutan", "Tidak Berguna"]),
+            new("sk_pembicaraan", "Sk Pembicaraan", Pilihan: ["Sesuai", "Cepat", "Lambat", "Membisu", "Mendominasi", "Mengancam", "Inkoheren", "Apatis", "Keras", "Gagap", "Tidak Mampu Memulai Pembicaraan"]),
+            new("sk_afek", "Sk Afek", Pilihan: ["Sesuai", "Datar", "Tumpul", "Labil", "Tidak Sesuai"]),
+            new("sk_aktifitas_motorik", "Sk Aktifitas Motorik", Pilihan: ["Normal", "Tegang", "Gelisah", "Lesuh", "Grimasem", "TIK", "Tremor", "Agitasi", "Konfulsif", "Melamun", "Sulit Diarahkan"]),
+            new("sk_gangguan_ringan", "Sk Gangguan Ringan", Pilihan: ["Gangguan Ringan", "Gangguan Bermakna"]),
+            new("sk_proses_pikir", "Sk Proses Pikir", Pilihan: ["Sesuai", "Sirkumsial", "Kehilangan Asosiasi", "Flight Of Ideas", "Bloking", "Pengulangan Pembicaraan", "Tangensial"]),
+            new("sk_orientasi", "Sk Orientasi", Pilihan: ["Tidak", "Ya"]),
+            new("sk_tingkat_kesadaran_orientasi", "Sk Tingkat Kesadaran Orientasi", Pilihan: ["-", "Bingung", "Sedasi", "Waktu", "Stupor", "Tempat", "Orang"]),
+            new("sk_memori", "Sk Memori", Pilihan: ["Ganguan Daya Ingat Jangka Pendek", "Ganguan Daya Ingat Jangka Panjang", "Ganguan Daya Ingat Saat Ini", "Konfabulasi"]),
+            new("sk_interaksi", "Sk Interaksi", Pilihan: ["Kooperatif", "Tidak Kooperatif", "Bermusuhan", "Mudah Tersinggung", "Curiga", "Defensif", "Kontak Mata Kurang"]),
+            new("sk_konsentrasi", "Sk Konsentrasi", Pilihan: ["Konsentrasi Baik", "Mudah Beralih", "Tidak Mampu Berkonsentrasi", "Tidak Mampu Berhitung Sederhana"]),
+            new("sk_persepsi", "Sk Persepsi", Pilihan: ["Halusinasi", "Pendengaran", "Penghidung", "Penglihatan", "Pengecapan", "Perabaan"]),
+            new("ket_sk_persepsi", "Ket Sk Persepsi", Maks: 70),
+            new("sk_isi_pikir", "Sk Isi Pikir", Pilihan: ["Sesuai", "Obsesi", "Fobia", "Hipokondria", "Depersonalisasi", "Pikiran Magis", "Ide Yang Terkait", "Waham"]),
+            new("sk_waham", "Sk Waham", Pilihan: ["Kebesaran", "Curiga", "Agama", "Nihilistik"]),
+            new("ket_sk_waham", "Ket Sk Waham", Maks: 100),
+            new("sk_daya_tilik_diri", "Sk Daya Tilik Diri", Pilihan: ["Mengingkari Penyakit Yang Diderita", "Menyalahkan Hal-hal Diluar Dirinya"]),
+            new("ket_sk_daya_tilik_diri", "Ket Sk Daya Tilik Diri", Maks: 100),
+            new("kk_pembelajaran", "Kk Pembelajaran", Pilihan: ["Tidak", "Ya"]),
+            new("ket_kk_pembelajaran", "Ket Kk Pembelajaran", Pilihan: ["-", "Pendengaran", "Penglihatan", "Kognitif", "Fisik", "Budaya", "Emosi", "Bahasa", "Lainnya"]),
+            new("ket_kk_pembelajaran_lainnya", "Ket Kk Pembelajaran Lainnya", Maks: 50),
+            new("kk_Penerjamah", "Kk Penerjamah", Pilihan: ["Tidak", "Ya"]),
+            new("ket_kk_penerjamah_Lainnya", "Ket Kk Penerjamah Lainnya", Maks: 50),
+            new("kk_bahasa_isyarat", "Kk Bahasa Isyarat", Pilihan: ["Tidak", "Ya"]),
+            new("kk_kebutuhan_edukasi", "Kk Kebutuhan Edukasi", Pilihan: ["Diagnosa Dan Manajemen Penyakit", "Obat-obatan/Terapi", "Diet Dan Nutrisi", "Tindakan Keperawatan", "Rehabilitasi", "Manajemen Nyeri", "Lain-lain"]),
+            new("ket_kk_kebutuhan_edukasi", "Ket Kk Kebutuhan Edukasi", Maks: 50),
+            new("rencana", "Rencana Keperawatan Lainnya", Maks: 200),
+        ])
+    {
+        KolomPemilikKhusus = "nip",
+        SatuPerKunjungan = true,
+        Rincian =
+        [
+            new("penilaian_awal_keperawatan_ralan_masalah_psikiatri", "kode_masalah", "Masalah Keperawatan",
+                "SELECT kode_masalah AS kode,nama_masalah AS nama FROM master_masalah_keperawatan_psikiatri ORDER BY kode_masalah",
+                "btnMasterMasalahKeperawatanPsikiatri"),
+            new("penilaian_awal_keperawatan_ralan_rencana_psikiatri", "kode_rencana", "Rencana Keperawatan",
+                "SELECT kode_rencana AS kode,rencana_keperawatan AS nama,kode_masalah AS induk FROM master_rencana_keperawatan_psikiatri ORDER BY kode_rencana",
+                "btnMasterRencanaKeperawatanPsikiatri", "penilaian_awal_keperawatan_ralan_masalah_psikiatri"),
+        ],
+        Hitung = isi =>
+        {
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            if (decimal.TryParse(Ambil(isi, "bb"), System.Globalization.NumberStyles.Any, inv, out var bb)
+                && decimal.TryParse(Ambil(isi, "tb"), System.Globalization.NumberStyles.Any, inv, out var tb) && tb > 0)
+            {
+                var meter = tb / 100m;
+                var bmi = Math.Round(bb / (meter * meter), 1).ToString(inv);
+                if (bmi.Length > 5) bmi = Math.Round(bb / (meter * meter), 0).ToString(inv);
+                isi["bmi"] = bmi.Length > 5 ? "" : bmi; // kolom Khanza hanya 5 karakter
+            }
+            else
+                isi["bmi"] = "";
+            var n1 = int.TryParse(Ambil(isi, "nilai1"), out var a) ? a : 0;
+            var n2 = int.TryParse(Ambil(isi, "nilai2"), out var b) ? b : 0;
+            isi["total_hasil"] = (n1 + n2).ToString();
+        },
+    };
+}
