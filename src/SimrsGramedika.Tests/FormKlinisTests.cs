@@ -440,6 +440,26 @@ public sealed class FormKlinisTests
 
     /// <summary>Tile formulir harus punya daftar Menu M yang membawa No. Rawat dan permission tile yang sama.</summary>
     [Fact]
+    public void KeperawatanRanapUmumMenghitungMorseSydneyDanGizi()
+    {
+        var form = FormKlinisKatalog.Cari("btnPenilaianAwalKeperawatanRanap")!;
+        Assert.Equal("nip1", form.KolomPemilik);
+        var isi = new Dictionary<string, string>
+        {
+            ["penilaian_jatuhmorse_skala1"] = "Ya", ["penilaian_jatuhmorse_skala3"] = "Berpegangan Pada Perabot", ["penilaian_jatuhmorse_skala5"] = "Lemah",
+            ["penilaian_jatuhsydney_skala1"] = "Ya", ["penilaian_jatuhsydney_skala4"] = "Ya", ["penilaian_jatuhsydney_skala11"] = "Ya",
+            ["skrining_gizi1"] = "Ya 11-15 kg", ["skrining_gizi2"] = "Ya",
+        };
+        form.Hitung!(isi);
+        Assert.Equal("65", isi["penilaian_jatuhmorse_totalnilai"]);
+        Assert.Equal("8", isi["penilaian_jatuhsydney_totalnilai"]);
+        Assert.Equal("3", isi["nilai_gizi1"]);
+        Assert.Equal("4", isi["nilai_total_gizi"]);
+        Assert.Contains("Risiko Tinggi", form.Keterangan!(isi));
+        Assert.Contains("Risiko Sedang (> 4)", form.Keterangan!(isi));
+    }
+
+    [Fact]
     public void SetiapFormulirTerhubungKeDaftarDanHakTile()
     {
         Assert.Equal(FormKlinisKatalog.Semua.Count, FormKlinisKatalog.Semua.Select(f => f.Tile).Distinct().Count());

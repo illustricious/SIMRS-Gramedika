@@ -283,7 +283,7 @@ public static class FormKlinisKatalog
             FormMcu.PenilaianMcu, FormHemodialisa.PenilaianAwal, FormKeperawatanMata.PenilaianAwal,
             FormKeperawatanRalan.PenilaianAwal, FormKeperawatanGigi.PenilaianAwal, FormKeperawatanIgd.PenilaianAwal,
             FormKeperawatanGeriatri.PenilaianAwal,
-            FormKeperawatanBayiAnak.PenilaianAwal,
+            FormKeperawatanBayiAnak.PenilaianAwal, FormKeperawatanRanap.PenilaianAwal,
             KonselingFarmasi];
 
     public static FormKlinis? Cari(string? tile) => Semua.FirstOrDefault(f => f.Tile == tile);
