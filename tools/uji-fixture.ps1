@@ -94,6 +94,7 @@ $lain = [ordered]@{
     VALIDASI_TAGIHAN = 'ValidasiTagihanTests'
     BEBAN_HUTANG = 'BebanHutangLainTests'
     PIUTANG_JASA = 'PiutangJasaPerusahaanTests'
+    BAYAR_JM = 'BayarJMDokterTests'
 }
 $tabelPenuh = New-Object 'System.Collections.Generic.HashSet[string]'
 $ddlPenuh = ''

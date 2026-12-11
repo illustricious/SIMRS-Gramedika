@@ -556,6 +556,12 @@ public partial class MainWindow : Window
             return;
         }
 
+        if (key == SimrsGramedika.Data.Keuangan.BayarJMDokterRepository.Key)
+        {
+            await OpenPageAsync(new Modules.Keuangan.BayarJMDokterView());
+            return;
+        }
+
         if (key == SimrsGramedika.Data.Keuangan.BebanHutangLainRepository.HutangKey)
         {
             await OpenPageAsync(new Modules.Keuangan.BebanHutangLainView());

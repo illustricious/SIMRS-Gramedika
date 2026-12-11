@@ -508,7 +508,7 @@ K	btnPemberiHutangLain	Pemberi Hutang Lain	KeuanganPemberiHutangLain	ya	master	t
 K	btnBebanHutangLain	Beban Hutang Lain	KeuanganBebanHutangLain	ya	khusus	tulis ada
 K	btnRingkasanBebanHutangLain	Ringkasan Beban Hutang Lain	KeuanganRingkasanBebanHutangLain	tidak	baca saja	baca ada
 K	btnBayarBebanHutangLain	Bayar Beban Hutang Lain	KeuanganBayarBebanHutangLain	ya	khusus	tulis sebagian
-K	btnBayarJMDokter	Bayar JM Dokter	KeuanganBayarJMDokter	ya	baca saja	hanya baca
+K	btnBayarJMDokter	Bayar JM Dokter	KeuanganBayarJMDokter	ya	khusus	tulis sebagian
 K	btnPengajuanBiayaKuangan	Pengajuan Biaya	KeuanganPengajuanBiaya	ya	master	tulis ada
 K	btnPersetujuanPengajuanBiaya	Persetujuan Pengajuan Biaya	KeuanganPersetujuanPengajuanBiaya	ya	master	tulis ada
 K	btnValidasiPersetujuanPengajuanBiaya	Validasi Persetujuan Pengajuan Biaya	KeuanganValidasiPersetujuanPengajuanBiaya	tidak	baca saja	baca ada

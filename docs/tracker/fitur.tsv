@@ -15127,7 +15127,7 @@ tile|K|btnPemberiHutangLain	tile	K > Pemberi Hutang Lain	LegacyMenuCatalog.cs	la
 tile|K|btnBebanHutangLain	tile	K > Beban Hutang Lain	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BebanHutangLainRepository.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnRingkasanBebanHutangLain	tile	K > Ringkasan Beban Hutang Lain	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnBayarBebanHutangLain	tile	K > Bayar Beban Hutang Lain	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BebanHutangLainRepository.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnBayarJMDokter	tile	K > Bayar JM Dokter	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnBayarJMDokter	tile	K > Bayar JM Dokter	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BayarJMDokterRepository.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnPengajuanBiayaKuangan	tile	K > Pengajuan Biaya	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnPersetujuanPengajuanBiaya	tile	K > Persetujuan Pengajuan Biaya	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnValidasiPersetujuanPengajuanBiaya	tile	K > Validasi Persetujuan Pengajuan Biaya	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.

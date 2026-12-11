@@ -141,17 +141,6 @@ public static class MenuKPayablesSpecs
             """,
             [("pemberi", "Pemberi Hutang"), ("jumlah", "Jumlah Hutang"), ("nominal", "Nominal"), ("sisahutang", "Sisa Hutang")],
             ["jumlah", "nominal", "sisahutang"]),
-        ["btnBayarJMDokter"] = R("Bayar JM Dokter", """
-            SELECT b.no_bayar,b.tanggal,d.nm_dokter,b.rawatjalan,b.rawatinap,b.labrawatjalan,b.labrawatinap,
-                   b.radrawatjalan,b.radrawatinap,b.operasiralan,b.operasiranap,b.besar_bayar,b.nama_bayar,b.keterangan
-            FROM bayar_jm_dokter b LEFT JOIN dokter d ON d.kd_dokter=b.kd_dokter
-            WHERE b.tanggal BETWEEN @p1 AND @p2 AND CONCAT_WS(' ',b.no_bayar,b.kd_dokter,d.nm_dokter,b.nama_bayar,b.keterangan) LIKE @p0
-            ORDER BY b.tanggal DESC,b.no_bayar
-            """,
-            [("no_bayar", "No. Bayar"), ("tanggal", "Tanggal"), ("nm_dokter", "Dokter"), ("rawatjalan", "Rawat Jalan"), ("rawatinap", "Rawat Inap"),
-             ("labrawatjalan", "Lab Ralan"), ("labrawatinap", "Lab Ranap"), ("radrawatjalan", "Rad Ralan"), ("radrawatinap", "Rad Ranap"),
-             ("operasiralan", "Operasi Ralan"), ("operasiranap", "Operasi Ranap"), ("besar_bayar", "Dibayar"), ("nama_bayar", "Akun Bayar"),
-             ("keterangan", "Keterangan")], ["besar_bayar"]),
 
         ["btnPiutangObatBelumLunas"] = R("Piutang Obat & BHP Belum Lunas", """
             SELECT h.nota_piutang,h.tgl_piutang,h.tgltempo,h.no_rkm_medis,h.nm_pasien,h.jns_jual,h.uangmuka,h.sisapiutang,h.catatan
