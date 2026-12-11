@@ -545,6 +545,21 @@ public sealed class FormKlinisTests
     }
 
     [Fact]
+    public void BayiBaruLahirMenjumlahkanApgarHanyaBilaLengkap()
+    {
+        var form = FormKlinisKatalog.Cari("btnPenilaianBayiBaruLahir")!;
+        var isi = new Dictionary<string, string>
+        {
+            ["f1"] = "2", ["u1"] = "1", ["t1"] = "1", ["r1"] = "2", ["w1"] = "1",
+            ["f5"] = "2", ["u5"] = "2", ["t5"] = "2", ["r5"] = "2",
+        };
+        form.Hitung!(isi);
+        Assert.Equal("7", isi["n1"]);
+        Assert.Equal("", isi["n5"]);
+        Assert.Equal("", isi["n10"]);
+    }
+
+    [Fact]
     public void SetiapFormulirTerhubungKeDaftarDanHakTile()
     {
         Assert.Equal(FormKlinisKatalog.Semua.Count, FormKlinisKatalog.Semua.Select(f => f.Tile).Distinct().Count());

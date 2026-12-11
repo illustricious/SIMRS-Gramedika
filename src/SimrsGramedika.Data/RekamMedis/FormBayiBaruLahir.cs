@@ -1,0 +1,125 @@
+namespace SimrsGramedika.Data.RekamMedis;
+
+/// <summary>Pengkajian bayi baru lahir (<c>RMPenilaianBayiBaruLahir.java</c>) dengan APGAR 1, 5 dan 10 menit. Riwayat persalinan ibu (per pasien) belum.</summary>
+public static class FormBayiBaruLahir
+{
+    public static readonly FormKlinis Pengkajian = new(
+        "btnPenilaianBayiBaruLahir", "Pengkajian Bayi Baru Lahir", "penilaian_bayi_baru_lahir",
+        "penilaian_bayi_baru_lahir", PemilikForm.Dokter,
+        [
+            new("no_rkm_medis_ibu", "No. RM Ibu", Maks: 15, Wajib: true, Bagian: "Riwayat Maternal"),
+            new("penyakit_diderita_ibu", "Penyakit Diderita Ibu", Pilihan: ["Tidak Ada", "Ada"]),
+            new("keterangan_penyakit_diderita_ibu", "Keterangan Penyakit Diderita Ibu", Maks: 70),
+            new("obat_dikonsumsi_selama_kehamilan", "Obat Dikonsumsi Selama Kehamilan", Maks: 150),
+            new("perawatan_antenatal", "Perawatan Antenatal", Pilihan: ["Ya", "Tidak"]),
+            new("keterangan_perawatan_antenatal", "Keterangan Perawatan Antenatal", Maks: 40),
+            new("terdaftar_ekohort", "Terdaftar Ekohort", Pilihan: ["Ya", "Tidak"]),
+            new("keterangan_terdaftar_ekohort", "Keterangan Terdaftar Ekohort", Maks: 40),
+            new("penyulit_kehamilan", "Penyulit Kehamilan", Pilihan: ["Tidak Ada", "Hiperemesis", "CPD", "Kelainan Letak", "Solutio Placenta", "Placenta Previa", "KPD", "Oligohydramnion", "Polyhydramnion", "Prolaps Tali Pusat", "IUGR", "Pre-eklamsi", "Lainnya"]),
+            new("keterangan_penyulit_kehamilan", "Keterangan Penyulit Kehamilan", Maks: 60),
+            new("alergi", "Alergi", Maks: 60),
+            new("keterangan_lainnya_riwayat_maternal", "Keterangan Lainnya Riwayat Maternal", Maks: 150),
+            new("umur_kehamilan", "Umur Kehamilan", Maks: 30),
+            new("kehamilan", "Kehamilan", Pilihan: ["Tunggal", "Kembar"]),
+            new("keterangan_kehamilan", "Keterangan Kehamilan", Maks: 30),
+            new("urutan_kehamilan", "Urutan Kehamilan", Maks: 4),
+            new("jam_ketuban_pecah", "Jam Ketuban Pecah", Maks: 4),
+            new("menit_ketuban_pecah", "Menit Ketuban Pecah", Maks: 4),
+            new("jumlah_air_ketuban", "Jumlah Air Ketuban", Maks: 20),
+            new("warna_air_ketuban", "Warna Air Ketuban", Maks: 20),
+            new("bau_air_ketuban", "Bau Air Ketuban", Maks: 20),
+            new("letak_bayi", "Letak Bayi", Maks: 70),
+            new("macam_persalinan", "Macam Persalinan", Pilihan: ["Spontan", "Porceps", "Vacum", "Sectio Caesarea", "Lainnya"]),
+            new("keterangan_macam_persalinan", "Keterangan Macam Persalinan", Maks: 40),
+            new("indikasi_persalinan_operatif", "Indikasi Persalinan Operatif", Pilihan: ["Tidak Ada", "Gawat Janin", "SC Sebelumnya", "Kala II Memanjang", "Komplikasi Tali Pusat", "Malposisi", "Gawat Ibu", "CPD", "Lainnya"]),
+            new("keterangan_indikasi_persalinan_operatif", "Keterangan Indikasi Persalinan Operatif", Maks: 50),
+            new("lama_gawat_janin", "Lama Gawat Janin", Maks: 4),
+            new("obat_selama_persalinan", "Obat Selama Persalinan", Maks: 150),
+            new("berat_placenta", "Berat Placenta", Maks: 4),
+            new("kelainan_placenta", "Kelainan Placenta", Maks: 70),
+            new("keterangan_lainnya_riwayat_persalinan", "Keterangan Lainnya Riwayat Persalinan", Maks: 150),
+            new("f1", "APGAR 1 menit: Frekuensi Jantung", Maks: 1),
+            new("u1", "APGAR 1 menit: Usaha Napas", Maks: 1),
+            new("t1", "APGAR 1 menit: Tonus Otot", Maks: 1),
+            new("r1", "APGAR 1 menit: Refleks", Maks: 1),
+            new("w1", "APGAR 1 menit: Warna Kulit", Maks: 1),
+            new("n1", "APGAR 1 menit: Jumlah Nilai", Maks: 2, Otomatis: true),
+            new("f5", "APGAR 5 menit: Frekuensi Jantung", Maks: 1),
+            new("u5", "APGAR 5 menit: Usaha Napas", Maks: 1),
+            new("t5", "APGAR 5 menit: Tonus Otot", Maks: 1),
+            new("r5", "APGAR 5 menit: Refleks", Maks: 1),
+            new("w5", "APGAR 5 menit: Warna Kulit", Maks: 1),
+            new("n5", "APGAR 5 menit: Jumlah Nilai", Maks: 2, Otomatis: true),
+            new("f10", "APGAR 10 menit: Frekuensi Jantung", Maks: 1),
+            new("u10", "APGAR 10 menit: Usaha Napas", Maks: 1),
+            new("t10", "APGAR 10 menit: Tonus Otot", Maks: 1),
+            new("r10", "APGAR 10 menit: Refleks", Maks: 1),
+            new("w10", "APGAR 10 menit: Warna Kulit", Maks: 1),
+            new("n10", "APGAR 10 menit: Jumlah Nilai", Maks: 2, Otomatis: true),
+            new("bblahir", "Berat Badan Lahir (gram)", Maks: 5),
+            new("panjang_badan", "Panjang Badan (cm)", Maks: 5),
+            new("lingkar_kepala", "Lingkar Kepala (cm)", Maks: 5),
+            new("lingkar_dada", "Lingkar Dada (cm)", Maks: 5),
+            new("resusitasi_saat_lahir", "Resusitasi Saat Lahir", Pilihan: ["Tidak", "Rangsang Taktil", "O2", "Ventilasi Dengan Maskre", "Ventilasi Dengan EET", "Lainnya"]),
+            new("keterangan_resusitasi_saat_lahir", "Keterangan Resusitasi Saat Lahir", Maks: 70),
+            new("obat_diberikan_saat_lahir", "Obat Diberikan Saat Lahir", Maks: 150),
+            new("keterangan_lainnya_keadaan_bayi", "Keterangan Lainnya Keadaan Bayi", Maks: 150),
+            new("kondisi_umum", "Kondisi Umum", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_kondisi_umum", "Keterangan Kondisi Umum", Maks: 40),
+            new("kulit", "Kulit", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_kulit", "Keterangan Kulit", Maks: 40),
+            new("kepala", "Kepala", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_kepala", "Keterangan Kepala", Maks: 40),
+            new("leher", "Leher", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_leher", "Keterangan Leher", Maks: 40),
+            new("mata", "Mata", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_mata", "Keterangan Mata", Maks: 40),
+            new("hidung", "Hidung", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_hidung", "Keterangan Hidung", Maks: 40),
+            new("telinga", "Telinga", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_telinga", "Keterangan Telinga", Maks: 40),
+            new("dada", "Dada", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_dada", "Keterangan Dada", Maks: 40),
+            new("paru", "Paru", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_paru", "Keterangan Paru", Maks: 40),
+            new("jantung", "Jantung", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_jantung", "Keterangan Jantung", Maks: 40),
+            new("perut", "Perut", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_perut", "Keterangan Perut", Maks: 40),
+            new("tali_pusat", "Tali Pusat", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_tali_pusat", "Keterangan Tali Pusat", Maks: 40),
+            new("alat_kelamin", "Alat Kelamin", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_alat_kelamin", "Keterangan Alat Kelamin", Maks: 40),
+            new("ruas_tulang_belakang", "Ruas Tulang Belakang", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_ruas_tulang_belakang", "Keterangan Ruas Tulang Belakang", Maks: 40),
+            new("extrimitas", "Extrimitas", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_extrimitas", "Keterangan Extrimitas", Maks: 40),
+            new("anus", "Anus", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_anus", "Keterangan Anus", Maks: 40),
+            new("refleks", "Refleks", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_refleks", "Keterangan Refleks", Maks: 40),
+            new("denyut_femoral", "Denyut Femoral", Pilihan: ["Normal", "Abnormal", "Tidak Diperiksa"]),
+            new("keterangan_denyut_femoral", "Keterangan Denyut Femoral", Maks: 40),
+            new("pemeriksaan_fisik_lainnya", "Fisik Lainnya", Maks: 300),
+            new("pemeriksaan_penunjang", "Penunjang", Maks: 500),
+            new("diagnosa", "Diagnosis", Maks: 300),
+            new("tatalaksana", "Tatalaksana", Maks: 1000),
+        ])
+    {
+        SatuPerKunjungan = true,
+        Hitung = isi =>
+        {
+            foreach (var menit in new[] { "1", "5", "10" })
+            {
+                var total = 0;
+                var lengkap = true;
+                foreach (var huruf in new[] { "f", "u", "t", "r", "w" })
+                {
+                    if (isi.TryGetValue(huruf + menit, out var v) && int.TryParse(v, out var nilai) && nilai is >= 0 and <= 2) total += nilai; // butir APGAR bernilai 0-2
+                    else lengkap = false;
+                }
+                isi["n" + menit] = lengkap ? total.ToString() : "";
+            }
+        },
+    };
+}
