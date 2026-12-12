@@ -59,7 +59,7 @@ public sealed class PetaFungsiDumpTests
             }
         }
         foreach (var form in FormKlinisKatalog.Semua)
-            hasil.Add(new("FormKlinisKatalog", form.Tile, "formulir", form.Judul, [form.Tabel], true, true, true, []));
+            hasil.Add(new("FormKlinisKatalog", form.Tile, "formulir", form.Judul, [form.Tabel, .. form.Rincian.Select(r => r.Tabel)], true, true, true, []));
 
         File.WriteAllText(Environment.GetEnvironmentVariable("SIMRS_PETA_DUMP")!,
             JsonSerializer.Serialize(hasil, new JsonSerializerOptions { WriteIndented = true }));

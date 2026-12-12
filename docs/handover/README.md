@@ -6,7 +6,7 @@ Status 10 Desember 2026. Repo GitHub `illustricious/SIMRS-Gramedika`, branch `ma
 
 Agen AI baru mulai dari [AGENTS.md](../../AGENTS.md) dan [handover 15](15-HANDOVER-AGEN-LAIN.md).
 
-Sesi terbaru: [log 134](134-SESSION-2026-12-10.md) mengisi menu K (hutang/piutang, bayar JM dokter) dan empat formulir menu M; fixture 127, skema penuh 65, tanpa database 280 lulus, klik UI belum. Sebelumnya [log 131](131-SESSION-2026-12-10.md) menambah hapus aman Instansi/Perusahaan Pasien bila tidak dipakai; implementasi belum diuji. [Log 130](130-SESSION-2026-12-10.md) mengaktifkan hapus aman untuk Suku/Bangsa, Bahasa, dan Cacat Fisik. [Log 129](129-SESSION-2026-12-10.md) menambah hapus resume Ralan dan Ranap; [log 128](128-SESSION-2026-12-10.md) mempertahankan ID integrasi pada rincian klinis yang tetap dipilih; [log 127](127-SESSION-2026-12-10.md) dan [log 126](126-SESSION-2026-12-10.md) memuat perbaikan FormKlinis dan fixture. Fixture lengkap terakhir pada sesi 129 lulus: backup 5 lulus/1 dilewati, fixture 127/127, alur 1/1, skema penuh 51/51, tanpa database 272 lulus/75 dilewati. Klik UI manual dan penggunaan bersamaan dengan Java belum diverifikasi.
+Sesi terbaru: [log 134](134-SESSION-2026-12-10.md) mengisi menu K (hutang/piutang, bayar JM dokter) dan sebagian besar menu M (formulir klinis, layar khusus, peminjaman berkas, triase, KFR, riwayat persalinan, TNI/POLRI); fixture 135, skema penuh 78, tanpa database 295 lulus, klik UI belum. Sebelumnya [log 131](131-SESSION-2026-12-10.md) menambah hapus aman Instansi/Perusahaan Pasien bila tidak dipakai; implementasi belum diuji. [Log 130](130-SESSION-2026-12-10.md) mengaktifkan hapus aman untuk Suku/Bangsa, Bahasa, dan Cacat Fisik. [Log 129](129-SESSION-2026-12-10.md) menambah hapus resume Ralan dan Ranap; [log 128](128-SESSION-2026-12-10.md) mempertahankan ID integrasi pada rincian klinis yang tetap dipilih; [log 127](127-SESSION-2026-12-10.md) dan [log 126](126-SESSION-2026-12-10.md) memuat perbaikan FormKlinis dan fixture. Fixture lengkap terakhir pada sesi 129 lulus: backup 5 lulus/1 dilewati, fixture 127/127, alur 1/1, skema penuh 51/51, tanpa database 272 lulus/75 dilewati. Klik UI manual dan penggunaan bersamaan dengan Java belum diverifikasi.
 
 1. Buka [handover terbaru](15-HANDOVER-AGEN-LAIN.md) dan [log sesi terbaru](134-SESSION-2026-12-10.md). Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
 2. Cek `git status --short` dan `git log -5 --oneline`. Commit source, EXE lokal di `dist/`, dan release GitHub adalah tiga hal terpisah.
@@ -59,7 +59,7 @@ Sesi terbaru: [log 134](134-SESSION-2026-12-10.md) mengisi menu K (hutang/piutan
 | [Log 129](129-SESSION-2026-12-10.md) | Hapus resume rawat jalan dan rawat inap |
 | [Log 130](130-SESSION-2026-12-10.md) | Hapus aman master referensi pasien |
 | [Log 131](131-SESSION-2026-12-10.md) | Hapus aman perusahaan pasien |
-| [Log 134](134-SESSION-2026-12-10.md) | Menu K hutang/piutang dan JM dokter, empat formulir menu M |
+| [Log 134](134-SESSION-2026-12-10.md) | Menu K hutang/piutang dan JM dokter, menu M (formulir, layar khusus, berkas, triase, KFR, persalinan, TNI/POLRI) |
 | [Handover agen lain](15-HANDOVER-AGEN-LAIN.md) | Posisi, aturan pemilik, lingkungan, uji klik dan pekerjaan berikutnya |
 
 ## Posisi terakhir

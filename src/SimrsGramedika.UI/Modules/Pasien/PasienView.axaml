@@ -152,6 +152,7 @@
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                     <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="4">
                         <Button Content="Baru" Click="OnBaruClick" />
+                        <Button Name="MiliterButton" Content="Data TNI/POLRI" Click="OnMiliterClick" IsEnabled="False" />
                         <Button Name="SavePatientButton" Content="Simpan Pasien" Classes="accent" Click="OnSimpanClick"
                                 IsEnabled="{ReflectionBinding #InputDataToggle.IsChecked, FallbackValue=False, TargetNullValue=False}" />
                         <TextBlock Name="SaveStatusText" VerticalAlignment="Center" TextWrapping="Wrap"

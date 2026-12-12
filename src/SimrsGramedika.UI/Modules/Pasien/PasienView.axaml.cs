@@ -109,6 +109,7 @@ public partial class PasienView : UserControl
             if (versi != _versi) return;
             Isi(data);
             _siap = true;
+            this.FindControl<Button>("MiliterButton")!.IsEnabled = AppSession.CurrentUser?.HasPermission(PasienMiliterService.Izin) == true;
         }
         catch (Exception ex)
         {
@@ -116,6 +117,24 @@ public partial class PasienView : UserControl
             Isi(PasienBaru());
             Galat($"Data pasien tidak dapat dimuat: {ex.Message}");
         }
+    }
+
+    private async void OnMiliterClick(object? sender, RoutedEventArgs e)
+    {
+        var noRm = _editingNoRekamMedis;
+        if (noRm is null || AppSession.CurrentUser is not { } user) return;
+        try
+        {
+            var nama = Kotak("NamaBox").Text ?? "";
+            var svc = new PasienMiliterService(DatabaseSettings.Load(), user);
+            if (await PasienMiliterDialog.TampilkanAsync(this, svc, noRm, nama))
+            {
+                var status = this.FindControl<TextBlock>("SaveStatusText")!;
+                Ui.Ok(status, "Data TNI/POLRI tersimpan.");
+                status.IsVisible = true;
+            }
+        }
+        catch (Exception ex) { Galat($"Data TNI/POLRI gagal diproses: {ex.Message}"); }
     }
 
     private async void OnBaruClick(object? sender, RoutedEventArgs e)
@@ -131,6 +150,7 @@ public partial class PasienView : UserControl
         var versi = ++_versi;
         _editingNoRekamMedis = null;
         _siap = false;
+        this.FindControl<Button>("MiliterButton")!.IsEnabled = false;
         Isi(PasienBaru());
         Kotak("NoRmBox").Text = string.Empty;
         this.FindControl<Button>("SavePatientButton")!.Content = "Simpan Pasien";
