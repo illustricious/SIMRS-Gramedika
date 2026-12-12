@@ -109,7 +109,10 @@ public partial class PasienView : UserControl
             if (versi != _versi) return;
             Isi(data);
             _siap = true;
-            this.FindControl<Button>("MiliterButton")!.IsEnabled = AppSession.CurrentUser?.HasPermission(PasienMiliterService.Izin) == true;
+            var berhak = AppSession.CurrentUser?.HasPermission(PasienMiliterService.Izin) == true;
+            this.FindControl<Button>("MiliterButton")!.IsEnabled = berhak;
+            this.FindControl<Button>("GabungButton")!.IsEnabled = berhak;
+            this.FindControl<Button>("HapusButton")!.IsEnabled = berhak;
         }
         catch (Exception ex)
         {
@@ -137,6 +140,39 @@ public partial class PasienView : UserControl
         catch (Exception ex) { Galat($"Data TNI/POLRI gagal diproses: {ex.Message}"); }
     }
 
+    private async void OnGabungClick(object? sender, RoutedEventArgs e)
+    {
+        var noRm = _editingNoRekamMedis;
+        if (noRm is null || AppSession.CurrentUser is not { } user) return;
+        try
+        {
+            var svc = new PasienGabungService(DatabaseSettings.Load(), user);
+            if (!await PasienGabungDialog.TampilkanAsync(this, svc, noRm, Kotak("NamaBox").Text ?? "")) return;
+            await ReloadAsync();
+            var status = this.FindControl<TextBlock>("SaveStatusText")!;
+            Ui.Ok(status, $"Data {noRm} sudah digabungkan dan pasiennya dihapus.");
+            status.IsVisible = true;
+        }
+        catch (Exception ex) { Galat($"Penggabungan gagal: {(ex.InnerException ?? ex).Message}"); }
+    }
+
+    private async void OnHapusClick(object? sender, RoutedEventArgs e)
+    {
+        var noRm = _editingNoRekamMedis;
+        if (noRm is null || AppSession.CurrentUser is not { } user) return;
+        try
+        {
+            var nama = Kotak("NamaBox").Text ?? "";
+            if (!await Dialogs.ConfirmAsync(this, "Hapus Pasien", $"Hapus pasien {noRm} · {nama}? Tidak bisa dibatalkan.")) return;
+            await new PasienGabungService(DatabaseSettings.Load(), user).HapusAsync(noRm);
+            await ReloadAsync();
+            var status = this.FindControl<TextBlock>("SaveStatusText")!;
+            Ui.Ok(status, $"Pasien {noRm} dihapus.");
+            status.IsVisible = true;
+        }
+        catch (Exception ex) { Galat($"Hapus gagal: {(ex.InnerException ?? ex).Message}"); }
+    }
+
     private async void OnBaruClick(object? sender, RoutedEventArgs e)
     {
         BukaInput();
@@ -151,6 +187,8 @@ public partial class PasienView : UserControl
         _editingNoRekamMedis = null;
         _siap = false;
         this.FindControl<Button>("MiliterButton")!.IsEnabled = false;
+        this.FindControl<Button>("GabungButton")!.IsEnabled = false;
+        this.FindControl<Button>("HapusButton")!.IsEnabled = false;
         Isi(PasienBaru());
         Kotak("NoRmBox").Text = string.Empty;
         this.FindControl<Button>("SavePatientButton")!.Content = "Simpan Pasien";
