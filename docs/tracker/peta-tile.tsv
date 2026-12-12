@@ -714,7 +714,7 @@ M	btnSatuanPolri	Satuan POLRI	DlgSatuanPolri	ya	master	tulis sebagian
 M	btnJabatanPolri	Jabatan POLRI	DlgJabatanPolri	ya	master	tulis sebagian
 M	btnPangkatPolri	Pangkat POLRI	DlgPangkatPolri	ya	master	tulis sebagian
 M	btnCacatFisik	Cacat Fisik	DlgCacatFisik	ya	master	tulis ada
-M	btnPasien	Pasien	DlgPasien	ya	khusus	tulis sebagian
+M	btnPasien	Pasien	DlgPasien	ya	khusus	tulis ada
 M	btnLahir	Kelahiran Bayi	DlgIKBBayi	ya	khusus	tulis sebagian
 M	btnCatatanPasien	Catatan Pasien	DlgLhtCatatanPasien	tidak	baca saja	baca ada
 M	btnPasienMati	Pasien Meninggal	DlgPasienMati	ya	baca saja	tulis ada
@@ -1109,23 +1109,23 @@ P	btnSuratKeteranganBerobat	Surat Keterangan Berobat	SuratKeteranganBerobat	ya	m
 P	btnSuratKewaspadaanKesehatan	Surat Kewaspadaan Kesehatan	SuratKewaspadaanKesehatan	ya	master	tulis ada
 P	btnPengumumanEPasien	Pengumuman E-Pasien	PengumumanEPasien	ya	master	tulis ada
 P	btnTemplatePersetujuanPenolakanTindakan	Template Persetujuan Penolakan Tindakan	MasterTemplatePersetujuanPenolakanTindakan	ya	master	tulis ada
-P	btnPersetujuanPenolakanTindakan	Persetujuan/Penolakan Tindakan	SuratPersetujuanPenolakanTindakan	ya	baca saja	hanya baca
-P	btnPersetujuanPulangAtasPermintanSendiri	Pulang Atas Permintaan Sendiri	SuratPulangAtasPermintaanSendiri	ya	baca saja	hanya baca
-P	btnPernyataanPasienUmum	Pernyataan Pasien Umum	SuratPernyataanPasienUmum	ya	baca saja	hanya baca
-P	btnPersetujuanUmum	Persetujuan Umum	SuratPersetujuanUmum	ya	baca saja	hanya baca
-P	btnPersetujuanRawatInap	Persetujuan Rawat Inap	SuratPersetujuanRawatInap	ya	baca saja	hanya baca
-P	btnPersetujuanPenundaanPelayanan	Persetujuan Penundaan Pelayanan	SuratPersetujuanPenundaanPelayanan	ya	baca saja	hanya baca
+P	btnPersetujuanPenolakanTindakan	Persetujuan/Penolakan Tindakan	SuratPersetujuanPenolakanTindakan	ya	master	tulis sebagian
+P	btnPersetujuanPulangAtasPermintanSendiri	Pulang Atas Permintaan Sendiri	SuratPulangAtasPermintaanSendiri	ya	master	tulis sebagian
+P	btnPernyataanPasienUmum	Pernyataan Pasien Umum	SuratPernyataanPasienUmum	ya	master	tulis sebagian
+P	btnPersetujuanUmum	Persetujuan Umum	SuratPersetujuanUmum	ya	master	tulis sebagian
+P	btnPersetujuanRawatInap	Persetujuan Rawat Inap	SuratPersetujuanRawatInap	ya	master	tulis sebagian
+P	btnPersetujuanPenundaanPelayanan	Persetujuan Penundaan Pelayanan	SuratPersetujuanPenundaanPelayanan	ya	master	tulis sebagian
 P	btnMasterMenolakAnjuranMedis	Master Menolak Anjuran Medis	MasterMenolakAnjuranMedis	ya	master	tulis ada
-P	btnPenolakanAnjuranMedis	Penolakan Anjuran Medis	SuratPenolakanAnjuranMedis	ya	baca saja	hanya baca
-P	btnPersetujuanPemeriksaanHIV	Persetujuan Pemeriksaan HIV	SuratPersetujuanPemeriksaanHIV	ya	baca saja	hanya baca
-P	btnSuratPernyataanMemilihDPJP	Surat Pernyataan Memilih DPJP	SuratPernyataanMemilihDPJP	ya	baca saja	tulis sebagian
-P	btnSuratSerahTerimaBarangAnggotaTubuh	Serah Terima Anggota Tubuh/Barang	SuratSerahTerimaBarangAnggotaTubuh	ya	baca saja	hanya baca
-P	btnSuratPermintaanBinrohtal	Persetujuan Bimbingan Rohani & Mental	SuratPermintaanBinrohtal	ya	baca saja	hanya baca
-P	btnSuratPermintaanPerlindunganDariKekerasan	Permintaan Perlindungan Diri Dari Kekerasan	SuratPermintaanPerlindunganDariKekerasan	ya	baca saja	hanya baca
-P	btnSuratPermohonanPrivasi	Surat Permohonan Privasi	SuratPermohonanPrivasi	ya	baca saja	hanya baca
-P	btnSuratPermintaanSecondOpinion	Surat Permintaan Second Opinion	SuratPermintaanSecondOpinion	ya	baca saja	tulis sebagian
-P	btnSuratPenolakanResusitasi	Surat Penolakan Resusitasi	SuratPenolakanResusitasi	ya	baca saja	hanya baca
-P	btnSuratPengajuanCutiPerawatan	Surat Pegajuan Cuti Perawatan	SuratPengajuanCutiPerawatan	ya	baca saja	hanya baca
+P	btnPenolakanAnjuranMedis	Penolakan Anjuran Medis	SuratPenolakanAnjuranMedis	ya	master	tulis sebagian
+P	btnPersetujuanPemeriksaanHIV	Persetujuan Pemeriksaan HIV	SuratPersetujuanPemeriksaanHIV	ya	master	tulis sebagian
+P	btnSuratPernyataanMemilihDPJP	Surat Pernyataan Memilih DPJP	SuratPernyataanMemilihDPJP	ya	master	tulis sebagian
+P	btnSuratSerahTerimaBarangAnggotaTubuh	Serah Terima Anggota Tubuh/Barang	SuratSerahTerimaBarangAnggotaTubuh	ya	master	tulis sebagian
+P	btnSuratPermintaanBinrohtal	Persetujuan Bimbingan Rohani & Mental	SuratPermintaanBinrohtal	ya	master	tulis sebagian
+P	btnSuratPermintaanPerlindunganDariKekerasan	Permintaan Perlindungan Diri Dari Kekerasan	SuratPermintaanPerlindunganDariKekerasan	ya	master	tulis sebagian
+P	btnSuratPermohonanPrivasi	Surat Permohonan Privasi	SuratPermohonanPrivasi	ya	master	tulis sebagian
+P	btnSuratPermintaanSecondOpinion	Surat Permintaan Second Opinion	SuratPermintaanSecondOpinion	ya	master	tulis sebagian
+P	btnSuratPenolakanResusitasi	Surat Penolakan Resusitasi	SuratPenolakanResusitasi	ya	master	tulis sebagian
+P	btnSuratPengajuanCutiPerawatan	Surat Pegajuan Cuti Perawatan	SuratPengajuanCutiPerawatan	ya	master	tulis sebagian
 Q	btnRuangPerpustakaan	Ruang Perpustakaan	PerpustakaanRuang	ya	master	tulis ada
 Q	btnKategoriPerpustakaan	Kategori Koleksi	PerpustakaanKategori	ya	master	tulis ada
 Q	btnJenisPerpustakaan	Jenis Koleksi	PerpustakaanJenis	ya	master	tulis ada

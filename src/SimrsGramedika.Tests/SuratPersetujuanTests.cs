@@ -1,0 +1,88 @@
+using SimrsGramedika.Config;
+using SimrsGramedika.Data.Master;
+using SimrsGramedika.Data.Sql;
+
+namespace SimrsGramedika.Tests;
+
+public sealed class SuratPersetujuanTests
+{
+    public sealed class FixtureFactAttribute : FactAttribute
+    {
+        public FixtureFactAttribute()
+        {
+            if (!int.TryParse(Environment.GetEnvironmentVariable("SIMRS_SURAT_FIXTURE_PORT"), out _))
+                Skip = "Memerlukan skema penuh simrs_surat_fixture.";
+        }
+    }
+
+    [Fact]
+    public void SemuaSuratPersetujuanBisaDisimpan_TanpaKolomKunciGanda()
+    {
+        Assert.Equal(16, MenuPSuratPersetujuan.All.Count);
+        foreach (var (tombol, spec) in MenuPSuratPersetujuan.All)
+        {
+            Assert.True(spec.CanInsert && spec.CanEdit && spec.CanDelete, tombol);
+            Assert.Single(spec.Fields, f => f.Key);
+            Assert.Equal(spec.Fields.Count(), spec.Fields.Select(f => f.Column).Distinct().Count());
+        }
+    }
+
+    private static object? Nilai(MasterField f, Dictionary<string, string> lookup) => f.Kind switch
+    {
+        FieldKind.Date or FieldKind.DateTime => DateTime.Today,
+        FieldKind.Choice => f.Choices![0],
+        FieldKind.Lookup => lookup[f.Column],
+        FieldKind.Number => 1.0,
+        FieldKind.Integer => 1,
+        _ => "x",
+    };
+
+    [FixtureFact]
+    public async Task SimpanUbahHapus_SemuaSurat_DanDpjpIkutTercatat()
+    {
+        var settings = new DatabaseSettings { Host = "127.0.0.1", Database = "simrs_surat_fixture", User = "root",
+            Port = int.Parse(Environment.GetEnvironmentVariable("SIMRS_SURAT_FIXTURE_PORT")!) };
+        await using (var db = await Db.OpenAsync(settings))
+        {
+            await db.ExecAsync("SET SESSION sql_mode='',FOREIGN_KEY_CHECKS=0");
+            await db.ExecAsync("INSERT INTO pasien(no_rkm_medis,nm_pasien) VALUES('RM1','Pasien Uji')");
+            await db.ExecAsync("INSERT INTO reg_periksa(no_reg,no_rawat,tgl_registrasi,jam_reg,no_rkm_medis) VALUES('001','2026/01/01/000001',CURDATE(),'08:00:00','RM1')");
+            await db.ExecAsync("INSERT INTO dokter(kd_dokter,nm_dokter,status) VALUES('D1','Dokter Uji','1')");
+            await db.ExecAsync("INSERT INTO petugas(nip,nama,status) VALUES('P1','Petugas Uji','1')");
+            await db.ExecAsync("INSERT INTO pegawai(id,nik,nama,stts_aktif) VALUES(1,'N1','Pegawai Uji','AKTIF')");
+            await db.ExecAsync("INSERT INTO master_menolak_anjuran_medis(kode_penolakan,nama_penolakan) VALUES('K1','Alasan Uji')");
+            await db.ExecAsync("INSERT INTO bangsal(kd_bangsal,nm_bangsal,status) VALUES('B1','Bangsal Uji','1')");
+        }
+        var lookup = new Dictionary<string, string> { ["no_rawat"] = "2026/01/01/000001", ["kd_dokter"] = "D1", ["nip"] = "P1", ["kd_bangsal"] = "B1", ["nik"] = "N1", ["kode_penolakan"] = "K1" };
+        var repo = new MasterRepository(settings);
+
+        foreach (var (tombol, spec) in MenuPSuratPersetujuan.All)
+        {
+            var keyField = spec.Fields.Single(f => f.Key);
+            var data = spec.Fields.Where(f => !f.Key).ToDictionary(f => f.Column, f => Nilai(f, lookup));
+            var kunci = await repo.SaveAsync(spec, data, null) ?? await repo.NextKeyAsync(spec);
+            var daftar = await repo.ListAsync(spec, "", DateTime.Today, DateTime.Today);
+            Assert.True(daftar.Count == 1, $"{tombol}: daftar {daftar.Count}");
+            var no = daftar[0].S(keyField.Column);
+            Assert.Matches(@"^[A-Z]+\d{8}\d{3,4}$", no);
+
+            var ubah = new Dictionary<string, object?>(data) { [keyField.Column] = no };
+            var teks = spec.Fields.FirstOrDefault(f => f.Kind == FieldKind.Text && f.MaxLen >= 2 && f.Column is not "nip");
+            if (teks is not null) ubah[teks.Column] = "yy";
+            await repo.SaveAsync(spec, ubah, new() { [keyField.Column] = no });
+
+            if (tombol is "btnSuratPernyataanMemilihDPJP" or "btnSuratPermintaanSecondOpinion")
+                Assert.Equal(1, await CountAsync(settings, "SELECT COUNT(*) FROM dpjp_ranap WHERE no_rawat='2026/01/01/000001' AND kd_dokter='D1'"));
+
+            await repo.DeleteAsync(spec, new() { [keyField.Column] = no });
+            Assert.Empty(await repo.ListAsync(spec, "", DateTime.Today, DateTime.Today));
+        }
+        Assert.Equal(0, await CountAsync(settings, "SELECT COUNT(*) FROM dpjp_ranap"));
+    }
+
+    private static async Task<long> CountAsync(DatabaseSettings settings, string sql)
+    {
+        await using var db = await Db.OpenAsync(settings);
+        return await db.CountAsync(sql);
+    }
+}

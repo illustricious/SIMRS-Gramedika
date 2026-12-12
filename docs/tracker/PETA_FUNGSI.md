@@ -11,14 +11,14 @@ Gramedika, tetapi validasi, jurnal, cetak dan cabang layarnya belum tentu setara
 
 | Ukuran | Ada | Total | Persen |
 |---|---:|---:|---:|
-| Pasangan tabel dan aksi tulis (tambah/ubah/hapus) yang dilakukan jendela Java | 1533 | 2202 | 70% |
-| Tabel yang ditulis jendela Java dan juga ditulis Gramedika | 682 | 980 | 70% |
-| Jendela Java yang menulis data, seluruh tulisannya ada | 467 | 743 | 63% |
-| Jendela Java yang menulis data, minimal sebagian ada | 629 | 743 | 85% |
+| Pasangan tabel dan aksi tulis (tambah/ubah/hapus) yang dilakukan jendela Java | 1609 | 2202 | 73% |
+| Tabel yang ditulis jendela Java dan juga ditulis Gramedika | 713 | 980 | 73% |
+| Jendela Java yang menulis data, seluruh tulisannya ada | 468 | 743 | 63% |
+| Jendela Java yang menulis data, minimal sebagian ada | 643 | 743 | 87% |
 
 Angka di atas tidak memasukkan bridging, tabel sementara, catatan sistem, jurnal dan riwayat stok.
 
-Dari 467 jendela yang seluruh tulisannya ada, 200 tercakup oleh layar master generik (tambah/ubah/hapus satu tabel).
+Dari 468 jendela yang seluruh tulisannya ada, 200 tercakup oleh layar master generik (tambah/ubah/hapus satu tabel).
 
 ## Jendela alur inti
 
@@ -26,22 +26,22 @@ Aksi tulis adalah pasangan tabel dan tambah/ubah/hapus. "Ada" di sini juga batas
 
 | Jendela | Status | Aksi tulis ada | Contoh tabel yang aksinya belum ada |
 |---|---:|---:|---:|
-| DlgReg | tulis sebagian | 90/187 | aturan_pakai, bayar_detail_periksa_lab_perujuk, bayar_detail_periksa_lab, bayar_operasi_dokter_anak, bayar_operasi_dokter_anestesi, bayar_operasi_dokter_pjanak |
-| DlgIGD | tulis sebagian | 88/165 | aturan_pakai, bayar_detail_periksa_lab_perujuk, bayar_detail_periksa_lab, bayar_operasi_dokter_anak, bayar_operasi_dokter_anestesi, bayar_operasi_dokter_pjanak |
+| DlgReg | tulis sebagian | 93/187 | aturan_pakai, bayar_detail_periksa_lab_perujuk, bayar_detail_periksa_lab, bayar_operasi_dokter_anak, bayar_operasi_dokter_anestesi, bayar_operasi_dokter_pjanak |
+| DlgIGD | tulis sebagian | 91/165 | aturan_pakai, bayar_detail_periksa_lab_perujuk, bayar_detail_periksa_lab, bayar_operasi_dokter_anak, bayar_operasi_dokter_anestesi, bayar_operasi_dokter_pjanak |
 | DlgRawatJalan | tulis ada | 20/20 | - |
 | DlgRawatInap | tulis ada | 18/18 | - |
 | DlgKamarInap | tulis ada | 11/11 | - |
-| DlgKasirRalan | tulis sebagian | 136/236 | aturan_pakai, bayar_detail_periksa_lab_perujuk, bayar_detail_periksa_lab, bayar_operasi_dokter_anak, bayar_operasi_dokter_anestesi, bayar_operasi_dokter_pjanak |
+| DlgKasirRalan | tulis sebagian | 139/236 | aturan_pakai, bayar_detail_periksa_lab_perujuk, bayar_detail_periksa_lab, bayar_operasi_dokter_anak, bayar_operasi_dokter_anestesi, bayar_operasi_dokter_pjanak |
 | DlgBilingRalan | tulis sebagian | 22/27 | tagihan_bpd_jabar, tagihan_bpd_jateng, tagihan_bpd_papua, tagihan_briva, tagihan_mandiri |
 | DlgBilingRanap | tulis sebagian | 25/30 | tagihan_bpd_jabar, tagihan_bpd_jateng, tagihan_bpd_papua, tagihan_briva, tagihan_mandiri |
 | DlgPeriksaLaboratorium | tulis ada | 6/6 | - |
 | DlgPeriksaRadiologi | tulis sebagian | 6/8 | gambar_radiologi, order_out |
 | DlgDaftarPermintaanResep | tulis sebagian | 6/8 | bukti_penyerahan_resep_obat, permintaan_stok_obat_pasien |
-| DlgPasien | tulis sebagian | 21/45 | bayar_piutang, booking_periksa_diterima, bridging_dukcapil, diagnosa_corona, pasien_corona, pasien_polri |
+| DlgPasien | tulis ada | 45/45 | - |
 
 ## Sisa pekerjaan menurut jenis
 
-Jendela yang menulis data dan belum seluruhnya ada: 276. Setiap jendela dihitung sekali, pada baris pertama yang cocok.
+Jendela yang menulis data dan belum seluruhnya ada: 275. Setiap jendela dihitung sekali, pada baris pertama yang cocok.
 
 | Jenis | Jendela | Di antaranya sebagian | Dibuka dari alur inti |
 |---|---:|---:|---:|
@@ -49,17 +49,17 @@ Jendela yang menulis data dan belum seluruhnya ada: 276. Setiap jendela dihitung
 | Pembayaran, tagihan dan jurnal tanpa stok | 36 | 22 | 6 |
 | Formulir rekam medis dengan satu tabel isi | 5 | 5 | 4 |
 | Formulir rekam medis dengan tabel tambahan | 18 | 18 | 16 |
-| Surat dan persetujuan | 25 | 11 | 16 |
+| Surat dan persetujuan | 25 | 25 | 16 |
 | Restore data terhapus | 15 | 13 | 0 |
-| Lainnya (master, permintaan, pengaturan, pelayanan) | 121 | 61 | 19 |
+| Lainnya (master, permintaan, pengaturan, pelayanan) | 120 | 60 | 18 |
 
 ## Semua jendela Java
 
 | Status | Jendela |
 |---|---:|
-| tulis ada | 467 |
-| tulis sebagian | 162 |
-| hanya baca | 111 |
+| tulis ada | 468 |
+| tulis sebagian | 175 |
+| hanya baca | 97 |
 | baca ada | 506 |
 | baca sebagian | 11 |
 | belum ada | 4 |
@@ -83,14 +83,14 @@ Jendela yang menulis data dan belum seluruhnya ada: 276. Setiap jendela dihitung
 | laporan | 107 | 11 | 6 | 2 | 3 | 0 | 67% |
 | parkir | 3 | 2 | 2 | 0 | 0 | 0 | 100% |
 | pcraicra | 12 | 10 | 0 | 9 | 1 | 0 | 51% |
-| permintaan | 17 | 17 | 11 | 6 | 0 | 0 | 79% |
+| permintaan | 17 | 17 | 11 | 6 | 0 | 0 | 81% |
 | perpustakaan | 16 | 12 | 9 | 2 | 1 | 0 | 70% |
 | rekammedis | 252 | 228 | 205 | 23 | 0 | 0 | 94% |
 | restore | 18 | 18 | 3 | 13 | 2 | 0 | 54% |
 | setting | 34 | 30 | 18 | 11 | 1 | 0 | 79% |
-| simrskhanza | 71 | 54 | 25 | 22 | 7 | 0 | 56% |
+| simrskhanza | 71 | 54 | 26 | 21 | 7 | 0 | 62% |
 | smsui | 3 | 0 | 0 | 0 | 0 | 0 | - |
-| surat | 47 | 43 | 18 | 11 | 14 | 0 | 36% |
+| surat | 47 | 43 | 18 | 25 | 0 | 0 | 65% |
 | toko | 34 | 24 | 3 | 16 | 5 | 0 | 18% |
 | tranfusidarah | 10 | 10 | 2 | 2 | 6 | 0 | 14% |
 | viabarcode | 24 | 20 | 20 | 0 | 0 | 0 | 100% |
@@ -119,7 +119,7 @@ tulisnya lihat status jendelanya. "?" berarti jendela Java tidak terpetakan dari
 | M | 255 | 242 | 227 | 8 | 7 | 0 | 1 |
 | N | 11 | 11 | 2 | 0 | 9 | 0 | 0 |
 | O | 113 | 0 | 0 | 0 | 0 | 0 | 0 |
-| P | 45 | 43 | 26 | 1 | 16 | 0 | 0 |
+| P | 45 | 43 | 42 | 1 | 0 | 0 | 0 |
 | Q | 16 | 12 | 10 | 0 | 2 | 0 | 0 |
 | R | 10 | 10 | 9 | 0 | 1 | 0 | 0 |
 | S | 25 | 18 | 5 | 0 | 13 | 0 | 0 |
@@ -127,7 +127,7 @@ tulisnya lihat status jendelanya. "?" berarti jendela Java tidak terpetakan dari
 | U | 30 | 29 | 21 | 8 | 0 | 0 | 0 |
 
 Tile di luar menu L: 1041. Yang di Java menulis data tetapi tile Gramedika hanya menampilkan:
-**109**.
+**93**.
 
 ## Celah terpenting
 
@@ -162,26 +162,25 @@ membuka jendela itu, lalu jumlah pembuka. Urutan ini ukuran keterhubungan, bukan
 | DlgCariObat | inventory | 4 | 6 | pcare_obat_diberikan tambah |
 | DlgCariObat2 | inventory | 4 | 6 | pcare_obat_diberikan tambah |
 | DlgCariTagihanOperasi | simrskhanza | 4 | 6 | operasi ubah |
-| SuratPernyataanMemilihDPJP | surat | 4 | 6 | antripernyataanmemilihdpjp tambah, bukti_surat_pernyataan_memilih_dpjp_saksikeluarga hapus, bukti_surat_pernyataan_memilih_dpjp hapus, surat_pernyataan_memilih_dpjp hapus, surat_pernyataan_memilih_dpjp tambah (+1) |
+| SuratPernyataanMemilihDPJP | surat | 4 | 6 | antripernyataanmemilihdpjp tambah, bukti_surat_pernyataan_memilih_dpjp_saksikeluarga hapus, bukti_surat_pernyataan_memilih_dpjp hapus |
 | DlgDataInsidenKeselamatan | laporan | 4 | 5 | insiden_keselamatan_pasien ubah |
 | RMTriaseIGD | rekammedis | 4 | 5 | data_triase_igd tambah |
-| SuratPengajuanCutiPerawatan | surat | 4 | 5 | antripengajuancutiperawatan hapus, antripengajuancutiperawatan tambah, bukti_surat_pengajuan_cuti_pasien hapus, surat_pengajuan_cuti_pasien hapus, surat_pengajuan_cuti_pasien tambah (+1) |
-| SuratPenolakanAnjuranMedis | surat | 4 | 5 | antripenolakananjuranmedis hapus, antripenolakananjuranmedis tambah, surat_penolakan_anjuran_medis_pembuat_pernyataan hapus, surat_penolakan_anjuran_medis hapus, surat_penolakan_anjuran_medis tambah (+1) |
-| SuratPenolakanResusitasi | surat | 4 | 5 | antripenolakanresusitasi tambah, bukti_surat_penolakan_resusitasi_saksikeluarga hapus, bukti_surat_penolakan_resusitasi hapus, surat_penolakan_resusitasi hapus, surat_penolakan_resusitasi tambah (+1) |
-| SuratPermintaanBinrohtal | surat | 4 | 5 | antripermintaanbinrohtal hapus, antripermintaanbinrohtal tambah, bukti_permintaan_binrohtal hapus, permintaan_binrohtal hapus, permintaan_binrohtal tambah (+1) |
-| SuratPermintaanPerlindunganDariKekerasan | surat | 4 | 5 | antriperlindungandarikekerasan hapus, antriperlindungandarikekerasan tambah, surat_perlindungan_dari_kekerasan_pembuat_permintaan hapus, surat_perlindungan_dari_kekerasan hapus, surat_perlindungan_dari_kekerasan tambah (+1) |
-| SuratPermintaanSecondOpinion | surat | 4 | 5 | antripermintaansecondopinion tambah, bukti_surat_permintaan_second_opinion_saksikeluarga hapus, bukti_surat_permintaan_second_opinion hapus, surat_permintaan_second_opinion hapus, surat_permintaan_second_opinion tambah (+1) |
-| SuratPermohonanPrivasi | surat | 4 | 5 | antripermintaanprivasi hapus, antripermintaanprivasi tambah, surat_permohonan_privasi_pembuat_permohonan hapus, surat_permohonan_privasi hapus, surat_permohonan_privasi tambah (+1) |
-| SuratPernyataanPasienUmum | surat | 4 | 5 | antripernyataanumum hapus, antripernyataanumum tambah, surat_pernyataan_pasien_umum_pembuat_pernyataan hapus, surat_pernyataan_pasien_umum hapus, surat_pernyataan_pasien_umum tambah (+1) |
-| SuratPersetujuanPemeriksaanHIV | surat | 4 | 5 | antripersetujuanpemeriksaanhiv hapus, antripersetujuanpemeriksaanhiv tambah, surat_persetujuan_pemeriksaan_hiv_pembuat_persetujuan hapus, surat_persetujuan_pemeriksaan_hiv hapus, surat_persetujuan_pemeriksaan_hiv tambah (+1) |
-| SuratPersetujuanPenolakanTindakan | surat | 4 | 5 | antripersetujuan hapus, antripersetujuan tambah, bukti_persetujuan_penolakan_tindakan_penerimainformasi hapus, bukti_persetujuan_penolakan_tindakan_saksikeluarga hapus, persetujuan_penolakan_tindakan hapus (+2) |
-| SuratPersetujuanPenundaanPelayanan | surat | 4 | 5 | antripenundaanpelayanan hapus, antripenundaanpelayanan tambah, bukti_persetujuan_penundaan_pelayanan hapus, persetujuan_penundaan_pelayanan hapus, persetujuan_penundaan_pelayanan tambah (+1) |
-| SuratPersetujuanUmum | surat | 4 | 5 | antripersetujuanumum hapus, antripersetujuanumum tambah, surat_persetujuan_umum_pembuat_pernyataan hapus, surat_persetujuan_umum hapus, surat_persetujuan_umum tambah (+1) |
-| SuratPulangAtasPermintaanSendiri | surat | 4 | 5 | antriaps hapus, antriaps tambah, surat_pulang_atas_permintaan_sendiri_pembuat_pernyataan hapus, surat_pulang_atas_permintaan_sendiri_saksi_keluarga hapus, surat_pulang_atas_permintaan_sendiri hapus (+2) |
-| SuratSerahTerimaBarangAnggotaTubuh | surat | 4 | 5 | antriserahterimabarang hapus, antriserahterimabarang tambah, surat_serah_terima_barang_anggota_tubuh_bukti hapus, surat_serah_terima_barang_anggota_tubuh hapus, surat_serah_terima_barang_anggota_tubuh tambah (+1) |
+| SuratPengajuanCutiPerawatan | surat | 4 | 5 | antripengajuancutiperawatan hapus, antripengajuancutiperawatan tambah, bukti_surat_pengajuan_cuti_pasien hapus |
+| SuratPenolakanAnjuranMedis | surat | 4 | 5 | antripenolakananjuranmedis hapus, antripenolakananjuranmedis tambah, surat_penolakan_anjuran_medis_pembuat_pernyataan hapus |
+| SuratPenolakanResusitasi | surat | 4 | 5 | antripenolakanresusitasi tambah, bukti_surat_penolakan_resusitasi_saksikeluarga hapus, bukti_surat_penolakan_resusitasi hapus |
+| SuratPermintaanBinrohtal | surat | 4 | 5 | antripermintaanbinrohtal hapus, antripermintaanbinrohtal tambah, bukti_permintaan_binrohtal hapus |
+| SuratPermintaanPerlindunganDariKekerasan | surat | 4 | 5 | antriperlindungandarikekerasan hapus, antriperlindungandarikekerasan tambah, surat_perlindungan_dari_kekerasan_pembuat_permintaan hapus |
+| SuratPermintaanSecondOpinion | surat | 4 | 5 | antripermintaansecondopinion tambah, bukti_surat_permintaan_second_opinion_saksikeluarga hapus, bukti_surat_permintaan_second_opinion hapus |
+| SuratPermohonanPrivasi | surat | 4 | 5 | antripermintaanprivasi hapus, antripermintaanprivasi tambah, surat_permohonan_privasi_pembuat_permohonan hapus |
+| SuratPernyataanPasienUmum | surat | 4 | 5 | antripernyataanumum hapus, antripernyataanumum tambah, surat_pernyataan_pasien_umum_pembuat_pernyataan hapus |
+| SuratPersetujuanPemeriksaanHIV | surat | 4 | 5 | antripersetujuanpemeriksaanhiv hapus, antripersetujuanpemeriksaanhiv tambah, surat_persetujuan_pemeriksaan_hiv_pembuat_persetujuan hapus |
+| SuratPersetujuanPenolakanTindakan | surat | 4 | 5 | antripersetujuan hapus, antripersetujuan tambah, bukti_persetujuan_penolakan_tindakan_penerimainformasi hapus, bukti_persetujuan_penolakan_tindakan_saksikeluarga hapus |
+| SuratPersetujuanPenundaanPelayanan | surat | 4 | 5 | antripenundaanpelayanan hapus, antripenundaanpelayanan tambah, bukti_persetujuan_penundaan_pelayanan hapus |
+| SuratPersetujuanUmum | surat | 4 | 5 | antripersetujuanumum hapus, antripersetujuanumum tambah, surat_persetujuan_umum_pembuat_pernyataan hapus |
+| SuratPulangAtasPermintaanSendiri | surat | 4 | 5 | antriaps hapus, antriaps tambah, surat_pulang_atas_permintaan_sendiri_pembuat_pernyataan hapus, surat_pulang_atas_permintaan_sendiri_saksi_keluarga hapus |
+| SuratSerahTerimaBarangAnggotaTubuh | surat | 4 | 5 | antriserahterimabarang hapus, antriserahterimabarang tambah, surat_serah_terima_barang_anggota_tubuh_bukti hapus |
 | DlgBilingRalan | keuangan | 3 | 13 | tagihan_bpd_jabar tambah, tagihan_bpd_jateng tambah, tagihan_bpd_papua tambah, tagihan_briva tambah, tagihan_mandiri tambah |
-| SuratPersetujuanRawatInap | surat | 3 | 5 | antripersetujuanrawatinap hapus, antripersetujuanrawatinap tambah, surat_persetujuan_rawat_inap_pembuat_pernyataan hapus, surat_persetujuan_rawat_inap hapus, surat_persetujuan_rawat_inap tambah (+1) |
-| DlgPasien | simrskhanza | 2 | 14 | bayar_piutang ubah, booking_periksa_diterima ubah, bridging_dukcapil ubah, diagnosa_corona ubah, pasien_corona ubah (+19) |
+| SuratPersetujuanRawatInap | surat | 3 | 5 | antripersetujuanrawatinap hapus, antripersetujuanrawatinap tambah, surat_persetujuan_rawat_inap_pembuat_pernyataan hapus |
 | DlgPenjualan | inventory | 3 | 4 | detail_obat_racikan_jual tambah, obat_racikan_jual tambah |
 | DlgRujukMasuk | simrskhanza | 3 | 4 | rujuk_masuk hapus |
 | RMLayananKedokteranFisikRehabilitasi | rekammedis | 3 | 4 | bukti_layanan_kedokteran_fisik_rehabilitasi hapus |
@@ -196,6 +195,7 @@ membuka jendela itu, lalu jumlah pembuka. Urutan ini ukuran keterhubungan, bukan
 | DlgSatuanTNI | simrskhanza | 1 | 15 | satuan_tni hapus |
 | DlgCariObat3 | inventory | 2 | 3 | returpasien hapus, returpasien tambah |
 | DlgCariPerawatanRalan | keuangan | 2 | 3 | pcare_tindakan_ralan_diberikan tambah |
+| DlgCariPerawatanRanap | keuangan | 2 | 3 | pcare_tindakan_ranap_diberikan tambah |
 
 ## Jurnal atau riwayat stok belum terlihat
 
@@ -223,7 +223,7 @@ melakukannya. Perlu diperiksa satu per satu; 16 jendela.
 
 ## Tabel yang sama sekali belum pernah ditulis
 
-298 tabel. Tiga puluh yang paling banyak dipakai jendela Java: `pembayaran_pihak_ke3_bankmandiri` (15), `utd_stok_medis` (7), `utd_stok_penunjang` (7), `inventaris` (5), `pcare_obat_diberikan` (5), `resep_luar` (5), `returpasien` (5), `detail_penagihan_piutang` (4), `pcare_tindakan_ralan_diberikan` (4), `pcare_tindakan_ranap_diberikan` (4), `tokopemesanan` (4), `utd_stok_darah` (4), `berkas_digital_perawatan` (3), `booking_mcu_perusahaan` (3), `bridging_inhealth` (3), `bridging_sep` (3), `bridging_sep_internal` (3), `bridging_surat_pri_bpjs` (3), `data_tb` (3), `inacbg_klaim_baru2` (3), `inacbg_noklaim_corona` (3), `pcare_kunjungan_umum` (3), `pcare_pendaftaran` (3), `penagihan_piutang` (3), `perawatan_corona` (3), `piutang_lainlain` (3), `poliklinik` (3), `referensi_mobilejkn_bpjs_taskid` (3), `returpiutang` (3), `rvp_klaim_bpjs` (3).
+267 tabel. Tiga puluh yang paling banyak dipakai jendela Java: `pembayaran_pihak_ke3_bankmandiri` (15), `utd_stok_medis` (7), `utd_stok_penunjang` (7), `inventaris` (5), `pcare_obat_diberikan` (5), `resep_luar` (5), `returpasien` (5), `detail_penagihan_piutang` (4), `pcare_tindakan_ralan_diberikan` (4), `pcare_tindakan_ranap_diberikan` (4), `tokopemesanan` (4), `utd_stok_darah` (4), `berkas_digital_perawatan` (3), `bridging_inhealth` (3), `bridging_sep` (3), `bridging_sep_internal` (3), `bridging_surat_pri_bpjs` (3), `data_tb` (3), `inacbg_klaim_baru2` (3), `inacbg_noklaim_corona` (3), `penagihan_piutang` (3), `perawatan_corona` (3), `piutang_lainlain` (3), `poliklinik` (3), `referensi_mobilejkn_bpjs_taskid` (3), `rvp_klaim_bpjs` (3), `ubah_penjab` (3), `bangsal` (2), `bayar_piutang_lainlain` (2), `booking_mcu_perusahaan_berhasil_registrasi` (2).
 
 ## Batas analisis
 

@@ -245,7 +245,7 @@ public static class MenuPSpecs
             """,
             [("tanggal", "Tanggal"), ("nik", "NIK"), ("nama", "Pegawai"), ("pengumuman", "Pengumuman")])
         { Hint = "Pengumuman tampil di aplikasi e-pasien. Tanggal menjadi bagian kunci." },
-    };
+    }.Concat(MenuPSuratPersetujuan.All).ToDictionary(x => x.Key, x => x.Value);
 
     private static (string Expr, string Alias, string Header) X(string column, string header) => ($"h.{column}", column, header);
 
@@ -288,44 +288,5 @@ public static class MenuPSpecs
              ("no_rkm_medis", "No. RM"), ("nm_pasien", "Pasien"), ("nm_dokter", "Dokter"), ("diagnosa", "Diagnosa"), ("terapi", "Terapi"),
              ("alasan", "Alasan"), ("rtl", "Rencana Tindak Lanjut"), ("status", "Status")], ReportPeriod.DateRange,
             "Daftar hanya-baca. Surat kontrol dibuat di Khanza.", []),
-        ["btnPersetujuanPenolakanTindakan"] = Letter("Persetujuan/Penolakan Tindakan", "persetujuan_penolakan_tindakan", "no_pernyataan", "tanggal", true,
-            X("diagnosa", "Diagnosa"), X("tindakan", "Tindakan"), X("tujuan", "Tujuan"), X("risiko", "Risiko"),
-            X("penerima_informasi", "Penerima Informasi"), X("hubungan_penerima_informasi", "Hubungan"), X("pernyataan", "Pernyataan"),
-            X("saksi_keluarga", "Saksi Keluarga")),
-        ["btnPersetujuanPulangAtasPermintanSendiri"] = Letter("Pulang Atas Permintaan Sendiri", "surat_pulang_atas_permintaan_sendiri", "no_surat", "tgl_pulang", false,
-            X("rs_pilihan", "RS Pilihan"), Guardian(), X("hubungan", "Hubungan"), X("saksi_keluarga", "Saksi Keluarga")),
-        ["btnPernyataanPasienUmum"] = Letter("Pernyataan Pasien Umum", "surat_pernyataan_pasien_umum", "no_surat", "tanggal", false,
-            Guardian(), X("hubungan", "Hubungan"), X("no_telp", "Telepon")),
-        ["btnPersetujuanUmum"] = Letter("Persetujuan Umum", "surat_persetujuan_umum", "no_surat", "tanggal", false,
-            X("pengobatan_kepada", "Pengobatan Kepada"), X("nilai_kepercayaan", "Nilai Kepercayaan"), Guardian(),
-            X("bertindak_atas", "Bertindak Atas"), X("no_telp", "Telepon")),
-        ["btnPersetujuanRawatInap"] = Letter("Persetujuan Rawat Inap", "surat_persetujuan_rawat_inap", "no_surat", "tanggal", false,
-            Guardian(), X("hubungan", "Hubungan"), X("ruang", "Ruang"), X("kelas", "Kelas"), X("hak_kelas", "Hak Kelas"), X("bayar_secara", "Bayar Secara")),
-        ["btnPersetujuanPenundaanPelayanan"] = Letter("Persetujuan Penundaan Pelayanan", "persetujuan_penundaan_pelayanan", "no_surat", "tanggal", true,
-            Guardian(), X("hubungan", "Hubungan"), X("ruang", "Ruang"), X("pelayanan_dilakukan", "Pelayanan"), X("ditunda_karena", "Ditunda Karena"),
-            X("keterangan_ditunda", "Keterangan")),
-        ["btnPenolakanAnjuranMedis"] = Letter("Penolakan Anjuran Medis", "surat_penolakan_anjuran_medis", "no_surat", "tanggal", false,
-            Guardian(), X("hubungan", "Hubungan"), X("alasan_penolakan", "Alasan"), X("informasi_risiko_penolakan", "Informasi Risiko")),
-        ["btnPersetujuanPemeriksaanHIV"] = Letter("Persetujuan Pemeriksaan HIV", "surat_persetujuan_pemeriksaan_hiv", "no_surat", "tanggal", false,
-            X("nik", "NIK Petugas")),
-        ["btnSuratPernyataanMemilihDPJP"] = Letter("Surat Pernyataan Memilih DPJP", "surat_pernyataan_memilih_dpjp", "no_pernyataan", "tanggal", true,
-            X("pembuat_pernyataan", "Pembuat Pernyataan"), X("hubungan_pembuat_pernyataan", "Hubungan"), X("saksi_keluarga", "Saksi Keluarga")),
-        ["btnSuratSerahTerimaBarangAnggotaTubuh"] = Letter("Serah Terima Anggota Tubuh/Barang", "surat_serah_terima_barang_anggota_tubuh", "no_pernyataan", "tanggal", false,
-            X("jenis_barang", "Jenis"), X("uraian_barang", "Uraian"), X("jumlah_barang", "Jumlah"), X("kondisi_barang", "Kondisi"),
-            Guardian(), X("hubungan", "Hubungan")),
-        ["btnSuratPermintaanBinrohtal"] = Letter("Persetujuan Bimbingan Rohani & Mental", "permintaan_binrohtal", "no_surat", "tanggal", true,
-            X("jns_permintaan", "Jenis Permintaan"), X("agama", "Agama"), X("jns_pelayanan", "Jenis Pelayanan"), X("respon", "Respon"),
-            X("keterangan", "Keterangan")),
-        ["btnSuratPermintaanPerlindunganDariKekerasan"] = Letter("Permintaan Perlindungan Diri Dari Kekerasan", "surat_perlindungan_dari_kekerasan", "no_surat", "tanggal", false,
-            Guardian(), X("hubungan", "Hubungan"), X("no_telp", "Telepon")),
-        ["btnSuratPermohonanPrivasi"] = Letter("Surat Permohonan Privasi", "surat_permohonan_privasi", "no_surat", "tanggal", false,
-            X("kategori_privasi", "Kategori"), X("alasan", "Alasan"), Guardian(), X("bertindak_atas", "Bertindak Atas")),
-        ["btnSuratPermintaanSecondOpinion"] = Letter("Surat Permintaan Second Opinion", "surat_permintaan_second_opinion", "no_pernyataan", "tanggal", true,
-            X("pembuat_pernyataan", "Pembuat Pernyataan"), X("hubungan_pembuat_pernyataan", "Hubungan"), X("saksi_keluarga", "Saksi Keluarga")),
-        ["btnSuratPenolakanResusitasi"] = Letter("Surat Penolakan Resusitasi", "surat_penolakan_resusitasi", "no_pernyataan", "tanggal", true,
-            X("pembuat_pernyataan", "Pembuat Pernyataan"), X("hubungan_pembuat_pernyataan", "Hubungan"), X("saksi_keluarga", "Saksi Keluarga")),
-        ["btnSuratPengajuanCutiPerawatan"] = Letter("Surat Pengajuan Cuti Perawatan", "surat_pengajuan_cuti_pasien", "no_surat", "tanggal", true,
-            X("pembuat_pengajuan", "Pembuat Pengajuan"), X("hubungan_pembuat_pengajuan", "Hubungan"), X("alasan_cuti", "Alasan"),
-            X("mulai_cuti", "Mulai Cuti"), X("kembali_dari_cuti", "Kembali")),
     };
 }
