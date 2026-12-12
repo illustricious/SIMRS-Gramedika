@@ -153,6 +153,7 @@
                     <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="4">
                         <Button Content="Baru" Click="OnBaruClick" />
                         <Button Name="MiliterButton" Content="Data TNI/POLRI" Click="OnMiliterClick" IsEnabled="False" />
+                        <Button Name="PasswordButton" Content="Password Pasien" Click="OnPasswordClick" IsEnabled="False" />
                         <Button Name="GabungButton" Content="Gabungkan RM" Click="OnGabungClick" IsEnabled="False" />
                         <Button Name="HapusButton" Content="Hapus" Click="OnHapusClick" IsEnabled="False" />
                         <Button Name="SavePatientButton" Content="Simpan Pasien" Classes="accent" Click="OnSimpanClick"

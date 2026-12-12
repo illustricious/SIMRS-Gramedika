@@ -111,6 +111,7 @@ public partial class PasienView : UserControl
             _siap = true;
             var berhak = AppSession.CurrentUser?.HasPermission(PasienMiliterService.Izin) == true;
             this.FindControl<Button>("MiliterButton")!.IsEnabled = berhak;
+            this.FindControl<Button>("PasswordButton")!.IsEnabled = berhak;
             this.FindControl<Button>("GabungButton")!.IsEnabled = berhak;
             this.FindControl<Button>("HapusButton")!.IsEnabled = berhak;
         }
@@ -138,6 +139,21 @@ public partial class PasienView : UserControl
             }
         }
         catch (Exception ex) { Galat($"Data TNI/POLRI gagal diproses: {ex.Message}"); }
+    }
+
+    private async void OnPasswordClick(object? sender, RoutedEventArgs e)
+    {
+        var noRm = _editingNoRekamMedis;
+        if (noRm is null || AppSession.CurrentUser is not { } user) return;
+        try
+        {
+            var svc = new PasienPasswordService(DatabaseSettings.Load(), user);
+            if (!await PasienPasswordDialog.TampilkanAsync(this, svc, noRm, Kotak("NamaBox").Text ?? "")) return;
+            var status = this.FindControl<TextBlock>("SaveStatusText")!;
+            Ui.Ok(status, "Password pasien tersimpan.");
+            status.IsVisible = true;
+        }
+        catch (Exception ex) { Galat($"Password pasien gagal diproses: {ex.Message}"); }
     }
 
     private async void OnGabungClick(object? sender, RoutedEventArgs e)
@@ -187,6 +203,7 @@ public partial class PasienView : UserControl
         _editingNoRekamMedis = null;
         _siap = false;
         this.FindControl<Button>("MiliterButton")!.IsEnabled = false;
+        this.FindControl<Button>("PasswordButton")!.IsEnabled = false;
         this.FindControl<Button>("GabungButton")!.IsEnabled = false;
         this.FindControl<Button>("HapusButton")!.IsEnabled = false;
         Isi(PasienBaru());

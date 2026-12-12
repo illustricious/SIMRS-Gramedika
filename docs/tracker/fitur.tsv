@@ -15728,23 +15728,23 @@ tile|P|btnSuratKeteranganBerobat	tile	P > Surat Keterangan Berobat	LegacyMenuCat
 tile|P|btnSuratKewaspadaanKesehatan	tile	P > Surat Kewaspadaan Kesehatan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|P|btnPengumumanEPasien	tile	P > Pengumuman E-Pasien	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|P|btnTemplatePersetujuanPenolakanTindakan	tile	P > Template Persetujuan Penolakan Tindakan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|P|btnPersetujuanPenolakanTindakan	tile	P > Persetujuan/Penolakan Tindakan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|P|btnPersetujuanPulangAtasPermintanSendiri	tile	P > Pulang Atas Permintaan Sendiri	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|P|btnPernyataanPasienUmum	tile	P > Pernyataan Pasien Umum	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|P|btnPersetujuanUmum	tile	P > Persetujuan Umum	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|P|btnPersetujuanRawatInap	tile	P > Persetujuan Rawat Inap	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|P|btnPersetujuanPenundaanPelayanan	tile	P > Persetujuan Penundaan Pelayanan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|P|btnPersetujuanPenolakanTindakan	tile	P > Persetujuan/Penolakan Tindakan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSuratPersetujuan.cs. Kesetaraan fungsi belum diaudit.
+tile|P|btnPersetujuanPulangAtasPermintanSendiri	tile	P > Pulang Atas Permintaan Sendiri	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSuratPersetujuan.cs. Kesetaraan fungsi belum diaudit.
+tile|P|btnPernyataanPasienUmum	tile	P > Pernyataan Pasien Umum	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSuratPersetujuan.cs. Kesetaraan fungsi belum diaudit.
+tile|P|btnPersetujuanUmum	tile	P > Persetujuan Umum	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSuratPersetujuan.cs. Kesetaraan fungsi belum diaudit.
+tile|P|btnPersetujuanRawatInap	tile	P > Persetujuan Rawat Inap	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSuratPersetujuan.cs. Kesetaraan fungsi belum diaudit.
+tile|P|btnPersetujuanPenundaanPelayanan	tile	P > Persetujuan Penundaan Pelayanan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSuratPersetujuan.cs. Kesetaraan fungsi belum diaudit.
 tile|P|btnMasterMenolakAnjuranMedis	tile	P > Master Menolak Anjuran Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|P|btnPenolakanAnjuranMedis	tile	P > Penolakan Anjuran Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|P|btnPersetujuanPemeriksaanHIV	tile	P > Persetujuan Pemeriksaan HIV	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|P|btnSuratPernyataanMemilihDPJP	tile	P > Surat Pernyataan Memilih DPJP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|P|btnSuratSerahTerimaBarangAnggotaTubuh	tile	P > Serah Terima Anggota Tubuh/Barang	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|P|btnSuratPermintaanBinrohtal	tile	P > Persetujuan Bimbingan Rohani & Mental	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|P|btnSuratPermintaanPerlindunganDariKekerasan	tile	P > Permintaan Perlindungan Diri Dari Kekerasan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|P|btnSuratPermohonanPrivasi	tile	P > Surat Permohonan Privasi	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|P|btnSuratPermintaanSecondOpinion	tile	P > Surat Permintaan Second Opinion	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|P|btnSuratPenolakanResusitasi	tile	P > Surat Penolakan Resusitasi	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|P|btnSuratPengajuanCutiPerawatan	tile	P > Surat Pegajuan Cuti Perawatan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|P|btnPenolakanAnjuranMedis	tile	P > Penolakan Anjuran Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSuratPersetujuan.cs. Kesetaraan fungsi belum diaudit.
+tile|P|btnPersetujuanPemeriksaanHIV	tile	P > Persetujuan Pemeriksaan HIV	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSuratPersetujuan.cs. Kesetaraan fungsi belum diaudit.
+tile|P|btnSuratPernyataanMemilihDPJP	tile	P > Surat Pernyataan Memilih DPJP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSuratPersetujuan.cs. Kesetaraan fungsi belum diaudit.
+tile|P|btnSuratSerahTerimaBarangAnggotaTubuh	tile	P > Serah Terima Anggota Tubuh/Barang	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSuratPersetujuan.cs. Kesetaraan fungsi belum diaudit.
+tile|P|btnSuratPermintaanBinrohtal	tile	P > Persetujuan Bimbingan Rohani & Mental	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSuratPersetujuan.cs. Kesetaraan fungsi belum diaudit.
+tile|P|btnSuratPermintaanPerlindunganDariKekerasan	tile	P > Permintaan Perlindungan Diri Dari Kekerasan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSuratPersetujuan.cs. Kesetaraan fungsi belum diaudit.
+tile|P|btnSuratPermohonanPrivasi	tile	P > Surat Permohonan Privasi	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSuratPersetujuan.cs. Kesetaraan fungsi belum diaudit.
+tile|P|btnSuratPermintaanSecondOpinion	tile	P > Surat Permintaan Second Opinion	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSuratPersetujuan.cs. Kesetaraan fungsi belum diaudit.
+tile|P|btnSuratPenolakanResusitasi	tile	P > Surat Penolakan Resusitasi	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSuratPersetujuan.cs. Kesetaraan fungsi belum diaudit.
+tile|P|btnSuratPengajuanCutiPerawatan	tile	P > Surat Pegajuan Cuti Perawatan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSuratPersetujuan.cs. Kesetaraan fungsi belum diaudit.
 tile|Q|btnRuangPerpustakaan	tile	Q > Ruang Perpustakaan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuQSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|Q|btnKategoriPerpustakaan	tile	Q > Kategori Koleksi	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuQSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|Q|btnJenisPerpustakaan	tile	Q > Jenis Koleksi	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuQSpecs.cs. Kesetaraan fungsi belum diaudit.
