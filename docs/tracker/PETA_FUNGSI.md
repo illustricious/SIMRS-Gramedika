@@ -11,14 +11,14 @@ Gramedika, tetapi validasi, jurnal, cetak dan cabang layarnya belum tentu setara
 
 | Ukuran | Ada | Total | Persen |
 |---|---:|---:|---:|
-| Pasangan tabel dan aksi tulis (tambah/ubah/hapus) yang dilakukan jendela Java | 1480 | 2202 | 67% |
-| Tabel yang ditulis jendela Java dan juga ditulis Gramedika | 658 | 980 | 67% |
-| Jendela Java yang menulis data, seluruh tulisannya ada | 451 | 743 | 61% |
+| Pasangan tabel dan aksi tulis (tambah/ubah/hapus) yang dilakukan jendela Java | 1483 | 2202 | 67% |
+| Tabel yang ditulis jendela Java dan juga ditulis Gramedika | 660 | 980 | 67% |
+| Jendela Java yang menulis data, seluruh tulisannya ada | 452 | 743 | 61% |
 | Jendela Java yang menulis data, minimal sebagian ada | 629 | 743 | 85% |
 
 Angka di atas tidak memasukkan bridging, tabel sementara, catatan sistem, jurnal dan riwayat stok.
 
-Dari 451 jendela yang seluruh tulisannya ada, 200 tercakup oleh layar master generik (tambah/ubah/hapus satu tabel).
+Dari 452 jendela yang seluruh tulisannya ada, 200 tercakup oleh layar master generik (tambah/ubah/hapus satu tabel).
 
 ## Jendela alur inti
 
@@ -41,13 +41,13 @@ Aksi tulis adalah pasangan tabel dan tambah/ubah/hapus. "Ada" di sini juga batas
 
 ## Sisa pekerjaan menurut jenis
 
-Jendela yang menulis data dan belum seluruhnya ada: 292. Setiap jendela dihitung sekali, pada baris pertama yang cocok.
+Jendela yang menulis data dan belum seluruhnya ada: 291. Setiap jendela dihitung sekali, pada baris pertama yang cocok.
 
 | Jenis | Jendela | Di antaranya sebagian | Dibuka dari alur inti |
 |---|---:|---:|---:|
 | Transaksi stok (riwayat stok, sebagian besar juga jurnal) | 56 | 32 | 4 |
 | Pembayaran, tagihan dan jurnal tanpa stok | 36 | 22 | 6 |
-| Formulir rekam medis dengan satu tabel isi | 6 | 6 | 4 |
+| Formulir rekam medis dengan satu tabel isi | 5 | 5 | 4 |
 | Formulir rekam medis dengan tabel tambahan | 33 | 33 | 29 |
 | Surat dan persetujuan | 25 | 11 | 16 |
 | Restore data terhapus | 15 | 13 | 0 |
@@ -57,8 +57,8 @@ Jendela yang menulis data dan belum seluruhnya ada: 292. Setiap jendela dihitung
 
 | Status | Jendela |
 |---|---:|
-| tulis ada | 451 |
-| tulis sebagian | 178 |
+| tulis ada | 452 |
+| tulis sebagian | 177 |
 | hanya baca | 111 |
 | baca ada | 506 |
 | baca sebagian | 11 |
@@ -85,7 +85,7 @@ Jendela yang menulis data dan belum seluruhnya ada: 292. Setiap jendela dihitung
 | pcraicra | 12 | 10 | 0 | 9 | 1 | 0 | 51% |
 | permintaan | 17 | 17 | 11 | 6 | 0 | 0 | 79% |
 | perpustakaan | 16 | 12 | 9 | 2 | 1 | 0 | 70% |
-| rekammedis | 252 | 228 | 189 | 39 | 0 | 0 | 89% |
+| rekammedis | 252 | 228 | 190 | 38 | 0 | 0 | 89% |
 | restore | 18 | 18 | 3 | 13 | 2 | 0 | 54% |
 | setting | 34 | 30 | 18 | 11 | 1 | 0 | 79% |
 | simrskhanza | 71 | 54 | 25 | 22 | 7 | 0 | 53% |
@@ -223,7 +223,7 @@ melakukannya. Perlu diperiksa satu per satu; 16 jendela.
 
 ## Tabel yang sama sekali belum pernah ditulis
 
-322 tabel. Tiga puluh yang paling banyak dipakai jendela Java: `pembayaran_pihak_ke3_bankmandiri` (15), `utd_stok_medis` (7), `utd_stok_penunjang` (7), `riwayat_persalinan_pasien` (6), `inventaris` (5), `pcare_obat_diberikan` (5), `resep_luar` (5), `returpasien` (5), `detail_penagihan_piutang` (4), `pcare_tindakan_ralan_diberikan` (4), `pcare_tindakan_ranap_diberikan` (4), `penilaian_awal_keperawatan_gigi_masalah` (4), `penilaian_awal_keperawatan_igd_masalah` (4), `penilaian_awal_keperawatan_mata_masalah` (4), `penilaian_awal_keperawatan_ralan_bayi_masalah` (4), `penilaian_awal_keperawatan_ralan_masalah` (4), `penilaian_awal_keperawatan_ralan_rencana` (4), `tokopemesanan` (4), `utd_stok_darah` (4), `berkas_digital_perawatan` (3), `booking_mcu_perusahaan` (3), `bridging_inhealth` (3), `bridging_sep` (3), `bridging_sep_internal` (3), `bridging_surat_pri_bpjs` (3), `data_tb` (3), `inacbg_klaim_baru2` (3), `inacbg_noklaim_corona` (3), `pcare_kunjungan_umum` (3), `pcare_pendaftaran` (3).
+320 tabel. Tiga puluh yang paling banyak dipakai jendela Java: `pembayaran_pihak_ke3_bankmandiri` (15), `utd_stok_medis` (7), `utd_stok_penunjang` (7), `riwayat_persalinan_pasien` (6), `inventaris` (5), `pcare_obat_diberikan` (5), `resep_luar` (5), `returpasien` (5), `detail_penagihan_piutang` (4), `pcare_tindakan_ralan_diberikan` (4), `pcare_tindakan_ranap_diberikan` (4), `penilaian_awal_keperawatan_gigi_masalah` (4), `penilaian_awal_keperawatan_igd_masalah` (4), `penilaian_awal_keperawatan_mata_masalah` (4), `penilaian_awal_keperawatan_ralan_bayi_masalah` (4), `penilaian_awal_keperawatan_ralan_masalah` (4), `penilaian_awal_keperawatan_ralan_rencana` (4), `tokopemesanan` (4), `utd_stok_darah` (4), `berkas_digital_perawatan` (3), `booking_mcu_perusahaan` (3), `bridging_inhealth` (3), `bridging_sep` (3), `bridging_sep_internal` (3), `bridging_surat_pri_bpjs` (3), `data_tb` (3), `inacbg_klaim_baru2` (3), `inacbg_noklaim_corona` (3), `pcare_kunjungan_umum` (3), `pcare_pendaftaran` (3).
 
 ## Batas analisis
 

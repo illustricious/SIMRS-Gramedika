@@ -228,6 +228,10 @@ const manual = {
   'SimrsGramedika.Data/IgdRepository.cs': [
     ['data_triase_igdprimer data_triase_igdsekunder data_triase_igddetail_skala1 data_triase_igddetail_skala2 data_triase_igddetail_skala3 data_triase_igddetail_skala4 data_triase_igddetail_skala5 data_triase_igd', [H]],
     ['data_triase_igd', [U]]],
+  // Ambil Photo sesi KFR: antrean ditulis lewat DELETE/INSERT bernama tabel biasa, bukti lama dihapus.
+  'SimrsGramedika.Data/RekamMedis/KameraProgramKfrService.cs': [
+    ['antrilayananprogramkfr', [T, H]],
+    ['bukti_layanan_program_kfr', [H]]],
   'SimrsGramedika.Data/RekamMedis/PeminjamanBerkas.cs': [['peminjaman_berkas',[T,U,H]]],
   'SimrsGramedika.Data/RekamMedis/CatatanRanap.cs': [
     ['data_hais data_klasifikasi_pasien_ranap', [T, U, H]],

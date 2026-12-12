@@ -904,7 +904,7 @@ M	btnIntervensiNyeriFarmakologi	Intervensi Nyeri Farmakologi	RMDataIntervensiNye
 M	btnIntervensiNyeriNonFarmakologi	Intervensi Nyeri Non Farmakologi	RMDataIntervensiNyeriNonFarmakologi	ya	formulir	tulis ada
 M	btnPenilaianRisikoDekubitus	Pengkajian Risiko Dekubitus	RMPenilaianRisikoDekubitus	ya	formulir	tulis ada
 M	btnLayananKedokteranFisikRehabilitasi	Layanan Kedokteran Fisik & Rehabilitasi	RMLayananKedokteranFisikRehabilitasi	ya	formulir	tulis sebagian
-M	btnLayananProgramKFR	Layanan Program KFR	RMLayananProgramKFR	ya	baca saja	tulis sebagian
+M	btnLayananProgramKFR	Layanan Program KFR	RMLayananProgramKFR	ya	baca saja	tulis ada
 M	btnUjiFungsiKFR	Uji Fungsi/Prosedur KFR	RMUjiFungsiKFR	ya	formulir	tulis ada
 M	btnDokumentasiTindakanESWL	Dokumentasi Tindakan ESWL	RMHasilTindakanESWL	ya	formulir	tulis ada
 M	btnMasterKesimpulanAnjuranMCU	Master Kesimpulan & Anjuran MCU	RMMasterKesimpulanAnjuranMCU	ya	master	tulis sebagian

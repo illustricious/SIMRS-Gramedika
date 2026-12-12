@@ -35,6 +35,18 @@ public sealed class MenuAView : MasterView
                 SesiKfrRequested?.Invoke(this, Pilihan().S("no_rawat"));
                 return Task.CompletedTask;
             });
+        if (spec == MenuASpecs.SesiKfr && BolehLayaniKfr && AppSession.CurrentUser is { } petugasKfr)
+        {
+            var kamera = new SimrsGramedika.Data.RekamMedis.KameraProgramKfrService(DatabaseSettings.Load(), petugasKfr);
+            AddCommand("Ambil Foto", async () =>
+            {
+                var noRawat = Pilihan().S("no_rawat");
+                await kamera.KirimAsync(noRawat);
+                Ui.Ok(StatusText, $"Sesi {noRawat} diantrekan untuk foto; bukti lama dihapus.");
+            });
+            AddCommand("Bukti Foto", () => Modules.RekamMedis.BuktiFotoProgramKfrDialog.TampilkanAsync(this, kamera, Pilihan().S("no_rawat"),
+                $"Sesi {Pilihan().S("no_rawat")} · {Pilihan().S("program")}"));
+        }
         if (spec == MenuASpecs.PerkiraanBiaya) AddCommand("Rujukan Tarif", PilihTarifAsync);
         if (spec == MenuASpecs.ResepPulang)
         {

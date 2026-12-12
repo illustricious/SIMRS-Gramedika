@@ -95,7 +95,7 @@ $lain = [ordered]@{
     BEBAN_HUTANG = 'BebanHutangLainTests'
     PIUTANG_JASA = 'PiutangJasaPerusahaanTests'
     BAYAR_JM = 'BayarJMDokterTests'
-    CATATAN_RANAP = 'CatatanRanapTests'; PEMINJAMAN_BERKAS = 'PeminjamanBerkasTests'
+    CATATAN_RANAP = 'CatatanRanapTests'; PEMINJAMAN_BERKAS = 'PeminjamanBerkasTests'; PROGRAM_KFR = 'KameraProgramKfrTests'
 }
 $tabelPenuh = New-Object 'System.Collections.Generic.HashSet[string]'
 $ddlPenuh = ''
@@ -156,6 +156,7 @@ try {
     foreach ($n in $lain.Keys) {
         $db = "simrs_$($n.ToLower())_fixture"
         $sqlDb = "DROP DATABASE IF EXISTS $db;`nCREATE DATABASE $db;`nUSE $db;`nSET FOREIGN_KEY_CHECKS=0;`n" + $ddlPenuh
+        if ($n -eq 'PROGRAM_KFR') { $sqlDb += (Get-Content 'docs/migrations/20261211_bukti_foto_program_kfr.sql' -Raw -Encoding UTF8) + "`n" }
         if ($n -eq 'PARSIAL') { $sqlDb += (Get-Content 'docs/migrations/20261130_billing_parsial.sql' -Raw -Encoding UTF8) + "`n" }
         Import-Sql $sqlDb "skema-$n"
     }
