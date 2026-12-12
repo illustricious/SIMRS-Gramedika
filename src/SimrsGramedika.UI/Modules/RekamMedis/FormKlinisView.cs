@@ -193,6 +193,8 @@ public sealed class FormKlinisView : PageView
             _commands.Children.Add(Ui.Btn("Bukti Foto", async (_, _) => await JalankanAsync(BukaFotoKfrAsync)));
             _commands.Children.Add(Ui.Btn("Antrekan Foto", async (_, _) => await JalankanAsync(AntrekanFotoKfrAsync)));
         }
+        if (RiwayatPersalinanService.RmDariIsianIbu(form) is not null && user.HasPermission(form.Izin))
+            _commands.Children.Add(Ui.Btn("Riwayat Persalinan", async (_, _) => await JalankanAsync(BukaRiwayatPersalinanAsync)));
         _commands.Margin = default;
         _commands.IsEnabled = false;
         Build(form.Judul, body, null, _commands);
@@ -201,6 +203,14 @@ public sealed class FormKlinisView : PageView
 
     /// <summary>Data kunjungan sudah dimuat; sebelum itu perintah dinonaktifkan.</summary>
     public bool Siap => _siap;
+
+    private async Task BukaRiwayatPersalinanAsync()
+    {
+        var dariIbu = RiwayatPersalinanService.RmDariIsianIbu(_form) == true;
+        var noRm = dariIbu ? BacaIsian().GetValueOrDefault("no_rkm_medis_ibu", "").Trim() : _kunjungan?.NoRekamMedis ?? "";
+        if (noRm.Length == 0) throw new InvalidOperationException(dariIbu ? "Isi No. RM ibu lebih dulu." : "Pilih kunjungan lebih dulu.");
+        await RiwayatPersalinanDialog.TampilkanAsync(this, new RiwayatPersalinanService(_settings, _user), noRm, dariIbu ? "Ibu" : _kunjungan!.Pasien);
+    }
 
     private async Task BukaMasterSekolahAsync()
     {

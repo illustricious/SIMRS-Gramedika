@@ -95,7 +95,7 @@ $lain = [ordered]@{
     BEBAN_HUTANG = 'BebanHutangLainTests'
     PIUTANG_JASA = 'PiutangJasaPerusahaanTests'
     BAYAR_JM = 'BayarJMDokterTests'
-    CATATAN_RANAP = 'CatatanRanapTests'; PEMINJAMAN_BERKAS = 'PeminjamanBerkasTests'; PROGRAM_KFR = 'KameraProgramKfrTests'
+    CATATAN_RANAP = 'CatatanRanapTests'; PEMINJAMAN_BERKAS = 'PeminjamanBerkasTests'; PROGRAM_KFR = 'KameraProgramKfrTests'; RIWAYAT_PERSALINAN = 'RiwayatPersalinanTests'
 }
 $tabelPenuh = New-Object 'System.Collections.Generic.HashSet[string]'
 $ddlPenuh = ''

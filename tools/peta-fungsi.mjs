@@ -232,6 +232,8 @@ const manual = {
   'SimrsGramedika.Data/RekamMedis/KameraProgramKfrService.cs': [
     ['antrilayananprogramkfr', [T, H]],
     ['bukti_layanan_program_kfr', [H]]],
+  // Riwayat persalinan ibu (per pasien) dari formulir kebidanan, neonatus dan bayi baru lahir.
+  'SimrsGramedika.Data/RekamMedis/RiwayatPersalinan.cs': [['riwayat_persalinan_pasien', [T, H]]],
   'SimrsGramedika.Data/RekamMedis/PeminjamanBerkas.cs': [['peminjaman_berkas',[T,U,H]]],
   'SimrsGramedika.Data/RekamMedis/CatatanRanap.cs': [
     ['data_hais data_klasifikasi_pasien_ranap', [T, U, H]],
