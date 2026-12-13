@@ -239,6 +239,18 @@ const manual = {
   'SimrsGramedika.Data/PasienGabungService.cs': [
     ['bayar_piutang booking_periksa_diterima booking_registrasi bridging_dukcapil catatan_pasien pasien_bayi pasien_corona diagnosa_corona pasien_mati pasien_polri pasien_tni pcare_peserta_kegiatan_kelompok peminjaman_berkas pengaduan penjualan personal_pasien piutang piutang_pasien referensi_mobilejkn_bpjs_batal reg_periksa retensi_pasien returjual riwayat_imunisasi riwayat_persalinan_pasien returpiutang rujukanranap_dokter_rs sidikjaripasien skdp_bpjs skrining_rawat_jalan tagihan_bpd_jateng tagihan_mandiri booking_mcu_perusahaan pasien_wearable referensi_mobilejkn_bpjs tagihan_bpd_jabar tagihan_bpd_papua tagihan_briva tagihan_sadewa penilaian_bayi_baru_lahir penilaian_medis_ranap_neonatus pcare_kunjungan_umum pcare_pendaftaran pcare_rujuk_internal pcare_rujuk_khusus pcare_rujuk_subspesialis sisrute_rujukan_keluar', [U]],
     ['bridging_dukcapil catatan_pasien pasien_bayi pasien_corona pasien_mati pasien_polri pasien_tni personal_pasien sidikjaripasien pasien', [H]]],
+  // Opname non medis/dapur: tabel dari prefiks ipsrs/dapur; tambah opname dan riwayat, ubah stok barang.
+  'SimrsGramedika.Data/Inventaris/LogistikOpnameService.cs': [
+    ['ipsrsopname dapuropname ipsrs_riwayat_barang dapur_riwayat_barang', [T]],
+    ['ipsrsbarang dapurbarang', [U]]],
+  // Stok keluar non medis/dapur: header+detail ipsrs/dapur, riwayat, stok barang berkurang; jurnal lewat JurnalPoster.
+  'SimrsGramedika.Data/Inventaris/LogistikStokKeluarService.cs': [
+    ['ipsrspengeluaran ipsrsdetailpengeluaran dapurpengeluaran dapurdetailpengeluaran ipsrs_riwayat_barang dapur_riwayat_barang', [T]],
+    ['ipsrsbarang dapurbarang', [U]]],
+  // Pengadaan non medis/dapur: faktur+detail ipsrs/dapur, riwayat, stok dan harga barang; jurnal lewat JurnalPoster.
+  'SimrsGramedika.Data/Inventaris/LogistikPengadaanService.cs': [
+    ['ipsrspembelian ipsrsdetailbeli dapurpembelian dapurdetailbeli ipsrs_riwayat_barang dapur_riwayat_barang', [T]],
+    ['ipsrsbarang dapurbarang', [U]]],
   'SimrsGramedika.Data/PasienMiliterService.cs': [['pasien_tni pasien_polri', [T, H]]],
   'SimrsGramedika.Data/RekamMedis/PeminjamanBerkas.cs': [['peminjaman_berkas',[T,U,H]]],
   'SimrsGramedika.Data/RekamMedis/CatatanRanap.cs': [

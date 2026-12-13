@@ -402,6 +402,28 @@ public partial class MainWindow : Window
             return;
         }
 
+        // [E]/[F] Stok opname barang non medis & dapur (input); the other logistics screens stay report-style.
+        if (key is "btnOpnameIPSRS" or "btnOpnameDapur")
+        {
+            await OpenPageAsync(new Modules.Inventaris.LogistikOpnameView(key == "btnOpnameDapur"
+                ? SimrsGramedika.Data.Inventaris.LogistikGudang.Dapur : SimrsGramedika.Data.Inventaris.LogistikGudang.NonMedis));
+            return;
+        }
+
+        if (key is "btnPengeluaranIpsrs" or "btnPengeluaranDapur")
+        {
+            await OpenPageAsync(new Modules.Inventaris.LogistikStokKeluarView(key == "btnPengeluaranDapur"
+                ? SimrsGramedika.Data.Inventaris.LogistikGudang.Dapur : SimrsGramedika.Data.Inventaris.LogistikGudang.NonMedis));
+            return;
+        }
+
+        if (key is "btnPembelianIpsrs" or "btnPembelianDapur")
+        {
+            await OpenPageAsync(new Modules.Inventaris.LogistikPengadaanView(key == "btnPembelianDapur"
+                ? SimrsGramedika.Data.Inventaris.LogistikGudang.Dapur : SimrsGramedika.Data.Inventaris.LogistikGudang.NonMedis));
+            return;
+        }
+
         // [D] Farmasi stock transactions; its masters & reports are data (MenuDSpecs) like [C].
         var stokMode = key switch
         {
