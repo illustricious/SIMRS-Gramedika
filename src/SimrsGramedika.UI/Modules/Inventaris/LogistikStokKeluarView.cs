@@ -40,6 +40,8 @@ public class LogistikStokKeluarView : PageView
     private readonly TextBox _nomor = new() { IsReadOnly = true };
     private readonly LookupBox _petugas = new();
     private readonly TextBox _ket = Ui.Text(maxLen: 150);
+    private readonly ComboBox _permintaan = new() { MinWidth = 260 };
+    private List<(string No, string Label)> _permintaanList = [];
     private readonly TextBox _cari = Ui.Text("Cari kode / nama / jenis...");
     private readonly ObservableCollection<Baris> _items = [];
     private readonly DataGrid _grid = new()
@@ -81,6 +83,7 @@ public class LogistikStokKeluarView : PageView
             {
                 Ui.Bar(Ui.L("No. Keluar"), _nomor, Ui.L("Tanggal"), _tanggal, Ui.L("Petugas"), _petugas),
                 Ui.Bar(Ui.L("Keterangan"), _ket),
+                Ui.Bar(Ui.L("Permintaan Disetujui"), _permintaan, Ui.Btn("Isi dari Permintaan", async (_, _) => await MuatPermintaanAsync())),
                 Ui.Bar(_cari, Ui.Btn("Cari Barang", async (_, _) => await TampilAsync()),
                     Ui.Btn("Simpan", async (_, _) => await SaveAsync()), _total),
                 Ui.Hint("Isi kolom Jumlah Keluar pada barang yang dikeluarkan; baris kosong diabaikan. Jumlah tidak boleh melebihi stok."),
@@ -108,6 +111,8 @@ public class LogistikStokKeluarView : PageView
         {
             _petugas.SetItems(await _farmasi.PetugasAsync());
             _petugas.Kode = SimrsGramedika.Core.Auth.AppSession.CurrentUser?.UserId ?? "";
+            _permintaanList = await _svc.PermintaanDisetujuiAsync();
+            _permintaan.ItemsSource = _permintaanList.Select(x => x.Label).ToList();
             _nomor.Text = await _svc.NomorBerikutnyaAsync(_tanggal.Value) + " (otomatis)";
         });
         await TampilAsync();
@@ -117,12 +122,29 @@ public class LogistikStokKeluarView : PageView
     private async Task TampilAsync() => await RunAsync(async () =>
     {
         var list = await _svc.BarangAsync(_cari.Text);
-        var terisi = _items.Where(b => b.Angka is > 0).ToDictionary(b => b.Item.Kode, b => b.Jumlah);
+        var terisi = _items.Where(b => b.Angka is > 0).ToList();
         _items.Clear();
-        foreach (var b in list) _items.Add(new Baris(b) { Jumlah = terisi.GetValueOrDefault(b.Kode, "") });
+        foreach (var b in terisi) _items.Add(b);
+        foreach (var b in list.Where(b => terisi.All(t => t.Item.Kode != b.Kode))) _items.Add(new Baris(b));
         UpdateTotal();
         Ui.Info(StatusText, list.Count == 500 ? "500 barang pertama — persempit pencarian." : $"{list.Count} barang");
     });
+
+    private async Task MuatPermintaanAsync()
+    {
+        if (_permintaan.SelectedIndex < 0 || _permintaan.SelectedIndex >= _permintaanList.Count) { Ui.Err(StatusText, "Pilih permintaan dulu."); return; }
+        var no = _permintaanList[_permintaan.SelectedIndex].No;
+        await RunAsync(async () =>
+        {
+            var isi = await _svc.BacaPermintaanAsync(no);
+            _ket.Text = isi.Keterangan;
+            _items.Clear();
+            foreach (var l in isi.Baris) _items.Add(new Baris(l.Item) { Jumlah = l.Jumlah > 0 ? l.Jumlah.ToString("0.##", Ui.Id) : "" });
+            await TampilAsync();
+            if (isi.Kurang > 0) Ui.Err(StatusText, $"Permintaan {no}: {isi.Kurang} barang stoknya tidak mencukupi, jumlahnya dikosongkan.");
+            else Ui.Info(StatusText, $"Permintaan {no}: {isi.Baris.Count} barang dimuat.");
+        });
+    }
 
     private void UpdateTotal()
     {

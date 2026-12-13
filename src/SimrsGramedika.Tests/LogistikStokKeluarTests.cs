@@ -22,7 +22,7 @@ public sealed class LogistikStokKeluarTests
             Port = int.Parse(Environment.GetEnvironmentVariable("SIMRS_STOK_KELUAR_LOGISTIK_FIXTURE_PORT")!) };
         await using var db = await Db.OpenAsync(settings);
         await db.ExecAsync("SET SESSION sql_mode='',FOREIGN_KEY_CHECKS=0");
-        await db.ExecAsync("INSERT INTO kodesatuan(kode_sat,satuan) VALUES('PCS','Pcs')");
+        await db.ExecAsync("INSERT IGNORE INTO kodesatuan(kode_sat,satuan) VALUES('PCS','Pcs')");
         await db.ExecAsync("INSERT INTO ipsrsbarang(kode_brng,nama_brng,kode_sat,jenis,stok,harga,status) VALUES('N1','Kertas','PCS','J1',10,1000,'1'),('N2','Tinta','PCS','J1',5,2000,'1')");
         await db.ExecAsync("INSERT INTO dapurbarang(kode_brng,nama_brng,kode_sat,jenis,stok,harga,status) VALUES('D1','Beras','PCS','Kering',20,500,'1')");
         await db.ExecAsync("INSERT INTO set_akun(Stok_Keluar_Ipsrs,Kontra_Stok_Keluar_Ipsrs,Stok_Keluar_Dapur,Kontra_Stok_Keluar_Dapur) VALUES('5IP','1IP','5DP','1DP')");
@@ -73,5 +73,31 @@ public sealed class LogistikStokKeluarTests
         await db.ExecAsync("UPDATE set_akun SET Stok_Keluar_Dapur=''");
         await Assert.ThrowsAsync<InvalidOperationException>(() => dapur.SimpanAsync(tgl, "P1", "masak", [new("D1", 1)], "P1"));
         Assert.Equal(15d, Convert.ToDouble(await db.ScalarAsync("SELECT stok FROM dapurbarang WHERE kode_brng='D1'")));
+    }
+    [FixtureFact]
+    public async Task IsiDariPermintaan_HanyaYangDisetujuiDanStokKurangDikosongkan()
+    {
+        var settings = new DatabaseSettings { Host = "127.0.0.1", Database = "simrs_stok_keluar_logistik_fixture", User = "root",
+            Port = int.Parse(Environment.GetEnvironmentVariable("SIMRS_STOK_KELUAR_LOGISTIK_FIXTURE_PORT")!) };
+        await using var db = await Db.OpenAsync(settings);
+        await db.ExecAsync("SET SESSION sql_mode='',FOREIGN_KEY_CHECKS=0");
+        await db.ExecAsync("INSERT IGNORE INTO kodesatuan(kode_sat,satuan) VALUES('PCS','Pcs')");
+        await db.ExecAsync("INSERT IGNORE INTO ipsrsbarang(kode_brng,nama_brng,kode_sat,jenis,stok,harga,status) VALUES('NQ','Map','PCS','J1',3,1000,'1'),('NR','Lem','PCS','J1',10,500,'1')");
+        await db.ExecAsync("INSERT IGNORE INTO pegawai(nik,nama) VALUES('P1','Pegawai Uji')");
+        await db.ExecAsync("INSERT IGNORE INTO permintaan_non_medis(no_permintaan,ruang,nip,tanggal,status) VALUES('PNQ1','IGD','P1','2026-12-09','Disetujui'),('PNQ2','ICU','P1','2026-12-09','Baru')");
+        await db.ExecAsync("INSERT IGNORE INTO detail_permintaan_non_medis(no_permintaan,kode_brng,kode_sat,jumlah,keterangan) VALUES('PNQ1','NQ','PCS',5,''),('PNQ1','NR','PCS',4,''),('PNQ2','NR','PCS',1,'')");
+        var svc = new LogistikStokKeluarService(settings, LogistikGudang.NonMedis);
+
+        var buka = Assert.Single(await svc.PermintaanDisetujuiAsync());
+        Assert.Equal("PNQ1", buka.No);
+        var isi = await svc.BacaPermintaanAsync("PNQ1");
+        Assert.Equal("PNQ1, Ruangan IGD, oleh Pegawai Uji", isi.Keterangan);
+        Assert.Equal(1, isi.Kurang);
+        Assert.Equal(2, isi.Baris.Count);
+        Assert.Equal(0d, isi.Baris.Single(b => b.Item.Kode == "NQ").Jumlah);
+        Assert.Equal(4d, isi.Baris.Single(b => b.Item.Kode == "NR").Jumlah);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => svc.BacaPermintaanAsync("TIDAKADA"));
+        // dapur reads its own tables: nothing approved there.
+        Assert.Empty(await new LogistikStokKeluarService(settings, LogistikGudang.Dapur).PermintaanDisetujuiAsync());
     }
 }

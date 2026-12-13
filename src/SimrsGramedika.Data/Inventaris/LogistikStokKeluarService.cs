@@ -46,6 +46,43 @@ public class LogistikStokKeluarService(DatabaseSettings settings, LogistikGudang
             Convert.ToDouble(r["harga"] ?? 0d), Convert.ToDouble(r["stok"] ?? 0d))).ToList();
     }
 
+    private string Permintaan => Dapur ? "permintaan_dapur" : "permintaan_non_medis";
+    private string PermintaanDetail => Dapur ? "detail_permintaan_dapur" : "detail_permintaan_non_medis";
+
+    /// <summary>Permintaan that were approved (status 'Disetujui'): the source of a stok keluar. Khanza does not track fulfilment, so neither do we.</summary>
+    public async Task<List<(string No, string Label)>> PermintaanDisetujuiAsync()
+    {
+        await using var db = await Db.OpenAsync(settings);
+        return (await db.QueryAsync($"SELECT no_permintaan, tanggal, COALESCE(ruang,'') AS ruang FROM {Permintaan} WHERE status='Disetujui' ORDER BY tanggal DESC, no_permintaan DESC LIMIT 300"))
+            .Select(r => (r.S("no_permintaan"), $"{r.S("no_permintaan")} · {r.S("ruang")}")).ToList();
+    }
+
+    /// <summary>
+    /// Legacy tampil(nopermintaan, keterangan): keterangan "no, Ruangan x, oleh y" and the requested lines. A line asking for more
+    /// than the stock comes back with Jumlah 0 and is counted in Kurang (Khanza blanks the cell and warns).
+    /// </summary>
+    public async Task<(string Keterangan, List<(LogistikOpnameBaris Item, double Jumlah)> Baris, int Kurang)> BacaPermintaanAsync(string noPermintaan)
+    {
+        await using var db = await Db.OpenAsync(settings);
+        var h = await db.FirstAsync($"SELECT h.ruang, COALESCE(p.nama,'') AS nama FROM {Permintaan} h LEFT JOIN pegawai p ON p.nik=h.nip WHERE h.no_permintaan=@p0", noPermintaan)
+            ?? throw new InvalidOperationException($"Permintaan {noPermintaan} tidak ditemukan.");
+        var rows = await db.QueryAsync($"""
+            SELECT b.kode_brng, b.nama_brng, COALESCE(b.jenis,'') AS jenis, b.kode_sat, b.harga, b.stok, d.jumlah
+            FROM {PermintaanDetail} d JOIN {Barang} b ON b.kode_brng=d.kode_brng WHERE d.no_permintaan=@p0 ORDER BY b.nama_brng
+            """, noPermintaan);
+        var baris = new List<(LogistikOpnameBaris, double)>();
+        var kurang = 0;
+        foreach (var r in rows)
+        {
+            var stok = Convert.ToDouble(r["stok"] ?? 0d);
+            var minta = Convert.ToDouble(r["jumlah"] ?? 0d);
+            if (minta > stok) kurang++;
+            baris.Add((new LogistikOpnameBaris(r.S("kode_brng"), r.S("nama_brng"), r.S("jenis"), r.S("kode_sat"), Convert.ToDouble(r["harga"] ?? 0d), stok), minta > stok ? 0 : minta));
+        }
+        var ket = $"{noPermintaan}, Ruangan {h.S("ruang")}, oleh {h.S("nama")}";
+        return (ket.Length > 150 ? ket[..150] : ket, baris, kurang);
+    }
+
     /// <summary>Returns the new no_keluar.</summary>
     public async Task<string> SimpanAsync(DateTime tanggal, string nip, string keterangan, IReadOnlyList<LogistikKeluarBaris> baris, string petugas)
     {
