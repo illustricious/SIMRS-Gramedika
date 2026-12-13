@@ -190,20 +190,20 @@ E	btnSatuan	Satuan Barang	DlgSatuan	ya	master	tulis ada
 E	btnJenisIpsrs	Jenis Barang Non Medis	IPSRSJenis	ya	master	tulis ada
 E	btnBarangIpsrs	Barang Non Medis	IPSRSBarang	ya	master	tulis ada
 E	btnSuplierIPSRS	Suplier Non Medis	IPSRSSuplier	ya	master	tulis ada
-E	btnPermintaanNonMedis	Permintaan Barang Non Medis	IPSRSPermintaan	ya	baca saja	hanya baca
+E	btnPermintaanNonMedis	Permintaan Barang Non Medis	IPSRSPermintaan	ya	khusus	tulis ada
 E	btnRekapPermintaanNonMedis	Ringkasan Permintaan Barang Non Medis	DlgRekapPermintaanNonMedis	tidak	baca saja	baca ada
-E	btnPengajuanBarangNonMedis	Pengajuan Barang Non Medis	IPSRSPengajuanBarangNonMedis	ya	baca saja	hanya baca
+E	btnPengajuanBarangNonMedis	Pengajuan Barang Non Medis	IPSRSPengajuanBarangNonMedis	ya	khusus	tulis ada
 E	btnRingkasanPengajuanNonMedis	Ringkasan Pengajuan Non Medis	IPSRSRingkasanPengajuanBarangNonMedis	tidak	baca saja	baca ada
-E	btnSuratPemesananNonMedis	Surat Pemesanan Barang Non Medis	IPSRSSuratPemesanan	ya	baca saja	hanya baca
+E	btnSuratPemesananNonMedis	Surat Pemesanan Barang Non Medis	IPSRSSuratPemesanan	ya	khusus	tulis ada
 E	btnRingkasanPemesananNonMedis	Ringkasan Pemesanan Non Medis	IPSRSRingkasanPemesananBarangNonMedis	tidak	baca saja	baca ada
 E	btnPembelianIpsrs	Pengadaan Barang Non Medis	IPSRSPembelian	ya	khusus	tulis ada
 E	btnRingkasanPengadaanNonMedis	Ringkasan Pengadaan Non Medis	IPSRSRingkasanPengadaanBarangNonMedis	tidak	baca saja	baca ada
-E	btnPenerimaanNonMedis	Penerimaan Barang Non Medis	IPSRSPemesanan	ya	baca saja	tulis sebagian
+E	btnPenerimaanNonMedis	Penerimaan Barang Non Medis	IPSRSPemesanan	ya	khusus	tulis ada
 E	btnRingkasanPenerimaanNonMedis	Ringkasan Penerimaan Non Medis	IPSRSRingkasanPenerimaanBarangNonMedis	tidak	baca saja	baca ada
-E	btnHibahNonMedis	Hibah Non Medis	IPSRSHibah	ya	baca saja	tulis sebagian
+E	btnHibahNonMedis	Hibah Non Medis	IPSRSHibah	ya	khusus	tulis ada
 E	btnPengeluaranIpsrs	Stok Keluar Non Medis	IPSRSPengeluaran	ya	khusus	tulis ada
 E	btnRingkasanStokKeluarNonMedis	Ringkasan Stok Keluar Non Medis	IPSRSRingkasanPengeluaranBarangNonMedis	tidak	baca saja	baca ada
-E	btnReturBarangNonMedis	Retur Ke Suplier Non Medis	IPSRSReturBeli	ya	baca saja	tulis sebagian
+E	btnReturBarangNonMedis	Retur Ke Suplier Non Medis	IPSRSReturBeli	ya	khusus	tulis ada
 E	btnRingkasanReturSuplierNonMedis	Ringkasan Retur Suplier Non Medis	IPSRSRingkasanReturBeliBarangNonMedis	tidak	baca saja	baca ada
 E	btnRiwayatBarangNonMedis	Riwayat Barang Non Medis	IPSRSRiwayatBarang	tidak	baca saja	baca ada
 E	btnRBiayaIpsrs	Biaya Pengadaan Non Medis	DlgRBiayaHarianIPSRS	tidak	baca saja	baca ada
@@ -223,21 +223,21 @@ F	btnSatuan	Satuan Barang	DlgSatuan	ya	master	tulis ada
 F	btnBarangDapur	Barang Dapur	DapurBarang	ya	master	tulis ada
 F	btnOpnameDapur	Stok Opname Barang Dapur	DapurInputStok	ya	khusus	tulis ada
 F	btnSuplierDapur	Suplier Dapur	DapurSuplier	ya	master	tulis ada
-F	btnPengajuanBarangDapur	Pengajuan Barang Dapur	DapurPengajuan	ya	baca saja	hanya baca
+F	btnPengajuanBarangDapur	Pengajuan Barang Dapur	DapurPengajuan	ya	khusus	tulis ada
 F	btnRingkasanPengajuanDapur	Ringkasan Pengajuan Dapur	DapurRingkasanPengajuanBarang	tidak	baca saja	baca ada
-F	btnSuratPemesananDapur	Surat Pemesanan Barang Dapur	DapurSuratPemesanan	ya	baca saja	hanya baca
+F	btnSuratPemesananDapur	Surat Pemesanan Barang Dapur	DapurSuratPemesanan	ya	khusus	tulis ada
 F	btnRingkasanPemesananDapur	Ringkasan Pemesanan Dapur	DapurRingkasanPemesananBarang	tidak	baca saja	baca ada
 F	btnPembelianDapur	Pengadaan Barang Dapur	DapurPembelian	ya	khusus	tulis ada
 F	btnRingkasanPengadaanDapur	Ringkasan Pengadaan Dapur	DapurRingkasanPengadaanBarang	tidak	baca saja	baca ada
-F	btnPenerimaanBarangDapur	Penerimaan Barang Dapur	DapurPemesanan	ya	baca saja	tulis sebagian
+F	btnPenerimaanBarangDapur	Penerimaan Barang Dapur	DapurPemesanan	ya	khusus	tulis ada
 F	btnRingkasanPenerimaanDapur	Ringkasan Penerimaan Dapur	DapurRingkasanPenerimaanBarang	tidak	baca saja	baca ada
-F	btnHibahDapur	Hibah Barang Dapur	DapurHibah	ya	baca saja	tulis sebagian
+F	btnHibahDapur	Hibah Barang Dapur	DapurHibah	ya	khusus	tulis ada
 F	btnPengeluaranDapur	Stok Keluar Dapur	DapurPengeluaran	ya	khusus	tulis ada
 F	btnRingkasanStokKeluarDapur	Ringkasan Stok Keluar Dapur	DapurRingkasanStokKeluarBarang	tidak	baca saja	baca ada
-F	btnReturBarangDapur	Retur Ke Suplier Dapur	DapurReturBeli	ya	baca saja	tulis sebagian
+F	btnReturBarangDapur	Retur Ke Suplier Dapur	DapurReturBeli	ya	khusus	tulis ada
 F	btnRingkasanReturBeliDapur	Ringkasan Retur Suplier Dapur	DapurRingkasanReturBeliBarang	tidak	baca saja	baca ada
 F	btnRiwayatBarangDapur	Riwayat Barang Dapur	DapurRiwayatBarang	tidak	baca saja	baca ada
-F	btnPermintaanDapur	Permintaan Barang Dapur	DapurPermintaan	ya	baca saja	hanya baca
+F	btnPermintaanDapur	Permintaan Barang Dapur	DapurPermintaan	ya	khusus	tulis ada
 F	btnRBiayaDapur	Biaya Pengadaan Dapur	DapurRBiayaHarian	tidak	baca saja	baca ada
 F	btnRekapPengadaanDapur	Rekap Pengadaan Dapur	DapurRHPembelian	tidak	baca saja	baca ada
 F	btnStokKeluarDapurPerTanggal	Stok Keluar Dapur Per Tanggal	DapurStokKeluarBarangPerTanggal	tidak	baca saja	baca ada

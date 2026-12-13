@@ -240,23 +240,23 @@ dapur	DapurBarang	tulis ada		dapurbarang|tambah dapurbarang|ubah			1		F:btnBaran
 dapur	DapurCariHibah	tulis sebagian	riwayat stok	dapurbarang|ubah	dapur_hibah|hapus		1			dapur/DapurCariHibah.java
 dapur	DapurCariPembelian	tulis sebagian	riwayat stok	dapurbarang|ubah	dapurpembelian|hapus		1			dapur/DapurCariPembelian.java
 dapur	DapurCariPemesanan	tulis sebagian	riwayat stok	dapurbarang|ubah	bukti_pemesanan_dapur|hapus bukti_pemesanan_dapur|tambah dapurpemesanan|hapus	bukti_pemesanan_dapur	1			dapur/DapurCariPemesanan.java
-dapur	DapurCariPengajuan	hanya baca			pengajuan_barang_dapur|hapus pengajuan_barang_dapur|ubah		1			dapur/DapurCariPengajuan.java
+dapur	DapurCariPengajuan	tulis ada		pengajuan_barang_dapur|hapus pengajuan_barang_dapur|ubah			1			dapur/DapurCariPengajuan.java
 dapur	DapurCariPengeluaran	tulis sebagian	riwayat stok	dapurbarang|ubah	dapurpengeluaran|hapus		2			dapur/DapurCariPengeluaran.java
-dapur	DapurCariPermintaan	hanya baca			permintaan_dapur|hapus permintaan_dapur|ubah		1			dapur/DapurCariPermintaan.java
+dapur	DapurCariPermintaan	tulis ada		permintaan_dapur|hapus permintaan_dapur|ubah			1			dapur/DapurCariPermintaan.java
 dapur	DapurCariReturBeli	tulis sebagian	riwayat stok	dapurbarang|ubah	dapurreturbeli|hapus		1			dapur/DapurCariReturBeli.java
 dapur	DapurCariSuplier	baca ada					0			dapur/DapurCariSuplier.java
-dapur	DapurCariSuratPemesanan	hanya baca			surat_pemesanan_dapur|hapus surat_pemesanan_dapur|ubah		2			dapur/DapurCariSuratPemesanan.java
-dapur	DapurHibah	tulis sebagian	riwayat stok	dapurbarang|ubah	dapur_detail_hibah|tambah dapur_hibah|tambah		0		F:btnHibahDapur	dapur/DapurHibah.java
+dapur	DapurCariSuratPemesanan	tulis ada		surat_pemesanan_dapur|hapus surat_pemesanan_dapur|ubah			2			dapur/DapurCariSuratPemesanan.java
+dapur	DapurHibah	tulis ada	riwayat stok	dapur_detail_hibah|tambah dapur_hibah|tambah dapurbarang|ubah			0		F:btnHibahDapur	dapur/DapurHibah.java
 dapur	DapurInputStok	tulis ada	riwayat stok	dapurbarang|ubah dapuropname|tambah			1		F:btnOpnameDapur	dapur/DapurInputStok.java
 dapur	DapurNilaiPenerimaanVendorPerBulan	baca ada					1		F:btnNilaiPenerimaanVendorDapurPerBulan	dapur/DapurNilaiPenerimaanVendorPerBulan.java
 dapur	DapurPembelian	tulis ada	riwayat stok	dapurbarang|ubah dapurdetailbeli|tambah dapurpembelian|tambah			0		F:btnPembelianDapur	dapur/DapurPembelian.java
-dapur	DapurPemesanan	tulis sebagian	riwayat stok	dapurbarang|ubah	dapurdetailpesan|tambah dapurpemesanan|tambah		0		F:btnPenerimaanBarangDapur	dapur/DapurPemesanan.java
-dapur	DapurPengajuan	hanya baca			detail_pengajuan_barang_dapur|tambah pengajuan_barang_dapur|tambah		0		F:btnPengajuanBarangDapur	dapur/DapurPengajuan.java
+dapur	DapurPemesanan	tulis ada	riwayat stok	dapurbarang|ubah dapurdetailpesan|tambah dapurpemesanan|tambah			0		F:btnPenerimaanBarangDapur	dapur/DapurPemesanan.java
+dapur	DapurPengajuan	tulis ada		detail_pengajuan_barang_dapur|tambah pengajuan_barang_dapur|tambah			0		F:btnPengajuanBarangDapur	dapur/DapurPengajuan.java
 dapur	DapurPengeluaran	tulis ada	riwayat stok	dapurbarang|ubah dapurdetailpengeluaran|tambah dapurpengeluaran|tambah			0		F:btnPengeluaranDapur	dapur/DapurPengeluaran.java
-dapur	DapurPermintaan	hanya baca			detail_permintaan_dapur|tambah permintaan_dapur|tambah		0		F:btnPermintaanDapur	dapur/DapurPermintaan.java
+dapur	DapurPermintaan	tulis ada		detail_permintaan_dapur|tambah permintaan_dapur|tambah			0		F:btnPermintaanDapur	dapur/DapurPermintaan.java
 dapur	DapurRBiayaHarian	baca ada					1		F:btnRBiayaDapur	dapur/DapurRBiayaHarian.java
 dapur	DapurRHPembelian	baca ada					1		F:btnRekapPengadaanDapur	dapur/DapurRHPembelian.java
-dapur	DapurReturBeli	tulis sebagian	riwayat stok	dapurbarang|ubah	dapur_detail_returbeli|tambah dapurreturbeli|tambah		0		F:btnReturBarangDapur	dapur/DapurReturBeli.java
+dapur	DapurReturBeli	tulis ada	riwayat stok	dapur_detail_returbeli|tambah dapurbarang|ubah dapurreturbeli|tambah			0		F:btnReturBarangDapur	dapur/DapurReturBeli.java
 dapur	DapurRingkasanPemesananBarang	baca ada					1		F:btnRingkasanPemesananDapur	dapur/DapurRingkasanPemesananBarang.java
 dapur	DapurRingkasanPenerimaanBarang	baca ada					1		F:btnRingkasanPenerimaanDapur	dapur/DapurRingkasanPenerimaanBarang.java
 dapur	DapurRingkasanPengadaanBarang	baca ada					1		F:btnRingkasanPengadaanDapur	dapur/DapurRingkasanPengadaanBarang.java
@@ -269,7 +269,7 @@ dapur	DapurSirkulasiBarang2	baca ada					1		F:btnSirkulasiDapur2	dapur/DapurSirk
 dapur	DapurStokKeluarBarangPerTanggal	baca ada					1		F:btnStokKeluarDapurPerTanggal	dapur/DapurStokKeluarBarangPerTanggal.java
 dapur	DapurStokOpname	baca ada					1			dapur/DapurStokOpname.java
 dapur	DapurSuplier	tulis ada		dapursuplier|tambah			1		F:btnSuplierDapur	dapur/DapurSuplier.java
-dapur	DapurSuratPemesanan	hanya baca			detail_surat_pemesanan_dapur|tambah surat_pemesanan_dapur|tambah		1		F:btnSuratPemesananDapur	dapur/DapurSuratPemesanan.java
+dapur	DapurSuratPemesanan	tulis ada		detail_surat_pemesanan_dapur|tambah surat_pemesanan_dapur|tambah			1		F:btnSuratPemesananDapur	dapur/DapurSuratPemesanan.java
 dapur	DapurVerifikasiPenerimaan	baca ada					0		F:btnVerifikasiPenerimaanDapur	dapur/DapurVerifikasiPenerimaan.java
 grafikanalisa	GrafikDemografiRegistrasi	baca ada					0		O:btnGrafikDemografiRegistrasi	grafikanalisa/GrafikDemografiRegistrasi.java
 grafikanalisa	GrafikHemodialisaPerBulan	baca ada					1		O:btnGrafikHemodialisaPerBulan O:btnGrafikHemodialisaPerTahun	grafikanalisa/GrafikHemodialisaPerBulan.java
@@ -582,7 +582,7 @@ inventory	InventorySuplier	tulis ada		datasuplier|tambah			1		D:btnSuplier	inven
 inventory	InventorySuratPemesanan	hanya baca			detail_surat_pemesanan_medis|tambah surat_pemesanan_medis|tambah		1		D:btnSuratPemesananMedis	inventory/InventorySuratPemesanan.java
 inventory	InventoryTelaahResep	tulis ada		telaah_farmasi|hapus telaah_farmasi|tambah telaah_farmasi|ubah			1	DlgDaftarPermintaanResep	D:btnTelaahResep	inventory/InventoryTelaahResep.java
 inventory	InventoryVerifikasiPenerimaan	baca ada					0		D:btnVerifikasiPenerimaanFarmasi	inventory/InventoryVerifikasiPenerimaan.java
-ipsrs	DlgCariPengajuanBarangNonMedis	hanya baca			pengajuan_barang_nonmedis|hapus pengajuan_barang_nonmedis|ubah		1			ipsrs/DlgCariPengajuanBarangNonMedis.java
+ipsrs	DlgCariPengajuanBarangNonMedis	tulis ada		pengajuan_barang_nonmedis|hapus pengajuan_barang_nonmedis|ubah			1			ipsrs/DlgCariPengajuanBarangNonMedis.java
 ipsrs	DlgPengadaanIPSRSPerTanggal	baca ada					1		E:btnPengadaanIPSRSPerTanggal	ipsrs/DlgPengadaanIPSRSPerTanggal.java
 ipsrs	DlgRBiayaHarianIPSRS	baca ada					1		E:btnRBiayaIpsrs	ipsrs/DlgRBiayaHarianIPSRS.java
 ipsrs	DlgRHPembelianIPSRS	baca ada					1		E:btnRHMasukIpsrs	ipsrs/DlgRHPembelianIPSRS.java
@@ -599,21 +599,21 @@ ipsrs	IPSRSCariPembelian	tulis sebagian	riwayat stok	ipsrsbarang|ubah	ipsrspembe
 ipsrs	IPSRSCariPemesanan	tulis sebagian	riwayat stok	ipsrsbarang|ubah	bukti_pemesanan_logistik|hapus bukti_pemesanan_logistik|tambah ipsrspemesanan|hapus	bukti_pemesanan_logistik	1			ipsrs/IPSRSCariPemesanan.java
 ipsrs	IPSRSCariPengambilanPenunjangUTD	tulis sebagian	riwayat stok	ipsrsbarang|ubah	utd_pengambilan_penunjang|hapus utd_stok_penunjang|tambah		1		N:btnPengambilanPenunjangUTD2	ipsrs/IPSRSCariPengambilanPenunjangUTD.java
 ipsrs	IPSRSCariPengeluaran	tulis sebagian	riwayat stok	ipsrsbarang|ubah	ipsrspengeluaran|hapus		2			ipsrs/IPSRSCariPengeluaran.java
-ipsrs	IPSRSCariPermintaan	hanya baca			permintaan_non_medis|hapus permintaan_non_medis|ubah		1			ipsrs/IPSRSCariPermintaan.java
+ipsrs	IPSRSCariPermintaan	tulis ada		permintaan_non_medis|hapus permintaan_non_medis|ubah			1			ipsrs/IPSRSCariPermintaan.java
 ipsrs	IPSRSCariReturBeli	tulis sebagian	riwayat stok	ipsrsbarang|ubah	ipsrsreturbeli|hapus		1			ipsrs/IPSRSCariReturBeli.java
 ipsrs	IPSRSCariSuplier	baca ada					0			ipsrs/IPSRSCariSuplier.java
-ipsrs	IPSRSCariSuratPemesanan	hanya baca			surat_pemesanan_non_medis|hapus surat_pemesanan_non_medis|ubah		2			ipsrs/IPSRSCariSuratPemesanan.java
-ipsrs	IPSRSHibah	tulis sebagian	riwayat stok	ipsrsbarang|ubah	ipsrs_detail_hibah|tambah ipsrs_hibah|tambah		0		E:btnHibahNonMedis	ipsrs/IPSRSHibah.java
+ipsrs	IPSRSCariSuratPemesanan	tulis ada		surat_pemesanan_non_medis|hapus surat_pemesanan_non_medis|ubah			2			ipsrs/IPSRSCariSuratPemesanan.java
+ipsrs	IPSRSHibah	tulis ada	riwayat stok	ipsrs_detail_hibah|tambah ipsrs_hibah|tambah ipsrsbarang|ubah			0		E:btnHibahNonMedis	ipsrs/IPSRSHibah.java
 ipsrs	IPSRSInputStok	tulis ada	riwayat stok	ipsrsbarang|ubah ipsrsopname|tambah			1		E:btnOpnameIPSRS	ipsrs/IPSRSInputStok.java
 ipsrs	IPSRSJenis	tulis ada		ipsrsjenisbarang|hapus ipsrsjenisbarang|tambah			1		E:btnJenisIpsrs	ipsrs/IPSRSJenis.java
 ipsrs	IPSRSNilaiPenerimaanVendorNonMedisPerBulan	baca ada					1		E:btnNilaiPenerimaanVendorNonMedisPerBulan	ipsrs/IPSRSNilaiPenerimaanVendorNonMedisPerBulan.java
 ipsrs	IPSRSPembelian	tulis ada	riwayat stok	ipsrsbarang|ubah ipsrsdetailbeli|tambah ipsrspembelian|tambah			0		E:btnPembelianIpsrs	ipsrs/IPSRSPembelian.java
-ipsrs	IPSRSPemesanan	tulis sebagian	riwayat stok	ipsrsbarang|ubah	ipsrsdetailpesan|tambah ipsrspemesanan|tambah		0		E:btnPenerimaanNonMedis	ipsrs/IPSRSPemesanan.java
-ipsrs	IPSRSPengajuanBarangNonMedis	hanya baca			detail_pengajuan_barang_nonmedis|tambah pengajuan_barang_nonmedis|tambah		0		E:btnPengajuanBarangNonMedis	ipsrs/IPSRSPengajuanBarangNonMedis.java
+ipsrs	IPSRSPemesanan	tulis ada	riwayat stok	ipsrsbarang|ubah ipsrsdetailpesan|tambah ipsrspemesanan|tambah			0		E:btnPenerimaanNonMedis	ipsrs/IPSRSPemesanan.java
+ipsrs	IPSRSPengajuanBarangNonMedis	tulis ada		detail_pengajuan_barang_nonmedis|tambah pengajuan_barang_nonmedis|tambah			0		E:btnPengajuanBarangNonMedis	ipsrs/IPSRSPengajuanBarangNonMedis.java
 ipsrs	IPSRSPengambilanPenunjangUTD	tulis sebagian	riwayat stok	ipsrsbarang|ubah	utd_pengambilan_penunjang|tambah utd_stok_penunjang|tambah	utd_stok_penunjang	0		E:btnPengambilanPenunjangUTD	ipsrs/IPSRSPengambilanPenunjangUTD.java
 ipsrs	IPSRSPengeluaran	tulis ada	riwayat stok	ipsrsbarang|ubah ipsrsdetailpengeluaran|tambah ipsrspengeluaran|tambah			0		E:btnPengeluaranIpsrs	ipsrs/IPSRSPengeluaran.java
-ipsrs	IPSRSPermintaan	hanya baca			detail_permintaan_non_medis|tambah permintaan_non_medis|tambah		0		E:btnPermintaanNonMedis	ipsrs/IPSRSPermintaan.java
-ipsrs	IPSRSReturBeli	tulis sebagian	riwayat stok	ipsrsbarang|ubah	ipsrs_detail_returbeli|tambah ipsrsreturbeli|tambah		0		E:btnReturBarangNonMedis	ipsrs/IPSRSReturBeli.java
+ipsrs	IPSRSPermintaan	tulis ada		detail_permintaan_non_medis|tambah permintaan_non_medis|tambah			0		E:btnPermintaanNonMedis	ipsrs/IPSRSPermintaan.java
+ipsrs	IPSRSReturBeli	tulis ada	riwayat stok	ipsrs_detail_returbeli|tambah ipsrsbarang|ubah ipsrsreturbeli|tambah			0		E:btnReturBarangNonMedis	ipsrs/IPSRSReturBeli.java
 ipsrs	IPSRSRingkasanPemesananBarangNonMedis	baca ada					1		E:btnRingkasanPemesananNonMedis	ipsrs/IPSRSRingkasanPemesananBarangNonMedis.java
 ipsrs	IPSRSRingkasanPenerimaanBarangNonMedis	baca ada					1		E:btnRingkasanPenerimaanNonMedis	ipsrs/IPSRSRingkasanPenerimaanBarangNonMedis.java
 ipsrs	IPSRSRingkasanPengadaanBarangNonMedis	baca ada					1		E:btnRingkasanPengadaanNonMedis	ipsrs/IPSRSRingkasanPengadaanBarangNonMedis.java
@@ -623,7 +623,7 @@ ipsrs	IPSRSRingkasanReturBeliBarangNonMedis	baca ada					1		E:btnRingkasanReturS
 ipsrs	IPSRSRiwayatBarang	baca ada					1		E:btnRiwayatBarangNonMedis	ipsrs/IPSRSRiwayatBarang.java
 ipsrs	IPSRSStokOpname	baca ada					1			ipsrs/IPSRSStokOpname.java
 ipsrs	IPSRSSuplier	tulis ada		ipsrssuplier|tambah			1		E:btnSuplierIPSRS	ipsrs/IPSRSSuplier.java
-ipsrs	IPSRSSuratPemesanan	hanya baca			detail_surat_pemesanan_non_medis|tambah surat_pemesanan_non_medis|tambah		1		E:btnSuratPemesananNonMedis	ipsrs/IPSRSSuratPemesanan.java
+ipsrs	IPSRSSuratPemesanan	tulis ada		detail_surat_pemesanan_non_medis|tambah surat_pemesanan_non_medis|tambah			1		E:btnSuratPemesananNonMedis	ipsrs/IPSRSSuratPemesanan.java
 ipsrs	IPSRSVerifikasiPenerimaan	baca ada					0		E:btnVerifikasiPenerimaanLogistik	ipsrs/IPSRSVerifikasiPenerimaan.java
 kepegawaian	DlgAuditBundleIADP	tulis ada		audit_bundle_iadp|hapus audit_bundle_iadp|tambah audit_bundle_iadp|ubah			1		C:btnAuditBundleIADP	kepegawaian/DlgAuditBundleIADP.java
 kepegawaian	DlgAuditBundleIDO	tulis ada		audit_bundle_ido|hapus audit_bundle_ido|tambah audit_bundle_ido|ubah			1		C:btnAuditBundleIDO	kepegawaian/DlgAuditBundleIDO.java

@@ -251,6 +251,21 @@ const manual = {
   'SimrsGramedika.Data/Inventaris/LogistikPengadaanService.cs': [
     ['ipsrspembelian ipsrsdetailbeli dapurpembelian dapurdetailbeli ipsrs_riwayat_barang dapur_riwayat_barang', [T]],
     ['ipsrsbarang dapurbarang', [U]]],
+  // Penerimaan non medis/dapur: faktur+detail pemesanan ipsrs/dapur, riwayat, stok dan harga barang; jurnal lewat JurnalPoster.
+  'SimrsGramedika.Data/Inventaris/LogistikPenerimaanService.cs': [
+    ['ipsrspemesanan ipsrsdetailpesan dapurpemesanan dapurdetailpesan ipsrs_riwayat_barang dapur_riwayat_barang', [T]],
+    ['ipsrsbarang dapurbarang', [U]]],
+  // Retur beli non medis/dapur: header+detail retur, riwayat, stok barang; jurnal lewat JurnalPoster.
+  'SimrsGramedika.Data/Inventaris/LogistikReturBeliService.cs': [
+    ['ipsrsreturbeli ipsrs_detail_returbeli dapurreturbeli dapur_detail_returbeli ipsrs_riwayat_barang dapur_riwayat_barang', [T]],
+    ['ipsrsbarang dapurbarang', [U]]],
+  // Hibah non medis/dapur: header+detail hibah, riwayat, stok barang; jurnal lewat JurnalPoster.
+  'SimrsGramedika.Data/Inventaris/LogistikHibahService.cs': [
+    ['ipsrs_hibah ipsrs_detail_hibah dapur_hibah dapur_detail_hibah ipsrs_riwayat_barang dapur_riwayat_barang', [T]],
+    ['ipsrsbarang dapurbarang', [U]]],
+  // Surat pemesanan, permintaan, pengajuan non medis/dapur: dokumen + detail, status, hapus.
+  'SimrsGramedika.Data/Inventaris/LogistikDokumenService.cs': [
+    ['surat_pemesanan_non_medis detail_surat_pemesanan_non_medis surat_pemesanan_dapur detail_surat_pemesanan_dapur permintaan_non_medis detail_permintaan_non_medis permintaan_dapur detail_permintaan_dapur pengajuan_barang_nonmedis detail_pengajuan_barang_nonmedis pengajuan_barang_dapur detail_pengajuan_barang_dapur', [T, U, H]]],
   'SimrsGramedika.Data/PasienMiliterService.cs': [['pasien_tni pasien_polri', [T, H]]],
   'SimrsGramedika.Data/RekamMedis/PeminjamanBerkas.cs': [['peminjaman_berkas',[T,U,H]]],
   'SimrsGramedika.Data/RekamMedis/CatatanRanap.cs': [

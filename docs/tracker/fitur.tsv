@@ -14809,20 +14809,20 @@ tile|E|btnSatuan	tile	E > Satuan Barang	LegacyMenuCatalog.cs	layar tersedia	Rute
 tile|E|btnJenisIpsrs	tile	E > Jenis Barang Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuESpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|E|btnBarangIpsrs	tile	E > Barang Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuESpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|E|btnSuplierIPSRS	tile	E > Suplier Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuESpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|E|btnPermintaanNonMedis	tile	E > Permintaan Barang Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|E|btnPermintaanNonMedis	tile	E > Permintaan Barang Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|E|btnRekapPermintaanNonMedis	tile	E > Ringkasan Permintaan Barang Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|E|btnPengajuanBarangNonMedis	tile	E > Pengajuan Barang Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|E|btnPengajuanBarangNonMedis	tile	E > Pengajuan Barang Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|E|btnRingkasanPengajuanNonMedis	tile	E > Ringkasan Pengajuan Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|E|btnSuratPemesananNonMedis	tile	E > Surat Pemesanan Barang Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|E|btnSuratPemesananNonMedis	tile	E > Surat Pemesanan Barang Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|E|btnRingkasanPemesananNonMedis	tile	E > Ringkasan Pemesanan Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|E|btnPembelianIpsrs	tile	E > Pengadaan Barang Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|E|btnRingkasanPengadaanNonMedis	tile	E > Ringkasan Pengadaan Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|E|btnPenerimaanNonMedis	tile	E > Penerimaan Barang Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|E|btnPenerimaanNonMedis	tile	E > Penerimaan Barang Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|E|btnRingkasanPenerimaanNonMedis	tile	E > Ringkasan Penerimaan Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|E|btnHibahNonMedis	tile	E > Hibah Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|E|btnHibahNonMedis	tile	E > Hibah Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|E|btnPengeluaranIpsrs	tile	E > Stok Keluar Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|E|btnRingkasanStokKeluarNonMedis	tile	E > Ringkasan Stok Keluar Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuESpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|E|btnReturBarangNonMedis	tile	E > Retur Ke Suplier Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|E|btnReturBarangNonMedis	tile	E > Retur Ke Suplier Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|E|btnRingkasanReturSuplierNonMedis	tile	E > Ringkasan Retur Suplier Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|E|btnRiwayatBarangNonMedis	tile	E > Riwayat Barang Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuESpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|E|btnRBiayaIpsrs	tile	E > Biaya Pengadaan Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsMonitoringSpecs.cs. Kesetaraan fungsi belum diaudit.
@@ -14842,21 +14842,21 @@ tile|F|btnSatuan	tile	F > Satuan Barang	LegacyMenuCatalog.cs	layar tersedia	Rute
 tile|F|btnBarangDapur	tile	F > Barang Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuFSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|F|btnOpnameDapur	tile	F > Stok Opname Barang Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|F|btnSuplierDapur	tile	F > Suplier Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuFSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|F|btnPengajuanBarangDapur	tile	F > Pengajuan Barang Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|F|btnPengajuanBarangDapur	tile	F > Pengajuan Barang Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|F|btnRingkasanPengajuanDapur	tile	F > Ringkasan Pengajuan Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|F|btnSuratPemesananDapur	tile	F > Surat Pemesanan Barang Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|F|btnSuratPemesananDapur	tile	F > Surat Pemesanan Barang Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|F|btnRingkasanPemesananDapur	tile	F > Ringkasan Pemesanan Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|F|btnPembelianDapur	tile	F > Pengadaan Barang Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|F|btnRingkasanPengadaanDapur	tile	F > Ringkasan Pengadaan Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|F|btnPenerimaanBarangDapur	tile	F > Penerimaan Barang Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|F|btnPenerimaanBarangDapur	tile	F > Penerimaan Barang Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|F|btnRingkasanPenerimaanDapur	tile	F > Ringkasan Penerimaan Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|F|btnHibahDapur	tile	F > Hibah Barang Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|F|btnHibahDapur	tile	F > Hibah Barang Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|F|btnPengeluaranDapur	tile	F > Stok Keluar Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|F|btnRingkasanStokKeluarDapur	tile	F > Ringkasan Stok Keluar Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|F|btnReturBarangDapur	tile	F > Retur Ke Suplier Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|F|btnReturBarangDapur	tile	F > Retur Ke Suplier Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|F|btnRingkasanReturBeliDapur	tile	F > Ringkasan Retur Suplier Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|F|btnRiwayatBarangDapur	tile	F > Riwayat Barang Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuFSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|F|btnPermintaanDapur	tile	F > Permintaan Barang Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|F|btnPermintaanDapur	tile	F > Permintaan Barang Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|F|btnRBiayaDapur	tile	F > Biaya Pengadaan Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsMonitoringSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|F|btnRekapPengadaanDapur	tile	F > Rekap Pengadaan Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|F|btnStokKeluarDapurPerTanggal	tile	F > Stok Keluar Dapur Per Tanggal	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LogisticsTransactionSpecs.cs. Kesetaraan fungsi belum diaudit.

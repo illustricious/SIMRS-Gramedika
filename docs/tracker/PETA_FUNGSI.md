@@ -11,14 +11,14 @@ Gramedika, tetapi validasi, jurnal, cetak dan cabang layarnya belum tentu setara
 
 | Ukuran | Ada | Total | Persen |
 |---|---:|---:|---:|
-| Pasangan tabel dan aksi tulis (tambah/ubah/hapus) yang dilakukan jendela Java | 1620 | 2202 | 74% |
-| Tabel yang ditulis jendela Java dan juga ditulis Gramedika | 723 | 980 | 74% |
-| Jendela Java yang menulis data, seluruh tulisannya ada | 476 | 743 | 64% |
-| Jendela Java yang menulis data, minimal sebagian ada | 669 | 743 | 90% |
+| Pasangan tabel dan aksi tulis (tambah/ubah/hapus) yang dilakukan jendela Java | 1656 | 2202 | 75% |
+| Tabel yang ditulis jendela Java dan juga ditulis Gramedika | 745 | 980 | 76% |
+| Jendela Java yang menulis data, seluruh tulisannya ada | 494 | 743 | 66% |
+| Jendela Java yang menulis data, minimal sebagian ada | 681 | 743 | 92% |
 
 Angka di atas tidak memasukkan bridging, tabel sementara, catatan sistem, jurnal dan riwayat stok.
 
-Dari 476 jendela yang seluruh tulisannya ada, 200 tercakup oleh layar master generik (tambah/ubah/hapus satu tabel).
+Dari 494 jendela yang seluruh tulisannya ada, 200 tercakup oleh layar master generik (tambah/ubah/hapus satu tabel).
 
 ## Jendela alur inti
 
@@ -41,25 +41,25 @@ Aksi tulis adalah pasangan tabel dan tambah/ubah/hapus. "Ada" di sini juga batas
 
 ## Sisa pekerjaan menurut jenis
 
-Jendela yang menulis data dan belum seluruhnya ada: 267. Setiap jendela dihitung sekali, pada baris pertama yang cocok.
+Jendela yang menulis data dan belum seluruhnya ada: 249. Setiap jendela dihitung sekali, pada baris pertama yang cocok.
 
 | Jenis | Jendela | Di antaranya sebagian | Dibuka dari alur inti |
 |---|---:|---:|---:|
-| Transaksi stok (riwayat stok, sebagian besar juga jurnal) | 50 | 50 | 4 |
+| Transaksi stok (riwayat stok, sebagian besar juga jurnal) | 44 | 44 | 4 |
 | Pembayaran, tagihan dan jurnal tanpa stok | 36 | 22 | 6 |
 | Formulir rekam medis dengan satu tabel isi | 5 | 5 | 4 |
 | Formulir rekam medis dengan tabel tambahan | 18 | 18 | 16 |
 | Surat dan persetujuan | 25 | 25 | 16 |
 | Restore data terhapus | 15 | 13 | 0 |
-| Lainnya (master, permintaan, pengaturan, pelayanan) | 118 | 60 | 18 |
+| Lainnya (master, permintaan, pengaturan, pelayanan) | 106 | 60 | 18 |
 
 ## Semua jendela Java
 
 | Status | Jendela |
 |---|---:|
-| tulis ada | 476 |
-| tulis sebagian | 193 |
-| hanya baca | 71 |
+| tulis ada | 494 |
+| tulis sebagian | 187 |
+| hanya baca | 59 |
 | baca ada | 506 |
 | baca sebagian | 11 |
 | belum ada | 4 |
@@ -72,12 +72,12 @@ Jendela yang menulis data dan belum seluruhnya ada: 267. Setiap jendela dihitung
 | Folder | Jendela | Menulis data | Tulis ada | Sebagian | Hanya baca | Belum ada | Aksi tulis tercakup |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | bridging | 237 | 0 | 0 | 0 | 0 | 0 | - |
-| dapur | 35 | 19 | 5 | 8 | 6 | 0 | 24% |
+| dapur | 35 | 19 | 14 | 5 | 0 | 0 | 79% |
 | grafikanalisa | 148 | 0 | 0 | 0 | 0 | 0 | - |
 | informasi | 11 | 0 | 0 | 0 | 0 | 0 | - |
 | inventaris | 35 | 30 | 16 | 0 | 14 | 0 | 54% |
 | inventory | 117 | 63 | 33 | 22 | 7 | 1 | 63% |
-| ipsrs | 43 | 22 | 6 | 10 | 6 | 0 | 26% |
+| ipsrs | 43 | 22 | 15 | 7 | 0 | 0 | 74% |
 | kepegawaian | 73 | 44 | 44 | 0 | 0 | 0 | 100% |
 | keuangan | 168 | 71 | 34 | 23 | 12 | 2 | 74% |
 | laporan | 107 | 11 | 6 | 2 | 3 | 0 | 67% |
@@ -108,8 +108,8 @@ tulisnya lihat status jendelanya. "?" berarti jendela Java tidak terpetakan dari
 | B | 16 | 14 | 0 | 14 | 0 | 0 | 0 |
 | C | 61 | 41 | 39 | 2 | 0 | 0 | 2 |
 | D | 75 | 33 | 11 | 12 | 10 | 0 | 0 |
-| E | 33 | 15 | 5 | 3 | 7 | 0 | 0 |
-| F | 27 | 13 | 4 | 3 | 6 | 0 | 0 |
+| E | 33 | 15 | 5 | 9 | 1 | 0 | 0 |
+| F | 27 | 13 | 4 | 9 | 0 | 0 | 0 |
 | G | 28 | 27 | 16 | 0 | 11 | 0 | 0 |
 | H | 3 | 2 | 1 | 1 | 0 | 0 | 0 |
 | I | 60 | 2 | 1 | 0 | 1 | 0 | 1 |
@@ -127,7 +127,7 @@ tulisnya lihat status jendelanya. "?" berarti jendela Java tidak terpetakan dari
 | U | 30 | 29 | 21 | 8 | 0 | 0 | 0 |
 
 Tile di luar menu L: 1041. Yang di Java menulis data tetapi tile Gramedika hanya menampilkan:
-**87**.
+**75**.
 
 ## Celah terpenting
 
@@ -247,7 +247,7 @@ melakukannya. Perlu diperiksa satu per satu; 40 jendela.
 
 ## Tabel yang sama sekali belum pernah ditulis
 
-257 tabel. Tiga puluh yang paling banyak dipakai jendela Java: `pembayaran_pihak_ke3_bankmandiri` (15), `utd_stok_medis` (7), `utd_stok_penunjang` (7), `inventaris` (5), `pcare_obat_diberikan` (5), `resep_luar` (5), `returpasien` (5), `detail_penagihan_piutang` (4), `pcare_tindakan_ralan_diberikan` (4), `pcare_tindakan_ranap_diberikan` (4), `tokopemesanan` (4), `utd_stok_darah` (4), `berkas_digital_perawatan` (3), `bridging_inhealth` (3), `bridging_sep` (3), `bridging_sep_internal` (3), `bridging_surat_pri_bpjs` (3), `data_tb` (3), `inacbg_klaim_baru2` (3), `inacbg_noklaim_corona` (3), `penagihan_piutang` (3), `perawatan_corona` (3), `piutang_lainlain` (3), `poliklinik` (3), `referensi_mobilejkn_bpjs_taskid` (3), `rvp_klaim_bpjs` (3), `ubah_penjab` (3), `bangsal` (2), `bayar_piutang_lainlain` (2), `booking_mcu_perusahaan_berhasil_registrasi` (2).
+235 tabel. Tiga puluh yang paling banyak dipakai jendela Java: `pembayaran_pihak_ke3_bankmandiri` (15), `utd_stok_medis` (7), `utd_stok_penunjang` (7), `inventaris` (5), `pcare_obat_diberikan` (5), `resep_luar` (5), `returpasien` (5), `detail_penagihan_piutang` (4), `pcare_tindakan_ralan_diberikan` (4), `pcare_tindakan_ranap_diberikan` (4), `tokopemesanan` (4), `utd_stok_darah` (4), `berkas_digital_perawatan` (3), `bridging_inhealth` (3), `bridging_sep` (3), `bridging_sep_internal` (3), `bridging_surat_pri_bpjs` (3), `data_tb` (3), `inacbg_klaim_baru2` (3), `inacbg_noklaim_corona` (3), `penagihan_piutang` (3), `perawatan_corona` (3), `piutang_lainlain` (3), `poliklinik` (3), `referensi_mobilejkn_bpjs_taskid` (3), `rvp_klaim_bpjs` (3), `ubah_penjab` (3), `bangsal` (2), `bayar_piutang_lainlain` (2), `booking_mcu_perusahaan_berhasil_registrasi` (2).
 
 ## Batas analisis
 

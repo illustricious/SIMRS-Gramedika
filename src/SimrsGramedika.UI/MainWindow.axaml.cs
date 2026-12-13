@@ -417,6 +417,32 @@ public partial class MainWindow : Window
             return;
         }
 
+        if (key is "btnSuratPemesananNonMedis" or "btnSuratPemesananDapur" or "btnPermintaanNonMedis" or "btnPermintaanDapur" or "btnPengajuanBarangNonMedis" or "btnPengajuanBarangDapur")
+        {
+            var dok = key.Contains("Surat") ? Modules.Inventaris.LogistikDokumen.SuratPemesanan
+                : key.Contains("Permintaan") ? Modules.Inventaris.LogistikDokumen.Permintaan : Modules.Inventaris.LogistikDokumen.Pengajuan;
+            await OpenPageAsync(new Modules.Inventaris.LogistikDokumenView(dok, key.EndsWith("Dapur")
+                ? SimrsGramedika.Data.Inventaris.LogistikGudang.Dapur : SimrsGramedika.Data.Inventaris.LogistikGudang.NonMedis));
+            return;
+        }
+        if (key is "btnHibahNonMedis" or "btnHibahDapur")
+        {
+            await OpenPageAsync(new Modules.Inventaris.LogistikHibahView(key == "btnHibahDapur"
+                ? SimrsGramedika.Data.Inventaris.LogistikGudang.Dapur : SimrsGramedika.Data.Inventaris.LogistikGudang.NonMedis));
+            return;
+        }
+        if (key is "btnReturBarangNonMedis" or "btnReturBarangDapur")
+        {
+            await OpenPageAsync(new Modules.Inventaris.LogistikReturBeliView(key == "btnReturBarangDapur"
+                ? SimrsGramedika.Data.Inventaris.LogistikGudang.Dapur : SimrsGramedika.Data.Inventaris.LogistikGudang.NonMedis));
+            return;
+        }
+        if (key is "btnPenerimaanNonMedis" or "btnPenerimaanBarangDapur")
+        {
+            await OpenPageAsync(new Modules.Inventaris.LogistikPenerimaanView(key == "btnPenerimaanBarangDapur"
+                ? SimrsGramedika.Data.Inventaris.LogistikGudang.Dapur : SimrsGramedika.Data.Inventaris.LogistikGudang.NonMedis));
+            return;
+        }
         if (key is "btnPembelianIpsrs" or "btnPembelianDapur")
         {
             await OpenPageAsync(new Modules.Inventaris.LogistikPengadaanView(key == "btnPembelianDapur"

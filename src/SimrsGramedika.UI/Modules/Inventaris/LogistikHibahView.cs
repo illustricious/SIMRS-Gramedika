@@ -1,0 +1,151 @@
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Globalization;
+using Avalonia.Controls;
+using Avalonia.Data;
+using Avalonia.Input;
+using Avalonia.Media;
+using SimrsGramedika.Config;
+using SimrsGramedika.Data.Farmasi;
+using SimrsGramedika.Data.Inventaris;
+using SimrsGramedika.UI.Modules.Shared;
+
+namespace SimrsGramedika.UI.Modules.Inventaris;
+
+/// <summary>Hibah barang non medis / dapur (legacy IPSRSHibah, DapurHibah).</summary>
+public class LogistikHibahView : PageView
+{
+    private static double Angka(string s) => double.TryParse((s ?? "").Trim().Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : 0;
+    private static string Fmt(double v) => v.ToString("0.##", Ui.Id);
+
+    private sealed class Baris(LogistikOpnameBaris item) : INotifyPropertyChanged
+    {
+        private string _jumlah = "", _harga = Fmt(item.Harga);
+        public LogistikOpnameBaris Item { get; } = item;
+        public event PropertyChangedEventHandler? PropertyChanged;
+        private void Ubah() => PropertyChanged?.Invoke(this, new(nameof(Total)));
+        public string Jumlah { get => _jumlah; set { _jumlah = value ?? ""; PropertyChanged?.Invoke(this, new(nameof(Jumlah))); Ubah(); } }
+        public string Harga { get => _harga; set { _harga = value ?? ""; PropertyChanged?.Invoke(this, new(nameof(Harga))); Ubah(); } }
+        public double JumlahAngka => Angka(_jumlah);
+        public LogistikHibahBaris Data => new(Item.Kode, JumlahAngka, Angka(_harga));
+        public string Total => JumlahAngka > 0 ? Fmt(JumlahAngka * Angka(_harga)) : "";
+    }
+
+    private readonly LogistikHibahService _svc;
+    private readonly FarmasiStokRepository _farmasi;
+    private readonly DateTimeBox _tanggal = new(DateTime.Today, withTime: false);
+    private readonly TextBox _nomor = new() { IsReadOnly = true };
+    private readonly TextBox _catatan = Ui.Text("Keterangan (maks. 100 karakter)");
+    private readonly LookupBox _suplier = new(), _petugas = new();
+    private readonly TextBox _cari = Ui.Text("Cari kode / nama / jenis...");
+    private readonly ObservableCollection<Baris> _items = [];
+    private readonly DataGrid _grid = new()
+    {
+        AutoGenerateColumns = false, IsReadOnly = false, GridLinesVisibility = DataGridGridLinesVisibility.All, FontSize = 12,
+        HeadersVisibility = DataGridHeadersVisibility.Column, CanUserSortColumns = false,
+    };
+    private readonly TextBlock _total = new() { FontWeight = FontWeight.Bold, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
+    private readonly DataGrid _daftar = Ui.Grid(new Col("no_hibah", "No.Hibah"), new Col("tgl_hibah", "Tanggal"), new Col("nama_pemberi", "Asal Hibah"), new Col("petugas", "Petugas"),
+        new Col("keterangan", "Keterangan"), new Col("kode_brng", "Kode"), new Col("nama_brng", "Nama Barang"),
+        new Col("jumlah", "Jumlah"), new Col("h_hibah", "Harga Hibah"), new Col("subtotalhibah", "Subtotal"), new Col("totalhibah", "Total Hibah"));
+    private readonly TextBox _cariDaftar = Ui.Text("Cari...");
+    private readonly PeriodPicker _period = new(false, DateTime.Today.AddDays(1 - DateTime.Today.Day));
+    private string KodeLegacy => SimrsGramedika.Core.Auth.AppSession.CurrentUser?.KodeLegacy ?? "";
+
+    public LogistikHibahView(LogistikGudang gudang)
+    {
+        var settings = DatabaseSettings.Load();
+        _svc = new LogistikHibahService(settings, gudang);
+        _farmasi = new FarmasiStokRepository(settings);
+        _grid.ItemsSource = _items;
+        DataGridTextColumn Ro(string h, string path) => new() { Header = h, Binding = new Binding(path), IsReadOnly = true };
+        DataGridTextColumn Rw(string h, string path, double w) => new() { Header = h, Binding = new Binding(path) { Mode = BindingMode.TwoWay }, Width = new DataGridLength(w) };
+        _grid.Columns.Add(Rw("Jumlah Hibah", nameof(Baris.Jumlah), 100));
+        _grid.Columns.Add(Ro("Kode", "Item.Kode"));
+        _grid.Columns.Add(Ro("Nama Barang", "Item.Nama"));
+        _grid.Columns.Add(Ro("Satuan", "Item.Satuan"));
+        _grid.Columns.Add(Ro("Stok", "Item.Stok"));
+        _grid.Columns.Add(Rw("Harga Hibah", nameof(Baris.Harga), 110));
+        _grid.Columns.Add(Ro("Total", nameof(Baris.Total)));
+        _grid.CellEditEnded += (_, _) => UpdateTotal();
+        _cari.KeyDown += async (_, e) => { if (e.Key == Key.Enter) await TampilAsync(); };
+        _cariDaftar.KeyDown += async (_, e) => { if (e.Key == Key.Enter) await DaftarAsync(); };
+
+        var top = new StackPanel
+        {
+            Spacing = 6,
+            Children =
+            {
+                Ui.Bar(Ui.L("No. Hibah"), _nomor, Ui.L("Tanggal"), _tanggal, Ui.L("Asal Hibah"), _suplier, Ui.L("Petugas"), _petugas),
+                Ui.Bar(Ui.L("Keterangan"), _catatan),
+                Ui.Bar(_cari, Ui.Btn("Cari Barang", async (_, _) => await TampilAsync()), Ui.Btn("Simpan", async (_, _) => await SaveAsync()), _total),
+                Ui.Hint("Isi Jumlah pada barang yang diterima sebagai hibah. Harga Hibah (nilai per satuan) boleh diubah."),
+            },
+        };
+        var input = new DockPanel();
+        DockPanel.SetDock(top, Dock.Top);
+        input.Children.Add(top);
+        input.Children.Add(_grid);
+
+        var daftar = new DockPanel();
+        var bar = Ui.Bar(_cariDaftar, _period, Ui.Btn("Tampilkan", async (_, _) => await DaftarAsync()));
+        DockPanel.SetDock(bar, Dock.Top);
+        daftar.Children.Add(bar);
+        daftar.Children.Add(_daftar);
+
+        Build(gudang == LogistikGudang.Dapur ? "Hibah Barang Dapur" : "Hibah Barang Non Medis",
+            new TabControl { Items = { new TabItem { Header = "Input", Content = input }, new TabItem { Header = "Daftar", Content = daftar } } },
+            "Hibah barang: stok bertambah, riwayat tercatat, dan dijurnal (Persediaan terhadap Pendapatan Hibah).");
+    }
+
+    public override async Task ReloadAsync()
+    {
+        await RunAsync(async () =>
+        {
+            _suplier.SetItems(await _svc.PemberiAsync());
+            _petugas.SetItems(await _farmasi.PetugasAsync());
+            _petugas.Kode = SimrsGramedika.Core.Auth.AppSession.CurrentUser?.UserId ?? "";
+            _nomor.Text = await _svc.NomorBerikutnyaAsync(_tanggal.Value) + " (otomatis)";
+        });
+        await TampilAsync();
+        await DaftarAsync();
+    }
+
+    private async Task TampilAsync() => await RunAsync(async () =>
+    {
+        var list = await _svc.BarangAsync(_cari.Text);
+        var terisi = _items.Where(b => b.JumlahAngka > 0).ToList();
+        _items.Clear();
+        foreach (var b in terisi) _items.Add(b);
+        foreach (var b in list.Where(b => terisi.All(t => t.Item.Kode != b.Kode))) _items.Add(new Baris(b));
+        UpdateTotal();
+        Ui.Info(StatusText, list.Count == 500 ? "500 barang pertama — persempit pencarian." : $"{list.Count} barang");
+    });
+
+    private void UpdateTotal() => _total.Text = "Total hibah " + Ui.Money(LogistikHibahService.Total(_items.Select(b => b.Data)));
+
+    private async Task SaveAsync()
+    {
+        if (_suplier.Kode.Length == 0) { Ui.Err(StatusText, "Asal hibah wajib dipilih."); return; }
+        if (_petugas.Kode.Length == 0) { Ui.Err(StatusText, "Petugas wajib dipilih."); return; }
+        if ((_catatan.Text ?? "").Trim().Length == 0) { Ui.Err(StatusText, "Keterangan wajib diisi."); return; }
+        var salah = _items.FirstOrDefault(b => b.Jumlah.Trim().Length > 0 && b.JumlahAngka < 0);
+        if (salah is not null) { Ui.Err(StatusText, $"Jumlah {salah.Item.Nama} tidak valid."); return; }
+        var baris = _items.Where(b => b.JumlahAngka > 0).Select(b => b.Data).ToList();
+        if (baris.Count == 0) { Ui.Err(StatusText, "Belum ada barang yang dihibahkan."); return; }
+        if (!await Dialogs.ConfirmAsync(this, "Simpan", $"Simpan hibah {baris.Count} barang?")) return;
+        await RunAsync(async () =>
+        {
+            var no = await _svc.SimpanAsync(_tanggal.Value, _suplier.Kode, _petugas.Kode, _catatan.Text!, baris, KodeLegacy);
+            _items.Clear();
+            _catatan.Text = "";
+            await TampilAsync();
+            await DaftarAsync();
+            _nomor.Text = await _svc.NomorBerikutnyaAsync(_tanggal.Value) + " (otomatis)";
+            Ui.Ok(StatusText, $"Hibah {no} tersimpan.");
+        });
+    }
+
+    private async Task DaftarAsync() => await RunAsync(async () =>
+        Ui.Fill(_daftar, await _svc.DaftarAsync(_period.From, _period.To, _cariDaftar.Text)));
+}
