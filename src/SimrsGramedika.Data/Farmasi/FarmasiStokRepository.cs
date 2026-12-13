@@ -415,6 +415,17 @@ public class FarmasiStokRepository(DatabaseSettings settings)
         await db.CommitAsync();
     }
 
+    /// <summary>Deletes a doctor's stock request (rincian cascade). Khanza lets non-admins delete only unvalidated ones;
+    /// a validated one already moved stock, so it is refused here for everybody (differs: Khanza's Admin Utama may).</summary>
+    public async Task HapusPermintaanStokPasienAsync(string noPermintaan)
+    {
+        await using var db = await Db.OpenAsync(settings);
+        var h = await db.FirstAsync("SELECT status FROM permintaan_stok_obat_pasien WHERE no_permintaan=@p0", noPermintaan)
+            ?? throw new InvalidOperationException("Permintaan tidak ditemukan.");
+        if (h.S("status") == "Sudah") throw new InvalidOperationException("Permintaan stok sudah tervalidasi, tidak bisa dihapus.");
+        await db.ExecAsync("DELETE FROM permintaan_stok_obat_pasien WHERE no_permintaan=@p0 AND status='Belum'", noPermintaan);
+    }
+
     // ------------------------------------------------------------------ history
 
     public async Task<List<Row>> DaftarAsync(StokMode mode, DateTime from, DateTime to, string? cari)

@@ -36,7 +36,7 @@ public class PermintaanStokPasienView : PageView
             {
                 Ui.Hint("Rincian permintaan terpilih:"),
                 _detail,
-                Ui.Bar(Ui.L("Ambil dari Depo"), _depo, Ui.Btn("Validasi & Buat Stok Pasien", async (_, _) => await ValidasiAsync())),
+                Ui.Bar(Ui.L("Ambil dari Depo"), _depo, Ui.Btn("Validasi & Buat Stok Pasien", async (_, _) => await ValidasiAsync()), Ui.Btn("Hapus Permintaan", async (_, _) => await HapusAsync())),
             },
         };
         var body = new DockPanel();
@@ -79,6 +79,19 @@ public class PermintaanStokPasienView : PageView
             await _repo.ValidasiStokPasienAsync(r.S("no_permintaan"), _depo.Kode, SimrsGramedika.Core.Auth.AppSession.CurrentUser?.KodeLegacy ?? "");
             await ReloadListAsync();
             Ui.Ok(StatusText, $"Permintaan {r.S("no_permintaan")} divalidasi; stok obat pasien dibuat.");
+        });
+    }
+
+    private async Task HapusAsync()
+    {
+        if (Ui.Selected<Row>(_grid) is not { } r) { Ui.Err(StatusText, "Pilih permintaan dulu."); return; }
+        if (r.S("status") == "Sudah") { Ui.Err(StatusText, "Permintaan sudah tervalidasi, tidak bisa dihapus."); return; }
+        if (!await Dialogs.ConfirmAsync(this, "Hapus", $"Hapus permintaan {r.S("no_permintaan")} untuk {r.S("nm_pasien")}?")) return;
+        await RunAsync(async () =>
+        {
+            await _repo.HapusPermintaanStokPasienAsync(r.S("no_permintaan"));
+            await ReloadListAsync();
+            Ui.Ok(StatusText, $"Permintaan {r.S("no_permintaan")} dihapus.");
         });
     }
 }
