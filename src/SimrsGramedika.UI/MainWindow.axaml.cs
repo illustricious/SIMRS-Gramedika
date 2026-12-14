@@ -443,6 +443,46 @@ public partial class MainWindow : Window
                 ? SimrsGramedika.Data.Inventaris.LogistikGudang.Dapur : SimrsGramedika.Data.Inventaris.LogistikGudang.NonMedis));
             return;
         }
+        if (key == "btnPengadaanBarangToko")
+        {
+            await OpenPageAsync(new Modules.Inventaris.TokoPengadaanView());
+            return;
+        }
+        if (key == "btnReturKeSuplierToko")
+        {
+            await OpenPageAsync(new Modules.Inventaris.TokoReturBeliView());
+            return;
+        }
+        if (key == "btnStokOpnameToko")
+        {
+            await OpenPageAsync(new Modules.Inventaris.TokoOpnameView());
+            return;
+        }
+        if (key == "btnReturPiutangToko")
+        {
+            await OpenPageAsync(new Modules.Inventaris.TokoReturPiutangView());
+            return;
+        }
+        if (key == "btnBayarPiutangToko")
+        {
+            await OpenPageAsync(new Modules.Inventaris.TokoBayarPiutangView());
+            return;
+        }
+        if (key == "btnPiutangToko")
+        {
+            await OpenPageAsync(new Modules.Inventaris.TokoPiutangView());
+            return;
+        }
+        if (key == "btnReturJualToko")
+        {
+            await OpenPageAsync(new Modules.Inventaris.TokoReturJualView());
+            return;
+        }
+        if (key == "btnPenjualanToko")
+        {
+            await OpenPageAsync(new Modules.Inventaris.TokoPenjualanView());
+            return;
+        }
         if (key is "btnPembelianIpsrs" or "btnPembelianDapur")
         {
             await OpenPageAsync(new Modules.Inventaris.LogistikPengadaanView(key == "btnPembelianDapur"

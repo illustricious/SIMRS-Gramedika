@@ -15775,25 +15775,25 @@ tile|S|btnSatuan	tile	S > Satuan Barang	LegacyMenuCatalog.cs	layar tersedia	Rute
 tile|S|btnSuplierToko	tile	S > Suplier Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|S|btnJenisToko	tile	S > Jenis Barang Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|S|btnBarangToko	tile	S > Barang Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|S|btnStokOpnameToko	tile	S > Stok Opname Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSStockReports.cs. Kesetaraan fungsi belum diaudit.
+tile|S|btnStokOpnameToko	tile	S > Stok Opname Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|S|btnRiwayatBarangToko	tile	S > Riwayat Barang Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|S|btnPengajuanBarangToko	tile	S > Pengajuan Barang Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSTransactionReports.cs. Kesetaraan fungsi belum diaudit.
 tile|S|btnSuratPemesananToko	tile	S > Surat Pemesanan Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSTransactionReports.cs. Kesetaraan fungsi belum diaudit.
 tile|S|btnPenerimaanBarangToko	tile	S > Penerimaan Barang Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSTransactionReports.cs. Kesetaraan fungsi belum diaudit.
-tile|S|btnPengadaanBarangToko	tile	S > Pengadaan Barang Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSTransactionReports.cs. Kesetaraan fungsi belum diaudit.
+tile|S|btnPengadaanBarangToko	tile	S > Pengadaan Barang Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|S|btnMemberToko	tile	S > Member Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|S|btnPenjualanToko	tile	S > Penjualan Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSTransactionReports.cs. Kesetaraan fungsi belum diaudit.
-tile|S|btnPiutangToko	tile	S > Piutang Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSTransactionReports.cs. Kesetaraan fungsi belum diaudit.
-tile|S|btnReturKeSuplierToko	tile	S > Retur Ke Suplier Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSTransactionReports.cs. Kesetaraan fungsi belum diaudit.
-tile|S|btnReturJualToko	tile	S > Retur Jual Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSTransactionReports.cs. Kesetaraan fungsi belum diaudit.
-tile|S|btnReturPiutangToko	tile	S > Retur Piutang Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSTransactionReports.cs. Kesetaraan fungsi belum diaudit.
+tile|S|btnPenjualanToko	tile	S > Penjualan Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|S|btnPiutangToko	tile	S > Piutang Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|S|btnReturKeSuplierToko	tile	S > Retur Ke Suplier Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|S|btnReturJualToko	tile	S > Retur Jual Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|S|btnReturPiutangToko	tile	S > Retur Piutang Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|S|btnHutangToko	tile	S > Hutang Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSFinancialReports.cs. Kesetaraan fungsi belum diaudit.
 tile|S|btnBayarPesanToko	tile	S > Bayar Pesan Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSFinancialReports.cs. Kesetaraan fungsi belum diaudit.
 tile|S|btnPendapatanHarianToko	tile	S > Pendapatan Harian Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSFinancialReports.cs. Kesetaraan fungsi belum diaudit.
 tile|S|btnPenjualanHarianToko	tile	S > Penjualan Harian Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSFinancialReports.cs. Kesetaraan fungsi belum diaudit.
 tile|S|btnPiutangHarianToko	tile	S > Piutang Harian Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSFinancialReports.cs. Kesetaraan fungsi belum diaudit.
 tile|S|btnKeuntunganBarangToko	tile	S > Keuntungan Barang Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSFinancialReports.cs. Kesetaraan fungsi belum diaudit.
-tile|S|btnBayarPiutangToko	tile	S > Bayar Piutang Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSFinancialReports.cs. Kesetaraan fungsi belum diaudit.
+tile|S|btnBayarPiutangToko	tile	S > Bayar Piutang Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|S|btnSirkulasiBarangToko	tile	S > Sirkulasi Barang Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSStockReports.cs. Kesetaraan fungsi belum diaudit.
 tile|S|btnSirkulasiBarangToko2	tile	S > Sirkulasi Barang Toko 2	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuSStockReports.cs. Kesetaraan fungsi belum diaudit.
 tile|T|btnZISPengeluaranPenerimaDankes	tile	T > Ket Pengeluaran Penerima Dankes	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuTSpecs.cs. Kesetaraan fungsi belum diaudit.
