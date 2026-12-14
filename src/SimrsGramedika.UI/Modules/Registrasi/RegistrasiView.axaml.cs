@@ -49,7 +49,7 @@ public partial class RegistrasiView : UserControl
             row => new(row.NoRawat, row.NoRekamMedis, row.NamaPasien, row.StatusRawat == "Ranap"),
             request => PatientMenuRequested?.Invoke(this, request), PatientMenuKind.Registration, OpenSelectedInput,
             BukaRujukanInternal, BukaRujukanMasuk, HapusDariContext, SetStatusDariContext, SetStatusPoliDariContext,
-            BukaRujukanKeluarDariContext, BukaSuratSakitDariContext);
+            BukaRujukanKeluarDariContext, BukaSuratSakitDariContext, GabungNoRawatDariContext);
         this.FindControl<TabItem>("RujukanKeluarTab")!.IsVisible = AppSession.CurrentUser?.HasPermission(RujukanKeluarService.Izin) == true;
         PasangCatatanPasien();
 
@@ -577,6 +577,29 @@ public partial class RegistrasiView : UserControl
         catch (Exception ex)
         {
             ShowInputError(status, $"Gagal hapus registrasi: {ex.Message}");
+        }
+    }
+
+    private async void GabungNoRawatDariContext(RegistrasiListItem row)
+    {
+        _selected = row;
+        this.FindControl<DataGrid>("RegistrasiGrid")!.SelectedItem = row;
+        var status = this.FindControl<TextBlock>("InputStatusText")!;
+        try
+        {
+            if (AppSession.CurrentUser is not { } user) return;
+            var hasil = await RegistrasiGabungDialog.TampilkanAsync(this, new RegistrasiGabungService(DatabaseSettings.Load(), user), row.NoRawat, row.NamaPasien);
+            if (hasil is null) return;
+            _selected = null;
+            await LoadAsync();
+            status.Classes.Remove("error");
+            status.Classes.Add("saved");
+            status.Text = $"{row.NoRawat} digabung ke {hasil}.";
+            status.IsVisible = true;
+        }
+        catch (Exception ex)
+        {
+            ShowInputError(status, $"Gagal gabung nomor rawat: {ex.Message}");
         }
     }
 

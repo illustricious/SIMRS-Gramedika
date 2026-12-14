@@ -129,6 +129,9 @@ public class RegistrasiService(DatabaseSettings settings)
             throw new InvalidOperationException($"Dokter {baru.KodeDokter} tidak ditemukan.");
         if (await db.CountAsync("SELECT COUNT(*) FROM penjab WHERE kd_pj=@p0", baru.KodePenjab) == 0)
             throw new InvalidOperationException($"Jenis bayar {baru.KodePenjab} tidak ditemukan.");
+        // DlgIGD membuat poliklinik IGDK ("Unit IGD", biaya 0, aktif) bila belum ada.
+        if (baru.KodePoli == "IGDK")
+            await db.ExecAsync("INSERT IGNORE INTO poliklinik(kd_poli,nm_poli,registrasi,registrasilama,status) VALUES('IGDK','Unit IGD',0,0,'1')");
         var poli = await db.FirstAsync("SELECT registrasi,registrasilama FROM poliklinik WHERE kd_poli=@p0", baru.KodePoli)
             ?? throw new InvalidOperationException($"Poliklinik {baru.KodePoli} tidak ditemukan.");
 

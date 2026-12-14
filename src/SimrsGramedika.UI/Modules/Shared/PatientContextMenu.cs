@@ -31,7 +31,7 @@ public static class PatientContextMenu
     public static ContextMenu Attach<T>(DataGrid grid, Func<T, PatientMenuTarget?> getPatient, Action<PatientMenuRequest> execute,
         PatientMenuKind kind = PatientMenuKind.Visit, Action<T>? edit = null, Action<T>? rujukInternal = null,
         Action<T>? rujukMasuk = null, Action<T>? delete = null, Action<T, string>? setStatus = null,
-        Action<T, string>? setStatusPoli = null, Action<T>? rujukKeluar = null, Action<T>? suratSakit = null) where T : class
+        Action<T, string>? setStatusPoli = null, Action<T>? rujukKeluar = null, Action<T>? suratSakit = null, Action<T>? gabungNoRawat = null) where T : class
     {
         var menu = new ContextMenu();
         grid.ContextRequested += (_, e) =>
@@ -187,6 +187,12 @@ public static class PatientContextMenu
                     delete(clicked);
                 }) : null),
             };
+            if (kind == PatientMenuKind.Registration && gabungNoRawat is not null)
+                manageItems.Add(Entry("Gabung Nomor Rawat", Can("registrasi") ? () => Run(() =>
+                {
+                    grid.SelectedItem = clicked;
+                    gabungNoRawat(clicked);
+                }) : null));
             if (kind == PatientMenuKind.Registration)
                 manageItems.Add(Group("Set Status",
                     StatusItem("Berkas R.M. Diterima", "Berkas Diterima", setStatus),

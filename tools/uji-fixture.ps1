@@ -95,7 +95,7 @@ $lain = [ordered]@{
     BEBAN_HUTANG = 'BebanHutangLainTests'
     PIUTANG_JASA = 'PiutangJasaPerusahaanTests'
     BAYAR_JM = 'BayarJMDokterTests'
-    CATATAN_RANAP = 'CatatanRanapTests'; PEMINJAMAN_BERKAS = 'PeminjamanBerkasTests'; PROGRAM_KFR = 'KameraProgramKfrTests'; RIWAYAT_PERSALINAN = 'RiwayatPersalinanTests'; PASIEN_MILITER = 'PasienMiliterTests'; PASIEN_GABUNG = 'PasienGabungTests'; PASIEN_PASSWORD = 'PasienPasswordTests'; SURAT = 'SuratPersetujuanTests'; STOK_HAPUS = 'PermintaanStokHapusTests'; OPNAME_LOGISTIK = 'LogistikOpnameTests'; STOK_KELUAR_LOGISTIK = 'LogistikStokKeluarTests'; PENGADAAN_LOGISTIK = 'LogistikPengadaanTests'; PENERIMAAN_LOGISTIK = 'LogistikPenerimaanTests'; RETUR_LOGISTIK = 'LogistikReturBeliTests'; HIBAH_LOGISTIK = 'LogistikHibahTests'; DOKUMEN_LOGISTIK = 'LogistikDokumenTests'
+    CATATAN_RANAP = 'CatatanRanapTests'; PEMINJAMAN_BERKAS = 'PeminjamanBerkasTests'; PROGRAM_KFR = 'KameraProgramKfrTests'; RIWAYAT_PERSALINAN = 'RiwayatPersalinanTests'; PASIEN_MILITER = 'PasienMiliterTests'; PASIEN_GABUNG = 'PasienGabungTests'; REGISTRASI_GABUNG = 'RegistrasiGabungTests'; PASIEN_PASSWORD = 'PasienPasswordTests'; SURAT = 'SuratPersetujuanTests'; STOK_HAPUS = 'PermintaanStokHapusTests'; OPNAME_LOGISTIK = 'LogistikOpnameTests'; STOK_KELUAR_LOGISTIK = 'LogistikStokKeluarTests'; PENGADAAN_LOGISTIK = 'LogistikPengadaanTests'; PENERIMAAN_LOGISTIK = 'LogistikPenerimaanTests'; RETUR_LOGISTIK = 'LogistikReturBeliTests'; HIBAH_LOGISTIK = 'LogistikHibahTests'; DOKUMEN_LOGISTIK = 'LogistikDokumenTests'
 }
 $tabelPenuh = New-Object 'System.Collections.Generic.HashSet[string]'
 $ddlPenuh = ''

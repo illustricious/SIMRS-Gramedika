@@ -1,11 +1,11 @@
 Menu	Tile	Judul	Jendela Java	Java menulis	Layar Gramedika	Status jendela
 A	btnAnalisaKamar	Informasi Kamar	InformasiAnalisaKamin	tidak	khusus	baca ada
 A	BtnJadwal	Jadwal Praktek	DlgJadwal	ya	khusus	tulis ada
-A	btnRegistrasi	Registrasi	DlgReg	ya	khusus	tulis sebagian
+A	btnRegistrasi	Registrasi	DlgReg	ya	khusus	tulis ada
 A	btnBookingPeriksa	Booking Periksa	DlgBookingPeriksa	ya	khusus	tulis sebagian
 A	btnBookingRegistrasi	Booking Registrasi	DlgBookingRegistrasi	ya	khusus	tulis ada
 A	btnBookingMCUPerusahaan	Booking MCU Perusahaan	DlgBookingMCUPerusahaan	ya	khusus	tulis sebagian
-A	btnIGD	IGD/UGD	DlgIGD	ya	khusus	tulis sebagian
+A	btnIGD	IGD/UGD	DlgIGD	ya	khusus	tulis ada
 A	btnRalan	Tindakan Ralan	DlgRawatJalan	ya	khusus	tulis ada
 A	btnPermintaanRanap	Permintaan Rawat Inap	DlgPermintaanRanap	ya	master	tulis ada
 A	btnKamarInap	Rawat Inap	DlgKamarInap	ya	khusus	tulis ada
@@ -17,12 +17,12 @@ A	btnPermintaanRadiologi	Permintaan Radiologi	DlgCariPermintaanRadiologi	ya	khus
 A	btnPermintaanLayananProgramKFR	Permintaan Layanan Program KFR	DlgCariPermintaanLayananProgramKFR	ya	baca saja	tulis ada
 A	BtnDpjp	DPJP Ranap	DlgDpjp	ya	khusus	tulis ada
 A	btnRanap	Tindakan Ranap	DlgRawatInap	ya	khusus	tulis ada
-A	btnTagihanOperasi	Operasi/VK	DlgCariTagihanOperasi	ya	khusus	tulis sebagian
+A	btnTagihanOperasi	Operasi/VK	DlgCariTagihanOperasi	ya	khusus	tulis ada
 A	btnRujukPasien	Rujukan Keluar	DlgRujuk	ya	khusus	tulis ada
-A	btnRujukMasuk	Rujukan Masuk	DlgRujukMasuk	ya	khusus	tulis sebagian
+A	btnRujukMasuk	Rujukan Masuk	DlgRujukMasuk	ya	khusus	tulis ada
 A	btnBeriObat	Beri Obat/BHP	DlgPemberianObat	ya	khusus	tulis ada
 A	btnResepPulang	Resep Pulang	DlgResepPulang	ya	master	tulis ada
-A	btnResepObat	No. Resep	DlgResepObat	ya	khusus	tulis sebagian
+A	btnResepObat	No. Resep	DlgResepObat	ya	khusus	tulis ada
 A	btnDiet	Diet Pasien	DlgPemberianDiet	ya	master	tulis ada
 A	btnSkriningRawatJalan	Skrining Rawat Jalan	RMSKriningRawatJalan	ya	master	tulis ada
 A	btnDeteksiDiniCorona	Deteksi Dini Corona	RMDeteksiDiniCorona	ya	master	tulis ada
@@ -728,7 +728,7 @@ M	btnSOAPRanapAnggotaPolri	SOAP Ranap Anggota POLRI	DlgSOAPRanapAggotaPolri	tida
 M	btnSOAPRalanAnggotaTNI	SOAP Ralan Anggota TNI	DlgSOAPRalanAggotaTNI	tidak	baca saja	baca ada
 M	btnSOAPRanapAnggotaTNI	SOAP Ranap Anggota TNI	DlgSOAPRanapAggotaTNI	tidak	baca saja	baca ada
 M	btnRiwayatKamarPasien	Riwayat Kamar Pasien	RMRiwayatKamarPasien	tidak	baca saja	baca ada
-M	btnInsidenKeselamatanPasien	Data Insiden Keselamatan	DlgDataInsidenKeselamatan	ya	baca saja	tulis sebagian
+M	btnInsidenKeselamatanPasien	Data Insiden Keselamatan	DlgDataInsidenKeselamatan	ya	baca saja	tulis ada
 M	btnSirkulasiBerkas	Peminjaman Berkas RM	DlgSirkulasiBerkas	ya	khusus	tulis ada
 M	btnResume	Riwayat Perawatan	RMRiwayatPerawatan	tidak	baca saja	baca sebagian
 M	btnRetensiRM	Retensi Berkas R.M.	DlgRetensi	tidak	baca saja	tanpa data
