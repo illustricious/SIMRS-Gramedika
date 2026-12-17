@@ -4,7 +4,7 @@ using SimrsGramedika.Data.Sql;
 namespace SimrsGramedika.Data.Inventaris;
 
 /// <summary>Which logistics store: non-medical (IPSRS) or kitchen (dapur).</summary>
-public enum LogistikGudang { NonMedis, Dapur }
+public enum LogistikGudang { NonMedis, Dapur, Toko }
 
 /// <summary>One barang line: Real is the counted physical stock.</summary>
 public sealed record LogistikOpnameBaris(string Kode, string Nama, string Jenis, string Satuan, double Harga, double Stok);

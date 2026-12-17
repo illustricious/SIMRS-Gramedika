@@ -95,7 +95,7 @@ $lain = [ordered]@{
     BEBAN_HUTANG = 'BebanHutangLainTests'
     PIUTANG_JASA = 'PiutangJasaPerusahaanTests'
     BAYAR_JM = 'BayarJMDokterTests'
-    CATATAN_RANAP = 'CatatanRanapTests'; PEMINJAMAN_BERKAS = 'PeminjamanBerkasTests'; PROGRAM_KFR = 'KameraProgramKfrTests'; RIWAYAT_PERSALINAN = 'RiwayatPersalinanTests'; PASIEN_MILITER = 'PasienMiliterTests'; PASIEN_GABUNG = 'PasienGabungTests'; REGISTRASI_GABUNG = 'RegistrasiGabungTests'; PASIEN_PASSWORD = 'PasienPasswordTests'; SURAT = 'SuratPersetujuanTests'; STOK_HAPUS = 'PermintaanStokHapusTests'; OPNAME_LOGISTIK = 'LogistikOpnameTests'; STOK_KELUAR_LOGISTIK = 'LogistikStokKeluarTests'; PENGADAAN_LOGISTIK = 'LogistikPengadaanTests'; PENERIMAAN_LOGISTIK = 'LogistikPenerimaanTests'; RETUR_LOGISTIK = 'LogistikReturBeliTests'; HIBAH_LOGISTIK = 'LogistikHibahTests'; DOKUMEN_LOGISTIK = 'LogistikDokumenTests'; TOKO_PENJUALAN = 'TokoPenjualanTests'; TOKO_RETUR_JUAL = 'TokoReturJualTests'; TOKO_PIUTANG = 'TokoPiutangTests'; TOKO_RETUR_PIUTANG = 'TokoReturPiutangTests'; TOKO_BAYAR_PIUTANG = 'TokoBayarPiutangTests'; TOKO_PENGADAAN = 'TokoPengadaanTests'; TOKO_RETUR_BELI = 'TokoReturBeliTests'; TOKO_OPNAME = 'TokoOpnameTests'
+    CATATAN_RANAP = 'CatatanRanapTests'; PEMINJAMAN_BERKAS = 'PeminjamanBerkasTests'; PROGRAM_KFR = 'KameraProgramKfrTests'; RIWAYAT_PERSALINAN = 'RiwayatPersalinanTests'; PASIEN_MILITER = 'PasienMiliterTests'; PASIEN_GABUNG = 'PasienGabungTests'; REGISTRASI_GABUNG = 'RegistrasiGabungTests'; PASIEN_PASSWORD = 'PasienPasswordTests'; SURAT = 'SuratPersetujuanTests'; STOK_HAPUS = 'PermintaanStokHapusTests'; OPNAME_LOGISTIK = 'LogistikOpnameTests'; STOK_KELUAR_LOGISTIK = 'LogistikStokKeluarTests'; PENGADAAN_LOGISTIK = 'LogistikPengadaanTests'; PENERIMAAN_LOGISTIK = 'LogistikPenerimaanTests'; RETUR_LOGISTIK = 'LogistikReturBeliTests'; HIBAH_LOGISTIK = 'LogistikHibahTests'; DOKUMEN_LOGISTIK = 'LogistikDokumenTests'; TOKO_PENJUALAN = 'TokoPenjualanTests'; TOKO_RETUR_JUAL = 'TokoReturJualTests'; TOKO_PIUTANG = 'TokoPiutangTests'; TOKO_RETUR_PIUTANG = 'TokoReturPiutangTests'; TOKO_BAYAR_PIUTANG = 'TokoBayarPiutangTests'; TOKO_PENGADAAN = 'TokoPengadaanTests'; TOKO_RETUR_BELI = 'TokoReturBeliTests'; TOKO_OPNAME = 'TokoOpnameTests'; TOKO_PENERIMAAN = 'TokoPenerimaanTests'
 }
 $tabelPenuh = New-Object 'System.Collections.Generic.HashSet[string]'
 $ddlPenuh = ''
@@ -163,6 +163,12 @@ try {
     foreach ($n in $lain.Keys) { Set-Item "Env:SIMRS_${n}_FIXTURE_PORT" "$Port" }
     dotnet test $proyek @umum --filter (($lain.Values | ForEach-Object { "FullyQualifiedName~$_" }) -join '|') | Select-String $saring
     if ($LASTEXITCODE -ne 0) { $gagal += 'skema-penuh' }
+
+    # Pemasangan server membuat dan membuang database sendiri (ribuan DDL); jalankan terpisah supaya tidak mengganggu suite lain.
+    '== pasang server'
+    Set-Item 'Env:SIMRS_SETUP_SERVER_FIXTURE_PORT' "$Port"
+    dotnet test $proyek @umum --filter 'FullyQualifiedName~ServerSetupTests' | Select-String $saring
+    if ($LASTEXITCODE -ne 0) { $gagal += 'pasang-server' }
 
     '== seluruh tes tanpa database'
     Get-ChildItem Env:SIMRS_*_FIXTURE_PORT | ForEach-Object { Remove-Item "Env:$($_.Name)" }

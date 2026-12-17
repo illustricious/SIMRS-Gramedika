@@ -10,12 +10,12 @@ public sealed record LogistikSuratHeader(string Suplier, string Nip, DateTime Ta
 /// <summary>Shared barang lookup for the three request documents.</summary>
 internal static class LogistikBarangLookup
 {
-    public static async Task<List<LogistikOpnameBaris>> CariAsync(DatabaseSettings settings, string barangTable, string? cari)
+    public static async Task<List<LogistikOpnameBaris>> CariAsync(DatabaseSettings settings, string barangTable, string? cari, string kolomHarga = "harga")
     {
         await using var db = await Db.OpenAsync(settings);
         var like = "%" + (cari ?? "").Trim() + "%";
         var rows = await db.QueryAsync($"""
-            SELECT kode_brng, nama_brng, COALESCE(jenis,'') AS jenis, kode_sat, harga, stok FROM {barangTable}
+            SELECT kode_brng, nama_brng, COALESCE(jenis,'') AS jenis, kode_sat, {kolomHarga} AS harga, stok FROM {barangTable}
             WHERE status='1' AND (kode_brng LIKE @p0 OR nama_brng LIKE @p0 OR jenis LIKE @p0) ORDER BY nama_brng LIMIT 500
             """, like);
         return rows.Select(r => new LogistikOpnameBaris(r.S("kode_brng"), r.S("nama_brng"), r.S("jenis"), r.S("kode_sat"),
@@ -31,19 +31,22 @@ internal static class LogistikBarangLookup
 public class LogistikSuratPemesananService(DatabaseSettings settings, LogistikGudang gudang)
 {
     private bool Dapur => gudang == LogistikGudang.Dapur;
-    private string Prefix => Dapur ? "dapur" : "ipsrs";
+    private bool Toko => gudang == LogistikGudang.Toko;
+    private string Prefix => Toko ? "toko" : Dapur ? "dapur" : "ipsrs";
+    private string HargaKolom => Toko ? "h_beli" : "harga";
+    private string NoSurat => Toko ? "SPT" : Dapur ? "SPD" : "SPM";
     private string Barang => Prefix + "barang";
     private string Suplier => Prefix + "suplier";
-    private string Header => Dapur ? "surat_pemesanan_dapur" : "surat_pemesanan_non_medis";
-    private string Detail => Dapur ? "detail_surat_pemesanan_dapur" : "detail_surat_pemesanan_non_medis";
-    private string Pengajuan => Dapur ? "pengajuan_barang_dapur" : "pengajuan_barang_nonmedis";
-    private string PengajuanDetail => Dapur ? "detail_pengajuan_barang_dapur" : "detail_pengajuan_barang_nonmedis";
+    private string Header => Toko ? "toko_surat_pemesanan" : Dapur ? "surat_pemesanan_dapur" : "surat_pemesanan_non_medis";
+    private string Detail => Toko ? "toko_detail_surat_pemesanan" : Dapur ? "detail_surat_pemesanan_dapur" : "detail_surat_pemesanan_non_medis";
+    private string Pengajuan => Toko ? "toko_pengajuan_barang" : Dapur ? "pengajuan_barang_dapur" : "pengajuan_barang_nonmedis";
+    private string PengajuanDetail => Toko ? "toko_detail_pengajuan_barang" : Dapur ? "detail_pengajuan_barang_dapur" : "detail_pengajuan_barang_nonmedis";
 
     public async Task<string> NomorBerikutnyaAsync(DateTime t)
     {
         await using var db = await Db.OpenAsync(settings);
         return await db.AutoNomorAsync($"SELECT IFNULL(MAX(CONVERT(RIGHT(no_pemesanan,3),SIGNED)),0) FROM {Header} WHERE tanggal=@p0",
-            (Dapur ? "SPD" : "SPM") + t.ToString("yyyyMMdd"), 3, t.Date);
+            NoSurat + t.ToString("yyyyMMdd"), 3, t.Date);
     }
 
     public async Task<List<(string Kode, string Nama)>> SuplierAsync()
@@ -53,7 +56,7 @@ public class LogistikSuratPemesananService(DatabaseSettings settings, LogistikGu
             .Select(r => (r.S("kode_suplier"), r.S("nama_suplier"))).ToList();
     }
 
-    public Task<List<LogistikOpnameBaris>> BarangAsync(string? cari) => LogistikBarangLookup.CariAsync(settings, Barang, cari);
+    public Task<List<LogistikOpnameBaris>> BarangAsync(string? cari) => LogistikBarangLookup.CariAsync(settings, Barang, cari, HargaKolom);
 
     /// <summary>Pengajuan that were approved (status 'Disetujui'), to be turned into a surat.</summary>
     public async Task<List<(string No, string Label)>> PengajuanDisetujuiAsync()
@@ -68,7 +71,7 @@ public class LogistikSuratPemesananService(DatabaseSettings settings, LogistikGu
     {
         await using var db = await Db.OpenAsync(settings);
         var rows = await db.QueryAsync($"""
-            SELECT d.kode_brng, b.nama_brng, COALESCE(b.jenis,'') AS jenis, d.kode_sat, b.harga, b.stok, d.jumlah, d.h_pengajuan
+            SELECT d.kode_brng, b.nama_brng, COALESCE(b.jenis,'') AS jenis, d.kode_sat, b.{HargaKolom} AS harga, b.stok, d.jumlah, d.h_pengajuan
             FROM {PengajuanDetail} d JOIN {Barang} b ON b.kode_brng=d.kode_brng WHERE d.no_pengajuan=@p0 ORDER BY b.nama_brng
             """, noPengajuan);
         return rows.Select(r => (new LogistikOpnameBaris(r.S("kode_brng"), r.S("nama_brng"), r.S("jenis"), r.S("kode_sat"),
@@ -93,7 +96,7 @@ public class LogistikSuratPemesananService(DatabaseSettings settings, LogistikGu
         try
         {
             var no = await db.AutoNomorAsync($"SELECT IFNULL(MAX(CONVERT(RIGHT(no_pemesanan,3),SIGNED)),0) FROM {Header} WHERE tanggal=@p0",
-                (Dapur ? "SPD" : "SPM") + h.Tanggal.ToString("yyyyMMdd"), 3, h.Tanggal.Date);
+                NoSurat + h.Tanggal.ToString("yyyyMMdd"), 3, h.Tanggal.Date);
             await db.ExecAsync($"""
                 INSERT INTO {Header}(no_pemesanan,kode_suplier,nip,tanggal,subtotal,potongan,total,ppn,meterai,tagihan,status)
                 VALUES(@p0,@p1,@p2,@p3,@p4,@p5,@p6,@p7,@p8,@p9,'Proses Pesan')
@@ -241,9 +244,10 @@ public class LogistikPermintaanService(DatabaseSettings settings, LogistikGudang
 public class LogistikPengajuanService(DatabaseSettings settings, LogistikGudang gudang)
 {
     private bool Dapur => gudang == LogistikGudang.Dapur;
-    private string Barang => (Dapur ? "dapur" : "ipsrs") + "barang";
-    private string Header => Dapur ? "pengajuan_barang_dapur" : "pengajuan_barang_nonmedis";
-    private string Detail => Dapur ? "detail_pengajuan_barang_dapur" : "detail_pengajuan_barang_nonmedis";
+    private bool Toko => gudang == LogistikGudang.Toko;
+    private string Barang => (Toko ? "toko" : Dapur ? "dapur" : "ipsrs") + "barang";
+    private string Header => Toko ? "toko_pengajuan_barang" : Dapur ? "pengajuan_barang_dapur" : "pengajuan_barang_nonmedis";
+    private string Detail => Toko ? "toko_detail_pengajuan_barang" : Dapur ? "detail_pengajuan_barang_dapur" : "detail_pengajuan_barang_nonmedis";
 
     public static double Total(IEnumerable<LogistikPengajuanBaris> baris) => baris.Where(b => b.Jumlah > 0).Sum(b => b.Jumlah * b.Harga);
 
@@ -254,7 +258,7 @@ public class LogistikPengajuanService(DatabaseSettings settings, LogistikGudang 
             (Dapur ? "PBD" : "PBNM") + t.ToString("yyyyMMdd"), 3, t.Date);
     }
 
-    public Task<List<LogistikOpnameBaris>> BarangAsync(string? cari) => LogistikBarangLookup.CariAsync(settings, Barang, cari);
+    public Task<List<LogistikOpnameBaris>> BarangAsync(string? cari) => LogistikBarangLookup.CariAsync(settings, Barang, cari, Toko ? "h_beli" : "harga");
 
     public async Task<string> SimpanAsync(DateTime tanggal, string nip, string keterangan, IReadOnlyList<LogistikPengajuanBaris> baris)
     {

@@ -443,6 +443,18 @@ public partial class MainWindow : Window
                 ? SimrsGramedika.Data.Inventaris.LogistikGudang.Dapur : SimrsGramedika.Data.Inventaris.LogistikGudang.NonMedis));
             return;
         }
+        if (key is "btnSuratPemesananToko" or "btnPengajuanBarangToko")
+        {
+            await OpenPageAsync(new Modules.Inventaris.LogistikDokumenView(key == "btnSuratPemesananToko"
+                ? Modules.Inventaris.LogistikDokumen.SuratPemesanan : Modules.Inventaris.LogistikDokumen.Pengajuan,
+                SimrsGramedika.Data.Inventaris.LogistikGudang.Toko));
+            return;
+        }
+        if (key == "btnPenerimaanBarangToko")
+        {
+            await OpenPageAsync(new Modules.Inventaris.TokoPenerimaanView());
+            return;
+        }
         if (key == "btnPengadaanBarangToko")
         {
             await OpenPageAsync(new Modules.Inventaris.TokoPengadaanView());

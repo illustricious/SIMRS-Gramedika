@@ -151,12 +151,14 @@ public class LogistikDokumenView : PageView
         daftar.Children.Add(_daftar);
 
         var dapur = gudang == LogistikGudang.Dapur;
+        var toko = gudang == LogistikGudang.Toko;
         var judul = jenis switch
         {
             LogistikDokumen.SuratPemesanan => dapur ? "Surat Pemesanan Barang Dapur" : "Surat Pemesanan Barang Non Medis",
             LogistikDokumen.Permintaan => dapur ? "Permintaan Barang Dapur" : "Permintaan Barang Non Medis",
             _ => dapur ? "Pengajuan Barang Dapur" : "Pengajuan Barang Non Medis",
         };
+        if (toko) judul = judul.Replace("Non Medis", "Toko");
         Build(judul, new TabControl { Items = { new TabItem { Header = "Input", Content = input }, new TabItem { Header = "Daftar", Content = daftar } } },
             jenis switch
             {

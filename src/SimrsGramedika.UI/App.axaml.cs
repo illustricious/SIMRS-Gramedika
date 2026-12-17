@@ -38,17 +38,14 @@ public partial class App : Application
 
             if (!DatabaseSettingsStore.HasSaved && !DatabaseSettings.HasEnvironment)
             {
-                // First run on this computer: ask for the database connection before the login screen.
-                var setup = new KoneksiDatabaseWindow(firstRun: true);
-                desktop.MainWindow = setup;
-                setup.Closed += (_, _) =>
+                // First run on this computer: pick Client or Server before the login screen.
+                var peran = new PilihPeranWindow();
+                desktop.MainWindow = peran;
+                peran.Closed += (_, _) =>
                 {
-                    if (!setup.Saved)
-                    {
-                        desktop.Shutdown();
-                        return;
-                    }
-                    ShowLogin(desktop, authService, show: true);
+                    if (peran.ServerSiap) ShowLogin(desktop, authService, show: true);
+                    else if (peran.PilihClient) ShowKoneksi(desktop, authService);
+                    else desktop.Shutdown();
                 };
             }
             else
@@ -58,6 +55,18 @@ public partial class App : Application
         }
 
         base.OnFrameworkInitializationCompleted();
+    }
+
+    private static void ShowKoneksi(IClassicDesktopStyleApplicationLifetime desktop, IAuthService authService)
+    {
+        var setup = new KoneksiDatabaseWindow(firstRun: true);
+        desktop.MainWindow = setup;
+        setup.Closed += (_, _) =>
+        {
+            if (setup.Saved) ShowLogin(desktop, authService, show: true);
+            else desktop.Shutdown();
+        };
+        setup.Show();
     }
 
     private static void ShowLogin(IClassicDesktopStyleApplicationLifetime desktop, IAuthService authService, bool show = true)
