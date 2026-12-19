@@ -1447,33 +1447,33 @@ surat	SuratSifat	tulis sebagian		surat_sifat|tambah surat_sifat|ubah	surat_sifat
 surat	SuratStatus	tulis sebagian		surat_status|tambah surat_status|ubah	surat_status|hapus		1		P:btnSuratStatus	surat/SuratStatus.java
 surat	SuratTidakHamil	tulis ada		surat_hamil|tambah surat_hamil|ubah			2	DlgIGD DlgKasirRalan DlgReg	P:btnSuratHamil	surat/SuratTidakHamil.java
 toko	TokoBarang	tulis ada		tokobarang|tambah tokobarang|ubah			1		S:btnBarangToko	toko/TokoBarang.java
-toko	TokoBayarPiutang	hanya baca			toko_bayar_piutang|hapus toko_bayar_piutang|tambah		1		S:btnBayarPiutangToko	toko/TokoBayarPiutang.java
+toko	TokoBayarPiutang	tulis sebagian		toko_bayar_piutang|tambah	toko_bayar_piutang|hapus		1		S:btnBayarPiutangToko	toko/TokoBayarPiutang.java
 toko	TokoCariJenis	baca ada					0			toko/TokoCariJenis.java
-toko	TokoCariPembelian	tulis sebagian	jurnal, riwayat stok	tokobarang|ubah	tokopembelian|hapus		1			toko/TokoCariPembelian.java
-toko	TokoCariPemesanan	tulis sebagian	jurnal, riwayat stok	tokobarang|ubah	tokopemesanan|hapus		1			toko/TokoCariPemesanan.java
+toko	TokoCariPembelian	tulis sebagian	riwayat stok	tokobarang|ubah	tokopembelian|hapus		1			toko/TokoCariPembelian.java
+toko	TokoCariPemesanan	tulis sebagian	riwayat stok	tokobarang|ubah	tokopemesanan|hapus		1			toko/TokoCariPemesanan.java
 toko	TokoCariPengajuanBarang	hanya baca			toko_pengajuan_barang|hapus toko_pengajuan_barang|ubah		1			toko/TokoCariPengajuanBarang.java
-toko	TokoCariPenjualan	tulis sebagian	jurnal, riwayat stok	tokobarang|ubah	tokopenjualan|hapus		1			toko/TokoCariPenjualan.java
-toko	TokoCariPiutang	tulis sebagian	jurnal, riwayat stok	tokobarang|ubah	tokopiutang|hapus		1			toko/TokoCariPiutang.java
-toko	TokoCariReturBeli	tulis sebagian	jurnal, riwayat stok	tokobarang|ubah	tokoreturbeli|hapus		1			toko/TokoCariReturBeli.java
-toko	TokoCariReturJual	tulis sebagian	jurnal, riwayat stok	tokobarang|ubah	tokoreturjual|hapus		1			toko/TokoCariReturJual.java
-toko	TokoCariReturPiutang	tulis sebagian	jurnal, riwayat stok	tokobarang|ubah	tokoreturpiutang|hapus		1			toko/TokoCariReturPiutang.java
+toko	TokoCariPenjualan	tulis sebagian	riwayat stok	tokobarang|ubah	tokopenjualan|hapus		1			toko/TokoCariPenjualan.java
+toko	TokoCariPiutang	tulis sebagian	riwayat stok	tokobarang|ubah	tokopiutang|hapus		1			toko/TokoCariPiutang.java
+toko	TokoCariReturBeli	tulis sebagian	riwayat stok	tokobarang|ubah	tokoreturbeli|hapus		1			toko/TokoCariReturBeli.java
+toko	TokoCariReturJual	tulis sebagian	riwayat stok	tokobarang|ubah	tokoreturjual|hapus		1			toko/TokoCariReturJual.java
+toko	TokoCariReturPiutang	tulis sebagian	riwayat stok	tokobarang|ubah	tokoreturpiutang|hapus		1			toko/TokoCariReturPiutang.java
 toko	TokoCariSuplier	baca ada					0			toko/TokoCariSuplier.java
 toko	TokoCariSuratPemesanan	hanya baca			toko_surat_pemesanan|hapus toko_surat_pemesanan|ubah		1			toko/TokoCariSuratPemesanan.java
-toko	TokoInputStok	tulis sebagian	riwayat stok	tokobarang|ubah	tokoopname|tambah		0		S:btnStokOpnameToko	toko/TokoInputStok.java
+toko	TokoInputStok	tulis ada	riwayat stok	tokobarang|ubah tokoopname|tambah			0		S:btnStokOpnameToko	toko/TokoInputStok.java
 toko	TokoJenis	tulis ada		tokojenisbarang|hapus tokojenisbarang|tambah			1		S:btnJenisToko	toko/TokoJenis.java
 toko	TokoKeuntunganBarang	baca ada					2		S:btnKeuntunganBarangToko	toko/TokoKeuntunganBarang.java
 toko	TokoMember	tulis sebagian		tokomember|tambah tokomember|ubah	tokomember|hapus		2		S:btnMemberToko	toko/TokoMember.java
-toko	TokoPembelian	tulis sebagian	jurnal, riwayat stok	tokobarang|ubah	toko_detail_beli|tambah tokopembelian|tambah		0		S:btnPengadaanBarangToko	toko/TokoPembelian.java
-toko	TokoPemesanan	tulis sebagian	jurnal, riwayat stok	tokobarang|ubah	toko_detail_pesan|tambah tokopemesanan|tambah		0		S:btnPenerimaanBarangToko	toko/TokoPemesanan.java
+toko	TokoPembelian	tulis ada	riwayat stok	toko_detail_beli|tambah tokobarang|ubah tokopembelian|tambah			0		S:btnPengadaanBarangToko	toko/TokoPembelian.java
+toko	TokoPemesanan	tulis ada	riwayat stok	toko_detail_pesan|tambah tokobarang|ubah tokopemesanan|tambah			0		S:btnPenerimaanBarangToko	toko/TokoPemesanan.java
 toko	TokoPendapatanHarian	baca ada					2		S:btnPendapatanHarianToko	toko/TokoPendapatanHarian.java
 toko	TokoPengajuanBarang	hanya baca			toko_detail_pengajuan_barang|tambah toko_pengajuan_barang|tambah		0		S:btnPengajuanBarangToko	toko/TokoPengajuanBarang.java
-toko	TokoPenjualan	tulis sebagian	jurnal, riwayat stok	tokobarang|ubah	toko_detail_jual|tambah tokopenjualan|tambah		0		S:btnPenjualanToko	toko/TokoPenjualan.java
+toko	TokoPenjualan	tulis ada	riwayat stok	toko_detail_jual|tambah tokobarang|ubah tokopenjualan|tambah			0		S:btnPenjualanToko	toko/TokoPenjualan.java
 toko	TokoPenjualanHarian	baca ada					1		S:btnPenjualanHarianToko	toko/TokoPenjualanHarian.java
-toko	TokoPiutang	tulis sebagian	jurnal, riwayat stok	tokobarang|ubah	toko_detail_piutang|tambah tokopiutang|tambah		0		S:btnPiutangToko	toko/TokoPiutang.java
+toko	TokoPiutang	tulis ada	riwayat stok	toko_detail_piutang|tambah tokobarang|ubah tokopiutang|tambah			0		S:btnPiutangToko	toko/TokoPiutang.java
 toko	TokoPiutangHarian	baca ada					1		S:btnPiutangHarianToko	toko/TokoPiutangHarian.java
-toko	TokoReturBeli	tulis sebagian	jurnal, riwayat stok	tokobarang|ubah	toko_detail_returbeli|tambah tokoreturbeli|tambah		0		S:btnReturKeSuplierToko	toko/TokoReturBeli.java
-toko	TokoReturJual	tulis sebagian	jurnal, riwayat stok	tokobarang|ubah	toko_detail_returjual|tambah tokoreturjual|tambah		0		S:btnReturJualToko	toko/TokoReturJual.java
-toko	TokoReturPiutang	tulis sebagian	jurnal, riwayat stok	tokobarang|ubah	toko_detail_returpiutang|tambah tokoreturpiutang|tambah		0		S:btnReturPiutangToko	toko/TokoReturPiutang.java
+toko	TokoReturBeli	tulis ada	riwayat stok	toko_detail_returbeli|tambah tokobarang|ubah tokoreturbeli|tambah			0		S:btnReturKeSuplierToko	toko/TokoReturBeli.java
+toko	TokoReturJual	tulis ada	riwayat stok	toko_detail_returjual|tambah tokobarang|ubah tokoreturjual|tambah			0		S:btnReturJualToko	toko/TokoReturJual.java
+toko	TokoReturPiutang	tulis ada	riwayat stok	toko_detail_returpiutang|tambah tokobarang|ubah tokoreturpiutang|tambah			0		S:btnReturPiutangToko	toko/TokoReturPiutang.java
 toko	TokoRiwayatBarang	baca ada					1		S:btnRiwayatBarangToko	toko/TokoRiwayatBarang.java
 toko	TokoSirkulasi	baca ada					1		S:btnSirkulasiBarangToko	toko/TokoSirkulasi.java
 toko	TokoSirkulasi2	baca ada					1		S:btnSirkulasiBarangToko2	toko/TokoSirkulasi2.java

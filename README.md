@@ -37,21 +37,21 @@ Measured on the upstream source snapshot `6da4e15` (2 November 2026) used as the
 
 ### The rewrite so far
 
-Measured from tracked source files at commit `c2fd764` (9 December 2026). Line counts include blank lines and comments.
+Measured from tracked source files at commit `a21f141` (17 December 2026). Line counts include blank lines and comments.
 
 | Project | C# files | C# lines | Contents |
 |---|---:|---:|---|
-| `SimrsGramedika.UI` | 143 | 26,856 | Avalonia desktop app, plus 40 AXAML files (4,304 lines) |
-| `SimrsGramedika.Data` | 168 | 34,366 | Repositories, services, screen specifications, journals |
-| `SimrsGramedika.Tests` | 64 | 9,442 | xUnit tests, headless UI tests, database fixtures |
-| `SimrsGramedika.Core` | 13 | 1,987 | Entities, authentication, legacy permission map (partly generated) |
+| `SimrsGramedika.UI` | 178 | 32,983 | Avalonia desktop app, plus 40 AXAML files (4,328 lines) |
+| `SimrsGramedika.Data` | 225 | 43,433 | Repositories, services, screen specifications, journals |
+| `SimrsGramedika.Tests` | 100 | 13,239 | xUnit tests, headless UI tests, database fixtures |
+| `SimrsGramedika.Core` | 13 | 1,992 | Entities, authentication, legacy permission map (partly generated) |
 | `SimrsGramedika.Config` | 3 | 368 | Per-user connection profiles |
-| **Total** | **391** | **73,019** | 77,323 lines including AXAML |
+| **Total** | **519** | **92,015** | 96,343 lines including AXAML |
 
 First commit: 3 November 2026. The line counts of the two code bases are not a progress measure: many screens here are generated from
 short specifications, and covering a screen is far less than matching its behaviour.
 
-The current source version is `0.5.5-alpha`. Only a Windows x64 installer is published for it; see [Download](#download).
+The current source version is `0.6.0-alpha`; see [Download](#download) for the published installer.
 
 ## Progress
 
@@ -68,44 +68,44 @@ each category where they appear.
 | B | Barcode-based procedures and drugs, environmental health lab | 16/16 | |
 | C | Attendance, staff, occupational safety, infection-control audits, patient safety | 61/61 | |
 | D | Pharmacy inventory, patient stock, prescription review, reports | 75/75 | Some stock transactions; several screens are lists or reports |
-| E | Non-medical logistics | 33/33 | Editable masters and reports; transactions are entered in Khanza |
-| F | Kitchen inventory and purchasing | 27/27 | Editable masters and reports; transactions are entered in Khanza |
+| E | Non-medical logistics | 33/33 | Masters, reports, stocktake, outgoing stock, purchasing, receiving, returns, donations, orders, requests and proposals |
+| F | Kitchen inventory and purchasing | 27/27 | Kitchen masters, reports and the same stock transactions and documents as menu E |
 | G | Assets, CSSD, maintenance, environmental health | 28/28 | Editable masters and logs; asset transactions are entered in Khanza |
 | H | Parking | 3/3 | Tariffs, cards, check-in; no checkout or fees |
 | I | Billing, deposits, receivables, drug and procedure reports | 60/60 | Read-only reports; fee summaries cover procedures only ([notes](docs/audit/MENU_BELUM_DAN_PELAJARAN_I.md)) |
 | J | ICD masters, visit, diagnosis and operational reports | 96/96 | ([notes](docs/audit/MENU_J_STATUS.md)) |
-| K | Tariffs, finance masters, payables, receivables, journals | 87/87 | Editable tariffs and accounts, manual journal, supplier invoice consignment and payment; other ledgers read-only ([notes](docs/audit/MENU_K_STATUS.md)) |
+| K | Tariffs, finance masters, payables, receivables, journals | 87/87 | Tariffs and accounts, manual journal, payables, receivables and doctor fee payment; some ledgers read-only ([notes](docs/audit/MENU_K_STATUS.md)) |
 | L | Bridging (BPJS VClaim, Aplicare, PCare, INA-CBG, Ministry of Health, third parties) | 0/183 | Deferred: needs credentials and external test environments |
 | M | Patient records | 255/255 | Clinical forms and reports; many other records remain read-only ([audit](docs/tracker/AUDIT_REKAM_MEDIS.md)) |
 | N | Blood transfusion unit | 11/11 | Editable references; donations and stock read-only ([notes](docs/audit/MENU_NR_STATUS.md)) |
 | O | Analytics and infographics | 113/113 | Aggregate tables; charts not drawn yet ([notes](docs/audit/MENU_O_STATUS.md)) |
-| P | Letters, consent forms, patient announcements | 45/45 | Editable registers and 14 patient letters (medical certificates and test-result letters); the consent and statement forms are still read-only ([notes](docs/audit/MENU_P_STATUS.md)) |
+| P | Letters, consent forms, patient announcements | 45/45 | Editable registers, patient letters, consent and statement forms; signature evidence is not covered ([notes](docs/audit/MENU_P_STATUS.md)) |
 | Q | Library and digital collection | 16/16 | Editable catalogue; loans read-only ([notes](docs/audit/MENU_Q_STATUS.md)) |
 | R | Construction and infection-control risk assessment | 10/10 | Editable references; project lists read-only ([notes](docs/audit/MENU_NR_STATUS.md)) |
-| S | Store, minimarket, cooperative | 25/25 | Editable masters; transaction reports read-only ([notes](docs/audit/MENU_S_STATUS.md)) |
+| S | Store, minimarket, cooperative | 25/25 | Masters, sales, credit, returns, purchasing, receiving, orders and stocktake; no receipt printing or unit conversion ([notes](docs/audit/MENU_S_STATUS.md)) |
 | T | Philanthropy, CSR and zakat reference data | 16/16 | Full create, edit and delete |
 | U | Settings, tariffs, queue displays, accounts | 30/30 | Plus a database backup tile ([notes](docs/audit/MENU_U_STATUS.md)) |
 
 ### 2. Feature parity: the long road
 
 The [feature tracker](docs/tracker/README.md) inventories the Java source and records evidence for every item that has been assessed.
-Status on 9 December 2026:
+Status on 19 December 2026:
 
 | Item type | Total | Complete | Partial | Missing | Deferred | Not yet audited |
 |---|---:|---:|---:|---:|---:|---:|
-| Actions (buttons and controls) | 10,673 | 13 | 770 | 163 | 1 | 9,726 |
+| Actions (buttons and controls) | 10,673 | 13 | 838 | 163 | 1 | 9,658 |
 | Popup menu entries | 2,652 | 0 | 232 | 192 | 0 | 2,228 |
-| Windows | 1,294 | 0 | 49 | 0 | 0 | 1,245 |
+| Windows | 1,294 | 0 | 70 | 0 | 0 | 1,224 |
 
-That is **1,420 of 14,619 non-tile items assessed (about 9.7%)**, and 13 marked complete. "Complete" requires evidence for the whole
+That is **1,509 of 14,619 non-tile items assessed (about 10.3%)**, and 13 marked complete. "Complete" requires evidence for the whole
 flow, so working features often stay "partial". Current numbers are in the [generated summary](docs/tracker/RINGKASAN.md); the
 [chart view](docs/tracker/GRAFIK.html) can be opened locally in a browser.
 
 ### 3. Static mapping of database writes
 
 The [function map](docs/tracker/PETA_FUNGSI.md) matches Java windows and write operations to code in this project.
-It identifies **1,533 of 2,202 table-and-write-operation pairs (70%)**, and all mapped writes for **467 of 743**
-Java windows that write data (629 have at least a partial mapping). The map was regenerated on 10 December 2026. The per-tile view (all 1,224 dashboard tiles with their Java window, whether Java writes data, and the Gramedika screen) is in [peta-tile.tsv](docs/tracker/peta-tile.tsv). This is an upper bound, not proven functional equivalence: matching a table and operation
+It identifies **1,767 of 2,202 table-and-write-operation pairs (80%)**, and all mapped writes for **509 of 743**
+Java windows that write data (683, or 92%, have at least a partial mapping). The map was regenerated on 19 December 2026. The per-tile view (all 1,224 dashboard tiles with their Java window, whether Java writes data, and the Gramedika screen) is in [peta-tile.tsv](docs/tracker/peta-tile.tsv). This is an upper bound, not proven functional equivalence: matching a table and operation
 does not establish the same validation, workflow, accounting, permissions, or print output. Bridging, journals and stock history are excluded from this measure.
 
 #### Tiles by write capability, per menu
@@ -118,24 +118,24 @@ Only tiles whose Java window writes data are counted. "Generic form" means an ed
 | B | 16 | 14 | 0 | 14 | 0 | 0 | 0 |
 | C | 61 | 41 | 39 | 2 | 0 | 0 | 2 |
 | D | 75 | 33 | 11 | 12 | 10 | 0 | 0 |
-| E | 33 | 15 | 5 | 0 | 10 | 0 | 0 |
-| F | 27 | 13 | 4 | 0 | 9 | 0 | 0 |
+| E | 33 | 15 | 5 | 9 | 1 | 0 | 0 |
+| F | 27 | 13 | 4 | 9 | 0 | 0 | 0 |
 | G | 28 | 27 | 16 | 0 | 11 | 0 | 0 |
 | H | 3 | 2 | 1 | 1 | 0 | 0 | 0 |
 | I | 60 | 2 | 1 | 0 | 1 | 0 | 1 |
 | J | 96 | 6 | 4 | 0 | 2 | 0 | 0 |
 | K | 87 | 54 | 24 | 13 | 17 | 0 | 0 |
 | L | 183 | 97 | 0 | 0 | 0 | 97 | 3 |
-| M | 255 | 242 | 227 | 6 | 9 | 0 | 1 |
+| M | 255 | 242 | 227 | 8 | 7 | 0 | 1 |
 | N | 11 | 11 | 2 | 0 | 9 | 0 | 0 |
 | O | 113 | 0 | 0 | 0 | 0 | 0 | 0 |
-| P | 45 | 43 | 26 | 1 | 16 | 0 | 0 |
+| P | 45 | 43 | 42 | 1 | 0 | 0 | 0 |
 | Q | 16 | 12 | 10 | 0 | 2 | 0 | 0 |
 | R | 10 | 10 | 9 | 0 | 1 | 0 | 0 |
-| S | 25 | 18 | 5 | 0 | 13 | 0 | 0 |
+| S | 25 | 18 | 5 | 11 | 2 | 0 | 0 |
 | T | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
 | U | 30 | 29 | 21 | 8 | 0 | 0 | 0 |
-| **Total** | **1224** | **717** | **418** | **79** | **123** | **97** | **8** |
+| **Total** | **1224** | **717** | **445** | **111** | **64** | **97** | **8** |
 
 Menu L is deferred in this application; a separate bridging project exists, but its capabilities have not been mapped
 one by one against all 183 Menu L tiles.
@@ -156,7 +156,9 @@ have limits that are described in the audit documents.
 | Pharmacy | Validate outpatient and inpatient prescriptions including compounded ones, add or substitute drugs, cancel a validation, record outpatient handover; direct sales to registered patients, including batch and non-batch stock at one location; purchase drugs and supplies, return to supplier, and accept limited customer returns for paid over-the-counter sales. Stock transfer, stocktake, outgoing stock and requests are also available. Sales and returns have limits for VAT, compounded items, discounts and extra charges |
 | Laboratory and radiology | Record results; post journals on save and reverse them on delete |
 | Cashier ([audit](docs/tracker/AUDIT_PELAYANAN_INTI.md)) | Combined outpatient and inpatient billing and receipt reprint, for one payment account without admin fee; save a bill as a patient receivable with a down payment, record and cancel installments, discounts and write-offs; inpatient deposits, additional and reduced charges, direct medicine charges, and medicine returns/cancellation before billing in both visit types. Outpatient return is an extension because Khanza has no matching cashier action; reconcile its accounts before use. Returns after billing and rooming-in baby returns still need Khanza |
-| Finance | Manual balanced journal, tariffs and accounts |
+| Finance | Manual balanced journal, tariffs and accounts; invoice consignment, validation and payment of supplier debts; other debts, service receivables and doctor fee payment |
+| Logistics (non-medical and kitchen) | Stocktake, outgoing stock, purchasing, receiving, returns to supplier, donations, orders, requests and proposals |
+| Store and cooperative | Sales, credit sales and installments, sales returns, purchasing, orders, receiving, returns to supplier and stocktake |
 
 Generic report screens can be exported to CSV or printed as a letterhead PDF. A connection profile setting mirrors Khanza's
 `TANGGALMUNDUR`: when backdating is off, only the main administrator can choose the date and time on clinical entries.
@@ -172,7 +174,7 @@ Referral letters, sick-leave letters and the outpatient resume carry a QR code i
 1. Run the transactions on a safe copy of a real hospital database and compare journals and stock with Khanza Java.
 2. Test concurrent use alongside Java clients.
 3. Close remaining core workflow gaps: outpatient deposits, partial billing, returns after billing and rooming-in baby returns.
-4. Continue the remaining medical record forms and close print/report parity; the latest additions are surgical, delivery, ESWL and rehabilitation forms. They still need manual UI and print review ([session 114](docs/handover/114-SESSION-2026-12-09.md)).
+4. Click through the newer screens, test the server setup wizard end to end, and close print/report parity ([session 136](docs/handover/136-SESSION-2026-12-17.md)).
 5. Bridging (menu L), once specifications and test credentials are available.
 
 The working list is in [PRIORITAS.md](docs/tracker/PRIORITAS.md) (Indonesian).
@@ -236,16 +238,18 @@ dotnet test SimrsGramedika.sln
 dotnet run --project src/SimrsGramedika.UI
 ```
 
-On first start the app asks for the database connection (host, port, user, password, database). Profiles are stored per user
+On first start the app asks whether this computer is a **Client** (enter the database connection: host, port, user, password,
+database) or a **Server** (install MariaDB and create a new database with the Khanza structure, an application user and a main
+administrator). The server path has not been tested end to end. Profiles are stored per user
 (`%APPDATA%\SimrsGramedika` on Windows, `~/.config/SimrsGramedika` on Linux), never in the repository. Settings in the former
 `SimrsKhanza` folder are read automatically; saving writes to the new folder and keeps the old file.
 
 ### Tests
 
-Latest full local suite (9 December 2026):
+The full fixture suite passed on 17 December 2026. Latest recorded counts (14 December 2026):
 
-- Synthetic MariaDB: **5 backup tests passed (1 skipped), 118 fixture tests, 1 outpatient support-flow test, and 49 full-schema tests passed**.
-- Without a database: **269 passed, 0 failed, 67 skipped**.
+- Synthetic MariaDB: **135 fixture tests and 115 full-schema tests passed**.
+- Without a database: **307 passed, 112 skipped**.
 
 Passing tests do not cover every form or branch; screens were not clicked through and printed output was not reviewed.
 
@@ -263,9 +267,8 @@ GitHub Actions checks that the tracker reports are up to date on each push. Pack
 ### Download
 
 Packages are on the [Releases page](https://github.com/illustricious/SIMRS-Gramedika/releases). The latest,
-[0.5.5 alpha](https://github.com/illustricious/SIMRS-Gramedika/releases/tag/v0.5.5-alpha.202612091033), is a Windows x64 installer only.
-It needs the [.NET 10 Runtime (x64)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) installed separately and has not been
-installation-tested. Linux and macOS packages are available from the older
+[0.6.0 alpha](https://github.com/illustricious/SIMRS-Gramedika/releases/tag/v0.6.0-alpha.202612102107) (10 December 2026), is for
+Windows x64 and predates the store transactions and the setup wizard. Linux and macOS packages are available from the older
 [0.5.0 alpha](https://github.com/illustricious/SIMRS-Gramedika/releases/tag/v0.5.0-alpha.202612050856).
 
 To package it yourself, see [installer/README.md](installer/README.md).

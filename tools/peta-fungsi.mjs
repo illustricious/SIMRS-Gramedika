@@ -270,6 +270,13 @@ const manual = {
   // Surat pemesanan, permintaan, pengajuan non medis/dapur: dokumen + detail, status, hapus.
   'SimrsGramedika.Data/Inventaris/LogistikDokumenService.cs': [
     ['surat_pemesanan_non_medis detail_surat_pemesanan_non_medis surat_pemesanan_dapur detail_surat_pemesanan_dapur permintaan_non_medis detail_permintaan_non_medis permintaan_dapur detail_permintaan_dapur pengajuan_barang_nonmedis detail_pengajuan_barang_nonmedis pengajuan_barang_dapur detail_pengajuan_barang_dapur', [T, U, H]]],
+  // Opname dan retur beli Toko: nama tabel dari konstanta; riwayat dan stok barang ikut ditulis.
+  'SimrsGramedika.Data/Inventaris/TokoOpnameService.cs': [
+    ['tokoopname toko_riwayat_barang', [T]],
+    ['tokobarang', [U]]],
+  'SimrsGramedika.Data/Inventaris/TokoReturBeliService.cs': [
+    ['tokoreturbeli toko_detail_returbeli toko_riwayat_barang', [T]],
+    ['tokobarang', [U]]],
   'SimrsGramedika.Data/PasienMiliterService.cs': [['pasien_tni pasien_polri', [T, H]]],
   'SimrsGramedika.Data/RekamMedis/PeminjamanBerkas.cs': [['peminjaman_berkas',[T,U,H]]],
   'SimrsGramedika.Data/RekamMedis/CatatanRanap.cs': [

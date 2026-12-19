@@ -1156,25 +1156,25 @@ S	btnSatuan	Satuan Barang	DlgSatuan	ya	master	tulis ada
 S	btnSuplierToko	Suplier Toko	TokoSuplier	ya	master	tulis ada
 S	btnJenisToko	Jenis Barang Toko	TokoJenis	ya	master	tulis ada
 S	btnBarangToko	Barang Toko	TokoBarang	ya	master	tulis ada
-S	btnStokOpnameToko	Stok Opname Toko	TokoInputStok	ya	baca saja	tulis sebagian
+S	btnStokOpnameToko	Stok Opname Toko	TokoInputStok	ya	khusus	tulis ada
 S	btnRiwayatBarangToko	Riwayat Barang Toko	TokoRiwayatBarang	tidak	baca saja	baca ada
-S	btnPengajuanBarangToko	Pengajuan Barang Toko	TokoPengajuanBarang	ya	baca saja	hanya baca
-S	btnSuratPemesananToko	Surat Pemesanan Toko	TokoSuratPemesanan	ya	baca saja	hanya baca
-S	btnPenerimaanBarangToko	Penerimaan Barang Toko	TokoPemesanan	ya	baca saja	tulis sebagian
-S	btnPengadaanBarangToko	Pengadaan Barang Toko	TokoPembelian	ya	baca saja	tulis sebagian
+S	btnPengajuanBarangToko	Pengajuan Barang Toko	TokoPengajuanBarang	ya	khusus	hanya baca
+S	btnSuratPemesananToko	Surat Pemesanan Toko	TokoSuratPemesanan	ya	khusus	hanya baca
+S	btnPenerimaanBarangToko	Penerimaan Barang Toko	TokoPemesanan	ya	khusus	tulis ada
+S	btnPengadaanBarangToko	Pengadaan Barang Toko	TokoPembelian	ya	khusus	tulis ada
 S	btnMemberToko	Member Toko	TokoMember	ya	master	tulis sebagian
-S	btnPenjualanToko	Penjualan Toko	TokoPenjualan	ya	baca saja	tulis sebagian
-S	btnPiutangToko	Piutang Toko	TokoPiutang	ya	baca saja	tulis sebagian
-S	btnReturKeSuplierToko	Retur Ke Suplier Toko	TokoReturBeli	ya	baca saja	tulis sebagian
-S	btnReturJualToko	Retur Jual Toko	TokoReturJual	ya	baca saja	tulis sebagian
-S	btnReturPiutangToko	Retur Piutang Toko	TokoReturPiutang	ya	baca saja	tulis sebagian
+S	btnPenjualanToko	Penjualan Toko	TokoPenjualan	ya	khusus	tulis ada
+S	btnPiutangToko	Piutang Toko	TokoPiutang	ya	khusus	tulis ada
+S	btnReturKeSuplierToko	Retur Ke Suplier Toko	TokoReturBeli	ya	khusus	tulis ada
+S	btnReturJualToko	Retur Jual Toko	TokoReturJual	ya	khusus	tulis ada
+S	btnReturPiutangToko	Retur Piutang Toko	TokoReturPiutang	ya	khusus	tulis ada
 S	btnHutangToko	Hutang Toko	KeuanganHutangToko	ya	baca saja	hanya baca
 S	btnBayarPesanToko	Bayar Pesan Toko	KeuanganBayarPesanToko	ya	baca saja	hanya baca
 S	btnPendapatanHarianToko	Pendapatan Harian Toko	TokoPendapatanHarian	tidak	baca saja	baca ada
 S	btnPenjualanHarianToko	Penjualan Harian Toko	TokoPenjualanHarian	tidak	baca saja	baca ada
 S	btnPiutangHarianToko	Piutang Harian Toko	TokoPiutangHarian	tidak	baca saja	baca ada
 S	btnKeuntunganBarangToko	Keuntungan Barang Toko	TokoKeuntunganBarang	tidak	baca saja	baca ada
-S	btnBayarPiutangToko	Bayar Piutang Toko	TokoBayarPiutang	ya	baca saja	hanya baca
+S	btnBayarPiutangToko	Bayar Piutang Toko	TokoBayarPiutang	ya	khusus	tulis sebagian
 S	btnSirkulasiBarangToko	Sirkulasi Barang Toko	TokoSirkulasi	tidak	baca saja	baca ada
 S	btnSirkulasiBarangToko2	Sirkulasi Barang Toko 2	TokoSirkulasi2	tidak	baca saja	baca ada
 T	btnZISPengeluaranPenerimaDankes	Ket Pengeluaran Penerima Dankes	ZISPengeluaranPenerimaDankes	ya	master	tulis ada
