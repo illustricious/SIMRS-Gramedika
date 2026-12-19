@@ -3,7 +3,7 @@ namespace SimrsGramedika.Data.Master;
 /// <summary>
 /// Surat persetujuan dan pernyataan pasien (Menu P) yang diisi dari kunjungan, seperti jendela <c>Surat*</c> di Khanza:
 /// nomor otomatis prefiks + tanggal + urutan, simpan, ubah dan hapus. Dihasilkan dari DDL dan nomor otomatis Java.
-/// Foto tanda tangan dan bukti (<c>antri*</c>, <c>bukti_*</c>, <c>*_pembuat_pernyataan</c>) memakai aplikasi kamera web Khanza dan belum ada di sini.
+/// Antrean tanda tangan ada di <see cref="AntreanTandaTangan"/>; fotonya diambil aplikasi web Khanza.
 /// </summary>
 public static class MenuPSuratPersetujuan
 {
@@ -52,7 +52,8 @@ public static class MenuPSuratPersetujuan
             $"SELECT IFNULL(MAX(CONVERT(RIGHT(`{key}`,{digits}),SIGNED)),0) FROM `{table}` WHERE DATE(`{date}`)=@p0", digits)
         {
             Period = PeriodFilter.DateRange, AutoKeyPrefix = prefix + "{0:yyyyMMdd}", AutoKeyDateField = date,
-            Hint = "Pilih kunjungan pasien, isi surat, lalu Simpan. Foto tanda tangan dan bukti serta cetak masih di Khanza.",
+            Actions = [AntreanTandaTangan.Untuk(table)],
+            Hint = "Pilih kunjungan pasien, isi surat, lalu Simpan. Foto tanda tangan diambil di aplikasi web Khanza sesudah diantrekan; cetak masih di Khanza.",
         };
     }
 

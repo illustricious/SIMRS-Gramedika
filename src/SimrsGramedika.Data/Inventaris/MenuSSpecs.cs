@@ -31,7 +31,7 @@ public static class MenuSSpecs
             [("no_member", "No. Member"), ("nama", "Nama"), ("jk", "Jenis Kelamin"),
              ("tmp_lahir", "Tempat Lahir"), ("tgl_lahir", "Tanggal Lahir"), ("alamat", "Alamat"),
              ("no_telp", "Telepon"), ("email", "Email")])
-        { CanDelete = false, Hint = "Data member dapat terkait dengan riwayat transaksi dan retur." },
+        { CanDelete = false }.HapusBilaTakDipakai(),
 
         ["btnBarangToko"] = new MasterSpec("Barang Toko", "tokobarang",
             [

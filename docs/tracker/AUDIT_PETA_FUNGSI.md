@@ -101,3 +101,9 @@ berguna untuk menentukan prioritas.
 3. **Naikkan cakupan dalam batch.** Mulai dari formulir satu tabel yang cocok dengan `FormKlinis`. Pilih kelompok perioperatif, gizi, atau penilaian lanjutan sesuai kebutuhan unit. Kerjakan konsultasi, transfer dan dokumen berlampiran sebagai alur terpisah dengan pemeriksaan tabel anak dan hak akses.
 4. **Lengkapi keluaran dan unit pendukung.** Ambil daftar surat/laporan yang dicetak rutin, lalu uji isi dan printer. Lanjutkan pengadaan, pengeluaran dan retur nonmedis/Toko/Dapur per unit.
 
+
+## Beda dari Java: hapus referensi dan master (19 Desember 2026)
+
+Hapus referensi TNI/POLRI dan 22 master (`HapusMaster`) ditolak selama data masih dipakai. Java langsung menghapus dan mengandalkan
+kunci asing; pada relasi CASCADE (insiden keselamatan pasien, retur toko milik member) Java ikut menghapus data pemakainya.
+Antrean tanda tangan surat dan formulir rekam medis mengikuti Java (antrean diganti, bukti lama dihapus), dengan konfirmasi lebih dulu.

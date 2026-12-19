@@ -13,11 +13,11 @@ public static class MenuPSpecs
         new(column, label, FieldKind.Lookup, Required: true,
             LookupSql: $"SELECT {key} AS kode,{name} AS nama FROM {table} ORDER BY {name},{key}");
 
-    private static MasterSpec Reference(string title, string table, string name, int codeLen = 5) => new(title, table,
+    private static MasterSpec Reference(string title, string table, string name, int codeLen = 5) => new MasterSpec(title, table,
         [Key("kd", "Kode", codeLen), Req(name, "Nama", 50)],
         $"SELECT kd,`{name}` FROM `{table}` WHERE CONCAT_WS(' ',kd,`{name}`) LIKE @p0 ORDER BY `{name}`,kd",
         [("kd", "Kode"), (name, "Nama")])
-    { CanDelete = false, Hint = "Kode yang dipakai surat tidak dihapus dari layar ini." };
+    { CanDelete = false, Hint = "Kode yang dipakai surat tidak dihapus dari layar ini." }.HapusBilaTakDipakai();
 
     private static MasterField[] LetterFields(bool incoming) =>
     [

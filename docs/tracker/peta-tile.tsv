@@ -454,7 +454,7 @@ K	btnKategoriPengeluaranHarian	Kategori Pengeluaran Harian	DlgKategoriPengeluara
 K	btnPengeluaran	Pengeluaran Harian	DlgPengeluaranHarian	ya	baca saja	tulis sebagian
 K	btnKategoriPemasukanLian	Kategori Pemasukan Lain-lain	DlgKategoriPemasukan	ya	master	tulis ada
 K	btnPemasukanLain	Pemasukan Lain-Lain	DlgPemasukanLain	ya	baca saja	tulis sebagian
-K	btnKategoriPiutangJasaPerusahaan	Kategori Piutang Jasa Perusahaan	DlgKategoriPiutangJasaPerusahaan	ya	master	tulis sebagian
+K	btnKategoriPiutangJasaPerusahaan	Kategori Piutang Jasa Perusahaan	DlgKategoriPiutangJasaPerusahaan	ya	master	tulis ada
 K	btnPiutangJasaPerusahaan	Piutang Jasa Perusahaan	KeuanganPiutangJasaPerusahaan	ya	khusus	tulis ada
 K	btnPiutangJasaPerusahaanBelumLunas	Piutang Jasa Perusahaan Belum Lunas	KeuanganPiutangJasaPerusahaanBelumLunas	ya	baca saja	tulis ada
 K	btnBayarPiutangJasaPerusahaan	Bayar Piutang Jasa Perusahaan	KeuanganBayarPiutangJasaPerusahaan	ya	khusus	tulis ada
@@ -705,21 +705,21 @@ L	btnRekapKeluarDutaParking	Rekap Keluar Duta Parking	DutaParkingRekapKeluar	tid
 M	btnPerusahaan	Instansi/Perusahaan Pasien	DlgPerusahaan	ya	master	tulis sebagian
 M	btnSuku	Suku/Bangsa Pasien	DlgSuku	ya	master	tulis ada
 M	btnBahasa	Bahasa Pasien	DlgBahasa	ya	master	tulis ada
-M	btnGolonganTNI	Golongan TNI	DlgGolonganTNI	ya	master	tulis sebagian
-M	btnSatuanTNI	Satuan TNI	DlgSatuanTNI	ya	master	tulis sebagian
-M	btnJabatanTNI	Jabatan TNI	DlgJabatanTNI	ya	master	tulis sebagian
-M	btnPangkatTNI	Pangkat TNI	DlgPangkatTNI	ya	master	tulis sebagian
-M	btnGolonganPolri	Golongan POLRI	DlgGolonganPolri	ya	master	tulis sebagian
-M	btnSatuanPolri	Satuan POLRI	DlgSatuanPolri	ya	master	tulis sebagian
-M	btnJabatanPolri	Jabatan POLRI	DlgJabatanPolri	ya	master	tulis sebagian
-M	btnPangkatPolri	Pangkat POLRI	DlgPangkatPolri	ya	master	tulis sebagian
+M	btnGolonganTNI	Golongan TNI	DlgGolonganTNI	ya	master	tulis ada
+M	btnSatuanTNI	Satuan TNI	DlgSatuanTNI	ya	master	tulis ada
+M	btnJabatanTNI	Jabatan TNI	DlgJabatanTNI	ya	master	tulis ada
+M	btnPangkatTNI	Pangkat TNI	DlgPangkatTNI	ya	master	tulis ada
+M	btnGolonganPolri	Golongan POLRI	DlgGolonganPolri	ya	master	tulis ada
+M	btnSatuanPolri	Satuan POLRI	DlgSatuanPolri	ya	master	tulis ada
+M	btnJabatanPolri	Jabatan POLRI	DlgJabatanPolri	ya	master	tulis ada
+M	btnPangkatPolri	Pangkat POLRI	DlgPangkatPolri	ya	master	tulis ada
 M	btnCacatFisik	Cacat Fisik	DlgCacatFisik	ya	master	tulis ada
 M	btnPasien	Pasien	DlgPasien	ya	khusus	tulis ada
 M	btnLahir	Kelahiran Bayi	DlgIKBBayi	ya	khusus	tulis sebagian
 M	btnCatatanPasien	Catatan Pasien	DlgLhtCatatanPasien	tidak	baca saja	baca ada
 M	btnPasienMati	Pasien Meninggal	DlgPasienMati	ya	baca saja	tulis ada
 M	btnDiagnosa	Diagnosa Pasien	DlgDiagnosaPenyakit	tidak	baca saja	baca ada
-M	btnInsidenKeselamatan	Insiden Keselamatan	DlgInsidenKeselamatan	ya	master	tulis sebagian
+M	btnInsidenKeselamatan	Insiden Keselamatan	DlgInsidenKeselamatan	ya	master	tulis ada
 M	btnDataHAIs	Data HAIs	DlgDataHAIs	ya	baca saja	tulis ada
 M	btnKlasifikasiPasienRanap	Klasifikasi Pasien Ranap	DlgDataKlasifikasiPasienRanap	ya	baca saja	tulis ada
 M	btnSOAPPerawatan	SOAP Perawatan	DlgSOAPPerawatan	tidak	baca saja	baca ada
@@ -891,7 +891,7 @@ M	btnChecklistKriteriaMasukICU	Check List Kriteria Masuk ICU	RMChecklistKriteria
 M	btnChecklistKriteriaKeluarICU	Check List Kriteria Keluar ICU	RMChecklistKriteriaKeluarICU	ya	formulir	tulis ada
 M	btnChecklistKriteriaMasukIsolasi	Check List Kriteria Masuk Isolasi	RMChecklistKriteriaMasukIsolasi	ya	formulir	tulis ada
 M	btnChecklistKriteriaKeluarIsolasi	Check List Kriteria Keluar Isolasi	RMChecklistKriteriaKeluarIsolasi	ya	formulir	tulis ada
-M	btnPerencanaanPemulangan	Perencanaan Pemulangan	RMPerencanaanPemulangan	ya	formulir	tulis sebagian
+M	btnPerencanaanPemulangan	Perencanaan Pemulangan	RMPerencanaanPemulangan	ya	formulir	tulis ada
 M	btnPenilaianRisikoJatuhDewasa	Pengkajian Lanjutan Risiko Jatuh Dewasa	RMPenilaianLanjutanRisikoJatuhDewasa	ya	formulir	tulis ada
 M	btnPenilaianRisikoJatuhAnak	Pengkajian Lanjutan Risiko Jatuh Anak	RMPenilaianLanjutanRisikoJatuhAnak	ya	formulir	tulis ada
 M	btnPenilaianRisikoJatuhLansia	Pengkajian Lanjutan Risiko Jatuh Lansia	RMPenilaianLanjutanRisikoJatuhLansia	ya	formulir	tulis ada
@@ -907,14 +907,14 @@ M	btnLayananKedokteranFisikRehabilitasi	Layanan Kedokteran Fisik & Rehabilitasi	
 M	btnLayananProgramKFR	Layanan Program KFR	RMLayananProgramKFR	ya	baca saja	tulis ada
 M	btnUjiFungsiKFR	Uji Fungsi/Prosedur KFR	RMUjiFungsiKFR	ya	formulir	tulis ada
 M	btnDokumentasiTindakanESWL	Dokumentasi Tindakan ESWL	RMHasilTindakanESWL	ya	formulir	tulis ada
-M	btnMasterKesimpulanAnjuranMCU	Master Kesimpulan & Anjuran MCU	RMMasterKesimpulanAnjuranMCU	ya	master	tulis sebagian
+M	btnMasterKesimpulanAnjuranMCU	Master Kesimpulan & Anjuran MCU	RMMasterKesimpulanAnjuranMCU	ya	master	tulis ada
 M	btnPenilaianMCU	Pengkajian MCU	RMMCU	ya	formulir	tulis ada
 M	btnKonselingFarmasi	Konseling Farmasi	RMKonselingFarmasi	ya	formulir	tulis ada
 M	btnPelayananInformasiObat	Pelayanan Informasi Obat	DlgPermintaanPelayananInformasiObat	ya	khusus	tulis ada
 M	btnKonsultasiMedik	Konsultasi Medik	DlgPermintaanKonsultasiMedik	ya	khusus	tulis ada
 M	btnKonsultasiPerawat	Konsultasi Perawat	DlgPermintaanKonsultasiPerawat	ya	khusus	tulis ada
-M	btnTransferPasienAntarRuang	Transfer Pasien Antar Ruang	RMTransferPasienAntarRuang	ya	formulir	tulis sebagian
-M	btnPengkajianRestrain	Pengkajian Restrain	RMPengkajianRestrain	ya	formulir	tulis sebagian
+M	btnTransferPasienAntarRuang	Transfer Pasien Antar Ruang	RMTransferPasienAntarRuang	ya	formulir	tulis ada
+M	btnPengkajianRestrain	Pengkajian Restrain	RMPengkajianRestrain	ya	formulir	tulis ada
 M	btnCatatanCekGDS	Catatan Cek GDS	RMDataCatatanCekGDS	ya	formulir	tulis ada
 M	btnRekonsiliasiObat	Rekonsiliasi Obat	RMCariRekonsiliasiObat	ya	khusus	tulis ada
 M	btnChecklistPemberianFibrinolitik	Check List Pemberian Fibrinolitik	RMChecklistPemberianFibrinolitik	ya	formulir	tulis ada
@@ -922,7 +922,7 @@ M	btnSkriningManagerPelayananPasien	Skrining Manajer Pelayanan Pasien	RMSkrining
 M	btnSkriningMPPFormA	Evaluasi Awal Manajer Pelayanan Pasien	RMSkriningMPPFormA	ya	formulir	tulis ada
 M	btnSkriningMPPFormB	Catatan Implementasi Manajer Pelayanan Pasien	RMSkriningMPPFormB	ya	formulir	tulis ada
 M	btnEdukasiPasienKeluargaRJ	Edukasi Pasien & Keluarga Rawat Jalan	RMEdukasiPasienKeluargaRawatJalan	ya	formulir	tulis ada
-M	btnPelaksanaanInformasiEdukasi	Pelaksanaan Informasi & Edukasi	RMPelaksanaanInformasiEdukasi	ya	formulir	tulis sebagian
+M	btnPelaksanaanInformasiEdukasi	Pelaksanaan Informasi & Edukasi	RMPelaksanaanInformasiEdukasi	ya	formulir	tulis ada
 M	btnSkriningMerokokUsiaSekolah	Skrining Merokok Usia Sekolah & Remaja	RMSkriningMerokokUsiaSekolahRemaja	ya	formulir	tulis ada
 M	btnSkriningKekerasanPadaPerempuan	Skrining Kekerasan Pada Perempuan	RMSkriningKekerasanPadaPerempuan	ya	formulir	tulis ada
 M	btnSkriningObesitas	Skrining Obesitas	RMSkriningObesitas	ya	formulir	tulis ada
@@ -1081,15 +1081,15 @@ O	btnGrafikPerbaikanInventarisPerTahun	Perbaikan Inventaris Per Tahun	GrafikPerb
 O	btnGrafikPerbaikanInventarisPerPelaksanaStatus	Perbaikan Inventaris Per Pelaksana & Status	GrafikPerbaikanInventarisPerPelaksanaStatus	tidak	baca saja	baca ada
 O	btnGrafikLimbahB3MedisCairPerTanggal	Limbah B3 Cair Per Tanggal	GrafikKeslingLimbahB3CairPertanggal	tidak	baca saja	baca ada
 O	btnGrafikLimbahB3MedisCairPerBulan	Limbah B3 Cair Per Bulan	GrafikKeslingLimbahB3CairBulan	tidak	baca saja	baca ada
-P	btnSuratIndeks	Indeks Surat	SuratIndeks	ya	master	tulis sebagian
-P	btnSuratMap	Map Surat	SuratMap	ya	master	tulis sebagian
-P	btnSuratAlmari	Almari Surat	SuratAlmari	ya	master	tulis sebagian
-P	btnSuratRak	Rak Surat	SuratRak	ya	master	tulis sebagian
-P	btnSuratRuang	Ruang Surat	SuratRuang	ya	master	tulis sebagian
-P	btnSuratKlasifikasi	Klasifikasi Surat	SuratKlasifikasi	ya	master	tulis sebagian
-P	btnSuratStatus	Status Surat	SuratStatus	ya	master	tulis sebagian
-P	btnSuratSifat	Sifat Surat	SuratSifat	ya	master	tulis sebagian
-P	btnSuratBalas	Stts Balas Surat	SuratBalas	ya	master	tulis sebagian
+P	btnSuratIndeks	Indeks Surat	SuratIndeks	ya	master	tulis ada
+P	btnSuratMap	Map Surat	SuratMap	ya	master	tulis ada
+P	btnSuratAlmari	Almari Surat	SuratAlmari	ya	master	tulis ada
+P	btnSuratRak	Rak Surat	SuratRak	ya	master	tulis ada
+P	btnSuratRuang	Ruang Surat	SuratRuang	ya	master	tulis ada
+P	btnSuratKlasifikasi	Klasifikasi Surat	SuratKlasifikasi	ya	master	tulis ada
+P	btnSuratStatus	Status Surat	SuratStatus	ya	master	tulis ada
+P	btnSuratSifat	Sifat Surat	SuratSifat	ya	master	tulis ada
+P	btnSuratBalas	Stts Balas Surat	SuratBalas	ya	master	tulis ada
 P	btnSuratMasuk	Surat Masuk	SuratMasuk	tidak	master	tanpa data
 P	btnSuratKeluar	Surat Keluar	SuratKeluar	tidak	master	tanpa data
 P	btnSuratSakit	Surat Keterangan Sakit	SuratSakit	ya	master	tulis ada
@@ -1109,23 +1109,23 @@ P	btnSuratKeteranganBerobat	Surat Keterangan Berobat	SuratKeteranganBerobat	ya	m
 P	btnSuratKewaspadaanKesehatan	Surat Kewaspadaan Kesehatan	SuratKewaspadaanKesehatan	ya	master	tulis ada
 P	btnPengumumanEPasien	Pengumuman E-Pasien	PengumumanEPasien	ya	master	tulis ada
 P	btnTemplatePersetujuanPenolakanTindakan	Template Persetujuan Penolakan Tindakan	MasterTemplatePersetujuanPenolakanTindakan	ya	master	tulis ada
-P	btnPersetujuanPenolakanTindakan	Persetujuan/Penolakan Tindakan	SuratPersetujuanPenolakanTindakan	ya	master	tulis sebagian
-P	btnPersetujuanPulangAtasPermintanSendiri	Pulang Atas Permintaan Sendiri	SuratPulangAtasPermintaanSendiri	ya	master	tulis sebagian
-P	btnPernyataanPasienUmum	Pernyataan Pasien Umum	SuratPernyataanPasienUmum	ya	master	tulis sebagian
-P	btnPersetujuanUmum	Persetujuan Umum	SuratPersetujuanUmum	ya	master	tulis sebagian
-P	btnPersetujuanRawatInap	Persetujuan Rawat Inap	SuratPersetujuanRawatInap	ya	master	tulis sebagian
-P	btnPersetujuanPenundaanPelayanan	Persetujuan Penundaan Pelayanan	SuratPersetujuanPenundaanPelayanan	ya	master	tulis sebagian
+P	btnPersetujuanPenolakanTindakan	Persetujuan/Penolakan Tindakan	SuratPersetujuanPenolakanTindakan	ya	master	tulis ada
+P	btnPersetujuanPulangAtasPermintanSendiri	Pulang Atas Permintaan Sendiri	SuratPulangAtasPermintaanSendiri	ya	master	tulis ada
+P	btnPernyataanPasienUmum	Pernyataan Pasien Umum	SuratPernyataanPasienUmum	ya	master	tulis ada
+P	btnPersetujuanUmum	Persetujuan Umum	SuratPersetujuanUmum	ya	master	tulis ada
+P	btnPersetujuanRawatInap	Persetujuan Rawat Inap	SuratPersetujuanRawatInap	ya	master	tulis ada
+P	btnPersetujuanPenundaanPelayanan	Persetujuan Penundaan Pelayanan	SuratPersetujuanPenundaanPelayanan	ya	master	tulis ada
 P	btnMasterMenolakAnjuranMedis	Master Menolak Anjuran Medis	MasterMenolakAnjuranMedis	ya	master	tulis ada
-P	btnPenolakanAnjuranMedis	Penolakan Anjuran Medis	SuratPenolakanAnjuranMedis	ya	master	tulis sebagian
-P	btnPersetujuanPemeriksaanHIV	Persetujuan Pemeriksaan HIV	SuratPersetujuanPemeriksaanHIV	ya	master	tulis sebagian
-P	btnSuratPernyataanMemilihDPJP	Surat Pernyataan Memilih DPJP	SuratPernyataanMemilihDPJP	ya	master	tulis sebagian
-P	btnSuratSerahTerimaBarangAnggotaTubuh	Serah Terima Anggota Tubuh/Barang	SuratSerahTerimaBarangAnggotaTubuh	ya	master	tulis sebagian
-P	btnSuratPermintaanBinrohtal	Persetujuan Bimbingan Rohani & Mental	SuratPermintaanBinrohtal	ya	master	tulis sebagian
-P	btnSuratPermintaanPerlindunganDariKekerasan	Permintaan Perlindungan Diri Dari Kekerasan	SuratPermintaanPerlindunganDariKekerasan	ya	master	tulis sebagian
-P	btnSuratPermohonanPrivasi	Surat Permohonan Privasi	SuratPermohonanPrivasi	ya	master	tulis sebagian
-P	btnSuratPermintaanSecondOpinion	Surat Permintaan Second Opinion	SuratPermintaanSecondOpinion	ya	master	tulis sebagian
-P	btnSuratPenolakanResusitasi	Surat Penolakan Resusitasi	SuratPenolakanResusitasi	ya	master	tulis sebagian
-P	btnSuratPengajuanCutiPerawatan	Surat Pegajuan Cuti Perawatan	SuratPengajuanCutiPerawatan	ya	master	tulis sebagian
+P	btnPenolakanAnjuranMedis	Penolakan Anjuran Medis	SuratPenolakanAnjuranMedis	ya	master	tulis ada
+P	btnPersetujuanPemeriksaanHIV	Persetujuan Pemeriksaan HIV	SuratPersetujuanPemeriksaanHIV	ya	master	tulis ada
+P	btnSuratPernyataanMemilihDPJP	Surat Pernyataan Memilih DPJP	SuratPernyataanMemilihDPJP	ya	master	tulis ada
+P	btnSuratSerahTerimaBarangAnggotaTubuh	Serah Terima Anggota Tubuh/Barang	SuratSerahTerimaBarangAnggotaTubuh	ya	master	tulis ada
+P	btnSuratPermintaanBinrohtal	Persetujuan Bimbingan Rohani & Mental	SuratPermintaanBinrohtal	ya	master	tulis ada
+P	btnSuratPermintaanPerlindunganDariKekerasan	Permintaan Perlindungan Diri Dari Kekerasan	SuratPermintaanPerlindunganDariKekerasan	ya	master	tulis ada
+P	btnSuratPermohonanPrivasi	Surat Permohonan Privasi	SuratPermohonanPrivasi	ya	master	tulis ada
+P	btnSuratPermintaanSecondOpinion	Surat Permintaan Second Opinion	SuratPermintaanSecondOpinion	ya	master	tulis ada
+P	btnSuratPenolakanResusitasi	Surat Penolakan Resusitasi	SuratPenolakanResusitasi	ya	master	tulis ada
+P	btnSuratPengajuanCutiPerawatan	Surat Pegajuan Cuti Perawatan	SuratPengajuanCutiPerawatan	ya	master	tulis ada
 Q	btnRuangPerpustakaan	Ruang Perpustakaan	PerpustakaanRuang	ya	master	tulis ada
 Q	btnKategoriPerpustakaan	Kategori Koleksi	PerpustakaanKategori	ya	master	tulis ada
 Q	btnJenisPerpustakaan	Jenis Koleksi	PerpustakaanJenis	ya	master	tulis ada
@@ -1142,15 +1142,15 @@ Q	btnEbookPerpustakaan	Data Koleksi Ebook	PerpustakaanEbook	tidak	master	tanpa d
 Q	btnPenelitianPerpustakaan	Koleksi Penelitian	PerpustakaanPenelitian	tidak	master	tanpa data
 Q	btnCariEbook	Cari Koleksi Ebook	PerpustakaanCariEbook	tidak	baca saja	tanpa data
 Q	btnCariInventarisPerpustakaan	Cari Inventaris Perpustakaan	PerpustakaanCariInventaris	tidak	baca saja	baca ada
-R	btnPCRAICRAJenisAktivitasProyek	Jenis Aktivitas Proyek PCRA	PCRAICRAJenisAktivitasProyek	ya	master	tulis sebagian
-R	btnPCRAICRALokasiKelompokRisiko	Lokasi & Kelompok Risiko Area PCRA	PCRAICRALokasiKelompokRisikoArea	ya	master	tulis sebagian
-R	btnPCRAICRAKelasRisikoPencegahan	Kelas Risiko/Kelas Pencegahan PCRA	PCRAICRAKelasRisikoPencegahan	ya	master	tulis sebagian
-R	btnPCRAICRATindakanPengendalian	Tindakan Pengendalian PCRA	PCRAICRATindakanPengendalian	ya	master	tulis sebagian
-R	btnPCRAICRAIdentifikasiRisikoInfeksi	Identifikasi Risiko Infeksi PCRA	PCRAICRAIdentifikasiRisikoInfeksi	ya	master	tulis sebagian
-R	btnPCRAICRAIdentifikasiRisikoKeselamatan	Identifikasi Risiko Keselamatan PCRA	PCRAICRAIdentifikasiRisikoKeselamatan	ya	master	tulis sebagian
-R	btnPCRAICRAIdentifikasiRisikoKebakaran	Identifikasi Risiko Kebakaran PCRA	PCRAICRAIdentifikasiRisikoKebakaran	ya	master	tulis sebagian
-R	btnPCRAICRAIdentifikasiRisikoUtilitas	Identifikasi Risiko Utilitas PCRA	PCRAICRAIdentifikasiRisikoUtilitas	ya	master	tulis sebagian
-R	btnPCRAICRAPersyaratanHarusDipenuhi	Persyaratan Harus Dipenuhi PCRA	PCRAICRAPersyaratanHarusDipenuhi	ya	master	tulis sebagian
+R	btnPCRAICRAJenisAktivitasProyek	Jenis Aktivitas Proyek PCRA	PCRAICRAJenisAktivitasProyek	ya	master	tulis ada
+R	btnPCRAICRALokasiKelompokRisiko	Lokasi & Kelompok Risiko Area PCRA	PCRAICRALokasiKelompokRisikoArea	ya	master	tulis ada
+R	btnPCRAICRAKelasRisikoPencegahan	Kelas Risiko/Kelas Pencegahan PCRA	PCRAICRAKelasRisikoPencegahan	ya	master	tulis ada
+R	btnPCRAICRATindakanPengendalian	Tindakan Pengendalian PCRA	PCRAICRATindakanPengendalian	ya	master	tulis ada
+R	btnPCRAICRAIdentifikasiRisikoInfeksi	Identifikasi Risiko Infeksi PCRA	PCRAICRAIdentifikasiRisikoInfeksi	ya	master	tulis ada
+R	btnPCRAICRAIdentifikasiRisikoKeselamatan	Identifikasi Risiko Keselamatan PCRA	PCRAICRAIdentifikasiRisikoKeselamatan	ya	master	tulis ada
+R	btnPCRAICRAIdentifikasiRisikoKebakaran	Identifikasi Risiko Kebakaran PCRA	PCRAICRAIdentifikasiRisikoKebakaran	ya	master	tulis ada
+R	btnPCRAICRAIdentifikasiRisikoUtilitas	Identifikasi Risiko Utilitas PCRA	PCRAICRAIdentifikasiRisikoUtilitas	ya	master	tulis ada
+R	btnPCRAICRAPersyaratanHarusDipenuhi	Persyaratan Harus Dipenuhi PCRA	PCRAICRAPersyaratanHarusDipenuhi	ya	master	tulis ada
 R	btnPCRAICRAPengkajianRisikoPraKonstruksi	Pengkajian Risiko Pra Konstruksi/PCRA	PCRAICRAPengkajianRisikoPraKonstruksi	ya	baca saja	hanya baca
 S	btnSatuan	Satuan Barang	DlgSatuan	ya	master	tulis ada
 S	btnSuplierToko	Suplier Toko	TokoSuplier	ya	master	tulis ada
@@ -1162,7 +1162,7 @@ S	btnPengajuanBarangToko	Pengajuan Barang Toko	TokoPengajuanBarang	ya	khusus	han
 S	btnSuratPemesananToko	Surat Pemesanan Toko	TokoSuratPemesanan	ya	khusus	hanya baca
 S	btnPenerimaanBarangToko	Penerimaan Barang Toko	TokoPemesanan	ya	khusus	tulis ada
 S	btnPengadaanBarangToko	Pengadaan Barang Toko	TokoPembelian	ya	khusus	tulis ada
-S	btnMemberToko	Member Toko	TokoMember	ya	master	tulis sebagian
+S	btnMemberToko	Member Toko	TokoMember	ya	master	tulis ada
 S	btnPenjualanToko	Penjualan Toko	TokoPenjualan	ya	khusus	tulis ada
 S	btnPiutangToko	Piutang Toko	TokoPiutang	ya	khusus	tulis ada
 S	btnReturKeSuplierToko	Retur Ke Suplier Toko	TokoReturBeli	ya	khusus	tulis ada

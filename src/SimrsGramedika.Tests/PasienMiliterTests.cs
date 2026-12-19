@@ -1,6 +1,7 @@
 using SimrsGramedika.Config;
 using SimrsGramedika.Core.Auth;
 using SimrsGramedika.Data;
+using SimrsGramedika.Data.Master;
 using SimrsGramedika.Data.Sql;
 
 namespace SimrsGramedika.Tests;
@@ -61,5 +62,15 @@ public sealed class PasienMiliterTests
         await svc.SimpanAsync("RM1", KesatuanPasien.Tni, null); // kotak centang dimatikan
         Assert.Null(await svc.BacaAsync("RM1", KesatuanPasien.Tni));
         Assert.NotNull(await svc.BacaAsync("RM1", KesatuanPasien.Polri));
+
+        // Hapus master: ditolak bila dipakai pasien, boleh bila tidak.
+        var repo = new MasterRepository(settings);
+        var polri = MenuMSpecs.Masters["btnGolonganPolri"];
+        Assert.True(polri.CanDelete);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => repo.DeleteAsync(polri, new() { ["id"] = 101 }));
+        await repo.DeleteAsync(MenuMSpecs.Masters["btnGolonganTNI"], new() { ["id"] = 101 });
+        Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM golongan_tni WHERE id=101"));
+        foreach (var tombol in new[] { "btnSatuanTNI", "btnJabatanTNI", "btnPangkatTNI", "btnSatuanPolri", "btnJabatanPolri", "btnPangkatPolri" })
+            Assert.True(MenuMSpecs.Masters[tombol].CanDelete, tombol);
     }
 }

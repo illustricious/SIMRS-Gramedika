@@ -74,6 +74,13 @@ public sealed class SuratPersetujuanTests
             if (tombol is "btnSuratPernyataanMemilihDPJP" or "btnSuratPermintaanSecondOpinion")
                 Assert.Equal(1, await CountAsync(settings, "SELECT COUNT(*) FROM dpjp_ranap WHERE no_rawat='2026/01/01/000001' AND kd_dokter='D1'"));
 
+            // Antrean tanda tangan: satu baris berisi surat ini, menggantikan antrean sebelumnya.
+            var aksi = Assert.Single(spec.Actions);
+            await repo.RunActionAsync(aksi, new() { [keyField.Column] = no });
+            await repo.RunActionAsync(aksi, new() { [keyField.Column] = no });
+            var antrean = System.Text.RegularExpressions.Regex.Match(aksi.Sql, @"INSERT INTO (\w+)").Groups[1].Value;
+            Assert.Equal(1, await CountAsync(settings, $"SELECT COUNT(*) FROM {antrean} WHERE no_rawat='2026/01/01/000001'"));
+
             await repo.DeleteAsync(spec, new() { [keyField.Column] = no });
             Assert.Empty(await repo.ListAsync(spec, "", DateTime.Today, DateTime.Today));
         }

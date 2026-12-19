@@ -79,7 +79,7 @@ each category where they appear.
 | M | Patient records | 255/255 | Clinical forms and reports; many other records remain read-only ([audit](docs/tracker/AUDIT_REKAM_MEDIS.md)) |
 | N | Blood transfusion unit | 11/11 | Editable references; donations and stock read-only ([notes](docs/audit/MENU_NR_STATUS.md)) |
 | O | Analytics and infographics | 113/113 | Aggregate tables; charts not drawn yet ([notes](docs/audit/MENU_O_STATUS.md)) |
-| P | Letters, consent forms, patient announcements | 45/45 | Editable registers, patient letters, consent and statement forms; signature evidence is not covered ([notes](docs/audit/MENU_P_STATUS.md)) |
+| P | Letters, consent forms, patient announcements | 45/45 | Editable registers, patient letters, consent and statement forms; signatures can be queued for the Khanza web app, photos are taken there ([notes](docs/audit/MENU_P_STATUS.md)) |
 | Q | Library and digital collection | 16/16 | Editable catalogue; loans read-only ([notes](docs/audit/MENU_Q_STATUS.md)) |
 | R | Construction and infection-control risk assessment | 10/10 | Editable references; project lists read-only ([notes](docs/audit/MENU_NR_STATUS.md)) |
 | S | Store, minimarket, cooperative | 25/25 | Masters, sales, credit, returns, purchasing, receiving, orders and stocktake; no receipt printing or unit conversion ([notes](docs/audit/MENU_S_STATUS.md)) |
@@ -104,7 +104,7 @@ flow, so working features often stay "partial". Current numbers are in the [gene
 ### 3. Static mapping of database writes
 
 The [function map](docs/tracker/PETA_FUNGSI.md) matches Java windows and write operations to code in this project.
-It identifies **1,767 of 2,202 table-and-write-operation pairs (80%)**, and all mapped writes for **509 of 743**
+It identifies **1,859 of 2,202 table-and-write-operation pairs (84%)**, and all mapped writes for **559 of 743**
 Java windows that write data (683, or 92%, have at least a partial mapping). The map was regenerated on 19 December 2026. The per-tile view (all 1,224 dashboard tiles with their Java window, whether Java writes data, and the Gramedika screen) is in [peta-tile.tsv](docs/tracker/peta-tile.tsv). This is an upper bound, not proven functional equivalence: matching a table and operation
 does not establish the same validation, workflow, accounting, permissions, or print output. Bridging, journals and stock history are excluded from this measure.
 
@@ -246,10 +246,10 @@ administrator). The server path has not been tested end to end. Profiles are sto
 
 ### Tests
 
-The full fixture suite passed on 17 December 2026. Latest recorded counts (14 December 2026):
+Latest full fixture suite (19 December 2026):
 
-- Synthetic MariaDB: **135 fixture tests and 115 full-schema tests passed**.
-- Without a database: **307 passed, 112 skipped**.
+- Synthetic MariaDB: **135 fixture tests, 119 full-schema tests and 10 server-setup tests passed**.
+- Without a database: **327 passed, 117 skipped**.
 
 Passing tests do not cover every form or branch; screens were not clicked through and printed output was not reviewed.
 

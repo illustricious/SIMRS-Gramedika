@@ -129,10 +129,10 @@ public static class MenuKExtraSpecs
             WHERE CONCAT_WS(' ',a.id_jenis,j.nama_jenis,a.kd_rek,r.nm_rek) LIKE @p0 ORDER BY j.nama_jenis
             """,
             [("id_jenis", "ID Jenis"), ("nama_jenis", "Jenis"), ("kd_rek", "Kode Rekening"), ("nm_rek", "Nama Rekening")]),
-        ["btnKategoriPiutangJasaPerusahaan"] = new("Kategori Piutang Jasa Perusahaan", "kategori_piutang_jasa_perusahaan",
+        ["btnKategoriPiutangJasaPerusahaan"] = new MasterSpec("Kategori Piutang Jasa Perusahaan", "kategori_piutang_jasa_perusahaan",
             [Key("kode_kategori", "Kode", 5), new("nama_kategori", "Nama Kategori", MaxLen: 70, Required: true)],
             "SELECT kode_kategori,nama_kategori FROM kategori_piutang_jasa_perusahaan WHERE CONCAT_WS(' ',kode_kategori,nama_kategori) LIKE @p0 ORDER BY nama_kategori",
-            [("kode_kategori", "Kode"), ("nama_kategori", "Kategori")]) { CanDelete = false },
+            [("kode_kategori", "Kode"), ("nama_kategori", "Kategori")]).HapusBilaTakDipakai(),
         ["btnPeminjamPiutang"] = Party("Peminjam Piutang", "peminjampiutang", "kode_peminjam", "nama_peminjam", "Kode Peminjam"),
         ["btnPemberiHutangLain"] = Party("Pemberi Hutang Lain", "pemberi_hutang_lain", "kode_pemberi_hutang", "nama_pemberi_hutang", "Kode Pemberi"),
     };

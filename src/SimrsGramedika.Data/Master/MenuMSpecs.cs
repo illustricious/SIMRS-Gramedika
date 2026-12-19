@@ -50,6 +50,22 @@ public static class MenuMSpecs
         },
     };
 
+    /// <summary>Referensi TNI/POLRI: bisa dihapus selama belum dipakai pasien. Kolom di pasien_tni/pasien_polri senama dengan tabelnya.</summary>
+    private static MasterSpec AutoMilitaryReference(string title, string table, string nameColumn, string nameLabel) =>
+        AutoReference(title, table, nameColumn, nameLabel) with
+        {
+            CanDelete = true,
+            Hint = "Data referensi yang masih dipakai pasien tidak dapat dihapus.",
+            BeforeDelete = async (db, keys) =>
+            {
+                if (!keys.TryGetValue("id", out var id) || id is null)
+                    throw new InvalidOperationException("ID referensi tidak ditemukan.");
+                var pasien = table.EndsWith("_tni") ? "pasien_tni" : "pasien_polri";
+                if (await db.CountAsync($"SELECT COUNT(*) FROM {pasien} WHERE `{table}`=@p0", [id]) > 0)
+                    throw new InvalidOperationException("Data ini masih dipakai pada data pasien dan tidak dapat dihapus.");
+            },
+        };
+
     private static ReportSpec ReadOnly(string title, string sql, (string Column, string Header)[] columns,
         ReportPeriod period = ReportPeriod.None, string? hint = null) => new(title, sql, columns, period,
             hint ?? "Daftar baca-saja. Pencatatan dan perubahan dilakukan dari alur pelayanan Khanza.")
@@ -244,23 +260,23 @@ public static class MenuMSpecs
 
         ["btnSuku"] = AutoPatientReference("Suku/Bangsa Pasien", "suku_bangsa", "nama_suku_bangsa", "Suku/Bangsa", "suku_bangsa"),
         ["btnBahasa"] = AutoPatientReference("Bahasa Pasien", "bahasa_pasien", "nama_bahasa", "Bahasa", "bahasa_pasien"),
-        ["btnGolonganTNI"] = AutoReference("Golongan TNI", "golongan_tni", "nama_golongan", "Golongan"),
-        ["btnSatuanTNI"] = AutoReference("Satuan TNI", "satuan_tni", "nama_satuan", "Satuan"),
-        ["btnJabatanTNI"] = AutoReference("Jabatan TNI", "jabatan_tni", "nama_jabatan", "Jabatan"),
-        ["btnPangkatTNI"] = AutoReference("Pangkat TNI", "pangkat_tni", "nama_pangkat", "Pangkat"),
-        ["btnGolonganPolri"] = AutoReference("Golongan POLRI", "golongan_polri", "nama_golongan", "Golongan"),
-        ["btnSatuanPolri"] = AutoReference("Satuan POLRI", "satuan_polri", "nama_satuan", "Satuan"),
-        ["btnJabatanPolri"] = AutoReference("Jabatan POLRI", "jabatan_polri", "nama_jabatan", "Jabatan"),
-        ["btnPangkatPolri"] = AutoReference("Pangkat POLRI", "pangkat_polri", "nama_pangkat", "Pangkat"),
+        ["btnGolonganTNI"] = AutoMilitaryReference("Golongan TNI", "golongan_tni", "nama_golongan", "Golongan"),
+        ["btnSatuanTNI"] = AutoMilitaryReference("Satuan TNI", "satuan_tni", "nama_satuan", "Satuan"),
+        ["btnJabatanTNI"] = AutoMilitaryReference("Jabatan TNI", "jabatan_tni", "nama_jabatan", "Jabatan"),
+        ["btnPangkatTNI"] = AutoMilitaryReference("Pangkat TNI", "pangkat_tni", "nama_pangkat", "Pangkat"),
+        ["btnGolonganPolri"] = AutoMilitaryReference("Golongan POLRI", "golongan_polri", "nama_golongan", "Golongan"),
+        ["btnSatuanPolri"] = AutoMilitaryReference("Satuan POLRI", "satuan_polri", "nama_satuan", "Satuan"),
+        ["btnJabatanPolri"] = AutoMilitaryReference("Jabatan POLRI", "jabatan_polri", "nama_jabatan", "Jabatan"),
+        ["btnPangkatPolri"] = AutoMilitaryReference("Pangkat POLRI", "pangkat_polri", "nama_pangkat", "Pangkat"),
         ["btnCacatFisik"] = AutoPatientReference("Cacat Fisik", "cacat_fisik", "nama_cacat", "Cacat Fisik", "cacat_fisik"),
 
-        ["btnInsidenKeselamatan"] = new("Master Insiden Keselamatan", "insiden_keselamatan",
+        ["btnInsidenKeselamatan"] = new MasterSpec("Master Insiden Keselamatan", "insiden_keselamatan",
             [Key("kode_insiden", "Kode Insiden", 5), new("nama_insiden", "Nama Insiden", MaxLen: 100, Required: true),
              new("jenis_insiden", "Jenis", FieldKind.Choice, Choices: ["KTC", "KNC", "KTD", "Sentinel"], Required: true),
              new("dampak", "Dampak", FieldKind.Choice, Choices: ["1. Tidak Signifikan", "2. Minor", "3. Moderat", "4. Mayor", "5. Katastropik"], Required: true)],
             "SELECT kode_insiden,nama_insiden,jenis_insiden,dampak FROM insiden_keselamatan WHERE CONCAT_WS(' ',kode_insiden,nama_insiden,jenis_insiden,dampak) LIKE @p0 ORDER BY nama_insiden,kode_insiden",
             [("kode_insiden", "Kode"), ("nama_insiden", "Nama Insiden"), ("jenis_insiden", "Jenis"), ("dampak", "Dampak")])
-        { CanDelete = false, Hint = "Kode insiden yang sudah dipakai pada laporan tidak dihapus dari layar ini." },
+        .HapusBilaTakDipakai(),
 
         ["btnMasterTemplateHasilRadiologi"] = new("Template Hasil Radiologi", "template_hasil_radiologi",
             [Key("no_template", "No. Template", 5), new("nama_pemeriksaan", "Nama Pemeriksaan", MaxLen: 80) { NullWhenEmpty = true },
@@ -332,11 +348,11 @@ public static class MenuMSpecs
         ["btnMasterTriaseSkala3"] = TriageScale("Master Triase Skala 3", "master_triase_skala3", "kode_skala3", "pengkajian_skala3"),
         ["btnMasterTriaseSkala4"] = TriageScale("Master Triase Skala 4", "master_triase_skala4", "kode_skala4", "pengkajian_skala4"),
         ["btnMasterTriaseSkala5"] = TriageScale("Master Triase Skala 5", "master_triase_skala5", "kode_skala5", "pengkajian_skala5"),
-        ["btnMasterKesimpulanAnjuranMCU"] = new("Master Kesimpulan & Anjuran MCU", "master_kesimpulan_anjuran_mcu",
+        ["btnMasterKesimpulanAnjuranMCU"] = new MasterSpec("Master Kesimpulan & Anjuran MCU", "master_kesimpulan_anjuran_mcu",
             [Key("kesimpulan", "Kesimpulan", 150), Key("anjuran", "Anjuran", 150)],
             "SELECT kesimpulan,anjuran FROM master_kesimpulan_anjuran_mcu WHERE CONCAT_WS(' ',kesimpulan,anjuran) LIKE @p0 ORDER BY kesimpulan,anjuran",
             [("kesimpulan", "Kesimpulan"), ("anjuran", "Anjuran")])
-        { CanDelete = false, Hint = "Kesimpulan dan anjuran yang sudah dipakai pada pengkajian MCU tidak dihapus dari layar ini." },
+        .HapusBilaTakDipakai(),
     };
 
     public static readonly IReadOnlyDictionary<string, ReportSpec> Reports = new Dictionary<string, ReportSpec>

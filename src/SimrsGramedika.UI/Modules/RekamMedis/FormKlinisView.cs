@@ -193,6 +193,8 @@ public sealed class FormKlinisView : PageView
             _commands.Children.Add(Ui.Btn("Bukti Foto", async (_, _) => await JalankanAsync(BukaFotoKfrAsync)));
             _commands.Children.Add(Ui.Btn("Antrekan Foto", async (_, _) => await JalankanAsync(AntrekanFotoKfrAsync)));
         }
+        if (AntreanTandaTanganForm.Mendukung(form))
+            _commands.Children.Add(Ui.Btn("Antrekan Tanda Tangan", async (_, _) => await JalankanAsync(AntrekanTandaTanganAsync)));
         if (RiwayatPersalinanService.RmDariIsianIbu(form) is not null && user.HasPermission(form.Izin))
             _commands.Children.Add(Ui.Btn("Riwayat Persalinan", async (_, _) => await JalankanAsync(BukaRiwayatPersalinanAsync)));
         _commands.Margin = default;
@@ -703,6 +705,15 @@ public sealed class FormKlinisView : PageView
             "Kirim kunjungan ini ke antrean foto KFR? Permintaan yang sedang aktif akan diganti.")) return;
         await new KameraKfrService(_settings, _user).KirimAsync(_noRawat);
         Ui.Ok(StatusText, "Kunjungan tersedia di menu Anjungan & Antrian → Antrean Foto KFR.");
+    }
+
+    private async Task AntrekanTandaTanganAsync()
+    {
+        var catatan = Terpilih();
+        if (!await Dialogs.ConfirmAsync(this, "Antrekan Tanda Tangan",
+            "Antrekan catatan terpilih untuk tanda tangan? Antrean sebelumnya diganti dan tanda tangan lama catatan ini DIHAPUS.")) return;
+        await new AntreanTandaTanganForm(_settings, _user).KirimAsync(_form, _noRawat, catatan.Waktu);
+        Ui.Ok(StatusText, "Catatan masuk antrean tanda tangan.");
     }
 
     private async Task BukaFotoKfrAsync()

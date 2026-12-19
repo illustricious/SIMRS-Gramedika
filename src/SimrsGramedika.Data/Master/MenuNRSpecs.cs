@@ -8,11 +8,11 @@ public static class MenuNRSpecs
 {
     private static readonly string[] Blood = ["A", "AB", "B", "O"];
 
-    private static MasterSpec Reference(string title, string table, string code, string name, int codeLen, int nameLen) => new(title, table,
+    private static MasterSpec Reference(string title, string table, string code, string name, int codeLen, int nameLen) => new MasterSpec(title, table,
         [new(code, "Kode", MaxLen: codeLen, Key: true), new(name, "Nama", MaxLen: nameLen, Required: true)],
         $"SELECT {code},{name} FROM `{table}` WHERE CONCAT_WS(' ',{code},{name}) LIKE @p0 ORDER BY {name},{code}",
         [(code, "Kode"), (name, "Nama")])
-    { CanDelete = false, Hint = "Kode yang sudah dipakai pengkajian tidak dihapus dari layar ini." };
+    { CanDelete = false, Hint = "Kode yang sudah dipakai pengkajian tidak dihapus dari layar ini." }.HapusBilaTakDipakai();
 
     private static MasterField Area(string column, string label, string table, string key, string name) =>
         new(column, label, FieldKind.Lookup, Required: true, LookupSql: $"SELECT {key} AS kode,{name} AS nama FROM {table} ORDER BY {name}");
