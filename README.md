@@ -104,7 +104,7 @@ flow, so working features often stay "partial". Current numbers are in the [gene
 ### 3. Static mapping of database writes
 
 The [function map](docs/tracker/PETA_FUNGSI.md) matches Java windows and write operations to code in this project.
-It identifies **1,859 of 2,202 table-and-write-operation pairs (84%)**, and all mapped writes for **559 of 743**
+It identifies **1,885 of 2,202 table-and-write-operation pairs (86%)**, and all mapped writes for **579 of 743**
 Java windows that write data (683, or 92%, have at least a partial mapping). The map was regenerated on 19 December 2026. The per-tile view (all 1,224 dashboard tiles with their Java window, whether Java writes data, and the Gramedika screen) is in [peta-tile.tsv](docs/tracker/peta-tile.tsv). This is an upper bound, not proven functional equivalence: matching a table and operation
 does not establish the same validation, workflow, accounting, permissions, or print output. Bridging, journals and stock history are excluded from this measure.
 
@@ -158,7 +158,7 @@ have limits that are described in the audit documents.
 | Cashier ([audit](docs/tracker/AUDIT_PELAYANAN_INTI.md)) | Combined outpatient and inpatient billing and receipt reprint, for one payment account without admin fee; save a bill as a patient receivable with a down payment, record and cancel installments, discounts and write-offs; inpatient deposits, additional and reduced charges, direct medicine charges, and medicine returns/cancellation before billing in both visit types. Outpatient return is an extension because Khanza has no matching cashier action; reconcile its accounts before use. Returns after billing and rooming-in baby returns still need Khanza |
 | Finance | Manual balanced journal, tariffs and accounts; invoice consignment, validation and payment of supplier debts; other debts, service receivables and doctor fee payment |
 | Logistics (non-medical and kitchen) | Stocktake, outgoing stock, purchasing, receiving, returns to supplier, donations, orders, requests and proposals |
-| Store and cooperative | Sales, credit sales and installments, sales returns, purchasing, orders, receiving, returns to supplier and stocktake |
+| Store and cooperative | Sales, credit sales and installments, sales returns, purchasing, orders, receiving, returns to supplier and stocktake; transactions can be cancelled with stock and journal reversal |
 
 Generic report screens can be exported to CSV or printed as a letterhead PDF. A connection profile setting mirrors Khanza's
 `TANGGALMUNDUR`: when backdating is off, only the main administrator can choose the date and time on clinical entries.
@@ -248,8 +248,8 @@ administrator). The server path has not been tested end to end. Profiles are sto
 
 Latest full fixture suite (19 December 2026):
 
-- Synthetic MariaDB: **135 fixture tests, 119 full-schema tests and 10 server-setup tests passed**.
-- Without a database: **327 passed, 117 skipped**.
+- Synthetic MariaDB: **135 fixture tests, 121 full-schema tests and 10 server-setup tests passed**.
+- Without a database: **327 passed, 119 skipped**.
 
 Passing tests do not cover every form or branch; screens were not clicked through and printed output was not reviewed.
 

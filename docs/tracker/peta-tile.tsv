@@ -1158,8 +1158,8 @@ S	btnJenisToko	Jenis Barang Toko	TokoJenis	ya	master	tulis ada
 S	btnBarangToko	Barang Toko	TokoBarang	ya	master	tulis ada
 S	btnStokOpnameToko	Stok Opname Toko	TokoInputStok	ya	khusus	tulis ada
 S	btnRiwayatBarangToko	Riwayat Barang Toko	TokoRiwayatBarang	tidak	baca saja	baca ada
-S	btnPengajuanBarangToko	Pengajuan Barang Toko	TokoPengajuanBarang	ya	khusus	hanya baca
-S	btnSuratPemesananToko	Surat Pemesanan Toko	TokoSuratPemesanan	ya	khusus	hanya baca
+S	btnPengajuanBarangToko	Pengajuan Barang Toko	TokoPengajuanBarang	ya	khusus	tulis ada
+S	btnSuratPemesananToko	Surat Pemesanan Toko	TokoSuratPemesanan	ya	khusus	tulis ada
 S	btnPenerimaanBarangToko	Penerimaan Barang Toko	TokoPemesanan	ya	khusus	tulis ada
 S	btnPengadaanBarangToko	Pengadaan Barang Toko	TokoPembelian	ya	khusus	tulis ada
 S	btnMemberToko	Member Toko	TokoMember	ya	master	tulis ada
@@ -1174,7 +1174,7 @@ S	btnPendapatanHarianToko	Pendapatan Harian Toko	TokoPendapatanHarian	tidak	baca
 S	btnPenjualanHarianToko	Penjualan Harian Toko	TokoPenjualanHarian	tidak	baca saja	baca ada
 S	btnPiutangHarianToko	Piutang Harian Toko	TokoPiutangHarian	tidak	baca saja	baca ada
 S	btnKeuntunganBarangToko	Keuntungan Barang Toko	TokoKeuntunganBarang	tidak	baca saja	baca ada
-S	btnBayarPiutangToko	Bayar Piutang Toko	TokoBayarPiutang	ya	khusus	tulis sebagian
+S	btnBayarPiutangToko	Bayar Piutang Toko	TokoBayarPiutang	ya	khusus	tulis ada
 S	btnSirkulasiBarangToko	Sirkulasi Barang Toko	TokoSirkulasi	tidak	baca saja	baca ada
 S	btnSirkulasiBarangToko2	Sirkulasi Barang Toko 2	TokoSirkulasi2	tidak	baca saja	baca ada
 T	btnZISPengeluaranPenerimaDankes	Ket Pengeluaran Penerima Dankes	ZISPengeluaranPenerimaDankes	ya	master	tulis ada

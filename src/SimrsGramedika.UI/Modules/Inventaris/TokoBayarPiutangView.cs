@@ -53,7 +53,8 @@ public class TokoBayarPiutangView : PageView
         input.Children.Add(_terbuka);
 
         var daftar = new DockPanel();
-        var bar = Ui.Bar(_cariDaftar, _period, Ui.Btn("Tampilkan", async (_, _) => await DaftarAsync()));
+        var bar = Ui.Bar(_cariDaftar, _period, Ui.Btn("Tampilkan", async (_, _) => await DaftarAsync()),
+            Ui.Btn("Batalkan Pembayaran Terpilih", async (_, _) => await BatalAsync()));
         DockPanel.SetDock(bar, Dock.Top);
         daftar.Children.Add(bar);
         daftar.Children.Add(_daftar);
@@ -110,6 +111,19 @@ public class TokoBayarPiutangView : PageView
             await MuatPiutangAsync();
             await DaftarAsync();
             Ui.Ok(StatusText, "Pembayaran piutang tersimpan.");
+        });
+    }
+
+    private async Task BatalAsync()
+    {
+        if (Ui.Selected<Row>(_daftar) is not { } r) { Ui.Err(StatusText, "Pilih baris pada daftar terlebih dahulu."); return; }
+        var no = r.S("nota_piutang");
+        if (!await Dialogs.ConfirmAsync(this, "Batalkan Pembayaran Terpilih", $"Batalkan pembayaran cicilan nota {no}? Jurnal balik dibuat.")) return;
+        await RunAsync(async () =>
+        {
+            await new TokoBatalService(DatabaseSettings.Load()).BayarPiutangAsync(Convert.ToDateTime(r["tgl_bayar"]), r.S("no_member"), no, r.S("kd_rek"), r.S("kd_rek_kontra"), KodeLegacy);
+            await ReloadAsync();
+            Ui.Ok(StatusText, $"{no} dibatalkan.");
         });
     }
 

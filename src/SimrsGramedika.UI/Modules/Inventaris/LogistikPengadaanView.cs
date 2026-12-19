@@ -8,6 +8,7 @@ using Avalonia.Media;
 using SimrsGramedika.Config;
 using SimrsGramedika.Data.Farmasi;
 using SimrsGramedika.Data.Inventaris;
+using SimrsGramedika.Data.Sql;
 using SimrsGramedika.UI.Modules.Shared;
 
 namespace SimrsGramedika.UI.Modules.Inventaris;
@@ -101,7 +102,7 @@ public class LogistikPengadaanView : PageView
         input.Children.Add(_grid);
 
         var daftar = new DockPanel();
-        var bar = Ui.Bar(_cariDaftar, _period, Ui.Btn("Tampilkan", async (_, _) => await DaftarAsync()));
+        var bar = Ui.Bar(_cariDaftar, _period, Ui.Btn("Tampilkan", async (_, _) => await DaftarAsync()), Ui.Btn("Batalkan Transaksi Terpilih", async (_, _) => await BatalAsync()));
         DockPanel.SetDock(bar, Dock.Top);
         daftar.Children.Add(bar);
         daftar.Children.Add(_daftar);
@@ -163,6 +164,19 @@ public class LogistikPengadaanView : PageView
             await DaftarAsync();
             _nomor.Text = await _svc.NomorBerikutnyaAsync(_tanggal.Value) + " (otomatis)";
             Ui.Ok(StatusText, $"Pengadaan {no} tersimpan.");
+        });
+    }
+
+    private async Task BatalAsync()
+    {
+        if (Ui.Selected<Row>(_daftar) is not { } r) { Ui.Err(StatusText, "Pilih baris pada daftar terlebih dahulu."); return; }
+        var no = r.S("no_faktur");
+        if (!await Dialogs.ConfirmAsync(this, "Batalkan Transaksi", $"Batalkan transaksi {no} seluruhnya? Stok dikembalikan, jurnal balik dibuat, dan datanya DIHAPUS.")) return;
+        await RunAsync(async () =>
+        {
+            await new LogistikBatalService(DatabaseSettings.Load(), _gudang).PengadaanAsync(no, KodeLegacy);
+            await ReloadAsync();
+            Ui.Ok(StatusText, $"{no} dibatalkan.");
         });
     }
 

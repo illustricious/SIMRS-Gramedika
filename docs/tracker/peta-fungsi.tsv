@@ -237,13 +237,13 @@ bridging	YaskiReferensiKecamatan	bridging					0	DlgPasien		bridging/YaskiReferen
 bridging	YaskiReferensiKelurahan	bridging					0	DlgPasien		bridging/YaskiReferensiKelurahan.java
 bridging	YaskiReferensiPropinsi	bridging					0	DlgPasien		bridging/YaskiReferensiPropinsi.java
 dapur	DapurBarang	tulis ada		dapurbarang|tambah dapurbarang|ubah			1		F:btnBarangDapur	dapur/DapurBarang.java
-dapur	DapurCariHibah	tulis sebagian	riwayat stok	dapurbarang|ubah	dapur_hibah|hapus		1			dapur/DapurCariHibah.java
-dapur	DapurCariPembelian	tulis sebagian	riwayat stok	dapurbarang|ubah	dapurpembelian|hapus		1			dapur/DapurCariPembelian.java
-dapur	DapurCariPemesanan	tulis sebagian	riwayat stok	dapurbarang|ubah	bukti_pemesanan_dapur|hapus bukti_pemesanan_dapur|tambah dapurpemesanan|hapus	bukti_pemesanan_dapur	1			dapur/DapurCariPemesanan.java
+dapur	DapurCariHibah	tulis ada	riwayat stok	dapur_hibah|hapus dapurbarang|ubah			1			dapur/DapurCariHibah.java
+dapur	DapurCariPembelian	tulis ada	riwayat stok	dapurbarang|ubah dapurpembelian|hapus			1			dapur/DapurCariPembelian.java
+dapur	DapurCariPemesanan	tulis sebagian	riwayat stok	dapurbarang|ubah dapurpemesanan|hapus	bukti_pemesanan_dapur|hapus bukti_pemesanan_dapur|tambah	bukti_pemesanan_dapur	1			dapur/DapurCariPemesanan.java
 dapur	DapurCariPengajuan	tulis ada		pengajuan_barang_dapur|hapus pengajuan_barang_dapur|ubah			1			dapur/DapurCariPengajuan.java
-dapur	DapurCariPengeluaran	tulis sebagian	riwayat stok	dapurbarang|ubah	dapurpengeluaran|hapus		2			dapur/DapurCariPengeluaran.java
+dapur	DapurCariPengeluaran	tulis ada	riwayat stok	dapurbarang|ubah dapurpengeluaran|hapus			2			dapur/DapurCariPengeluaran.java
 dapur	DapurCariPermintaan	tulis ada		permintaan_dapur|hapus permintaan_dapur|ubah			1			dapur/DapurCariPermintaan.java
-dapur	DapurCariReturBeli	tulis sebagian	riwayat stok	dapurbarang|ubah	dapurreturbeli|hapus		1			dapur/DapurCariReturBeli.java
+dapur	DapurCariReturBeli	tulis ada	riwayat stok	dapurbarang|ubah dapurreturbeli|hapus			1			dapur/DapurCariReturBeli.java
 dapur	DapurCariSuplier	baca ada					0			dapur/DapurCariSuplier.java
 dapur	DapurCariSuratPemesanan	tulis ada		surat_pemesanan_dapur|hapus surat_pemesanan_dapur|ubah			2			dapur/DapurCariSuratPemesanan.java
 dapur	DapurHibah	tulis ada	riwayat stok	dapur_detail_hibah|tambah dapur_hibah|tambah dapurbarang|ubah			0		F:btnHibahDapur	dapur/DapurHibah.java
@@ -593,14 +593,14 @@ ipsrs	DlgSirkulasiNonMedis	baca ada					1		E:btnSirkulasiNonMedis	ipsrs/DlgSirku
 ipsrs	DlgSirkulasiNonMedis2	baca ada					1		E:btnSirkulasiNonMedis2	ipsrs/DlgSirkulasiNonMedis2.java
 ipsrs	DlgStokKeluarIPSRSPerTanggal	baca ada					1		E:btnStokKeluarIPSRSPerTanggal	ipsrs/DlgStokKeluarIPSRSPerTanggal.java
 ipsrs	IPSRSBarang	tulis ada		ipsrsbarang|tambah ipsrsbarang|ubah			1	DlgPeriksaRadiologi	E:btnBarangIpsrs	ipsrs/IPSRSBarang.java
-ipsrs	IPSRSCariHibah	tulis sebagian	riwayat stok	ipsrsbarang|ubah	ipsrs_hibah|hapus		1			ipsrs/IPSRSCariHibah.java
+ipsrs	IPSRSCariHibah	tulis ada	riwayat stok	ipsrs_hibah|hapus ipsrsbarang|ubah			1			ipsrs/IPSRSCariHibah.java
 ipsrs	IPSRSCariJenis	baca ada					0			ipsrs/IPSRSCariJenis.java
-ipsrs	IPSRSCariPembelian	tulis sebagian	riwayat stok	ipsrsbarang|ubah	ipsrspembelian|hapus		1			ipsrs/IPSRSCariPembelian.java
-ipsrs	IPSRSCariPemesanan	tulis sebagian	riwayat stok	ipsrsbarang|ubah	bukti_pemesanan_logistik|hapus bukti_pemesanan_logistik|tambah ipsrspemesanan|hapus	bukti_pemesanan_logistik	1			ipsrs/IPSRSCariPemesanan.java
+ipsrs	IPSRSCariPembelian	tulis ada	riwayat stok	ipsrsbarang|ubah ipsrspembelian|hapus			1			ipsrs/IPSRSCariPembelian.java
+ipsrs	IPSRSCariPemesanan	tulis sebagian	riwayat stok	ipsrsbarang|ubah ipsrspemesanan|hapus	bukti_pemesanan_logistik|hapus bukti_pemesanan_logistik|tambah	bukti_pemesanan_logistik	1			ipsrs/IPSRSCariPemesanan.java
 ipsrs	IPSRSCariPengambilanPenunjangUTD	tulis sebagian	riwayat stok	ipsrsbarang|ubah	utd_pengambilan_penunjang|hapus utd_stok_penunjang|tambah		1		N:btnPengambilanPenunjangUTD2	ipsrs/IPSRSCariPengambilanPenunjangUTD.java
-ipsrs	IPSRSCariPengeluaran	tulis sebagian	riwayat stok	ipsrsbarang|ubah	ipsrspengeluaran|hapus		2			ipsrs/IPSRSCariPengeluaran.java
+ipsrs	IPSRSCariPengeluaran	tulis ada	riwayat stok	ipsrsbarang|ubah ipsrspengeluaran|hapus			2			ipsrs/IPSRSCariPengeluaran.java
 ipsrs	IPSRSCariPermintaan	tulis ada		permintaan_non_medis|hapus permintaan_non_medis|ubah			1			ipsrs/IPSRSCariPermintaan.java
-ipsrs	IPSRSCariReturBeli	tulis sebagian	riwayat stok	ipsrsbarang|ubah	ipsrsreturbeli|hapus		1			ipsrs/IPSRSCariReturBeli.java
+ipsrs	IPSRSCariReturBeli	tulis ada	riwayat stok	ipsrsbarang|ubah ipsrsreturbeli|hapus			1			ipsrs/IPSRSCariReturBeli.java
 ipsrs	IPSRSCariSuplier	baca ada					0			ipsrs/IPSRSCariSuplier.java
 ipsrs	IPSRSCariSuratPemesanan	tulis ada		surat_pemesanan_non_medis|hapus surat_pemesanan_non_medis|ubah			2			ipsrs/IPSRSCariSuratPemesanan.java
 ipsrs	IPSRSHibah	tulis ada	riwayat stok	ipsrs_detail_hibah|tambah ipsrs_hibah|tambah ipsrsbarang|ubah			0		E:btnHibahNonMedis	ipsrs/IPSRSHibah.java
@@ -1447,18 +1447,18 @@ surat	SuratSifat	tulis ada		surat_sifat|hapus surat_sifat|tambah surat_sifat|uba
 surat	SuratStatus	tulis ada		surat_status|hapus surat_status|tambah surat_status|ubah			1		P:btnSuratStatus	surat/SuratStatus.java
 surat	SuratTidakHamil	tulis ada		surat_hamil|tambah surat_hamil|ubah			2	DlgIGD DlgKasirRalan DlgReg	P:btnSuratHamil	surat/SuratTidakHamil.java
 toko	TokoBarang	tulis ada		tokobarang|tambah tokobarang|ubah			1		S:btnBarangToko	toko/TokoBarang.java
-toko	TokoBayarPiutang	tulis sebagian		toko_bayar_piutang|tambah	toko_bayar_piutang|hapus		1		S:btnBayarPiutangToko	toko/TokoBayarPiutang.java
+toko	TokoBayarPiutang	tulis ada		toko_bayar_piutang|hapus toko_bayar_piutang|tambah			1		S:btnBayarPiutangToko	toko/TokoBayarPiutang.java
 toko	TokoCariJenis	baca ada					0			toko/TokoCariJenis.java
-toko	TokoCariPembelian	tulis sebagian	riwayat stok	tokobarang|ubah	tokopembelian|hapus		1			toko/TokoCariPembelian.java
-toko	TokoCariPemesanan	tulis sebagian	riwayat stok	tokobarang|ubah	tokopemesanan|hapus		1			toko/TokoCariPemesanan.java
-toko	TokoCariPengajuanBarang	hanya baca			toko_pengajuan_barang|hapus toko_pengajuan_barang|ubah		1			toko/TokoCariPengajuanBarang.java
-toko	TokoCariPenjualan	tulis sebagian	riwayat stok	tokobarang|ubah	tokopenjualan|hapus		1			toko/TokoCariPenjualan.java
-toko	TokoCariPiutang	tulis sebagian	riwayat stok	tokobarang|ubah	tokopiutang|hapus		1			toko/TokoCariPiutang.java
-toko	TokoCariReturBeli	tulis sebagian	riwayat stok	tokobarang|ubah	tokoreturbeli|hapus		1			toko/TokoCariReturBeli.java
-toko	TokoCariReturJual	tulis sebagian	riwayat stok	tokobarang|ubah	tokoreturjual|hapus		1			toko/TokoCariReturJual.java
-toko	TokoCariReturPiutang	tulis sebagian	riwayat stok	tokobarang|ubah	tokoreturpiutang|hapus		1			toko/TokoCariReturPiutang.java
+toko	TokoCariPembelian	tulis ada	riwayat stok	tokobarang|ubah tokopembelian|hapus			1			toko/TokoCariPembelian.java
+toko	TokoCariPemesanan	tulis ada	riwayat stok	tokobarang|ubah tokopemesanan|hapus			1			toko/TokoCariPemesanan.java
+toko	TokoCariPengajuanBarang	tulis ada		toko_pengajuan_barang|hapus toko_pengajuan_barang|ubah			1			toko/TokoCariPengajuanBarang.java
+toko	TokoCariPenjualan	tulis ada	riwayat stok	tokobarang|ubah tokopenjualan|hapus			1			toko/TokoCariPenjualan.java
+toko	TokoCariPiutang	tulis ada	riwayat stok	tokobarang|ubah tokopiutang|hapus			1			toko/TokoCariPiutang.java
+toko	TokoCariReturBeli	tulis ada	riwayat stok	tokobarang|ubah tokoreturbeli|hapus			1			toko/TokoCariReturBeli.java
+toko	TokoCariReturJual	tulis ada	riwayat stok	tokobarang|ubah tokoreturjual|hapus			1			toko/TokoCariReturJual.java
+toko	TokoCariReturPiutang	tulis ada	riwayat stok	tokobarang|ubah tokoreturpiutang|hapus			1			toko/TokoCariReturPiutang.java
 toko	TokoCariSuplier	baca ada					0			toko/TokoCariSuplier.java
-toko	TokoCariSuratPemesanan	hanya baca			toko_surat_pemesanan|hapus toko_surat_pemesanan|ubah		1			toko/TokoCariSuratPemesanan.java
+toko	TokoCariSuratPemesanan	tulis ada		toko_surat_pemesanan|hapus toko_surat_pemesanan|ubah			1			toko/TokoCariSuratPemesanan.java
 toko	TokoInputStok	tulis ada	riwayat stok	tokobarang|ubah tokoopname|tambah			0		S:btnStokOpnameToko	toko/TokoInputStok.java
 toko	TokoJenis	tulis ada		tokojenisbarang|hapus tokojenisbarang|tambah			1		S:btnJenisToko	toko/TokoJenis.java
 toko	TokoKeuntunganBarang	baca ada					2		S:btnKeuntunganBarangToko	toko/TokoKeuntunganBarang.java
@@ -1466,7 +1466,7 @@ toko	TokoMember	tulis ada		tokomember|hapus tokomember|tambah tokomember|ubah			
 toko	TokoPembelian	tulis ada	riwayat stok	toko_detail_beli|tambah tokobarang|ubah tokopembelian|tambah			0		S:btnPengadaanBarangToko	toko/TokoPembelian.java
 toko	TokoPemesanan	tulis ada	riwayat stok	toko_detail_pesan|tambah tokobarang|ubah tokopemesanan|tambah			0		S:btnPenerimaanBarangToko	toko/TokoPemesanan.java
 toko	TokoPendapatanHarian	baca ada					2		S:btnPendapatanHarianToko	toko/TokoPendapatanHarian.java
-toko	TokoPengajuanBarang	hanya baca			toko_detail_pengajuan_barang|tambah toko_pengajuan_barang|tambah		0		S:btnPengajuanBarangToko	toko/TokoPengajuanBarang.java
+toko	TokoPengajuanBarang	tulis ada		toko_detail_pengajuan_barang|tambah toko_pengajuan_barang|tambah			0		S:btnPengajuanBarangToko	toko/TokoPengajuanBarang.java
 toko	TokoPenjualan	tulis ada	riwayat stok	toko_detail_jual|tambah tokobarang|ubah tokopenjualan|tambah			0		S:btnPenjualanToko	toko/TokoPenjualan.java
 toko	TokoPenjualanHarian	baca ada					1		S:btnPenjualanHarianToko	toko/TokoPenjualanHarian.java
 toko	TokoPiutang	tulis ada	riwayat stok	toko_detail_piutang|tambah tokobarang|ubah tokopiutang|tambah			0		S:btnPiutangToko	toko/TokoPiutang.java
@@ -1479,7 +1479,7 @@ toko	TokoSirkulasi	baca ada					1		S:btnSirkulasiBarangToko	toko/TokoSirkulasi.j
 toko	TokoSirkulasi2	baca ada					1		S:btnSirkulasiBarangToko2	toko/TokoSirkulasi2.java
 toko	TokoStokOpname	baca ada					1			toko/TokoStokOpname.java
 toko	TokoSuplier	tulis ada		tokosuplier|tambah			1		S:btnSuplierToko	toko/TokoSuplier.java
-toko	TokoSuratPemesanan	hanya baca			toko_detail_surat_pemesanan|tambah toko_surat_pemesanan|tambah		1		S:btnSuratPemesananToko	toko/TokoSuratPemesanan.java
+toko	TokoSuratPemesanan	tulis ada		toko_detail_surat_pemesanan|tambah toko_surat_pemesanan|tambah			1		S:btnSuratPemesananToko	toko/TokoSuratPemesanan.java
 tranfusidarah	UTDCariPenyerahanDarah	tulis sebagian		tagihan_sadewa|hapus tagihan_sadewa|tambah	utd_penggunaan_medis_penyerahan_darah|hapus utd_penggunaan_penunjang_penyerahan_darah|hapus utd_penyerahan_darah|hapus utd_penyerahan_darah|ubah utd_stok_darah|ubah utd_stok_medis|tambah utd_stok_penunjang|tambah	utd_penggunaan_medis_penyerahan_darah utd_penggunaan_penunjang_penyerahan_darah	1			tranfusidarah/UTDCariPenyerahanDarah.java
 tranfusidarah	UTDCekalDarah	hanya baca			utd_cekal_darah|tambah utd_cekal_darah|ubah utd_donor|ubah		1		N:btnUTDCekalDarah	tranfusidarah/UTDCekalDarah.java
 tranfusidarah	UTDDonor	hanya baca			utd_donor|hapus utd_donor|tambah utd_donor|ubah utd_penggunaan_medis_donor|hapus utd_penggunaan_medis_donor|tambah utd_penggunaan_penunjang_donor|hapus utd_penggunaan_penunjang_donor|tambah utd_stok_medis|tambah utd_stok_penunjang|tambah	utd_penggunaan_medis_donor utd_penggunaan_penunjang_donor utd_stok_medis utd_stok_penunjang	1		N:btnUTDDonorDarah	tranfusidarah/UTDDonor.java

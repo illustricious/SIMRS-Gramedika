@@ -8,6 +8,7 @@ using Avalonia.Media;
 using SimrsGramedika.Config;
 using SimrsGramedika.Data.Farmasi;
 using SimrsGramedika.Data.Inventaris;
+using SimrsGramedika.Data.Sql;
 using SimrsGramedika.UI.Modules.Shared;
 
 namespace SimrsGramedika.UI.Modules.Inventaris;
@@ -51,10 +52,12 @@ public class LogistikReturBeliView : PageView
         new Col("jml_retur", "Jumlah"), new Col("h_retur", "Harga Retur"), new Col("total", "Total"), new Col("total_retur", "Total Retur"));
     private readonly TextBox _cariDaftar = Ui.Text("Cari...");
     private readonly PeriodPicker _period = new(false, DateTime.Today.AddDays(1 - DateTime.Today.Day));
+    private readonly LogistikGudang _gudang;
     private string KodeLegacy => SimrsGramedika.Core.Auth.AppSession.CurrentUser?.KodeLegacy ?? "";
 
     public LogistikReturBeliView(LogistikGudang gudang)
     {
+        _gudang = gudang;
         var settings = DatabaseSettings.Load();
         _svc = new LogistikReturBeliService(settings, gudang);
         _farmasi = new FarmasiStokRepository(settings);
@@ -90,7 +93,7 @@ public class LogistikReturBeliView : PageView
         input.Children.Add(_grid);
 
         var daftar = new DockPanel();
-        var bar = Ui.Bar(_cariDaftar, _period, Ui.Btn("Tampilkan", async (_, _) => await DaftarAsync()));
+        var bar = Ui.Bar(_cariDaftar, _period, Ui.Btn("Tampilkan", async (_, _) => await DaftarAsync()), Ui.Btn("Batalkan Transaksi Terpilih", async (_, _) => await BatalAsync()));
         DockPanel.SetDock(bar, Dock.Top);
         daftar.Children.Add(bar);
         daftar.Children.Add(_daftar);
@@ -147,6 +150,19 @@ public class LogistikReturBeliView : PageView
             await DaftarAsync();
             _nomor.Text = await _svc.NomorBerikutnyaAsync(_tanggal.Value) + " (otomatis)";
             Ui.Ok(StatusText, $"Retur {no} tersimpan.");
+        });
+    }
+
+    private async Task BatalAsync()
+    {
+        if (Ui.Selected<Row>(_daftar) is not { } r) { Ui.Err(StatusText, "Pilih baris pada daftar terlebih dahulu."); return; }
+        var no = r.S("no_retur_beli");
+        if (!await Dialogs.ConfirmAsync(this, "Batalkan Transaksi", $"Batalkan transaksi {no} seluruhnya? Stok dikembalikan, jurnal balik dibuat, dan datanya DIHAPUS.")) return;
+        await RunAsync(async () =>
+        {
+            await new LogistikBatalService(DatabaseSettings.Load(), _gudang).ReturBeliAsync(no, KodeLegacy);
+            await ReloadAsync();
+            Ui.Ok(StatusText, $"{no} dibatalkan.");
         });
     }
 

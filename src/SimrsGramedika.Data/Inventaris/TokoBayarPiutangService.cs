@@ -89,7 +89,7 @@ public class TokoBayarPiutangService(DatabaseSettings settings)
     {
         await using var db = await Db.OpenAsync(settings);
         return await db.QueryAsync("""
-            SELECT b.tgl_bayar,b.nota_piutang,m.nama AS member,b.besar_cicilan,b.catatan,r.nm_rek AS akun_bayar
+            SELECT b.tgl_bayar,b.nota_piutang,m.nama AS member,b.besar_cicilan,b.catatan,r.nm_rek AS akun_bayar,b.no_member,b.kd_rek,b.kd_rek_kontra
             FROM toko_bayar_piutang b LEFT JOIN tokomember m ON m.no_member=b.no_member LEFT JOIN rekening r ON r.kd_rek=b.kd_rek
             WHERE b.tgl_bayar BETWEEN @p0 AND @p1 AND CONCAT_WS(' ',b.nota_piutang,m.nama,b.catatan) LIKE @p2
             ORDER BY b.tgl_bayar DESC,b.nota_piutang LIMIT 1000

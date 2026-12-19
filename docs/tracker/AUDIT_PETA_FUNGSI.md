@@ -107,3 +107,8 @@ berguna untuk menentukan prioritas.
 Hapus referensi TNI/POLRI dan 22 master (`HapusMaster`) ditolak selama data masih dipakai. Java langsung menghapus dan mengandalkan
 kunci asing; pada relasi CASCADE (insiden keselamatan pasien, retur toko milik member) Java ikut menghapus data pemakainya.
 Antrean tanda tangan surat dan formulir rekam medis mengikuti Java (antrean diganti, bukti lama dihapus), dengan konfirmasi lebih dulu.
+
+## Beda dari Java: batal transaksi Toko, non medis dan dapur (19 Desember 2026)
+
+Batal transaksi ditolak bila nota atau faktur sudah punya retur atau cicilan atau pembayaran, bila stok akan minus, atau bila penerimaan bukan lagi
+Belum Dibayar. Java tidak memeriksa hal-hal ini sendiri.

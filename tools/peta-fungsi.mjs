@@ -269,7 +269,12 @@ const manual = {
     ['ipsrsbarang dapurbarang', [U]]],
   // Surat pemesanan, permintaan, pengajuan non medis/dapur: dokumen + detail, status, hapus.
   'SimrsGramedika.Data/Inventaris/LogistikDokumenService.cs': [
-    ['surat_pemesanan_non_medis detail_surat_pemesanan_non_medis surat_pemesanan_dapur detail_surat_pemesanan_dapur permintaan_non_medis detail_permintaan_non_medis permintaan_dapur detail_permintaan_dapur pengajuan_barang_nonmedis detail_pengajuan_barang_nonmedis pengajuan_barang_dapur detail_pengajuan_barang_dapur', [T, U, H]]],
+    ['surat_pemesanan_non_medis detail_surat_pemesanan_non_medis surat_pemesanan_dapur detail_surat_pemesanan_dapur permintaan_non_medis detail_permintaan_non_medis permintaan_dapur detail_permintaan_dapur pengajuan_barang_nonmedis detail_pengajuan_barang_nonmedis pengajuan_barang_dapur detail_pengajuan_barang_dapur toko_surat_pemesanan toko_detail_surat_pemesanan toko_pengajuan_barang toko_detail_pengajuan_barang', [T, U, H]]],
+  // Batal transaksi non medis/dapur: header+detail dihapus, riwayat ditambah, stok dikembalikan; nama tabel dirangkai dari prefiks.
+  'SimrsGramedika.Data/Inventaris/LogistikBatalService.cs': [
+    ['ipsrspembelian ipsrsdetailbeli dapurpembelian dapurdetailbeli ipsrspemesanan ipsrsdetailpesan dapurpemesanan dapurdetailpesan ipsrspengeluaran ipsrsdetailpengeluaran dapurpengeluaran dapurdetailpengeluaran ipsrsreturbeli ipsrs_detail_returbeli dapurreturbeli dapur_detail_returbeli ipsrs_hibah ipsrs_detail_hibah dapur_hibah dapur_detail_hibah', [H]],
+    ['ipsrs_riwayat_barang dapur_riwayat_barang', [T]],
+    ['ipsrsbarang dapurbarang', [U]]],
   // Opname dan retur beli Toko: nama tabel dari konstanta; riwayat dan stok barang ikut ditulis.
   'SimrsGramedika.Data/Inventaris/TokoOpnameService.cs': [
     ['tokoopname toko_riwayat_barang', [T]],
