@@ -266,8 +266,8 @@ GitHub Actions checks that the tracker reports are up to date on each push. Pack
 
 ### Download
 
-Version `0.6.5-alpha.202612191456` is built by the [Build installers](https://github.com/illustricious/SIMRS-Gramedika/actions/workflows/release.yml)
-workflow. Open the latest run and take the packages under *Artifacts* (a GitHub sign-in is needed, and artifacts expire):
+The latest pre-release is
+[0.6.5 alpha](https://github.com/illustricious/SIMRS-Gramedika/releases/tag/v0.6.5-alpha.202612191456) (19 December 2026):
 
 | Platform | x64 / amd64 | arm64 |
 |---|---|---|
@@ -275,10 +275,8 @@ workflow. Open the latest run and take the packages under *Artifacts* (a GitHub 
 | Linux .deb and .rpm | yes | yes |
 | macOS .dmg (ad-hoc signed, not notarized) | Intel | Apple Silicon |
 
-Published releases are on the [Releases page](https://github.com/illustricious/SIMRS-Gramedika/releases) and are older:
-[0.6.0 alpha](https://github.com/illustricious/SIMRS-Gramedika/releases/tag/v0.6.0-alpha.202612102107) (Windows x64 only) and
-[0.5.0 alpha](https://github.com/illustricious/SIMRS-Gramedika/releases/tag/v0.5.0-alpha.202612050856) (includes Linux and macOS).
-None of the arm64 Windows or Linux packages has been tried on real hardware.
+The packages have not been installed or run, and the arm64 Windows and Linux ones have never been tried on real hardware.
+Older versions are on the [Releases page](https://github.com/illustricious/SIMRS-Gramedika/releases).
 
 To package it yourself, see [installer/README.md](installer/README.md).
 
