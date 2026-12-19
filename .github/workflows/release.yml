@@ -23,7 +23,7 @@ env:
 
 jobs:
   windows:
-    name: Windows (Setup EXE, x64)
+    name: Windows (Setup EXE, x64 + arm64)
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -46,15 +46,15 @@ jobs:
         run: if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
       - name: Build
         shell: pwsh
-        run: ./installer/build-installers.ps1 -Only win -Arch x64 -WindowsSetupOnly -WindowsFrameworkDependent -Version $env:VERSION
+        run: ./installer/build-installers.ps1 -Only win -Arch x64,arm64 -WindowsSetupOnly -WindowsFrameworkDependent -Version $env:VERSION
       - uses: actions/upload-artifact@v4
         with:
           name: windows
-          path: dist/SIMRS-Gramedika-Setup-*-win-x64.exe
+          path: dist/SIMRS-Gramedika-Setup-*-win-*.exe
           if-no-files-found: error
 
   linux:
-    name: Linux (.deb and .rpm, x64)
+    name: Linux (.deb and .rpm, amd64 + arm64)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -71,7 +71,7 @@ jobs:
           echo "VERSION=$v" >> "$GITHUB_ENV"
       - name: Build .deb
         shell: pwsh
-        run: ./installer/build-installers.ps1 -Only linux -Arch x64 -LinuxDebOnly -Version $env:VERSION
+        run: ./installer/build-installers.ps1 -Only linux -Arch x64,arm64 -LinuxDebOnly -Version $env:VERSION
       - uses: actions/setup-go@v5
         with:
           go-version: '1.25'
@@ -81,9 +81,11 @@ jobs:
           go install github.com/goreleaser/nfpm/v2/cmd/nfpm@v2.43.3
           printf '#!/bin/sh\nexec /opt/simrs-gramedika/SimrsGramedika.UI "$@"\n' > launcher.sh
           chmod +x launcher.sh
+          for pair in amd64:x64 arm64:arm64; do
+          arch=${pair%:*}; rid=${pair#*:}
           cat > nfpm.yaml <<EOF
           name: simrs-gramedika
-          arch: amd64
+          arch: $arch
           platform: linux
           version: $VERSION
           release: 1
@@ -91,7 +93,7 @@ jobs:
           homepage: https://github.com/${{ github.repository }}
           description: SIMRS Gramedika desktop application.
           contents:
-            - src: ./publish/linux-x64/
+            - src: ./publish/linux-$rid/
               dst: /opt/simrs-gramedika
               type: tree
             - src: ./launcher.sh
@@ -106,11 +108,12 @@ jobs:
               recommends: [fontconfig, libicu]
           EOF
           "$(go env GOPATH)/bin/nfpm" package --packager rpm --config nfpm.yaml --target dist/
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: linux
           path: |
-            dist/*_amd64.deb
+            dist/*.deb
             dist/*.rpm
           if-no-files-found: error
 
@@ -192,10 +195,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           pre=""; case "$GITHUB_REF_NAME" in *-*) pre="--prerelease";; esac
-          (cd dist && sha256sum -- *.exe *.deb *.dmg > SHA256SUMS.txt)
+          (cd dist && sha256sum -- *.exe *.deb *.rpm *.dmg > SHA256SUMS.txt)
           cat > release-notes.md <<'EOF'
-          - Windows x64: Setup EXE. Install the [.NET 10 Runtime for Windows x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0#runtime-10.0) separately.
-          - Linux amd64: Debian package (.deb), with .NET included.
+          - Windows x64 and arm64: Setup EXE. Install the matching [.NET 10 Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0#runtime-10.0) separately.
+          - Linux amd64 and arm64: .deb and .rpm packages, with .NET included.
           - macOS: separate Intel (x64) and Apple Silicon (arm64) disk images, with .NET included. These apps are ad-hoc signed and are not notarized.
 
           This alpha includes Green and Pink themes, simplified database connection settings, and outpatient partial billing with payment and reversal history. Apply [the partial billing migration](https://github.com/illustricious/SIMRS-Gramedika/blob/master/docs/migrations/20261130_billing_parsial.sql) before using partial billing.

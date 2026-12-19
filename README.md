@@ -51,7 +51,7 @@ Measured from tracked source files at commit `a21f141` (17 December 2026). Line 
 First commit: 3 November 2026. The line counts of the two code bases are not a progress measure: many screens here are generated from
 short specifications, and covering a screen is far less than matching its behaviour.
 
-The current source version is `0.6.0-alpha`; see [Download](#download) for the published installer.
+The current source version is `0.6.5-alpha.202612191456`; see [Download](#download) for the published installer.
 
 ## Progress
 
@@ -266,10 +266,19 @@ GitHub Actions checks that the tracker reports are up to date on each push. Pack
 
 ### Download
 
-Packages are on the [Releases page](https://github.com/illustricious/SIMRS-Gramedika/releases). The latest,
-[0.6.0 alpha](https://github.com/illustricious/SIMRS-Gramedika/releases/tag/v0.6.0-alpha.202612102107) (10 December 2026), is for
-Windows x64 and predates the store transactions and the setup wizard. Linux and macOS packages are available from the older
-[0.5.0 alpha](https://github.com/illustricious/SIMRS-Gramedika/releases/tag/v0.5.0-alpha.202612050856).
+Version `0.6.5-alpha.202612191456` is built by the [Build installers](https://github.com/illustricious/SIMRS-Gramedika/actions/workflows/release.yml)
+workflow. Open the latest run and take the packages under *Artifacts* (a GitHub sign-in is needed, and artifacts expire):
+
+| Platform | x64 / amd64 | arm64 |
+|---|---|---|
+| Windows (Setup EXE; needs the .NET 10 Runtime) | yes | yes |
+| Linux .deb and .rpm | yes | yes |
+| macOS .dmg (ad-hoc signed, not notarized) | Intel | Apple Silicon |
+
+Published releases are on the [Releases page](https://github.com/illustricious/SIMRS-Gramedika/releases) and are older:
+[0.6.0 alpha](https://github.com/illustricious/SIMRS-Gramedika/releases/tag/v0.6.0-alpha.202612102107) (Windows x64 only) and
+[0.5.0 alpha](https://github.com/illustricious/SIMRS-Gramedika/releases/tag/v0.5.0-alpha.202612050856) (includes Linux and macOS).
+None of the arm64 Windows or Linux packages has been tried on real hardware.
 
 To package it yourself, see [installer/README.md](installer/README.md).
 
