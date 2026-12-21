@@ -6142,5 +6142,661 @@
   "jendela|rekammedis/RMHasilPemeriksaanUSGUrologi.java|RMHasilPemeriksaanUSGUrologi": {
     "status": "sebagian",
     "bukti": "FormPenunjang.cs dan FormKlinisTests (tes generik semua formulir); AUDIT_REKAM_MEDIS.md (Hasil pemeriksaan penunjang). Foto, DICOM dan cetak belum ada."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnHapusTagihanOperasi": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat OperasiService (operasi, beri_obat_operasi); menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnHapusObatOperasi": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat OperasiService (beri_obat_operasi); menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnHapusDiagnosa": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat DiagnosaRalanService; menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnHapusProsedur": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat DiagnosaRalanService; menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnHapusDpjp": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat RanapMenuRepository (dpjp_ranap); menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnHapusRanapGabung": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat RawatGabungService; menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnHapusRujukKeluar": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat RujukanKeluarService.HapusAsync; menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnHapusTambahan": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat KasirRepository.HapusPenyesuaianAsync (tambahan_biaya); menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnHapusPotongan": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat KasirRepository.HapusPenyesuaianAsync (pengurangan_biaya); menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnHapusPiutang": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat Batal nota di KasirRepository.Batal (piutang_pasien); menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnTindakan|MnHapusTindakanRalanDokter": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat TindakanRalanInputService.HapusAsync; menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnTindakan|MnHapusTindakanRalanDokterParamedis": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat TindakanRalanInputService.HapusAsync; menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnTindakan|MnHapusTindakanRalanParamedis": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat TindakanRalanInputService.HapusAsync; menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnTindakan|MnHapusTindakanRanapDokter": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat TindakanRanapInputService.HapusAsync (dengan jurnal pembalik); menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnTindakan|MnHapusTindakanRanapDokterParamedis": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat TindakanRanapInputService.HapusAsync; menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnTindakan|MnHapusTindakanRanapParamedis": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat TindakanRanapInputService.HapusAsync; menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnPemeriksaan|MnHapusPemeriksaanRalan": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat RawatJalanService (pemeriksaan_ralan); menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnPemeriksaan|MnHapusPemeriksaanRanap": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat PemeriksaanRanapService; menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnPemeriksaan|MnHapusLab": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat LabPeriksaRepository; menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnPemeriksaan|MnHapusRadiologi": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat RadiologiPeriksaRepository; menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnObat|MnHapusAturanPkaiObat": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat ValidasiResepService; menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnObat|MnHapusResepPulang": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat ResepPulangRepository; menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnObat|MnHapusReturObat": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat BatalkanReturObatWindow (KasirRepository.ReturObat); menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnObat|MnHapusObat": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat TagihanObatLangsung dan batal resep (ValidasiResepService.BatalAsync) yang mengembalikan stok; menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnObat|MnHapusResepObat": {
+    "status": "sebagian",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Gramedika menghapus per baris lewat ValidasiResepService.BatalAsync; menu hapus massal per registrasi tidak ditiru. Analisis kode 21 Des 2026; belum diuji di database dan belum dibandingkan perilaku Java."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnHapusDeposit": {
+    "status": "kurang",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Tidak ada hapus deposit per registrasi di Kasir; deposit hanya dipakai saat pelunasan. Analisis kode 21 Des 2026 (pencarian nama tabel di src); belum diuji."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnHapusDiet": {
+    "status": "kurang",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Tidak ditemukan hapus detail_beri_diet. Analisis kode 21 Des 2026 (pencarian nama tabel di src); belum diuji."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnHapusHemodialisa": {
+    "status": "kurang",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Tidak ditemukan hapus hemodialisa di luar layar master. Analisis kode 21 Des 2026 (pencarian nama tabel di src); belum diuji."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnHapusKamarInap": {
+    "status": "kurang",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Tidak ditemukan hapus kamar_inap; kamar dikelola lewat layar Rawat Inap. Analisis kode 21 Des 2026 (pencarian nama tabel di src); belum diuji."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnHapusRujukMasuk": {
+    "status": "kurang",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Tidak ditemukan hapus rujuk_masuk. Analisis kode 21 Des 2026 (pencarian nama tabel di src); belum diuji."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnHapusBookingOperasi": {
+    "status": "kurang",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Tidak ditemukan hapus booking_operasi. Analisis kode 21 Des 2026 (pencarian nama tabel di src); belum diuji."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnObat|MnHapusStokObatRanap": {
+    "status": "kurang",
+    "bukti": "Java menghapus semua baris jenis ini untuk satu registrasi sekaligus bila billing belum terverifikasi (Sequel.cariRegistrasi), tanpa mengembalikan stok atau jurnal. Tidak ditemukan hapus stok_obat_pasien (hanya permintaan stok pasien, FarmasiStokRepository). Analisis kode 21 Des 2026 (pencarian nama tabel di src); belum diuji."
+  },
+  "popup|simrskhanza/DlgKasirRalan.java|jPopupMenu1|MnHapusData|MnHapusSemua": {
+    "status": "ditunda",
+    "bukti": "Menghapus registrasi beserta ±70 tabel turunan (billing, obat, tindakan, bayar_*) tanpa stok dan jurnal balik. Sengaja tidak ditiru: RegistrasiService.HapusAsync menolak hapus bila sudah ada billing, dan data diperbaiki lewat batal per baris. Perbedaan dari Java disengaja; keputusan pemilik 21 Des 2026."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|BtnSimpan": {
+    "status": "sebagian",
+    "bukti": "Dialog Obat & BHP Langsung (Mn Obat Langsung) dipetakan ke TagihanObatLangsungWindow dan KasirRepository.ObatLangsung (simpan, hapus, hak billing, tolak bila nota sudah disimpan/dibayar). Beda dari Java: kunjungan ranap boleh lewat hak billing_ranap, Java menolak dan menyuruh pakai Billing Ranap. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|BtnBatal": {
+    "status": "sebagian",
+    "bukti": "Dialog Obat & BHP Langsung (Mn Obat Langsung) dipetakan ke TagihanObatLangsungWindow dan KasirRepository.ObatLangsung (simpan, hapus, hak billing, tolak bila nota sudah disimpan/dibayar). Beda dari Java: kunjungan ranap boleh lewat hak billing_ranap, Java menolak dan menyuruh pakai Billing Ranap. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|BtnCloseIn": {
+    "status": "sebagian",
+    "bukti": "Dialog Obat & BHP Langsung (Mn Obat Langsung) dipetakan ke TagihanObatLangsungWindow dan KasirRepository.ObatLangsung (simpan, hapus, hak billing, tolak bila nota sudah disimpan/dibayar). Beda dari Java: kunjungan ranap boleh lewat hak billing_ranap, Java menolak dan menyuruh pakai Billing Ranap. Tombol tutup = tutup jendela. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|BtnSimpan1": {
+    "status": "sebagian",
+    "bukti": "Ganti dokter dipetakan ke RegistrasiService.UbahAsync (tombol Ubah di Registrasi), dengan batas 2x24 jam dan hak edit. Beda dari Java: Java juga menimpa kd_dokter pada semua rawat_jl_dr dan rawat_jl_drpr; Gramedika hanya mengubah reg_periksa agar dokter pelaksana tindakan tetap tercatat. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|btnCariDokter": {
+    "status": "sebagian",
+    "bukti": "Ganti dokter dipetakan ke RegistrasiService.UbahAsync (tombol Ubah di Registrasi), dengan batas 2x24 jam dan hak edit. Beda dari Java: Java juga menimpa kd_dokter pada semua rawat_jl_dr dan rawat_jl_drpr; Gramedika hanya mengubah reg_periksa agar dokter pelaksana tindakan tetap tercatat. Pencarian dokter memakai pilihan dokter di Registrasi. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|BtnCloseIn1": {
+    "status": "sebagian",
+    "bukti": "Ganti dokter dipetakan ke RegistrasiService.UbahAsync (tombol Ubah di Registrasi), dengan batas 2x24 jam dan hak edit. Beda dari Java: Java juga menimpa kd_dokter pada semua rawat_jl_dr dan rawat_jl_drpr; Gramedika hanya mengubah reg_periksa agar dokter pelaksana tindakan tetap tercatat. Tombol tutup = tutup dialog. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|BtnSimpan4": {
+    "status": "sebagian",
+    "bukti": "Ganti poli dipetakan ke RegistrasiService.UbahAsync. Beda dari Java: bila poli berubah, biaya_reg dihitung ulang dari tarif poli baru dan berlaku batas 2x24 jam; Java hanya mengganti kd_poli. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|btnCariPoli": {
+    "status": "sebagian",
+    "bukti": "Ganti poli dipetakan ke RegistrasiService.UbahAsync. Beda dari Java: bila poli berubah, biaya_reg dihitung ulang dari tarif poli baru dan berlaku batas 2x24 jam; Java hanya mengganti kd_poli. Pencarian poli memakai pilihan poli di Registrasi. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|BtnCloseIn4": {
+    "status": "sebagian",
+    "bukti": "Ganti poli dipetakan ke RegistrasiService.UbahAsync. Beda dari Java: bila poli berubah, biaya_reg dihitung ulang dari tarif poli baru dan berlaku batas 2x24 jam; Java hanya mengganti kd_poli. Tombol tutup = tutup dialog. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|BtnSimpan5": {
+    "status": "sebagian",
+    "bukti": "Ganti cara bayar (kd_pj) dipetakan ke RegistrasiService.UbahAsync, dengan batas 2x24 jam dan hak edit. Java tidak memeriksa billing atau waktu. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|btnBayar": {
+    "status": "sebagian",
+    "bukti": "Ganti cara bayar (kd_pj) dipetakan ke RegistrasiService.UbahAsync, dengan batas 2x24 jam dan hak edit. Java tidak memeriksa billing atau waktu. Tombol ini membuka pencarian cara bayar. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|BtnCloseIn5": {
+    "status": "sebagian",
+    "bukti": "Ganti cara bayar (kd_pj) dipetakan ke RegistrasiService.UbahAsync, dengan batas 2x24 jam dan hak edit. Java tidak memeriksa billing atau waktu. Tombol tutup = tutup dialog. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|BtnPrint2": {
+    "status": "sebagian",
+    "bukti": "Surat sakit dipetakan ke SuratSakitService dan menu konteks di Registrasi (BukaSuratSakitDariContext), hak surat_sakit. Empat templat Jasper Java (rptSuratSakit, 2, 3, 4) belum dicocokkan satu per satu. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|BtnPrint5": {
+    "status": "sebagian",
+    "bukti": "Surat sakit dipetakan ke SuratSakitService dan menu konteks di Registrasi (BukaSuratSakitDariContext), hak surat_sakit. Empat templat Jasper Java (rptSuratSakit, 2, 3, 4) belum dicocokkan satu per satu. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|BtnKeluar2": {
+    "status": "sebagian",
+    "bukti": "Surat sakit dipetakan ke SuratSakitService dan menu konteks di Registrasi (BukaSuratSakitDariContext), hak surat_sakit. Empat templat Jasper Java (rptSuratSakit, 2, 3, 4) belum dicocokkan satu per satu. Tombol tutup dialog. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|BtnKeluar4": {
+    "status": "sebagian",
+    "bukti": "Surat sakit dipetakan ke SuratSakitService dan menu konteks di Registrasi (BukaSuratSakitDariContext), hak surat_sakit. Empat templat Jasper Java (rptSuratSakit, 2, 3, 4) belum dicocokkan satu per satu. Tombol tutup dialog. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|BtnSeek5": {
+    "status": "sebagian",
+    "bukti": "Surat sakit dipetakan ke SuratSakitService dan menu konteks di Registrasi (BukaSuratSakitDariContext), hak surat_sakit. Empat templat Jasper Java (rptSuratSakit, 2, 3, 4) belum dicocokkan satu per satu. Pencarian dokter penanggung jawab surat. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|BtnPrint": {
+    "status": "sebagian",
+    "bukti": "Cetak daftar registrasi per rentang tanggal (rptKasirRalan) dipetakan ke RegistrasiCetak/RegistrasiReport (PDF). Kolom dan filter diagnosa belum dicocokkan dengan templat Java. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|BtnCari": {
+    "status": "sebagian",
+    "bukti": "Daftar kunjungan Ralan dengan filter tanggal dan kata kunci tersedia di Registrasi dan Rawat Jalan. Kasir Gramedika mencari per No.Rawat, bukan daftar; layar Kasir Java dipisah menjadi Registrasi, Rawat Jalan dan Kasir. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|BtnAll": {
+    "status": "sebagian",
+    "bukti": "Tampil semua mengikuti pemuatan daftar Registrasi dan Rawat Jalan. Lihat catatan BtnCari. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|BtnSeek3": {
+    "status": "sebagian",
+    "bukti": "Filter dokter pada daftar kunjungan tersedia di Registrasi dan Rawat Jalan; belum dibuktikan sama dengan Java. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|BtnSeek4": {
+    "status": "sebagian",
+    "bukti": "Filter poli pada daftar kunjungan tersedia di Registrasi dan Rawat Jalan; belum dibuktikan sama dengan Java. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|simrskhanza/DlgKasirRalan.java|BtnKeluar": {
+    "status": "sebagian",
+    "bukti": "Keluar Kasir Java menutup semua dialog; di Gramedika layar ditutup lewat tab atau menu. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRalan.java|jPopupMenu1|MnInputTindakan": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRalan.java|jPopupMenu1|MnInputObat": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRalan.java|jPopupMenu1|MnPeriksaLab": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRalan.java|jPopupMenu1|MnPeriksaLabPA": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRalan.java|jPopupMenu1|MnPeriksaLabMB": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRalan.java|jPopupMenu1|MnPeriksaRadiologi": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRalan.java|jPopupMenu1|MnOperasi": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRalan.java|jPopupMenu1|MnPoli": {
+    "status": "sebagian",
+    "bukti": "Ganti poli/dokter/cara bayar dipetakan ke RegistrasiService.UbahAsync (batas 2x24 jam, tarif registrasi dihitung ulang saat poli berubah, dokter tindakan tidak ikut diganti). Java tidak punya batas waktu dan menimpa dokter tindakan. Di Billing tidak ada pintasan. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRalan.java|jPopupMenu1|MnDokter": {
+    "status": "sebagian",
+    "bukti": "Ganti poli/dokter/cara bayar dipetakan ke RegistrasiService.UbahAsync (batas 2x24 jam, tarif registrasi dihitung ulang saat poli berubah, dokter tindakan tidak ikut diganti). Java tidak punya batas waktu dan menimpa dokter tindakan. Di Billing tidak ada pintasan. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRalan.java|jPopupMenu1|MnPenjab": {
+    "status": "sebagian",
+    "bukti": "Ganti poli/dokter/cara bayar dipetakan ke RegistrasiService.UbahAsync (batas 2x24 jam, tarif registrasi dihitung ulang saat poli berubah, dokter tindakan tidak ikut diganti). Java tidak punya batas waktu dan menimpa dokter tindakan. Di Billing tidak ada pintasan. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRalan.java|jPopupMenu1|MnRawatJalan": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRalan.java|jPopupMenu1|MnPemberianObat": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRalan.java|jPopupMenu1|MnCariPeriksaLab": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRalan.java|jPopupMenu1|MnCariPeriksaLabPA": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRalan.java|jPopupMenu1|MnCariPeriksaLabMB": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRalan.java|jPopupMenu1|MnCariRadiologi": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRalan.java|jPopupMenu1|MnPenjualan": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRalan.java|PopupBayar|ppBersihkan": {
+    "status": "sebagian",
+    "bukti": "Java memakai tabel akun bayar/piutang multi baris (tbAkunBayar, tbAkunPiutang) dan bersihkan/cari akun. Gramedika memilih satu akun lewat kotak pilihan (AkunBayarBox, AkunPiutangBox) pada pelunasan; pembayaran beberapa akun dalam satu nota belum tersedia di UI. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRalan.java|PopupPiutang|ppBersihkan1": {
+    "status": "sebagian",
+    "bukti": "Java memakai tabel akun bayar/piutang multi baris (tbAkunBayar, tbAkunPiutang) dan bersihkan/cari akun. Gramedika memilih satu akun lewat kotak pilihan (AkunBayarBox, AkunPiutangBox) pada pelunasan; pembayaran beberapa akun dalam satu nota belum tersedia di UI. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|BtnCloseIn1": {
+    "status": "sebagian",
+    "bukti": "Ganti poli/dokter/cara bayar dipetakan ke RegistrasiService.UbahAsync (batas 2x24 jam, tarif registrasi dihitung ulang saat poli berubah, dokter tindakan tidak ikut diganti). Java tidak punya batas waktu dan menimpa dokter tindakan. Di Billing tidak ada pintasan. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|BtnSimpan1": {
+    "status": "sebagian",
+    "bukti": "Ganti poli/dokter/cara bayar dipetakan ke RegistrasiService.UbahAsync (batas 2x24 jam, tarif registrasi dihitung ulang saat poli berubah, dokter tindakan tidak ikut diganti). Java tidak punya batas waktu dan menimpa dokter tindakan. Di Billing tidak ada pintasan. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|btnCariDokter": {
+    "status": "sebagian",
+    "bukti": "Ganti poli/dokter/cara bayar dipetakan ke RegistrasiService.UbahAsync (batas 2x24 jam, tarif registrasi dihitung ulang saat poli berubah, dokter tindakan tidak ikut diganti). Java tidak punya batas waktu dan menimpa dokter tindakan. Di Billing tidak ada pintasan. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|BtnCloseIn": {
+    "status": "sebagian",
+    "bukti": "Obat & BHP Langsung: TagihanObatLangsungWindow dan KasirRepository.ObatLangsung (simpan, hapus, hak billing, tolak bila nota sudah disimpan). Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|BtnSimpan2": {
+    "status": "sebagian",
+    "bukti": "Obat & BHP Langsung: TagihanObatLangsungWindow dan KasirRepository.ObatLangsung (simpan, hapus, hak billing, tolak bila nota sudah disimpan). Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|BtnBatal1": {
+    "status": "sebagian",
+    "bukti": "Obat & BHP Langsung: TagihanObatLangsungWindow dan KasirRepository.ObatLangsung (simpan, hapus, hak billing, tolak bila nota sudah disimpan). Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|BtnTambah": {
+    "status": "sebagian",
+    "bukti": "Tambahan dan Potongan Biaya: PenyesuaianWindow dan KasirRepository.Penyesuaian (tambah, hapus, ditolak setelah nota tersimpan, ranap gabung ke ibu). Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|BtnKeluar1": {
+    "status": "sebagian",
+    "bukti": "Tambahan dan Potongan Biaya: PenyesuaianWindow dan KasirRepository.Penyesuaian (tambah, hapus, ditolak setelah nota tersimpan, ranap gabung ke ibu). Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|BtnCloseIn4": {
+    "status": "sebagian",
+    "bukti": "Ganti poli/dokter/cara bayar dipetakan ke RegistrasiService.UbahAsync (batas 2x24 jam, tarif registrasi dihitung ulang saat poli berubah, dokter tindakan tidak ikut diganti). Java tidak punya batas waktu dan menimpa dokter tindakan. Di Billing tidak ada pintasan. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|BtnSimpan4": {
+    "status": "sebagian",
+    "bukti": "Ganti poli/dokter/cara bayar dipetakan ke RegistrasiService.UbahAsync (batas 2x24 jam, tarif registrasi dihitung ulang saat poli berubah, dokter tindakan tidak ikut diganti). Java tidak punya batas waktu dan menimpa dokter tindakan. Di Billing tidak ada pintasan. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|btnCariPoli": {
+    "status": "sebagian",
+    "bukti": "Ganti poli/dokter/cara bayar dipetakan ke RegistrasiService.UbahAsync (batas 2x24 jam, tarif registrasi dihitung ulang saat poli berubah, dokter tindakan tidak ikut diganti). Java tidak punya batas waktu dan menimpa dokter tindakan. Di Billing tidak ada pintasan. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|BtnTambahPotongan": {
+    "status": "sebagian",
+    "bukti": "Tambahan dan Potongan Biaya: PenyesuaianWindow dan KasirRepository.Penyesuaian (tambah, hapus, ditolak setelah nota tersimpan, ranap gabung ke ibu). Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|BtnKeluarPotongan": {
+    "status": "sebagian",
+    "bukti": "Tambahan dan Potongan Biaya: PenyesuaianWindow dan KasirRepository.Penyesuaian (tambah, hapus, ditolak setelah nota tersimpan, ranap gabung ke ibu). Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|BtnCloseIn5": {
+    "status": "sebagian",
+    "bukti": "Ganti poli/dokter/cara bayar dipetakan ke RegistrasiService.UbahAsync (batas 2x24 jam, tarif registrasi dihitung ulang saat poli berubah, dokter tindakan tidak ikut diganti). Java tidak punya batas waktu dan menimpa dokter tindakan. Di Billing tidak ada pintasan. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|BtnSimpan5": {
+    "status": "sebagian",
+    "bukti": "Ganti poli/dokter/cara bayar dipetakan ke RegistrasiService.UbahAsync (batas 2x24 jam, tarif registrasi dihitung ulang saat poli berubah, dokter tindakan tidak ikut diganti). Java tidak punya batas waktu dan menimpa dokter tindakan. Di Billing tidak ada pintasan. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|btnPenjab": {
+    "status": "sebagian",
+    "bukti": "Ganti poli/dokter/cara bayar dipetakan ke RegistrasiService.UbahAsync (batas 2x24 jam, tarif registrasi dihitung ulang saat poli berubah, dokter tindakan tidak ikut diganti). Java tidak punya batas waktu dan menimpa dokter tindakan. Di Billing tidak ada pintasan. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|BtnCari": {
+    "status": "sebagian",
+    "bukti": "Muat tagihan per No.Rawat: tombol Cari Tagihan di KasirView (KasirRepository). Perilaku pengisian ulang tanggal dan akun belum dibandingkan dengan Java. Analisis kode 21 Des 2026; belum diuji dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|chkPotongan": {
+    "status": "kurang",
+    "bukti": "Kotak pilihan komponen nota (potongan, lab, tarif dokter, paramedis, radiologi, tambahan, obat, sarpras, administrasi) tidak ada di Kasir Gramedika; rincian ditampilkan dan dicetak lengkap. Efek persis di Java belum ditelusuri. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|chkLaborat": {
+    "status": "kurang",
+    "bukti": "Kotak pilihan komponen nota (potongan, lab, tarif dokter, paramedis, radiologi, tambahan, obat, sarpras, administrasi) tidak ada di Kasir Gramedika; rincian ditampilkan dan dicetak lengkap. Efek persis di Java belum ditelusuri. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|chkTarifDokter": {
+    "status": "kurang",
+    "bukti": "Kotak pilihan komponen nota (potongan, lab, tarif dokter, paramedis, radiologi, tambahan, obat, sarpras, administrasi) tidak ada di Kasir Gramedika; rincian ditampilkan dan dicetak lengkap. Efek persis di Java belum ditelusuri. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|chkTarifPrm": {
+    "status": "kurang",
+    "bukti": "Kotak pilihan komponen nota (potongan, lab, tarif dokter, paramedis, radiologi, tambahan, obat, sarpras, administrasi) tidak ada di Kasir Gramedika; rincian ditampilkan dan dicetak lengkap. Efek persis di Java belum ditelusuri. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|chkRadiologi": {
+    "status": "kurang",
+    "bukti": "Kotak pilihan komponen nota (potongan, lab, tarif dokter, paramedis, radiologi, tambahan, obat, sarpras, administrasi) tidak ada di Kasir Gramedika; rincian ditampilkan dan dicetak lengkap. Efek persis di Java belum ditelusuri. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|chkTambahan": {
+    "status": "kurang",
+    "bukti": "Kotak pilihan komponen nota (potongan, lab, tarif dokter, paramedis, radiologi, tambahan, obat, sarpras, administrasi) tidak ada di Kasir Gramedika; rincian ditampilkan dan dicetak lengkap. Efek persis di Java belum ditelusuri. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|chkObat": {
+    "status": "kurang",
+    "bukti": "Kotak pilihan komponen nota (potongan, lab, tarif dokter, paramedis, radiologi, tambahan, obat, sarpras, administrasi) tidak ada di Kasir Gramedika; rincian ditampilkan dan dicetak lengkap. Efek persis di Java belum ditelusuri. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|chkSarpras": {
+    "status": "kurang",
+    "bukti": "Kotak pilihan komponen nota (potongan, lab, tarif dokter, paramedis, radiologi, tambahan, obat, sarpras, administrasi) tidak ada di Kasir Gramedika; rincian ditampilkan dan dicetak lengkap. Efek persis di Java belum ditelusuri. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|chkAdministrasi": {
+    "status": "kurang",
+    "bukti": "Kotak pilihan komponen nota (potongan, lab, tarif dokter, paramedis, radiologi, tambahan, obat, sarpras, administrasi) tidak ada di Kasir Gramedika; rincian ditampilkan dan dicetak lengkap. Efek persis di Java belum ditelusuri. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|BtnCariBayar": {
+    "status": "sebagian",
+    "bukti": "Java memakai tabel akun bayar/piutang multi baris (tbAkunBayar, tbAkunPiutang) dan bersihkan/cari akun. Gramedika memilih satu akun lewat kotak pilihan (AkunBayarBox, AkunPiutangBox) pada pelunasan; pembayaran beberapa akun dalam satu nota belum tersedia di UI. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|btnCariPiutang": {
+    "status": "sebagian",
+    "bukti": "Java memakai tabel akun bayar/piutang multi baris (tbAkunBayar, tbAkunPiutang) dan bersihkan/cari akun. Gramedika memilih satu akun lewat kotak pilihan (AkunBayarBox, AkunPiutangBox) pada pelunasan; pembayaran beberapa akun dalam satu nota belum tersedia di UI. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|BtnAll": {
+    "status": "sebagian",
+    "bukti": "Tampilan data pembayaran/tagihan mencakup bank HtH (BPD Jateng, Papua, Jabar, BRIVA, Mandiri) yang tidak ada di Gramedika (bridging Menu L ditunda). Bagian tagihan masuk dan piutang pasien tersedia lewat KasirRepository dan PiutangWindow. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|BtnAll1": {
+    "status": "sebagian",
+    "bukti": "Java memakai tabel akun bayar/piutang multi baris (tbAkunBayar, tbAkunPiutang) dan bersihkan/cari akun. Gramedika memilih satu akun lewat kotak pilihan (AkunBayarBox, AkunPiutangBox) pada pelunasan; pembayaran beberapa akun dalam satu nota belum tersedia di UI. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|BtnView": {
+    "status": "sebagian",
+    "bukti": "Tampilan data pembayaran/tagihan mencakup bank HtH (BPD Jateng, Papua, Jabar, BRIVA, Mandiri) yang tidak ada di Gramedika (bridging Menu L ditunda). Bagian tagihan masuk dan piutang pasien tersedia lewat KasirRepository dan PiutangWindow. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRalan.java|BtnKeluar": {
+    "status": "sebagian",
+    "bukti": "Tombol keluar Java memeriksa hak billing dan status nota sebelum menutup. Gramedika menutup layar lewat tab atau menu; pemeriksaan yang setara belum ditelusuri. Analisis kode 21 Des 2026; belum diuji dan belum dibandingkan langsung dengan Java."
+  },
+  "jendela|keuangan/DlgBilingRalan.java|DlgBilingRalan": {
+    "status": "sebagian",
+    "bukti": "Jendela dipetakan ke KasirView, BillingParsialWindow dan service Kasir (nota, pelunasan, piutang, batal nota). Belum dibandingkan alur penuhnya dengan Java. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnRawatJalan": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnRawatInap": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnInputObat": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnInputResepPulang": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnPeriksaLab": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnPeriksaLabPA": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnPeriksaLabMB": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnPeriksaRadiologi": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnTagihanOperasi": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnUbahLamaInap": {
+    "status": "sebagian",
+    "bukti": "KasirRepository.UbahLamaInapAsync dan UbahLamaInapWindow (tombol Ubah Lama Inap di Kasir untuk ranap): ubah waktu masuk, waktu keluar dan lama tiap kamar, biaya = lama x trf_kamar, hanya sebelum tagihan atau nota tersimpan, hak billing_ranap, satu transaksi dengan kunci reg_periksa. Beda dari Java: baris dicari lewat kunci lengkap, pasien yang masih di kamar tidak diberi tanggal keluar otomatis, keluar tidak boleh lebih awal dari masuk. Tes fixture KasirUbahLamaInapTests lulus (hak, validasi, hitung ulang, nota ditolak). Klik UI dan data RS belum diuji."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnPenjab": {
+    "status": "sebagian",
+    "bukti": "Ganti poli/dokter/cara bayar dipetakan ke RegistrasiService.UbahAsync (batas 2x24 jam, tarif registrasi dihitung ulang saat poli berubah, dokter tindakan tidak ikut diganti). Java tidak punya batas waktu dan menimpa dokter tindakan. Di Billing tidak ada pintasan. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnDataObat": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnDataResepPulang": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnCariPeriksaLab": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnCariPeriksaLabPA": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnCariPeriksaLabMB": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnCariRadiologi": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnBayi|MnRawatJalan1": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnBayi|MnRawatInap1": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnBayi|MnInputObat1": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnBayi|MnInputResepPulang1": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnBayi|MnPeriksaRadiologi1": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnBayi|MnPeriksaLab1": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnBayi|MnTambahan1": {
+    "status": "sebagian",
+    "bukti": "Tambahan dan Potongan Biaya: PenyesuaianWindow dan KasirRepository.Penyesuaian (tambah, hapus, ditolak setelah nota tersimpan, ranap gabung ke ibu). Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnBayi|MnPotongan1": {
+    "status": "sebagian",
+    "bukti": "Tambahan dan Potongan Biaya: PenyesuaianWindow dan KasirRepository.Penyesuaian (tambah, hapus, ditolak setelah nota tersimpan, ranap gabung ke ibu). Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnBayi|MnObatLangsung1": {
+    "status": "sebagian",
+    "bukti": "Obat & BHP Langsung: TagihanObatLangsungWindow dan KasirRepository.ObatLangsung (simpan, hapus, hak billing, tolak bila nota sudah disimpan). Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnBayi|MnDataObat1": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnBayi|MnDataResepPulang1": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnBayi|MnReturJual1": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnBayi|MnCariPeriksaLab1": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|jPopupMenu1|MnBayi|MnCariRadiologi1": {
+    "status": "sebagian",
+    "bukti": "Pintasan dari billing ke layar lain tidak ada di Kasir Gramedika; fungsinya tersedia di modul asalnya (Rawat Jalan/Inap, Lab, Radiologi, Farmasi), dibuka dari menu Menu Utama. Billing Java membukanya untuk satu No.Rawat sekaligus. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|PopupPiutang|ppBersihkanPiutang": {
+    "status": "sebagian",
+    "bukti": "Java memakai tabel akun bayar/piutang multi baris (tbAkunBayar, tbAkunPiutang) dan bersihkan/cari akun. Gramedika memilih satu akun lewat kotak pilihan (AkunBayarBox, AkunPiutangBox) pada pelunasan; pembayaran beberapa akun dalam satu nota belum tersedia di UI. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "popup|keuangan/DlgBilingRanap.java|PopupBayar|ppBersihkanBayar": {
+    "status": "sebagian",
+    "bukti": "Java memakai tabel akun bayar/piutang multi baris (tbAkunBayar, tbAkunPiutang) dan bersihkan/cari akun. Gramedika memilih satu akun lewat kotak pilihan (AkunBayarBox, AkunPiutangBox) pada pelunasan; pembayaran beberapa akun dalam satu nota belum tersedia di UI. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRanap.java|BtnCloseIn": {
+    "status": "sebagian",
+    "bukti": "Obat & BHP Langsung: TagihanObatLangsungWindow dan KasirRepository.ObatLangsung (simpan, hapus, hak billing, tolak bila nota sudah disimpan). Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRanap.java|BtnSimpan2": {
+    "status": "sebagian",
+    "bukti": "Obat & BHP Langsung: TagihanObatLangsungWindow dan KasirRepository.ObatLangsung (simpan, hapus, hak billing, tolak bila nota sudah disimpan). Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRanap.java|BtnBatal1": {
+    "status": "sebagian",
+    "bukti": "Obat & BHP Langsung: TagihanObatLangsungWindow dan KasirRepository.ObatLangsung (simpan, hapus, hak billing, tolak bila nota sudah disimpan). Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRanap.java|BtnTambah": {
+    "status": "sebagian",
+    "bukti": "Tambahan dan Potongan Biaya: PenyesuaianWindow dan KasirRepository.Penyesuaian (tambah, hapus, ditolak setelah nota tersimpan, ranap gabung ke ibu). Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRanap.java|BtnKeluar1": {
+    "status": "sebagian",
+    "bukti": "Tambahan dan Potongan Biaya: PenyesuaianWindow dan KasirRepository.Penyesuaian (tambah, hapus, ditolak setelah nota tersimpan, ranap gabung ke ibu). Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRanap.java|BtnTambahPotongan": {
+    "status": "sebagian",
+    "bukti": "Tambahan dan Potongan Biaya: PenyesuaianWindow dan KasirRepository.Penyesuaian (tambah, hapus, ditolak setelah nota tersimpan, ranap gabung ke ibu). Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRanap.java|BtnKeluarPotongan": {
+    "status": "sebagian",
+    "bukti": "Tambahan dan Potongan Biaya: PenyesuaianWindow dan KasirRepository.Penyesuaian (tambah, hapus, ditolak setelah nota tersimpan, ranap gabung ke ibu). Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRanap.java|BtnSimpanUbahLama": {
+    "status": "sebagian",
+    "bukti": "KasirRepository.UbahLamaInapAsync dan UbahLamaInapWindow (tombol Ubah Lama Inap di Kasir untuk ranap): ubah waktu masuk, waktu keluar dan lama tiap kamar, biaya = lama x trf_kamar, hanya sebelum tagihan atau nota tersimpan, hak billing_ranap, satu transaksi dengan kunci reg_periksa. Beda dari Java: baris dicari lewat kunci lengkap, pasien yang masih di kamar tidak diberi tanggal keluar otomatis, keluar tidak boleh lebih awal dari masuk. Tes fixture KasirUbahLamaInapTests lulus (hak, validasi, hitung ulang, nota ditolak). Klik UI dan data RS belum diuji."
+  },
+  "aksi|keuangan/DlgBilingRanap.java|BtnKeluarUbahLama": {
+    "status": "sebagian",
+    "bukti": "KasirRepository.UbahLamaInapAsync dan UbahLamaInapWindow (tombol Ubah Lama Inap di Kasir untuk ranap): ubah waktu masuk, waktu keluar dan lama tiap kamar, biaya = lama x trf_kamar, hanya sebelum tagihan atau nota tersimpan, hak billing_ranap, satu transaksi dengan kunci reg_periksa. Beda dari Java: baris dicari lewat kunci lengkap, pasien yang masih di kamar tidak diberi tanggal keluar otomatis, keluar tidak boleh lebih awal dari masuk. Tes fixture KasirUbahLamaInapTests lulus (hak, validasi, hitung ulang, nota ditolak). Klik UI dan data RS belum diuji."
+  },
+  "aksi|keuangan/DlgBilingRanap.java|BtnCloseIn4": {
+    "status": "sebagian",
+    "bukti": "Ganti poli/dokter/cara bayar dipetakan ke RegistrasiService.UbahAsync (batas 2x24 jam, tarif registrasi dihitung ulang saat poli berubah, dokter tindakan tidak ikut diganti). Java tidak punya batas waktu dan menimpa dokter tindakan. Di Billing tidak ada pintasan. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRanap.java|BtnSimpan4": {
+    "status": "sebagian",
+    "bukti": "Ganti poli/dokter/cara bayar dipetakan ke RegistrasiService.UbahAsync (batas 2x24 jam, tarif registrasi dihitung ulang saat poli berubah, dokter tindakan tidak ikut diganti). Java tidak punya batas waktu dan menimpa dokter tindakan. Di Billing tidak ada pintasan. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRanap.java|btnPenjab": {
+    "status": "sebagian",
+    "bukti": "Ganti poli/dokter/cara bayar dipetakan ke RegistrasiService.UbahAsync (batas 2x24 jam, tarif registrasi dihitung ulang saat poli berubah, dokter tindakan tidak ikut diganti). Java tidak punya batas waktu dan menimpa dokter tindakan. Di Billing tidak ada pintasan. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRanap.java|BtnCari": {
+    "status": "sebagian",
+    "bukti": "Muat tagihan per No.Rawat: tombol Cari Tagihan di KasirView (KasirRepository). Perilaku pengisian ulang tanggal dan akun belum dibandingkan dengan Java. Analisis kode 21 Des 2026; belum diuji dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRanap.java|BtnView": {
+    "status": "sebagian",
+    "bukti": "Tampilan data pembayaran/tagihan mencakup bank HtH (BPD Jateng, Papua, Jabar, BRIVA, Mandiri) yang tidak ada di Gramedika (bridging Menu L ditunda). Bagian tagihan masuk dan piutang pasien tersedia lewat KasirRepository dan PiutangWindow. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRanap.java|BtnKeluar": {
+    "status": "sebagian",
+    "bukti": "Tombol keluar Java memeriksa hak billing dan status nota sebelum menutup. Gramedika menutup layar lewat tab atau menu; pemeriksaan yang setara belum ditelusuri. Analisis kode 21 Des 2026; belum diuji dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRanap.java|BtnCariBayar": {
+    "status": "sebagian",
+    "bukti": "Java memakai tabel akun bayar/piutang multi baris (tbAkunBayar, tbAkunPiutang) dan bersihkan/cari akun. Gramedika memilih satu akun lewat kotak pilihan (AkunBayarBox, AkunPiutangBox) pada pelunasan; pembayaran beberapa akun dalam satu nota belum tersedia di UI. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRanap.java|btnCariPiutang": {
+    "status": "sebagian",
+    "bukti": "Java memakai tabel akun bayar/piutang multi baris (tbAkunBayar, tbAkunPiutang) dan bersihkan/cari akun. Gramedika memilih satu akun lewat kotak pilihan (AkunBayarBox, AkunPiutangBox) pada pelunasan; pembayaran beberapa akun dalam satu nota belum tersedia di UI. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRanap.java|BtnSeek2": {
+    "status": "sebagian",
+    "bukti": "Pencarian di Billing Ranap (BtnSeek2); fungsinya belum dibaca, padanan di Gramedika belum dipastikan. Analisis kode 21 Des 2026; belum diuji dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRanap.java|chkRalan": {
+    "status": "kurang",
+    "bukti": "Kotak pilihan komponen nota (potongan, lab, tarif dokter, paramedis, radiologi, tambahan, obat, sarpras, administrasi) tidak ada di Kasir Gramedika; rincian ditampilkan dan dicetak lengkap. Efek persis di Java belum ditelusuri. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRanap.java|chkRanap": {
+    "status": "kurang",
+    "bukti": "Kotak pilihan komponen nota (potongan, lab, tarif dokter, paramedis, radiologi, tambahan, obat, sarpras, administrasi) tidak ada di Kasir Gramedika; rincian ditampilkan dan dicetak lengkap. Efek persis di Java belum ditelusuri. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRanap.java|BtnAll": {
+    "status": "sebagian",
+    "bukti": "Tampilan data pembayaran/tagihan mencakup bank HtH (BPD Jateng, Papua, Jabar, BRIVA, Mandiri) yang tidak ada di Gramedika (bridging Menu L ditunda). Bagian tagihan masuk dan piutang pasien tersedia lewat KasirRepository dan PiutangWindow. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "aksi|keuangan/DlgBilingRanap.java|BtnAll1": {
+    "status": "sebagian",
+    "bukti": "Java memakai tabel akun bayar/piutang multi baris (tbAkunBayar, tbAkunPiutang) dan bersihkan/cari akun. Gramedika memilih satu akun lewat kotak pilihan (AkunBayarBox, AkunPiutangBox) pada pelunasan; pembayaran beberapa akun dalam satu nota belum tersedia di UI. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
+  },
+  "jendela|keuangan/DlgBilingRanap.java|DlgBilingRanap": {
+    "status": "sebagian",
+    "bukti": "Jendela dipetakan ke KasirView, BillingParsialWindow dan service Kasir (nota, pelunasan, piutang, batal nota). Belum dibandingkan alur penuhnya dengan Java. Analisis kode 21 Des 2026; belum diuji di database atau UI dan belum dibandingkan langsung dengan Java."
   }
 }

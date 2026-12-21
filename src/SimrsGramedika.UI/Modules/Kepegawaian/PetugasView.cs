@@ -30,6 +30,7 @@ public sealed class PetugasView : PageView
     private readonly ComboBox _filterNikah = Ui.Choice(["Semua Status Nikah", "MENIKAH", "BELUM MENIKAH", "JANDA", "DUDHA", "JOMBLO"]);
     private readonly DataGrid _grid = new() { AutoGenerateColumns = false, IsReadOnly = true, SelectionMode = DataGridSelectionMode.Single, GridLinesVisibility = DataGridGridLinesVisibility.All, HeadersVisibility = DataGridHeadersVisibility.Column };
     private readonly ToggleButton _inputToggle;
+    private readonly TextBlock _jumlah = new() { VerticalAlignment = VerticalAlignment.Center };
     private IReadOnlyList<PetugasData> _rows = [];
     private string? _originalNip;
     private bool _loading;
@@ -73,7 +74,7 @@ public sealed class PetugasView : PageView
             Ui.Btn("Baru", (_, _) => New()),
             Ui.Btn("Ganti", async (_, _) => await SaveAsync(edit: true)),
             Ui.Btn("Hapus", async (_, _) => await DeactivateAsync()),
-            new TextBlock { Name = "RecordCount", VerticalAlignment = VerticalAlignment.Center });
+            _jumlah);
         actions.Margin = default;
         Build("Data Petugas", body, "Pilih pegawai untuk mengubah data. Petugas baru akan dibuat bersama data pegawai seperti DlgPetugas Khanza.",
             new StackPanel { Spacing = 2, Children = { search, actions } });
@@ -100,7 +101,7 @@ public sealed class PetugasView : PageView
             _rows = all.Where(p => (jk is null || p.JenisKelamin == jk)
                 && (darah is null || p.GolonganDarah == darah) && (nikah is null || p.StatusNikah == nikah)).ToList();
             _grid.ItemsSource = _rows;
-            this.FindControl<TextBlock>("RecordCount")!.Text = $"Record : {_rows.Count}";
+            _jumlah.Text = $"Record : {_rows.Count}";
         });
     }
 

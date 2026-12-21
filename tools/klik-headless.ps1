@@ -8,7 +8,9 @@
 param(
     [string]$MariaDb = (Join-Path $env:TEMP 'simrs-mariadb\mariadb-11.4.8-winx64'),
     [int]$Port = 33188,
-    [string]$Gambar = (Join-Path $env:TEMP 'simrs-klik-gambar')
+    [string]$Gambar = (Join-Path $env:TEMP 'simrs-klik-gambar'),
+    # Jalankan SemuaLayarTests (semua tile Menu Utama) alih-alih tes sementara; hasil di $Gambar\semua-layar.tsv.
+    [switch]$SemuaLayar
 )
 
 $ErrorActionPreference = 'Continue'
@@ -52,8 +54,9 @@ try {
     $env:ZZ_SHOTS = $Gambar
     $env:MSBuildEnableWorkloadResolver = 'false'
     dotnet test src\SimrsGramedika.Tests\SimrsGramedika.Tests.csproj -m:1 -p:UseSharedCompilation=false -p:NuGetAudit=false `
-        -nologo -v minimal --blame-hang-timeout 120s --filter 'FullyQualifiedName~ZzSementaraKlikTests' |
-        Select-String ' error |\[FAIL\]|Error Message|Exception|Passed!|Failed!|No test matches|at Simrs'
+        -nologo -v minimal --blame-hang-timeout $(if ($SemuaLayar) { '20m' } else { '120s' }) `
+        --filter $(if ($SemuaLayar) { 'FullyQualifiedName~SemuaLayarTests' } else { 'FullyQualifiedName~ZzSementaraKlikTests' }) |
+        Select-String ' error |tile bermasalah|^\s*[A-U]\t|\[FAIL\]|Error Message|Exception|Passed!|Failed!|No test matches|at Simrs'
     "Gambar: $Gambar"
 }
 finally {

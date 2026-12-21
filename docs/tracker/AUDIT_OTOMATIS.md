@@ -8,13 +8,13 @@ Cara membaca: [RANCANGAN_AUDIT.md](RANCANGAN_AUDIT.md).
 | Kelompok | Item | Persen |
 |---|---:|---:|
 | sudah dinilai manual | 1.509 | 10,3% |
-| tercakup mesin layar | 2.980 | 20,4% |
-| indikasi ada (tabel ditulis) | 1.039 | 7,1% |
-| indikasi sebagian | 180 | 1,2% |
-| indikasi kurang | 536 | 3,7% |
+| tercakup mesin layar | 2.800 | 19,2% |
+| indikasi ada (tabel ditulis) | 1.440 | 9,9% |
+| indikasi sebagian | 138 | 0,9% |
+| indikasi kurang | 177 | 1,2% |
 | cek manual: alur inti | 1.060 | 7,3% |
-| cek manual: lainnya | 6.906 | 47,2% |
-| prioritas rendah | 409 | 2,8% |
+| cek manual: lainnya | 7.070 | 48,4% |
+| prioritas rendah | 425 | 2,9% |
 | **Total** | **14.619** | **100%** |
 
 ## Antrean cek manual alur inti

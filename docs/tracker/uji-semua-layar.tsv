@@ -1,0 +1,1217 @@
+Menu	Key	Label	Status	Pesan
+A	btnAnalisaKamar	Informasi Kamar	OK	MenuAInformasiView
+A	BtnJadwal	Jadwal Praktek	OK	MenuAInformasiView
+A	btnRegistrasi	Registrasi	OK	RegistrasiView
+A	btnBookingPeriksa	Booking Periksa	OK	BookingMenuAView
+A	btnBookingRegistrasi	Booking Registrasi	OK	BookingMenuAView
+A	btnBookingMCUPerusahaan	Booking MCU Perusahaan	OK	BookingMenuAView
+A	btnIGD	IGD/UGD	OK	IgdView
+A	btnRalan	Tindakan Ralan	OK	TindakanRalanView
+A	btnPermintaanRanap	Permintaan Rawat Inap	OK	MenuAView
+A	btnKamarInap	Rawat Inap	OK	RawatInapView
+A	btnJadwalOperasi	Jadwal Operasi	OK	MenuAView
+A	btnPermintaanLab	Permintaan Lab PK	OK	PermintaanLabListView
+A	btnPermintaanLabPA	Permintaan Lab PA	OK	PermintaanLabListView
+A	btnPermintaanLabMB	Permintaan Lab MB	OK	PermintaanLabListView
+A	btnPermintaanRadiologi	Permintaan Radiologi	OK	PermintaanRadiologiListView
+A	btnPermintaanLayananProgramKFR	Permintaan Layanan Program KFR	OK	MenuAView
+A	BtnDpjp	DPJP Ranap	OK	RanapMenuView
+A	btnRanap	Tindakan Ranap	OK	RanapMenuView
+A	btnTagihanOperasi	Operasi/VK	OK	RanapMenuView
+A	btnRujukPasien	Rujukan Keluar	OK	RanapMenuView
+A	btnRujukMasuk	Rujukan Masuk	OK	RanapMenuView
+A	btnBeriObat	Beri Obat/BHP	OK	RanapMenuView
+A	btnResepPulang	Resep Pulang	OK	MenuAView
+A	btnResepObat	No. Resep	OK	NoResepView
+A	btnDiet	Diet Pasien	OK	MenuAView
+A	btnSkriningRawatJalan	Skrining Rawat Jalan	OK	MenuAView
+A	btnDeteksiDiniCorona	Deteksi Dini Corona	OK	MenuAView
+A	btnLaboratorium	Periksa Lab PK	OK	PeriksaLabListView
+A	btnLaboratoriumPA	Periksa Lab PA	OK	PeriksaLabListView
+A	btnLaboratoriumMB	Periksa Lab MB	OK	PeriksaLabListView
+A	btnPeriksaRadiologi	Periksa Radiologi	OK	PeriksaRadiologiListView
+A	btnKasir	Rawat Jalan	OK	KasirView
+A	btnDeposit	Deposit Pasien	OK	MenuAView
+A	btnPerkiraanBiayaRanap	Perkiraan Biaya Ranap	OK	MenuAView
+B	btnBarcodeRalan	Rawat Jalan	OK	BarcodeView
+B	btnBarcodeRanap	Rawat Inap	OK	BarcodeView
+B	btnLabKeslingPelanggan	Pelanggan Lab Kesling	OK	MasterView
+B	btnLabKeslingSampelBakuMutu	Master Sampel Lab Kesling	OK	MasterView
+B	btnLabKeslingParameterPengujian	Parameter Pengujian Lab Kesling	OK	MasterView
+B	btnLabKeslingNilaiNormalBakuMutu	Nilai Normal Baku Mutu Lab Kesling	OK	MasterView
+B	btnLabKeslingPermintaanPengujianSampel	Permintaan Pengujian Sampel Lab Kesling	OK	LabKeslingStageView
+B	btnLabKeslingPengujianSampelTidakDapatDilayani	Sampel Pengujian Lab Kesling Tidak Dapat Dilayani	OK	LabKeslingStageView
+B	btnLabKeslingPengujianSampelDapatDilayani	Sampel Pengujian Lab Kesling Dapat Dilayani	OK	LabKeslingStageView
+B	btnLabKeslingPenugasanPengujianSampel	Data Penugasan Pengujian Sampel Lab Kesling	OK	LabKeslingStageView
+B	btnLabKeslingHasilPengujianSampel	Data Hasil Pengujian Sampel Lab Kesling	OK	LabKeslingStageView
+B	btnLabKeslingVerifikasiPengujianSampel	Data Verifikasi Pengujian Sampel Lab Kesling	OK	LabKeslingStageView
+B	btnLabKeslingValidasiPengujianSampel	Data Validasi Pengujian Sampel Lab Kesling	OK	LabKeslingStageView
+B	btnLabKeslingRekapPelayanan	Rekap Pelayanan Lab Kesling	OK	LabKeslingStageView
+B	btnLabKeslingPembyaranPengujianSampel	Pembayaran Pengujian Sampel Lab Kesling	OK	LabKeslingStageView
+B	btnLabKeslingRekapPembayaran	Rekap Pembayaran Lab Kesling	OK	LabKeslingStageView
+C	btnPegawai	Petugas	OK	PetugasView
+C	btnDokter	Dokter	OK	MasterView
+C	btnBarcode	Barcode Presensi	OK	MasterView
+C	btnSidikJari	Sidik Jari	OK	MasterView
+C	btnJamPresensi	Jam Presensi	OK	MasterView
+C	btnJadwalPegawai	Jadwal Pegawai	OK	MasterView
+C	btnJadwalTambahan	Jadwal Tambahan	OK	MasterView
+C	btnRekapHarian	Presensi Harian	OK	MasterView
+C	btnRekapBulanan	Presensi Bulanan	OK	MasterView
+C	btnTemporaryPresensi	Temporary Presensi	OK	MasterView
+C	btnPengajuanCuti	Pengajuan Cuti	OK	MasterView
+C	btnRekapPresensi	Rekap Kehadiran	OK	ReportView
+C	btnRekapPresensi2	Rekap Kehadiran 2	OK	ReportView
+C	btnPenggajian	Kepegawaian & Gaji	OK	PenggajianView
+C	btnMasterBerkasPegawai	Master Berkas Pegawai	OK	MasterView
+C	btnBerkasPegawai	Berkas Kepegawaian	OK	MasterView
+C	btnRiwayatJabatan	Riwayat Jabatan	OK	MasterView
+C	btnRiwayatPendidikan	Riwayat Pendidikan	OK	MasterView
+C	btnRiwayatNaikGaji	Riwayat Naik Gaji	OK	MasterView
+C	btnKegiatanIlmiah	Kegiatan Ilmiah & Pelatihan	OK	MasterView
+C	btnRiwayatPenghargaan	Riwayat Penghargaan	OK	MasterView
+C	btnRiwayatSuratPeringatan	Riwayat Surat Peringatan	OK	MasterView
+C	btnRiwayatPenelitian	Riwayat Penelitian	OK	MasterView
+C	btnSMS	SMS Gateway	OK	MasterView
+C	btnJenisCideraK3	Jenis Cidera K3	OK	MasterView
+C	btnPenyebabKecelakaanK3	Penyebab Kecelakaan K3	OK	MasterView
+C	btnJenisLukaK3	Jenis Luka K3	OK	MasterView
+C	btnLokasiKejadianK3	Lokasi Kejadian K3	OK	MasterView
+C	btnDampakCideraK3	Dampak Cidera K3	OK	MasterView
+C	btnJenisPekerjaanK3	Jenis Pekerjaan K3	OK	MasterView
+C	btnBagianTubuhK3	Bagian Tubuh K3	OK	MasterView
+C	btnPeristiwaK3	Peristiwa K3	OK	MasterView
+C	btnJenisCideraK3PerTahun	Jenis Cidera K3 Per Tahun	OK	ReportView
+C	btnPenyebabKecelakaanK3PerTahun	Penyebab Kecelakaan K3 Per Tahun	OK	ReportView
+C	btnJenisLukaK3PerTahun	Jenis Luka K3 Per Tahun	OK	ReportView
+C	btnLokasiKejadianK3PerTahun	Lokasi Kejadian K3 Per Tahun	OK	ReportView
+C	btnDampakCideraK3PerTahun	Dampak Cidera K3 Per Tahun	OK	ReportView
+C	btnJenisPekerjaanK3PerTahun	Jenis Pekerjaan K3 Per Tahun	OK	ReportView
+C	btnBagianTubuhK3PerTahun	Bagian Tubuh K3 Per Tahun	OK	ReportView
+C	btnAuditKepatuhanAPD	Audit Kepatuhan APD	OK	MasterView
+C	btnAuditCuciTanganMedis	Audit Cuci Tangan Medis	OK	MasterView
+C	btnRuangAuditKepatuhan	Ruang/Unit Audit Kepatuhan	OK	MasterView
+C	btnAuditPembuanganLimbah	Audit Pembuangan Limbah	OK	MasterView
+C	btnAuditPembuanganBendaTajam	Audit Pembuangan Benda Tajam & Jarum	OK	MasterView
+C	btnAuditPenangananDarah	Audit Penanganan Darah	OK	MasterView
+C	btnAuditPengelolaanLinenKotor	Audit Pengelolaan Linen Kotor	OK	MasterView
+C	btnAuditPenempatanPasien	Audit Penempatan Pasien	OK	MasterView
+C	btnAuditKamarJenazah	Audit Kamar Jenazah	OK	MasterView
+C	btnAuditBundleIADP	Audit Bundle IADP	OK	MasterView
+C	btnAuditBundleIDO	Audit Bundle IDO	OK	MasterView
+C	btnAuditFasilitasKebersihanTangan	Audit Fasilitas Kebersihan Tangan	OK	MasterView
+C	btnAuditFasilitasAPD	Audit Fasilitas APD	OK	MasterView
+C	btnAuditPembuanganLimbahCairInfeksius	Audit Pembuangan Limbah Cair Infeksius	OK	MasterView
+C	btnAuditSterilisasiAlat	Audit Sterilisasi Alat	OK	MasterView
+C	btnAuditBundleISK	Audit Bundle ISK	OK	MasterView
+C	btnAuditBundlePLABSI	Audit Bundle PLABSI	OK	MasterView
+C	btnAuditBundleVAP	Audit Bundle VAP	OK	MasterView
+C	btnSKPKategoriPenilaian	Kategori Pengkajian SKP	OK	MasterView
+C	btnSKPKriteriaPenilaian	Kriteria Pengkajian SKP	OK	MasterView
+C	btnSKPPenilaianPegawai	Pengkajian SKP Petugas/Dokter	OK	SkpPenilaianView
+C	btnSKPRekapitulasiPenilaian	Rekapitulasi Pengkajian SKP	OK	SkpRekapView
+D	btnAsalHibah	Asal Hibah	OK	MasterView
+D	btnIndustriFarmasi	Industri Farmasi	OK	MasterView
+D	btnSuplier	Suplier Obat/Alkes/BHP	OK	MasterView
+D	btnSatuan	Satuan Barang	OK	MasterView
+D	btnMetodeRacik	Metode Racik	OK	MasterView
+D	btnKonversi	Konversi Satuan	OK	MasterView
+D	btnJnsBarang	Jenis Obat, Alkes & BHP	OK	MasterView
+D	btnKategoriBarang	Kategori Obat, Alkes & BHP	OK	MasterView
+D	btnGolonganBarang	Golongan Obat, Alkes & BHP	OK	MasterView
+D	btnObat	Obat, Alkes & BHP	OK	MasterView
+D	btnOpname	Stok Opname Obat & BHP	OK	StokTransaksiView
+D	btnMutasiBarang	Mutasi Obat & BHP	OK	StokTransaksiView
+D	btnPermintaanStokObatPasien	Permintaan Stok Obat Pasien	OK	PermintaanStokPasienView
+D	btnPermintaanResepPulang	Permintaan Resep Pulang	OK	ReportView
+D	btnStokObatPasien	Stok Obat Pasien	OK	MasterView
+D	btnPermintaanMedis	Permintaan Obat & BHP	OK	StokTransaksiView
+D	btnRingkasanPermintaanMedis	Ringkasan Permintaan Obat & BHP	OK	ReportView
+D	btnPengajuanBarangMedis	Pengajuan Obat & BHP	OK	ReportView
+D	btnRingkasanPengajuanMedis	Ringkasan Pengajuan Obat & BHP	OK	ReportView
+D	btnSuratPemesananMedis	Surat Pemesanan Obat & BHP	OK	ReportView
+D	btnRingkasanPemesananMedis	Ringkasan Pemesanan Obat & BHP	OK	ReportView
+D	btnPembelian	Pengadaan Obat & BHP	OK	PembelianView
+D	btnRingkasanPembelianMedis	Ringkasan Pengadaan Obat & BHP	OK	ReportView
+D	btnPemesanan	Penerimaan Obat & BHP	OK	PenerimaanView
+D	btnRingkasanPenerimaanMedis	Ringkasan Penerimaan Obat & BHP	OK	ReportView
+D	btnHibahObatBHP	Hibah Obat & BHP	OK	ReportView
+D	btnRingkasanHibahMedis	Ringkasan Hibah Obat & BHP	OK	ReportView
+D	btnPenjualan	Penjualan Obat & BHP	BUTUH_SETELAN	Gagal memuat katalog barang: Pengaturan Jual Bebas belum lengkap atau PPN obat aktif.
+D	btnRingkasanPenjualanMedis	Ringkasan Penjualan Obat & BHP	OK	ReportView
+D	btnRingkasanBeriObat	Ringkasan Beri Obat & BHP	OK	ReportView
+D	btnDaftarPermintaanResep	Daftar Resep Dokter	OK	DaftarResepView
+D	btnPiutang	Piutang Obat & BHP	OK	PiutangObatView
+D	btnRingkasanPiutangObat	Ringkasan Piutang Obat & BHP	OK	ReportView
+D	btnStokKeluarMedis	Stok Keluar Medis	OK	StokTransaksiView
+D	btnRingkasanStokKeluarObat	Ringkasan Stok Keluar Obat & BHP	OK	ReportView
+D	btnReturBeli	Retur Ke Suplier	OK	ReturBeliView
+D	btnRingkasanReturSuplierObat	Ringkasan Retur Suplier Obat & BHP	OK	ReportView
+D	btnReturJual	Retur Dari Pembeli	OK	ReturJualView
+D	btnRingkasanReturJualObat	Ringkasan Retur Pembeli Obat & BHP	OK	ReportView
+D	btnReturPasien	Retur Obat Ranap	OK	MasterView
+D	btnReturPiutang	Retur Piutang Pembeli	OK	ReportView
+D	btnPengambilanUTD	Pengambilan BHP UTD	OK	ReportView
+D	btnKeuntungan	Keuntungan Penjualan	OK	ReportView
+D	btnKeuntunganObatRanap	Keuntungan Beri Obat 	OK	ReportView
+D	btnKeuntunganObat2	Keuntungan Beri Obat 2	OK	ReportView
+D	btnSirkulasi	Sirkulasi Obat, Alkes & BHP	OK	ReportView
+D	btnSirkulasi2	Sirkulasi Obat, Alkes & BHP 2	OK	ReportView
+D	btnSirkulasi3	Sirkulasi Obat, Alkes & BHP 3	OK	ReportView
+D	btnSirkulasiObat4	Sirkulasi Obat, Alkes & BHP 4	OK	ReportView
+D	btnSirkulasiObat5	Sirkulasi Obat, Alkes & BHP 5	OK	ReportView
+D	btnSirkulasiObat6	Sirkulasi Obat, Alkes & BHP 6	OK	ReportView
+D	btnObatPerTanggal	Obat/Alkes/BHP Per Tanggal	OK	ReportView
+D	btnPenjualanPerTanggal	Penjualan Bebas Per Tanggal	OK	ReportView
+D	btnRiwayatBarangMedis	Riwayat Obat, Alkes & BHP	OK	ReportView
+D	btnDaruratStok	Darurat Stok	OK	ReportView
+D	btnPenggunaObatResep	Pengguna Obat/Alkes/BHP Resep	OK	ReportView
+D	btnRekapPenerimaanObat	Rekap Penerimaan Obat & BHP	OK	ReportView
+D	btnDataBatch	Data Batch	OK	ReportView
+D	btnRiwayatBatch	Riwayat Batch	OK	ReportView
+D	btnKegiatanFarmasi	Kegiatan Farmasi	OK	ReportView
+D	btnPPNObat	PPN Obat	OK	ReportView
+D	btnKadaluarsaBatch	Kadaluarsa Batch	OK	ReportView
+D	btnSisaStok	Sisa Stok	OK	ReportView
+D	btnObatPerResep	Obat Per Resep	OK	ReportView
+D	btn10BesarObatPoli	10 Obat Terbanyak Poli	OK	ReportView
+D	btnRekapObatPoli	Rekap Obat Per Poli	OK	ReportView
+D	btnRekapObatPasien	Rekap Obat Per Pasien	OK	ReportView
+D	btnVerifikasiPenerimaanFarmasi	Verifikasi Penerimaan Obat/Alkes/BHP	OK	ReportView
+D	btnPenggunaanBHPOK	Penggunaan BHP OK/VK	OK	ReportView
+D	btnResepLuar	Resep Luar	OK	ReportView
+D	btnStokAkhirFarmasiPerTanggal	Stok Akhir Farmasi Per Tanggal	OK	ReportView
+D	btnTelaahResep	Pengkajian Resep & Obat	OK	MasterView
+D	btnRingkasanBiayaObatPasienPerTanggal	Ringkasan Biaya Obat Pasien Per Tanggal	OK	ReportView
+D	btnNilaiPenerimaanVendorFarmasiPerBulan	Nilai Penerimaan Vendor Farmasi Per Bulan	OK	ReportView
+D	btnObatBHPTidakBergerak	Obat/Alkes/BHP Tidak Bergerak	OK	ReportView
+E	btnJenisIpsrs	Jenis Barang Non Medis	OK	MasterView
+E	btnBarangIpsrs	Barang Non Medis	OK	MasterView
+E	btnSuplierIPSRS	Suplier Non Medis	OK	MasterView
+E	btnPermintaanNonMedis	Permintaan Barang Non Medis	OK	LogistikDokumenView
+E	btnRekapPermintaanNonMedis	Ringkasan Permintaan Barang Non Medis	OK	ReportView
+E	btnPengajuanBarangNonMedis	Pengajuan Barang Non Medis	OK	LogistikDokumenView
+E	btnRingkasanPengajuanNonMedis	Ringkasan Pengajuan Non Medis	OK	ReportView
+E	btnSuratPemesananNonMedis	Surat Pemesanan Barang Non Medis	OK	LogistikDokumenView
+E	btnRingkasanPemesananNonMedis	Ringkasan Pemesanan Non Medis	OK	ReportView
+E	btnPembelianIpsrs	Pengadaan Barang Non Medis	OK	LogistikPengadaanView
+E	btnRingkasanPengadaanNonMedis	Ringkasan Pengadaan Non Medis	OK	ReportView
+E	btnPenerimaanNonMedis	Penerimaan Barang Non Medis	OK	LogistikPenerimaanView
+E	btnRingkasanPenerimaanNonMedis	Ringkasan Penerimaan Non Medis	OK	ReportView
+E	btnHibahNonMedis	Hibah Non Medis	OK	LogistikHibahView
+E	btnPengeluaranIpsrs	Stok Keluar Non Medis	OK	LogistikStokKeluarView
+E	btnRingkasanStokKeluarNonMedis	Ringkasan Stok Keluar Non Medis	OK	ReportView
+E	btnReturBarangNonMedis	Retur Ke Suplier Non Medis	OK	LogistikReturBeliView
+E	btnRingkasanReturSuplierNonMedis	Ringkasan Retur Suplier Non Medis	OK	ReportView
+E	btnRiwayatBarangNonMedis	Riwayat Barang Non Medis	OK	ReportView
+E	btnRBiayaIpsrs	Biaya Pengadaan Non Medis	OK	ReportView
+E	btnRHMasukIpsrs	Rekap Pengadaan Non Medis	OK	ReportView
+E	btnRHKeluarIpsrs	Rekap Stok Keluar Non Medis	OK	ReportView
+E	btnPengambilanPenunjangUTD	Pengambilan UTD	OK	ReportView
+E	btnPengadaanIPSRSPerTanggal	Pengadaan Non Medis Per Tanggal	OK	ReportView
+E	btnStokKeluarIPSRSPerTanggal	Stok Keluar Non Medis Per Tanggal	OK	ReportView
+E	btnRekapPenerimaanNonMedis	Rekap Penerimaan Non Medis	OK	ReportView
+E	btnOpnameIPSRS	Stok Opname Non Medis	OK	LogistikOpnameView
+E	btnSirkulasiNonMedis	Sirkulasi Non Medis	OK	ReportView
+E	btnSirkulasiNonMedis2	Sirkulasi Non Medis 2	OK	ReportView
+E	btnVerifikasiPenerimaanLogistik	Verifikasi Penerimaan Non Medis	OK	ReportView
+E	btnNilaiPenerimaanVendorNonMedisPerBulan	Nilai Penerimaan Vendor Non Medis Per Bulan	OK	ReportView
+F	btnBarangDapur	Barang Dapur	OK	MasterView
+F	btnOpnameDapur	Stok Opname Barang Dapur	OK	LogistikOpnameView
+F	btnSuplierDapur	Suplier Dapur	OK	MasterView
+F	btnPengajuanBarangDapur	Pengajuan Barang Dapur	OK	LogistikDokumenView
+F	btnRingkasanPengajuanDapur	Ringkasan Pengajuan Dapur	OK	ReportView
+F	btnSuratPemesananDapur	Surat Pemesanan Barang Dapur	OK	LogistikDokumenView
+F	btnRingkasanPemesananDapur	Ringkasan Pemesanan Dapur	OK	ReportView
+F	btnPembelianDapur	Pengadaan Barang Dapur	OK	LogistikPengadaanView
+F	btnRingkasanPengadaanDapur	Ringkasan Pengadaan Dapur	OK	ReportView
+F	btnPenerimaanBarangDapur	Penerimaan Barang Dapur	OK	LogistikPenerimaanView
+F	btnRingkasanPenerimaanDapur	Ringkasan Penerimaan Dapur	OK	ReportView
+F	btnHibahDapur	Hibah Barang Dapur	OK	LogistikHibahView
+F	btnPengeluaranDapur	Stok Keluar Dapur	OK	LogistikStokKeluarView
+F	btnRingkasanStokKeluarDapur	Ringkasan Stok Keluar Dapur	OK	ReportView
+F	btnReturBarangDapur	Retur Ke Suplier Dapur	OK	LogistikReturBeliView
+F	btnRingkasanReturBeliDapur	Ringkasan Retur Suplier Dapur	OK	ReportView
+F	btnRiwayatBarangDapur	Riwayat Barang Dapur	OK	ReportView
+F	btnPermintaanDapur	Permintaan Barang Dapur	OK	LogistikDokumenView
+F	btnRBiayaDapur	Biaya Pengadaan Dapur	OK	ReportView
+F	btnRekapPengadaanDapur	Rekap Pengadaan Dapur	OK	ReportView
+F	btnStokKeluarDapurPerTanggal	Stok Keluar Dapur Per Tanggal	OK	ReportView
+F	btnSirkulasiDapur	Sirkulasi Barang Dapur	OK	ReportView
+F	btnSirkulasiDapur2	Sirkulasi Barang Dapur 2	OK	ReportView
+F	btnVerifikasiPenerimaanDapur	Verifikasi Penerimaan Dapur	OK	ReportView
+F	btnNilaiPenerimaanVendorDapurPerBulan	Nilai Penerimaan Vendor Dapur Per Bulan	OK	ReportView
+G	btnJenisInventaris	Jenis Inventaris	OK	MasterView
+G	btnKategoriInventaris	Kategori Inventaris	OK	MasterView
+G	btnMerkInventaris	Merk Inventaris	OK	MasterView
+G	btnRuangInventaris	Ruang Inventaris	OK	MasterView
+G	btnProdusenInventaris	Produsen Inventaris	OK	MasterView
+G	btnBarangInventaris	Koleksi Inventaris	OK	ReportView
+G	btnInventaris	Data Inventaris	OK	ReportView
+G	btnSirkulasiInventaris	Sirkulasi Inventaris	OK	ReportView
+G	btnPermintaanPerbaikanInventaris	Permintaan Perbaikan Inventaris	OK	ReportView
+G	btnPerbaikanInventaris	Perbaikan Inventaris	OK	ReportView
+G	btnPemeliharaanInventaris	Pemeliharaan Inventaris	OK	ReportView
+G	btnPengajuanAsetInventaris	Pengajuan Aset/Inventaris	OK	ReportView
+G	btnRekapPengajuanAsetDepartemen	Rekap Pengajuan Aset Departemen	OK	ReportView
+G	btnSuplierInventaris	Suplier Aset/Inventaris	OK	MasterView
+G	btnPengadaanAset	Pengadaan Aset/Inventaris	OK	ReportView
+G	btnPenerimaanAset	Penerimaan Aset/Inventaris	OK	ReportView
+G	btnHibahAsetInventaris	Hibah Aset/Inventaris	OK	ReportView
+G	btnPemeliharaanGedung	Pemeliharaan Gedung	OK	MasterView
+G	btnBarangCSSD	Barang CSSD	OK	MasterView
+G	btnSirkulasiInventarisCSSD	Sirkulasi CSSD	OK	ReportView
+G	btnPemakaianAirPDAM	Pemakaian Air PDAM	OK	MasterView
+G	btnPemakaianAirTanah	Pemakaian Air Tanah	OK	MasterView
+G	btnLimbahB3Medis	Limbah Padat B3 Medis	OK	MasterView
+G	btnLimbahB3MedisCair	Limbah Cair B3 Medis	OK	MasterView
+G	btnLimbahDomestik	Limbah Padat Domestik	OK	MasterView
+G	btnMutuAirLimbah	Mutu Air Limbah	OK	MasterView
+G	btnPestControl	Pest Control	OK	MasterView
+H	btnJenisParkir	Jenis Parkir	OK	JenisParkirView
+H	btnBarcodeParkir	Barcode Parkir	OK	MasterView
+H	btnParkirMasuk	Parkir Masuk	OK	ParkirMasukView
+I	btnTagihanPoli	Harian Dokter Poli	OK	ReportView
+I	btnHarianKamar	Harian Kamar	OK	ReportView
+I	btnTagihanDokter	Harian Dokter Ralan	OK	ReportView
+I	btnTagihanObatPoli	Obat Per Poli	OK	ReportView
+I	btnTagihanObatBangsal	Obat Per Kamar	OK	ReportView
+I	btnObatPasienRalan	Obat Per Dokter Ralan	OK	ReportView
+I	btnObatPasienRanap	Obat Per Dokter Ranap	OK	ReportView
+I	btnObatPasienPeresep	Obat Per Dokter Peresep	OK	ReportView
+I	btnObatPerCaraBayar	Obat Per Cara Bayar	OK	ReportView
+I	btnDetailTindakan	Detail Tindakan	OK	ReportView
+I	btnJMDetailDokter	Detail JM Dokter	OK	ReportView
+I	btnJMDetailDokter2	Detail JM Dokter 2	OK	ReportView
+I	btnRHDOkter	Harian Dokter	OK	ReportView
+I	btnRBDokter	Bulanan Dokter	OK	ReportView
+I	btnRekapJasaDokter	Rekap JM Dokter	OK	ReportView
+I	btnRekapBiayaRegistrasi	Rekap Biaya Registrasi	OK	ReportView
+I	btnRHParamedis	Harian Paramedis	OK	ReportView
+I	btnRBParamedis	Bulanan Paramedis	OK	ReportView
+I	btnRHJasaSarana	Harian Jasa Sarana	OK	ReportView
+I	btnRBJasaSarana	Bulanan Jasa Sarana	OK	ReportView
+I	btnRHKSO	Harian KSO	OK	ReportView
+I	btnRBKSO	Bulanan KSO	OK	ReportView
+I	btnRHMenejemen	Harian Menejemen	OK	ReportView
+I	btnRBMenejemen	Bulanan Menejemen	OK	ReportView
+I	btnRHPaketBHP	Harian BHP Medis/Paket Obat	OK	ReportView
+I	btnRBPaketBHP	Bulanan BHP Medis/Paket Obat	OK	ReportView
+I	btnRingkasanTindakanRalan	Ringkasan Tindakan	OK	ReportView
+I	btnfee_visit_dokter	Fee Visit Dokter	OK	ReportView
+I	btnfee_bacaan_ekg	Fee Bacaan EKG	OK	ReportView
+I	btnfee_rujukan_rontgen	Fee Rujukan Rontgen	OK	ReportView
+I	btnfee_rujukan_ranap	Fee Rujukan Ranap	OK	ReportView
+I	btnfee_ralan	Fee Periksa Ralan	OK	ReportView
+I	btnDetailVKOK	Detail VK & OK	OK	ReportView
+I	btnJasaTindakanPasien	Jasa Tindakan Pasien	OK	ReportView
+I	btnRingkasanJasaTindakanPasien	Ringkasan Jasa Tindakan Pasien	OK	ReportView
+I	btnRalanMasuk	Pembayaran Ralan	OK	ReportView
+I	btnRanapMasuk	Pembayaran Ranap	OK	ReportView
+I	btnLihatPiutang	Piutang Pasien	OK	ReportView
+I	btnPiutangRalan	Piutang Ralan	OK	ReportView
+I	btnPiutangRanap	Piutang Ranap	OK	ReportView
+I	btnTagihanRalanPerhari	Rekap Pembayaran Ralan	OK	ReportView
+I	btnTagihanRanapPerhari	Rekap Pembayaran Ranap	OK	ReportView
+I	btnPembayaranPerUnit	Pembayaran Per Unit	OK	ReportView
+I	btnRekapPembayaranPerUnit	Rekap Pembayaran Per Unit	OK	ReportView
+I	btnTagihanMasuk	Tagihan Masuk	OK	ReportView
+I	btnTambahanBiaya	Tambahan Biaya Pasien	OK	ReportView
+I	btnPotonganBiaya	Potongan Biaya Pasien	OK	ReportView
+I	btnRekapPoliAnak	Rekap Poli Anak	OK	ReportView
+I	btnRekapPershift	Rekap Uang Pershift	OK	ReportView
+I	btnPaymentPoint	Payment Point	OK	ReportView
+I	btnPaymentPoint2	Payment Point 2	OK	ReportView
+I	btnPembayaranAkunBayar	Pembayaran Per Akun Bayar	OK	ReportView
+I	btnPembayaranAkunBayar2	Pembayaran Per Akun Bayar 2	OK	ReportView
+I	btnPembayaranAkunBayar3	Pembayaran Per Akun Bayar 3	OK	ReportView
+I	btnPembayaranAkunBayar4	Pembayaran Per Akun Bayar 4	OK	ReportView
+I	btnPembayaranAkunBayar5	Pembayaran Per Akun Bayar 5	OK	ReportView
+I	btnPiutangPerAkunPiutang	Piutang Per Akun Piutang	OK	ReportView
+I	btnPendapatanPerAkun	Pendapatan Per Akun Rekening	OK	ReportView
+I	btnPendapatanPerAkunClosing	Pendapatan Per Akun Closing	OK	ReportView
+J	btnICD9	ICD 9	OK	MasterView
+J	btnICD	ICD 10	OK	MasterView
+J	btnPenyakitPD3I	Penyakit AFP & PD3I	OK	MasterView
+J	btnSurveilansPD3I	Surveilans AFP & PD3I	OK	ReportView
+J	btnSurveilansRalan	Surveilans Ralan	OK	ReportView
+J	btnSurveilansRanap	Surveilans Ranap	OK	ReportView
+J	btnPnyTakMenularRalan	Pny Tdk Menular Ralan	OK	ReportView
+J	btnPnyTakMenularRanap	Pny Tdk Menular Ranap	OK	ReportView
+J	btnPnyMenularRalan	Pny Menular Ralan	OK	ReportView
+J	btnPnyMenularRanap	Pny Menular Ranap	OK	ReportView
+J	btnObatPenyakit	Obat Penyakit	OK	MasterView
+J	btnFrekuensiRalan	Frekuensi Penyakit Ralan	OK	ReportView
+J	btnFrekuensiRanap	Frekuensi Penyakit Ranap	OK	ReportView
+J	btnKunjunganRalan	Kunjungan Ralan	OK	ReportView
+J	btnKunjunganRanap	Kunjungan Ranap	OK	ReportView
+J	btnKedatanganPasienPerJam	Kedatangan Pasien Per Jam	OK	ReportView
+J	btnRekapKunjungan	Rekap Kunjungan	OK	ReportView
+J	btnKunjunganLabRalan	Kunjungan Lab Ralan	OK	ReportView
+J	btnKunjunganLabRanap	Kunjungan Lab Ranap	OK	ReportView
+J	btnKunjunganRadRalan	Kunjungan Radiologi Ralan	OK	ReportView
+J	btnKunjunganRadRanap	Kunjungan Radiologi Ranap	OK	ReportView
+J	btnSensusHarianPoli	Sensus Harian Poli	OK	ReportView
+J	btnSensusHarianRalan	Sensus Harian Ralan	OK	ReportView
+J	btnRl13KetersediaanKamar	RL 1.3 Ketersediaan Tempat Tidur	OK	ReportView
+J	btnRl32	RL 3.2 Rawat Darurat	OK	ReportView
+J	btnRl33	RL 3.3 Gigi dan Mulut	OK	ReportView
+J	btnRl34	RL 3.4 Kebidanan	OK	ReportView
+J	btnRl36	RL 3.6 Pembedahan	OK	ReportView
+J	btnRl37	RL 3.7 Radiologi	OK	ReportView
+J	btnRl38	RL 3.8 Laboratorium	OK	ReportView
+J	btnRl4a	RL 4A Morbiditas Ranap	OK	ReportView
+J	btnRl4b	RL 4B Morbiditas Ralan	OK	ReportView
+J	btnRl4asebab	RL 4A Sebab Morbiditas Ranap	OK	ReportView
+J	btnRl4bsebab	RL 4B Sebab Morbiditas Ralan	OK	ReportView
+J	btnLamaPelayananRalan	Lama Pelayanan Ralan	OK	ReportView
+J	btnLamaPelayananApotek	Lama Pelayanan Apotek	OK	ReportView
+J	btnLamaPelayananRadiologi	Lama Pelayanan Radiologi	OK	ReportView
+J	btnLamaPelayananLab	Lama Pelayanan Lab PK	OK	ReportView
+J	btnLamaPelayananLabPA	Lama Pelayanan Lab PA	OK	ReportView
+J	btnLamaPelayananLabMB	Lama Pelayanan Lab MB	OK	ReportView
+J	btnLamaPelayananPoli	Lama Pelayanan Poli	OK	ReportView
+J	btnLamaPenyiapanRM	Lama Penyiapan RM	OK	ReportView
+J	btnLamaPelayananPasien	Lama Pelayanan Pasien	OK	ReportView
+J	btnLamaOperasi	Lama Operasi	OK	ReportView
+J	btnLamaPelayananCSSD	Lama Pelayanan CSSD	OK	ReportView
+J	btnDosisRadiologi	Dosis Radiologi	OK	ReportView
+J	btnHarianHAIs	Harian HAIs	OK	ReportView
+J	btnHarianHAIs2	Harian HAIs 2	OK	ReportView
+J	btnBulananHAIs	Bulanan HAIs	OK	ReportView
+J	btnHAIsBangsal	HAIs Per Kamar/Bangsal	OK	ReportView
+J	btnHitungBor	Hitung BOR	OK	ReportView
+J	btnHitungAlos	Hitung ALOS	OK	ReportView
+J	btnPembatalanPeriksaDokter	Pembatalan Periksa Per Dokter	OK	ReportView
+J	btnCekEntryRalan	Cek Entry Ralan	OK	ReportView
+J	btnRanapPerRuang	Ranap Per Ruang	OK	ReportView
+J	btnPoliAsalPasienRanap	Poli Asal Pasien Ranap	OK	ReportView
+J	btnDokterAsalPasienRanap	Dokter Asal Pasien Ranap	OK	ReportView
+J	btnPenyakitRanapCaraBayar	Penyakit Ranap Per Cara Bayar	OK	ReportView
+J	btnRekapLabPerTahun	Rekap Lab Per Tahun	OK	ReportView
+J	btnPerujukLabPerTahun	Perujuk Lab Per Tahun	OK	ReportView
+J	btnRekapRadiologiPerTahun	Rekap Radiologi Per Tahun	OK	ReportView
+J	btnPerujukRadiologiPerTahun	Perujuk Radiologi Per Tahun	OK	ReportView
+J	btnJumlahPorsiDiet	Rekap Bulanan Porsi Diet	OK	ReportView
+J	btnJumlahMacamDiet	Rekap Bulanan Macam Diet	OK	ReportView
+J	btnRekapPermintaanDiet	Rekap Permintaan Diet	OK	ReportView
+J	btnSisaDietPasien	Sisa Diet Pasien	OK	ReportView
+J	btnDataSITT	Data TB	OK	ReportView
+J	btnRekapMutasiBerkas	Rekap Mutasi Berkas	OK	ReportView
+J	btnSkriningRalanPernapasanPerTahun	Skrining Pernapasan Ralan Per Tahun	OK	ReportView
+J	btnKunjunganBangsalTahun	Masuk Ruang Per Tahun	OK	ReportView
+J	btnKIPPasienRanap	KIP Pasien Ranap	OK	ReportView
+J	btnKIPPasienRalan	KIP Pasien Ralan	OK	ReportView
+J	btnDaftarPasienRanap	Daftar Pasien Ranap	OK	ReportView
+J	btnAnggotaMiliterDirawat	Anggota TNI Dirawat	OK	ReportView
+J	btnDaftarPasienRanapTNI	Daftar Pasien Ranap TNI	OK	ReportView
+J	btnAnggotaPolriDirawat	Anggota POLRI Dirawat	OK	ReportView
+J	btnDaftarPasienRanapPolri	Daftar Pasien Ranap POLRI	OK	ReportView
+J	btnLaporanPenyakitPolri	Laporan Penyakit POLRI	OK	ReportView
+J	btnLaporanPenyakitTNI	Laporan Penyakit TNI	OK	ReportView
+J	btnJumlahPengunjungRalanPolri	Jumlah Pengunjung Ralan POLRI	OK	ReportView
+J	btnJumlahPengunjungRalanTNI	Jumlah Pengunjung Ralan TNI	OK	ReportView
+J	btnRegistrasiPoliPerTanggal	Registrasi Poli Per Tanggal	OK	ReportView
+J	btnLaporanTahunanIRJ	Laporan Tahunan IRJ	OK	ReportView
+J	btnLaporanBulananIRJ	Laporan Bulanan IRJ	OK	LaporanMenuView
+J	btnLaporanTahunanIGD	Laporan Tahunan IGD	OK	ReportView
+J	btnBulananKlasifikasiPasienRanap	Bulanan Klasifikasi Pasien Ranap	OK	ReportView
+J	btnHarianKlasifikasiPasienRanap	Harian Klasifikasi Pasien Ranap	OK	ReportView
+J	btnKlasifikasiPasienPerRuang	Klasifikasi Pasien Per Ruang	OK	ReportView
+J	btnDemografiUmurKunjungan	Demografi Umur Kunjungan	OK	ReportView
+J	btnStatusDataRM	Status Data RM	OK	ReportView
+J	btnKepatuhanKelengkapanKeselamatanBedah	Kepatuhan Kelengkapan Keselamatan Bedah	OK	ReportView
+J	btnOperasiPerBulan	Operasi Per Bulan	OK	ReportView
+J	btnLaporanTahunanPenolakanAnjuranMedis	Laporan Tahunan Penolakan Anjuran Medis	OK	ReportView
+J	btnPemeriksaanFisikRalanPerPenyakit	Pemeriksaan Fisik Ralan Per Penyakit	OK	ReportView
+J	btnDataSasaranUsiaProduktif	Data Sasaran Usia Produktif	OK	ReportView
+J	btnDataSasaranUsiaLansia	Data Sasaran Usia Lansia	OK	ReportView
+K	btnKamar	Kamar	OK	MasterView
+K	btnTindakanRalan	Tarif Ralan	OK	MasterView
+K	btnTindakanRanap	Tarif Ranap	OK	MasterView
+K	btnTarifLab	Tarif Lab	OK	MasterView
+K	btnTarifRadiologi	Tarif Radiologi	OK	MasterView
+K	btnPaketOperasi	Tarif Operasi/VK	OK	MasterView
+K	btnTarifUtd	Tarif UTD	OK	MasterView
+K	btnSetTarifOnline	Set Tarif Online	OK	MasterView
+K	btnCaraBayar	Asuransi/Askes/Jenis Bayar	OK	MasterView
+K	btnRekening	Akun Rekening	OK	MasterView
+K	btnRekeningTahun	Rekening Tahun	OK	MasterView
+K	btnSaldoAkunPerBulan	Saldo Akun Per Bulan	OK	ReportView
+K	btnakun_bayar	Akun Bayar	OK	MasterView
+K	btnAkunBayarHutang	Akun Bayar Hutang	OK	MasterView
+K	btnAkunPiutang	Akun Piutang	OK	MasterView
+K	btnAkunPenagihanPiutang	Akun Penagihan Piutang	OK	MasterView
+K	btnAkunAsetInventaris	Akun Jenis Aset/Inventaris	OK	MasterView
+K	btnPengaturanRekening	Pengaturan Rekening	OK	ReportView
+K	btnKategoriPengeluaranHarian	Kategori Pengeluaran Harian	OK	MasterView
+K	btnPengeluaran	Pengeluaran Harian	OK	ReportView
+K	btnKategoriPemasukanLian	Kategori Pemasukan Lain-lain	OK	MasterView
+K	btnPemasukanLain	Pemasukan Lain-Lain	OK	ReportView
+K	btnKategoriPiutangJasaPerusahaan	Kategori Piutang Jasa Perusahaan	OK	MasterView
+K	btnPiutangJasaPerusahaan	Piutang Jasa Perusahaan	OK	PiutangJasaPerusahaanView
+K	btnPiutangJasaPerusahaanBelumLunas	Piutang Jasa Perusahaan Belum Lunas	OK	ReportView
+K	btnBayarPiutangJasaPerusahaan	Bayar Piutang Jasa Perusahaan	OK	BayarPiutangJasaPerusahaanView
+K	btnRincianPiutangPasien	Rincian Piutang Pasien	OK	ReportView
+K	btnPiutangBelumLunas	Piutang Belum Lunas	OK	ReportView
+K	btnPiutangObatBelumLunas	Piutang Obat & BHP Belum Lunas	OK	ReportView
+K	btnPiutangPerCaraBayar	Piutang Per Cara Bayar	OK	ReportView
+K	btnNilaiPiutangPerJenisBayarPerBulan	Nilai Piutang Per Cara Bayar Per Bulan	OK	ReportView
+K	btnRingkasanPiutangPerJenisBayar	Ringkasan Piutang Per Cara Bayar	OK	ReportView
+K	btnPenagihanPiutangPasien	Penagihan Piutang Pasien	OK	ReportView
+K	btnValidasiPenagihanPiutang	Validasi Penagihan Piutang	OK	ReportView
+K	btnRVPPiutangBPJS	RVP Piutang BPJS	OK	ReportView
+K	btnKlaimRawatJalan	Klaim Rawat Jalan	OK	ReportView
+K	btnBayarPiutang	Bayar Piutang	OK	ReportView
+K	btnOmsetPenerimaan	Penerimaan/Omset/Kas Masuk	OK	ReportView
+K	btnPengembalianDepositPasien	Pengembalian Deposit Pasien	OK	ReportView
+K	btnPendapatanPerCaraBayar	Pendapatan Per Cara Bayar	OK	ReportView
+K	btnPembayaranBankJateng	Pembayaran Bank Jateng	OK	ReportView
+K	btnPembayaranBRIVA	Pembayaran BRIVA	OK	ReportView
+K	btnPembayaranBankPapua	Pembayaran Bank Papua	OK	ReportView
+K	btnPembayaranBankJabar	Pembayaran Bank Jabar	OK	ReportView
+K	btnPembayaranBankMandiri	Pembayaran Bank Mandiri	OK	ReportView
+K	btnPembayaranPihakKe3BankMandiri	Pembayaran Pihak Ke 3 Bank Mandiri	OK	ReportView
+K	btnRingkasanHutangVendorFarmasi	Ringkasan Hutang Vendor Farmasi	OK	ReportView
+K	btnHutangObat	Hutang Obat & BHP	OK	ReportView
+K	btnTagihanHutangObat	Titip Faktur/Tagihan Obat & BHP	OK	TitipFakturView
+K	btnValidasiTagihanObatBHP	Validasi Titip Faktur/Tagihan Obat & BHP	OK	ValidasiTagihanView
+K	btnbayar_pemesanan	Bayar Pesan Obat/BHP	OK	BayarPemesananView
+K	btnRingkasanHutangVendorBarangNonMedis	Ringkasan Hutang Vendor Non Medis	OK	ReportView
+K	btnHutangNonMedis	Hutang Non Medis	OK	ReportView
+K	btnTagihanHutangNonMedis	Titip Faktur/Tagihan Non Medis	OK	TitipFakturView
+K	btnValidasiTagihanNonMedis	Validasi Titip Faktur/Tagihan Non Medis	OK	ValidasiTagihanView
+K	btnBayarPesanNonMedis	Bayar Pesan Non Medis	OK	BayarPemesananView
+K	btnHutangAsetInventaris	Hutang Aset/Inventaris	OK	ReportView
+K	btnTagihanHutangAset	Titip Faktur/Tagihan Aset/Inventaris	OK	TitipFakturView
+K	btnValidasiTagihanAset	Validasi Titip Faktur/Tagihan Aset/Inventaris	OK	ValidasiTagihanView
+K	btnBayarPemesananInventaris	Bayar Pesan Aset/Inventaris	OK	BayarPemesananView
+K	btnRingkasanHutangVendorAsetInventaris	Ringkasan Hutang Vendor Aset/Inventaris	OK	ReportView
+K	btnRingkasanHutangVendorBarangDapur	Ringkasan Hutang Vendor Dapur	OK	ReportView
+K	btnHutangDapur	Hutang Barang Dapur	OK	ReportView
+K	btnTagihanHutangDapur	Titip Faktur/Tagihan Dapur	OK	TitipFakturView
+K	btnValidasiTagihanDapur	Validasi Titip Faktur/Tagihan Dapur	OK	ValidasiTagihanView
+K	btnBayarPesanDapur	Bayar Pesan Dapur	OK	BayarPemesananView
+K	btnPeminjamPiutang	Peminjam Piutang	OK	MasterView
+K	btnPiutangLainLain	Piutang Peminjaman Uang	OK	ReportView
+K	btnPiutangPeminjamanUangBelumLunas	Piutang Peminjaman Uang Belum Lunas	OK	ReportView
+K	btnBayarPiutangLainLain	Bayar Piutang Peminjaman Uang	OK	ReportView
+K	btnPemberiHutangLain	Pemberi Hutang Lain	OK	MasterView
+K	btnBebanHutangLain	Beban Hutang Lain	OK	BebanHutangLainView
+K	btnRingkasanBebanHutangLain	Ringkasan Beban Hutang Lain	OK	ReportView
+K	btnBayarBebanHutangLain	Bayar Beban Hutang Lain	OK	BayarBebanHutangLainView
+K	btnBayarJMDokter	Bayar JM Dokter	OK	BayarJMDokterView
+K	btnPengajuanBiayaKuangan	Pengajuan Biaya	OK	MasterView
+K	btnPersetujuanPengajuanBiaya	Persetujuan Pengajuan Biaya	OK	MasterView
+K	btnValidasiPersetujuanPengajuanBiaya	Validasi Persetujuan Pengajuan Biaya	OK	ReportView
+K	btnRekapPengajuanBiaya	Rekap Pengajuan Biaya	OK	ReportView
+K	btnPengeluaranPengeluaran	Pengeluaran-pengeluaran/Kas Keluar	OK	ReportView
+K	btnPostingJurnal	Posting Jurnal	OK	PostingJurnalView
+K	btnJurnalHarian	Jurnal Harian	OK	ReportView
+K	btnBubes	Buku Besar	OK	ReportView
+K	btnCashFlow	Cash Flow	OK	ReportView
+K	btnLabaRugi	Keuangan	OK	ReportView
+L	btnCekBPJSKartu	Cek No.Kartu VClaim	DIALOG	Cek No.Kartu VClaim
+L	btnCekBPJSNik	Cek NIK VClaim	DIALOG	Cek NIK VClaim
+L	btnCekBPJSSKDP	Cek SKDP VClaim	DIALOG	Cek SKDP VClaim
+L	btnCekBPJSRiwayatRujukanPCare	Riwayat Rujukan PCare di VClaim	DIALOG	Riwayat Rujukan PCare di VClaim
+L	btnCekBPJSRiwayatRujukanRS	Riwayat Rujukan RS di VClaim	DIALOG	Riwayat Rujukan RS di VClaim
+L	btnCekBPJSTanggalRujukan	Tanggal Rujukan di VClaim	DIALOG	Tanggal Rujukan di VClaim
+L	btnCekBPJSNomorRujukanPCare	Cek No.Rujukan PCare di VClaim	DIALOG	Cek No.Rujukan PCare di VClaim
+L	btnCekBPJSNomorRujukanRS	Cek No.Rujukan RS di VClaim	DIALOG	Cek No.Rujukan RS di VClaim
+L	btnCekBPJSRujukanKartuPCare	Cek Rujukan Kartu PCare di VClaim	DIALOG	Cek Rujukan Kartu PCare di VClaim
+L	btnCekBPJSRujukanKartuRS	Cek Rujukan Kartu RS di VClaim	DIALOG	Cek Rujukan Kartu RS di VClaim
+L	btnBPJSHistoriPelayanan	Histori Pelayanan BPJS	DIALOG	Histori Pelayanan BPJS
+L	btnCekBPJSDiagnosa	Referensi Diagnosa VClaim	DIALOG	Referensi Diagnosa VClaim
+L	btnCekBPJSPoli	Referensi Poli VClaim	DIALOG	Referensi Poli VClaim
+L	btnMapingPoliBPJS	Mapping Poli VClaim	DIALOG	Mapping Poli VClaim
+L	btnCekBPJSFaskes	Referensi Faskes VClaim	DIALOG	Referensi Faskes VClaim
+L	btnCekReferensiProsedurBPJS	Referensi Prosedur VClaim	DIALOG	Referensi Prosedur VClaim
+L	btnCekReferensiKelasRawatBPJS	Referensi Kelas Rawat VClaim	DIALOG	Referensi Kelas Rawat VClaim
+L	btnCekReferensiDokterBPJS	Referensi Dokter VClaim	DIALOG	Referensi Dokter VClaim
+L	btnCekReferensiSpesialistikBPJS	Referensi Spesialistik VClaim	DIALOG	Referensi Spesialistik VClaim
+L	btnCekReferensiRuangRawatBPJS	Referensi Ruang Rawat VClaim	DIALOG	Referensi Ruang Rawat VClaim
+L	btnCekReferensiCaraKeluarBPJS	Referensi Cara Keluar VClaim	DIALOG	Referensi Cara Keluar VClaim
+L	btnCekReferensiPascaPulangBPJS	Referensi Pasca Pulang VClaim	DIALOG	Referensi Pasca Pulang VClaim
+L	btnCekReferensiPropinsiBPJS	Referensi Propinsi VClaim	DIALOG	Referensi Propinsi VClaim
+L	btnCekReferensiKabupatenBPJS	Referensi Kabupaten VClaim	DIALOG	Referensi Kabupaten VClaim
+L	btnCekReferensiKecamatanBPJS	Referensi Kecamatan VClaim	DIALOG	Referensi Kecamatan VClaim
+L	btnCekReferensiDokterDPJPBPJS	Referensi Dokter DPJP VClaim	DIALOG	Referensi Dokter DPJP VClaim
+L	btnBPJSReferensiDiagnosaPRB	Referensi Diagnosa PRB VClaim	DIALOG	Referensi Diagnosa PRB VClaim
+L	btnBPJSReferensiObatPRB	Referensi Obat PRB VClaim	DIALOG	Referensi Obat PRB VClaim
+L	btnBPJSProgramPRB	Program PRB di VClaim	DIALOG	Program PRB di VClaim
+L	btnBPJSPotensiPRB	Potensi PRB di VClaim	DIALOG	Potensi PRB di VClaim
+L	btnMappingDokterDPJPVClaim	Mapping Dokter DPJP VClaim	DIALOG	Mapping Dokter DPJP VClaim
+L	btnBPJSSEP	Data Bridging SEP VClaim	DIALOG	Data Bridging SEP VClaim
+L	btnCekSEP	Cek Nomor SEP	DIALOG	Cek Nomor SEP
+L	btnRujukanKeluarBPJS	Data Rujukan Keluar VClaim	DIALOG	Data Rujukan Keluar VClaim
+L	btnMonitoringKlaim	Monitoring Verifikasi Klaim BPJS	DIALOG	Monitoring Verifikasi Klaim BPJS
+L	btnBPJSSuratKontrol	Surat Kontrol VClaim	DIALOG	Surat Kontrol VClaim
+L	btnBPJSSuratPRI	Surat PRI VClaim	DIALOG	Surat PRI VClaim
+L	btnBPJSSuplesiJasaRaharja	Suplesi Jasa Raharja di VClaim	DIALOG	Suplesi Jasa Raharja di VClaim
+L	btnBPJSDataIndukKecelakaan	Data Induk Kecelakaan VClaim	DIALOG	Data Induk Kecelakaan VClaim
+L	btnBPJSDataSEPInternal	Data SEP Internal VClaim	DIALOG	Data SEP Internal VClaim
+L	btnBPJSKlaimJasaRaharja	Klaim Jaminan Jasa Raharja VClaim	DIALOG	Klaim Jaminan Jasa Raharja VClaim
+L	btnBPJSPasienFinger	Pasien Finger Print VClaim	DIALOG	Pasien Finger Print VClaim
+L	btnBPJSRujukanKhusus	Rujukan Khusus VClaim	DIALOG	Rujukan Khusus VClaim
+L	btnBPJSReferensiPoliHFIS	Referensi Poli HFIS	DIALOG	Referensi Poli HFIS
+L	btnBPJSReferensiDokterHFIS	Referensi Dokter HFIS	DIALOG	Referensi Dokter HFIS
+L	btnBPJSReferensiJadwalHFIS	Referensi Jadwal HFIS	DIALOG	Referensi Jadwal HFIS
+L	btnBPJSTaskIDMobileJKN	Task ID Mobile JKN	DIALOG	Task ID Mobile JKN
+L	btnBPJSAntreanPerTanggalMobileJKN	Antrean Per Tanggal Mobile JKN	DIALOG	Antrean Per Tanggal Mobile JKN
+L	btnBPJSReferensiDPHOApotek	Referensi DPHO Apotek BPJS	DIALOG	Referensi DPHO Apotek BPJS
+L	btnBPJSReferensiPoliApotek	Referensi Poli Apotek BPJS	DIALOG	Referensi Poli Apotek BPJS
+L	btnBPJSReferensiFaskesApotek	Referensi Faskes Apotek BPJS	DIALOG	Referensi Faskes Apotek BPJS
+L	btnBPJSReferensiSpesialistikApotek	Referensi Spesialistik Apotek BPJS	DIALOG	Referensi Spesialistik Apotek BPJS
+L	btnBPJSReferensiSettingPPKApotek	Referensi Setting PPK Apotek BPJS	DIALOG	Referensi Setting PPK Apotek BPJS
+L	btnBPJSReferensiObatApotek	Referensi Obat Apotek BPJS	DIALOG	Referensi Obat Apotek BPJS
+L	btnBPJSMapingObatApotek	Mapping Obat Apotek BPJS	DIALOG	Mapping Obat Apotek BPJS
+L	btnBPJSKunjunganSEPApotek	Pencarian SEP Apotek BPJS	DIALOG	Pencarian SEP Apotek BPJS
+L	btnBPJSMonitoringKlaimApotek	Monitoring Klaim Apotek BPJS	DIALOG	Monitoring Klaim Apotek BPJS
+L	btnBPJSDaftarPelayananObatApotek	Daftar Pelayanan Obat Apotek BPJS	DIALOG	Daftar Pelayanan Obat Apotek BPJS
+L	btnBPJSRiwayatPelayananObatApotek	Riwayat Pelayanan Obat Apotek BPJS	DIALOG	Riwayat Pelayanan Obat Apotek BPJS
+L	btnBPJSRekapPesertaPRBObatApotek	Rekap Peserta PRB Apotek BPJS	DIALOG	Rekap Peserta PRB Apotek BPJS
+L	btnBPJSResepObatApotek	Resep Obat Apotek BPJS	DIALOG	Resep Obat Apotek BPJS
+L	btnObatApolApotekBPJS	Obat ApOL Apotek BPJS	DIALOG	Obat ApOL Apotek BPJS
+L	btnPermintaanResepIterasiApotekBPJS	Permintaan Resep Iterasi Apotek BPJS	DIALOG	Permintaan Resep Iterasi Apotek BPJS
+L	btnMappingProsedurSmartKlaimBPJS	Mapping Prosedur Smart Klaim BPJS	DIALOG	Mapping Prosedur Smart Klaim BPJS
+L	btnMappingPenyakitSmartKlaimBPJS	Mapping Penyakit Smart Klaim BPJS	DIALOG	Mapping Penyakit Smart Klaim BPJS
+L	btnKirimFHIRSmartKlaimBPJS	Kirim FHIR Smart Klaim BPJS	DIALOG	Kirim FHIR Smart Klaim BPJS
+L	btnRiwayatPerawatanICare	Riwayat Perawatan ICare BPJS	DIALOG	Riwayat Perawatan ICare BPJS
+L	btnReklasifikasiRalan	Reklasifikasi Ralan	DIALOG	Reklasifikasi Ralan
+L	btnReklasifikasiRanap	Reklasifikasi Ranap	DIALOG	Reklasifikasi Ranap
+L	btnAplicareReferensiKamar	Referensi Kamar Aplicare	DIALOG	Referensi Kamar Aplicare
+L	btnAplicareKetersediaanKamar	Ketersediaan Kamar Aplicare	DIALOG	Ketersediaan Kamar Aplicare
+L	btnInaCBGCoderNIK	Coder NIK INACBG	DIALOG	Coder NIK INACBG
+L	btnInaCBGKlaimBaruOtomatis	Klaim Baru Otomatis INACBG	DIALOG	Klaim Baru Otomatis INACBG
+L	btnInaCBGKlaimBaruManual	Klaim Baru Manual INACBG	DIALOG	Klaim Baru Manual INACBG
+L	btnInaCBGKlaimBaruManual2	Klaim Baru Manual INACBG 2	DIALOG	Klaim Baru Manual INACBG 2
+L	btnReferensiKamarInhealth	Referensi Ruang Rawat Inhealth	DIALOG	Referensi Ruang Rawat Inhealth
+L	btnCekInhealthPoli	Referensi Poli Inhealth	DIALOG	Referensi Poli Inhealth
+L	btnMappingPoliInhealth	Mapping Poli Inhealth	DIALOG	Mapping Poli Inhealth
+L	btnMappingDokterInhealth	Mapping Dokter Inhealth	DIALOG	Mapping Dokter Inhealth
+L	btnMappingTindakanRalanInhealth	Tarif Ralan Inhealth	DIALOG	Tarif Ralan Inhealth
+L	btnMappingTindakanRanapInhealth	Tarif Ranap Inhealth	DIALOG	Tarif Ranap Inhealth
+L	btnMappingTindakanRadiologiInhealth	Tarif Radiologi Inhealth	DIALOG	Tarif Radiologi Inhealth
+L	btnMappingTindakanLaboratInhealth	Tarif Laborat Inhealth	DIALOG	Tarif Laborat Inhealth
+L	btnMappingTindakanOperasiInhealth	Tarif Operasi Inhealth	DIALOG	Tarif Operasi Inhealth
+L	btnCekInhealthFaskes	Referensi Faskes Inhealth	DIALOG	Referensi Faskes Inhealth
+L	btnCekEligibilitasInhealth	Cek Eligibilitas Inhealth	DIALOG	Cek Eligibilitas Inhealth
+L	btnInhealthSJP	Data Bridging SJP Inhealth	DIALOG	Data Bridging SJP Inhealth
+L	btnKirimTagihanInheath	Tagihan Inhealth	DIALOG	Tagihan Inhealth
+L	btnCekPCareDiagnosa	Referensi Diagnosa PCare	DIALOG	Referensi Diagnosa PCare
+L	btnCekPCareKesadaran	Referensi Kesadaran PCare	DIALOG	Referensi Kesadaran PCare
+L	btnPCareReferensiDokter	Referensi Dokter PCare	DIALOG	Referensi Dokter PCare
+L	btnPCareReferensiPoli	Referensi Poli PCare	DIALOG	Referensi Poli PCare
+L	btnPCareReferensiProvider	Referensi Provider PCare	DIALOG	Referensi Provider PCare
+L	btnPCareReferensiStatusPulang	Referensi Stts Pulang PCare	DIALOG	Referensi Stts Pulang PCare
+L	btnPCareReferensiSpesialis	Referensi Spesialis PCare	DIALOG	Referensi Spesialis PCare
+L	btnPCareReferensiSubspesialis	Referensi Subspesialis PCare	DIALOG	Referensi Subspesialis PCare
+L	btnPCareReferensiSarana	Referensi Sarana PCare	DIALOG	Referensi Sarana PCare
+L	btnPCareReferensiAlergi	Referensi Alergi PCare	DIALOG	Referensi Alergi PCare
+L	btnPCareReferensiPrognosa	Referensi Prognosa PCare	DIALOG	Referensi Prognosa PCare
+L	btnPCareReferensiKhusus	Referensi Khusus PCare	DIALOG	Referensi Khusus PCare
+L	btnPCareReferensiObat	Referensi Obat PCare	DIALOG	Referensi Obat PCare
+L	btnPCareReferensiTindakan	Referensi Tindakan PCare	DIALOG	Referensi Tindakan PCare
+L	btnCekPCareTACC	Referensi TACC PCare	DIALOG	Referensi TACC PCare
+L	btnPCareFaskesSubspesialis	Faskes Subspesialis PCare	DIALOG	Faskes Subspesialis PCare
+L	btnPCareFaskesAlihRawat	Faskes Alih Rawat PCare	DIALOG	Faskes Alih Rawat PCare
+L	btnPCareFaskesThalasemia	Faskes Thalasemia & Hemofili PCare	DIALOG	Faskes Thalasemia & Hemofili PCare
+L	btnPCareMapingObat	Mapping Obat PCare	DIALOG	Mapping Obat PCare
+L	btnPCareMapingTindakan	Tarif Ralan PCare	DIALOG	Tarif Ralan PCare
+L	btnPCareMapingTindakanRanap	Tarif Ranap PCare	DIALOG	Tarif Ranap PCare
+L	btnPCareMapingDokter	Mapping Dokter PCare	DIALOG	Mapping Dokter PCare
+L	btnPCareMapingPoli	Mapping Poli PCare	DIALOG	Mapping Poli PCare
+L	btnPCareClubProlanis	Club Prolanis PCare	DIALOG	Club Prolanis PCare
+L	btnPCareKegiatanKelompok	Kegiatan Kelompok PCare	DIALOG	Kegiatan Kelompok PCare
+L	btnPCarePesertaKegiatanKelompok	Peserta Keg Kelompok PCare	DIALOG	Peserta Keg Kelompok PCare
+L	btnPCareCekKartu	Cek No.Kartu PCare	DIALOG	Cek No.Kartu PCare
+L	btnPCarePendaftaran	Data Pendaftaran PCare	DIALOG	Data Pendaftaran PCare
+L	btnCekPCareRujukan	Cek Rujukan PCare	DIALOG	Cek Rujukan PCare
+L	btnPCareBeriObat	Pemberian Obat PCare	DIALOG	Pemberian Obat PCare
+L	btnPCareBeriTindakan	Pemberian Tindakan PCare	DIALOG	Pemberian Tindakan PCare
+L	btnCekSisruteFaskes	Referensi Faskes Sisrute	DIALOG	Referensi Faskes Sisrute
+L	btnCekSisruteAlasanRujuk	Referensi Alasan Rujuk Sisrute	DIALOG	Referensi Alasan Rujuk Sisrute
+L	btnCekSisruteDiagnosa	Referensi Diagnosa Sisrute	DIALOG	Referensi Diagnosa Sisrute
+L	btnRujukanMasukSisrute	Rujukan Masuk Sisrute	DIALOG	Rujukan Masuk Sisrute
+L	btnRujukanKeluarSisrute	Rujukan Keluar Sisrute	DIALOG	Rujukan Keluar Sisrute
+L	btnSiranapKetersediaanKamar	Ketersediaan Kamar SIRANAP	DIALOG	Ketersediaan Kamar SIRANAP
+L	btnPasienCorona	Pasien Corona	DIALOG	Pasien Corona
+L	btnDiagnosaPasienCorona	Diagnosa Pasien Corona	DIALOG	Diagnosa Pasien Corona
+L	btnPerawatanPasienCorona	Perawatan Pasien Corona	DIALOG	Perawatan Pasien Corona
+L	btnReferensiPendaftaranMobileJKN	Referensi Pendaftaran Mobile JKN	DIALOG	Referensi Pendaftaran Mobile JKN
+L	btnBatalPendaftaranMobileJKN	Batal Pendaftaran Mobile JKN	DIALOG	Batal Pendaftaran Mobile JKN
+L	btnAkunRekeningHtHBankJateng	Host To Host Bank Jateng	DIALOG	Host To Host Bank Jateng
+L	btnAkunRekeningHtHBankJabar	Host To Host Bank Jabar	DIALOG	Host To Host Bank Jabar
+L	btnIntegrasiBRIApi	Integrasi BRI API	DIALOG	Integrasi BRI API
+L	btnAkunRekeningHtHBankPapua	Host To Host Bank Papua	DIALOG	Host To Host Bank Papua
+L	btnHostToHostBankMandiri	Host To Host Bank Mandiri	DIALOG	Host To Host Bank Mandiri
+L	btnMandiriMetodePembayaran	Metode Pembayaran Bank Mandiri	DIALOG	Metode Pembayaran Bank Mandiri
+L	btnMandiriBankTujuanTRansfer	Bank Tujuan Transfer Bank Mandiri	DIALOG	Bank Tujuan Transfer Bank Mandiri
+L	btnMandiriKodeTransaksiTujuanTRansfer	Kode Transaksi Tujuan Transfer Bank Mandiri	DIALOG	Kode Transaksi Tujuan Transfer Bank Mandiri
+L	btnReferensiDokterSatuSehat	Referensi Praktisi Satu Sehat	DIALOG	Referensi Praktisi Satu Sehat
+L	btnReferensiPasienSatuSehat	Referensi Pasien Satu Sehat	DIALOG	Referensi Pasien Satu Sehat
+L	btnMappingOrganisasiSatuSehat	Mapping Organisasi Satu Sehat	DIALOG	Mapping Organisasi Satu Sehat
+L	btnMappingLokasiSatuSehat	Mapping Lokasi Satu Sehat	DIALOG	Mapping Lokasi Satu Sehat
+L	btnMappingVaksinSatuSehat	Mapping Vaksin Satu Sehat	DIALOG	Mapping Vaksin Satu Sehat
+L	btnKirimEncounterSatuSehat	Kirim Encounter Satu Sehat	DIALOG	Kirim Encounter Satu Sehat
+L	btnKirimConditionSatuSehat	Kirim Condition Satu Sehat	DIALOG	Kirim Condition Satu Sehat
+L	btnKirimObservationTTVSatuSehat	Kirim Observation-TTV Satu Sehat	DIALOG	Kirim Observation-TTV Satu Sehat
+L	btnKirimProcedureSatuSehat	Kirim Procedure Satu Sehat	DIALOG	Kirim Procedure Satu Sehat
+L	btnKirimVaksinSatuSehat	Kirim Imunisasi Satu Sehat	DIALOG	Kirim Imunisasi Satu Sehat
+L	btnKirimClinicalImpressionSatuSehat	Kirim Clinical Impression Satu Sehat	DIALOG	Kirim Clinical Impression Satu Sehat
+L	btnKirimDietSatuSehat	Kirim Diet Satu Sehat	DIALOG	Kirim Diet Satu Sehat
+L	btnMappingObatSatuSehat	Mapping Obat/Alkes/BHP Satu Sehat	DIALOG	Mapping Obat/Alkes/BHP Satu Sehat
+L	btnKirimMedicationSatuSehat	Kirim Medication Satu Sehat	DIALOG	Kirim Medication Satu Sehat
+L	btnKirimMedicationRequestSatuSehat	Kirim Medication Request Satu Sehat	DIALOG	Kirim Medication Request Satu Sehat
+L	btnKirimMedicationDispenseSatuSehat	Kirim Medication Dispense Satu Sehat	DIALOG	Kirim Medication Dispense Satu Sehat
+L	btnKirimMedicationStatementSatuSehat	Kirim Medication Statement Satu Sehat	DIALOG	Kirim Medication Statement Satu Sehat
+L	btnKirimQRTelaahFarmasiSatuSehat	Kirim Q.R. Telaah Farmasi Satu Sehat	DIALOG	Kirim Q.R. Telaah Farmasi Satu Sehat
+L	btnKirimAllergiSatuSehat	Kirim Allergy Intolerance Satu Sehat	DIALOG	Kirim Allergy Intolerance Satu Sehat
+L	btnMapingTarifTindakanRalanKPTLSatuSehat	Mapping Tindakan Ralan KPTL Satu Sehat	DIALOG	Mapping Tindakan Ralan KPTL Satu Sehat
+L	btnMapingTarifTindakanRanapKPTLSatuSehat	Mapping Tindakan Ranap KPTL Satu Sehat	DIALOG	Mapping Tindakan Ranap KPTL Satu Sehat
+L	btnMapingTarifTindakanRadiologiKPTLSatuSehat	Mapping Tindakan Radiologi KPTL Satu Sehat	DIALOG	Mapping Tindakan Radiologi KPTL Satu Sehat
+L	btnMapingTarifTindakanLabKPTLSatuSehat	Mapping Tindakan Lab KPTL Satu Sehat	DIALOG	Mapping Tindakan Lab KPTL Satu Sehat
+L	btnMapingTarifTindakanOperasiKPTLSatuSehat	Mapping Tindakan Operasi KPTL Satu Sehat	DIALOG	Mapping Tindakan Operasi KPTL Satu Sehat
+L	btnMapingTarifKamarKPTLSatuSehat	Mapping Tarif Kamar KPTL Satu Sehat	DIALOG	Mapping Tarif Kamar KPTL Satu Sehat
+L	btnBridgingCompositionRMESatuSehat	Kirim Composition Satu Sehat	DIALOG	Kirim Composition Satu Sehat
+L	btnBridgingTTESatuSehat	Bridging TTE Satu Sehat	DIALOG	Bridging TTE Satu Sehat
+L	btnMappingRadiologiSatuSehat	Mapping Tindakan Radiologi Satu Sehat	DIALOG	Mapping Tindakan Radiologi Satu Sehat
+L	btnMappingLaboratSatuSehat	Mapping Tindakan Lab PK & MB Satu Sehat	DIALOG	Mapping Tindakan Lab PK & MB Satu Sehat
+L	btnKirimServiceRequestRadiologiSatuSehat	Kirim Service Request Radiologi Satu Sehat	DIALOG	Kirim Service Request Radiologi Satu Sehat
+L	btnKirimSpecimenRadiologiSatuSehat	Kirim Specimen Radiologi Satu Sehat	DIALOG	Kirim Specimen Radiologi Satu Sehat
+L	btnKirimObservationRadiologiSatuSehat	Kirim Observation Radiologi Satu Sehat	DIALOG	Kirim Observation Radiologi Satu Sehat
+L	btnKirimDiagnosticReportSatuSehat	Kirim Diagnostic Report Radiologi Satu Sehat	DIALOG	Kirim Diagnostic Report Radiologi Satu Sehat
+L	btnKirimServiceRequestLabPKSatuSehat	Kirim Service Request Lab PK Satu Sehat	DIALOG	Kirim Service Request Lab PK Satu Sehat
+L	btnKirimSpecimenLabPKSatuSehat	Kirim Specimen Lab PK Satu Sehat	DIALOG	Kirim Specimen Lab PK Satu Sehat
+L	btnKirimObservationLabPKSatuSehat	Kirim Observation Lab PK Satu Sehat	DIALOG	Kirim Observation Lab PK Satu Sehat
+L	btnKirimDiagnosticReportLabPKSatuSehat	Kirim Diagnostic Report Lab PK Satu Sehat	DIALOG	Kirim Diagnostic Report Lab PK Satu Sehat
+L	btnKirimServiceRequestLabMBSatuSehat	Kirim Service Request Lab MB Satu Sehat	DIALOG	Kirim Service Request Lab MB Satu Sehat
+L	btnKirimSpecimenLabMBSatuSehat	Kirim Specimen Lab MB Satu Sehat	DIALOG	Kirim Specimen Lab MB Satu Sehat
+L	btnKirimObservationLabMBSatuSehat	Kirim Observation Lab MB Satu Sehat	DIALOG	Kirim Observation Lab MB Satu Sehat
+L	btnKirimDiagnosticReportLabMBSatuSehat	Kirim Diagnostic Report Lab MB Satu Sehat	DIALOG	Kirim Diagnostic Report Lab MB Satu Sehat
+L	btnKirimCarePlanSatuSehat	Kirim Care Plan Satu Sehat	DIALOG	Kirim Care Plan Satu Sehat
+L	btnReferensiPoliMobileJKNFKTP	Referensi Poli Mobile JKN FKTP	DIALOG	Referensi Poli Mobile JKN FKTP
+L	btnReferensiDokterMobileJKNFKTP	Referensi Dokter Mobile JKN FKTP	DIALOG	Referensi Dokter Mobile JKN FKTP
+L	btnRekapKeluarDutaParking	Rekap Keluar Duta Parking	DIALOG	Rekap Keluar Duta Parking
+M	btnPerusahaan	Instansi/Perusahaan Pasien	OK	MasterView
+M	btnSuku	Suku/Bangsa Pasien	OK	MasterView
+M	btnBahasa	Bahasa Pasien	OK	MasterView
+M	btnGolonganTNI	Golongan TNI	OK	MasterView
+M	btnSatuanTNI	Satuan TNI	OK	MasterView
+M	btnJabatanTNI	Jabatan TNI	OK	MasterView
+M	btnPangkatTNI	Pangkat TNI	OK	MasterView
+M	btnGolonganPolri	Golongan POLRI	OK	MasterView
+M	btnSatuanPolri	Satuan POLRI	OK	MasterView
+M	btnJabatanPolri	Jabatan POLRI	OK	MasterView
+M	btnPangkatPolri	Pangkat POLRI	OK	MasterView
+M	btnCacatFisik	Cacat Fisik	OK	MasterView
+M	btnPasien	Pasien	BUTUH_SETELAN	Data pendukung tidak dapat dimuat: Pengaturan nomor RM Khanza belum tersedia di set_urut_no_rkm_medis.
+M	btnLahir	Kelahiran Bayi	BUTUH_SETELAN	Pengaturan nomor RM Khanza belum tersedia di set_urut_no_rkm_medis.
+M	btnCatatanPasien	Catatan Pasien	OK	ReportView
+M	btnPasienMati	Pasien Meninggal	OK	ReportView
+M	btnDiagnosa	Diagnosa Pasien	OK	ReportView
+M	btnInsidenKeselamatan	Insiden Keselamatan	OK	MasterView
+M	btnDataHAIs	Data HAIs	OK	ReportView
+M	btnKlasifikasiPasienRanap	Klasifikasi Pasien Ranap	OK	ReportView
+M	btnSOAPPerawatan	SOAP Perawatan	OK	ReportView
+M	btnSOAPRalanAnggotaPolri	SOAP Ralan Anggota POLRI	OK	ReportView
+M	btnSOAPRanapAnggotaPolri	SOAP Ranap Anggota POLRI	OK	ReportView
+M	btnSOAPRalanAnggotaTNI	SOAP Ralan Anggota TNI	OK	ReportView
+M	btnSOAPRanapAnggotaTNI	SOAP Ranap Anggota TNI	OK	ReportView
+M	btnRiwayatKamarPasien	Riwayat Kamar Pasien	OK	ReportView
+M	btnInsidenKeselamatanPasien	Data Insiden Keselamatan	OK	ReportView
+M	btnSirkulasiBerkas	Peminjaman Berkas RM	OK	ReportView
+M	btnResume	Riwayat Perawatan	OK	ReportView
+M	btnRetensiRM	Retensi Berkas R.M.	OK	ReportView
+M	btnMutasiBerkas	Mutasi Berkas RM	OK	ReportView
+M	btnBerkasDigitalPerawatan	Berkas Digital Perawatan	OK	ReportView
+M	btnPengaduan	Pengaduan/Chat	OK	ReportView
+M	btnMasterTriasePemeriksaan	Master Triase Pemeriksaan	OK	MasterView
+M	btnMasterTriaseMacamKasus	Master Triase Macam Kasus	OK	MasterView
+M	btnMasterTriaseSkala1	Master Triase Skala 1	OK	MasterView
+M	btnMasterTriaseSkala2	Master Triase Skala 2	OK	MasterView
+M	btnMasterTriaseSkala3	Master Triase Skala 3	OK	MasterView
+M	btnMasterTriaseSkala4	Master Triase Skala 4	OK	MasterView
+M	btnMasterTriaseSkala5	Master Triase Skala 5	OK	MasterView
+M	btnDataTriaseIGD	Data Triase IGD	OK	ReportView
+M	btnResumePasien	Resume Pasien Ralan	OK	ReportView
+M	btnResumePasienRanap	Resume Pasien Ranap	OK	ReportView
+M	btnSkriningGiziLanjut	Skrining Gizi Lanjut	OK	ReportView
+M	btnAsuhanGizi	Asuhan Gizi	OK	ReportView
+M	btnMonitoringAsuhanGizi	Monitoring Asuhan Gizi	OK	ReportView
+M	btnCatatanADIMEGizi	Catatan ADIME Gizi	OK	ReportView
+M	btnSkriningNutrisiDewasa	Skrining Nutrisi Pasien Dewasa	OK	ReportView
+M	btnSkriningNutrisiLansia	Skrining Nutrisi Pasien Lansia	OK	ReportView
+M	btnSkriningNutrisiAnak	Skrining Nutrisi Pasien Anak	OK	ReportView
+M	btnSkriningGiziKehamilan	Skrining Gizi Kehamilan	OK	ReportView
+M	btnMasterTemplateHasilRadiologi	Master Template Hasil Radiologi	OK	MasterView
+M	btnMasterTemplateLaporanOperasi	Master Template Laporan Operasi	OK	MasterView
+M	btnMasterTemplatePemeriksaanDokter	Master Template Pemeriksaan	OK	MasterView
+M	btnMasterTemplateInformasiEdukasi	Master Template Informasi & Edukasi	OK	MasterView
+M	btnMasterMasalahKeperawatan	Master Masalah Keperawatan	OK	MasterView
+M	btnMasterRencanaKeperawatan	Master Rencana Keperawatan	OK	MasterView
+M	btnMasterMasalahKeperawatanGigi	Master Masalah Keperawatan Gigi	OK	MasterView
+M	btnMasterRencanaKeperawatanGigi	Master Rencana Keperawatan Gigi	OK	MasterView
+M	btnMasterMasalahKeperawatanAnak	Master Masalah Keperawatan Bayi/Anak	OK	MasterView
+M	btnMasterRencanaKeperawatanAnak	Master Rencana Keperawatan Bayi/Anak	OK	MasterView
+M	btnMasterMasalahKeperawatanMata	Master Masalah Keperawatan Mata	OK	MasterView
+M	btnMasterRencanaKeperawatanMata	Master Rencana Keperawatan Mata	OK	MasterView
+M	btnMasterMasalahKeperawatanIGD	Master Masalah Keperawatan IGD	OK	MasterView
+M	btnMasterRencanaKeperawatanIGD	Master Rencana Keperawatan IGD	OK	MasterView
+M	btnMasterMasalahKeperawatanPsikiatri	Master Masalah Keperawatan Psikiatri	OK	MasterView
+M	btnMasterRencanaKeperawatanPsikiatri	Master Rencana Keperawatan Psikiatri	OK	MasterView
+M	btnMasterMasalahKeperawatanGeriatri	Master Masalah Keperawatan Geriatri	OK	MasterView
+M	btnMasterRencanaKeperawatanGeriatri	Master Rencana Keperawatan Geriatri	OK	MasterView
+M	btnMasterMasalahKeperawatanNeonatus	Master Masalah Keperawatan Neonatus	OK	MasterView
+M	btnMasterRencanaKeperawatanNeonatus	Master Rencana Keperawatan Neonatus	OK	MasterView
+M	btnMasterImunisasi	Master Imunisasi	OK	MasterView
+M	btnPenilaianAwalKeperawatanRalan	Awal Keperawatan Ralan Umum	OK	ReportView
+M	btnPenilaianAwalKeperawatanRanap	Awal Keperawatan Ranap Umum	OK	ReportView
+M	btnPenilaianAwalKeperawatanIGD	Awal Keperawatan IGD	OK	ReportView
+M	btnPenilaianAwalKeperawatanGigi	Awal Keperawatan Gigi	OK	ReportView
+M	btnPenilaianAwalKeperawatanKebidanan	Awal Keperawatan Ralan Kebidanan	OK	ReportView
+M	btnPenilaianAwalKeperawatanKebidananRanap	Awal Keperawatan Ranap Kebidanan	OK	ReportView
+M	btnPenilaianAwalRalanBayi	Awal Keperawatan Ralan Bayi/Anak	OK	ReportView
+M	btnPenilaianAwalKeperawatanRanapBayiAnak	Awal Keperawatan Ranap Bayi/Anak	OK	ReportView
+M	btnPenilaianAwalKeperawatanRalanPsikiatri	Awal Keperawatan Ralan Psikiatri	OK	ReportView
+M	btnPenilaianAwalKeperawatanRalanGeriatri	Awal Keperawatan Ralan Geriatri	OK	ReportView
+M	btnPenilaianAwalKeperawatanRanapNeonatus	Awal Keperawatan Ranap Neonatus	OK	ReportView
+M	btnPenilaianAwalMedisIGD	Awal Medis IGD	OK	ReportView
+M	btnPenilaianAwalMedisRalanIGDPsikiatri	Awal Medis IGD Psikiatri	OK	ReportView
+M	btnPenilaianAwalMedisRalan	Awal Medis Ralan Umum	OK	ReportView
+M	btnPenilaianAwalMedisRanap	Awal Medis Ranap Umum	OK	ReportView
+M	btnPenilaianAwalMedisRanapNeonatus	Awal Medis Ranap Neonatus	OK	ReportView
+M	btnPenilaianBayiBaruLahir	Pengkajian Bayi Baru Lahir	OK	ReportView
+M	btnPenilaianAwalMedisRalanBayi	Awal Medis Ralan Bayi/Anak	OK	ReportView
+M	btnPenilaianAwalMedisRalanKandungan	Awal Medis Ralan Kandungan	OK	ReportView
+M	btnPenilaianAwalMedisRanapKandungan	Awal Medis Ranap Kandungan	OK	ReportView
+M	btnPenilaianAwalMedisRalanJantung	Awal Medis Ralan Jantung	OK	ReportView
+M	btnPenilaianAwalMedisRanapJantung	Awal Medis Ranap Jantung	OK	ReportView
+M	btnPenilaianAwalMedisRalanUrologi	Awal Medis Ralan Urologi	OK	ReportView
+M	btnHasilPemeriksaanUSG	Hasil USG Kandungan	OK	ReportView
+M	btnHasilUSGUrologi	Hasil USG Urologi	OK	ReportView
+M	btnHasilUSGGynecologi	Hasil USG Gynecologi	OK	ReportView
+M	btnHasilUSGNeonatus	Hasil USG Neonatus	OK	ReportView
+M	btnHasilUSGAbdomen	Hasil USG Abdomen	OK	ReportView
+M	btnPenilaianAwalMedisRalanTHT	Awal Medis Ralan THT	OK	ReportView
+M	btnPenilaianAwalMedisRalanPsikiatri	Awal Medis Ralan Psikiatri	OK	ReportView
+M	btnPenilaianAwalMedisRanapPsikiatri	Awal Medis Ranap Psikiatri	OK	ReportView
+M	btnPenilaianAwalMedisRalanPenyakitDalam	Awal Medis Ralan Penyakit Dalam	OK	ReportView
+M	btnPenilaianAwalMedisRalanMata	Awal Medis Ralan Mata	OK	ReportView
+M	btnPenilaianAwalMedisRalanNeurologi	Awal Medis Ralan Neurologi	OK	ReportView
+M	btnPenilaianAwalMedisRalanOrthopedi	Awal Medis Ralan Orthopedi	OK	ReportView
+M	btnPenilaianAwalMedisRalanBedah	Awal Medis Ralan Bedah	OK	ReportView
+M	btnPenilaianAwalMedisRalanBedahMulut	Awal Medis Ralan Bedah Mulut	OK	ReportView
+M	btnPenilaianAwalMedisRalanGeriatri	Awal Medis Ralan Geriatri	OK	ReportView
+M	btnPenilaianAwalMedisRalanKulitKelamin	Awal Medis Ralan Kulit & Kelamin	OK	ReportView
+M	btnPenilaianAwalMedisRalanParu	Awal Medis Ralan Paru	OK	ReportView
+M	btnPenilaianAwalMedisRalanRehabMedik	Awal Medis Ralan Fisik & Rehabilitasi	OK	ReportView
+M	btnPenilaianAwalMedisHemodialisa	Awal Medis Pasien Hemodialisa	OK	ReportView
+M	btnHasilPemeriksaanEKG	Hasil Pemeriksaan EKG	OK	ReportView
+M	btnHasilPemeriksaanTreadmill	Hasil Pemeriksaan Treadmill	OK	ReportView
+M	btnHasilPemeriksaanSlitLamp	Hasil Pemeriksaan Slit Lamp	OK	ReportView
+M	btnHasilPemeriksaanOCT	Hasil Pemeriksaan OCT	OK	ReportView
+M	btnHasilPemeriksaanECHO	Hasil Pemeriksaan ECHO	OK	ReportView
+M	btnHasilPemeriksaanECHOPediatrik	Hasil Pemeriksaan ECHO Pediatrik	OK	ReportView
+M	btnHasilEndoskopiFaringLaring	Hasil Endoskopi Faring/Laring	OK	ReportView
+M	btnHasilEndoskopiHidung	Hasil Endoskopi Hidung	OK	ReportView
+M	btnHasilEndoskopiTelinga	Hasil Endoskopi Telinga	OK	ReportView
+M	btnPenilaianTambahanGeriatri	Pengkajian Tambahan Pasien Geriatri	OK	ReportView
+M	btnPenilaianTambahanBunuhDiri	Pengkajian Tambahan Bunuh Diri	OK	ReportView
+M	btnPenilaianTambahanPerilakuKekerasan	Pengkajian Tambahan Perilaku Kekerasan	OK	ReportView
+M	btnPenilaianTambahanMelarikanDiri	Pengkajian Tambahan Melarikan Diri	OK	ReportView
+M	btnPenilaianPasienTerminal	Pengkajian Pasien Terminal	OK	ReportView
+M	btnPenilaianKorbanKekerasan	Pengkajian Korban Kekerasan	OK	ReportView
+M	btnPenilaianPasienPenyakitMenular	Pengkajian Pasien Penyakit Menular	OK	ReportView
+M	btnPenilaianPasienImunitasRendah	Pengkajian Pasien Imunitas Rendah	OK	ReportView
+M	btnPenilaianDerajatDehidrasi	Pengkajian Derajat Dehidrasi	OK	ReportView
+M	btnPenilaianPasienKeracunan	Pengkajian Pasien Keracunan	OK	ReportView
+M	btnPenilaianLevelKecemasanRanapAnak	Pengkajian Level Kecemasan Ranap Anak	OK	ReportView
+M	btnCatatanObservasiIGD	Catatan Observasi IGD	OK	ReportView
+M	btnCatatanObservasiRanap	Catatan Observasi Ranap	OK	ReportView
+M	btnCatatanObservasiRanapKebidanan	Catatan Observasi Ranap Kebidanan	OK	ReportView
+M	btnCatatanObservasiRanapPostPartum	Catatan Observasi Ranap Post Partum	OK	ReportView
+M	btnCatatanObservasiRuangOperasi	Catatan Observasi Ruang Operasi	OK	ReportView
+M	btnCatatanObservasiBayi	Catatan Observasi Bayi	OK	ReportView
+M	btnCatatanObservasiCHBP	Catatan Observasi CHBP	OK	ReportView
+M	btnCatatanObservasiInduksiPersalinan	Catatan Observasi Induksi Persalinan	OK	ReportView
+M	btnCatatanObservasiRestrainNonFramakologi	Catatan Observasi Restrain Nonfarmakologi	OK	ReportView
+M	btnCatatanObservasiVentilator	Catatan Observasi Ventilator	OK	ReportView
+M	btnCatatanObservasiHemodialisa	Catatan Observasi Hemodialisa	OK	ReportView
+M	btnCatatanKeseimbanganCairan	Keseimbangan Cairan	OK	ReportView
+M	btnCatatanCairanHemodialisa	Catatan Cairan Hemodialisa	OK	ReportView
+M	btnDataFollowUpDBD	Follow Up DBD	OK	ReportView
+M	btnCatatanKeperawatanRalan	Catatan Keperawatan Ralan	OK	ReportView
+M	btnCatatanKeperawatanRanap	Catatan Keperawatan Ranap	OK	ReportView
+M	btnCatatanPersalinan	Catatan Persalinan	OK	ReportView
+M	btnMonitoringReaksiTranfusi	Monitoring Reaksi Tranfusi	OK	ReportView
+M	btnLaporanReaksiTranfusi	Laporan Reaksi Tranfusi	OK	ReportView
+M	btnPenilaianGRACEScore	Penilaian GRACE Score	OK	ReportView
+M	btnPenilaianBISHOPScore	Penilaian BISHOP Score	OK	ReportView
+M	btnPemantauanPEWSAnak	Pemantauan PEWS Pasien Anak	OK	ReportView
+M	btnPemantauanPEWSDewasa	Pemantauan EWS Pasien Dewasa	OK	ReportView
+M	btnPemantauanMEOWS	Pemantauan MEOWS Pasien Obstetri	OK	ReportView
+M	btnPemantauanEWSNeonatus	Pemantauan EWS Pasien Neonatus	OK	ReportView
+M	btnHemodialisa	Hemodialisa	OK	ReportView
+M	btnFisioterapi	Awal Fisioterapi	OK	ReportView
+M	btnPenilaianTerapiWicara	Pengkajian Terapi Wicara	OK	ReportView
+M	btnPenatalaksanaanTerapiOkupasi	Penatalaksanaan Terapi Okupasi	OK	ReportView
+M	btnPenilaianPsikologi	Pengkajian Psikologi	OK	ReportView
+M	btnPenilaianPsikologiKlinis	Pengkajian Psikologi Klinis	OK	ReportView
+M	btnPenilaianPreInduksi	Pengkajian Pre Induksi	OK	ReportView
+M	btnChecklistPreOperasi	Check List Pre Operasi	OK	ReportView
+M	btnSignInSebelumAnestesi	Sign-In Sebelum Anestesi	OK	ReportView
+M	btnTimeOutSebelumInsisi	Time-Out Sebelum Insisi	OK	ReportView
+M	btnSignOutSebelumMenutupLuka	Sign-Out Sebelum Menutup Luka	OK	ReportView
+M	btnChecklistPostOperasi	Check List Post Operasi	OK	ReportView
+M	btnPenilaianPreOperasi	Pengkajian Pre Operasi	OK	ReportView
+M	btnPenilaianPreAnastesi	Pengkajian Pre Anestesi	OK	ReportView
+M	btnChecklistKesiapanAnestesi	Check List Kesiapan Anestesi	OK	ReportView
+M	btnCatatanAnastesiSedasi	Catatan Anestesi-Sedasi	OK	ReportView
+M	btnSkorAldrettePascaAnestesi	Skor Aldrette Pasca Anestesi	OK	ReportView
+M	btnSkorStewardPascaAnestesi	Skor Steward Pasca Anestesi	OK	ReportView
+M	btnSkorBromagePascaAnestesi	Skor Bromage Pasca Anestesi	OK	ReportView
+M	btnCatatanPengkajianPaskaOperasi	Catatan Pengkajian Paska Operasi	OK	ReportView
+M	btnChecklistKriteriaMasukHCU	Check List Kriteria Masuk HCU	OK	ReportView
+M	btnChecklistKriteriaKeluarHCU	Check List Kriteria Keluar HCU	OK	ReportView
+M	btnChecklistKriteriaMasukNICU	Check List Kriteria Masuk NICU	OK	ReportView
+M	btnChecklistKriteriaKeluarNICU	Check List Kriteria Keluar NICU	OK	ReportView
+M	btnChecklistKriteriaMasukPICU	Check List Kriteria Masuk PICU	OK	ReportView
+M	btnChecklistKriteriaKeluarPICU	Check List Kriteria Keluar PICU	OK	ReportView
+M	btnChecklistKriteriaMasukICU	Check List Kriteria Masuk ICU	OK	ReportView
+M	btnChecklistKriteriaKeluarICU	Check List Kriteria Keluar ICU	OK	ReportView
+M	btnChecklistKriteriaMasukIsolasi	Check List Kriteria Masuk Isolasi	OK	ReportView
+M	btnChecklistKriteriaKeluarIsolasi	Check List Kriteria Keluar Isolasi	OK	ReportView
+M	btnPerencanaanPemulangan	Perencanaan Pemulangan	OK	ReportView
+M	btnPenilaianRisikoJatuhDewasa	Pengkajian Lanjutan Risiko Jatuh Dewasa	OK	ReportView
+M	btnPenilaianRisikoJatuhAnak	Pengkajian Lanjutan Risiko Jatuh Anak	OK	ReportView
+M	btnPenilaianRisikoJatuhLansia	Pengkajian Lanjutan Risiko Jatuh Lansia	OK	ReportView
+M	btnPenilaianRisikoJatuhGeriatri	Pengkajian Lanjutan Risiko Jatuh Geriatri	OK	ReportView
+M	btnPenilaianRisikoJatuhNeonatus	Pengkajian Lanjutan Risiko Jatuh Neonatus	OK	ReportView
+M	btnPenilaianRisikoJatuhPsikiatri	Pengkajian Lanjutan Risiko Jatuh Psikiatri	OK	ReportView
+M	btnPenilaianLanjutanSkriningFungsional	Pengkajian Lanjutan Skrining Fungsional	OK	ReportView
+M	btnPenilaianUlangNyeri	Pengkajian Ulang Nyeri	OK	ReportView
+M	btnIntervensiNyeriFarmakologi	Intervensi Nyeri Farmakologi	OK	ReportView
+M	btnIntervensiNyeriNonFarmakologi	Intervensi Nyeri Non Farmakologi	OK	ReportView
+M	btnPenilaianRisikoDekubitus	Pengkajian Risiko Dekubitus	OK	ReportView
+M	btnLayananKedokteranFisikRehabilitasi	Layanan Kedokteran Fisik & Rehabilitasi	OK	ReportView
+M	btnLayananProgramKFR	Layanan Program KFR	OK	ReportView
+M	btnUjiFungsiKFR	Uji Fungsi/Prosedur KFR	OK	ReportView
+M	btnDokumentasiTindakanESWL	Dokumentasi Tindakan ESWL	OK	ReportView
+M	btnMasterKesimpulanAnjuranMCU	Master Kesimpulan & Anjuran MCU	OK	MasterView
+M	btnPenilaianMCU	Pengkajian MCU	OK	ReportView
+M	btnKonselingFarmasi	Konseling Farmasi	OK	ReportView
+M	btnPelayananInformasiObat	Pelayanan Informasi Obat	OK	KomunikasiView
+M	btnKonsultasiMedik	Konsultasi Medik	OK	KomunikasiView
+M	btnKonsultasiPerawat	Konsultasi Perawat	OK	KomunikasiView
+M	btnTransferPasienAntarRuang	Transfer Pasien Antar Ruang	OK	ReportView
+M	btnPengkajianRestrain	Pengkajian Restrain	OK	ReportView
+M	btnCatatanCekGDS	Catatan Cek GDS	OK	ReportView
+M	btnRekonsiliasiObat	Rekonsiliasi Obat	OK	RekonsiliasiObatView
+M	btnChecklistPemberianFibrinolitik	Check List Pemberian Fibrinolitik	OK	ReportView
+M	btnSkriningManagerPelayananPasien	Skrining Manajer Pelayanan Pasien	OK	ReportView
+M	btnSkriningMPPFormA	Evaluasi Awal Manajer Pelayanan Pasien	OK	ReportView
+M	btnSkriningMPPFormB	Catatan Implementasi Manajer Pelayanan Pasien	OK	ReportView
+M	btnEdukasiPasienKeluargaRJ	Edukasi Pasien & Keluarga Rawat Jalan	OK	ReportView
+M	btnPelaksanaanInformasiEdukasi	Pelaksanaan Informasi & Edukasi	OK	ReportView
+M	btnSkriningMerokokUsiaSekolah	Skrining Merokok Usia Sekolah & Remaja	OK	ReportView
+M	btnSkriningKekerasanPadaPerempuan	Skrining Kekerasan Pada Perempuan	OK	ReportView
+M	btnSkriningObesitas	Skrining Obesitas	OK	ReportView
+M	btnSkriningRisikoKankerPayudara	Skrining Risiko Kanker Payudara	OK	ReportView
+M	btnSkriningRisikoKankerParu	Skrining Risiko Kanker Paru	OK	ReportView
+M	btnSkriningRisikoKankerServiks	Skrining Risiko Kanker Serviks	OK	ReportView
+M	btnSkriningKesehatanGigiMulutRemaja	Skrining Kesehatan Gigi Mulut Remaja	OK	ReportView
+M	btnSkriningKesehatanGigiMulutBalita	Skrining Kesehatan Gigi Mulut Balita	OK	ReportView
+M	btnSkriningKesehatanGigiMulutLansia	Skrining Kesehatan Gigi Mulut Lansia	OK	ReportView
+M	btnSkriningKesehatanGigiMulutDewasa	Skrining Kesehatan Gigi Mulut Dewasa	OK	ReportView
+M	btnSkriningAnemia	Skrining Anemia	OK	ReportView
+M	btnSkriningHipertensi	Skrining Hipertensi	OK	ReportView
+M	btnSkriningKesehatanPenglihatan	Skrining Kesehatan Penglihatan	OK	ReportView
+M	btnSkriningIndraPendengaran	Skrining Indra Pendengaran	OK	ReportView
+M	btnSkriningTBC	Skrining TBC	OK	ReportView
+M	btnSkriningPUMA	Skrining PUMA	OK	ReportView
+M	btnSkriningAdiksiNikotin	Skrining Adiksi Nikotin	OK	ReportView
+M	btnSkriningThalassemia	Skrining Thalassemia	OK	ReportView
+M	btnSkriningInstrumenSDQ	Skrining Instrumen SDQ	OK	ReportView
+M	btnSkriningInstrumenSRQ	Skrining Instrumen SRQ	OK	ReportView
+M	btnSkriningInstrumenACRS	Skrining Instrumen ACRS	OK	ReportView
+M	btnSkriningInstrumenMentalEmosional	Skrining Instrumen Mental Emosional Anak	OK	ReportView
+M	btnSkriningInstrumenAMT	Skrining Instrumen AMT	OK	ReportView
+M	btnSkriningInstrumenESAT	Skrining Instrumen ESAT	OK	ReportView
+M	btnSkriningPneumoniaSeverityIndex	Skrining Pneumonia Severity Index	OK	ReportView
+M	btnSkriningCURB65	Skrining CURB-65	OK	ReportView
+M	btnSkriningKankerKolorektal	Skrining Kanker Kolorektal	OK	ReportView
+M	btnSkriningDiabetesMelitus	Skrining Diabetes Melitus	OK	ReportView
+M	btnSkriningFrailtySyndrome	Skrining Frailty Syndrome	OK	ReportView
+M	btnSkriningTOLAC	Skrining TOLAC	OK	ReportView
+M	btnAdmisiSkoringTOLAC	Admisi & Skoring TOLAC	OK	ReportView
+M	btnMonitoringTOLAC	Monitoring Selama TOLAC	OK	ReportView
+M	btnHasilPersalinanTOLAC	Resume Hasil Persalinan TOLAC	OK	ReportView
+M	btnLaporanTindakan	Laporan Tindakan Medis	OK	ReportView
+N	btnPengambilanUTD2	Pengambilan BHP Medis	OK	ReportView
+N	btnUTDMedisRusak	BHP Medis Rusak	OK	ReportView
+N	btnPengambilanPenunjangUTD2	Pengambilan BHP Non Medis	OK	ReportView
+N	btnUTDPenunjangRusak	BHP Non Medis Rusak	OK	ReportView
+N	btnUTDKomponenDarah	Komponen Darah	OK	MasterView
+N	btnPendonorDarah	Pendonor Darah	OK	MasterView
+N	btnUTDDonorDarah	Donor Darah	OK	ReportView
+N	btnUTDCekalDarah	Pencekalan Darah	OK	ReportView
+N	btnUTDPemisahanDarah	Pemisahan Darah	OK	ReportView
+N	btnUTDStokDarah	Stok Darah	OK	ReportView
+N	btnUTDPenyerahanDarah	Penyerahan Darah	OK	ReportView
+O	btnGrafikKunjunganPoli	Registrasi Per Poli	OK	ReportView
+O	btnGrafikKunjunganPerDokter	Registrasi Per Dokter	OK	ReportView
+O	btnGrafikKunjunganPerPekerjaan	Registrasi Per Pekerjaan	OK	ReportView
+O	btnGrafikKunjunganPerPendidikan	Registrasi Per Pendidikan	OK	ReportView
+O	btnGrafikKunjunganPerTahun	Registrasi Per Tahun	OK	ReportView
+O	btnGrafikKunjunganPerBulan	Registrasi Per Bulan	OK	ReportView
+O	btnGrafikKunjunganPerTanggal	Registrasi Per Tanggal	OK	ReportView
+O	btnGrafikDemografiRegistrasi	Demografi Registrasi	OK	ReportView
+O	btnGrafikStatusRegPerTahun	Registrasi Lama Per Tahun	OK	ReportView
+O	btnGrafikStatusRegPerTahun2	Registrasi Baru Per Tahun	OK	ReportView
+O	btnGrafikStatusRegPerBulan	Registrasi Lama Per Bulan	OK	ReportView
+O	btnGrafikStatusRegPerBulan2	Registrasi Baru Per Bulan	OK	ReportView
+O	btnGrafikStatusRegPerTanggal	Registrasi Lama Per Tanggal	OK	ReportView
+O	btnGrafikStatusRegPerTanggal2	Registrasi Baru Per Tanggal	OK	ReportView
+O	btnGrafikStatusRegBatalPerTahun	Batal Periksa Per Tahun	OK	ReportView
+O	btnGrafikStatusRegBatalPerBulan	Batal Periksa Per Bulan	OK	ReportView
+O	btnGrafikStatusRegBatalPerTanggal	Batal Periksa Per Tanggal	OK	ReportView
+O	btnGrafikKunjunganPerCarabayar	Registrasi Per Cara Bayar	OK	ReportView
+O	btnGrafikKunjunganRanapPerTahun	Kunjungan Ranap Per Tahun	OK	ReportView
+O	btnGrafikLabRalanPerTahun	Kunjungan Lab Ralan Per Tahun	OK	ReportView
+O	btnGrafikRadRalanPerTahun	Kunjungan Rad Ralan Per Tahun	OK	ReportView
+O	btnGrafikPerPerujuk	Registrasi Per Perujuk	OK	ReportView
+O	btnGrafikLabRalanPerBulan	Kunjungan Lab Ralan Per Bulan	OK	ReportView
+O	btnGrafikRadRalanPerBulan	Kunjungan Rad Ralan Per Bulan	OK	ReportView
+O	btnGrafikLabRalanPerHari	Kunjungan Lab Ralan Per Tanggal	OK	ReportView
+O	btnGrafikRadRalanPerHari	Kunjungan Rad Ralan Per Tanggal	OK	ReportView
+O	btnGrafikKejadianIKPPerTahun	Kejadian IKP Per Tahun	OK	ReportView
+O	btnGrafikKejadianIKPPerBulan	Kejadian IKP Per Bulan	OK	ReportView
+O	btnGrafikKejadianIKPPerTanggal	Kejadian IKP Per Tanggal	OK	ReportView
+O	btnGrafikKejadianIKPPerJenis	Kejadian IKP Per Jenis	OK	ReportView
+O	btnGrafikKejadianIKPPerDampak	Kejadian IKP Per Dampak	OK	ReportView
+O	btnGrafikKunjunganPerAgama	Registrasi Per Agama	OK	ReportView
+O	btnGrafikKunjunganPerUmur	Registrasi Per Umur	OK	ReportView
+O	btnGrafikKunjunganPerSuku	Registrasi Per Suku/Bangsa	OK	ReportView
+O	btnGrafikKunjunganPerBahasa	Registrasi Per Bahasa	OK	ReportView
+O	btnGrafikKunjunganPerCacat	Registrasi Per Cacat Fisik	OK	ReportView
+O	btnGrafikTBLaporanPeriode	Periode Laporan TB	OK	ReportView
+O	btnGrafikTBRujukan	Rujukan TB	OK	ReportView
+O	btnGrafikTBRiwayat	Riwayat TB	OK	ReportView
+O	btnGrafikTBTipeDiagnosis	Tipe Diagnosis TB	OK	ReportView
+O	btnGrafikTBSTatusHIV	Status HIV TB	OK	ReportView
+O	btnGrafikTBSkoringAnak	Skoring Anak TB	OK	ReportView
+O	btnGrafikTBKonfirmasiSkoring5	Konfirmasi Skoring 5 TB	OK	ReportView
+O	btnGrafikTBKonfirmasiSkoring6	Konfirmasi Skoring 6 TB	OK	ReportView
+O	btnGrafikTBSumberObat	Sumber Obat TB	OK	ReportView
+O	btnGrafikTBHasilAkhirPengobatan	Hasil Akhir Pengobatan TB	OK	ReportView
+O	btnGrafikTBHasilTesHIV	Hasil Tes HIV TB	OK	ReportView
+O	btnGrafikPemakaianAirPDAMPerTanggal	Pemakaian Air PDAM Per Tanggal	OK	ReportView
+O	btnGrafikPemakaianAirPDAMPerBulan	Pemakaian Air PDAM Per Bulan	OK	ReportView
+O	btnGrafikPemakaianAirTanahPerTanggal	Pemakaian Air Tanah Per Tanggal	OK	ReportView
+O	btnGrafikPemakaianAirTanahPerBulan	Pemakaian Air Tanah Per Bulan	OK	ReportView
+O	btnGrafikLimbahB3MedisPerTanggal	Limbah B3 Medis Per Tanggal	OK	ReportView
+O	btnGrafikLimbahB3MedisPerBulan	Limbah B3 Medis Per Bulan	OK	ReportView
+O	btnGrafikLimbahDomestikPerTanggal	Limbah Padat Domestik Per Tanggal	OK	ReportView
+O	btnGrafikLimbahDomestikPerBulan	Limbah Padat Domestik Medis Per Bulan	OK	ReportView
+O	btnGrafikK3PerTahun	K3 Per Tahun	OK	ReportView
+O	btnGrafikK3PerBulan	K3 Per Bulan	OK	ReportView
+O	btnGrafikK3PerTanggal	K3 Per Tanggal	OK	ReportView
+O	btnGrafikK3PerJenisCidera	K3 Per Jenis Cidera	OK	ReportView
+O	btnGrafikK3PerPenyebab	K3 Per Penyebab Kecelakaan	OK	ReportView
+O	btnGrafikK3PerJenisLuka	K3 Per Jenis Luka	OK	ReportView
+O	btnGrafikK3PerLokasiKejadian	K3 Per Lokasi Kejadian	OK	ReportView
+O	btnGrafikK3PerDampakCidera	K3 Per Dampak Cidera	OK	ReportView
+O	btnGrafikK3PerJenisPekerjaan	K3 Per Jenis Pekerjaan	OK	ReportView
+O	btnGrafikK3PerBagianTubuh	K3 Per Bagian Tubuh	OK	ReportView
+O	btnGrafikKunjunganRanapBulan	Kunjungan Ranap Per Bulan	OK	ReportView
+O	btnGrafikKunjunganRanapTanggal	Kunjungan Ranap Per Tanggal	OK	ReportView
+O	btnGrafikKunjunganRanapRuang	Kunjungan Ranap Per Ruang	OK	ReportView
+O	btnGrafikJenjangJabatanPegawai	Pegawai Per Jenjang Jabatan	OK	ReportView
+O	btnGrafikBidangPegawai	Pegawai Per Bidang/Bagian	OK	ReportView
+O	btnGrafikDepartemenPegawai	Pegawai Per Departemen	OK	ReportView
+O	btnGrafikPendidikanPegawai	Pegawai Per Pendidikan	OK	ReportView
+O	btnGrafikStatusWPPegawai	Pegawai Per Status WP	OK	ReportView
+O	btnGrafikStatusKerjaPegawai	Pegawai Per Status Kerja	OK	ReportView
+O	btnGrafikStatusPulangRanap	Status Pulang Ranap	OK	ReportView
+O	btnGrafikItemApotekPerJenis	Item Apotek Per Jenis	OK	ReportView
+O	btnGrafikItemApotekPerKategori	Item Apotek Per Kategori	OK	ReportView
+O	btnGrafikItemApotekPerGolongan	Item Apotek Per Golongan	OK	ReportView
+O	btnGrafikItemApotekPerIndustriFarmasi	Item Apotek Per Industri Farmasi	OK	ReportView
+O	btnGrafikPengajuanAsetUrgensi	Pengajuan Aset Per Urgensi	OK	ReportView
+O	btnGrafikPengajuanAsetStatus	Pengajuan Aset Per Status	OK	ReportView
+O	btnGrafikPengajuanAsetDepartemen	Pengajuan Aset Per Departemen	OK	ReportView
+O	btnGrafikKelompokJabatanPegawai	Pegawai Per Kelompok Jabatan	OK	ReportView
+O	btnGrafikRisikoKerjaPegawai	Pegawai Per Risiko Kerja	OK	ReportView
+O	btnGrafikEmergencyIndexPegawai	Pegawai Per Emergency Index	OK	ReportView
+O	btnGrafikInventarisRuang	Jumlah Inventaris Per Ruang	OK	ReportView
+O	btnGrafikInventarisJenis	Jumlah Inventaris Per Jenis	OK	ReportView
+O	btnGrafikHAIsPasienRuang	Pasien HAIs Per Ruang	OK	ReportView
+O	btnGrafikHAIsPasienBulan	Pasien HAIs Per Bulan	OK	ReportView
+O	btnGrafikHAIsLajuVAP	Laju HAIs VAP Per Ruang	OK	ReportView
+O	btnGrafikHAIsLajuIAD	Laju HAIs IAD Per Ruang	OK	ReportView
+O	btnGrafikHAIsLajuPleb	Laju HAIs Plebitis Per Ruang	OK	ReportView
+O	btnGrafikHAIsLajuISK	Laju HAIs ISK Per Ruang	OK	ReportView
+O	btnGrafikHAIsLajuILO	Laju HAIs ILO Per Ruang	OK	ReportView
+O	btnGrafikHAIsLajuHAP	Laju HAIs HAP Per Ruang	OK	ReportView
+O	btnGrafikPenerimaanObatPerBulan	Penerimaan Obat, Alkes & BHP Per Bulan	OK	ReportView
+O	btnGrafikHemodialisaPerTanggal	Hemodialisa Per Tanggal	OK	ReportView
+O	btnGrafikHemodialisaPerBulan	Hemodialisa Per Bulan	OK	ReportView
+O	btnGrafikHemodialisaPerTahun	Hemodialisa Per Tahun	OK	ReportView
+O	btnGrafikMeninggalPerBulan	Pasien Meninggal Per Bulan	OK	ReportView
+O	btnGrafikInventarisKategori	Jumlah Inventaris Per Kategori	OK	ReportView
+O	btnGrafikInventarisMerk	Jumlah Inventaris Per Merk	OK	ReportView
+O	btnGrafikInventarisProdusen	Jumlah Inventaris Per Produsen	OK	ReportView
+O	btnGrafikPorsiDietPerTanggal	Porsi Diet Per Tanggal	OK	ReportView
+O	btnGrafikPorsiDietPerBulan	Porsi Diet Per Bulan	OK	ReportView
+O	btnGrafikPorsiDietPerTahun	Porsi Diet Per Tahun	OK	ReportView
+O	btnGrafikPorsiDietPerRuang	Porsi Diet Per Ruang	OK	ReportView
+O	btnGrafikPerbaikanInventarisPerTanggal	Perbaikan Inventaris Per Tanggal	OK	ReportView
+O	btnGrafikPerbaikanInventarisPerBulan	Perbaikan Inventaris Per Bulan	OK	ReportView
+O	btnGrafikPerbaikanInventarisPerTahun	Perbaikan Inventaris Per Tahun	OK	ReportView
+O	btnGrafikPerbaikanInventarisPerPelaksanaStatus	Perbaikan Inventaris Per Pelaksana & Status	OK	ReportView
+O	btnGrafikLimbahB3MedisCairPerTanggal	Limbah B3 Cair Per Tanggal	OK	ReportView
+O	btnGrafikLimbahB3MedisCairPerBulan	Limbah B3 Cair Per Bulan	OK	ReportView
+P	btnSuratIndeks	Indeks Surat	OK	MasterView
+P	btnSuratMap	Map Surat	OK	MasterView
+P	btnSuratAlmari	Almari Surat	OK	MasterView
+P	btnSuratRak	Rak Surat	OK	MasterView
+P	btnSuratRuang	Ruang Surat	OK	MasterView
+P	btnSuratKlasifikasi	Klasifikasi Surat	OK	MasterView
+P	btnSuratStatus	Status Surat	OK	MasterView
+P	btnSuratSifat	Sifat Surat	OK	MasterView
+P	btnSuratBalas	Stts Balas Surat	OK	MasterView
+P	btnSuratMasuk	Surat Masuk	OK	MasterView
+P	btnSuratKeluar	Surat Keluar	OK	MasterView
+P	btnSuratSakit	Surat Keterangan Sakit	OK	MasterView
+P	btnSuratSakitPihak2	Surat Keterangan Sakit Pihak 2	OK	MasterView
+P	btnSuratHamil	Surat Hamil	OK	MasterView
+P	btnSuratCutiHamil	Surat Cuti Hamil	OK	MasterView
+P	btnSKDPBPJS	Surat Kontrol	OK	SuratKontrolView
+P	btnSuratBebasNarkoba	Surat Bebas Narkoba	OK	MasterView
+P	btnSuratKeteranganCovid	Surat Keterangan Covid	OK	MasterView
+P	btnSuratKeteranganRawatInap	Surat Keterangan Rawat Inap	OK	MasterView
+P	btnSuratKeteranganSehat	Surat Keterangan Sehat	OK	MasterView
+P	btnSuratBebasTBC	Surat Bebas TBC	OK	MasterView
+P	btnSuratButaWarna	Surat Keterangan Buta Warna	OK	MasterView
+P	btnSuratBebasTato	Surat Bebas Tato	OK	MasterView
+P	btnSuratKeteranganLayakTerbang	Surat Keterangan Layak Terbang	OK	MasterView
+P	btnSuratKeteranganBerobat	Surat Keterangan Berobat	OK	MasterView
+P	btnSuratKewaspadaanKesehatan	Surat Kewaspadaan Kesehatan	OK	MasterView
+P	btnPengumumanEPasien	Pengumuman E-Pasien	OK	MasterView
+P	btnTemplatePersetujuanPenolakanTindakan	Template Persetujuan Penolakan Tindakan	OK	MasterView
+P	btnPersetujuanPenolakanTindakan	Persetujuan/Penolakan Tindakan	OK	MasterView
+P	btnPersetujuanPulangAtasPermintanSendiri	Pulang Atas Permintaan Sendiri	OK	MasterView
+P	btnPernyataanPasienUmum	Pernyataan Pasien Umum	OK	MasterView
+P	btnPersetujuanUmum	Persetujuan Umum	OK	MasterView
+P	btnPersetujuanRawatInap	Persetujuan Rawat Inap	OK	MasterView
+P	btnPersetujuanPenundaanPelayanan	Persetujuan Penundaan Pelayanan	OK	MasterView
+P	btnMasterMenolakAnjuranMedis	Master Menolak Anjuran Medis	OK	MasterView
+P	btnPenolakanAnjuranMedis	Penolakan Anjuran Medis	OK	MasterView
+P	btnPersetujuanPemeriksaanHIV	Persetujuan Pemeriksaan HIV	OK	MasterView
+P	btnSuratPernyataanMemilihDPJP	Surat Pernyataan Memilih DPJP	OK	MasterView
+P	btnSuratSerahTerimaBarangAnggotaTubuh	Serah Terima Anggota Tubuh/Barang	OK	MasterView
+P	btnSuratPermintaanBinrohtal	Persetujuan Bimbingan Rohani & Mental	OK	MasterView
+P	btnSuratPermintaanPerlindunganDariKekerasan	Permintaan Perlindungan Diri Dari Kekerasan	OK	MasterView
+P	btnSuratPermohonanPrivasi	Surat Permohonan Privasi	OK	MasterView
+P	btnSuratPermintaanSecondOpinion	Surat Permintaan Second Opinion	OK	MasterView
+P	btnSuratPenolakanResusitasi	Surat Penolakan Resusitasi	OK	MasterView
+P	btnSuratPengajuanCutiPerawatan	Surat Pegajuan Cuti Perawatan	OK	MasterView
+Q	btnRuangPerpustakaan	Ruang Perpustakaan	OK	MasterView
+Q	btnKategoriPerpustakaan	Kategori Koleksi	OK	MasterView
+Q	btnJenisPerpustakaan	Jenis Koleksi	OK	MasterView
+Q	btnPengarangPerpustakaan	Pengarang/Penulis	OK	MasterView
+Q	btnPenerbitPerpustakaan	Penerbit Koleksi	OK	MasterView
+Q	btnKoleksiPerpustakaan	Koleksi Perpustakaan	OK	MasterView
+Q	btnInventarisPerpustakaan	Inventaris Perpustakaan	OK	MasterView
+Q	btnPengaturanPeminjamanPerpustakaan	Pengaturan Peminjaman	OK	MasterView
+Q	btnDendaPerpustakaan	Denda Perpustakaan	OK	MasterView
+Q	btnAnggotaPerpustakaan	Anggota Perpustakaan	OK	MasterView
+Q	btnPeminjamanPerpustakaan	Peminjaman Koleksi Perpustakaan	OK	ReportView
+Q	btnBayarDendaPerpustakaan	Bayar Denda Perpustakaan	OK	ReportView
+Q	btnEbookPerpustakaan	Data Koleksi Ebook	OK	MasterView
+Q	btnPenelitianPerpustakaan	Koleksi Penelitian	OK	MasterView
+Q	btnCariEbook	Cari Koleksi Ebook	OK	ReportView
+Q	btnCariInventarisPerpustakaan	Cari Inventaris Perpustakaan	OK	ReportView
+R	btnPCRAICRAJenisAktivitasProyek	Jenis Aktivitas Proyek PCRA	OK	MasterView
+R	btnPCRAICRALokasiKelompokRisiko	Lokasi & Kelompok Risiko Area PCRA	OK	MasterView
+R	btnPCRAICRAKelasRisikoPencegahan	Kelas Risiko/Kelas Pencegahan PCRA	OK	MasterView
+R	btnPCRAICRATindakanPengendalian	Tindakan Pengendalian PCRA	OK	MasterView
+R	btnPCRAICRAIdentifikasiRisikoInfeksi	Identifikasi Risiko Infeksi PCRA	OK	MasterView
+R	btnPCRAICRAIdentifikasiRisikoKeselamatan	Identifikasi Risiko Keselamatan PCRA	OK	MasterView
+R	btnPCRAICRAIdentifikasiRisikoKebakaran	Identifikasi Risiko Kebakaran PCRA	OK	MasterView
+R	btnPCRAICRAIdentifikasiRisikoUtilitas	Identifikasi Risiko Utilitas PCRA	OK	MasterView
+R	btnPCRAICRAPersyaratanHarusDipenuhi	Persyaratan Harus Dipenuhi PCRA	OK	MasterView
+R	btnPCRAICRAPengkajianRisikoPraKonstruksi	Pengkajian Risiko Pra Konstruksi/PCRA	OK	ReportView
+S	btnSuplierToko	Suplier Toko	OK	MasterView
+S	btnJenisToko	Jenis Barang Toko	OK	MasterView
+S	btnBarangToko	Barang Toko	OK	MasterView
+S	btnStokOpnameToko	Stok Opname Toko	OK	TokoOpnameView
+S	btnRiwayatBarangToko	Riwayat Barang Toko	OK	ReportView
+S	btnPengajuanBarangToko	Pengajuan Barang Toko	OK	LogistikDokumenView
+S	btnSuratPemesananToko	Surat Pemesanan Toko	OK	LogistikDokumenView
+S	btnPenerimaanBarangToko	Penerimaan Barang Toko	OK	TokoPenerimaanView
+S	btnPengadaanBarangToko	Pengadaan Barang Toko	OK	TokoPengadaanView
+S	btnMemberToko	Member Toko	OK	MasterView
+S	btnPenjualanToko	Penjualan Toko	OK	TokoPenjualanView
+S	btnPiutangToko	Piutang Toko	OK	TokoPiutangView
+S	btnReturKeSuplierToko	Retur Ke Suplier Toko	OK	TokoReturBeliView
+S	btnReturJualToko	Retur Jual Toko	OK	TokoReturJualView
+S	btnReturPiutangToko	Retur Piutang Toko	OK	TokoReturPiutangView
+S	btnHutangToko	Hutang Toko	OK	ReportView
+S	btnBayarPesanToko	Bayar Pesan Toko	OK	ReportView
+S	btnPendapatanHarianToko	Pendapatan Harian Toko	OK	ReportView
+S	btnPenjualanHarianToko	Penjualan Harian Toko	OK	ReportView
+S	btnPiutangHarianToko	Piutang Harian Toko	OK	ReportView
+S	btnKeuntunganBarangToko	Keuntungan Barang Toko	OK	ReportView
+S	btnBayarPiutangToko	Bayar Piutang Toko	OK	TokoBayarPiutangView
+S	btnSirkulasiBarangToko	Sirkulasi Barang Toko	OK	ReportView
+S	btnSirkulasiBarangToko2	Sirkulasi Barang Toko 2	OK	ReportView
+T	btnZISPengeluaranPenerimaDankes	Ket Pengeluaran Penerima Dankes	OK	MasterView
+T	btnZISPenghasilanPenerimaDankes	Ket Penghasilan Penerima Dankes	OK	MasterView
+T	btnZISUkuranRumahPenerimaDankes	Ukuran Rumah Penerima Dankes	OK	MasterView
+T	btnZISDindingRumahPenerimaDankes	Dinding Rumah Penerima Dankes	OK	MasterView
+T	btnZISLantaiRumahPenerimaDankes	Lantai Rumah Penerima Dankes	OK	MasterView
+T	btnZISAtapRumahPenerimaDankes	Atap Rumah Penerima Dankes	OK	MasterView
+T	btnZISKepemilikanRumahPenerimaDankes	Kepemilikan Rumah Penerima Dankes	BUTUH_SETELAN	Table 'simrs_klik.zis_keterangan_kepemilikan_rumah_penerima_dankes' doesn't exist
+T	btnZISKamarMandiPenerimaDankes	Kamar Mandi Penerima Dankes	OK	MasterView
+T	btnZISDapurRumahPenerimaDankes	Dapur Rumah Penerima Dankes	OK	MasterView
+T	btnZISKursiRumahPenerimaDankes	Kursi Rumah Penerima Dankes	OK	MasterView
+T	btnZISKategoriPHBSPenerimaDankes	Kategori PHBS Penerima Dankes	OK	MasterView
+T	btnZISElektronikPenerimaDankes	Elektronik Penerima Dankes	OK	MasterView
+T	btnZISTernakPenerimaDankes	Ternak Penerima Dankes	OK	MasterView
+T	btnZISJenisSimpananPenerimaDankes	Jenis Simpanan Penerima Dankes	OK	MasterView
+T	btnZISKategoriAsnafPenerimaDankes	Kategori Asnaf Penerima Dankes	OK	MasterView
+T	btnZISPatologisPenerimaDankes	Patologis Penerima Dankes	OK	MasterView
+U	btnSetupAplikasi	Set Aplikasi	OK	PengaturanView
+U	btnAdmin	Set Admin	OK	AdminView
+U	btnSetPenjab	Set P.J. Unit Penunjang	OK	MenuUMasterView
+U	btnSetupOtoLokasi	Set Oto Lokasi	OK	MenuUHubView
+U	btnSetupJamInap	Set Kamar Inap	OK	MenuUMasterView
+U	btnSetHargaKamar	Set Harga Kamar	OK	MenuUMasterView
+U	btnSetupEmbalase	Set Embalase & Tuslah	OK	MenuUMasterView
+U	btnUser	Set User	OK	ManajemenUserView
+U	btnEEksekutif	Set E-Eksekutif	OK	MenuUKredensialView
+U	btnTracker	Tracker Login	OK	TrackerLoginView
+U	btnVakum	Vakum Table	OK	MenuUVakumView
+U	btnDatabaseBackup	Backup Database	OK	DatabaseBackupView
+U	btnDisplay	Display Antrian Registrasi & Poli	OK	MenuUDisplayView
+U	btnDisplayApotek	Display Antrian Apotek	OK	MenuUDisplayView
+U	btnSetupHarga	Set Harga Obat	OK	MenuUHubView
+U	btnSetObatRalan	Set Obat Ralan	OK	MenuUMasterView
+U	btnSetObatRanap	Set Obat Ranap	OK	MenuUMasterView
+U	btnSetupTarif	Set Penggunaan Tarif	OK	MenuUMasterView
+U	btnSetOtoRalan	Set Oto Ralan	OK	MenuUHubView
+U	btnSetBiayaHarian	Biaya Harian	OK	MenuUMasterView
+U	btnSetBiayaMasukSekali	Biaya Masuk Sekali	OK	MenuUMasterView
+U	btnSetupRM	Set RM	OK	MenuUHubView
+U	btnSetupNota	Set Billing	OK	MenuUHubView
+U	btnClosingKasir	Closing Kasir	OK	MenuUMasterView
+U	btnKeterlambatanPresensi	Set Keterlambatan Presensi	OK	MenuUMasterView
+U	btnSetInputParsial	Set Input Parsial	OK	MenuUMasterView
+U	btnPasswordAsuransi	Password BPJS	OK	MenuUKredensialView
+U	btnSetHargaToko	Set Harga Toko	OK	MenuUMasterView
+U	btnJamDietPasien	Jam Diet Pasien	OK	MenuUMasterView
+U	btnRuangOperasi	Ruang Operasi	OK	MenuUMasterView
+U	btnSetResepPerCaraBayar	Set Resep Per Cara Bayar	OK	MenuUMasterView
