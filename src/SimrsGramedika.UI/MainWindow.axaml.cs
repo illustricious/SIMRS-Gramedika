@@ -353,6 +353,7 @@ public partial class MainWindow : Window
             case "btnPemesanan": await OpenPageAsync(new Modules.Farmasi.PenerimaanView()); return;
             case "btnPembelian": await OpenPageAsync(new Modules.Farmasi.PembelianView()); return;
             case "btnHibahObatBHP": await OpenPageAsync(new Modules.Farmasi.HibahObatView()); return;
+            case "btnReturPiutang" when _user is not null: await OpenPageAsync(new Modules.Farmasi.ReturPiutangObatView(_user)); return;
             case "btnLahir": await OpenPageAsync(new Modules.RekamMedis.KelahiranBayiView()); return;
             case "btnPenggajian": await OpenPageAsync(new Modules.Kepegawaian.PenggajianView()); return;
             case "btnSKPPenilaianPegawai": await OpenPageAsync(new Modules.Kepegawaian.SkpPenilaianView()); return;

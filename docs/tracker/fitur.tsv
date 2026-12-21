@@ -14769,7 +14769,7 @@ tile|D|btnRingkasanReturSuplierObat	tile	D > Ringkasan Retur Suplier Obat & BHP	
 tile|D|btnReturJual	tile	D > Retur Dari Pembeli	LegacyMenuCatalog.cs	sebagian	ReturJualView menyediakan input, daftar, PDF dan pembatalan Admin Utama untuk nota Jual Bebas lunas batch maupun nonbatch. ReturJualRepository membatasi jumlah per barang/batch/faktur; simpan dan pembatalan memperbarui stok, sisa batch, riwayat dan jurnal dalam satu transaksi. Nota ber-PPN/ongkir, racikan, diskon dan biaya tambahan tetap dialihkan ke Khanza karena aturan alokasi nilai retur belum disamakan.
 tile|D|btnRingkasanReturJualObat	tile	D > Ringkasan Retur Pembeli Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnReturPasien	tile	D > Retur Obat Ranap	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDLists.cs. Kesetaraan fungsi belum diaudit.
-tile|D|btnReturPiutang	tile	D > Retur Piutang Pembeli	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDLists.cs. Kesetaraan fungsi belum diaudit.
+tile|D|btnReturPiutang	tile	D > Retur Piutang Pembeli	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnPengambilanUTD	tile	D > Pengambilan BHP UTD	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDLists.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnKeuntungan	tile	D > Keuntungan Penjualan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnKeuntunganObatRanap	tile	D > Keuntungan Beri Obat 	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDSpecs.cs. Kesetaraan fungsi belum diaudit.

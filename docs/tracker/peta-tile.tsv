@@ -150,7 +150,7 @@ D	btnRingkasanReturSuplierObat	Ringkasan Retur Suplier Obat & BHP	InventoryRingk
 D	btnReturJual	Retur Dari Pembeli	DlgReturJual	ya	khusus	tulis ada
 D	btnRingkasanReturJualObat	Ringkasan Retur Pembeli Obat & BHP	InventoryRingkasanReturJualBarangMedis	tidak	baca saja	baca ada
 D	btnReturPasien	Retur Obat Ranap	DlgReturObatPasien	ya	baca saja	tulis ada
-D	btnReturPiutang	Retur Piutang Pembeli	DlgReturPiutang	ya	baca saja	tulis sebagian
+D	btnReturPiutang	Retur Piutang Pembeli	DlgReturPiutang	ya	khusus	tulis ada
 D	btnPengambilanUTD	Pengambilan BHP UTD	DlgPengambilanUTD	ya	baca saja	tulis sebagian
 D	btnKeuntungan	Keuntungan Penjualan	DlgProyeksiJual	tidak	baca saja	baca ada
 D	btnKeuntunganObatRanap	Keuntungan Beri Obat 	DlgProyeksiBeriObat	tidak	baca saja	baca ada

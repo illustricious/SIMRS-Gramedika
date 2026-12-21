@@ -492,7 +492,7 @@ inventory	DlgCariPermintaanStokPasien	tulis ada		permintaan_stok_obat_pasien|hap
 inventory	DlgCariPiutang	tulis ada		data_batch|ubah gudangbarang|tambah piutang|hapus			6			inventory/DlgCariPiutang.java
 inventory	DlgCariReturBeli	tulis ada		data_batch|ubah gudangbarang|tambah returbeli|hapus			1			inventory/DlgCariReturBeli.java
 inventory	DlgCariReturJual	tulis ada		data_batch|ubah gudangbarang|tambah returjual|hapus			1			inventory/DlgCariReturJual.java
-inventory	DlgCariReturPiutang	tulis sebagian		data_batch|ubah gudangbarang|tambah	returpiutang|hapus		1			inventory/DlgCariReturPiutang.java
+inventory	DlgCariReturPiutang	tulis ada		data_batch|ubah gudangbarang|tambah returpiutang|hapus			1			inventory/DlgCariReturPiutang.java
 inventory	DlgCariSatuan	baca ada					0			inventory/DlgCariSatuan.java
 inventory	DlgCariSuratPemesanan	hanya baca			surat_pemesanan_medis|hapus surat_pemesanan_medis|ubah		2			inventory/DlgCariSuratPemesanan.java
 inventory	DlgCekStok	baca ada					0			inventory/DlgCekStok.java
@@ -542,7 +542,7 @@ inventory	DlgResepPulang	tulis ada		data_batch|ubah gudangbarang|tambah resep_pu
 inventory	DlgReturBeli	tulis ada		data_batch|ubah detreturbeli|tambah gudangbarang|tambah returbeli|tambah			0		D:btnReturBeli	inventory/DlgReturBeli.java
 inventory	DlgReturJual	tulis ada		data_batch|ubah detreturjual|tambah gudangbarang|tambah returjual|tambah			0	DlgBilingRanap DlgKamarInap	D:btnReturJual	inventory/DlgReturJual.java
 inventory	DlgReturObatPasien	tulis ada		data_batch|ubah gudangbarang|tambah returpasien|hapus			1		D:btnReturPasien	inventory/DlgReturObatPasien.java
-inventory	DlgReturPiutang	tulis sebagian		data_batch|ubah gudangbarang|tambah	detreturpiutang|tambah returpiutang|tambah		0		D:btnReturPiutang	inventory/DlgReturPiutang.java
+inventory	DlgReturPiutang	tulis ada		data_batch|ubah detreturpiutang|tambah gudangbarang|tambah returpiutang|tambah			0		D:btnReturPiutang	inventory/DlgReturPiutang.java
 inventory	DlgRiwayatBarangMedis	baca ada					1		D:btnRiwayatBarangMedis	inventory/DlgRiwayatBarangMedis.java
 inventory	DlgRiwayatBatch	baca ada					0		D:btnRiwayatBatch	inventory/DlgRiwayatBatch.java
 inventory	DlgSatuan	tulis ada		kodesatuan|hapus kodesatuan|tambah			1		D:btnSatuan E:btnSatuan F:btnSatuan S:btnSatuan	inventory/DlgSatuan.java
