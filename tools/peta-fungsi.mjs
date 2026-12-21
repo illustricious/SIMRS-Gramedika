@@ -291,6 +291,8 @@ const manual = {
   'SimrsGramedika.Data/Keuangan/BayarJMDokterRepository.cs': [
     ['bayar_jm_dokter', [T]],
     ['bayar_rawat_jl_dr bayar_rawat_jl_drpr bayar_rawat_inap_dr bayar_rawat_inap_drpr bayar_periksa_lab bayar_detail_periksa_lab bayar_periksa_lab_perujuk bayar_detail_periksa_lab_perujuk bayar_periksa_radiologi bayar_periksa_radiologi_perujuk bayar_operasi_operator1 bayar_operasi_operator2 bayar_operasi_operator3 bayar_operasi_dokter_anak bayar_operasi_dokter_anestesi bayar_operasi_dokter_pjanak bayar_operasi_dokter_umum', [T]]],
+  // Pengeluaran Harian dan Pemasukan Lain: satu layanan dengan dua jenis; nama tabel dari dua nilai tetap.
+  'SimrsGramedika.Data/Keuangan/KasHarianService.cs': [['pengeluaran_harian pemasukan_lain', [T, H]], ['pengajuan_biaya', [U]]],
   // Bayar pesan: pembayaran dan pembatalan hutang pesanan, status pesanan ikut berubah; jurnal lewat JurnalPoster.
   'SimrsGramedika.Data/Keuangan/BayarPemesananRepository.cs': [
     ['bayar_pemesanan bayar_pemesanan_non_medis bayar_pemesanan_inventaris bayar_pemesanan_dapur', [T, H]],

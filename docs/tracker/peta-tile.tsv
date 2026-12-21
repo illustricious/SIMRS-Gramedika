@@ -451,9 +451,9 @@ K	btnAkunPenagihanPiutang	Akun Penagihan Piutang	DlgAkunPenagihanPiutang	ya	mast
 K	btnAkunAsetInventaris	Akun Jenis Aset/Inventaris	DlgAkunAsetInventaris	ya	master	tulis ada
 K	btnPengaturanRekening	Pengaturan Rekening	DlgPengaturanRekening	ya	baca saja	hanya baca
 K	btnKategoriPengeluaranHarian	Kategori Pengeluaran Harian	DlgKategoriPengeluaran	ya	master	tulis ada
-K	btnPengeluaran	Pengeluaran Harian	DlgPengeluaranHarian	ya	baca saja	tulis sebagian
+K	btnPengeluaran	Pengeluaran Harian	DlgPengeluaranHarian	ya	khusus	tulis sebagian
 K	btnKategoriPemasukanLian	Kategori Pemasukan Lain-lain	DlgKategoriPemasukan	ya	master	tulis ada
-K	btnPemasukanLain	Pemasukan Lain-Lain	DlgPemasukanLain	ya	baca saja	tulis sebagian
+K	btnPemasukanLain	Pemasukan Lain-Lain	DlgPemasukanLain	ya	khusus	tulis ada
 K	btnKategoriPiutangJasaPerusahaan	Kategori Piutang Jasa Perusahaan	DlgKategoriPiutangJasaPerusahaan	ya	master	tulis ada
 K	btnPiutangJasaPerusahaan	Piutang Jasa Perusahaan	KeuanganPiutangJasaPerusahaan	ya	khusus	tulis ada
 K	btnPiutangJasaPerusahaanBelumLunas	Piutang Jasa Perusahaan Belum Lunas	KeuanganPiutangJasaPerusahaanBelumLunas	ya	baca saja	tulis ada

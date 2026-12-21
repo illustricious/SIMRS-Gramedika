@@ -752,7 +752,7 @@ keuangan	DlgLhtPiutang	baca ada					1	DlgBilingRalan DlgBilingRanap DlgIGD DlgKa
 keuangan	DlgOmsetPenerimaan	baca ada					11		K:btnOmsetPenerimaan	keuangan/DlgOmsetPenerimaan.java
 keuangan	DlgPaymentPoint	belum ada			set_modal_payment|hapus set_modal_payment|tambah	set_modal_payment	1		I:btnPaymentPoint	keuangan/DlgPaymentPoint.java
 keuangan	DlgPaymentPoint2	baca ada					1		I:btnPaymentPoint2	keuangan/DlgPaymentPoint2.java
-keuangan	DlgPemasukanLain	tulis sebagian		tagihan_sadewa|hapus tagihan_sadewa|tambah	pemasukan_lain|hapus pemasukan_lain|tambah		1		K:btnPemasukanLain	keuangan/DlgPemasukanLain.java
+keuangan	DlgPemasukanLain	tulis ada		pemasukan_lain|hapus pemasukan_lain|tambah tagihan_sadewa|hapus tagihan_sadewa|tambah			1		K:btnPemasukanLain	keuangan/DlgPemasukanLain.java
 keuangan	DlgPembayaranPerAKunBayar	baca ada					0		I:btnPembayaranAkunBayar	keuangan/DlgPembayaranPerAKunBayar.java
 keuangan	DlgPembayaranPerAKunBayar2	baca ada					0		I:btnPembayaranAkunBayar2	keuangan/DlgPembayaranPerAKunBayar2.java
 keuangan	DlgPembayaranPerAKunBayar3	baca ada					0		I:btnPembayaranAkunBayar3	keuangan/DlgPembayaranPerAKunBayar3.java
@@ -767,7 +767,7 @@ keuangan	DlgPendapatanPerAKun	baca ada					0		I:btnPendapatanPerAkun	keuangan/Dl
 keuangan	DlgPendapatanPerAKunClosing	baca ada					0		I:btnPendapatanPerAkunClosing	keuangan/DlgPendapatanPerAKunClosing.java
 keuangan	DlgPendapatanPerCaraBayar	baca ada					0		K:btnPendapatanPerCaraBayar	keuangan/DlgPendapatanPerCaraBayar.java
 keuangan	DlgPengaturanRekening	hanya baca			matrik_akun_jns_perawatan_inap|hapus matrik_akun_jns_perawatan_inap|tambah matrik_akun_jns_perawatan|hapus matrik_akun_jns_perawatan|tambah set_akun2|hapus set_akun2|tambah set_akun_ralan|hapus set_akun_ralan|tambah set_akun_ranap2|hapus set_akun_ranap2|tambah set_akun_ranap|hapus set_akun_ranap|tambah set_akun|hapus set_akun|tambah	matrik_akun_jns_perawatan matrik_akun_jns_perawatan_inap	0		K:btnPengaturanRekening	keuangan/DlgPengaturanRekening.java
-keuangan	DlgPengeluaranHarian	tulis sebagian	jurnal	pengajuan_biaya|ubah	pembayaran_pihak_ke3_bankmandiri|hapus pembayaran_pihak_ke3_bankmandiri|tambah pengeluaran_harian|hapus pengeluaran_harian|tambah	metode_pembayaran_bankmandiri	1		K:btnPengeluaran	keuangan/DlgPengeluaranHarian.java
+keuangan	DlgPengeluaranHarian	tulis sebagian		pengajuan_biaya|ubah pengeluaran_harian|hapus pengeluaran_harian|tambah	pembayaran_pihak_ke3_bankmandiri|hapus pembayaran_pihak_ke3_bankmandiri|tambah	metode_pembayaran_bankmandiri	1		K:btnPengeluaran	keuangan/DlgPengeluaranHarian.java
 keuangan	DlgPengeluaranPengeluaran	baca ada					14		K:btnPengeluaranPengeluaran	keuangan/DlgPengeluaranPengeluaran.java
 keuangan	DlgPengembalianDepositPasien	baca ada					1		K:btnPengembalianDepositPasien	keuangan/DlgPengembalianDepositPasien.java
 keuangan	DlgPerkiraanBiayaRanap	tulis ada		perkiraan_biaya_ranap|hapus perkiraan_biaya_ranap|tambah			1	DlgKamarInap	A:btnPerkiraanBiayaRanap	keuangan/DlgPerkiraanBiayaRanap.java
@@ -835,7 +835,7 @@ keuangan	KeuanganPeminjamPiutang	tulis ada		peminjampiutang|tambah peminjampiuta
 keuangan	KeuanganPenagihanPiutangPasien	hanya baca			detail_penagihan_piutang|tambah penagihan_piutang|tambah		2		K:btnPenagihanPiutangPasien	keuangan/KeuanganPenagihanPiutangPasien.java
 keuangan	KeuanganPengajuanBiaya	tulis ada		pengajuan_biaya|hapus pengajuan_biaya|tambah pengajuan_biaya|ubah			1		K:btnPengajuanBiayaKuangan	keuangan/KeuanganPengajuanBiaya.java
 keuangan	KeuanganPersetujuanPengajuanBiaya	tulis ada		pengajuan_biaya_disetujui|tambah pengajuan_biaya|ubah			1		K:btnPersetujuanPengajuanBiaya	keuangan/KeuanganPersetujuanPengajuanBiaya.java
-keuangan	KeuanganPiutangBelumLunas	tulis sebagian		bayar_piutang|tambah detail_piutang_pasien|ubah piutang_pasien|ubah	pemasukan_lain|tambah penagihan_piutang|ubah		1		K:btnPiutangBelumLunas	keuangan/KeuanganPiutangBelumLunas.java
+keuangan	KeuanganPiutangBelumLunas	tulis sebagian		bayar_piutang|tambah detail_piutang_pasien|ubah pemasukan_lain|tambah piutang_pasien|ubah	penagihan_piutang|ubah		1		K:btnPiutangBelumLunas	keuangan/KeuanganPiutangBelumLunas.java
 keuangan	KeuanganPiutangJasaPerusahaan	tulis ada		detail_piutang_jasa_perusahaan|tambah piutang_jasa_perusahaan|tambah			1		K:btnPiutangJasaPerusahaan	keuangan/KeuanganPiutangJasaPerusahaan.java
 keuangan	KeuanganPiutangJasaPerusahaanBelumLunas	tulis ada		bayar_piutang_jasa_perusahaan|tambah piutang_jasa_perusahaan|ubah			1		K:btnPiutangJasaPerusahaanBelumLunas	keuangan/KeuanganPiutangJasaPerusahaanBelumLunas.java
 keuangan	KeuanganPiutangObatBelumLunas	tulis ada		bayar_piutang|tambah			1		K:btnPiutangObatBelumLunas	keuangan/KeuanganPiutangObatBelumLunas.java

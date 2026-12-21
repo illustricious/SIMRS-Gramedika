@@ -15070,9 +15070,9 @@ tile|K|btnAkunPenagihanPiutang	tile	K > Akun Penagihan Piutang	LegacyMenuCatalog
 tile|K|btnAkunAsetInventaris	tile	K > Akun Jenis Aset/Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKExtraSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnPengaturanRekening	tile	K > Pengaturan Rekening	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKFinanceSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnKategoriPengeluaranHarian	tile	K > Kategori Pengeluaran Harian	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnPengeluaran	tile	K > Pengeluaran Harian	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnPengeluaran	tile	K > Pengeluaran Harian	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnKategoriPemasukanLian	tile	K > Kategori Pemasukan Lain-lain	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnPemasukanLain	tile	K > Pemasukan Lain-Lain	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnPemasukanLain	tile	K > Pemasukan Lain-Lain	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnKategoriPiutangJasaPerusahaan	tile	K > Kategori Piutang Jasa Perusahaan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKExtraSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnPiutangJasaPerusahaan	tile	K > Piutang Jasa Perusahaan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di PiutangJasaPerusahaanRepository.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnPiutangJasaPerusahaanBelumLunas	tile	K > Piutang Jasa Perusahaan Belum Lunas	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
