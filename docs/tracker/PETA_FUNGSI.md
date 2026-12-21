@@ -114,7 +114,7 @@ tulisnya lihat status jendelanya. "?" berarti jendela Java tidak terpetakan dari
 | H | 3 | 2 | 1 | 1 | 0 | 0 | 0 |
 | I | 60 | 2 | 1 | 0 | 1 | 0 | 1 |
 | J | 96 | 6 | 4 | 0 | 2 | 0 | 0 |
-| K | 87 | 54 | 24 | 15 | 15 | 0 | 0 |
+| K | 87 | 54 | 24 | 16 | 14 | 0 | 0 |
 | L | 183 | 97 | 0 | 0 | 0 | 97 | 3 |
 | M | 255 | 242 | 227 | 8 | 7 | 0 | 1 |
 | N | 11 | 11 | 2 | 0 | 9 | 0 | 0 |
@@ -127,7 +127,7 @@ tulisnya lihat status jendelanya. "?" berarti jendela Java tidak terpetakan dari
 | U | 30 | 29 | 21 | 8 | 0 | 0 | 0 |
 
 Tile di luar menu L: 1041. Yang di Java menulis data tetapi tile Gramedika hanya menampilkan:
-**60**.
+**59**.
 
 ## Celah terpenting
 

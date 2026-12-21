@@ -15080,7 +15080,7 @@ tile|K|btnBayarPiutangJasaPerusahaan	tile	K > Bayar Piutang Jasa Perusahaan	Lega
 tile|K|btnDeposit	tile	K > Deposit Pasien	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuASpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnLihatPiutang	tile	K > Piutang Pasien	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuIReports.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnRincianPiutangPasien	tile	K > Rincian Piutang Pasien	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnPiutangBelumLunas	tile	K > Piutang Belum Lunas	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnPiutangBelumLunas	tile	K > Piutang Belum Lunas	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnPiutangObatBelumLunas	tile	K > Piutang Obat & BHP Belum Lunas	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnPiutangPerCaraBayar	tile	K > Piutang Per Cara Bayar	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnNilaiPiutangPerJenisBayarPerBulan	tile	K > Nilai Piutang Per Cara Bayar Per Bulan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.

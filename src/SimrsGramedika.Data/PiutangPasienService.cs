@@ -22,6 +22,12 @@ public sealed record CicilanPiutang(DateTime Tanggal, string NoRekamMedis, strin
 }
 
 /// <summary>Bayar piutang pasien beserta jurnalnya (DlgBayarPiutang).</summary>
+/// <summary>Satu baris Piutang Belum Lunas per akun piutang (cara bayar).</summary>
+public sealed record PiutangPerAkun(string NoRawat, DateTime? Tanggal, string NoRekamMedis, string Pasien, string Status, decimal Total, decimal Sisa, DateTime? JatuhTempo);
+
+/// <summary>Satu pembayaran dalam pelunasan massal: SisaDilihat dipakai mendeteksi sisa yang berubah.</summary>
+public sealed record BayarMasalBaris(string NoRawat, decimal SisaDilihat, decimal Cicilan, decimal Diskon, decimal TidakTerbayar);
+
 public sealed class PiutangPasienService(DatabaseSettings settings, AuthenticatedUser user)
 {
     public const string Izin = "bayar_piutang";
@@ -137,6 +143,94 @@ public sealed class PiutangPasienService(DatabaseSettings settings, Authenticate
         await db.CommitAsync();
     }
 
+
+    /// <summary>Akun piutang (cara bayar) yang masih punya sisa, untuk layar Piutang Belum Lunas.</summary>
+    public async Task<IReadOnlyList<(string Nama, string KodeRekening)>> DaftarAkunPiutangAsync()
+    {
+        PastikanIzinMassal();
+        await using var db = await Db.OpenAsync(settings);
+        return (await db.QueryAsync("SELECT nama_bayar,kd_rek FROM akun_piutang WHERE COALESCE(kd_rek,'')<>'' ORDER BY nama_bayar")).Select(r => (r.S("nama_bayar"), r.S("kd_rek"))).ToList();
+    }
+
+    public async Task<IReadOnlyList<PiutangPerAkun>> BelumLunasPerAkunAsync(string namaBayar, string cari)
+    {
+        PastikanIzinMassal();
+        await using var db = await Db.OpenAsync(settings);
+        var like = "%" + cari.Trim() + "%";
+        var rows = await db.QueryAsync("""
+            SELECT p.no_rawat,p.tgl_piutang,p.no_rkm_medis,COALESCE(s.nm_pasien,'') nm_pasien,p.status,d.totalpiutang,d.sisapiutang,d.tgltempo
+            FROM detail_piutang_pasien d JOIN piutang_pasien p ON p.no_rawat=d.no_rawat LEFT JOIN pasien s ON s.no_rkm_medis=p.no_rkm_medis
+            WHERE d.nama_bayar=@p0 AND d.sisapiutang>=1 AND (p.no_rawat LIKE @p1 OR p.no_rkm_medis LIKE @p1 OR s.nm_pasien LIKE @p1)
+            ORDER BY p.tgl_piutang,p.no_rawat LIMIT 1000
+            """, namaBayar, like);
+        return rows.Select(r => new PiutangPerAkun(r.S("no_rawat"), r.Dt("tgl_piutang"), r.S("no_rkm_medis"), r.S("nm_pasien"), r.S("status"),
+            Uang(r, "totalpiutang"), Uang(r, "sisapiutang"), r.Dt("tgltempo"))).ToList();
+    }
+
+    /// <summary>
+    /// Pelunasan banyak nota piutang pasien untuk satu akun piutang sekaligus (Khanza KeuanganPiutangBelumLunas): semua baris dalam satu
+    /// transaksi, jurnal per nota. Beda dari Java: sisa dibaca dari akun piutang saja (Java mengurangkan cicilan dua kali), sisa yang berubah
+    /// menggagalkan seluruh pelunasan, dan Lebih Bayar Piutang / status penagihan_piutang belum dikerjakan.
+    /// </summary>
+    public async Task<int> BayarBanyakAsync(string namaBayar, string akunBayar, DateTime tanggal, string catatan, IReadOnlyList<BayarMasalBaris> baris)
+    {
+        PastikanIzinMassal();
+        catatan = catatan.Trim();
+        if (catatan.Length is 0 or > 100) throw new ArgumentException("Isi keterangan pembayaran, maksimum 100 karakter.");
+        var dipakai = baris.Where(b => b.Cicilan + b.Diskon + b.TidakTerbayar > 0).ToList();
+        if (dipakai.Count == 0) throw new ArgumentException("Belum ada nota yang dibayar.");
+        if (dipakai.GroupBy(b => b.NoRawat).Any(g => g.Count() > 1)) throw new ArgumentException("Satu nota hanya boleh satu baris.");
+        if (dipakai.Any(b => b.Cicilan < 0 || b.Diskon < 0 || b.TidakTerbayar < 0 || new[] { b.Cicilan, b.Diskon, b.TidakTerbayar }.Any(n => n != decimal.Round(n, 4))))
+            throw new ArgumentException("Cicilan, diskon, dan tidak terbayar tidak boleh negatif dan paling banyak empat desimal.");
+
+        await using var db = await Db.OpenAsync(settings);
+        await db.BeginAsync();
+        try
+        {
+            var rekeningBayar = await db.StrAsync("SELECT kd_rek FROM akun_bayar WHERE nama_bayar=@p0", akunBayar);
+            if (rekeningBayar.Length == 0) throw new ArgumentException("Pilih akun bayar yang memiliki rekening.");
+            var umum = await JurnalPoster.ReadAkunAsync(db.Conn, db.Tx, "set_akun");
+            var rekeningDiskon = umum.GetValueOrDefault("Diskon_Piutang", "");
+            var rekeningHapus = umum.GetValueOrDefault("Piutang_Tidak_Terbayar", "");
+            if (rekeningDiskon.Length == 0 || rekeningHapus.Length == 0)
+                throw new InvalidOperationException("Rekening diskon piutang atau piutang tidak terbayar belum diatur di set_akun.");
+            foreach (var b in dipakai.OrderBy(x => x.NoRawat, StringComparer.Ordinal))
+            {
+                var total = b.Cicilan + b.Diskon + b.TidakTerbayar;
+                var piutang = await KunciAsync(db, b.NoRawat);
+                var akun = await KunciAkunAsync(db, b.NoRawat, namaBayar);
+                if (akun.Sisa != b.SisaDilihat) throw new InvalidOperationException($"Sisa {b.NoRawat} sudah berubah. Muat ulang sebelum membayar.");
+                if (akun.KodeRekening.Length == 0) throw new InvalidOperationException($"Akun piutang {namaBayar} belum memiliki rekening.");
+                if (total > akun.Sisa) throw new ArgumentException($"Pembayaran {b.NoRawat} melebihi sisa piutang.");
+                try
+                {
+                    await db.ExecAsync("""
+                        INSERT INTO bayar_piutang(tgl_bayar,no_rkm_medis,besar_cicilan,catatan,no_rawat,kd_rek,kd_rek_kontra,
+                            diskon_piutang,kd_rek_diskon_piutang,tidak_terbayar,kd_rek_tidak_terbayar)
+                        VALUES (@p10,@p0,@p1,@p2,@p3,@p4,@p5,@p6,@p7,@p8,@p9)
+                        """, piutang.S("no_rkm_medis"), b.Cicilan, catatan, b.NoRawat, rekeningBayar, akun.KodeRekening,
+                        b.Diskon, rekeningDiskon, b.TidakTerbayar, rekeningHapus, tanggal.Date);
+                }
+                catch (MySqlException ex) when (ex.Number == 1062)
+                {
+                    throw new InvalidOperationException($"{b.NoRawat}: sudah ada pembayaran tanggal itu dengan akun bayar dan akun piutang yang sama.", ex);
+                }
+                if (Uang(piutang, "sisa") - total <= 1) await db.ExecAsync("UPDATE piutang_pasien SET status='Lunas' WHERE no_rawat=@p0", b.NoRawat);
+                await db.ExecAsync("UPDATE detail_piutang_pasien SET sisapiutang=sisapiutang-@p0 WHERE no_rawat=@p1 AND nama_bayar=@p2", total, b.NoRawat, akun.Nama);
+                await JurnalPoster.PostAsync(db.Conn, db.Tx!, b.NoRawat, $"BAYAR PIUTANG, OLEH {user.KodeLegacy}",
+                [
+                    new(akun.KodeRekening, "BAYAR PIUTANG", 0, (double)total),
+                    new(rekeningBayar, akunBayar, (double)b.Cicilan, 0),
+                    new(rekeningDiskon, "Diskon Piutang", (double)b.Diskon, 0),
+                    new(rekeningHapus, "Piutang Tidak Terbayar", (double)b.TidakTerbayar, 0),
+                ]);
+            }
+            await db.CommitAsync();
+            return dipakai.Count;
+        }
+        catch { await db.DisposeTxAsync(); throw; }
+    }
+
     /// <summary>Hapus satu pembayaran, kembalikan sisa piutang dan posting jurnal pembalik.</summary>
     public async Task BatalkanAsync(string noRawat, CicilanPiutang bayar)
     {
@@ -199,6 +293,11 @@ public sealed class PiutangPasienService(DatabaseSettings settings, Authenticate
 
     // Kolom uang bertipe double; dibulatkan empat desimal supaya sisa pecahan tetap bisa dilunasi persis.
     private static decimal Uang(Row r, string kolom) => decimal.Round((decimal)r.D(kolom), 4, MidpointRounding.AwayFromZero);
+
+    private void PastikanIzinMassal()
+    {
+        if (!user.HasPermission(Izin) && !user.HasPermission("piutang_pasien2")) throw new InvalidOperationException("Akun tidak memiliki hak Piutang Belum Lunas.");
+    }
 
     private void PastikanIzin()
     {

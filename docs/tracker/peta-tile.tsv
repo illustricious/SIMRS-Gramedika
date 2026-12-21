@@ -461,7 +461,7 @@ K	btnBayarPiutangJasaPerusahaan	Bayar Piutang Jasa Perusahaan	KeuanganBayarPiuta
 K	btnDeposit	Deposit Pasien	DlgDeposit	ya	master	tulis ada
 K	btnLihatPiutang	Piutang Pasien	DlgLhtPiutang	tidak	baca saja	baca ada
 K	btnRincianPiutangPasien	Rincian Piutang Pasien	KeuanganRincianPiutangPasien	tidak	baca saja	baca ada
-K	btnPiutangBelumLunas	Piutang Belum Lunas	KeuanganPiutangBelumLunas	ya	baca saja	tulis sebagian
+K	btnPiutangBelumLunas	Piutang Belum Lunas	KeuanganPiutangBelumLunas	ya	khusus	tulis sebagian
 K	btnPiutangObatBelumLunas	Piutang Obat & BHP Belum Lunas	KeuanganPiutangObatBelumLunas	ya	baca saja	tulis ada
 K	btnPiutangPerCaraBayar	Piutang Per Cara Bayar	DlgPiutangPercaraBayar	tidak	baca saja	baca ada
 K	btnNilaiPiutangPerJenisBayarPerBulan	Nilai Piutang Per Cara Bayar Per Bulan	KeuanganNilaiPiutangPerJenisBayarPerBulan	tidak	baca saja	baca ada
