@@ -135,7 +135,11 @@ public class ValidasiResepTests
         Assert.False((await board.LoadAsync(AntrianBoardKind.Apotek2)).Calls[0].Ring);
         await service.PanggilAsync(Resep, PanggilanFarmasi.Validasi);
         Assert.True((await board.LoadAsync(AntrianBoardKind.Apotek2)).Calls[0].Ring);
+        await db.ExecAsync("INSERT INTO bukti_penyerahan_resep_obat(no_resep,photo) VALUES (@p0,'lama.jpg')", Resep);
+        await service.PanggilAsync(Resep, PanggilanFarmasi.Validasi);
+        Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM bukti_penyerahan_resep_obat WHERE no_resep=@p0", Resep));
         await service.PanggilAsync(Resep, PanggilanFarmasi.Penyerahan);
+        Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM bukti_penyerahan_resep_obat WHERE no_resep=@p0", Resep));
         Assert.True((await board.LoadAsync(AntrianBoardKind.Apotek2)).Calls[1].Ring);
         await db.ExecAsync("UPDATE resep_obat SET status='ranap' WHERE no_resep=@p0", Resep);
         await Assert.ThrowsAsync<InvalidOperationException>(() => service.PanggilAsync(Resep, PanggilanFarmasi.Validasi));

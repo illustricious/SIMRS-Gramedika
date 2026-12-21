@@ -99,6 +99,9 @@ public sealed class ValidasiResepService(DatabaseSettings settings, Authenticate
         // Tabel Khanza memakai MyISAM; delete+insert mengikuti Java dan tidak dapat di-rollback.
         await db.ExecAsync($"DELETE FROM {tabel}");
         await db.ExecAsync($"INSERT INTO {tabel}(no_resep,status,no_rawat) VALUES(@p0,'1',@p1)", noResep, resep.S("no_rawat"));
+        // BtnPenyerahan Java juga menghapus foto bukti penyerahan lama (diunggah ulang oleh halaman web penyerahan resep).
+        if (jenis == PanggilanFarmasi.Penyerahan)
+            await db.ExecAsync("DELETE FROM bukti_penyerahan_resep_obat WHERE no_resep=@p0", noResep);
     }
 
     /// <summary>Resep yang diresepkan atau divalidasi dalam rentang tanggal, terbaru di atas.</summary>

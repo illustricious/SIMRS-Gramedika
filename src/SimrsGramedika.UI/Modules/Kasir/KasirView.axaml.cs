@@ -278,7 +278,9 @@ public partial class KasirView : UserControl
         this.FindControl<Button>("BatalkanReturButton")!.IsVisible = returObat;
         this.FindControl<Button>("TambahanButton")!.IsVisible = tambahan;
         this.FindControl<Button>("PotonganButton")!.IsVisible = potongan;
-        this.FindControl<StackPanel>("PenyesuaianRow")!.IsVisible = obatLangsung || returObat || koreksiRetur || (bisaDiubah && (tambahan || potongan));
+        var ubahLama = bill.Ranap && obatLangsung;
+        this.FindControl<Button>("UbahLamaInapButton")!.IsVisible = ubahLama;
+        this.FindControl<StackPanel>("PenyesuaianRow")!.IsVisible = obatLangsung || returObat || koreksiRetur || ubahLama || (bisaDiubah && (tambahan || potongan));
 
         static bool Boleh(JenisPenyesuaian jenis) =>
             AppSession.CurrentUser?.HasPermission(KasirRepository.IzinPenyesuaian(jenis)) == true;
@@ -287,6 +289,14 @@ public partial class KasirView : UserControl
     private async void OnTambahanClick(object? sender, RoutedEventArgs e) => await UbahBiayaAsync(JenisPenyesuaian.Tambahan);
 
     private async void OnPotonganClick(object? sender, RoutedEventArgs e) => await UbahBiayaAsync(JenisPenyesuaian.Potongan);
+
+    private async void OnUbahLamaInapClick(object? sender, RoutedEventArgs e)
+    {
+        if (_loading || _paying || _current is not { } bill || AppSession.CurrentUser is not { } user
+            || TopLevel.GetTopLevel(this) is not Window owner) return;
+        await new UbahLamaInapWindow(user, bill.NoRawat, bill.NamaPasien).ShowDialog(owner);
+        await CariAsync(bill.NoRawat);
+    }
 
     private async void OnObatLangsungClick(object? sender, RoutedEventArgs e)
     {

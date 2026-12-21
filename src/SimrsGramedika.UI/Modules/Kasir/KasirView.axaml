@@ -42,6 +42,7 @@
                     <Button Name="BatalkanReturButton" Content="Batalkan Retur Obat" Click="OnBatalkanReturClick" />
                     <Button Name="TambahanButton" Content="Tambahan Biaya" Click="OnTambahanClick" />
                     <Button Name="PotonganButton" Content="Potongan Biaya" Click="OnPotonganClick" />
+                    <Button Name="UbahLamaInapButton" Content="Ubah Lama Inap" Click="OnUbahLamaInapClick" IsVisible="False" />
                 </StackPanel>
                 <Grid ColumnDefinitions="180,*" RowDefinitions="Auto,Auto,Auto">
                     <TextBlock Text="Total Tagihan" FontWeight="Bold" />
