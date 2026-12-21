@@ -112,3 +112,25 @@ Antrean tanda tangan surat dan formulir rekam medis mengikuti Java (antrean diga
 
 Batal transaksi ditolak bila nota atau faktur sudah punya retur atau cicilan atau pembayaran, bila stok akan minus, atau bila penerimaan bukan lagi
 Belum Dibayar. Java tidak memeriksa hal-hal ini sendiri.
+
+## Cek ulang celah peta (2026-12-21)
+
+Hasil periksa kode, bukan perkiraan:
+
+| Celah di peta | Hasil | Bukti |
+|---|---|---|
+| Triase IGD tambah (`data_triase_igd`) | Bukan celah, ditulis lewat EF Core | `IgdRepository.SaveTriaseAsync` (`TriaseIgdSet.Add`) |
+| `obat_racikan_jual` / `detail_obat_racikan_jual` tambah | **Celah nyata**: hanya dibaca (penjualan tunai dan retur jual menolak nota berracikan), tidak ada yang menulis | `PenjualanTunaiService`, `ReturJualRepository` |
+| `returpasien` tambah/hapus (Retur Obat Ranap, `DlgCariObat3`) | **Celah nyata**: hanya daftar baca (`MenuDLists.ReturPasien`) dan pengecekan; `KasirRepository.ReturObat` menulis `returjual`, bukan `returpasien` | `MenuDLists.cs`, `KasirRepository.ReturObat.cs` |
+| `bukti_layanan_kedokteran_fisik_rehabilitasi` hapus | Bukan celah, desain berbeda: foto disimpan di `gramedika_bukti_foto_kfr`, tabel Khanza hanya dibaca | `KameraKfrService` |
+| 15 tabel `*_gambar` hapus | Bukan celah: unggahan lewat Orthanc/PACS (`ApiOrthanc`) | sumber Java `RMHasil*` |
+| `bayar_*`, `tagihan_*` bank, `order_out`, `pcare_*` | Bukan celah: Hapus Semua tidak disalin, bridging bank/RIS/PCare ditunda | catatan Kasir/Billing |
+| Hibah Obat & BHP tambah/hapus | Sudah dikerjakan (`HibahObatRepository`, `HibahObatView`, uji `HibahObatTests`) | fixture skema penuh 123 lulus |
+
+Koreksi atas laporan sebelumnya: racikan jual dan retur obat pasien sempat saya sebut false negative, ternyata keduanya celah nyata. Antrean berikutnya: Retur Obat Ranap (`returpasien`), racikan di penjualan, Retur Piutang Obat.
+
+Pembaruan returpasien: hanya **hapus** retur yang berdiri sendiri di Khanza (`DlgReturObatPasien`), dan itu sudah dikerjakan (`ReturPasienRepository`, aksi "Hapus Retur" di daftar Retur Obat Ranap, uji di `HibahObatTests`). Beda dari Java: satu transaksi, stok depo tidak boleh minus, billing yang sudah dibayar atau bernota menolak. **Input** retur berasal dari layar Pemberian Obat Ranap (`DlgCariObat3`) yang belum ada di Gramedika, jadi `returpasien` tambah tetap celah sampai layar itu dibuat.
+
+Pembaruan Pemberian Obat Ranap (`DlgCariObat3`): dikerjakan di `PemberianObatRanapService` dan `PemberianObatRanapView`, dibuka dari menu klik kanan pasien rawat inap (Obat → Pemberian Obat Ranap (UDD)). Menulis ulang `detail_pemberian_obat` status Ranap per tanggal (jam 07, 12, 16, 20), dan retur menulis `returpasien` serta mengembalikan stok ke depo. Dengan ini `returpasien` tambah bukan celah lagi. Beda dari Java: satu transaksi; total pemberian tidak boleh melebihi stok masuk (Java hanya membandingkan per baris); retur tidak boleh melebihi sisa; billing yang sudah dibayar atau bernota menolak. Kolom K (bagi kapasitas) dibawa apa adanya seperti Java, termasuk dosis tersimpan yang tampil sudah terbagi saat dimuat ulang. Uji: `PemberianObatRanapTests`. Belum ada: cetak `rptObatPasien` dan klik di jendela asli.
+
+Pembaruan racikan jual (`DlgPenjualan`, tab Racikan): dikerjakan di `PenjualanTunaiService.SimpanAsync` (parameter `PenjualanRacikanInput`) dan tab Racikan di `InputPenjualanView`. Menulis `obat_racikan_jual` (no racik 1..98, nama, metode, jml racik, aturan pakai, keterangan), obat penyusun ke `detailjual` dan `detail_obat_racikan_jual`, stok, riwayat, dan jurnal sekali dengan nota. Verifikasi Kasir sekarang menerima nota berracikan. Batasan yang sama dengan jual bebas lama dipertahankan: tanpa diskon, tambahan, embalase/tuslah, ongkir atau PPN; barang dan batch yang sama tidak boleh muncul dua kali dalam satu nota (juga antar racikan, karena kunci `detailjual`). Retur jual (`ReturJualRepository`) masih menolak nota berracikan. Uji: `PenjualanRacikanTests`. Belum ada: cetak aturan pakai racikan dan klik di jendela asli.

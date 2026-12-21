@@ -69,8 +69,54 @@
                 </DataGrid>
             </TabItem>
             <TabItem Header="Racikan">
-                <TextBlock Text="Racikan (obat formula/campuran) belum didukung di v1 — belum ada pemodelan resep racikan terstruktur."
-                           Margin="16" TextWrapping="Wrap" Foreground="{DynamicResource ThemeTextSecondaryBrush}" />
+                <Grid RowDefinitions="Auto,Auto,Auto,*" Margin="0,4">
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,4">
+                        <Button Content="Tambah Racikan" Click="OnTambahRacikanClick" />
+                        <Button Content="Hapus Racikan" Click="OnHapusRacikanClick" />
+                        <TextBlock Text="Pilih racikan, isi data racikan, lalu isi Jml obat penyusunnya di tabel bawah (maksimal 98 racikan)."
+                                   VerticalAlignment="Center" Foreground="{DynamicResource ThemeTextSecondaryBrush}" />
+                    </StackPanel>
+                    <DataGrid Grid.Row="1" Name="RacikanGrid" Height="110" AutoGenerateColumns="False" IsReadOnly="True"
+                              GridLinesVisibility="All" HeadersVisibility="Column" x:DataType="local:RacikanVm"
+                              SelectionChanged="OnRacikanSelected">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="No" Binding="{Binding No}" Width="45" />
+                            <DataGridTextColumn Header="Nama Racikan" Binding="{Binding Nama}" Width="2*" />
+                            <DataGridTextColumn Header="Metode" Binding="{Binding MetodeNama}" Width="*" />
+                            <DataGridTextColumn Header="Jml.Racik" Binding="{Binding JmlRacik}" Width="80" />
+                            <DataGridTextColumn Header="Aturan Pakai" Binding="{Binding Aturan}" Width="2*" />
+                            <DataGridTextColumn Header="Keterangan" Binding="{Binding Keterangan}" Width="*" />
+                            <DataGridTextColumn Header="Total(Rp)" Binding="{Binding Total, StringFormat={}{0:N0}}" Width="100" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <Grid Grid.Row="2" Name="RacikanForm" ColumnDefinitions="Auto,*,Auto,*,Auto,80" RowDefinitions="Auto,Auto" Margin="0,4" IsEnabled="False">
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Nama Racikan :" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="0" Grid.Column="1" Name="RacikNamaBox" Margin="4,2" MaxLength="100" TextChanged="OnRacikFormChanged" />
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="Metode :" VerticalAlignment="Center" />
+                        <ComboBox Grid.Row="0" Grid.Column="3" Name="RacikMetodeCombo" Margin="4,2" HorizontalAlignment="Stretch" SelectionChanged="OnRacikFormSelectionChanged" />
+                        <TextBlock Grid.Row="0" Grid.Column="4" Text="Jml.Racik :" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="0" Grid.Column="5" Name="RacikJmlBox" Margin="4,2" TextChanged="OnRacikFormChanged" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Aturan Pakai :" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="1" Grid.Column="1" Name="RacikAturanBox" Margin="4,2" MaxLength="150" TextChanged="OnRacikFormChanged" />
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="Keterangan :" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="1" Grid.Column="3" Grid.ColumnSpan="3" Name="RacikKeteranganBox" Margin="4,2" MaxLength="50" TextChanged="OnRacikFormChanged" />
+                    </Grid>
+                    <DataGrid Grid.Row="3" Name="RacikanItemGrid" AutoGenerateColumns="False" IsReadOnly="False"
+                              GridLinesVisibility="All" HeadersVisibility="Column" x:DataType="local:PenjualanLine"
+                              CellEditEnded="OnCellEditEnded">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Jml" Binding="{Binding Jml}" Width="55" MinWidth="50" />
+                            <DataGridTextColumn Header="Kode Barang" Binding="{Binding KodeBarang}" Width="90" IsReadOnly="True" />
+                            <DataGridTextColumn Header="Nama Barang" Binding="{Binding NamaBarang}" Width="2*" MinWidth="160" IsReadOnly="True" />
+                            <DataGridTextColumn Header="Satuan" Binding="{Binding Satuan}" Width="70" IsReadOnly="True" />
+                            <DataGridTextColumn Header="Harga(Rp)" Binding="{Binding Harga, StringFormat={}{0:N0}}" Width="90" IsReadOnly="True" />
+                            <DataGridTextColumn Header="Total(Rp)" Binding="{Binding Total, StringFormat={}{0:N0}}" Width="100" IsReadOnly="True" />
+                            <DataGridTextColumn Header="Stok" Binding="{Binding Stok, StringFormat={}{0:N0}}" Width="55" IsReadOnly="True" />
+                            <DataGridTextColumn Header="No.Batch" Binding="{Binding NoBatch}" Width="80" IsReadOnly="True" />
+                            <DataGridTextColumn Header="No.Faktur" Binding="{Binding NoFaktur}" Width="80" IsReadOnly="True" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
             </TabItem>
         </TabControl>
 

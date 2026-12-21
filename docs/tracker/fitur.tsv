@@ -14754,7 +14754,7 @@ tile|D|btnPembelian	tile	D > Pengadaan Obat & BHP	LegacyMenuCatalog.cs	layar ter
 tile|D|btnRingkasanPembelianMedis	tile	D > Ringkasan Pengadaan Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnPemesanan	tile	D > Penerimaan Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnRingkasanPenerimaanMedis	tile	D > Ringkasan Penerimaan Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|D|btnHibahObatBHP	tile	D > Hibah Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDLists.cs. Kesetaraan fungsi belum diaudit.
+tile|D|btnHibahObatBHP	tile	D > Hibah Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnRingkasanHibahMedis	tile	D > Ringkasan Hibah Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnPenjualan	tile	D > Penjualan Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnRingkasanPenjualanMedis	tile	D > Ringkasan Penjualan Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDSpecs.cs. Kesetaraan fungsi belum diaudit.

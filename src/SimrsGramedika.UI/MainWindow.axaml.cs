@@ -352,6 +352,7 @@ public partial class MainWindow : Window
             // [C] Presensi, Manajemen & Penggajian Pegawai (most tiles are data — see MenuCSpecs below)
             case "btnPemesanan": await OpenPageAsync(new Modules.Farmasi.PenerimaanView()); return;
             case "btnPembelian": await OpenPageAsync(new Modules.Farmasi.PembelianView()); return;
+            case "btnHibahObatBHP": await OpenPageAsync(new Modules.Farmasi.HibahObatView()); return;
             case "btnLahir": await OpenPageAsync(new Modules.RekamMedis.KelahiranBayiView()); return;
             case "btnPenggajian": await OpenPageAsync(new Modules.Kepegawaian.PenggajianView()); return;
             case "btnSKPPenilaianPegawai": await OpenPageAsync(new Modules.Kepegawaian.SkpPenilaianView()); return;
@@ -1853,6 +1854,13 @@ public partial class MainWindow : Window
                 var pemberian = new Modules.Farmasi.DaftarResepView(request.NoRawat);
                 pemberian.BackRequested += Back;
                 await OpenFeatureAsync(pemberian, pemberian.ReloadAsync);
+                return;
+
+            case PatientMenuAction.PemberianObatRanap when _user?.HasPermission("beri_obat") == true &&
+                request.Ranap && !string.IsNullOrWhiteSpace(request.NoRawat):
+                var udd = new Modules.Farmasi.PemberianObatRanapView(request.NoRawat, _user);
+                udd.BackRequested += Back;
+                await OpenFeatureAsync(udd, udd.ReloadAsync);
                 return;
 
             case PatientMenuAction.NoResep when _user?.HasPermission("resep_obat") == true &&

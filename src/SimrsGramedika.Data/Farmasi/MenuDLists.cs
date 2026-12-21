@@ -113,7 +113,13 @@ public static class MenuDLists
          ("nama_brng", "Nama Barang"), ("jml", "Jumlah"), ("satuan", "Satuan"), ("no_batch", "No.Batch"), ("no_faktur", "No.Faktur")])
     {
         Period = PeriodFilter.DateRange, CanInsert = false, CanEdit = false, CanDelete = false,
-        Hint = "Obat yang dikembalikan pasien rawat inap (diinput dari menu pasien Rawat Inap, seperti Khanza lama).",
+        Hint = "Obat yang dikembalikan pasien rawat inap (diinput dari menu pasien Rawat Inap, seperti Khanza lama). " +
+               "\"Hapus Retur\" mengurangi stok depo asal dan ditolak bila billing sudah dibayar atau stok sudah terpakai.",
+        Actions =
+        [
+            new("🗑 Hapus Retur", "", "Hapus retur obat pasien ini dan kurangi kembali stok depo asal?",
+                Handler: ReturPasienRepository.HapusAsync),
+        ],
     };
 
     public static readonly IReadOnlyDictionary<string, MasterSpec> Masters = new Dictionary<string, MasterSpec>

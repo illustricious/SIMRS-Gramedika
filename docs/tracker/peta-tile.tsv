@@ -135,12 +135,12 @@ D	btnPembelian	Pengadaan Obat & BHP	DlgPembelian	ya	khusus	tulis ada
 D	btnRingkasanPembelianMedis	Ringkasan Pengadaan Obat & BHP	InventoryRingkasanPembelianBarangMedis	tidak	baca saja	baca ada
 D	btnPemesanan	Penerimaan Obat & BHP	DlgPemesanan	ya	khusus	tulis ada
 D	btnRingkasanPenerimaanMedis	Ringkasan Penerimaan Obat & BHP	InventoryRingkasanPenerimaanBarangMedis	tidak	baca saja	baca ada
-D	btnHibahObatBHP	Hibah Obat & BHP	InventoryHibahObatBHP	ya	baca saja	tulis sebagian
+D	btnHibahObatBHP	Hibah Obat & BHP	InventoryHibahObatBHP	ya	khusus	tulis ada
 D	btnRingkasanHibahMedis	Ringkasan Hibah Obat & BHP	InventoryRingkasanHibahBarangMedis	tidak	baca saja	baca ada
-D	btnPenjualan	Penjualan Obat & BHP	DlgPenjualan	ya	khusus	tulis sebagian
+D	btnPenjualan	Penjualan Obat & BHP	DlgPenjualan	ya	khusus	tulis ada
 D	btnRingkasanPenjualanMedis	Ringkasan Penjualan Obat & BHP	InventoryRingkasanPenjualanBarangMedis	tidak	baca saja	baca ada
 D	btnRingkasanBeriObat	Ringkasan Beri Obat & BHP	InventoryRingkasanBeriObat	tidak	baca saja	baca ada
-D	btnDaftarPermintaanResep	Daftar Resep Dokter	DlgDaftarPermintaanResep	ya	khusus	tulis sebagian
+D	btnDaftarPermintaanResep	Daftar Resep Dokter	DlgDaftarPermintaanResep	ya	khusus	tulis ada
 D	btnPiutang	Piutang Obat & BHP	DlgPiutang	ya	khusus	tulis ada
 D	btnRingkasanPiutangObat	Ringkasan Piutang Obat & BHP	InventoryRingkasanPiutangBarangMedis	tidak	baca saja	baca ada
 D	btnStokKeluarMedis	Stok Keluar Medis	DlgPengeluaranApotek	ya	khusus	tulis ada
@@ -149,7 +149,7 @@ D	btnReturBeli	Retur Ke Suplier	DlgReturBeli	ya	khusus	tulis ada
 D	btnRingkasanReturSuplierObat	Ringkasan Retur Suplier Obat & BHP	InventoryRingkasanReturSuplierBarangMedis	tidak	baca saja	baca ada
 D	btnReturJual	Retur Dari Pembeli	DlgReturJual	ya	khusus	tulis ada
 D	btnRingkasanReturJualObat	Ringkasan Retur Pembeli Obat & BHP	InventoryRingkasanReturJualBarangMedis	tidak	baca saja	baca ada
-D	btnReturPasien	Retur Obat Ranap	DlgReturObatPasien	ya	baca saja	tulis sebagian
+D	btnReturPasien	Retur Obat Ranap	DlgReturObatPasien	ya	baca saja	tulis ada
 D	btnReturPiutang	Retur Piutang Pembeli	DlgReturPiutang	ya	baca saja	tulis sebagian
 D	btnPengambilanUTD	Pengambilan BHP UTD	DlgPengambilanUTD	ya	baca saja	tulis sebagian
 D	btnKeuntungan	Keuntungan Penjualan	DlgProyeksiJual	tidak	baca saja	baca ada
@@ -167,7 +167,7 @@ D	btnRiwayatBarangMedis	Riwayat Obat, Alkes & BHP	DlgRiwayatBarangMedis	tidak	ba
 D	btnDaruratStok	Darurat Stok	DlgDaruratStok	tidak	baca saja	baca ada
 D	btnPenggunaObatResep	Pengguna Obat/Alkes/BHP Resep	DlgPenggunaObat	tidak	baca saja	baca ada
 D	btnRekapPenerimaanObat	Rekap Penerimaan Obat & BHP	DlgRekapPenerimaan	tidak	baca saja	baca ada
-D	btnDataBatch	Data Batch	DlgDataBatch	ya	baca saja	tulis sebagian
+D	btnDataBatch	Data Batch	DlgDataBatch	ya	baca saja	tulis ada
 D	btnRiwayatBatch	Riwayat Batch	DlgRiwayatBatch	tidak	baca saja	baca ada
 D	btnKegiatanFarmasi	Kegiatan Farmasi	DlgKegiatanFarmasi	tidak	baca saja	baca ada
 D	btnPPNObat	PPN Obat	DlgCariPPNObat	tidak	baca saja	baca ada

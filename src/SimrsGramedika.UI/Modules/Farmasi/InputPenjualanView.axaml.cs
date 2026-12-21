@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using SimrsGramedika.Config;
@@ -13,6 +14,10 @@ public partial class InputPenjualanView : UserControl
     public event EventHandler? BackRequested;
 
     private List<PenjualanLine> _all = new();
+    private List<BarangKatalogItem> _katalog = new();
+    private readonly ObservableCollection<RacikanVm> _racikan = new();
+    private List<(string Kode, string Nama)> _metode = new();
+    private bool _sinkron;
     private bool _saving;
     private bool _menungguVerifikasi;
 
@@ -25,6 +30,7 @@ public partial class InputPenjualanView : UserControl
         var jenisCombo = this.FindControl<ComboBox>("JenisJualCombo")!;
         jenisCombo.ItemsSource = new[] { "Jual Bebas" };
         jenisCombo.SelectedIndex = 0;
+        this.FindControl<DataGrid>("RacikanGrid")!.ItemsSource = _racikan;
     }
 
     private async System.Threading.Tasks.Task LoadPetugasAsync()
@@ -69,9 +75,16 @@ public partial class InputPenjualanView : UserControl
             akun.IsEnabled = !_menungguVerifikasi;
             akun.ItemsSource = _menungguVerifikasi ? null : await service.AkunAsync();
             this.FindControl<TextBox>("JumlahBayarBox")!.IsEnabled = !_menungguVerifikasi;
+            _katalog = katalog.ToList();
+            _metode = (await service.MetodeRacikAsync()).ToList();
+            this.FindControl<ComboBox>("RacikMetodeCombo")!.ItemsSource = _metode.Select(m => $"{m.Kode} - {m.Nama}").ToList();
             _all = katalog.Select(k => new PenjualanLine(k)).ToList();
             foreach (var line in _all)
                 line.PropertyChanged += (_, _) => RecalculateTotals();
+            // Katalog baru: racikan yang sedang diisi dibuat ulang agar harga dan stok mengikuti.
+            var lama = _racikan.ToList();
+            _racikan.Clear();
+            foreach (var r in lama) _racikan.Add(BuatRacikan(r.No, r));
         }
         catch (Exception ex)
         {
@@ -96,6 +109,89 @@ public partial class InputPenjualanView : UserControl
                 x.NoFaktur.Contains(keyword, StringComparison.OrdinalIgnoreCase));
 
         this.FindControl<DataGrid>("DataGrid")!.ItemsSource = query.ToList();
+        TampilkanItemRacikan();
+    }
+
+    private RacikanVm BuatRacikan(int no, RacikanVm? salin = null)
+    {
+        var vm = new RacikanVm(no, _katalog);
+        if (salin is not null)
+        {
+            vm.Nama = salin.Nama; vm.KdRacik = salin.KdRacik; vm.MetodeNama = salin.MetodeNama;
+            vm.JmlRacik = salin.JmlRacik; vm.Aturan = salin.Aturan; vm.Keterangan = salin.Keterangan;
+        }
+        foreach (var item in vm.Items)
+            item.PropertyChanged += (_, _) => { vm.RefreshTotal(); RecalculateTotals(); };
+        return vm;
+    }
+
+    private RacikanVm? RacikanTerpilih => this.FindControl<DataGrid>("RacikanGrid")!.SelectedItem as RacikanVm;
+
+    private void TampilkanItemRacikan()
+    {
+        var grid = this.FindControl<DataGrid>("RacikanItemGrid")!;
+        var vm = RacikanTerpilih;
+        if (vm is null) { grid.ItemsSource = null; return; }
+        var keyword = this.FindControl<TextBox>("KeywordBox")!.Text?.Trim();
+        IEnumerable<PenjualanLine> query = vm.Items;
+        if (!string.IsNullOrWhiteSpace(keyword))
+            query = query.Where(x => x.Jml > 0 ||
+                (x.NamaBarang ?? "").Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
+                x.KodeBarang.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
+                x.NoBatch.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
+                x.NoFaktur.Contains(keyword, StringComparison.OrdinalIgnoreCase));
+        grid.ItemsSource = query.ToList();
+    }
+
+    private void OnTambahRacikanClick(object? sender, RoutedEventArgs e)
+    {
+        if (_racikan.Count >= 98) { ShowStatus("Maksimal 98 racikan.", isError: true); return; }
+        var vm = BuatRacikan(_racikan.Count + 1);
+        vm.Nama = $"Racikan {vm.No}";
+        if (_metode.Count > 0) { vm.KdRacik = _metode[0].Kode; vm.MetodeNama = _metode[0].Nama; }
+        _racikan.Add(vm);
+        this.FindControl<DataGrid>("RacikanGrid")!.SelectedItem = vm;
+    }
+
+    private void OnHapusRacikanClick(object? sender, RoutedEventArgs e)
+    {
+        if (RacikanTerpilih is not { } vm) return;
+        _racikan.Remove(vm);
+        for (var i = 0; i < _racikan.Count; i++) _racikan[i].No = i + 1;
+        this.FindControl<DataGrid>("RacikanGrid")!.ItemsSource = null;
+        this.FindControl<DataGrid>("RacikanGrid")!.ItemsSource = _racikan;
+        RecalculateTotals();
+    }
+
+    private void OnRacikanSelected(object? sender, SelectionChangedEventArgs e)
+    {
+        var vm = RacikanTerpilih;
+        var form = this.FindControl<Grid>("RacikanForm")!;
+        form.IsEnabled = vm is not null;
+        _sinkron = true;
+        this.FindControl<TextBox>("RacikNamaBox")!.Text = vm?.Nama ?? "";
+        this.FindControl<TextBox>("RacikJmlBox")!.Text = vm?.JmlRacik.ToString() ?? "";
+        this.FindControl<TextBox>("RacikAturanBox")!.Text = vm?.Aturan ?? "";
+        this.FindControl<TextBox>("RacikKeteranganBox")!.Text = vm?.Keterangan ?? "";
+        var combo = this.FindControl<ComboBox>("RacikMetodeCombo")!;
+        combo.SelectedItem = vm is null ? null : _metode.Where(m => m.Kode == vm.KdRacik).Select(m => $"{m.Kode} - {m.Nama}").FirstOrDefault();
+        _sinkron = false;
+        TampilkanItemRacikan();
+    }
+
+    private void OnRacikFormChanged(object? sender, Avalonia.Controls.TextChangedEventArgs e) => SimpanForm();
+    private void OnRacikFormSelectionChanged(object? sender, SelectionChangedEventArgs e) => SimpanForm();
+
+    private void SimpanForm()
+    {
+        if (_sinkron || RacikanTerpilih is not { } vm) return;
+        vm.Nama = this.FindControl<TextBox>("RacikNamaBox")!.Text ?? "";
+        vm.JmlRacik = int.TryParse(this.FindControl<TextBox>("RacikJmlBox")!.Text, out var n) ? n : 0;
+        vm.Aturan = this.FindControl<TextBox>("RacikAturanBox")!.Text ?? "";
+        vm.Keterangan = this.FindControl<TextBox>("RacikKeteranganBox")!.Text ?? "";
+        var dipilih = this.FindControl<ComboBox>("RacikMetodeCombo")!.SelectedItem as string;
+        var m = _metode.FirstOrDefault(x => $"{x.Kode} - {x.Nama}" == dipilih);
+        vm.KdRacik = m.Kode ?? ""; vm.MetodeNama = m.Nama ?? "";
     }
 
     private void OnKeywordChanged(object? sender, Avalonia.Controls.TextChangedEventArgs e) => ApplyFilter();
@@ -108,7 +204,7 @@ public partial class InputPenjualanView : UserControl
 
     private void RecalculateTotals()
     {
-        var grandTotal = _all.Where(l => l.Jml > 0).Sum(l => l.Total);
+        var grandTotal = _all.Where(l => l.Jml > 0).Sum(l => l.Total) + _racikan.Sum(r => r.Total);
         this.FindControl<TextBlock>("GrandTotalText")!.Text = grandTotal.ToString("N0");
 
         var ppnPercent = ParseDecimal(this.FindControl<TextBox>("PpnPercentBox")!.Text);
@@ -128,9 +224,23 @@ public partial class InputPenjualanView : UserControl
     {
         if (_saving || AppSession.CurrentUser is not { } user || !user.HasPermission(PenjualanTunaiService.Izin)) return;
         var lines = _all.Where(l => l.Jml > 0).ToList();
-        if (lines.Count == 0)
+        var racikanTerisi = _racikan.Where(r => r.Items.Any(i => i.Jml > 0)).ToList();
+        if (lines.Count == 0 && racikanTerisi.Count == 0)
         {
             ShowStatus("Isi jumlah (Jml) minimal satu barang terlebih dahulu.", isError: true);
+            return;
+        }
+        if (_racikan.Except(racikanTerisi).FirstOrDefault() is { } kosong)
+        {
+            ShowStatus($"Racikan {kosong.No} belum ada obatnya. Isi Jml obat atau hapus racikannya.", isError: true);
+            return;
+        }
+        var ganda = lines.Select(l => (l.KodeBarang, l.NoBatch, l.NoFaktur))
+            .Concat(racikanTerisi.SelectMany(r => r.Items.Where(i => i.Jml > 0).Select(i => (i.KodeBarang, i.NoBatch, i.NoFaktur))))
+            .GroupBy(x => x).FirstOrDefault(g => g.Count() > 1);
+        if (ganda is not null)
+        {
+            ShowStatus($"Obat {ganda.Key.KodeBarang} muncul lebih dari sekali (juga antar racikan). Gabungkan jumlahnya di satu baris.", isError: true);
             return;
         }
 
@@ -165,12 +275,16 @@ public partial class InputPenjualanView : UserControl
         {
             var inputs = lines.Select(l => new PenjualanLineInput(
                 l.KodeBarang, l.Jml, l.Harga, l.PtgRp, l.TmbRp + l.EmbRp + l.TslRp, l.NoBatch, l.NoFaktur)).ToList();
+            var racikInputs = racikanTerisi.Select(r => new PenjualanRacikanInput(r.Nama, r.KdRacik, r.JmlRacik, r.Aturan, r.Keterangan,
+                r.Items.Where(i => i.Jml > 0).Select(i => new PenjualanLineInput(i.KodeBarang, i.Jml, i.Harga, 0, 0, i.NoBatch, i.NoFaktur)).ToList())).ToList();
+            var total = lines.Sum(l => l.Total) + racikanTerisi.Sum(r => r.Total);
             var tujuan = _menungguVerifikasi ? " untuk diverifikasi Kasir" : "";
-            if (!await Dialogs.ConfirmAsync(this, "Simpan penjualan", $"Catat jual bebas Rp{lines.Sum(l => l.Total):N0} untuk RM {pasien}{tujuan}?")) return;
+            if (!await Dialogs.ConfirmAsync(this, "Simpan penjualan", $"Catat jual bebas Rp{total:N0} untuk RM {pasien}{tujuan}?")) return;
             var noKeluar = await new PenjualanTunaiService(DatabaseSettings.Load(), user)
-                .SimpanAsync(inputs, catatan, petugas.Kode, pasien, "F.A", akun, diterima, _menungguVerifikasi);
+                .SimpanAsync(inputs, catatan, petugas.Kode, pasien, "F.A", akun, diterima, _menungguVerifikasi, racikInputs);
 
-            ShowStatus($"Transaksi {noKeluar} tersimpan{tujuan}. Total Rp {lines.Sum(l => l.Total):N0}.", isError: false);
+            ShowStatus($"Transaksi {noKeluar} tersimpan{tujuan}. Total Rp {total:N0}.", isError: false);
+            _racikan.Clear();
 
             this.FindControl<TextBox>("PasienBox")!.Text = string.Empty;
             this.FindControl<TextBox>("CatatanBox")!.Text = "Jual bebas";

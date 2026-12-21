@@ -23,7 +23,8 @@ public record MasterField(string Column, string Label, FieldKind Kind = FieldKin
 /// A master-list command (e.g. "Proses Pulang"); Sql gets selected key values as @p0.. in key order,
 /// followed by the logged-in user's legacy code (akses.getkode()) as the next parameter. Actions can opt into multi-row execution.
 /// </summary>
-public record MasterAction(string Label, string Sql, string Confirm, bool AllowMultiple = false);
+public record MasterAction(string Label, string Sql, string Confirm, bool AllowMultiple = false,
+    Func<DatabaseSettings, Dictionary<string, object?>, string, Task>? Handler = null);
 
 /// <summary>How the list is filtered besides the search text.</summary>
 public enum PeriodFilter { None, DateRange, Month }
@@ -201,6 +202,7 @@ public class MasterRepository(DatabaseSettings settings)
 
     public async Task RunActionAsync(MasterAction action, Dictionary<string, object?> keys, string petugas = "")
     {
+        if (action.Handler is not null) { await action.Handler(settings, keys, petugas); return; }
         await using var db = await Db.OpenAsync(settings);
         await db.BeginAsync();
         await db.ExecAsync(action.Sql, [.. keys.Values, petugas]);

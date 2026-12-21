@@ -89,23 +89,23 @@ each category where they appear.
 ### 2. Feature parity: the long road
 
 The [feature tracker](docs/tracker/README.md) inventories the Java source and records evidence for every item that has been assessed.
-Status on 19 December 2026:
+Status on 21 December 2026:
 
 | Item type | Total | Complete | Partial | Missing | Deferred | Not yet audited |
 |---|---:|---:|---:|---:|---:|---:|
-| Actions (buttons and controls) | 10,673 | 13 | 838 | 163 | 1 | 9,658 |
-| Popup menu entries | 2,652 | 0 | 232 | 192 | 0 | 2,228 |
-| Windows | 1,294 | 0 | 70 | 0 | 0 | 1,224 |
+| Actions (buttons and controls) | 10,673 | 13 | 904 | 174 | 1 | 9,581 |
+| Popup menu entries | 2,652 | 0 | 309 | 199 | 1 | 2,143 |
+| Windows | 1,294 | 0 | 72 | 0 | 0 | 1,222 |
 
-That is **1,509 of 14,619 non-tile items assessed (about 10.3%)**, and 13 marked complete. "Complete" requires evidence for the whole
+That is **1,673 of 14,619 non-tile items assessed (about 11.4%)**, and 13 marked complete. "Complete" requires evidence for the whole
 flow, so working features often stay "partial". Current numbers are in the [generated summary](docs/tracker/RINGKASAN.md); the
 [chart view](docs/tracker/GRAFIK.html) can be opened locally in a browser.
 
 ### 3. Static mapping of database writes
 
 The [function map](docs/tracker/PETA_FUNGSI.md) matches Java windows and write operations to code in this project.
-It identifies **1,885 of 2,202 table-and-write-operation pairs (86%)**, and all mapped writes for **579 of 743**
-Java windows that write data (683, or 92%, have at least a partial mapping). The map was regenerated on 19 December 2026. The per-tile view (all 1,224 dashboard tiles with their Java window, whether Java writes data, and the Gramedika screen) is in [peta-tile.tsv](docs/tracker/peta-tile.tsv). This is an upper bound, not proven functional equivalence: matching a table and operation
+It identifies **1,894 of 2,202 table-and-write-operation pairs (86%)**, and all mapped writes for **586 of 743**
+Java windows that write data (687, or 92%, have at least a partial mapping). The map was regenerated on 21 December 2026. The per-tile view (all 1,224 dashboard tiles with their Java window, whether Java writes data, and the Gramedika screen) is in [peta-tile.tsv](docs/tracker/peta-tile.tsv). This is an upper bound, not proven functional equivalence: matching a table and operation
 does not establish the same validation, workflow, accounting, permissions, or print output. Bridging, journals and stock history are excluded from this measure.
 
 #### Tiles by write capability, per menu
@@ -153,7 +153,7 @@ have limits that are described in the audit documents.
 | Dashboard ([audit](docs/tracker/AUDIT_PERJALANAN_PASIEN.md)) | Read-only patient journey view for today's outpatients and current inpatients, with indicators for clinical notes, orders, prescriptions and payment |
 | Inpatient ([audit](docs/tracker/AUDIT_RAWAT_INAP.md)) | Admission; SOAPIE; procedures with journals, including correction and deletion; obstetric and gynaecology exams; removal of wrongly entered room stays; mother and baby rooming-in with a combined bill; surgery charges with theatre drugs and operative reports; discharge summary and room release; discharge prescriptions from request to validation, handover, and full or partial return |
 | Medical records ([audit](docs/tracker/AUDIT_REKAM_MEDIS.md)) | Fill, edit, delete and print clinical forms, including Bromage, Steward and Aldrette recovery scores, specialty assessments, screenings, observation sheets, anesthesia readiness checklists, hemodialysis records, nutrition care, ADIME nutrition notes, geriatric, poisoning, infectious disease and low-immunity assessments, initial physiotherapy, fibrinolytic checklist, and suicide, elopement and violence risk assessments; pre-anesthesia assessment, anesthesia-sedation record, sign-in, time-out and sign-out surgical checklists, post-operative checklist, delivery record, ESWL documentation and the rehabilitation medical assessment. Nutrition care follows Java for daily entries and BMI calculation. Hemodialysis entries follow Java for timestamped sessions and doctor ownership. The audit records each form's limits; manual and hospital-database validation remain open |
-| Pharmacy | Validate outpatient and inpatient prescriptions including compounded ones, add or substitute drugs, cancel a validation, record outpatient handover; direct sales to registered patients, including batch and non-batch stock at one location; purchase drugs and supplies, return to supplier, and accept limited customer returns for paid over-the-counter sales. Stock transfer, stocktake, outgoing stock and requests are also available. Sales and returns have limits for VAT, compounded items, discounts and extra charges |
+| Pharmacy | Validate outpatient and inpatient prescriptions including compounded ones, add or substitute drugs, cancel a validation, record outpatient handover; direct sales to registered patients, including compounded items, batch and non-batch stock at one location; drug and supply grants (add and cancel); inpatient unit-dose medication per day with return to the pharmacy and return deletion; purchase drugs and supplies, return to supplier, and accept limited customer returns for paid over-the-counter sales. Stock transfer, stocktake, outgoing stock and requests are also available. Sales and returns have limits for VAT, discounts and extra charges, and returns of compounded sales still need Khanza |
 | Laboratory and radiology | Record results; post journals on save and reverse them on delete |
 | Cashier ([audit](docs/tracker/AUDIT_PELAYANAN_INTI.md)) | Combined outpatient and inpatient billing and receipt reprint, for one payment account without admin fee; save a bill as a patient receivable with a down payment, record and cancel installments, discounts and write-offs; inpatient deposits, additional and reduced charges, direct medicine charges, and medicine returns/cancellation before billing in both visit types. Outpatient return is an extension because Khanza has no matching cashier action; reconcile its accounts before use. Returns after billing and rooming-in baby returns still need Khanza |
 | Finance | Manual balanced journal, tariffs and accounts; invoice consignment, validation and payment of supplier debts; other debts, service receivables and doctor fee payment |

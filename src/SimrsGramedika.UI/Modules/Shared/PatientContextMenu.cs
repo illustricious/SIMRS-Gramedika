@@ -16,7 +16,7 @@ public enum PatientMenuAction
     DataRekamMedis, RiwayatPerawatan, KamarInap, TindakanDanPemeriksaan, BillingPembayaran, BillingParsial, Skrining,
     TindakanRawatJalan, PeriksaLaboratorium, PeriksaRadiologi, PermintaanLab, PermintaanRadiologi,
     ResepDokter, PeriksaLaboratoriumPa, PeriksaLaboratoriumMb, Report, CatatanPasien,
-    JadwalOperasi, PermintaanRanap, PemberianObat, NoResep, CopyResep, OperasiRalan, SepBpjs, SuratKontrolBpjs, RujukanKeluarBpjs,
+    JadwalOperasi, PermintaanRanap, PemberianObat, PemberianObatRanap, NoResep, CopyResep, OperasiRalan, SepBpjs, SuratKontrolBpjs, RujukanKeluarBpjs,
 }
 public enum PatientMenuKind { Visit, Registration, Emergency, Patient, Diagnostic, EmergencyTriage }
 
@@ -257,6 +257,7 @@ public static class PatientContextMenu
                     Group("Obat",
                         kind == PatientMenuKind.Registration
                             ? ActionItem("Pemberian Obat dari Resep", PatientMenuAction.PemberianObat, registrasiRalan && Can("beri_obat")) : Entry("Pemberian Obat"),
+                        ActionItem("Pemberian Obat Ranap (UDD)", PatientMenuAction.PemberianObatRanap, hasVisit && patient.IsInpatient && Can("beri_obat")),
                         kind == PatientMenuKind.Registration
                             ? ActionItem("No. Resep", PatientMenuAction.NoResep, registrasiRalan && Can("resep_obat")) : Entry("No. Resep"),
                         ActionItem("Resep Dokter", PatientMenuAction.ResepDokter, bisaOrder && Can("resep_dokter")),

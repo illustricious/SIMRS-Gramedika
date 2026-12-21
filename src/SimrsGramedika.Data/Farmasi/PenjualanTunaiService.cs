@@ -6,6 +6,10 @@ using SimrsGramedika.Data.Sql;
 
 namespace SimrsGramedika.Data.Farmasi;
 
+/// <summary>Satu racikan pada nota jual (obat_racikan_jual): nama, metode racik, jumlah racikan, aturan pakai dan obat penyusunnya.</summary>
+public sealed record PenjualanRacikanInput(string NamaRacik, string KdRacik, int JmlRacik, string AturanPakai, string Keterangan,
+    IReadOnlyList<PenjualanLineInput> Items);
+
 public sealed class PenjualanTunaiService(DatabaseSettings settings, AuthenticatedUser user)
 {
     public const string Izin = "penjualan_obat";
@@ -19,6 +23,14 @@ public sealed class PenjualanTunaiService(DatabaseSettings settings, Authenticat
         return await BacaModeAsync(db);
     }
 
+    public async Task<IReadOnlyList<(string Kode, string Nama)>> MetodeRacikAsync()
+    {
+        PastikanIzin(Izin);
+        await using var db = await Db.OpenAsync(settings);
+        return (await db.QueryAsync("SELECT kd_racik,nm_racik FROM metode_racik ORDER BY nm_racik"))
+            .Select(r => (r.S("kd_racik"), r.S("nm_racik"))).ToList();
+    }
+
     public async Task<IReadOnlyList<string>> AkunAsync()
     {
         if (!user.HasPermission(Izin) && !user.HasPermission(IzinVerifikasi))
@@ -29,18 +41,32 @@ public sealed class PenjualanTunaiService(DatabaseSettings settings, Authenticat
     }
 
     public async Task<string> SimpanAsync(IReadOnlyList<PenjualanLineInput> lines, string keterangan, string nip,
-        string noRm, string lokasi, string akunBayar, decimal diterima, bool menungguVerifikasi = false)
+        string noRm, string lokasi, string akunBayar, decimal diterima, bool menungguVerifikasi = false,
+        IReadOnlyList<PenjualanRacikanInput>? racikan = null)
     {
         PastikanIzin(Izin);
         if (!user.IsAdminUtama && !string.Equals(user.UserId, nip, StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("Gunakan kode petugas akun sendiri.");
         if (string.IsNullOrWhiteSpace(noRm) || string.IsNullOrWhiteSpace(lokasi) || keterangan.Length is 0 or > 40)
             throw new ArgumentException("Isi nomor RM, lokasi dan catatan hingga 40 karakter.");
-        var input = lines.Select(x => x with { NoBatch = x.NoBatch?.Trim() ?? "", NoFaktur = x.NoFaktur?.Trim() ?? "" }).ToList();
+        PenjualanLineInput Rapikan(PenjualanLineInput x) => x with { NoBatch = x.NoBatch?.Trim() ?? "", NoFaktur = x.NoFaktur?.Trim() ?? "" };
+        var racik = (racikan ?? []).Select(r => r with
+        {
+            NamaRacik = r.NamaRacik.Trim(), KdRacik = r.KdRacik.Trim(), AturanPakai = r.AturanPakai.Trim(), Keterangan = r.Keterangan.Trim(),
+            Items = r.Items.Select(Rapikan).ToList(),
+        }).ToList();
+        if (racik.Count > 98) throw new ArgumentException("Maksimal 98 racikan per nota.");
+        if (racik.Any(r => r.NamaRacik.Length is 0 or > 100 || r.KdRacik.Length is 0 or > 3 || r.JmlRacik <= 0 ||
+                r.AturanPakai.Length > 150 || r.Keterangan.Length > 50 || r.Items.Count == 0))
+            throw new ArgumentException("Setiap racikan wajib punya nama, metode, jumlah racikan, dan minimal satu obat; aturan pakai paling panjang 150 dan keterangan 50 karakter.");
+        // Baris biasa tanpa nomor racik, baris racikan membawa nomornya (1..98) seperti detail_obat_racikan_jual.
+        var semua = lines.Select(x => (Line: Rapikan(x), NoRacik: ""))
+            .Concat(racik.SelectMany((r, i) => r.Items.Select(x => (Line: x, NoRacik: (i + 1).ToString())))).ToList();
+        var input = semua.Select(x => x.Line).ToList();
         if (input.Count == 0 || input.Any(x => x.Jumlah <= 0 || x.PtgRp != 0 || x.TambahanRp != 0 ||
             (settings.AktifkanBatchObat ? x.NoBatch!.Length == 0 || x.NoFaktur!.Length == 0 : x.NoBatch!.Length != 0 || x.NoFaktur!.Length != 0)) ||
             input.Select(x => (x.KodeBarang.ToUpperInvariant(), x.NoBatch!.ToUpperInvariant(), x.NoFaktur!.ToUpperInvariant())).Distinct().Count() != input.Count)
-            throw new ArgumentException("Isi jumlah positif untuk tiap obat dan batch yang berbeda, tanpa diskon atau biaya tambahan.");
+            throw new ArgumentException("Isi jumlah positif untuk tiap obat dan batch yang berbeda (juga antar racikan), tanpa diskon atau biaya tambahan.");
 
         await using var db = await Db.OpenAsync(settings);
         for (var attempt = 1; ; attempt++)
@@ -66,9 +92,18 @@ public sealed class PenjualanTunaiService(DatabaseSettings settings, Authenticat
                     """, nota, now.Date, nip, noRm, nama, keterangan, menungguVerifikasi ? Menunggu : "Sudah Dibayar",
                     lokasi, rekening, menungguVerifikasi ? null : akunBayar);
 
+                for (var i = 0; i < racik.Count; i++)
+                {
+                    if (await db.CountAsync("SELECT COUNT(*) FROM metode_racik WHERE kd_racik=@p0", racik[i].KdRacik) != 1)
+                        throw new InvalidOperationException($"Metode racik {racik[i].KdRacik} tidak ditemukan.");
+                    await db.ExecAsync("""
+                        INSERT INTO obat_racikan_jual(nota_jual,no_racik,nama_racik,kd_racik,jml_dr,aturan_pakai,keterangan) VALUES(@p0,@p1,@p2,@p3,@p4,@p5,@p6)
+                        """, nota, (i + 1).ToString(), racik[i].NamaRacik, racik[i].KdRacik, racik[i].JmlRacik, racik[i].AturanPakai, racik[i].Keterangan);
+                }
+
                 var rincian = new List<BarisJual>();
-                foreach (var line in input.OrderBy(x => x.KodeBarang, StringComparer.OrdinalIgnoreCase)
-                             .ThenBy(x => x.NoBatch, StringComparer.OrdinalIgnoreCase).ThenBy(x => x.NoFaktur, StringComparer.OrdinalIgnoreCase))
+                foreach (var (line, noRacik) in semua.OrderBy(x => x.Line.KodeBarang, StringComparer.OrdinalIgnoreCase)
+                             .ThenBy(x => x.Line.NoBatch, StringComparer.OrdinalIgnoreCase).ThenBy(x => x.Line.NoFaktur, StringComparer.OrdinalIgnoreCase))
                 {
                     var master = await db.FirstAsync($"""
                         SELECT kode_sat,jualbebas,{settings.HppColumn} hpp FROM databarang WHERE kode_brng=@p0 AND status='1' FOR UPDATE
@@ -90,6 +125,8 @@ public sealed class PenjualanTunaiService(DatabaseSettings settings, Authenticat
                             embalase,tuslah,aturan_pakai,total,no_batch,no_faktur)
                         VALUES(@p0,@p1,@p2,@p3,@p4,@p5,@p6,0,0,0,0,0,'',@p6,@p7,@p8)
                         """, nota, line.KodeBarang, master["kode_sat"], harga, dasar, line.Jumlah, baris.Total, baris.Batch, baris.Faktur);
+                    if (noRacik.Length > 0)
+                        await db.ExecAsync("INSERT INTO detail_obat_racikan_jual(nota_jual,no_racik,kode_brng) VALUES(@p0,@p1,@p2)", nota, noRacik, line.KodeBarang);
                     rincian.Add(baris);
                 }
                 if (!menungguVerifikasi)
@@ -114,9 +151,8 @@ public sealed class PenjualanTunaiService(DatabaseSettings settings, Authenticat
             """, nota) ?? throw new InvalidOperationException("Nota penjualan tidak ditemukan.");
         if (header.S("status") != Menunggu)
             throw new InvalidOperationException("Nota sudah dibayar. Muat ulang data penjualan.");
-        if (header.S("jns_jual") != "Jual Bebas" || header.D("ongkir") != 0 || header.D("ppn") != 0 ||
-            await db.CountAsync("SELECT COUNT(*) FROM obat_racikan_jual WHERE nota_jual=@p0", nota) != 0)
-            throw new InvalidOperationException("Verifikasi ini mendukung Jual Bebas tanpa racikan, ongkir, atau PPN.");
+        if (header.S("jns_jual") != "Jual Bebas" || header.D("ongkir") != 0 || header.D("ppn") != 0)
+            throw new InvalidOperationException("Verifikasi ini mendukung Jual Bebas tanpa ongkir atau PPN.");
         var rows = await db.QueryAsync("""
             SELECT kode_brng,no_batch,no_faktur,jumlah,total,h_beli,dis,bsr_dis,tambahan,embalase,tuslah
             FROM detailjual WHERE nota_jual=@p0 ORDER BY kode_brng,no_batch,no_faktur FOR UPDATE
