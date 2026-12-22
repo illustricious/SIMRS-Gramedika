@@ -14,7 +14,10 @@ public sealed record ReturJualLine(string Nota, string Kode, string Nama, string
 public sealed record ReturJualItem(string Nota, string Kode, string KodeSat, double Harga, double Jumlah,
     string Batch = "", string Faktur = "");
 
-/// <summary>Retur Jual Bebas lunas berdasarkan barang, batch dan faktur pada nota asal.</summary>
+/// <summary>
+/// Retur Jual Bebas lunas berdasarkan barang, batch dan faktur pada nota asal. Obat racikan ikut bisa diretur per bahan (seperti
+/// DlgReturJual): bahannya tersimpan sebagai baris detailjual biasa; obat_racikan_jual tidak diubah.
+/// </summary>
 public sealed class ReturJualRepository(DatabaseSettings settings, AuthenticatedUser user)
 {
     public const string Permission = "retur_dari_pembeli";
@@ -38,7 +41,6 @@ public sealed class ReturJualRepository(DatabaseSettings settings, Authenticated
             LEFT JOIN bangsal b ON b.kd_bangsal=p.kd_bangsal
             WHERE p.jns_jual='Jual Bebas' AND p.status='Sudah Dibayar'
               AND COALESCE(p.ppn,0)=0 AND COALESCE(p.ongkir,0)=0
-              AND NOT EXISTS (SELECT 1 FROM obat_racikan_jual x WHERE x.nota_jual=p.nota_jual)
               AND CONCAT_WS(' ',p.nota_jual,p.no_rkm_medis,p.nm_pasien) LIKE @p0
             GROUP BY p.nota_jual,p.tgl_jual,p.no_rkm_medis,p.nm_pasien,p.kd_bangsal,b.nm_bangsal
             ORDER BY p.tgl_jual DESC,p.nota_jual DESC LIMIT 300
@@ -63,7 +65,6 @@ public sealed class ReturJualRepository(DatabaseSettings settings, Authenticated
             ) r ON r.kode_brng=d.kode_brng AND r.no_batch=d.no_batch AND r.no_faktur=d.no_faktur
             WHERE d.nota_jual=@p0 AND p.jns_jual='Jual Bebas' AND p.status='Sudah Dibayar'
               AND COALESCE(p.ppn,0)=0 AND COALESCE(p.ongkir,0)=0
-              AND NOT EXISTS (SELECT 1 FROM obat_racikan_jual x WHERE x.nota_jual=p.nota_jual)
             ORDER BY b.nama_brng,d.no_batch,d.no_faktur
             """, nota);
         if (rows.Any(AdaBiayaTambahan))
@@ -112,8 +113,6 @@ public sealed class ReturJualRepository(DatabaseSettings settings, Authenticated
               AND COALESCE(ppn,0)=0 AND COALESCE(ongkir,0)=0 FOR UPDATE
             """, nota)
             ?? throw new InvalidOperationException("Nota asal tidak ditemukan, belum lunas, atau bukan Jual Bebas.");
-        if (await db.CountAsync("SELECT COUNT(*) FROM obat_racikan_jual WHERE nota_jual=@p0", nota) != 0)
-            throw new InvalidOperationException("Retur nota racikan diproses melalui Khanza.");
         var rm = sale.S("no_rkm_medis");
         var lokasi = sale.S("kd_bangsal");
         if (await db.CountAsync("SELECT COUNT(*) FROM petugas WHERE nip=@p0 AND status='1'", nip) != 1)

@@ -27,7 +27,8 @@ public sealed class PenjualanRacikanTests
         await sql.ExecAsync("INSERT INTO pasien(no_rkm_medis,nm_pasien) VALUES ('RM','Pasien Sintetis')");
         await sql.ExecAsync("INSERT INTO bangsal(kd_bangsal,nm_bangsal,status) VALUES ('F.A','Farmasi Uji','1')");
         await sql.ExecAsync("INSERT INTO petugas(nip,nama,status) VALUES ('PT','Petugas Uji','1')");
-        await sql.ExecAsync("INSERT INTO databarang(kode_brng,nama_brng,status,jualbebas,dasar) VALUES ('OB','Obat Satu','1',5000,3000),('OC','Obat Dua','1',5000,3000)");
+        await sql.ExecAsync("INSERT INTO kodesatuan(kode_sat,satuan) VALUES ('TB','Tablet')");
+        await sql.ExecAsync("INSERT INTO databarang(kode_brng,nama_brng,status,jualbebas,dasar,kode_sat) VALUES ('OB','Obat Satu','1',5000,3000,'TB'),('OC','Obat Dua','1',5000,3000,'TB')");
         await sql.ExecAsync("INSERT INTO gudangbarang(kode_brng,kd_bangsal,stok,no_batch,no_faktur) VALUES ('OB','F.A',6,'',''),('OC','F.A',6,'','')");
         await sql.ExecAsync("INSERT INTO metode_racik(kd_racik,nm_racik) VALUES ('R1','Puyer')");
         await sql.ExecAsync("INSERT INTO set_nota(verifikasi_penjualan_di_kasir,tampilkan_ppnobat_ralan) VALUES ('No','No')");
@@ -80,5 +81,21 @@ public sealed class PenjualanRacikanTests
         Assert.Equal(("Sudah Dibayar", 3, 1), (await sql.StrAsync("SELECT status FROM penjualan WHERE nota_jual=@p0", menunggu),
             await sql.CountAsync("SELECT stok FROM gudangbarang WHERE kode_brng='OC'"),
             await sql.CountAsync("SELECT COUNT(*) FROM obat_racikan_jual WHERE nota_jual=@p0", menunggu)));
+
+        // Retur satu bahan racikan dari nota lunas: stok kembali, racikan tetap tercatat, jurnal retur terposting.
+        await sql.ExecAsync("UPDATE set_akun SET Retur_Dari_pembeli='PEND',Kontra_Retur_Dari_Pembeli='KAS'");
+        var retur = new ReturJualRepository(settings, new AuthenticatedUser { UserId = "PT", Permissions = new HashSet<string> { ReturJualRepository.Permission } });
+        Assert.Contains(await retur.CariNotaAsync(nota), r => r.S("nota_jual") == nota);
+        var bahan = Assert.Single(await retur.BarangNotaAsync(nota), x => x.Kode == "OC");
+        Assert.Equal(2d, bahan.Sisa);
+        var no = await retur.NomorBerikutnyaAsync(DateTime.Today);
+        await retur.SimpanAsync(no, DateTime.Today, "PT", nota, [new(nota, "OC", bahan.KodeSat, bahan.Harga, 1)]);
+        Assert.Equal((4, 1, 5000), (
+            await sql.CountAsync("SELECT stok FROM gudangbarang WHERE kode_brng='OC'"),
+            await sql.CountAsync("SELECT COUNT(*) FROM obat_racikan_jual WHERE nota_jual=@p0", nota),
+            await sql.CountAsync("SELECT SUM(subtotal) FROM detreturjual WHERE no_retur_jual=@p0", no)));
+        Assert.Equal(1d, Assert.Single(await retur.BarangNotaAsync(nota), x => x.Kode == "OC").Sisa);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => retur.SimpanAsync(no + "X", DateTime.Today, "PT", nota,
+            [new(nota, "OC", bahan.KodeSat, bahan.Harga, 2)]));
     }
 }
