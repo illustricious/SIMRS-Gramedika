@@ -170,7 +170,8 @@ public sealed class PiutangPasienService(DatabaseSettings settings, Authenticate
     /// <summary>
     /// Pelunasan banyak nota piutang pasien untuk satu akun piutang sekaligus (Khanza KeuanganPiutangBelumLunas): semua baris dalam satu
     /// transaksi, jurnal per nota. Beda dari Java: sisa dibaca dari akun piutang saja (Java mengurangkan cicilan dua kali), sisa yang berubah
-    /// menggagalkan seluruh pelunasan, dan Lebih Bayar Piutang / status penagihan_piutang belum dikerjakan.
+    /// menggagalkan seluruh pelunasan. Status penagihan_piutang yang memuat nota itu ikut diperbarui (Java hanya lewat menu Verifikasi);
+    /// Lebih Bayar Piutang belum dikerjakan.
     /// </summary>
     public async Task<int> BayarBanyakAsync(string namaBayar, string akunBayar, DateTime tanggal, string catatan, IReadOnlyList<BayarMasalBaris> baris)
     {
@@ -225,6 +226,15 @@ public sealed class PiutangPasienService(DatabaseSettings settings, Authenticate
                     new(rekeningHapus, "Piutang Tidak Terbayar", (double)b.TidakTerbayar, 0),
                 ]);
             }
+            // Tagihan yang memuat nota yang dibayar: lunas semua -> Sudah Dibayar, selain itu Belum Lunas.
+            foreach (var b in dipakai)
+                await db.ExecAsync("""
+                    UPDATE penagihan_piutang h
+                    JOIN detail_penagihan_piutang x ON x.no_tagihan=h.no_tagihan AND x.no_rawat=@p0
+                    SET h.status=IF((SELECT IFNULL(SUM(d.sisapiutang),0) FROM detail_penagihan_piutang t
+                        JOIN detail_piutang_pasien d ON d.no_rawat=t.no_rawat AND d.kd_pj=h.kd_pj WHERE t.no_tagihan=h.no_tagihan)<1,'Sudah Dibayar','Belum Lunas')
+                    WHERE h.kd_pj IN (SELECT kd_pj FROM detail_piutang_pasien WHERE no_rawat=@p0 AND nama_bayar=@p1)
+                    """, b.NoRawat, namaBayar);
             await db.CommitAsync();
             return dipakai.Count;
         }

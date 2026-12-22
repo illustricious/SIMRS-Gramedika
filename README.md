@@ -104,8 +104,8 @@ flow, so working features often stay "partial". Current numbers are in the [gene
 ### 3. Static mapping of database writes
 
 The [function map](docs/tracker/PETA_FUNGSI.md) matches Java windows and write operations to code in this project.
-It identifies **1,901 of 2,202 table-and-write-operation pairs (86%)**, and all mapped writes for **589 of 743**
-Java windows that write data (687, or 92%, have at least a partial mapping). The map was regenerated on 21 December 2026. The per-tile view (all 1,224 dashboard tiles with their Java window, whether Java writes data, and the Gramedika screen) is in [peta-tile.tsv](docs/tracker/peta-tile.tsv). This is an upper bound, not proven functional equivalence: matching a table and operation
+It identifies **1,971 of 2,202 table-and-write-operation pairs (90%)**, and all mapped writes for **615 of 743**
+Java windows that write data (712, or 96%, have at least a partial mapping). The map was regenerated on 22 December 2026. The per-tile view (all 1,224 dashboard tiles with their Java window, whether Java writes data, and the Gramedika screen) is in [peta-tile.tsv](docs/tracker/peta-tile.tsv). This is an upper bound, not proven functional equivalence: matching a table and operation
 does not establish the same validation, workflow, accounting, permissions, or print output. Bridging, journals and stock history are excluded from this measure.
 
 #### Tiles by write capability, per menu

@@ -57,6 +57,44 @@ public static class MenuNRSpecs
             },
             Hint = "Total dihitung otomatis dari jasa sarana, paket BHP, KSO, dan manajemen.",
         },
+        ["btnUTDStokDarah"] = new("Stok Darah", "utd_stok_darah",
+            [
+                new("no_kantong", "No. Kantong", MaxLen: 20, Key: true),
+                new("kode_komponen", "Komponen", FieldKind.Lookup, Required: true, LookupSql: "SELECT kode,nama FROM utd_komponen_darah ORDER BY nama"),
+                new("golongan_darah", "Gol. Darah", FieldKind.Choice, Choices: Blood, Required: true),
+                new("resus", "Resus", FieldKind.Choice, Choices: ["(+)", "(-)"], Required: true),
+                new("tanggal_aftap", "Tgl. Aftap", FieldKind.Date, Required: true),
+                new("tanggal_kadaluarsa", "Kadaluarsa", FieldKind.Date, Required: true),
+                new("asal_darah", "Asal Darah", FieldKind.Choice, Choices: ["Produksi Sendiri", "Hibah", "Beli"], Required: true),
+                new("status", "Status", FieldKind.Choice, Choices: ["Ada", "Dimusnahkan", "Diambil"], Required: true),
+            ],
+            """
+            SELECT s.no_kantong,s.kode_komponen,k.nama AS komponen,s.golongan_darah,s.resus,s.tanggal_aftap,s.tanggal_kadaluarsa,s.asal_darah,s.status,
+                   CASE WHEN s.status='Ada' AND s.tanggal_kadaluarsa<CURDATE() THEN 'Ya' ELSE '' END AS kadaluarsa
+            FROM utd_stok_darah s LEFT JOIN utd_komponen_darah k ON k.kode=s.kode_komponen
+            WHERE CONCAT_WS(' ',s.no_kantong,k.nama,s.golongan_darah,s.resus,s.asal_darah,s.status) LIKE @p0
+            ORDER BY s.status,s.tanggal_kadaluarsa,s.no_kantong
+            """,
+            [("no_kantong", "No. Kantong"), ("komponen", "Komponen"), ("golongan_darah", "Gol. Darah"), ("resus", "Resus"),
+             ("asal_darah", "Asal Darah"), ("tanggal_aftap", "Tgl. Aftap"), ("tanggal_kadaluarsa", "Kadaluarsa"), ("status", "Status"),
+             ("kadaluarsa", "Lewat Kadaluarsa")])
+        {
+            // Diambil hanya dipasang oleh Penyerahan Darah, sehingga kantong yang sudah diserahkan tidak diubah dari sini.
+            BeforeSave = async (db, v, keys) =>
+            {
+                var lama = keys is null ? "" : await db.StrAsync("SELECT status FROM utd_stok_darah WHERE no_kantong=@p0 FOR UPDATE", keys["no_kantong"]);
+                if (lama == "Diambil") throw new InvalidOperationException("Kantong sudah diserahkan; tidak bisa diubah.");
+                if (Convert.ToString(v["status"]) == "Diambil") throw new ArgumentException("Status Diambil hanya lewat Penyerahan Darah.");
+                if (Convert.ToDateTime(v["tanggal_kadaluarsa"]) < Convert.ToDateTime(v["tanggal_aftap"])) throw new ArgumentException("Kadaluarsa sebelum tanggal aftap.");
+            },
+            BeforeDelete = async (db, keys) =>
+            {
+                if (await db.CountAsync("SELECT COUNT(*) FROM utd_stok_darah WHERE no_kantong=@p0 AND status<>'Ada'", keys["no_kantong"]) > 0
+                    || await db.CountAsync("SELECT COUNT(*) FROM utd_detail_pemisahan_komponen WHERE no_kantong=@p0", keys["no_kantong"]) > 0)
+                    throw new InvalidOperationException("Hanya kantong hibah/beli yang masih Ada yang bisa dihapus; hasil pemisahan dihapus dari Pemisahan Darah.");
+            },
+            Hint = "Kantong hasil pemisahan masuk otomatis. Yang rusak atau dicekal ubah statusnya menjadi Dimusnahkan.",
+        },
         ["btnPendonorDarah"] = new("Pendonor Darah", "utd_pendonor",
             [
                 new("no_pendonor", "No. Pendonor", MaxLen: 15, Key: true), new("nama", "Nama", MaxLen: 40, Required: true),
@@ -101,66 +139,12 @@ public static class MenuNRSpecs
             WHERE x.tanggal BETWEEN @p1 AND @p2 AND CONCAT_WS(' ',x.kode_brng,b.nama_brng,g.nm_bangsal,x.keterangan,x.no_batch,x.no_faktur) LIKE @p0
             ORDER BY x.tanggal DESC,x.kode_brng
             """, MovementColumns("Nama Barang"), ["total"]),
-        ["btnUTDMedisRusak"] = R("BHP Medis Rusak", """
-            SELECT x.tanggal,x.kode_brng,b.nama_brng,x.jml,x.hargabeli AS harga,x.total,p.nama AS pelaksana,x.keterangan
-            FROM utd_medis_rusak x LEFT JOIN databarang b ON b.kode_brng=x.kode_brng LEFT JOIN petugas p ON p.nip=x.nip
-            WHERE x.tanggal BETWEEN @p1 AND @p2 AND CONCAT_WS(' ',x.kode_brng,b.nama_brng,p.nama,x.keterangan) LIKE @p0
-            ORDER BY x.tanggal DESC,x.kode_brng
-            """, MovementColumns("Nama Barang"), ["total"]),
         ["btnPengambilanPenunjangUTD2"] = R("Pengambilan BHP Non Medis", """
             SELECT x.tanggal,x.kode_brng,b.nama_brng,x.jml,x.harga,x.total,p.nama AS pelaksana,x.keterangan
             FROM utd_pengambilan_penunjang x LEFT JOIN ipsrsbarang b ON b.kode_brng=x.kode_brng LEFT JOIN petugas p ON p.nip=x.nip
             WHERE x.tanggal BETWEEN @p1 AND @p2 AND CONCAT_WS(' ',x.kode_brng,b.nama_brng,p.nama,x.keterangan) LIKE @p0
             ORDER BY x.tanggal DESC,x.kode_brng
             """, MovementColumns("Nama Barang"), ["total"]),
-        ["btnUTDPenunjangRusak"] = R("BHP Non Medis Rusak", """
-            SELECT x.tanggal,x.kode_brng,b.nama_brng,x.jml,x.harga,x.total,p.nama AS pelaksana,x.keterangan
-            FROM utd_penunjang_rusak x LEFT JOIN ipsrsbarang b ON b.kode_brng=x.kode_brng LEFT JOIN petugas p ON p.nip=x.nip
-            WHERE x.tanggal BETWEEN @p1 AND @p2 AND CONCAT_WS(' ',x.kode_brng,b.nama_brng,p.nama,x.keterangan) LIKE @p0
-            ORDER BY x.tanggal DESC,x.kode_brng
-            """, MovementColumns("Nama Barang"), ["total"]),
-        ["btnUTDDonorDarah"] = R("Donor Darah", """
-            SELECT d.no_donor,d.tanggal,d.dinas,p.nama AS pendonor,p.golongan_darah,p.resus,d.jenis_donor,d.jenis_bag,d.no_bag,d.tensi,
-                   d.tempat_aftap,a.nama AS petugas_aftap,d.hbsag,d.hcv,d.hiv,d.spilis,d.malaria,u.nama AS petugas_saring,d.status
-            FROM utd_donor d LEFT JOIN utd_pendonor p ON p.no_pendonor=d.no_pendonor
-            LEFT JOIN petugas a ON a.nip=d.petugas_aftap LEFT JOIN petugas u ON u.nip=d.petugas_u_saring
-            WHERE d.tanggal BETWEEN @p1 AND @p2
-              AND CONCAT_WS(' ',d.no_donor,d.no_pendonor,p.nama,d.status,d.jenis_donor,a.nama,u.nama) LIKE @p0
-            ORDER BY d.tanggal DESC,d.no_donor
-            """,
-            [("no_donor", "No. Donor"), ("tanggal", "Tanggal"), ("dinas", "Dinas"), ("pendonor", "Pendonor"), ("golongan_darah", "Gol. Darah"),
-             ("resus", "Resus"), ("jenis_donor", "Jenis Donor"), ("jenis_bag", "Jenis Bag"), ("no_bag", "No. Bag"), ("tensi", "Tensi"),
-             ("tempat_aftap", "Tempat Aftap"), ("petugas_aftap", "Petugas Aftap"), ("hbsag", "HBsAg"), ("hcv", "HCV"), ("hiv", "HIV"),
-             ("spilis", "Sifilis"), ("malaria", "Malaria"), ("petugas_saring", "Petugas Uji Saring"), ("status", "Status")],
-            hint: "Donor dicatat di Khanza. Status Cekal berarti kantong dimusnahkan."),
-        ["btnUTDCekalDarah"] = R("Pencekalan Darah", """
-            SELECT c.no_donor,c.tanggal,c.dinas,p.nama AS pendonor,p.golongan_darah,p.resus,u.nama AS petugas,c.keterangan
-            FROM utd_cekal_darah c LEFT JOIN utd_donor d ON d.no_donor=c.no_donor LEFT JOIN utd_pendonor p ON p.no_pendonor=d.no_pendonor
-            LEFT JOIN petugas u ON u.nip=c.petugas_pemusnahan
-            WHERE c.tanggal BETWEEN @p1 AND @p2 AND CONCAT_WS(' ',c.no_donor,p.nama,u.nama,c.keterangan) LIKE @p0
-            ORDER BY c.tanggal DESC,c.no_donor
-            """,
-            [("no_donor", "No. Donor"), ("tanggal", "Tanggal"), ("dinas", "Dinas"), ("pendonor", "Pendonor"), ("golongan_darah", "Gol. Darah"),
-             ("resus", "Resus"), ("petugas", "Petugas Pemusnahan"), ("keterangan", "Keterangan")]),
-        ["btnUTDPemisahanDarah"] = R("Pemisahan Darah", """
-            SELECT m.no_donor,m.tanggal,m.dinas,u.nama AS petugas,x.no_kantong,k.nama AS komponen,x.tanggal_kadaluarsa
-            FROM utd_pemisahan_komponen m LEFT JOIN petugas u ON u.nip=m.nip
-            LEFT JOIN utd_detail_pemisahan_komponen x ON x.no_donor=m.no_donor LEFT JOIN utd_komponen_darah k ON k.kode=x.kode_komponen
-            WHERE m.tanggal BETWEEN @p1 AND @p2 AND CONCAT_WS(' ',m.no_donor,u.nama,x.no_kantong,k.nama) LIKE @p0
-            ORDER BY m.tanggal DESC,m.no_donor,x.no_kantong
-            """,
-            [("no_donor", "No. Donor"), ("tanggal", "Tanggal"), ("dinas", "Dinas"), ("petugas", "Petugas"), ("no_kantong", "No. Kantong"),
-             ("komponen", "Komponen"), ("tanggal_kadaluarsa", "Kadaluarsa")], hint: "Satu baris per kantong hasil pemisahan."),
-        ["btnUTDStokDarah"] = R("Stok Darah", """
-            SELECT s.no_kantong,k.nama AS komponen,s.golongan_darah,s.resus,s.asal_darah,s.tanggal_aftap,s.tanggal_kadaluarsa,s.status,
-                   CASE WHEN s.status='Ada' AND s.tanggal_kadaluarsa<CURDATE() THEN 'Ya' ELSE '' END AS kadaluarsa
-            FROM utd_stok_darah s LEFT JOIN utd_komponen_darah k ON k.kode=s.kode_komponen
-            WHERE CONCAT_WS(' ',s.no_kantong,k.nama,s.golongan_darah,s.resus,s.asal_darah,s.status) LIKE @p0
-            ORDER BY s.status,s.tanggal_kadaluarsa,s.no_kantong
-            """,
-            [("no_kantong", "No. Kantong"), ("komponen", "Komponen"), ("golongan_darah", "Gol. Darah"), ("resus", "Resus"),
-             ("asal_darah", "Asal Darah"), ("tanggal_aftap", "Tgl. Aftap"), ("tanggal_kadaluarsa", "Kadaluarsa"), ("status", "Status"),
-             ("kadaluarsa", "Lewat Kadaluarsa")], hint: "Cari 'Ada' untuk stok tersedia atau 'Diambil' untuk yang sudah diserahkan.", period: ReportPeriod.None),
         ["btnUTDPenyerahanDarah"] = R("Penyerahan Darah", """
             SELECT h.no_penyerahan,h.tanggal,h.dinas,h.pengambil_darah,h.alamat_pengambil_darah,u.nama AS petugas,h.status,
                    COUNT(d.no_kantong) AS jumlah_kantong,COALESCE(SUM(d.total),0) AS total,h.besarppn,h.keterangan

@@ -41,6 +41,12 @@ public sealed class PiutangBelumLunasTests
             await db.ExecAsync("INSERT INTO piutang_pasien(no_rawat,tgl_piutang,no_rkm_medis,status,totalpiutang,uangmuka,sisapiutang,tgltempo) VALUES(@p0,CURRENT_DATE(),@p1,'Belum Lunas',1000,0,1000,CURRENT_DATE())", r, rm);
             await db.ExecAsync("INSERT INTO detail_piutang_pasien(no_rawat,nama_bayar,kd_pj,totalpiutang,sisapiutang,tgltempo) VALUES(@p0,@p1,'',1000,1000,CURRENT_DATE())", r, nama);
         }
+        string t1 = "T1" + s, t2 = "T2" + s;
+        foreach (var (t, r) in new[] { (t1, r1), (t2, r2) })
+        {
+            await db.ExecAsync("INSERT INTO penagihan_piutang(no_tagihan,tanggal,tanggaltempo,tempo,nip,nip_menyetujui,kd_pj,catatan,kd_rek,status) VALUES(@p0,CURRENT_DATE(),CURRENT_DATE(),0,'x','x','','uji','x','Proses Penagihan')", t);
+            await db.ExecAsync("INSERT INTO detail_penagihan_piutang(no_tagihan,no_rawat,sisapiutang) VALUES(@p0,@p1,1000)", t, r);
+        }
         var svc = new PiutangPasienService(settings, new AuthenticatedUser { UserId = "u", Permissions = new HashSet<string> { "piutang_pasien2" } });
         await Assert.ThrowsAsync<InvalidOperationException>(() => new PiutangPasienService(settings, new AuthenticatedUser()).BelumLunasPerAkunAsync(nama, ""));
         var daftar = await svc.BelumLunasPerAkunAsync(nama, "");
@@ -66,6 +72,8 @@ public sealed class PiutangBelumLunasTests
             Convert.ToDouble(await db.ScalarAsync("SELECT IFNULL(SUM(debet),0) FROM detailjurnal WHERE kd_rek=@p0 AND no_jurnal IN (SELECT no_jurnal FROM jurnal WHERE no_bukti=@p1)", rekKas, r1)),
             Convert.ToDouble(await db.ScalarAsync("SELECT IFNULL(SUM(debet),0) FROM detailjurnal WHERE kd_rek=@p0 AND no_jurnal IN (SELECT no_jurnal FROM jurnal WHERE no_bukti=@p1)", rekDiskon, r1)),
             Convert.ToDouble(await db.ScalarAsync("SELECT IFNULL(SUM(debet),0) FROM detailjurnal WHERE kd_rek=@p0 AND no_jurnal IN (SELECT no_jurnal FROM jurnal WHERE no_bukti=@p1)", rekHapus, r1))));
+        Assert.Equal(("Sudah Dibayar", "Belum Lunas"), (await db.StrAsync("SELECT status FROM penagihan_piutang WHERE no_tagihan=@p0", t1),
+            await db.StrAsync("SELECT status FROM penagihan_piutang WHERE no_tagihan=@p0", t2)));
         var sisa = Assert.Single(await svc.BelumLunasPerAkunAsync(nama, ""));
         Assert.Equal((r2, 600m), (sisa.NoRawat, sisa.Sisa));
     }

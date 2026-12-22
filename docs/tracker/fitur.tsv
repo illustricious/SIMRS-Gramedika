@@ -14870,21 +14870,21 @@ tile|G|btnKategoriInventaris	tile	G > Kategori Inventaris	LegacyMenuCatalog.cs	l
 tile|G|btnMerkInventaris	tile	G > Merk Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|G|btnRuangInventaris	tile	G > Ruang Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|G|btnProdusenInventaris	tile	G > Produsen Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|G|btnBarangInventaris	tile	G > Koleksi Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|G|btnInventaris	tile	G > Data Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|G|btnSirkulasiInventaris	tile	G > Sirkulasi Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|G|btnPermintaanPerbaikanInventaris	tile	G > Permintaan Perbaikan Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|G|btnPerbaikanInventaris	tile	G > Perbaikan Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|G|btnPemeliharaanInventaris	tile	G > Pemeliharaan Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|G|btnPengajuanAsetInventaris	tile	G > Pengajuan Aset/Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGReportSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|G|btnBarangInventaris	tile	G > Koleksi Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGAsetSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|G|btnInventaris	tile	G > Data Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGAsetSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|G|btnSirkulasiInventaris	tile	G > Sirkulasi Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGAsetSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|G|btnPermintaanPerbaikanInventaris	tile	G > Permintaan Perbaikan Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGAsetSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|G|btnPerbaikanInventaris	tile	G > Perbaikan Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGAsetSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|G|btnPemeliharaanInventaris	tile	G > Pemeliharaan Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGAsetSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|G|btnPengajuanAsetInventaris	tile	G > Pengajuan Aset/Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGAsetSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|G|btnRekapPengajuanAsetDepartemen	tile	G > Rekap Pengajuan Aset Departemen	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGReportSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|G|btnSuplierInventaris	tile	G > Suplier Aset/Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|G|btnPengadaanAset	tile	G > Pengadaan Aset/Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGReportSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|G|btnPenerimaanAset	tile	G > Penerimaan Aset/Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGReportSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|G|btnHibahAsetInventaris	tile	G > Hibah Aset/Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGReportSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|G|btnPengadaanAset	tile	G > Pengadaan Aset/Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|G|btnPenerimaanAset	tile	G > Penerimaan Aset/Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|G|btnHibahAsetInventaris	tile	G > Hibah Aset/Inventaris	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|G|btnPemeliharaanGedung	tile	G > Pemeliharaan Gedung	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGFormSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|G|btnBarangCSSD	tile	G > Barang CSSD	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGFormSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|G|btnSirkulasiInventarisCSSD	tile	G > Sirkulasi CSSD	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGReportSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|G|btnSirkulasiInventarisCSSD	tile	G > Sirkulasi CSSD	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|G|btnPemakaianAirPDAM	tile	G > Pemakaian Air PDAM	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGFormSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|G|btnPemakaianAirTanah	tile	G > Pemakaian Air Tanah	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGFormSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|G|btnLimbahB3Medis	tile	G > Limbah Padat B3 Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuGFormSpecs.cs. Kesetaraan fungsi belum diaudit.
@@ -15085,7 +15085,7 @@ tile|K|btnPiutangObatBelumLunas	tile	K > Piutang Obat & BHP Belum Lunas	LegacyMe
 tile|K|btnPiutangPerCaraBayar	tile	K > Piutang Per Cara Bayar	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnNilaiPiutangPerJenisBayarPerBulan	tile	K > Nilai Piutang Per Cara Bayar Per Bulan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnRingkasanPiutangPerJenisBayar	tile	K > Ringkasan Piutang Per Cara Bayar	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnPenagihanPiutangPasien	tile	K > Penagihan Piutang Pasien	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnPenagihanPiutangPasien	tile	K > Penagihan Piutang Pasien	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnValidasiPenagihanPiutang	tile	K > Validasi Penagihan Piutang	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnRVPPiutangBPJS	tile	K > RVP Piutang BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnKlaimRawatJalan	tile	K > Klaim Rawat Jalan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKFinanceSpecs.cs. Kesetaraan fungsi belum diaudit.
@@ -15120,9 +15120,9 @@ tile|K|btnTagihanHutangDapur	tile	K > Titip Faktur/Tagihan Dapur	LegacyMenuCatal
 tile|K|btnValidasiTagihanDapur	tile	K > Validasi Titip Faktur/Tagihan Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di ValidasiTagihanRepository.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnBayarPesanDapur	tile	K > Bayar Pesan Dapur	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BayarPemesananRepository.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnPeminjamPiutang	tile	K > Peminjam Piutang	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKExtraSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnPiutangLainLain	tile	K > Piutang Peminjaman Uang	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnPiutangPeminjamanUangBelumLunas	tile	K > Piutang Peminjaman Uang Belum Lunas	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|K|btnBayarPiutangLainLain	tile	K > Bayar Piutang Peminjaman Uang	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnPiutangLainLain	tile	K > Piutang Peminjaman Uang	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnPiutangPeminjamanUangBelumLunas	tile	K > Piutang Peminjaman Uang Belum Lunas	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|K|btnBayarPiutangLainLain	tile	K > Bayar Piutang Peminjaman Uang	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnPemberiHutangLain	tile	K > Pemberi Hutang Lain	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKExtraSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnBebanHutangLain	tile	K > Beban Hutang Lain	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BebanHutangLainRepository.cs. Kesetaraan fungsi belum diaudit.
 tile|K|btnRingkasanBebanHutangLain	tile	K > Ringkasan Beban Hutang Lain	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKPayablesSpecs.cs. Kesetaraan fungsi belum diaudit.
@@ -15577,14 +15577,14 @@ tile|M|btnMonitoringTOLAC	tile	M > Monitoring Selama TOLAC	LegacyMenuCatalog.cs	
 tile|M|btnHasilPersalinanTOLAC	tile	M > Resume Hasil Persalinan TOLAC	LegacyMenuCatalog.cs	sebagian	src/SimrsGramedika.Data/RekamMedis/FormLainLain.cs — satu resume per kunjungan, dengan validasi luaran dan APGAR, hak dokter/Admin Utama, serta cetak PDF satu catatan. Daftar terfilter dapat dicetak PDF atau diekspor CSV. Templat Jasper belum tersedia.
 tile|M|btnLaporanTindakan	tile	M > Laporan Tindakan Medis	LegacyMenuCatalog.cs	sebagian	FormLainLain.LaporanTindakan — simpan, ubah, hapus per waktu kunjungan dengan hak dokter pemilik atau Admin Utama. PDF formulir dan daftar tersedia melalui templat Gramedika.
 tile|N|btnPengambilanUTD2	tile	N > Pengambilan BHP Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuNRSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|N|btnUTDMedisRusak	tile	N > BHP Medis Rusak	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuNRSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|N|btnUTDMedisRusak	tile	N > BHP Medis Rusak	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|N|btnPengambilanPenunjangUTD2	tile	N > Pengambilan BHP Non Medis	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuNRSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|N|btnUTDPenunjangRusak	tile	N > BHP Non Medis Rusak	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuNRSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|N|btnUTDPenunjangRusak	tile	N > BHP Non Medis Rusak	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|N|btnUTDKomponenDarah	tile	N > Komponen Darah	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuNRSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|N|btnPendonorDarah	tile	N > Pendonor Darah	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuNRSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|N|btnUTDDonorDarah	tile	N > Donor Darah	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuNRSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|N|btnUTDCekalDarah	tile	N > Pencekalan Darah	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuNRSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|N|btnUTDPemisahanDarah	tile	N > Pemisahan Darah	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuNRSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|N|btnUTDDonorDarah	tile	N > Donor Darah	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|N|btnUTDCekalDarah	tile	N > Pencekalan Darah	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|N|btnUTDPemisahanDarah	tile	N > Pemisahan Darah	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|N|btnUTDStokDarah	tile	N > Stok Darah	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuNRSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|N|btnUTDPenyerahanDarah	tile	N > Penyerahan Darah	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|O|btnGrafikKunjunganPoli	tile	O > Registrasi Per Poli	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuOSpecs.cs. Kesetaraan fungsi belum diaudit.

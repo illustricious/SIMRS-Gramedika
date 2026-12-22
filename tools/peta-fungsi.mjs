@@ -293,6 +293,18 @@ const manual = {
     ['bayar_rawat_jl_dr bayar_rawat_jl_drpr bayar_rawat_inap_dr bayar_rawat_inap_drpr bayar_periksa_lab bayar_detail_periksa_lab bayar_periksa_lab_perujuk bayar_detail_periksa_lab_perujuk bayar_periksa_radiologi bayar_periksa_radiologi_perujuk bayar_operasi_operator1 bayar_operasi_operator2 bayar_operasi_operator3 bayar_operasi_dokter_anak bayar_operasi_dokter_anestesi bayar_operasi_dokter_pjanak bayar_operasi_dokter_umum', [T]]],
   // Pengeluaran Harian dan Pemasukan Lain: satu layanan dengan dua jenis; nama tabel dari dua nilai tetap.
   'SimrsGramedika.Data/Keuangan/KasHarianService.cs': [['pengeluaran_harian pemasukan_lain', [T, H]], ['pengajuan_biaya', [U]]],
+  // Faktur aset (beli, terima, hibah) dan sirkulasi CSSD: nama tabel dari daftar tetap per jenis/tahap.
+  'SimrsGramedika.Data/Inventaris/AsetPengadaanService.cs': [
+    ['inventaris_pembelian inventaris_pemesanan inventaris_hibah', [T, H]],
+    ['inventaris_detail_beli inventaris_detail_pesan inventaris_detail_hibah', [T, H]]],
+  'SimrsGramedika.Data/Inventaris/CssdSirkulasiService.cs': [
+    ['inventaris_ambil_cssd', [T, H]], ['inventaris_sterilisasi_cssd inventaris_kembali_cssd', [T]], ['inventaris', [U]]],
+  // UTD: nama tabel pemakaian BHP, stok, dan BHP rusak dirakit dari daftar tetap (medis/non medis, donor/pemisahan).
+  'SimrsGramedika.Data/Utd/UtdService.cs': [
+    ['utd_penggunaan_medis_donor utd_penggunaan_penunjang_donor utd_penggunaan_medis_pemisahan_komponen utd_penggunaan_penunjang_pemisahan_komponen', [T, H]],
+    ['utd_stok_medis utd_stok_penunjang', [T, U]], ['utd_medis_rusak utd_penunjang_rusak', [T, H]]],
+  'SimrsGramedika.Data/Utd/UtdPenyerahanService.cs': [
+    ['utd_penggunaan_medis_penyerahan_darah utd_penggunaan_penunjang_penyerahan_darah', [T, H]], ['utd_stok_medis utd_stok_penunjang', [T, U]]],
   // Bayar pesan: pembayaran dan pembatalan hutang pesanan, status pesanan ikut berubah; jurnal lewat JurnalPoster.
   'SimrsGramedika.Data/Keuangan/BayarPemesananRepository.cs': [
     ['bayar_pemesanan bayar_pemesanan_non_medis bayar_pemesanan_inventaris bayar_pemesanan_dapur', [T, H]],

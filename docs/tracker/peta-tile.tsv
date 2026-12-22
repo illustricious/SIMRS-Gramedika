@@ -251,21 +251,21 @@ G	btnKategoriInventaris	Kategori Inventaris	InventarisKategori	ya	master	tulis a
 G	btnMerkInventaris	Merk Inventaris	InventarisMerk	ya	master	tulis ada
 G	btnRuangInventaris	Ruang Inventaris	InventarisRuang	ya	master	tulis ada
 G	btnProdusenInventaris	Produsen Inventaris	InventarisProdusen	ya	master	tulis ada
-G	btnBarangInventaris	Koleksi Inventaris	InventarisBarang	ya	baca saja	hanya baca
-G	btnInventaris	Data Inventaris	InventarisKoleksi	ya	baca saja	hanya baca
-G	btnSirkulasiInventaris	Sirkulasi Inventaris	InventarisSirkulasi	ya	baca saja	hanya baca
-G	btnPermintaanPerbaikanInventaris	Permintaan Perbaikan Inventaris	InventarisPermintaanPerbaikan	ya	baca saja	hanya baca
-G	btnPerbaikanInventaris	Perbaikan Inventaris	InventarisPerbaikan	ya	baca saja	hanya baca
-G	btnPemeliharaanInventaris	Pemeliharaan Inventaris	InventarisPemeliharaan	ya	baca saja	hanya baca
-G	btnPengajuanAsetInventaris	Pengajuan Aset/Inventaris	PengajuanInventaris	ya	baca saja	hanya baca
+G	btnBarangInventaris	Koleksi Inventaris	InventarisBarang	ya	master	tulis ada
+G	btnInventaris	Data Inventaris	InventarisKoleksi	ya	master	tulis ada
+G	btnSirkulasiInventaris	Sirkulasi Inventaris	InventarisSirkulasi	ya	master	tulis ada
+G	btnPermintaanPerbaikanInventaris	Permintaan Perbaikan Inventaris	InventarisPermintaanPerbaikan	ya	master	tulis ada
+G	btnPerbaikanInventaris	Perbaikan Inventaris	InventarisPerbaikan	ya	master	tulis ada
+G	btnPemeliharaanInventaris	Pemeliharaan Inventaris	InventarisPemeliharaan	ya	master	tulis ada
+G	btnPengajuanAsetInventaris	Pengajuan Aset/Inventaris	PengajuanInventaris	ya	master	tulis ada
 G	btnRekapPengajuanAsetDepartemen	Rekap Pengajuan Aset Departemen	RekapPengajuanInventarisDepartemen	tidak	baca saja	baca ada
 G	btnSuplierInventaris	Suplier Aset/Inventaris	InventarisSuplier	ya	master	tulis ada
-G	btnPengadaanAset	Pengadaan Aset/Inventaris	InventarisPembelian	ya	baca saja	hanya baca
-G	btnPenerimaanAset	Penerimaan Aset/Inventaris	InventarisPemesanan	ya	baca saja	hanya baca
-G	btnHibahAsetInventaris	Hibah Aset/Inventaris	InventarisHibah	ya	baca saja	hanya baca
+G	btnPengadaanAset	Pengadaan Aset/Inventaris	InventarisPembelian	ya	khusus	tulis ada
+G	btnPenerimaanAset	Penerimaan Aset/Inventaris	InventarisPemesanan	ya	khusus	tulis ada
+G	btnHibahAsetInventaris	Hibah Aset/Inventaris	InventarisHibah	ya	khusus	tulis ada
 G	btnPemeliharaanGedung	Pemeliharaan Gedung	InventarisPemeliharaanGedung	ya	master	tulis ada
 G	btnBarangCSSD	Barang CSSD	InventarisBarangCSSD	ya	master	tulis ada
-G	btnSirkulasiInventarisCSSD	Sirkulasi CSSD	InventarisSirkulasiCSSD	ya	baca saja	hanya baca
+G	btnSirkulasiInventarisCSSD	Sirkulasi CSSD	InventarisSirkulasiCSSD	ya	khusus	tulis ada
 G	btnPemakaianAirPDAM	Pemakaian Air PDAM	KeslingPemakaiaanAirPDAM	ya	master	tulis ada
 G	btnPemakaianAirTanah	Pemakaian Air Tanah	KeslingPemakaiaanAirTanah	ya	master	tulis ada
 G	btnLimbahB3Medis	Limbah Padat B3 Medis	KeslingLimbahB3Medis	ya	master	tulis ada
@@ -461,12 +461,12 @@ K	btnBayarPiutangJasaPerusahaan	Bayar Piutang Jasa Perusahaan	KeuanganBayarPiuta
 K	btnDeposit	Deposit Pasien	DlgDeposit	ya	master	tulis ada
 K	btnLihatPiutang	Piutang Pasien	DlgLhtPiutang	tidak	baca saja	baca ada
 K	btnRincianPiutangPasien	Rincian Piutang Pasien	KeuanganRincianPiutangPasien	tidak	baca saja	baca ada
-K	btnPiutangBelumLunas	Piutang Belum Lunas	KeuanganPiutangBelumLunas	ya	khusus	tulis sebagian
+K	btnPiutangBelumLunas	Piutang Belum Lunas	KeuanganPiutangBelumLunas	ya	khusus	tulis ada
 K	btnPiutangObatBelumLunas	Piutang Obat & BHP Belum Lunas	KeuanganPiutangObatBelumLunas	ya	baca saja	tulis ada
 K	btnPiutangPerCaraBayar	Piutang Per Cara Bayar	DlgPiutangPercaraBayar	tidak	baca saja	baca ada
 K	btnNilaiPiutangPerJenisBayarPerBulan	Nilai Piutang Per Cara Bayar Per Bulan	KeuanganNilaiPiutangPerJenisBayarPerBulan	tidak	baca saja	baca ada
 K	btnRingkasanPiutangPerJenisBayar	Ringkasan Piutang Per Cara Bayar	KeuanganRingkasanPiutangPerJensBayar	tidak	baca saja	baca ada
-K	btnPenagihanPiutangPasien	Penagihan Piutang Pasien	KeuanganPenagihanPiutangPasien	ya	baca saja	hanya baca
+K	btnPenagihanPiutangPasien	Penagihan Piutang Pasien	KeuanganPenagihanPiutangPasien	ya	khusus	tulis ada
 K	btnValidasiPenagihanPiutang	Validasi Penagihan Piutang	KeuanganValidasiPenagihanPiutang	tidak	baca saja	baca sebagian
 K	btnRVPPiutangBPJS	RVP Piutang BPJS	KeuanganRVPBPJS	ya	baca saja	bridging
 K	btnKlaimRawatJalan	Klaim Rawat Jalan	KeuanganKlaimRalan	tidak	baca saja	baca ada
@@ -501,9 +501,9 @@ K	btnTagihanHutangDapur	Titip Faktur/Tagihan Dapur	KeuanganTagihanDapur	ya	khusu
 K	btnValidasiTagihanDapur	Validasi Titip Faktur/Tagihan Dapur	KeuanganValidasiTagihanDapur	tidak	khusus	baca ada
 K	btnBayarPesanDapur	Bayar Pesan Dapur	KeuanganBayarPemesananDapur	ya	khusus	tulis sebagian
 K	btnPeminjamPiutang	Peminjam Piutang	KeuanganPeminjamPiutang	ya	master	tulis ada
-K	btnPiutangLainLain	Piutang Peminjaman Uang	KeuanganPiutangPeminjamanUang	ya	baca saja	hanya baca
-K	btnPiutangPeminjamanUangBelumLunas	Piutang Peminjaman Uang Belum Lunas	KeuanganPiutangPeminjamanUangBelumLunas	ya	baca saja	hanya baca
-K	btnBayarPiutangLainLain	Bayar Piutang Peminjaman Uang	KeuanganBayarPiutangPeminjamanUang	ya	baca saja	hanya baca
+K	btnPiutangLainLain	Piutang Peminjaman Uang	KeuanganPiutangPeminjamanUang	ya	khusus	tulis ada
+K	btnPiutangPeminjamanUangBelumLunas	Piutang Peminjaman Uang Belum Lunas	KeuanganPiutangPeminjamanUangBelumLunas	ya	khusus	tulis ada
+K	btnBayarPiutangLainLain	Bayar Piutang Peminjaman Uang	KeuanganBayarPiutangPeminjamanUang	ya	khusus	tulis ada
 K	btnPemberiHutangLain	Pemberi Hutang Lain	KeuanganPemberiHutangLain	ya	master	tulis ada
 K	btnBebanHutangLain	Beban Hutang Lain	KeuanganBebanHutangLain	ya	khusus	tulis ada
 K	btnRingkasanBebanHutangLain	Ringkasan Beban Hutang Lain	KeuanganRingkasanBebanHutangLain	tidak	baca saja	baca ada
@@ -958,16 +958,16 @@ M	btnMonitoringTOLAC	Monitoring Selama TOLAC	RMDataMonitoringTOLAC	ya	formulir	t
 M	btnHasilPersalinanTOLAC	Resume Hasil Persalinan TOLAC	RMHasilPersalinanTOLAC	ya	formulir	tulis ada
 M	btnLaporanTindakan	Laporan Tindakan Medis	RMLaporanTindakan	ya	formulir	tulis ada
 N	btnPengambilanUTD2	Pengambilan BHP Medis	DlgCariPengambilanUTD	ya	baca saja	tulis sebagian
-N	btnUTDMedisRusak	BHP Medis Rusak	UTDMedisRusak	ya	baca saja	hanya baca
+N	btnUTDMedisRusak	BHP Medis Rusak	UTDMedisRusak	ya	khusus	tulis ada
 N	btnPengambilanPenunjangUTD2	Pengambilan BHP Non Medis	IPSRSCariPengambilanPenunjangUTD	ya	baca saja	tulis sebagian
-N	btnUTDPenunjangRusak	BHP Non Medis Rusak	UTDPenunjangRusak	ya	baca saja	hanya baca
+N	btnUTDPenunjangRusak	BHP Non Medis Rusak	UTDPenunjangRusak	ya	khusus	tulis ada
 N	btnUTDKomponenDarah	Komponen Darah	UTDKomponenDarah	ya	master	tulis ada
 N	btnPendonorDarah	Pendonor Darah	UTDPendonor	ya	master	tulis ada
-N	btnUTDDonorDarah	Donor Darah	UTDDonor	ya	baca saja	hanya baca
-N	btnUTDCekalDarah	Pencekalan Darah	UTDCekalDarah	ya	baca saja	hanya baca
-N	btnUTDPemisahanDarah	Pemisahan Darah	UTDPemisahanDarah	ya	baca saja	hanya baca
-N	btnUTDStokDarah	Stok Darah	UTDStokDarah	ya	baca saja	hanya baca
-N	btnUTDPenyerahanDarah	Penyerahan Darah	UTDPenyerahanDarah	ya	baca saja	tulis sebagian
+N	btnUTDDonorDarah	Donor Darah	UTDDonor	ya	khusus	tulis ada
+N	btnUTDCekalDarah	Pencekalan Darah	UTDCekalDarah	ya	khusus	tulis ada
+N	btnUTDPemisahanDarah	Pemisahan Darah	UTDPemisahanDarah	ya	khusus	tulis ada
+N	btnUTDStokDarah	Stok Darah	UTDStokDarah	ya	master	tulis ada
+N	btnUTDPenyerahanDarah	Penyerahan Darah	UTDPenyerahanDarah	ya	khusus	tulis ada
 O	btnGrafikKunjunganPoli	Registrasi Per Poli	GrafikRegistrasiPoli	tidak	baca saja	baca ada
 O	btnGrafikKunjunganPerDokter	Registrasi Per Dokter	GrafikRegistrasiPerDokter	tidak	baca saja	baca ada
 O	btnGrafikKunjunganPerPekerjaan	Registrasi Per Pekerjaan	GrafikRegistrasiPerPekerjaan	tidak	baca saja	baca ada

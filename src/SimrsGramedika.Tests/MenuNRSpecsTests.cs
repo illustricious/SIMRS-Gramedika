@@ -12,13 +12,16 @@ public class MenuNRSpecsTests
         return LegacyMenuCatalog.Tiles[index].Select(tile => tile.Key);
     }
 
+    // Tile dengan layar sendiri (Modules.Utd), dirutekan di MainWindow.
+    private static readonly string[] LayarKhusus = ["btnUTDDonorDarah", "btnUTDCekalDarah", "btnUTDPemisahanDarah", "btnUTDMedisRusak", "btnUTDPenunjangRusak"];
+
     [Theory]
     [InlineData("[N]", 11)]
     [InlineData("[R]", 10)]
     public void EveryTile_HasOneScreen(string menu, int count)
     {
         var catalog = Catalog(menu).ToArray();
-        var keys = MenuNRSpecs.Masters.Keys.Concat(MenuNRSpecs.Reports.Keys).Where(catalog.Contains);
+        var keys = MenuNRSpecs.Masters.Keys.Concat(MenuNRSpecs.Reports.Keys).Concat(LayarKhusus).Where(catalog.Contains);
         Assert.Equal(count, catalog.Length);
         Assert.Equal(catalog.Order(), keys.Order());
     }

@@ -52,6 +52,7 @@ public partial class RegistrasiView : UserControl
             BukaRujukanKeluarDariContext, BukaSuratSakitDariContext, GabungNoRawatDariContext);
         this.FindControl<TabItem>("RujukanKeluarTab")!.IsVisible = AppSession.CurrentUser?.HasPermission(RujukanKeluarService.Izin) == true;
         PasangCatatanPasien();
+        PasangKlikGanda();
 
         // Periode defaults to "today" (matches the legacy app's "Registrasi
         // Periksa Hari Ini" screen). An earlier revision defaulted to "all

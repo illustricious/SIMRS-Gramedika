@@ -6,25 +6,6 @@ internal static class MenuGReportSpecs
 {
     public static readonly IReadOnlyDictionary<string, ReportSpec> Reports = new Dictionary<string, ReportSpec>
     {
-        ["btnPengajuanAsetInventaris"] = new("Pengajuan Aset/Inventaris", """
-            SELECT q.no_pengajuan,q.tanggal,q.nik,p.nama AS pemohon,d.nama AS departemen,q.urgensi,q.latar_belakang,
-                   q.nama_barang,q.spesifikasi,q.jumlah,q.harga,q.total,q.keterangan,q.nik_pj,pj.nama AS penanggung_jawab,q.status
-            FROM pengajuan_inventaris q
-            LEFT JOIN pegawai p ON p.nik=q.nik
-            LEFT JOIN departemen d ON d.dep_id=p.departemen
-            LEFT JOIN pegawai pj ON pj.nik=q.nik_pj
-            WHERE q.tanggal BETWEEN @p1 AND @p2
-              AND CONCAT_WS(' ',q.no_pengajuan,q.nik,p.nama,d.nama,q.nama_barang,q.spesifikasi,q.urgensi,q.status,pj.nama) LIKE @p0
-            ORDER BY q.tanggal DESC,q.no_pengajuan
-            """,
-            [("no_pengajuan", "No. Pengajuan"), ("tanggal", "Tanggal"), ("nama_barang", "Nama Barang"),
-             ("spesifikasi", "Spesifikasi"), ("urgensi", "Urgensi"), ("status", "Status"), ("jumlah", "Jumlah"),
-             ("harga", "Harga"), ("total", "Total"), ("nik", "NIK Pemohon"), ("pemohon", "Pemohon"),
-             ("departemen", "Departemen"), ("latar_belakang", "Latar Belakang"), ("keterangan", "Keterangan"),
-             ("nik_pj", "NIK PJ"), ("penanggung_jawab", "Penanggung Jawab")],
-            ReportPeriod.DateRange, "Pengajuan dan persetujuan aset dicatat di Khanza.")
-        { SearchWatermark = "No. pengajuan, barang, departemen, atau status" },
-
         ["btnRekapPengajuanAsetDepartemen"] = new("Rekap Pengajuan Aset Departemen", """
             SELECT p.departemen AS kode_departemen,d.nama AS departemen,DATE_FORMAT(q.tanggal,'%Y-%m') AS bulan,
                    q.status,COUNT(*) AS jumlah_pengajuan,SUM(q.total) AS nilai
