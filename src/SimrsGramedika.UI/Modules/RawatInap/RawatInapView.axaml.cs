@@ -45,6 +45,7 @@ public partial class RawatInapView : UserControl
         this.FindControl<MenuItem>("BillingButton")!.IsVisible = AppSession.CurrentUser?.HasPermission("billing_ranap") == true;
         this.FindControl<MenuItem>("FormulirButton")!.IsVisible = Modules.RekamMedis.PilihFormulir.Ada(AppSession.CurrentUser);
         this.FindControl<MenuItem>("ResepDokterButton")!.IsVisible = AppSession.CurrentUser?.HasPermission("resep_dokter") == true;
+        this.FindControl<MenuItem>("PermintaanStokButton")!.IsVisible = AppSession.CurrentUser?.HasPermission(SimrsGramedika.Data.Farmasi.PermintaanStokInput.Izin) == true;
         this.FindControl<MenuItem>("PermintaanLabButton")!.IsVisible = AppSession.CurrentUser?.HasPermission("permintaan_lab") == true;
         this.FindControl<MenuItem>("PermintaanRadButton")!.IsVisible =
             AppSession.CurrentUser?.HasPermission("permintaan_radiologi") == true;
@@ -238,6 +239,15 @@ public partial class RawatInapView : UserControl
             return;
         }
         await new ResumePulangWindow(visit, user).ShowDialog(owner);
+    }
+
+    private async void OnPermintaanStokClick(object? sender, RoutedEventArgs e)
+    {
+        if (_saving || AppSession.CurrentUser is not { } user || !RequireSelected(mustBeActive: true) || Selected is not { } visit
+            || TopLevel.GetTopLevel(this) is not Window owner) return;
+        var form = new PermintaanStokPasienWindow(visit, user);
+        await form.ShowDialog(owner);
+        if (form.Saved) ShowStatus($"Permintaan stok {form.Nomor} sudah masuk antrean Farmasi.", isError: false);
     }
 
     private async void OnBuatResepPulangClick(object? sender, RoutedEventArgs e)

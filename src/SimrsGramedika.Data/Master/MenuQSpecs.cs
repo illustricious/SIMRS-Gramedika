@@ -103,7 +103,7 @@ public static class MenuQSpecs
             "SELECT * FROM perpustakaan_set_peminjaman LIMIT 2", [])
         {
             Singleton = true,
-            CanDelete = false,
+            CanDelete = true,
             BeforeSave = (_, v, _) =>
             {
                 if (MenuKSpecs.D(v, "max_pinjam") < 1 || MenuKSpecs.D(v, "lama_pinjam") < 1 || MenuKSpecs.D(v, "denda_perhari") < 0)

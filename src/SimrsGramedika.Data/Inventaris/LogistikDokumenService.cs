@@ -10,12 +10,20 @@ public sealed record LogistikSuratHeader(string Suplier, string Nip, DateTime Ta
 /// <summary>Shared barang lookup for the three request documents.</summary>
 internal static class LogistikBarangLookup
 {
+    /// <summary>Barang medis dipesan dalam satuan beli (satuan besar), harga beli x isi seperti Khanza.</summary>
+    public const string Medis = """
+        (SELECT b.kode_brng,b.nama_brng,j.nama AS jenis,COALESCE(NULLIF(b.kode_satbesar,''),b.kode_sat) AS kode_sat,
+                b.h_beli*IF(b.isi>0,b.isi,1) AS harga,IF(b.isi>0,b.isi,1) AS isi,
+                (SELECT COALESCE(SUM(g.stok),0) FROM gudangbarang g WHERE g.kode_brng=b.kode_brng) AS stok,b.status
+         FROM databarang b LEFT JOIN jenis j ON j.kdjns=b.kdjns)
+        """;
+
     public static async Task<List<LogistikOpnameBaris>> CariAsync(DatabaseSettings settings, string barangTable, string? cari, string kolomHarga = "harga")
     {
         await using var db = await Db.OpenAsync(settings);
         var like = "%" + (cari ?? "").Trim() + "%";
         var rows = await db.QueryAsync($"""
-            SELECT kode_brng, nama_brng, COALESCE(jenis,'') AS jenis, kode_sat, {kolomHarga} AS harga, stok FROM {barangTable}
+            SELECT kode_brng, nama_brng, COALESCE(jenis,'') AS jenis, kode_sat, {kolomHarga} AS harga, stok FROM {barangTable} AS brg
             WHERE status='1' AND (kode_brng LIKE @p0 OR nama_brng LIKE @p0 OR jenis LIKE @p0) ORDER BY nama_brng LIMIT 500
             """, like);
         return rows.Select(r => new LogistikOpnameBaris(r.S("kode_brng"), r.S("nama_brng"), r.S("jenis"), r.S("kode_sat"),
@@ -32,21 +40,23 @@ public class LogistikSuratPemesananService(DatabaseSettings settings, LogistikGu
 {
     private bool Dapur => gudang == LogistikGudang.Dapur;
     private bool Toko => gudang == LogistikGudang.Toko;
+    private bool Medis => gudang == LogistikGudang.Medis;
     private string Prefix => Toko ? "toko" : Dapur ? "dapur" : "ipsrs";
     private string HargaKolom => Toko ? "h_beli" : "harga";
     private string NoSurat => Toko ? "SPT" : Dapur ? "SPD" : "SPM";
-    private string Barang => Prefix + "barang";
-    private string Suplier => Prefix + "suplier";
-    private string Header => Toko ? "toko_surat_pemesanan" : Dapur ? "surat_pemesanan_dapur" : "surat_pemesanan_non_medis";
-    private string Detail => Toko ? "toko_detail_surat_pemesanan" : Dapur ? "detail_surat_pemesanan_dapur" : "detail_surat_pemesanan_non_medis";
-    private string Pengajuan => Toko ? "toko_pengajuan_barang" : Dapur ? "pengajuan_barang_dapur" : "pengajuan_barang_nonmedis";
-    private string PengajuanDetail => Toko ? "toko_detail_pengajuan_barang" : Dapur ? "detail_pengajuan_barang_dapur" : "detail_pengajuan_barang_nonmedis";
+    private string Barang => Medis ? LogistikBarangLookup.Medis : Prefix + "barang";
+    private string Suplier => Medis ? "datasuplier" : Prefix + "suplier";
+    private string Header => Medis ? "surat_pemesanan_medis" : Toko ? "toko_surat_pemesanan" : Dapur ? "surat_pemesanan_dapur" : "surat_pemesanan_non_medis";
+    private string Detail => Medis ? "detail_surat_pemesanan_medis" : Toko ? "toko_detail_surat_pemesanan" : Dapur ? "detail_surat_pemesanan_dapur" : "detail_surat_pemesanan_non_medis";
+    private string Pengajuan => Medis ? "pengajuan_barang_medis" : Toko ? "toko_pengajuan_barang" : Dapur ? "pengajuan_barang_dapur" : "pengajuan_barang_nonmedis";
+    private string PengajuanDetail => Medis ? "detail_pengajuan_barang_medis" : Toko ? "toko_detail_pengajuan_barang" : Dapur ? "detail_pengajuan_barang_dapur" : "detail_pengajuan_barang_nonmedis";
+    private string Nomor(DateTime t) => NoSurat + t.ToString(Medis ? "yyMMdd" : "yyyyMMdd");
 
     public async Task<string> NomorBerikutnyaAsync(DateTime t)
     {
         await using var db = await Db.OpenAsync(settings);
         return await db.AutoNomorAsync($"SELECT IFNULL(MAX(CONVERT(RIGHT(no_pemesanan,3),SIGNED)),0) FROM {Header} WHERE tanggal=@p0",
-            NoSurat + t.ToString("yyyyMMdd"), 3, t.Date);
+            Nomor(t), 3, t.Date);
     }
 
     public async Task<List<(string Kode, string Nama)>> SuplierAsync()
@@ -96,19 +106,22 @@ public class LogistikSuratPemesananService(DatabaseSettings settings, LogistikGu
         try
         {
             var no = await db.AutoNomorAsync($"SELECT IFNULL(MAX(CONVERT(RIGHT(no_pemesanan,3),SIGNED)),0) FROM {Header} WHERE tanggal=@p0",
-                NoSurat + h.Tanggal.ToString("yyyyMMdd"), 3, h.Tanggal.Date);
+                Nomor(h.Tanggal), 3, h.Tanggal.Date);
+            var (kolomSubtotal, kolomTotal) = Medis ? ("total1", "total2") : ("subtotal", "total");
             await db.ExecAsync($"""
-                INSERT INTO {Header}(no_pemesanan,kode_suplier,nip,tanggal,subtotal,potongan,total,ppn,meterai,tagihan,status)
+                INSERT INTO {Header}(no_pemesanan,kode_suplier,nip,tanggal,{kolomSubtotal},potongan,{kolomTotal},ppn,meterai,tagihan,status)
                 VALUES(@p0,@p1,@p2,@p3,@p4,@p5,@p6,@p7,@p8,@p9,'Proses Pesan')
                 """, no, h.Suplier, h.Nip, h.Tanggal.Date, t.Subtotal, t.Potongan, t.Total, t.Ppn, h.Meterai, t.Tagihan);
             foreach (var l in dipakai)
             {
-                var b = await db.FirstAsync($"SELECT kode_sat FROM {Barang} WHERE kode_brng=@p0", l.Kode)
+                var b = await db.FirstAsync($"SELECT kode_sat FROM {Barang} AS brg WHERE kode_brng=@p0", l.Kode)
                     ?? throw new InvalidOperationException($"Barang {l.Kode} tidak ditemukan.");
                 var sub = l.Jumlah * l.Harga;
                 var besar = Math.Round(sub * l.DiskonPersen / 100, MidpointRounding.AwayFromZero);
                 await db.ExecAsync($"INSERT INTO {Detail}(no_pemesanan,kode_brng,kode_sat,jumlah,h_pesan,subtotal,dis,besardis,total) VALUES(@p0,@p1,@p2,@p3,@p4,@p5,@p6,@p7,@p8)",
                     no, l.Kode, b.S("kode_sat"), l.Jumlah, l.Harga, sub, l.DiskonPersen, besar, sub - besar);
+                if (Medis)
+                    await db.ExecAsync($"UPDATE {Detail} SET jumlah2=jumlah*(SELECT IF(isi>0,isi,1) FROM databarang WHERE kode_brng=@p1) WHERE no_pemesanan=@p0 AND kode_brng=@p1", no, l.Kode);
             }
             await db.CommitAsync();
             return no;
@@ -124,7 +137,7 @@ public class LogistikSuratPemesananService(DatabaseSettings settings, LogistikGu
     {
         await using var db = await Db.OpenAsync(settings);
         return await db.QueryAsync($"""
-            SELECT h.no_pemesanan,h.tanggal,s.nama_suplier,p.nama AS petugas,h.subtotal,h.potongan,h.total,h.ppn,h.meterai,h.tagihan,h.status
+            SELECT h.no_pemesanan,h.tanggal,s.nama_suplier,p.nama AS petugas,{(Medis ? "h.total1 AS subtotal" : "h.subtotal")},h.potongan,{(Medis ? "h.total2 AS total" : "h.total")},h.ppn,h.meterai,h.tagihan,h.status
             FROM {Header} h LEFT JOIN {Suplier} s ON s.kode_suplier=h.kode_suplier LEFT JOIN pegawai p ON p.nik=h.nip
             WHERE h.tanggal BETWEEN @p0 AND @p1 AND CONCAT_WS(' ',h.no_pemesanan,s.nama_suplier,p.nama,h.status) LIKE @p2
             ORDER BY h.tanggal DESC,h.no_pemesanan DESC LIMIT 1000
@@ -187,7 +200,7 @@ public class LogistikPermintaanService(DatabaseSettings settings, LogistikGudang
             await db.ExecAsync($"INSERT INTO {Header}(no_permintaan,ruang,nip,tanggal,status) VALUES(@p0,@p1,@p2,@p3,'Baru')", no, ruang.Trim(), nip, tanggal.Date);
             foreach (var l in dipakai)
             {
-                var b = await db.FirstAsync($"SELECT kode_sat FROM {Barang} WHERE kode_brng=@p0", l.Kode)
+                var b = await db.FirstAsync($"SELECT kode_sat FROM {Barang} AS brg WHERE kode_brng=@p0", l.Kode)
                     ?? throw new InvalidOperationException($"Barang {l.Kode} tidak ditemukan.");
                 var ket = (l.Keterangan ?? "").Trim();
                 if (ket.Length > 150) ket = ket[..150];
@@ -245,9 +258,11 @@ public class LogistikPengajuanService(DatabaseSettings settings, LogistikGudang 
 {
     private bool Dapur => gudang == LogistikGudang.Dapur;
     private bool Toko => gudang == LogistikGudang.Toko;
-    private string Barang => (Toko ? "toko" : Dapur ? "dapur" : "ipsrs") + "barang";
-    private string Header => Toko ? "toko_pengajuan_barang" : Dapur ? "pengajuan_barang_dapur" : "pengajuan_barang_nonmedis";
-    private string Detail => Toko ? "toko_detail_pengajuan_barang" : Dapur ? "detail_pengajuan_barang_dapur" : "detail_pengajuan_barang_nonmedis";
+    private bool Medis => gudang == LogistikGudang.Medis;
+    private string Barang => Medis ? LogistikBarangLookup.Medis : (Toko ? "toko" : Dapur ? "dapur" : "ipsrs") + "barang";
+    private string Header => Medis ? "pengajuan_barang_medis" : Toko ? "toko_pengajuan_barang" : Dapur ? "pengajuan_barang_dapur" : "pengajuan_barang_nonmedis";
+    private string Detail => Medis ? "detail_pengajuan_barang_medis" : Toko ? "toko_detail_pengajuan_barang" : Dapur ? "detail_pengajuan_barang_dapur" : "detail_pengajuan_barang_nonmedis";
+    private string Nomor(DateTime t) => (Medis ? "PBM" : Dapur ? "PBD" : "PBNM") + t.ToString("yyyyMMdd");
 
     public static double Total(IEnumerable<LogistikPengajuanBaris> baris) => baris.Where(b => b.Jumlah > 0).Sum(b => b.Jumlah * b.Harga);
 
@@ -255,7 +270,7 @@ public class LogistikPengajuanService(DatabaseSettings settings, LogistikGudang 
     {
         await using var db = await Db.OpenAsync(settings);
         return await db.AutoNomorAsync($"SELECT IFNULL(MAX(CONVERT(RIGHT(no_pengajuan,3),SIGNED)),0) FROM {Header} WHERE tanggal=@p0",
-            (Dapur ? "PBD" : "PBNM") + t.ToString("yyyyMMdd"), 3, t.Date);
+            Nomor(t), 3, t.Date);
     }
 
     public Task<List<LogistikOpnameBaris>> BarangAsync(string? cari) => LogistikBarangLookup.CariAsync(settings, Barang, cari, Toko ? "h_beli" : "harga");
@@ -275,14 +290,16 @@ public class LogistikPengajuanService(DatabaseSettings settings, LogistikGudang 
         try
         {
             var no = await db.AutoNomorAsync($"SELECT IFNULL(MAX(CONVERT(RIGHT(no_pengajuan,3),SIGNED)),0) FROM {Header} WHERE tanggal=@p0",
-                (Dapur ? "PBD" : "PBNM") + tanggal.ToString("yyyyMMdd"), 3, tanggal.Date);
+                Nomor(tanggal), 3, tanggal.Date);
             await db.ExecAsync($"INSERT INTO {Header}(no_pengajuan,nip,tanggal,status,keterangan) VALUES(@p0,@p1,@p2,'Proses Pengajuan',@p3)", no, nip, tanggal.Date, keterangan.Trim());
             foreach (var l in dipakai)
             {
-                var b = await db.FirstAsync($"SELECT kode_sat FROM {Barang} WHERE kode_brng=@p0", l.Kode)
+                var b = await db.FirstAsync($"SELECT kode_sat FROM {Barang} AS brg WHERE kode_brng=@p0", l.Kode)
                     ?? throw new InvalidOperationException($"Barang {l.Kode} tidak ditemukan.");
-                await db.ExecAsync($"INSERT INTO {Detail}(no_pengajuan,kode_brng,kode_sat,jumlah,h_pengajuan,total) VALUES(@p0,@p1,@p2,@p3,@p4,@p5)",
+                await db.ExecAsync($"INSERT INTO {Detail}(no_pengajuan,kode_brng,kode_sat,jumlah,h_pengajuan,total{(Medis ? ",jumlah2" : "")}) VALUES(@p0,@p1,@p2,@p3,@p4,@p5{(Medis ? ",0" : "")})",
                     no, l.Kode, b.S("kode_sat"), l.Jumlah, l.Harga, l.Jumlah * l.Harga);
+                if (Medis)
+                    await db.ExecAsync($"UPDATE {Detail} SET jumlah2=jumlah*(SELECT IF(isi>0,isi,1) FROM databarang WHERE kode_brng=@p1) WHERE no_pengajuan=@p0 AND kode_brng=@p1", no, l.Kode);
             }
             await db.CommitAsync();
             return no;

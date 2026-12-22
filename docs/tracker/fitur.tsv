@@ -14746,9 +14746,9 @@ tile|D|btnPermintaanResepPulang	tile	D > Permintaan Resep Pulang	LegacyMenuCatal
 tile|D|btnStokObatPasien	tile	D > Stok Obat Pasien	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDLists.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnPermintaanMedis	tile	D > Permintaan Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnRingkasanPermintaanMedis	tile	D > Ringkasan Permintaan Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|D|btnPengajuanBarangMedis	tile	D > Pengajuan Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDLists.cs. Kesetaraan fungsi belum diaudit.
+tile|D|btnPengajuanBarangMedis	tile	D > Pengajuan Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnRingkasanPengajuanMedis	tile	D > Ringkasan Pengajuan Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|D|btnSuratPemesananMedis	tile	D > Surat Pemesanan Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDLists.cs. Kesetaraan fungsi belum diaudit.
+tile|D|btnSuratPemesananMedis	tile	D > Surat Pemesanan Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnRingkasanPemesananMedis	tile	D > Ringkasan Pemesanan Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnPembelian	tile	D > Pengadaan Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|D|btnRingkasanPembelianMedis	tile	D > Ringkasan Pengadaan Obat & BHP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuDSpecs.cs. Kesetaraan fungsi belum diaudit.
@@ -15416,11 +15416,11 @@ tile|M|btnPenilaianAwalMedisRanapKandungan	tile	M > Awal Medis Ranap Kandungan	L
 tile|M|btnPenilaianAwalMedisRalanJantung	tile	M > Awal Medis Ralan Jantung	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnPenilaianAwalMedisRanapJantung	tile	M > Awal Medis Ranap Jantung	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnPenilaianAwalMedisRalanUrologi	tile	M > Awal Medis Ralan Urologi	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|M|btnHasilPemeriksaanUSG	tile	M > Hasil USG Kandungan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|M|btnHasilUSGUrologi	tile	M > Hasil USG Urologi	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|M|btnHasilUSGGynecologi	tile	M > Hasil USG Gynecologi	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|M|btnHasilUSGNeonatus	tile	M > Hasil USG Neonatus	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|M|btnHasilUSGAbdomen	tile	M > Hasil USG Abdomen	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|M|btnHasilPemeriksaanUSG	tile	M > Hasil USG Kandungan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LayananTerkait.cs. Kesetaraan fungsi belum diaudit.
+tile|M|btnHasilUSGUrologi	tile	M > Hasil USG Urologi	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LayananTerkait.cs. Kesetaraan fungsi belum diaudit.
+tile|M|btnHasilUSGGynecologi	tile	M > Hasil USG Gynecologi	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LayananTerkait.cs. Kesetaraan fungsi belum diaudit.
+tile|M|btnHasilUSGNeonatus	tile	M > Hasil USG Neonatus	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LayananTerkait.cs. Kesetaraan fungsi belum diaudit.
+tile|M|btnHasilUSGAbdomen	tile	M > Hasil USG Abdomen	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LayananTerkait.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnPenilaianAwalMedisRalanTHT	tile	M > Awal Medis Ralan THT	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnPenilaianAwalMedisRalanPsikiatri	tile	M > Awal Medis Ralan Psikiatri	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnPenilaianAwalMedisRanapPsikiatri	tile	M > Awal Medis Ranap Psikiatri	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
@@ -15435,15 +15435,15 @@ tile|M|btnPenilaianAwalMedisRalanKulitKelamin	tile	M > Awal Medis Ralan Kulit & 
 tile|M|btnPenilaianAwalMedisRalanParu	tile	M > Awal Medis Ralan Paru	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnPenilaianAwalMedisRalanRehabMedik	tile	M > Awal Medis Ralan Fisik & Rehabilitasi	LegacyMenuCatalog.cs	sebagian	FormPenilaianAwalMedis menyediakan tambah, ubah, hapus dan PDF generik pada penilaian awal per nomor rawat, dengan hak dokter pemilik.
 tile|M|btnPenilaianAwalMedisHemodialisa	tile	M > Awal Medis Pasien Hemodialisa	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|M|btnHasilPemeriksaanEKG	tile	M > Hasil Pemeriksaan EKG	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|M|btnHasilPemeriksaanTreadmill	tile	M > Hasil Pemeriksaan Treadmill	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|M|btnHasilPemeriksaanSlitLamp	tile	M > Hasil Pemeriksaan Slit Lamp	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|M|btnHasilPemeriksaanOCT	tile	M > Hasil Pemeriksaan OCT	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|M|btnHasilPemeriksaanECHO	tile	M > Hasil Pemeriksaan ECHO	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|M|btnHasilPemeriksaanECHOPediatrik	tile	M > Hasil Pemeriksaan ECHO Pediatrik	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|M|btnHasilEndoskopiFaringLaring	tile	M > Hasil Endoskopi Faring/Laring	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|M|btnHasilEndoskopiHidung	tile	M > Hasil Endoskopi Hidung	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|M|btnHasilEndoskopiTelinga	tile	M > Hasil Endoskopi Telinga	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|M|btnHasilPemeriksaanEKG	tile	M > Hasil Pemeriksaan EKG	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LayananTerkait.cs. Kesetaraan fungsi belum diaudit.
+tile|M|btnHasilPemeriksaanTreadmill	tile	M > Hasil Pemeriksaan Treadmill	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LayananTerkait.cs. Kesetaraan fungsi belum diaudit.
+tile|M|btnHasilPemeriksaanSlitLamp	tile	M > Hasil Pemeriksaan Slit Lamp	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LayananTerkait.cs. Kesetaraan fungsi belum diaudit.
+tile|M|btnHasilPemeriksaanOCT	tile	M > Hasil Pemeriksaan OCT	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LayananTerkait.cs. Kesetaraan fungsi belum diaudit.
+tile|M|btnHasilPemeriksaanECHO	tile	M > Hasil Pemeriksaan ECHO	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LayananTerkait.cs. Kesetaraan fungsi belum diaudit.
+tile|M|btnHasilPemeriksaanECHOPediatrik	tile	M > Hasil Pemeriksaan ECHO Pediatrik	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LayananTerkait.cs. Kesetaraan fungsi belum diaudit.
+tile|M|btnHasilEndoskopiFaringLaring	tile	M > Hasil Endoskopi Faring/Laring	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LayananTerkait.cs. Kesetaraan fungsi belum diaudit.
+tile|M|btnHasilEndoskopiHidung	tile	M > Hasil Endoskopi Hidung	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LayananTerkait.cs. Kesetaraan fungsi belum diaudit.
+tile|M|btnHasilEndoskopiTelinga	tile	M > Hasil Endoskopi Telinga	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LayananTerkait.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnPenilaianTambahanGeriatri	tile	M > Pengkajian Tambahan Pasien Geriatri	LegacyMenuCatalog.cs	sebagian	MenuMSpecs dan FormLainLain.PenilaianTambahanGeriatri menyediakan daftar dan formulir; lihat AUDIT_REKAM_MEDIS.md.
 tile|M|btnPenilaianTambahanBunuhDiri	tile	M > Pengkajian Tambahan Bunuh Diri	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnPenilaianTambahanPerilakuKekerasan	tile	M > Pengkajian Tambahan Perilaku Kekerasan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
@@ -15839,6 +15839,6 @@ tile|U|btnKeterlambatanPresensi	tile	U > Set Keterlambatan Presensi	LegacyMenuCa
 tile|U|btnSetInputParsial	tile	U > Set Input Parsial	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuUSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|U|btnPasswordAsuransi	tile	U > Password BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|U|btnSetHargaToko	tile	U > Set Harga Toko	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuUSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|U|btnJamDietPasien	tile	U > Jam Diet Pasien	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuUSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|U|btnJamDietPasien	tile	U > Jam Diet Pasien	LegacyMenuCatalog.cs	layar tersedia	Rute layar di ReferensiTerkait.cs. Kesetaraan fungsi belum diaudit.
 tile|U|btnRuangOperasi	tile	U > Ruang Operasi	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuUSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|U|btnSetResepPerCaraBayar	tile	U > Set Resep Per Cara Bayar	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuUSpecs.cs. Kesetaraan fungsi belum diaudit.

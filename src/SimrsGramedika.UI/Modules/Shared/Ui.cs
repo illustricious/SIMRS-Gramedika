@@ -330,6 +330,7 @@ public abstract class PageView : UserControl
             if (e.Property == TextBlock.TextProperty) StatusText.IsVisible = !string.IsNullOrEmpty(StatusText.Text);
         };
         var left = new StackPanel { Spacing = 4, VerticalAlignment = VerticalAlignment.Bottom };
+        _bawah = left;
         if (footer is not null) left.Children.Add(footer);
         left.Children.Add(StatusText);
         var bottom = new Avalonia.Controls.Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8 };
@@ -352,6 +353,17 @@ public abstract class PageView : UserControl
     }
 
     public abstract Task ReloadAsync();
+
+    private StackPanel? _bawah;
+    private bool _adaReferensi;
+
+    /// <summary>Tombol data rujukan/sampah di bar bawah; layar dimuat ulang setelah dialognya ditutup.</summary>
+    public void PasangReferensi(IEnumerable<SimrsGramedika.Data.Master.MasterSpec> specs)
+    {
+        if (_adaReferensi || _bawah is null) return;
+        _adaReferensi = true;
+        _bawah.Children.Insert(0, Ui.Bar(specs.Select(s => (Control)ReferensiDialog.Tombol(this, s, ReloadAsync)).ToArray()));
+    }
 
     protected async Task RunAsync(Func<Task> action, string? okMessage = null)
     {

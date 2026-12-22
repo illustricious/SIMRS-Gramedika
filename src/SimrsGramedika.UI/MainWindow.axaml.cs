@@ -247,8 +247,11 @@ public partial class MainWindow : Window
     /// Routes a legacy Menu Utama tile (by legacy button field name) to the screen
     /// that exists for it; everything else is a placeholder for now.
     /// </summary>
+    private string _tileReferensi = "";
+
     private async void OnLegacyTileClick(string key, string label)
     {
+        _tileReferensi = key;
         switch (key)
         {
             case "btnAnalisaKamar": await OpenMenuAInformasiAsync(false); return;
@@ -467,6 +470,13 @@ public partial class MainWindow : Window
             await OpenPageAsync(new Modules.Inventaris.LogistikDokumenView(key == "btnSuratPemesananToko"
                 ? Modules.Inventaris.LogistikDokumen.SuratPemesanan : Modules.Inventaris.LogistikDokumen.Pengajuan,
                 SimrsGramedika.Data.Inventaris.LogistikGudang.Toko));
+            return;
+        }
+        if (key is "btnSuratPemesananMedis" or "btnPengajuanBarangMedis")
+        {
+            await OpenPageAsync(new Modules.Inventaris.LogistikDokumenView(key == "btnSuratPemesananMedis"
+                ? Modules.Inventaris.LogistikDokumen.SuratPemesanan : Modules.Inventaris.LogistikDokumen.Pengajuan,
+                SimrsGramedika.Data.Inventaris.LogistikGudang.Medis));
             return;
         }
         if (key == "btnPenerimaanBarangToko")
@@ -840,6 +850,11 @@ public partial class MainWindow : Window
     {
         this.FindControl<ContentControl>("PageHost")!.Content = view;
         ShowPage(Page.Feature);
+        if (view is Modules.Shared.PageView halaman && SimrsGramedika.Data.Master.ReferensiTerkait.Tiles.TryGetValue(_tileReferensi, out var rujukan))
+        {
+            halaman.PasangReferensi(rujukan);
+            _tileReferensi = "";
+        }
         await reload();
     }
 

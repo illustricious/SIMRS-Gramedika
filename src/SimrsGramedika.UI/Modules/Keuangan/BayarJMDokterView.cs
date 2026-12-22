@@ -59,7 +59,8 @@ public sealed class BayarJMDokterView : PageView
         daftar.Children.Add(_form);
         daftar.Children.Add(_jasa);
         var riwayat = new DockPanel();
-        var barRiwayat = Ui.Bar(Ui.L("Tanggal"), _dari, Ui.L("s/d"), _sampai, _cariRiwayat, Ui.Btn("Tampilkan", async (_, _) => await JalankanAsync(MuatRiwayatAsync)));
+        var barRiwayat = Ui.Bar(Ui.L("Tanggal"), _dari, Ui.L("s/d"), _sampai, _cariRiwayat, Ui.Btn("Tampilkan", async (_, _) => await JalankanAsync(MuatRiwayatAsync)),
+            Ui.Btn("Batalkan Pembayaran", async (_, _) => await JalankanAsync(BatalAsync)));
         DockPanel.SetDock(barRiwayat, Dock.Top);
         riwayat.Children.Add(barRiwayat);
         riwayat.Children.Add(_riwayat);
@@ -124,6 +125,17 @@ public sealed class BayarJMDokterView : PageView
         await TampilNomorAsync();
         await MuatRiwayatAsync();
         Ui.Ok(StatusText, $"Pembayaran JM {no} tersimpan.");
+    }
+
+    private async Task BatalAsync()
+    {
+        if (Ui.Selected<Row>(_riwayat) is not { } r) throw new InvalidOperationException("Pilih pembayaran di riwayat.");
+        var no = r.S("no_bayar");
+        if (!await Dialogs.ConfirmAsync(this, "Batalkan Pembayaran", $"Batalkan pembayaran JM {no} senilai {Ui.Money(r.D("besar_bayar"))}? Jurnal akan dibalik.")) return;
+        await _repo.BatalAsync(Pengguna, no);
+        await MuatRiwayatAsync();
+        await TampilNomorAsync();
+        Ui.Ok(StatusText, $"Pembayaran {no} dibatalkan.");
     }
 
     private async Task MuatRiwayatAsync() =>

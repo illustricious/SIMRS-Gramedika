@@ -15,6 +15,14 @@ public partial class BookingMenuAView : UserControl
         this.FindControl<TextBlock>("Judul")!.Text = $"{jenis}";
         this.FindControl<CalendarDatePicker>("Dari")!.SelectedDate = DateTime.Today;
         this.FindControl<CalendarDatePicker>("Sampai")!.SelectedDate = DateTime.Today;
+        // Balas, tolak, terima dan hapus booking lewat jendela tersendiri, seperti DlgBookingPeriksa.
+        if (jenis == "Booking Periksa" && this.FindControl<TextBlock>("Status")!.Parent is Panel bar)
+            foreach (var spec in SimrsGramedika.Data.Master.ReferensiTerkait.Tiles["btnBookingPeriksa"])
+                bar.Children.Insert(bar.Children.Count - 1, Shared.ReferensiDialog.Tombol(this, spec, ReloadAsync));
+        // Registrasi, status hasil dan pasien baru MCU perusahaan.
+        if (jenis == "Booking MCU Perusahaan" && this.FindControl<TextBlock>("Status")! is { Parent: Panel mcu } status)
+            foreach (var tombol in BookingMcuAksi.Tombol(this, this.FindControl<DataGrid>("Tabel")!, status, ReloadAsync))
+                mcu.Children.Insert(mcu.Children.Count - 1, tombol);
     }
     public async Task ReloadAsync()
     {

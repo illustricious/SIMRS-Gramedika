@@ -12,6 +12,18 @@ namespace SimrsGramedika.UI.Modules.Pasien;
 
 public partial class PasienView : UserControl
 {
+    private void OnWilayahClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        var menu = new ContextMenu();
+        foreach (var spec in SimrsGramedika.Data.Master.ReferensiTerkait.Tiles["btnPasien"])
+        {
+            var item = new MenuItem { Header = spec.Title };
+            item.Click += async (_, _) => await Shared.ReferensiDialog.BukaAsync(this, spec);
+            menu.Items.Add(item);
+        }
+        if (sender is Control c) menu.Open(c);
+    }
+
     private static readonly string[] ComboReferensi = ["PenjabCombo", "SukuCombo", "BahasaCombo", "CacatCombo", "PerusahaanCombo"];
 
     private string? _editingNoRekamMedis;

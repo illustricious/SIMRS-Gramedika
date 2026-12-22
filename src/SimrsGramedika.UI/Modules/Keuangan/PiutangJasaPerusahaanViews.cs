@@ -61,7 +61,8 @@ public sealed class PiutangJasaPerusahaanView : PageView
             {
                 Ui.Bar(Ui.L("Jasa Manajemen %"), _manajemen, Ui.L("DPP Lain"), _dpp, Ui.L("PPN %"), _ppn, Ui.L("PPh %"), _pph),
                 Ui.Bar(_total, Ui.Btn("Simpan Piutang", async (_, _) => await JalankanAsync(SimpanAsync))),
-                Ui.Bar(Ui.L("Daftar"), _dari, _sampai, _cari, _belumLunas, Ui.Btn("Tampilkan", async (_, _) => await JalankanAsync(MuatAsync))),
+                Ui.Bar(Ui.L("Daftar"), _dari, _sampai, _cari, _belumLunas, Ui.Btn("Tampilkan", async (_, _) => await JalankanAsync(MuatAsync)),
+                    Ui.Btn("Hapus Piutang", async (_, _) => await JalankanAsync(HapusPiutangAsync))),
             },
         };
         var tabel = new Grid { RowDefinitions = new RowDefinitions("*,*"), RowSpacing = 6 };
@@ -93,6 +94,18 @@ public sealed class PiutangJasaPerusahaanView : PageView
     }
 
     private AuthenticatedUser Pengguna => AppSession.CurrentUser ?? throw new InvalidOperationException("Masuk terlebih dahulu.");
+    private async Task HapusPiutangAsync()
+    {
+        var user = AppSession.CurrentUser ?? throw new InvalidOperationException("Masuk terlebih dahulu.");
+        if (Ui.Selected<Row>(_daftar) is not { } r) throw new InvalidOperationException("Pilih piutang di daftar.");
+        var no = r.S("no_piutang");
+        if (!await Dialogs.ConfirmAsync(this, "Hapus Piutang", $"Hapus piutang {no} senilai {Ui.Money(r.D("totalpiutang"))}? Jurnal akan dibalik.")) return;
+        await _repo.HapusAsync(user, no);
+        await MuatAsync();
+        await TampilNomorAsync();
+        Ui.Ok(StatusText, $"Piutang {no} dihapus.");
+    }
+
     private async Task TampilNomorAsync() => _nomor.Text = await _repo.NomorBerikutnyaAsync(_tanggal.SelectedDate ?? DateTime.Today);
 
     private async Task MuatAsync() =>

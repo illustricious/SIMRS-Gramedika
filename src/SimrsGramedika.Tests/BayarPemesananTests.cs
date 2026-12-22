@@ -36,7 +36,7 @@ public sealed class BayarPemesananTests
         await db.ExecAsync("INSERT INTO rekening(kd_rek,nm_rek) VALUES('HUT','Hutang Usaha'),('KAS','Kas'),('MDR','Mandiri H2H')");
         await db.ExecAsync("INSERT INTO akun_bayar_hutang(nama_bayar,kd_rek) VALUES('Kas Uji','KAS'),('Mandiri H2H','MDR'),('Tanpa Rek','')");
         await db.ExecAsync("INSERT INTO set_akun_mandiri(kd_rek,kd_rek_biaya,kode_rs,kode_mcm,no_rekening) VALUES('MDR','KAS','RS','MCM','1')");
-        await db.ExecAsync("INSERT INTO set_akun(Bayar_Pemesanan_Obat,Bayar_Pemesanan_Non_Medis,Kontra_Penerimaan_AsetInventaris) VALUES('HUT','HUT','HUT')");
+        await db.ExecAsync("INSERT INTO set_akun(Bayar_Pemesanan_Obat,Bayar_Pemesanan_Non_Medis,Kontra_Penerimaan_AsetInventaris,Bayar_Pemesanan_Toko) VALUES('HUT','HUT','HUT','HUT')");
         await db.ExecAsync("INSERT INTO set_akun2(Bayar_Pemesanan_Dapur) VALUES('HUT')");
         var repo = new BayarPemesananRepository(settings);
         var tgl = new DateTime(2026, 12, 9);
@@ -52,7 +52,8 @@ public sealed class BayarPemesananTests
                 VALUES(@p0,@p1,@p2,'P1','2026-12-01','2026-12-02','2026-12-20',@p3,@p4)
                 """, F(n), "O" + n, kode, tagihan, status);
             await Pesan(1, "Belum Dibayar", 1000);
-            await Pesan(2, "Titip Faktur", 2000);
+            // tokopemesanan tidak punya status Titip Faktur.
+            await Pesan(2, jenis.Order == "tokopemesanan" ? "Belum Lunas" : "Titip Faktur", 2000);
             await Pesan(3, "Sudah Dibayar", 3000);
             var user = new AuthenticatedUser { UserId = "P1", Permissions = new HashSet<string> { jenis.Permission } };
             var tanpaIzin = new AuthenticatedUser();
@@ -78,7 +79,7 @@ public sealed class BayarPemesananTests
             Assert.Equal(1000, await NetAsync("HUT"));
             Assert.Equal(-1000, await NetAsync("KAS"));
             Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM (SELECT no_jurnal FROM detailjurnal GROUP BY no_jurnal HAVING SUM(debet)<>SUM(kredit)) x"));
-            Assert.Equal("Titip Faktur", await db.StrAsync($"SELECT status FROM `{jenis.Order}` WHERE no_faktur=@p0", F(2)));
+            Assert.Equal(jenis.Order == "tokopemesanan" ? "Belum Lunas" : "Titip Faktur", await db.StrAsync($"SELECT status FROM `{jenis.Order}` WHERE no_faktur=@p0", F(2)));
             Assert.Equal("Sudah Dibayar", await repo.BayarAsync(jenis, user, tgl, F(2), "P1", 2000, "Lunas titipan", "Kas Uji", "B4"));
 
             var riwayat = await repo.DaftarBayarAsync(jenis, user, tgl.AddDays(-1), tgl.AddDays(1), F(1));

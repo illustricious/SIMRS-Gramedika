@@ -32,7 +32,8 @@ public static class MenuUSpecs
     private static MasterSpec Single(string title, string table, params MasterField[] fields) =>
         new(title, table, fields, $"SELECT * FROM {table} LIMIT 2", [])
         {
-            Singleton = true, CanDelete = false
+            // Nomor RM terakhir tidak boleh dihapus: penomoran bisa mengulang dari awal.
+            Singleton = true, CanDelete = table != "set_no_rkm_medis"
         };
 
     private static MasterSpec List(string title, string table, MasterField[] fields, string joins,

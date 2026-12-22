@@ -180,7 +180,8 @@ const manual = {
     ['permintaan_pemeriksaan_lab permintaan_pemeriksaan_labpa permintaan_pemeriksaan_labmb permintaan_pemeriksaan_radiologi permintaan_detail_permintaan_lab permintaan_detail_permintaan_labmb', [T, H]],
     ['resep_obat', [H]],
     // Ubah resep dilakukan dengan hapus lalu sisip dalam satu transaksi.
-    ['resep_dokter resep_dokter_racikan resep_dokter_racikan_detail', [U, H]]],
+    ['resep_dokter resep_dokter_racikan resep_dokter_racikan_detail', [T, U, H]],
+    ['resep_luar resep_luar_obat resep_luar_racikan resep_luar_racikan_detail', [T, U, H]]],
   // Table names are interpolated; service supports add, edit (including reverse/repost journal), and delete.
   'SimrsGramedika.Data/TindakanRalanInputService.cs': [['rawat_jl_dr rawat_jl_pr rawat_jl_drpr', [T, U, H]]],
   'SimrsGramedika.Data/Farmasi/ValidasiResepService.cs': [['detail_obat_racikan obat_racikan detail_pemberian_obat', [H]], ['antriapotek2 antriapotek3', [T, H]]],
@@ -192,8 +193,6 @@ const manual = {
   'SimrsGramedika.Data/Pengaturan/MenuURepository.cs': [['runtext runtextapotek', [T, U, H]]],
   'SimrsGramedika.Data/PasienBaruService.cs': [['pasien', [T, U]], ['kelurahan kecamatan kabupaten propinsi', [T]]],
   'SimrsGramedika.Data/PasienRepository.cs': [['pasien', [T]]],
-  'SimrsGramedika.Data/IgdRepository.cs': [
-    ['data_triase_igd data_triase_igdprimer data_triase_igdsekunder data_triase_igddetail_skala1 data_triase_igddetail_skala2 data_triase_igddetail_skala3 data_triase_igddetail_skala4 data_triase_igddetail_skala5', [T]]],
   'SimrsGramedika.Data/AntrianRepository.cs': [
     ['antrilabpk antrilabpk2 antrilabpa antrilabpa2 antrilabmb antrilabmb2 antriradiologi antriradiologi2', [T, H]],
     ['antriapotek2 antriapotek3', [U]]],
@@ -211,7 +210,7 @@ const manual = {
   'SimrsGramedika.Data/KasirRepository.cs': [['reg_periksa', [U]]],
   // Titip faktur: tagihan baru, rincian faktur, dan status pesanan menjadi Titip Faktur; satu implementasi untuk empat jenis.
   'SimrsGramedika.Data/Keuangan/TitipFakturRepository.cs': [
-    ['titip_faktur ipsrs_titip_faktur inventaris_titip_faktur dapur_titip_faktur detail_titip_faktur ipsrs_detail_titip_faktur inventaris_detail_titip_faktur dapur_detail_titip_faktur', [T]],
+    ['titip_faktur ipsrs_titip_faktur inventaris_titip_faktur dapur_titip_faktur detail_titip_faktur ipsrs_detail_titip_faktur inventaris_detail_titip_faktur dapur_detail_titip_faktur', [T, H]],
     ['pemesanan ipsrspemesanan inventaris_pemesanan dapurpemesanan', [U]]],
   // Beban hutang lain: hutang baru/hapus, cicilan bayar/batal; sisa dan status hutang diubah saat bayar.
   'SimrsGramedika.Data/Keuangan/BebanHutangLainRepository.cs': [
@@ -227,7 +226,9 @@ const manual = {
   // Hapus triase IGD menghapus tabel anak lewat daftar nama tabel, bukan SQL literal.
   'SimrsGramedika.Data/IgdRepository.cs': [
     ['data_triase_igdprimer data_triase_igdsekunder data_triase_igddetail_skala1 data_triase_igddetail_skala2 data_triase_igddetail_skala3 data_triase_igddetail_skala4 data_triase_igddetail_skala5 data_triase_igd', [H]],
-    ['data_triase_igd', [U]]],
+    ['data_triase_igd', [U]],
+    // Simpan triase baru: header lewat EF, rincian lewat SQL.
+    ['data_triase_igd data_triase_igdprimer data_triase_igdsekunder data_triase_igddetail_skala1 data_triase_igddetail_skala2 data_triase_igddetail_skala3 data_triase_igddetail_skala4 data_triase_igddetail_skala5', [T]]],
   // Ambil Photo sesi KFR: antrean ditulis lewat DELETE/INSERT bernama tabel biasa, bukti lama dihapus.
   'SimrsGramedika.Data/RekamMedis/KameraProgramKfrService.cs': [
     ['antrilayananprogramkfr', [T, H]],
@@ -269,7 +270,9 @@ const manual = {
     ['ipsrsbarang dapurbarang', [U]]],
   // Surat pemesanan, permintaan, pengajuan non medis/dapur: dokumen + detail, status, hapus.
   'SimrsGramedika.Data/Inventaris/LogistikDokumenService.cs': [
-    ['surat_pemesanan_non_medis detail_surat_pemesanan_non_medis surat_pemesanan_dapur detail_surat_pemesanan_dapur permintaan_non_medis detail_permintaan_non_medis permintaan_dapur detail_permintaan_dapur pengajuan_barang_nonmedis detail_pengajuan_barang_nonmedis pengajuan_barang_dapur detail_pengajuan_barang_dapur toko_surat_pemesanan toko_detail_surat_pemesanan toko_pengajuan_barang toko_detail_pengajuan_barang', [T, U, H]]],
+    ['surat_pemesanan_non_medis detail_surat_pemesanan_non_medis surat_pemesanan_dapur detail_surat_pemesanan_dapur permintaan_non_medis detail_permintaan_non_medis permintaan_dapur detail_permintaan_dapur pengajuan_barang_nonmedis detail_pengajuan_barang_nonmedis pengajuan_barang_dapur detail_pengajuan_barang_dapur toko_surat_pemesanan toko_detail_surat_pemesanan toko_pengajuan_barang toko_detail_pengajuan_barang', [T, U, H]],
+    // Pengajuan dan surat pemesanan obat/BHP memakai layanan yang sama (gudang Medis).
+    ['pengajuan_barang_medis detail_pengajuan_barang_medis surat_pemesanan_medis detail_surat_pemesanan_medis', [T, U, H]]],
   // Batal transaksi non medis/dapur: header+detail dihapus, riwayat ditambah, stok dikembalikan; nama tabel dirangkai dari prefiks.
   'SimrsGramedika.Data/Inventaris/LogistikBatalService.cs': [
     ['ipsrspembelian ipsrsdetailbeli dapurpembelian dapurdetailbeli ipsrspemesanan ipsrsdetailpesan dapurpemesanan dapurdetailpesan ipsrspengeluaran ipsrsdetailpengeluaran dapurpengeluaran dapurdetailpengeluaran ipsrsreturbeli ipsrs_detail_returbeli dapurreturbeli dapur_detail_returbeli ipsrs_hibah ipsrs_detail_hibah dapur_hibah dapur_detail_hibah', [H]],
@@ -305,6 +308,13 @@ const manual = {
     ['utd_stok_medis utd_stok_penunjang', [T, U]], ['utd_medis_rusak utd_penunjang_rusak', [T, H]]],
   'SimrsGramedika.Data/Utd/UtdPenyerahanService.cs': [
     ['utd_penggunaan_medis_penyerahan_darah utd_penggunaan_penunjang_penyerahan_darah', [T, H]], ['utd_stok_medis utd_stok_penunjang', [T, U]]],
+  // Data sampah: tombol Pulihkan mengubah status.
+  'SimrsGramedika.Data/Master/ReferensiTerkait.cs': [['bangsal kamar poliklinik jns_perawatan jns_perawatan_inap jns_perawatan_lab jns_perawatan_radiologi jns_perawatan_utd paket_operasi penjab ipsrsbarang dapurbarang tokobarang pemberi_hutang_lain peminjampiutang',[U]]],
+  // Id referensi pasien ditambahkan saat konfirmasi pengajuan pasien baru MCU.
+  'SimrsGramedika.Data/BookingMcuService.cs': [['suku_bangsa bahasa_pasien cacat_fisik', [T]]],
+  // Spec dirakit lewat fungsi pembantu, nama tabel tidak terbaca dari literal SQL.
+  'SimrsGramedika.Data/Master/TemplateDokterRincian.cs': [['template_pemeriksaan_dokter_detail_permintaan_lab template_pemeriksaan_dokter_penyakit template_pemeriksaan_dokter_permintaan_lab template_pemeriksaan_dokter_permintaan_radiologi template_pemeriksaan_dokter_prosedur template_pemeriksaan_dokter_resep template_pemeriksaan_dokter_resep_racikan template_pemeriksaan_dokter_resep_racikan_detail template_pemeriksaan_dokter_tindakan', [T, U, H]]],
+  'SimrsGramedika.Data/Master/PraKonstruksiSpecs.cs': [['pcra_icra_pengkajian_risiko_prakonstruksi pcra_icra_pengkajian_risiko_prakonstruksi_kelompok_area pcra_icra_pengkajian_risiko_prakonstruksi_infeksi pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan pcra_icra_pengkajian_risiko_prakonstruksi_utilitas pcra_icra_pengkajian_risiko_prakonstruksi_pengendalian pcra_icra_pengkajian_risiko_prakonstruksi_persyaratan', [T, U, H]]],
   // Bayar pesan: pembayaran dan pembatalan hutang pesanan, status pesanan ikut berubah; jurnal lewat JurnalPoster.
   'SimrsGramedika.Data/Keuangan/BayarPemesananRepository.cs': [
     ['bayar_pemesanan bayar_pemesanan_non_medis bayar_pemesanan_inventaris bayar_pemesanan_dapur', [T, H]],

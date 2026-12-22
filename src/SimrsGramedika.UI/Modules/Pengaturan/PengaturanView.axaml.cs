@@ -7,6 +7,9 @@ namespace SimrsGramedika.UI.Modules.Pengaturan;
 
 public partial class PengaturanView : UserControl
 {
+    private async void OnInstansiClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e) =>
+        await Shared.ReferensiDialog.BukaAsync(this, SimrsGramedika.Data.Master.ReferensiTerkait.Tiles["btnSetupAplikasi"][0]);
+
     public event EventHandler? BackRequested;
 
     public PengaturanView()

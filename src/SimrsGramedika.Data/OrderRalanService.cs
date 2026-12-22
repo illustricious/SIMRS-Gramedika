@@ -7,7 +7,7 @@ using SimrsGramedika.Data.Keuangan;
 
 namespace SimrsGramedika.Data;
 
-public enum JenisOrderRalan { Resep, LabPk, LabPa, LabMb, Radiologi }
+public enum JenisOrderRalan { Resep, LabPk, LabPa, LabMb, Radiologi, ResepLuar }
 public sealed record BarisOrderRalan(string Kode, string Nama, decimal Jumlah = 0, string Aturan = "", IReadOnlyList<int>? Template = null);
 public sealed record BahanPaRalan(DateTime? Diambil, string Cara, string Lokasi, string Pengawet, string TempatSebelumnya,
     DateTime? TanggalSebelumnya, string NomorSebelumnya, string DiagnosisSebelumnya);
@@ -32,6 +32,8 @@ public sealed class OrderRalanService(DatabaseSettings settings, string noRawat,
     private readonly FormatOrder _format = jenis switch
     {
         JenisOrderRalan.Resep => new("resep_dokter", "resep_obat", "resep_dokter", "", 4),
+        // Resep yang ditebus di luar rumah sakit (InventoryResepLuar): tidak divalidasi Farmasi dan tidak memotong stok.
+        JenisOrderRalan.ResepLuar => new("resep_luar", "resep_luar", "resep_luar_obat", "RL", 3),
         JenisOrderRalan.LabPk => new("permintaan_lab", "permintaan_lab", "permintaan_pemeriksaan_lab", "PK", 4, "PK", "permintaan_detail_permintaan_lab"),
         JenisOrderRalan.LabPa => new("permintaan_lab", "permintaan_labpa", "permintaan_pemeriksaan_labpa", "PA", 4, "PA"),
         JenisOrderRalan.LabMb => new("permintaan_lab", "permintaan_labmb", "permintaan_pemeriksaan_labmb", "MB", 4, "MB", "permintaan_detail_permintaan_labmb"),
@@ -39,7 +41,10 @@ public sealed class OrderRalanService(DatabaseSettings settings, string noRawat,
         _ => throw new ArgumentOutOfRangeException(nameof(jenis))
     };
 
-    private bool Resep => jenis == JenisOrderRalan.Resep;
+    private bool Resep => jenis is JenisOrderRalan.Resep or JenisOrderRalan.ResepLuar;
+    private bool Luar => jenis == JenisOrderRalan.ResepLuar;
+    private string TabelRacikan => Luar ? "resep_luar_racikan" : "resep_dokter_racikan";
+    private string TabelBahan => TabelRacikan + "_detail";
     /// <summary>Nilai kolom status pada resep_obat dan tabel permintaan.</summary>
     private string Status => ranap ? "ranap" : "ralan";
 
@@ -118,6 +123,19 @@ public sealed class OrderRalanService(DatabaseSettings settings, string noRawat,
     {
         PastikanIzin();
         await using var db = await Db.OpenAsync(settings);
+        if (Luar)
+            return await db.QueryAsync("""
+                SELECT h.no_resep nomor,h.tgl_peresepan tanggal,m.nama_brng nama,d.jml jumlah,d.aturan_pakai aturan,'Resep luar' status
+                FROM resep_luar h JOIN reg_periksa r ON r.no_rawat=h.no_rawat
+                JOIN resep_luar_obat d ON d.no_resep=h.no_resep LEFT JOIN databarang m ON m.kode_brng=d.kode_brng
+                WHERE h.no_rawat=@p0 AND r.no_rkm_medis=@p1
+                UNION ALL
+                SELECT h.no_resep,h.tgl_peresepan,CONCAT('Racikan ',x.no_racik,': ',x.nama_racik,' (',IFNULL(c.nm_racik,x.kd_racik),')'),x.jml_dr,x.aturan_pakai,'Resep luar'
+                FROM resep_luar h JOIN reg_periksa r ON r.no_rawat=h.no_rawat
+                JOIN resep_luar_racikan x ON x.no_resep=h.no_resep LEFT JOIN metode_racik c ON c.kd_racik=x.kd_racik
+                WHERE h.no_rawat=@p0 AND r.no_rkm_medis=@p1
+                ORDER BY 1 DESC,3
+                """, noRawat, noRm);
         if (Resep)
             return await db.QueryAsync("""
                 SELECT h.no_resep nomor,h.tgl_peresepan tanggal,m.nama_brng nama,d.jml jumlah,d.aturan_pakai aturan,
@@ -179,20 +197,20 @@ public sealed class OrderRalanService(DatabaseSettings settings, string noRawat,
         }
     }
 
-    private static async Task SimpanRacikanAsync(Db db, string nomor, IReadOnlyList<RacikanOrder> racikan)
+    private async Task SimpanRacikanAsync(Db db, string nomor, IReadOnlyList<RacikanOrder> racikan)
     {
         for (var i = 0; i < racikan.Count; i++)
         {
             var r = racikan[i];
             var urut = (i + 1).ToString(CultureInfo.InvariantCulture);
-            if (await db.ExecAsync("""
-                    INSERT INTO resep_dokter_racikan(no_resep,no_racik,nama_racik,kd_racik,jml_dr,aturan_pakai,keterangan)
+            if (await db.ExecAsync($"""
+                    INSERT INTO {TabelRacikan}(no_resep,no_racik,nama_racik,kd_racik,jml_dr,aturan_pakai,keterangan)
                     SELECT @p0,@p1,@p2,kd_racik,@p4,@p5,@p6 FROM metode_racik WHERE kd_racik=@p3
                     """, nomor, urut, r.Nama.Trim(), r.KodeMetode, r.Jumlah, r.Aturan.Trim(), r.Keterangan.Trim()) != 1)
                 throw new InvalidOperationException($"Metode racik {r.KodeMetode} sudah tidak tersedia.");
             foreach (var b in r.Bahan)
-                if (await db.ExecAsync("""
-                        INSERT INTO resep_dokter_racikan_detail(no_resep,no_racik,kode_brng,p1,p2,kandungan,jml)
+                if (await db.ExecAsync($"""
+                        INSERT INTO {TabelBahan}(no_resep,no_racik,kode_brng,p1,p2,kandungan,jml)
                         SELECT @p0,@p1,kode_brng,@p3,@p4,@p5,@p6 FROM databarang WHERE kode_brng=@p2 AND status='1'
                         """, nomor, urut, b.Kode, b.P1, b.P2, b.Kandungan.Trim(), b.Jumlah) != 1)
                     throw new InvalidOperationException($"Item {b.Kode} sudah tidak tersedia untuk kunjungan ini.");
@@ -288,7 +306,7 @@ public sealed class OrderRalanService(DatabaseSettings settings, string noRawat,
     private void PastikanIzinSalin()
     {
         PastikanIzin();
-        if (!Resep || ranap) throw new InvalidOperationException("Copy Resep dari Registrasi tersedia untuk rawat jalan.");
+        if (jenis != JenisOrderRalan.Resep || ranap) throw new InvalidOperationException("Copy Resep dari Registrasi tersedia untuk rawat jalan.");
     }
 
     /// <summary>Mengganti isi order yang belum diproses. Nomor, waktu dan dokter pengirim tetap.</summary>
@@ -306,7 +324,7 @@ public sealed class OrderRalanService(DatabaseSettings settings, string noRawat,
         if (kini.Sidik != awal.Sidik)
             throw new InvalidOperationException("Order sudah diubah. Buka ulang untuk melihat isi terbaru.");
         if (Resep)
-            foreach (var tabel in new[] { "resep_dokter_racikan_detail", "resep_dokter_racikan", "resep_dokter" })
+            foreach (var tabel in new[] { TabelBahan, TabelRacikan, _format.Detail })
                 await db.ExecAsync($"DELETE FROM {tabel} WHERE no_resep=@p0", awal.Nomor);
         else
         {
@@ -335,7 +353,7 @@ public sealed class OrderRalanService(DatabaseSettings settings, string noRawat,
         await KunciKunjunganAsync(db);
         await BacaOrderAsync(db, nomor, untukUbah: false);
         // Baris anak dihapus eksplisit supaya tidak bergantung pada ON DELETE CASCADE database setempat.
-        string[] anak = Resep ? ["resep_dokter_racikan_detail", "resep_dokter_racikan", "resep_dokter"]
+        string[] anak = Resep ? [TabelBahan, TabelRacikan, _format.Detail]
             : _format.Template is { } template ? [template, _format.Detail] : [_format.Detail];
         var kunci = Resep ? "no_resep" : "noorder";
         try
@@ -356,7 +374,9 @@ public sealed class OrderRalanService(DatabaseSettings settings, string noRawat,
         DrafOrderRalan draf;
         if (Resep)
         {
-            var h = await db.FirstAsync("""
+            var h = await db.FirstAsync(Luar
+                ? "SELECT kd_dokter,0 proses FROM resep_luar WHERE no_resep=@p0 AND no_rawat=@p1 FOR UPDATE"
+                : """
                 SELECT kd_dokter,IF(tgl_perawatan>'0000-00-00' OR tgl_penyerahan>'0000-00-00',1,0) proses
                 FROM resep_obat WHERE no_resep=@p0 AND no_rawat=@p1 AND status=@p2 AND tgl_peresepan>'0000-00-00' FOR UPDATE
                 """, nomor, noRawat, Status) ?? throw new InvalidOperationException("Resep tidak ditemukan pada kunjungan ini.");
@@ -407,10 +427,10 @@ public sealed class OrderRalanService(DatabaseSettings settings, string noRawat,
         return draf;
     }
 
-    private static async Task<List<BarisOrderRalan>> BacaObatResepAsync(Db db, string nomor, bool periksaGanda)
+    private async Task<List<BarisOrderRalan>> BacaObatResepAsync(Db db, string nomor, bool periksaGanda)
     {
-        var obat = await db.QueryAsync("""
-            SELECT d.kode_brng,d.jml,d.aturan_pakai,m.nama_brng FROM resep_dokter d
+        var obat = await db.QueryAsync($"""
+            SELECT d.kode_brng,d.jml,d.aturan_pakai,m.nama_brng FROM {_format.Detail} d
             LEFT JOIN databarang m ON m.kode_brng=d.kode_brng WHERE d.no_resep=@p0
             ORDER BY d.kode_brng,d.jml,d.aturan_pakai FOR UPDATE
             """, nomor);
@@ -419,17 +439,17 @@ public sealed class OrderRalanService(DatabaseSettings settings, string noRawat,
         return obat.Select(r => new BarisOrderRalan(r.S("kode_brng"), r.S("nama_brng"), (decimal)r.D("jml"), r.S("aturan_pakai"))).ToList();
     }
 
-    private static async Task<List<RacikanOrder>> BacaRacikanAsync(Db db, string nomor, bool untukUbah)
+    private async Task<List<RacikanOrder>> BacaRacikanAsync(Db db, string nomor, bool untukUbah)
     {
-        var kepala = await db.QueryAsync("""
+        var kepala = await db.QueryAsync($"""
             SELECT x.no_racik,x.nama_racik,x.kd_racik,IFNULL(m.nm_racik,x.kd_racik) metode,x.jml_dr,x.aturan_pakai,x.keterangan
-            FROM resep_dokter_racikan x LEFT JOIN metode_racik m ON m.kd_racik=x.kd_racik
+            FROM {TabelRacikan} x LEFT JOIN metode_racik m ON m.kd_racik=x.kd_racik
             WHERE x.no_resep=@p0 ORDER BY CAST(x.no_racik AS UNSIGNED),x.no_racik FOR UPDATE
             """, nomor);
-        var bahan = await db.QueryAsync("""
+        var bahan = await db.QueryAsync($"""
             SELECT d.no_racik,d.kode_brng,b.nama_brng,IFNULL(b.kapasitas,0) kapasitas,IFNULL(d.jml,0) jml,
                    IFNULL(d.p1,1) p1,IFNULL(d.p2,1) p2,IFNULL(d.kandungan,'') kandungan
-            FROM resep_dokter_racikan_detail d LEFT JOIN databarang b ON b.kode_brng=d.kode_brng
+            FROM {TabelBahan} d LEFT JOIN databarang b ON b.kode_brng=d.kode_brng
             WHERE d.no_resep=@p0 ORDER BY d.no_racik,d.kode_brng FOR UPDATE
             """, nomor);
         if (untukUbah && bahan.Any(b => kepala.All(k => k.S("no_racik") != b.S("no_racik"))))
@@ -500,6 +520,11 @@ public sealed class OrderRalanService(DatabaseSettings settings, string noRawat,
     private Task<int> SimpanHeaderAsync(Db db, string nomor, DateTime waktu, string dokter, string diagnosa, string informasi)
     {
         var jam = waktu.TimeOfDay;
+        if (Luar)
+            return db.ExecAsync("""
+                INSERT INTO resep_luar(no_resep,tgl_perawatan,jam,no_rawat,kd_dokter,tgl_peresepan,jam_peresepan)
+                VALUES(@p0,@p3,@p4,@p1,@p2,@p3,@p4)
+                """, nomor, noRawat, dokter, waktu.Date, jam);
         return Resep
             ? db.ExecAsync("""
                 INSERT INTO resep_obat(no_resep,tgl_perawatan,jam,no_rawat,kd_dokter,tgl_peresepan,jam_peresepan,status,tgl_penyerahan,jam_penyerahan)
@@ -515,8 +540,8 @@ public sealed class OrderRalanService(DatabaseSettings settings, string noRawat,
     private async Task SimpanBarisAsync(Db db, string nomor, BarisOrderRalan row)
     {
         var affected = Resep
-            ? await db.ExecAsync("""
-                INSERT INTO resep_dokter(no_resep,kode_brng,jml,aturan_pakai)
+            ? await db.ExecAsync($"""
+                INSERT INTO {_format.Detail}(no_resep,kode_brng,jml,aturan_pakai)
                 SELECT @p0,kode_brng,@p2,@p3 FROM databarang WHERE kode_brng=@p1 AND status='1'
                 """, nomor, row.Kode, row.Jumlah, row.Aturan.Trim())
             : await db.ExecAsync($"""

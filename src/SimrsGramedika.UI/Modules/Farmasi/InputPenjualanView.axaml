@@ -152,6 +152,7 @@
                 <TextBlock Text="Key Word :" VerticalAlignment="Center" />
                 <TextBox Name="KeywordBox" Width="220" TextChanged="OnKeywordChanged" />
                 <Button Content="Cari" Click="OnCariClick" Classes="accent" />
+                <Button Content="Batalkan Penjualan..." Click="OnBatalClick" />
                 <Button Content="Keluar" Click="OnBackClick" />
             </StackPanel>
             <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="7" Name="StatusText" Margin="0,6,0,0" TextWrapping="Wrap"

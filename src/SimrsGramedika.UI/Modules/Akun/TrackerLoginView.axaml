@@ -31,6 +31,7 @@
             <CalendarDatePicker Name="ToPicker" />
             <TextBox Name="CariBox" PlaceholderText="Cari NIP / nama..." Width="200" />
             <Button Content="Tampilkan" Click="OnTampilkanClick" />
+            <Button Name="HapusButton" Content="Hapus Riwayat..." Click="OnHapusClick" />
             <TextBlock Name="RingkasanText" VerticalAlignment="Center" Margin="12,0,0,0"
                        Foreground="{DynamicResource ThemeTextSecondaryBrush}" />
         </WrapPanel>

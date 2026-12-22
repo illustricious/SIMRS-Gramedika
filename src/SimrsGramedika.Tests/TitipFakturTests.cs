@@ -78,6 +78,11 @@ public sealed class TitipFakturTests
             Assert.Equal([F(4)], (await repo.DaftarAsync(jenis, user, null, null, null, null)).Select(r => r.S("no_faktur")));
             Assert.Equal($"{jenis.Prefix}20261209002", await repo.SimpanAsync(jenis, user, tanggal, "P1", "Tagihan kedua", [F(4)]));
             Assert.Empty(await repo.DaftarAsync(jenis, user, null, null, null, null));
+
+            Assert.Equal(2, (await repo.TagihanAsync(jenis, user, jenis.Prefix + "20261209")).Count);
+            await repo.BatalAsync(jenis, user, nomor);
+            await Assert.ThrowsAsync<InvalidOperationException>(() => repo.BatalAsync(jenis, user, nomor));
+            Assert.Equal(0, await db.CountAsync($"SELECT COUNT(*) FROM `{jenis.Order}` WHERE status='Titip Faktur' AND no_faktur IN (@p0,@p1)", F(1), F(2)));
         }
     }
 }

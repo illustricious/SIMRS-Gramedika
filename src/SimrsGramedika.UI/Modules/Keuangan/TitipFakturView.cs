@@ -46,7 +46,8 @@ public sealed class TitipFakturView : PageView
                 Ui.Bar(Ui.L("Suplier"), _supplier, _cari, _pakaiPesan, _pesanDari, _pesanSampai, _pakaiTempo, _tempoDari, _tempoSampai,
                     Ui.Btn("Tampilkan", async (_, _) => await TampilkanAsync()),
                     Ui.Btn("Pilih Semua", (_, _) => _grid.SelectAll()),
-                    Ui.Btn("Simpan Tagihan", async (_, _) => await SimpanAsync())),
+                    Ui.Btn("Simpan Tagihan", async (_, _) => await SimpanAsync()),
+                    Ui.Btn("Daftar/Hapus Tagihan...", async (_, _) => await DaftarTagihanAsync())),
                 Ui.Bar(_total),
             },
         };
@@ -102,6 +103,41 @@ public sealed class TitipFakturView : PageView
     {
         var pilih = Terpilih().ToList();
         _total.Text = $"Dipilih {pilih.Count} faktur, sisa hutang {Ui.Money(pilih.Sum(r => r.D("sisa")))}  |  Daftar: {(_grid.ItemsSource as System.Collections.ICollection)?.Count ?? 0} faktur";
+    }
+
+    private async Task DaftarTagihanAsync()
+    {
+        if (AppSession.CurrentUser is not { } user || TopLevel.GetTopLevel(this) is not Window pemilik) return;
+        var grid = Ui.Grid(new("no_tagihan", "No. Tagihan"), new("tanggal", "Tanggal"), new("nama", "Petugas"),
+            new("faktur", "Jml. Faktur"), new("keterangan", "Keterangan"), new("status", "Status"));
+        var cari = Ui.Text("Cari tagihan", 50);
+        var info = Ui.L("");
+        async Task Muat() => Ui.Fill(grid, await _repo.TagihanAsync(_jenis, user, cari.Text));
+        async Task Coba(Func<Task> aksi)
+        {
+            try { await aksi(); }
+            catch (Exception ex) { Ui.Err(info, ex.Message); }
+        }
+        var bar = Ui.Bar(cari, Ui.Btn("Tampilkan", async (_, _) => await Coba(Muat)), Ui.Btn("Hapus Tagihan", async (_, _) => await Coba(async () =>
+        {
+            if (Ui.Selected<Row>(grid) is not { } r) throw new InvalidOperationException("Pilih tagihan.");
+            var no = r.S("no_tagihan");
+            if (!await Dialogs.ConfirmAsync(grid, "Hapus Tagihan", $"Hapus tagihan {no}? Fakturnya kembali menjadi hutang biasa.")) return;
+            await _repo.BatalAsync(_jenis, user, no);
+            await Muat();
+            Ui.Ok(info, $"Tagihan {no} dihapus.");
+        })), info);
+        var isi = new DockPanel { Margin = new Avalonia.Thickness(12) };
+        DockPanel.SetDock(bar, Dock.Top);
+        isi.Children.Add(bar);
+        isi.Children.Add(grid);
+        var jendela = new SimrsGramedika.UI.Controls.GramedikaWindow
+        {
+            Title = $"Daftar Tagihan {_jenis.Label}", Width = 900, Height = 560, Content = isi, WindowStartupLocation = WindowStartupLocation.CenterOwner,
+        };
+        jendela.Opened += async (_, _) => await Coba(Muat);
+        await jendela.ShowDialog(pemilik);
+        await TampilkanAsync();
     }
 
     private async Task SimpanAsync()

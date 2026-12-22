@@ -282,6 +282,24 @@ public sealed class BayarJMDokterRepository(DatabaseSettings settings)
         return nomor;
     }
 
+    /// <summary>Batalkan satu pembayaran JM: jurnal dibalik dan jasa kembali berstatus belum dibayar (baris rincian ikut terhapus).</summary>
+    public async Task BatalAsync(AuthenticatedUser user, string noBayar)
+    {
+        Izin(user);
+        await using var db = await Db.OpenAsync(settings);
+        await db.WithNamedLockAsync($"simrs.bayarjm.{db.Conn.Database}", "Pembayaran JM sedang disimpan oleh pengguna lain.", async () =>
+        {
+            await db.BeginAsync();
+            var h = await db.FirstAsync("SELECT kd_dokter FROM bayar_jm_dokter WHERE no_bayar=@p0 FOR UPDATE", noBayar)
+                ?? throw new InvalidOperationException("Pembayaran tidak ditemukan. Muat ulang daftar.");
+            if (await db.CountAsync("SELECT COUNT(*) FROM pembayaran_pihak_ke3_bankmandiri WHERE nomor_pembayaran=@p0", noBayar) > 0)
+                throw new InvalidOperationException("Pembayaran ini lewat Host-to-Host Bank Mandiri. Batalkan di Khanza.");
+            await JurnalPoster.BalikAsync(db, noBayar, $"PEMBATALAN PEMBAYARAN JASA MEDIS DOKTER {h.S("kd_dokter")}, OLEH {user.KodeLegacy}");
+            await db.ExecAsync("DELETE FROM bayar_jm_dokter WHERE no_bayar=@p0", noBayar);
+            await db.CommitAsync();
+        });
+    }
+
     public async Task<List<Row>> RiwayatAsync(AuthenticatedUser user, DateTime dari, DateTime sampai, string? cari)
     {
         Izin(user);

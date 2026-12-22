@@ -159,6 +159,7 @@ public class LogistikDokumenView : PageView
             _ => dapur ? "Pengajuan Barang Dapur" : "Pengajuan Barang Non Medis",
         };
         if (toko) judul = judul.Replace("Non Medis", "Toko");
+        if (gudang == LogistikGudang.Medis) judul = judul.Replace("Barang Non Medis", "Obat & BHP");
         Build(judul, new TabControl { Items = { new TabItem { Header = "Input", Content = input }, new TabItem { Header = "Daftar", Content = daftar } } },
             jenis switch
             {

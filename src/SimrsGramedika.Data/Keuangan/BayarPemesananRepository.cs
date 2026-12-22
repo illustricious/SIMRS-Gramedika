@@ -33,7 +33,12 @@ public sealed class BayarPemesananRepository(DatabaseSettings settings)
             "set_akun", "Kontra_Penerimaan_AsetInventaris", "BARANG ASET/INVENTARIS"),
         new(DapurKey, "Dapur", "bayar_pesan_dapur", "dapurpemesanan", "dapursuplier", "bayar_pemesanan_dapur",
             "set_akun2", "Bayar_Pemesanan_Dapur", "BARANG DAPUR"),
+        // Java menulis uraian "BARANG NON MEDIS" untuk toko; di sini disebut apa adanya.
+        new("btnBayarPesanToko", "Toko", "toko_bayar_pemesanan", "tokopemesanan", "tokosuplier", "toko_bayar_pemesanan",
+            "set_akun", "Bayar_Pemesanan_Toko", "BARANG TOKO"),
     ];
+
+    public const string TokoKey = "btnBayarPesanToko";
 
     public static BayarPemesananJenis? Cari(string? tile) => Semua.FirstOrDefault(j => j.Tile == tile);
 

@@ -71,6 +71,22 @@ public static class JurnalPoster
         return noJurnal;
     }
 
+    /// <summary>
+    /// Membalik seluruh jurnal ber-nomor bukti ini (saldo bersih per rekening). Beda dari Java yang menyusun ulang dari
+    /// set_akun saat ini: hasilnya sama bila pengaturan tidak berubah, dan tetap benar bila sudah berubah.
+    /// </summary>
+    internal static async Task BalikAsync(Sql.Db db, string noBukti, string keterangan)
+    {
+        var baris = await db.QueryAsync("""
+            SELECT d.kd_rek,SUM(d.debet-d.kredit) AS bersih FROM jurnal j JOIN detailjurnal d ON d.no_jurnal=j.no_jurnal
+            WHERE j.no_bukti=@p0 GROUP BY d.kd_rek
+            """, noBukti);
+        var balik = baris.Select(r => (Rek: r.S("kd_rek"), Nilai: Math.Round(r.D("bersih"), 2))).Where(x => x.Nilai != 0)
+            .Select(x => new JurnalLine(x.Rek, "", x.Nilai < 0 ? -x.Nilai : 0, x.Nilai > 0 ? x.Nilai : 0)).ToList();
+        if (balik.Count == 0) throw new InvalidOperationException($"Jurnal asal {noBukti} tidak ditemukan; transaksi tidak dibatalkan.");
+        await PostAsync(db.Conn, db.Tx!, noBukti, keterangan, balik);
+    }
+
     /// <summary>Reads one row of a set_akun* table into a column→kd_rek map.</summary>
     public static async Task<Dictionary<string, string>> ReadAkunAsync(MySqlConnection conn, MySqlTransaction? tx, string table, CancellationToken ct = default)
     {

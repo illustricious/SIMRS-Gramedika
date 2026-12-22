@@ -160,8 +160,12 @@ public class MasterView : PageView
 
     private async Task LoadLookupsAsync()
     {
-        foreach (var f in _spec.Fields.Where(f => f.Kind == FieldKind.Lookup))
-            ((LookupBox)_editors[f.Column]).SetItems(await _repo.LookupAsync(f.LookupSql!));
+        // Banyak field bisa berbagi satu daftar (mis. rekening): ambil sekali per query.
+        foreach (var group in _spec.Fields.Where(f => f.Kind == FieldKind.Lookup).GroupBy(f => f.LookupSql!))
+        {
+            var items = await _repo.LookupAsync(group.Key);
+            foreach (var f in group) ((LookupBox)_editors[f.Column]).SetItems(items);
+        }
     }
 
     private async Task LoadSingletonAsync()
@@ -338,6 +342,17 @@ public class MasterView : PageView
 
     private async Task DeleteAsync()
     {
+        if (_spec.Singleton)
+        {
+            if (!await Dialogs.ConfirmAsync(this, "Hapus", $"Hapus seluruh pengaturan {_spec.Title}? Nilainya kosong sampai diisi lagi.")) return;
+            await RunCommandAsync(async () =>
+            {
+                await _repo.DeleteSingletonAsync(_spec);
+                await LoadSingletonAsync();
+                Ui.Ok(StatusText, "Pengaturan dihapus.");
+            });
+            return;
+        }
         if (_editingKeys is null || SelectedRow is null) { Ui.Err(StatusText, "Pilih data yang akan dihapus."); return; }
         if (!await Dialogs.ConfirmAsync(this, "Hapus", "Hapus data terpilih?")) return;
         await RunCommandAsync(async () =>

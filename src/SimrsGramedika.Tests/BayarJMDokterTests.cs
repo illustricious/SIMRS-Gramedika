@@ -142,6 +142,13 @@ public sealed class BayarJMDokterTests
         Assert.Empty(await repo.BelumDibayarAsync(user, "D1", "Semua", JmKomponen.Semua, null, null));
         Assert.Equal(2, (await repo.RiwayatAsync(user, tgl, tgl, null)).Count);
         Assert.Single(await repo.RiwayatAsync(user, tgl, tgl, "dr. Dua"));
+
+        // Batal: jurnal dibalik dan jasa kembali bisa dibayar.
+        await repo.BatalAsync(user, no1);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => repo.BatalAsync(user, no1));
+        Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM bayar_rawat_jl_drpr WHERE no_bayar=@p0", no1));
+        Assert.Equal(0, await NetAsync("RI"));
+        Assert.NotEmpty(await repo.BelumDibayarAsync(user, "D1", "Semua", JmKomponen.Semua, null, null));
         Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM (SELECT no_jurnal FROM detailjurnal GROUP BY no_jurnal HAVING SUM(debet)<>SUM(kredit)) x"));
     }
 }

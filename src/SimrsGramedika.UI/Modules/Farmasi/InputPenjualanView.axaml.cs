@@ -11,6 +11,9 @@ namespace SimrsGramedika.UI.Modules.Farmasi;
 
 public partial class InputPenjualanView : UserControl
 {
+    private async void OnBatalClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e) =>
+        await Shared.ReferensiDialog.BukaAsync(this, SimrsGramedika.Data.Master.ReferensiTerkait.Tiles["btnPenjualan"][0]);
+
     public event EventHandler? BackRequested;
 
     private List<PenjualanLine> _all = new();

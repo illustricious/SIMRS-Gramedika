@@ -2,9 +2,9 @@ Menu	Tile	Judul	Jendela Java	Java menulis	Layar Gramedika	Status jendela
 A	btnAnalisaKamar	Informasi Kamar	InformasiAnalisaKamin	tidak	khusus	baca ada
 A	BtnJadwal	Jadwal Praktek	DlgJadwal	ya	khusus	tulis ada
 A	btnRegistrasi	Registrasi	DlgReg	ya	khusus	tulis ada
-A	btnBookingPeriksa	Booking Periksa	DlgBookingPeriksa	ya	khusus	tulis sebagian
+A	btnBookingPeriksa	Booking Periksa	DlgBookingPeriksa	ya	khusus	tulis ada
 A	btnBookingRegistrasi	Booking Registrasi	DlgBookingRegistrasi	ya	khusus	tulis ada
-A	btnBookingMCUPerusahaan	Booking MCU Perusahaan	DlgBookingMCUPerusahaan	ya	khusus	tulis sebagian
+A	btnBookingMCUPerusahaan	Booking MCU Perusahaan	DlgBookingMCUPerusahaan	ya	khusus	tulis ada
 A	btnIGD	IGD/UGD	DlgIGD	ya	khusus	tulis ada
 A	btnRalan	Tindakan Ralan	DlgRawatJalan	ya	khusus	tulis ada
 A	btnPermintaanRanap	Permintaan Rawat Inap	DlgPermintaanRanap	ya	master	tulis ada
@@ -127,9 +127,9 @@ D	btnPermintaanResepPulang	Permintaan Resep Pulang	DlgDaftarPermintaanResepPulan
 D	btnStokObatPasien	Stok Obat Pasien	DlgStokPasien	ya	baca saja	tulis ada
 D	btnPermintaanMedis	Permintaan Obat & BHP	DlgPermintaan	ya	khusus	tulis ada
 D	btnRingkasanPermintaanMedis	Ringkasan Permintaan Obat & BHP	DlgRekapPermintaan	tidak	baca saja	baca ada
-D	btnPengajuanBarangMedis	Pengajuan Obat & BHP	InventoryPengajuanBarangMedis	ya	baca saja	hanya baca
+D	btnPengajuanBarangMedis	Pengajuan Obat & BHP	InventoryPengajuanBarangMedis	ya	khusus	tulis ada
 D	btnRingkasanPengajuanMedis	Ringkasan Pengajuan Obat & BHP	InventoryRingkasanPengajuanBarangMedis	tidak	baca saja	baca ada
-D	btnSuratPemesananMedis	Surat Pemesanan Obat & BHP	InventorySuratPemesanan	ya	baca saja	hanya baca
+D	btnSuratPemesananMedis	Surat Pemesanan Obat & BHP	InventorySuratPemesanan	ya	khusus	tulis ada
 D	btnRingkasanPemesananMedis	Ringkasan Pemesanan Obat & BHP	InventoryRingkasanPemesananBarangMedis	tidak	baca saja	baca ada
 D	btnPembelian	Pengadaan Obat & BHP	DlgPembelian	ya	khusus	tulis ada
 D	btnRingkasanPembelianMedis	Ringkasan Pengadaan Obat & BHP	InventoryRingkasanPembelianBarangMedis	tidak	baca saja	baca ada
@@ -151,7 +151,7 @@ D	btnReturJual	Retur Dari Pembeli	DlgReturJual	ya	khusus	tulis ada
 D	btnRingkasanReturJualObat	Ringkasan Retur Pembeli Obat & BHP	InventoryRingkasanReturJualBarangMedis	tidak	baca saja	baca ada
 D	btnReturPasien	Retur Obat Ranap	DlgReturObatPasien	ya	baca saja	tulis ada
 D	btnReturPiutang	Retur Piutang Pembeli	DlgReturPiutang	ya	khusus	tulis ada
-D	btnPengambilanUTD	Pengambilan BHP UTD	DlgPengambilanUTD	ya	baca saja	tulis sebagian
+D	btnPengambilanUTD	Pengambilan BHP UTD	DlgPengambilanUTD	ya	master	tulis ada
 D	btnKeuntungan	Keuntungan Penjualan	DlgProyeksiJual	tidak	baca saja	baca ada
 D	btnKeuntunganObatRanap	Keuntungan Beri Obat 	DlgProyeksiBeriObat	tidak	baca saja	baca ada
 D	btnKeuntunganObat2	Keuntungan Beri Obat 2	DlgProyeksiBeriObat2	tidak	baca saja	baca ada
@@ -179,7 +179,7 @@ D	btnRekapObatPoli	Rekap Obat Per Poli	DlgRekapObatPoli	tidak	baca saja	baca ada
 D	btnRekapObatPasien	Rekap Obat Per Pasien	DlgRekapObatPasien	tidak	baca saja	baca ada
 D	btnVerifikasiPenerimaanFarmasi	Verifikasi Penerimaan Obat/Alkes/BHP	InventoryVerifikasiPenerimaan	tidak	baca saja	baca ada
 D	btnPenggunaanBHPOK	Penggunaan BHP OK/VK	InventoryPenggunaanBHPOK	tidak	baca saja	baca ada
-D	btnResepLuar	Resep Luar	InventoryCariResepLuar	ya	baca saja	hanya baca
+D	btnResepLuar	Resep Luar	InventoryCariResepLuar	ya	baca saja	tulis ada
 D	btnStokAkhirFarmasiPerTanggal	Stok Akhir Farmasi Per Tanggal	InventoryStokAkhirFarmasiPerTanggal	tidak	baca saja	baca ada
 D	btnTelaahResep	Pengkajian Resep & Obat	InventoryTelaahResep	ya	master	tulis ada
 D	btnRingkasanBiayaObatPasienPerTanggal	Ringkasan Biaya Obat Pasien Per Tanggal	InventoryRingkasanBiayaObatPasienPerTanggal	tidak	baca saja	baca ada
@@ -209,7 +209,7 @@ E	btnRiwayatBarangNonMedis	Riwayat Barang Non Medis	IPSRSRiwayatBarang	tidak	bac
 E	btnRBiayaIpsrs	Biaya Pengadaan Non Medis	DlgRBiayaHarianIPSRS	tidak	baca saja	baca ada
 E	btnRHMasukIpsrs	Rekap Pengadaan Non Medis	DlgRHPembelianIPSRS	tidak	baca saja	baca ada
 E	btnRHKeluarIpsrs	Rekap Stok Keluar Non Medis	DlgRHPengeluaranIPSRS	tidak	baca saja	baca ada
-E	btnPengambilanPenunjangUTD	Pengambilan UTD	IPSRSPengambilanPenunjangUTD	ya	baca saja	tulis sebagian
+E	btnPengambilanPenunjangUTD	Pengambilan UTD	IPSRSPengambilanPenunjangUTD	ya	master	tulis ada
 E	btnPengadaanIPSRSPerTanggal	Pengadaan Non Medis Per Tanggal	DlgPengadaanIPSRSPerTanggal	tidak	baca saja	baca ada
 E	btnStokKeluarIPSRSPerTanggal	Stok Keluar Non Medis Per Tanggal	DlgStokKeluarIPSRSPerTanggal	tidak	baca saja	baca ada
 E	btnRekapPenerimaanNonMedis	Rekap Penerimaan Non Medis	DlgRekapPenerimaanNonMedis	tidak	baca saja	baca ada
@@ -326,7 +326,7 @@ I	btnPotonganBiaya	Potongan Biaya Pasien	DlgDetailPotongan	tidak	baca saja	baca 
 I	btnRekapPoliAnak	Rekap Poli Anak	KeuanganRekapPoliAnak	tidak	baca saja	baca ada
 I	btnDeposit	Deposit Pasien	DlgDeposit	ya	master	tulis ada
 I	btnRekapPershift	Rekap Uang Pershift	DlgRekapPerShift	tidak	baca saja	baca ada
-I	btnPaymentPoint	Payment Point	DlgPaymentPoint	ya	baca saja	belum ada
+I	btnPaymentPoint	Payment Point	DlgPaymentPoint	ya	master	tulis ada
 I	btnPaymentPoint2	Payment Point 2	DlgPaymentPoint2	tidak	baca saja	baca ada
 I	btnPembayaranAkunBayar	Pembayaran Per Akun Bayar	DlgPembayaranPerAKunBayar	tidak	baca saja	baca ada
 I	btnPembayaranAkunBayar2	Pembayaran Per Akun Bayar 2	DlgPembayaranPerAKunBayar2	tidak	baca saja	baca ada
@@ -401,7 +401,7 @@ J	btnPerujukRadiologiPerTahun	Perujuk Radiologi Per Tahun	DlgPerujukRadiologiPer
 J	btnJumlahPorsiDiet	Rekap Bulanan Porsi Diet	DlgJumlahPorsiDiet	tidak	baca saja	baca ada
 J	btnJumlahMacamDiet	Rekap Bulanan Macam Diet	DlgJumlahMacamDiet	tidak	baca saja	baca ada
 J	btnRekapPermintaanDiet	Rekap Permintaan Diet	DlgRekapPermintaanDiet	tidak	baca saja	baca ada
-J	btnSisaDietPasien	Sisa Diet Pasien	LaporanSisaDietPasien	ya	baca saja	hanya baca
+J	btnSisaDietPasien	Sisa Diet Pasien	LaporanSisaDietPasien	ya	master	tulis ada
 J	btnDataSITT	Data TB	DlgDataTB	ya	baca saja	bridging
 J	btnRekapMutasiBerkas	Rekap Mutasi Berkas	DlgRekapMutasiBerkas	tidak	baca saja	baca ada
 J	btnSkriningRalanPernapasanPerTahun	Skrining Pernapasan Ralan Per Tahun	LaporanRekapSkriningPernapasanRalanPerTahun	tidak	baca saja	baca ada
@@ -440,16 +440,16 @@ K	btnTarifRadiologi	Tarif Radiologi	DlgJnsPerawatanRadiologi	ya	master	tulis ada
 K	btnPaketOperasi	Tarif Operasi/VK	DlgJnsPerawatanOperasi	ya	master	tulis ada
 K	btnTarifUtd	Tarif UTD	DlgJnsPerawatanUTD	ya	master	tulis ada
 K	btnSetTarifOnline	Set Tarif Online	KeuanganSetTarifOnline	ya	master	tulis ada
-K	btnCaraBayar	Asuransi/Askes/Jenis Bayar	DlgPenanggungJawab	ya	master	tulis sebagian
-K	btnRekening	Akun Rekening	DlgRekening	ya	master	tulis sebagian
+K	btnCaraBayar	Asuransi/Askes/Jenis Bayar	DlgPenanggungJawab	ya	master	tulis ada
+K	btnRekening	Akun Rekening	DlgRekening	ya	master	tulis ada
 K	btnRekeningTahun	Rekening Tahun	DlgRekeningTahun	ya	master	tulis ada
-K	btnSaldoAkunPerBulan	Saldo Akun Per Bulan	KeuanganSaldoAkunPerBulan	tidak	baca saja	baca sebagian
+K	btnSaldoAkunPerBulan	Saldo Akun Per Bulan	KeuanganSaldoAkunPerBulan	tidak	baca saja	baca ada
 K	btnakun_bayar	Akun Bayar	DlgAkunBayar	ya	master	tulis ada
 K	btnAkunBayarHutang	Akun Bayar Hutang	DlgAkunBayarHutang	ya	master	tulis ada
 K	btnAkunPiutang	Akun Piutang	DlgAkunPiutang	ya	master	tulis ada
 K	btnAkunPenagihanPiutang	Akun Penagihan Piutang	DlgAkunPenagihanPiutang	ya	master	tulis ada
 K	btnAkunAsetInventaris	Akun Jenis Aset/Inventaris	DlgAkunAsetInventaris	ya	master	tulis ada
-K	btnPengaturanRekening	Pengaturan Rekening	DlgPengaturanRekening	ya	baca saja	hanya baca
+K	btnPengaturanRekening	Pengaturan Rekening	DlgPengaturanRekening	ya	master	tulis ada
 K	btnKategoriPengeluaranHarian	Kategori Pengeluaran Harian	DlgKategoriPengeluaran	ya	master	tulis ada
 K	btnPengeluaran	Pengeluaran Harian	DlgPengeluaranHarian	ya	khusus	tulis sebagian
 K	btnKategoriPemasukanLian	Kategori Pemasukan Lain-lain	DlgKategoriPemasukan	ya	master	tulis ada
@@ -467,7 +467,7 @@ K	btnPiutangPerCaraBayar	Piutang Per Cara Bayar	DlgPiutangPercaraBayar	tidak	bac
 K	btnNilaiPiutangPerJenisBayarPerBulan	Nilai Piutang Per Cara Bayar Per Bulan	KeuanganNilaiPiutangPerJenisBayarPerBulan	tidak	baca saja	baca ada
 K	btnRingkasanPiutangPerJenisBayar	Ringkasan Piutang Per Cara Bayar	KeuanganRingkasanPiutangPerJensBayar	tidak	baca saja	baca ada
 K	btnPenagihanPiutangPasien	Penagihan Piutang Pasien	KeuanganPenagihanPiutangPasien	ya	khusus	tulis ada
-K	btnValidasiPenagihanPiutang	Validasi Penagihan Piutang	KeuanganValidasiPenagihanPiutang	tidak	baca saja	baca sebagian
+K	btnValidasiPenagihanPiutang	Validasi Penagihan Piutang	KeuanganValidasiPenagihanPiutang	tidak	baca saja	baca ada
 K	btnRVPPiutangBPJS	RVP Piutang BPJS	KeuanganRVPBPJS	ya	baca saja	bridging
 K	btnKlaimRawatJalan	Klaim Rawat Jalan	KeuanganKlaimRalan	tidak	baca saja	baca ada
 K	btnBayarPiutang	Bayar Piutang	DlgBayarPiutang	ya	baca saja	tulis ada
@@ -518,7 +518,7 @@ K	btnPostingJurnal	Posting Jurnal	DlgJurnal	tidak	khusus	baca ada
 K	btnJurnalHarian	Jurnal Harian	DlgJurnalHarian	tidak	baca saja	baca ada
 K	btnBubes	Buku Besar	KeuanganBubes	tidak	baca saja	baca ada
 K	btnCashFlow	Cash Flow	DlgCashflow	tidak	baca saja	baca ada
-K	btnLabaRugi	Keuangan	DlgLabaRugi	tidak	baca saja	baca sebagian
+K	btnLabaRugi	Keuangan	DlgLabaRugi	tidak	baca saja	baca ada
 L	btnCekBPJSKartu	Cek No.Kartu VClaim	BPJSCekKartu	ya	ditunda	bridging
 L	btnCekBPJSNik	Cek NIK VClaim	BPJSCekNIK2	ya	ditunda	bridging
 L	btnCekBPJSSKDP	Cek SKDP VClaim	BPJSCekSKDP	ya	ditunda	bridging
@@ -702,7 +702,7 @@ L	btnKirimCarePlanSatuSehat	Kirim Care Plan Satu Sehat	SatuSehatKirimCarePlan	ya
 L	btnReferensiPoliMobileJKNFKTP	Referensi Poli Mobile JKN FKTP	MobileJKNFKTPReferensiPoli	tidak	ditunda	bridging
 L	btnReferensiDokterMobileJKNFKTP	Referensi Dokter Mobile JKN FKTP	MobileJKNFKTPReferensiDokter	tidak	ditunda	bridging
 L	btnRekapKeluarDutaParking	Rekap Keluar Duta Parking	DutaParkingRekapKeluar	tidak	ditunda	bridging
-M	btnPerusahaan	Instansi/Perusahaan Pasien	DlgPerusahaan	ya	master	tulis sebagian
+M	btnPerusahaan	Instansi/Perusahaan Pasien	DlgPerusahaan	ya	master	tulis ada
 M	btnSuku	Suku/Bangsa Pasien	DlgSuku	ya	master	tulis ada
 M	btnBahasa	Bahasa Pasien	DlgBahasa	ya	master	tulis ada
 M	btnGolonganTNI	Golongan TNI	DlgGolonganTNI	ya	master	tulis ada
@@ -718,7 +718,7 @@ M	btnPasien	Pasien	DlgPasien	ya	khusus	tulis ada
 M	btnLahir	Kelahiran Bayi	DlgIKBBayi	ya	khusus	tulis sebagian
 M	btnCatatanPasien	Catatan Pasien	DlgLhtCatatanPasien	tidak	baca saja	baca ada
 M	btnPasienMati	Pasien Meninggal	DlgPasienMati	ya	baca saja	tulis ada
-M	btnDiagnosa	Diagnosa Pasien	DlgDiagnosaPenyakit	tidak	baca saja	baca ada
+M	btnDiagnosa	Diagnosa Pasien	DlgDiagnosaPenyakit	tidak	master	baca ada
 M	btnInsidenKeselamatan	Insiden Keselamatan	DlgInsidenKeselamatan	ya	master	tulis ada
 M	btnDataHAIs	Data HAIs	DlgDataHAIs	ya	baca saja	tulis ada
 M	btnKlasifikasiPasienRanap	Klasifikasi Pasien Ranap	DlgDataKlasifikasiPasienRanap	ya	baca saja	tulis ada
@@ -730,11 +730,11 @@ M	btnSOAPRanapAnggotaTNI	SOAP Ranap Anggota TNI	DlgSOAPRanapAggotaTNI	tidak	baca
 M	btnRiwayatKamarPasien	Riwayat Kamar Pasien	RMRiwayatKamarPasien	tidak	baca saja	baca ada
 M	btnInsidenKeselamatanPasien	Data Insiden Keselamatan	DlgDataInsidenKeselamatan	ya	baca saja	tulis ada
 M	btnSirkulasiBerkas	Peminjaman Berkas RM	DlgSirkulasiBerkas	ya	khusus	tulis ada
-M	btnResume	Riwayat Perawatan	RMRiwayatPerawatan	tidak	baca saja	baca sebagian
+M	btnResume	Riwayat Perawatan	RMRiwayatPerawatan	tidak	baca saja	baca ada
 M	btnRetensiRM	Retensi Berkas R.M.	DlgRetensi	tidak	baca saja	tanpa data
 M	btnMutasiBerkas	Mutasi Berkas RM	DlgMutasiBerkas	tidak	baca saja	tanpa data
 M	btnBerkasDigitalPerawatan	Berkas Digital Perawatan	DlgBerkasRawat	tidak	baca saja	baca sebagian
-M	btnPengaduan	Pengaduan/Chat		?	baca saja	
+M	btnPengaduan	Pengaduan/Chat		?	master	
 M	btnMasterTriasePemeriksaan	Master Triase Pemeriksaan	MasterTriasePemeriksaan	ya	master	tulis ada
 M	btnMasterTriaseMacamKasus	Master Triase Macam Kasus	MasterTriaseMacamKasus	ya	master	tulis ada
 M	btnMasterTriaseSkala1	Master Triase Skala 1	MasterTriaseSkala1	ya	master	tulis ada
@@ -742,7 +742,7 @@ M	btnMasterTriaseSkala2	Master Triase Skala 2	MasterTriaseSkala2	ya	master	tulis
 M	btnMasterTriaseSkala3	Master Triase Skala 3	MasterTriaseSkala3	ya	master	tulis ada
 M	btnMasterTriaseSkala4	Master Triase Skala 4	MasterTriaseSkala4	ya	master	tulis ada
 M	btnMasterTriaseSkala5	Master Triase Skala 5	MasterTriaseSkala5	ya	master	tulis ada
-M	btnDataTriaseIGD	Data Triase IGD	RMTriaseIGD	ya	khusus	tulis sebagian
+M	btnDataTriaseIGD	Data Triase IGD	RMTriaseIGD	ya	khusus	tulis ada
 M	btnResumePasien	Resume Pasien Ralan	RMDataResumePasien	ya	baca saja	tulis ada
 M	btnResumePasienRanap	Resume Pasien Ranap	RMDataResumePasienRanap	ya	baca saja	tulis ada
 M	btnSkriningGiziLanjut	Skrining Gizi Lanjut	RMDataSkriningGiziLanjut	ya	formulir	tulis ada
@@ -797,11 +797,11 @@ M	btnPenilaianAwalMedisRanapKandungan	Awal Medis Ranap Kandungan	RMPenilaianAwal
 M	btnPenilaianAwalMedisRalanJantung	Awal Medis Ralan Jantung	RMPenilaianAwalMedisRalanJantung	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisRanapJantung	Awal Medis Ranap Jantung	RMPenilaianAwalMedisRanapJantung	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisRalanUrologi	Awal Medis Ralan Urologi	RMPenilaianAwalMedisRalanUrologi	ya	formulir	tulis ada
-M	btnHasilPemeriksaanUSG	Hasil USG Kandungan	RMHasilPemeriksaanUSG	ya	formulir	tulis sebagian
-M	btnHasilUSGUrologi	Hasil USG Urologi	RMHasilPemeriksaanUSGUrologi	ya	formulir	tulis sebagian
-M	btnHasilUSGGynecologi	Hasil USG Gynecologi	RMHasilPemeriksaanUSGGynecologi	ya	formulir	tulis sebagian
-M	btnHasilUSGNeonatus	Hasil USG Neonatus	RMHasilPemeriksaanUSGNeonatus	ya	formulir	tulis sebagian
-M	btnHasilUSGAbdomen	Hasil USG Abdomen	RMHasilPemeriksaanUSGAbdomen	ya	formulir	tulis sebagian
+M	btnHasilPemeriksaanUSG	Hasil USG Kandungan	RMHasilPemeriksaanUSG	ya	formulir	tulis ada
+M	btnHasilUSGUrologi	Hasil USG Urologi	RMHasilPemeriksaanUSGUrologi	ya	formulir	tulis ada
+M	btnHasilUSGGynecologi	Hasil USG Gynecologi	RMHasilPemeriksaanUSGGynecologi	ya	formulir	tulis ada
+M	btnHasilUSGNeonatus	Hasil USG Neonatus	RMHasilPemeriksaanUSGNeonatus	ya	formulir	tulis ada
+M	btnHasilUSGAbdomen	Hasil USG Abdomen	RMHasilPemeriksaanUSGAbdomen	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisRalanTHT	Awal Medis Ralan THT	RMPenilaianAwalMedisRalanTHT	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisRalanPsikiatri	Awal Medis Ralan Psikiatri	RMPenilaianAwalMedisRalanPsikiatrik	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisRanapPsikiatri	Awal Medis Ranap Psikiatri	RMPenilaianAwalMedisRanapPsikiatrik	ya	formulir	tulis ada
@@ -816,15 +816,15 @@ M	btnPenilaianAwalMedisRalanKulitKelamin	Awal Medis Ralan Kulit & Kelamin	RMPeni
 M	btnPenilaianAwalMedisRalanParu	Awal Medis Ralan Paru	RMPenilaianAwalMedisRalanParu	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisRalanRehabMedik	Awal Medis Ralan Fisik & Rehabilitasi	RMPenilaianAwalMedisRalanRehabMedik	ya	formulir	tulis ada
 M	btnPenilaianAwalMedisHemodialisa	Awal Medis Pasien Hemodialisa	RMPenilaianAwalMedisHemodialisa	ya	formulir	tulis ada
-M	btnHasilPemeriksaanEKG	Hasil Pemeriksaan EKG	RMHasilPemeriksaanEKG	ya	formulir	tulis sebagian
-M	btnHasilPemeriksaanTreadmill	Hasil Pemeriksaan Treadmill	RMHasilPemeriksaanTreadmill	ya	formulir	tulis sebagian
-M	btnHasilPemeriksaanSlitLamp	Hasil Pemeriksaan Slit Lamp	RMHasilPemeriksaanSlitLamp	ya	formulir	tulis sebagian
-M	btnHasilPemeriksaanOCT	Hasil Pemeriksaan OCT	RMHasilPemeriksaanOCT	ya	formulir	tulis sebagian
-M	btnHasilPemeriksaanECHO	Hasil Pemeriksaan ECHO	RMHasilPemeriksaanEcho	ya	formulir	tulis sebagian
-M	btnHasilPemeriksaanECHOPediatrik	Hasil Pemeriksaan ECHO Pediatrik	RMHasilPemeriksaanEchoPediatrik	ya	formulir	tulis sebagian
-M	btnHasilEndoskopiFaringLaring	Hasil Endoskopi Faring/Laring	RMHasilEndoskopiFaringLaring	ya	formulir	tulis sebagian
-M	btnHasilEndoskopiHidung	Hasil Endoskopi Hidung	RMHasilEndoskopiHidung	ya	formulir	tulis sebagian
-M	btnHasilEndoskopiTelinga	Hasil Endoskopi Telinga	RMHasilEndoskopiTelinga	ya	formulir	tulis sebagian
+M	btnHasilPemeriksaanEKG	Hasil Pemeriksaan EKG	RMHasilPemeriksaanEKG	ya	formulir	tulis ada
+M	btnHasilPemeriksaanTreadmill	Hasil Pemeriksaan Treadmill	RMHasilPemeriksaanTreadmill	ya	formulir	tulis ada
+M	btnHasilPemeriksaanSlitLamp	Hasil Pemeriksaan Slit Lamp	RMHasilPemeriksaanSlitLamp	ya	formulir	tulis ada
+M	btnHasilPemeriksaanOCT	Hasil Pemeriksaan OCT	RMHasilPemeriksaanOCT	ya	formulir	tulis ada
+M	btnHasilPemeriksaanECHO	Hasil Pemeriksaan ECHO	RMHasilPemeriksaanEcho	ya	formulir	tulis ada
+M	btnHasilPemeriksaanECHOPediatrik	Hasil Pemeriksaan ECHO Pediatrik	RMHasilPemeriksaanEchoPediatrik	ya	formulir	tulis ada
+M	btnHasilEndoskopiFaringLaring	Hasil Endoskopi Faring/Laring	RMHasilEndoskopiFaringLaring	ya	formulir	tulis ada
+M	btnHasilEndoskopiHidung	Hasil Endoskopi Hidung	RMHasilEndoskopiHidung	ya	formulir	tulis ada
+M	btnHasilEndoskopiTelinga	Hasil Endoskopi Telinga	RMHasilEndoskopiTelinga	ya	formulir	tulis ada
 M	btnPenilaianTambahanGeriatri	Pengkajian Tambahan Pasien Geriatri	RMPenilaianTambahanGeriatri	ya	formulir	tulis ada
 M	btnPenilaianTambahanBunuhDiri	Pengkajian Tambahan Bunuh Diri	RMPenilaianTambahanBunuhDiri	ya	formulir	tulis ada
 M	btnPenilaianTambahanPerilakuKekerasan	Pengkajian Tambahan Perilaku Kekerasan	RMPenilaianTambahanPerilakuKekerasan	ya	formulir	tulis ada
@@ -903,7 +903,7 @@ M	btnPenilaianUlangNyeri	Pengkajian Ulang Nyeri	RMPenilaianUlangNyeri	ya	formuli
 M	btnIntervensiNyeriFarmakologi	Intervensi Nyeri Farmakologi	RMDataIntervensiNyeriFarmakologi	ya	formulir	tulis ada
 M	btnIntervensiNyeriNonFarmakologi	Intervensi Nyeri Non Farmakologi	RMDataIntervensiNyeriNonFarmakologi	ya	formulir	tulis ada
 M	btnPenilaianRisikoDekubitus	Pengkajian Risiko Dekubitus	RMPenilaianRisikoDekubitus	ya	formulir	tulis ada
-M	btnLayananKedokteranFisikRehabilitasi	Layanan Kedokteran Fisik & Rehabilitasi	RMLayananKedokteranFisikRehabilitasi	ya	formulir	tulis sebagian
+M	btnLayananKedokteranFisikRehabilitasi	Layanan Kedokteran Fisik & Rehabilitasi	RMLayananKedokteranFisikRehabilitasi	ya	formulir	tulis ada
 M	btnLayananProgramKFR	Layanan Program KFR	RMLayananProgramKFR	ya	baca saja	tulis ada
 M	btnUjiFungsiKFR	Uji Fungsi/Prosedur KFR	RMUjiFungsiKFR	ya	formulir	tulis ada
 M	btnDokumentasiTindakanESWL	Dokumentasi Tindakan ESWL	RMHasilTindakanESWL	ya	formulir	tulis ada
@@ -957,9 +957,9 @@ M	btnAdmisiSkoringTOLAC	Admisi & Skoring TOLAC	RMAdmisiSkoringTOLAC	ya	formulir	
 M	btnMonitoringTOLAC	Monitoring Selama TOLAC	RMDataMonitoringTOLAC	ya	formulir	tulis ada
 M	btnHasilPersalinanTOLAC	Resume Hasil Persalinan TOLAC	RMHasilPersalinanTOLAC	ya	formulir	tulis ada
 M	btnLaporanTindakan	Laporan Tindakan Medis	RMLaporanTindakan	ya	formulir	tulis ada
-N	btnPengambilanUTD2	Pengambilan BHP Medis	DlgCariPengambilanUTD	ya	baca saja	tulis sebagian
+N	btnPengambilanUTD2	Pengambilan BHP Medis	DlgCariPengambilanUTD	ya	master	tulis ada
 N	btnUTDMedisRusak	BHP Medis Rusak	UTDMedisRusak	ya	khusus	tulis ada
-N	btnPengambilanPenunjangUTD2	Pengambilan BHP Non Medis	IPSRSCariPengambilanPenunjangUTD	ya	baca saja	tulis sebagian
+N	btnPengambilanPenunjangUTD2	Pengambilan BHP Non Medis	IPSRSCariPengambilanPenunjangUTD	ya	master	tulis ada
 N	btnUTDPenunjangRusak	BHP Non Medis Rusak	UTDPenunjangRusak	ya	khusus	tulis ada
 N	btnUTDKomponenDarah	Komponen Darah	UTDKomponenDarah	ya	master	tulis ada
 N	btnPendonorDarah	Pendonor Darah	UTDPendonor	ya	master	tulis ada
@@ -1133,11 +1133,11 @@ Q	btnPengarangPerpustakaan	Pengarang/Penulis	PerpustakaanPengarang	ya	master	tul
 Q	btnPenerbitPerpustakaan	Penerbit Koleksi	PerpustakaanPenerbit	ya	master	tulis ada
 Q	btnKoleksiPerpustakaan	Koleksi Perpustakaan	PerpustakaanKoleksi	ya	master	tulis ada
 Q	btnInventarisPerpustakaan	Inventaris Perpustakaan	PerpustakaanInventaris	ya	master	tulis ada
-Q	btnPengaturanPeminjamanPerpustakaan	Pengaturan Peminjaman	PerpustakaanPengaturanPeminjaman	ya	master	tulis sebagian
+Q	btnPengaturanPeminjamanPerpustakaan	Pengaturan Peminjaman	PerpustakaanPengaturanPeminjaman	ya	master	tulis ada
 Q	btnDendaPerpustakaan	Denda Perpustakaan	PerpustakaanDenda	ya	master	tulis ada
 Q	btnAnggotaPerpustakaan	Anggota Perpustakaan	PerpustakaanAnggota	ya	master	tulis ada
-Q	btnPeminjamanPerpustakaan	Peminjaman Koleksi Perpustakaan	PerpustakaanSirkulasi	ya	baca saja	tulis sebagian
-Q	btnBayarDendaPerpustakaan	Bayar Denda Perpustakaan	PerpustakaanBayarDenda	ya	baca saja	hanya baca
+Q	btnPeminjamanPerpustakaan	Peminjaman Koleksi Perpustakaan	PerpustakaanSirkulasi	ya	master	tulis ada
+Q	btnBayarDendaPerpustakaan	Bayar Denda Perpustakaan	PerpustakaanBayarDenda	ya	master	tulis ada
 Q	btnEbookPerpustakaan	Data Koleksi Ebook	PerpustakaanEbook	tidak	master	tanpa data
 Q	btnPenelitianPerpustakaan	Koleksi Penelitian	PerpustakaanPenelitian	tidak	master	tanpa data
 Q	btnCariEbook	Cari Koleksi Ebook	PerpustakaanCariEbook	tidak	baca saja	tanpa data
@@ -1151,7 +1151,7 @@ R	btnPCRAICRAIdentifikasiRisikoKeselamatan	Identifikasi Risiko Keselamatan PCRA	
 R	btnPCRAICRAIdentifikasiRisikoKebakaran	Identifikasi Risiko Kebakaran PCRA	PCRAICRAIdentifikasiRisikoKebakaran	ya	master	tulis ada
 R	btnPCRAICRAIdentifikasiRisikoUtilitas	Identifikasi Risiko Utilitas PCRA	PCRAICRAIdentifikasiRisikoUtilitas	ya	master	tulis ada
 R	btnPCRAICRAPersyaratanHarusDipenuhi	Persyaratan Harus Dipenuhi PCRA	PCRAICRAPersyaratanHarusDipenuhi	ya	master	tulis ada
-R	btnPCRAICRAPengkajianRisikoPraKonstruksi	Pengkajian Risiko Pra Konstruksi/PCRA	PCRAICRAPengkajianRisikoPraKonstruksi	ya	baca saja	hanya baca
+R	btnPCRAICRAPengkajianRisikoPraKonstruksi	Pengkajian Risiko Pra Konstruksi/PCRA	PCRAICRAPengkajianRisikoPraKonstruksi	ya	master	tulis ada
 S	btnSatuan	Satuan Barang	DlgSatuan	ya	master	tulis ada
 S	btnSuplierToko	Suplier Toko	TokoSuplier	ya	master	tulis ada
 S	btnJenisToko	Jenis Barang Toko	TokoJenis	ya	master	tulis ada
@@ -1169,7 +1169,7 @@ S	btnReturKeSuplierToko	Retur Ke Suplier Toko	TokoReturBeli	ya	khusus	tulis ada
 S	btnReturJualToko	Retur Jual Toko	TokoReturJual	ya	khusus	tulis ada
 S	btnReturPiutangToko	Retur Piutang Toko	TokoReturPiutang	ya	khusus	tulis ada
 S	btnHutangToko	Hutang Toko	KeuanganHutangToko	ya	baca saja	hanya baca
-S	btnBayarPesanToko	Bayar Pesan Toko	KeuanganBayarPesanToko	ya	baca saja	hanya baca
+S	btnBayarPesanToko	Bayar Pesan Toko	KeuanganBayarPesanToko	ya	khusus	hanya baca
 S	btnPendapatanHarianToko	Pendapatan Harian Toko	TokoPendapatanHarian	tidak	baca saja	baca ada
 S	btnPenjualanHarianToko	Penjualan Harian Toko	TokoPenjualanHarian	tidak	baca saja	baca ada
 S	btnPiutangHarianToko	Piutang Harian Toko	TokoPiutangHarian	tidak	baca saja	baca ada
@@ -1193,33 +1193,33 @@ T	btnZISTernakPenerimaDankes	Ternak Penerima Dankes	ZISTernakPenerimaDankes	ya	m
 T	btnZISJenisSimpananPenerimaDankes	Jenis Simpanan Penerima Dankes	ZISJenisSimpananPenerimaDankes	ya	master	tulis ada
 T	btnZISKategoriAsnafPenerimaDankes	Kategori Asnaf Penerima Dankes	ZISKategoriAsnafPenerimaDankes	ya	master	tulis ada
 T	btnZISPatologisPenerimaDankes	Patologis Penerima Dankes	ZISPatologisPenerimaDankes	ya	master	tulis ada
-U	btnSetupAplikasi	Set Aplikasi	DlgSetAplikasi	ya	khusus	hanya baca
+U	btnSetupAplikasi	Set Aplikasi	DlgSetAplikasi	ya	khusus	tulis ada
 U	btnAdmin	Set Admin	DlgAdmin	ya	khusus	tulis ada
-U	btnSetPenjab	Set P.J. Unit Penunjang	DlgSetPenjabLab	ya	master	tulis sebagian
-U	btnSetupOtoLokasi	Set Oto Lokasi	DlgSetOtoLokasi	ya	master	tulis sebagian
-U	btnSetupJamInap	Set Kamar Inap	DlgSetKamarInap	ya	master	tulis sebagian
+U	btnSetPenjab	Set P.J. Unit Penunjang	DlgSetPenjabLab	ya	master	tulis ada
+U	btnSetupOtoLokasi	Set Oto Lokasi	DlgSetOtoLokasi	ya	master	tulis ada
+U	btnSetupJamInap	Set Kamar Inap	DlgSetKamarInap	ya	master	tulis ada
 U	btnSetHargaKamar	Set Harga Kamar	DlgSetHargaKamar	ya	master	tulis ada
-U	btnSetupEmbalase	Set Embalase & Tuslah	DlgSetEmbalase	ya	master	tulis sebagian
+U	btnSetupEmbalase	Set Embalase & Tuslah	DlgSetEmbalase	ya	master	tulis ada
 U	btnUser	Set User	DlgUser	ya	khusus	tulis ada
 U	btnEEksekutif	Set E-Eksekutif	DlgEEksekutif	ya	khusus	tulis ada
-U	btnTracker	Tracker Login	DlgPenelusuranLogin	ya	khusus	tulis sebagian
+U	btnTracker	Tracker Login	DlgPenelusuranLogin	ya	khusus	tulis ada
 U	btnVakum	Vakum Table	DlgVakum	tidak	khusus	tanpa data
 U	btnDisplay	Display Antrian Registrasi & Poli	DlgRunTeks	ya	khusus	tulis ada
 U	btnDisplayApotek	Display Antrian Apotek	DlgRunTeksApotek	ya	khusus	tulis ada
-U	btnSetupHarga	Set Harga Obat	DlgSetHarga	ya	master	tulis sebagian
+U	btnSetupHarga	Set Harga Obat	DlgSetHarga	ya	master	tulis ada
 U	btnSetObatRalan	Set Obat Ralan	DlgSetHargaObatRalan	ya	master	tulis ada
 U	btnSetObatRanap	Set Obat Ranap	DlgSetHargaObatRanap	ya	master	tulis ada
-U	btnSetupTarif	Set Penggunaan Tarif	DlgSetTarif	ya	master	tulis sebagian
+U	btnSetupTarif	Set Penggunaan Tarif	DlgSetTarif	ya	master	tulis ada
 U	btnSetOtoRalan	Set Oto Ralan	DlgSetOtoRalan	ya	master	tulis ada
 U	btnSetBiayaHarian	Biaya Harian	DlgBiayaHarian	ya	master	tulis ada
 U	btnSetBiayaMasukSekali	Biaya Masuk Sekali	DlgBiayaSekaliMasuk	ya	master	tulis ada
-U	btnSetupRM	Set RM	DlgSetRM	ya	master	tulis sebagian
-U	btnSetupNota	Set Billing	DlgSetNota	ya	master	tulis sebagian
+U	btnSetupRM	Set RM	DlgSetRM	ya	master	tulis ada
+U	btnSetupNota	Set Billing	DlgSetNota	ya	master	tulis ada
 U	btnClosingKasir	Closing Kasir	DlgClosingKasir	ya	master	tulis ada
-U	btnKeterlambatanPresensi	Set Keterlambatan Presensi	DlgSetKeterlambatan	ya	master	tulis sebagian
+U	btnKeterlambatanPresensi	Set Keterlambatan Presensi	DlgSetKeterlambatan	ya	master	tulis ada
 U	btnSetInputParsial	Set Input Parsial	DlgSetInputParsial	ya	master	tulis ada
 U	btnPasswordAsuransi	Password BPJS	DlgPasswordBPJS	ya	khusus	bridging
-U	btnSetHargaToko	Set Harga Toko	DlgSetHargaToko	ya	master	tulis sebagian
+U	btnSetHargaToko	Set Harga Toko	DlgSetHargaToko	ya	master	tulis ada
 U	btnJamDietPasien	Jam Diet Pasien	DlgJamDietPasien	ya	master	tulis ada
 U	btnRuangOperasi	Ruang Operasi	DlgRuangOperasi	ya	master	tulis ada
 U	btnSetResepPerCaraBayar	Set Resep Per Cara Bayar	DlgSetResepPerCaraBayar	ya	master	tulis ada

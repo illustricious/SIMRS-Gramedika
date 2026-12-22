@@ -274,6 +274,14 @@ public class KhanzaAkunRepository(DatabaseSettings settings)
 
     // ---------------------------------------------------------------- tracker
 
+    /// <summary>Mengosongkan riwayat login, seperti Hapus di DlgPenelusuranLogin. Pemanggil membatasi ke Admin Utama.</summary>
+    public async Task<int> HapusTrackerAsync(CancellationToken ct = default)
+    {
+        await using var conn = await OpenAsync(ct);
+        await using var cmd = Cmd(conn, "DELETE FROM tracker");
+        return await cmd.ExecuteNonQueryAsync(ct);
+    }
+
     // Rows are written at login by LegacyKhanzaAuthService.TrackAsync.
     public async Task<IReadOnlyList<KhanzaTrackerRow>> ListTrackerAsync(DateOnly from, DateOnly to, string? cari, CancellationToken ct = default)
     {

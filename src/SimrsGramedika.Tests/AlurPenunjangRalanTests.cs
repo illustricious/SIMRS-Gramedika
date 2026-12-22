@@ -60,7 +60,7 @@ public sealed class AlurPenunjangRalanTests
             SimrsGramedika.Data.Master.SepBpjsReport.SuratKontrol, rawat, "")).S("no_surat"));
         Assert.Equal("R-UJI", Assert.Single(await laporan.RunForVisitAsync(
             SimrsGramedika.Data.Master.SepBpjsReport.RujukanKeluar, rawat, "")).S("no_rujukan"));
-        var user = new AuthenticatedUser { UserId = "AUTH", Permissions = new HashSet<string> { "resep_dokter", "permintaan_lab", "permintaan_radiologi", "data_resume_pasien" } };
+        var user = new AuthenticatedUser { UserId = "AUTH", Permissions = new HashSet<string> { "resep_dokter", "resep_luar", "permintaan_lab", "permintaan_radiologi", "data_resume_pasien" } };
         var denied = new AuthenticatedUser { UserId = "AUTH" };
         await Assert.ThrowsAsync<InvalidOperationException>(() => new OrderRalanService(settings, rawat, rm, denied, JenisOrderRalan.Resep).CariAsync(""));
         await Assert.ThrowsAsync<InvalidOperationException>(() => new ResumeRalanService(settings, rawat, rm, denied).MuatAsync());
@@ -301,5 +301,19 @@ public sealed class AlurPenunjangRalanTests
         Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM permintaan_pemeriksaan_radiologi WHERE noorder=@p0", noRadBaru));
         var wrongPatient = new OrderRalanService(settings, rawat, "RM-LAIN", user, JenisOrderRalan.Resep);
         await Assert.ThrowsAsync<InvalidOperationException>(() => wrongPatient.SimpanAsync([obat with { Jumlah = 1, Aturan = "Uji" }], "", ""));
+
+        // Resep luar: tabel sendiri, nomor RL, tidak masuk antrean resep Farmasi.
+        var sebelum = await db.CountAsync("SELECT COUNT(*) FROM resep_obat");
+        var luar = new OrderRalanService(settings, rawat, rm, user, JenisOrderRalan.ResepLuar);
+        var noLuar = await luar.SimpanAsync([obat with { Jumlah = 2, Aturan = "Uji" }], "", "", racikan: [racik]);
+        Assert.StartsWith("RL", noLuar);
+        Assert.Equal(sebelum, await db.CountAsync("SELECT COUNT(*) FROM resep_obat"));
+        Assert.Equal(2, (await luar.RiwayatAsync()).Count);
+        var drafLuar = await luar.MuatOrderAsync(noLuar);
+        await luar.UbahAsync(drafLuar, [obat with { Jumlah = 4, Aturan = "Uji" }], "", "");
+        Assert.Equal(4, await db.CountAsync("SELECT jml FROM resep_luar_obat WHERE no_resep=@p0", noLuar));
+        Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM resep_luar_racikan_detail"));
+        await luar.BatalkanAsync(noLuar);
+        Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM resep_luar"));
     }
 }

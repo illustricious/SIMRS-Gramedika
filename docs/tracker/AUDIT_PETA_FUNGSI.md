@@ -156,3 +156,20 @@ Pembaruan sisa Inventaris Aset: `PengajuanInventaris` (form dengan Setujui/Tolak
 Pembaruan UTD: `UTDDonor`, `UTDCekalDarah`, `UTDPemisahanDarah` (`UtdDonorView`, `UtdService`), `UTDMedisRusak`, `UTDPenunjangRusak` (`UtdRusakView`), dan `UTDStokDarah` (form `MasterSpec`). Beda dari Java: satu transaksi; stok BHP UTD tidak boleh minus; donasi dengan uji saring reaktif tidak bisa dipisah menjadi komponen (dasar: WHO, *Screening donated blood for transfusion-transmissible infections*, 2009: darah reaktif tidak dipakai); donor yang sudah dipisah/dicekal dan kantong yang sudah diambil tidak bisa dihapus; status Diambil hanya lewat penyerahan. Seperti Java, pencekalan tidak otomatis memusnahkan kantong; layar memperingatkan bila masih ada. Belum: cetak. Uji: suite `UTD`.
 
 Pembaruan Penyerahan Darah: `UTDPenyerahanDarah` dan verifikasi/batal `UTDCariPenyerahanDarah` (`UtdPenyerahanService`, `UtdPenyerahanView`). Seperti Java: jurnal sebesar jumlah harga kantong (PPN hanya di nota), verifikasi kasir menurut `set_nota`. Beda dari Java: satu transaksi; kantong kadaluarsa atau dari donor yang dicekal ditolak (dasar: WHO, darah kadaluarsa/reaktif tidak ditransfusikan); stok BHP tidak boleh minus; batal memakai jurnal asal.
+
+Pembaruan batch penutup celah (22 Desember 2026). Beda yang disengaja dari Java:
+
+- Data rujukan dan "Data Sampah" (`ReferensiTerkait`): hapus permanen ditolak bila data masih dirujuk tabel lain (Java ikut menghapus lewat CASCADE).
+- Batal transaksi gudang farmasi (`FarmasiBatalService`): faktur yang sudah diretur atau dibayar ditolak, dan stok tidak boleh minus.
+- Batal keuangan: jurnal dibalik dari jurnal aslinya (`JurnalPoster.BalikAsync`), bukan disusun ulang dari `set_akun` saat ini. Piutang jasa perusahaan yang sudah dicicil tidak bisa dihapus. Status faktur titip dihitung dari pembayarannya. Uraian jurnal bayar pesanan toko "BARANG TOKO" (Java: "BARANG NON MEDIS").
+- Pembayaran JM lewat Host-to-Host Bank Mandiri dibatalkan di Khanza, bukan di sini.
+- Hapus riwayat login hanya untuk Admin Utama.
+- Perpustakaan: masa berlaku anggota, batas pinjam, dan ketersediaan eksemplar diperiksa; pinjaman yang belum kembali tidak bisa dihapus.
+- Booking MCU perusahaan: registrasi mengikuti aturan registrasi Gramedika (termasuk kuota jadwal dokter bila diaktifkan) dengan biaya registrasi 0 seperti Khanza. Nomor booking dari konfirmasi pasien baru memuat tanggal (`MCUyyyyMMdd0001`) karena nomor Khanza berulang antar tanggal.
+
+Yang sengaja belum dibuat:
+
+- Bridging (BPJS/PCare, Apotek BPJS, SatuSehat, Inhealth, bank, LIS, PACS, Dukcapil): butuh layanan luar, sebagian memindahkan uang.
+- Unggah bukti (`bukti_*`): berkasnya diunggah lewat web Khanza.
+- `RMPelaporanEfekSampingObat`: tidak pernah dibuka dari mana pun di Java.
+- Hapus baris `bayar_*` di `DlgKasirRalan`: hanya lewat "Hapus Semua", yang menghapus seluruh kunjungan beserta data tagihan dan medisnya. Menunggu keputusan pemilik.

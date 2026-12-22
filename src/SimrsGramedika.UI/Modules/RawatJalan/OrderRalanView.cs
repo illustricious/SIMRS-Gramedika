@@ -37,13 +37,14 @@ internal sealed class OrderRalanView : UserControl
     private readonly Button _kirim, _batalUbah;
 
     private bool Resep => _jenis == JenisOrderRalan.Resep;
+    private readonly CheckBox _luar = new() { Content = "Resep luar (ditebus di luar RS)", IsVisible = false };
     private OrderRalanService Service => new(_settings, _noRawat, _noRm, _user,
         _jenis == JenisOrderRalan.LabPk ? _kategori.SelectedIndex switch
         {
             1 => JenisOrderRalan.LabPa,
             2 => JenisOrderRalan.LabMb,
             _ => JenisOrderRalan.LabPk
-        } : _jenis, _ranap);
+        } : Resep && _luar.IsChecked == true ? JenisOrderRalan.ResepLuar : _jenis, _ranap);
 
     public OrderRalanView(string noRawat, string noRm, AuthenticatedUser user, JenisOrderRalan jenis, bool ranap = false,
         bool salinResep = false)
@@ -59,7 +60,13 @@ internal sealed class OrderRalanView : UserControl
             SelesaiUbah();
             await MuatAsync();
         });
-        var input = Resep ? Ui.Bar(_jumlah, _aturan) : Ui.Bar(_diagnosa, _informasi);
+        _luar.IsVisible = Resep && !ranap && !salinResep && user.HasPermission("resep_luar");
+        _luar.IsCheckedChanged += async (_, _) => await JalankanAsync(async () =>
+        {
+            SelesaiUbah();
+            await MuatAsync();
+        });
+        var input = Resep ? Ui.Bar(_jumlah, _aturan, _luar) : Ui.Bar(_diagnosa, _informasi);
         if (!Resep && jenis == JenisOrderRalan.LabPk)
         {
             var bahan = Ui.Btn("Bahan PA", async (_, _) => await JalankanAsync(async () => { await IsiBahanPaAsync(); }));

@@ -123,4 +123,36 @@ public sealed class TitipFakturRepository(DatabaseSettings settings)
         });
         return nomor;
     }
+
+    public async Task<List<Row>> TagihanAsync(TitipFakturJenis jenis, AuthenticatedUser user, string? cari)
+    {
+        Izin(jenis, user);
+        await using var db = await Db.OpenAsync(settings);
+        return await db.QueryAsync($"""
+            SELECT t.no_tagihan,t.tanggal,p.nama,t.keterangan,t.status,
+                   (SELECT COUNT(*) FROM `{jenis.Detail}` d WHERE d.no_tagihan=t.no_tagihan) AS faktur
+            FROM `{jenis.Titip}` t LEFT JOIN petugas p ON p.nip=t.nip
+            WHERE @p0='' OR CONCAT_WS(' ',t.no_tagihan,p.nama,t.keterangan,t.status) LIKE CONCAT('%',@p0,'%')
+            ORDER BY t.tanggal DESC,t.no_tagihan DESC LIMIT 1000
+            """, (cari ?? "").Trim());
+    }
+
+    /// <summary>Hapus tagihan yang belum dibayar; status faktur dihitung dari pembayarannya (Khanza selalu "Belum Lunas").</summary>
+    public async Task BatalAsync(TitipFakturJenis jenis, AuthenticatedUser user, string noTagihan)
+    {
+        Izin(jenis, user);
+        await using var db = await Db.OpenAsync(settings);
+        await db.BeginAsync();
+        var h = await db.FirstAsync($"SELECT status FROM `{jenis.Titip}` WHERE no_tagihan=@p0 FOR UPDATE", noTagihan)
+            ?? throw new InvalidOperationException("Tagihan tidak ditemukan. Muat ulang daftar.");
+        if (h.S("status") != "Ditagihkan") throw new InvalidOperationException("Tagihan sudah dibayar dan tidak dapat dihapus.");
+        await db.ExecAsync($"""
+            UPDATE `{jenis.Order}` o JOIN `{jenis.Detail}` d ON d.no_faktur=o.no_faktur
+            SET o.status=IF((SELECT COALESCE(SUM(b.besar_bayar),0) FROM `{jenis.Pay}` b WHERE b.no_faktur=o.no_faktur)>0,'Belum Lunas','Belum Dibayar')
+            WHERE d.no_tagihan=@p0 AND o.status='Titip Faktur'
+            """, noTagihan);
+        await db.ExecAsync($"DELETE FROM `{jenis.Detail}` WHERE no_tagihan=@p0", noTagihan);
+        await db.ExecAsync($"DELETE FROM `{jenis.Titip}` WHERE no_tagihan=@p0", noTagihan);
+        await db.CommitAsync();
+    }
 }

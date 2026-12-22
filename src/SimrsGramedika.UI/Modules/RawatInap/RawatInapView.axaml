@@ -134,6 +134,7 @@
                                     <MenuItem Name="PermintaanLabButton" Header="Permintaan Lab" Click="OnPermintaanLabClick" />
                                     <MenuItem Name="PermintaanRadButton" Header="Permintaan Radiologi" Click="OnPermintaanRadClick" />
                                     <MenuItem Name="FormulirButton" Header="Formulir Rekam Medis" Click="OnFormulirClick" />
+                                    <MenuItem Name="PermintaanStokButton" Header="Permintaan Stok Obat Pasien" Click="OnPermintaanStokClick" />
                                     <MenuItem Name="BuatResepPulangButton" Header="Buat Resep Pulang" Click="OnBuatResepPulangClick" />
                                     <MenuItem Name="ResepPulangButton" Header="Status Resep Pulang" Click="OnResepPulangClick" />
                                     <MenuItem Name="ResumePulangButton" Header="Resume Pulang" Click="OnResumePulangClick" />

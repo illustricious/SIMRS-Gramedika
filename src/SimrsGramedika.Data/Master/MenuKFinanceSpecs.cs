@@ -24,7 +24,7 @@ public static class MenuKFinanceSpecs
     {
         ["btnPengaturanRekening"] = R("Pengaturan Rekening", AccountSettingsSql(),
             [("tabel", "Tabel Pengaturan"), ("pengaturan", "Pengaturan"), ("kd_rek", "Kode Rekening"), ("nm_rek", "Nama Rekening")],
-            hint: "Peta rekening akuntansi yang dipakai transaksi. Ubah pemetaan di Khanza; transaksi Avalonia membaca nilai ini saat memposting jurnal.",
+            hint: "Peta rekening akuntansi yang dipakai transaksi. Ubah lewat tombol akun di bawah; transaksi membaca nilai ini saat memposting jurnal.",
             period: ReportPeriod.None),
         ["btnSaldoAkunPerBulan"] = R("Saldo Akun Per Bulan", """
             SELECT DATE_FORMAT(j.tgl_jurnal,'%Y-%m') AS bulan,d.kd_rek,r.nm_rek,r.balance,SUM(d.debet) AS debet,SUM(d.kredit) AS kredit,

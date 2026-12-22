@@ -32,6 +32,7 @@
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <Button Content="Tes Koneksi Aktif" Click="OnTestConnectionClick" />
                     <Button Content="Kelola Koneksi Database..." Click="OnKoneksiClick" />
+                    <Button Content="Identitas Instansi..." Click="OnInstansiClick" />
                 </StackPanel>
 
                 <TextBlock Text="Farmasi (pengganti AKTIFKANBATCHOBAT &amp; HPPFARMASI di database.xml)" FontWeight="Medium" Margin="0,12,0,0"

@@ -110,6 +110,10 @@ public sealed class PiutangJasaPerusahaanTests
         Assert.Equal(3908, (await db.FirstAsync("SELECT sisapiutang FROM piutang_jasa_perusahaan WHERE no_piutang=@p0", no))!.D("sisapiutang"));
         Assert.Equal(3908, await NetAsync("PIU"));
         Assert.Equal(0, await NetAsync("KAS"));
+
+        await repo.HapusAsync(user, no);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => repo.HapusAsync(user, no));
+        Assert.Equal(0, await NetAsync("PIU"));
         Assert.Equal(0, await db.CountAsync("SELECT COUNT(*) FROM (SELECT no_jurnal FROM detailjurnal GROUP BY no_jurnal HAVING SUM(debet)<>SUM(kredit)) x"));
     }
 }

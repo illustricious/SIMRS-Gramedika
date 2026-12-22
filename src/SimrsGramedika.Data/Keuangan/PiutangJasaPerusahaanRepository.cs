@@ -140,6 +140,24 @@ public sealed class PiutangJasaPerusahaanRepository(DatabaseSettings settings)
         return nomor;
     }
 
+    /// <summary>Hapus piutang yang belum dicicil sama sekali, dengan jurnal balik.</summary>
+    public async Task HapusAsync(AuthenticatedUser user, string noPiutang)
+    {
+        Izin(user, PermPiutang);
+        await using var db = await Db.OpenAsync(settings);
+        await db.BeginAsync();
+        var h = await db.FirstAsync("SELECT status,totalpiutang,sisapiutang FROM piutang_jasa_perusahaan WHERE no_piutang=@p0 FOR UPDATE", noPiutang)
+            ?? throw new InvalidOperationException("Piutang tidak ditemukan. Muat ulang daftar.");
+        // Khanza hanya menolak yang sudah lunas; yang sudah dicicil juga ditolak supaya jurnal cicilan tidak yatim.
+        if (h.S("status") != "Belum Lunas" || Math.Abs(h.D("totalpiutang") - h.D("sisapiutang")) > 0.005
+            || await db.CountAsync("SELECT COUNT(*) FROM bayar_piutang_jasa_perusahaan WHERE no_piutang=@p0", noPiutang) > 0)
+            throw new InvalidOperationException("Piutang sudah dibayar sebagian atau lunas; batalkan pembayarannya dulu.");
+        await JurnalPoster.BalikAsync(db, noPiutang, $"PEMBATALAN PIUTANG JASA PERUSAHAAN {noPiutang}, OLEH {user.KodeLegacy}");
+        await db.ExecAsync("DELETE FROM detail_piutang_jasa_perusahaan WHERE no_piutang=@p0", noPiutang);
+        await db.ExecAsync("DELETE FROM piutang_jasa_perusahaan WHERE no_piutang=@p0", noPiutang);
+        await db.CommitAsync();
+    }
+
     public async Task<List<Row>> DaftarBayarAsync(AuthenticatedUser user, DateTime dari, DateTime sampai, string? cari)
     {
         Izin(user, PermBayar);

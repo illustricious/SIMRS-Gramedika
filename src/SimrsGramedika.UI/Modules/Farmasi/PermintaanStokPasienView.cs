@@ -36,7 +36,7 @@ public class PermintaanStokPasienView : PageView
             {
                 Ui.Hint("Rincian permintaan terpilih:"),
                 _detail,
-                Ui.Bar(Ui.L("Ambil dari Depo"), _depo, Ui.Btn("Validasi & Buat Stok Pasien", async (_, _) => await ValidasiAsync()), Ui.Btn("Hapus Permintaan", async (_, _) => await HapusAsync())),
+                Ui.Bar(Ui.L("Ambil dari Depo"), _depo, Ui.Btn("Validasi & Buat Stok Pasien", async (_, _) => await ValidasiAsync()), Ui.Btn("Ubah Permintaan", async (_, _) => await UbahAsync()), Ui.Btn("Hapus Permintaan", async (_, _) => await HapusAsync())),
             },
         };
         var body = new DockPanel();
@@ -47,6 +47,19 @@ public class PermintaanStokPasienView : PageView
         body.Children.Add(_grid);
         Build("Permintaan Stok Obat Pasien", body,
             "Validasi mengambil stok dari depo terpilih (batch kadaluarsa terdekat dulu), membuat Stok Obat Pasien dengan jadwal jam dari dokter, dan menandai permintaan \"Sudah\".");
+    }
+
+    private async Task UbahAsync()
+    {
+        if (((_grid.SelectedItem as GridRow)?.Tag as Row) is not { } row) { Ui.Err(StatusText, "Pilih permintaan di daftar dulu."); return; }
+        if (SimrsGramedika.Core.Auth.AppSession.CurrentUser is not { } user || !user.HasPermission(PermintaanStokInput.Izin))
+        { Ui.Err(StatusText, "Akun tidak memiliki hak permintaan stok obat pasien."); return; }
+        if (TopLevel.GetTopLevel(this) is not Window owner) return;
+        var form = new RawatInap.PermintaanStokPasienWindow(row.S("no_rawat"), $"{row.S("nm_pasien")} · No. Rawat {row.S("no_rawat")}", user, row.S("no_permintaan"));
+        await form.ShowDialog(owner);
+        if (!form.Saved) return;
+        await ReloadListAsync();
+        Ui.Ok(StatusText, $"Permintaan {form.Nomor} diperbarui.");
     }
 
     public override async Task ReloadAsync()

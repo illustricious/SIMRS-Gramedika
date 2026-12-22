@@ -168,6 +168,14 @@ public class MasterRepository(DatabaseSettings settings)
         return spec.Fields.FirstOrDefault(f => f.AutoKey) is { } auto ? Convert.ToString(v[auto.Column]) : null;
     }
 
+    /// <summary>Menghapus pengaturan satu baris, seperti tombol Hapus di jendela Set Khanza.</summary>
+    public async Task DeleteSingletonAsync(MasterSpec spec)
+    {
+        if (!spec.Singleton || !spec.CanDelete) throw new InvalidOperationException("Pengaturan ini tidak dapat dihapus.");
+        await using var db = await Db.OpenAsync(settings);
+        await db.ExecAsync($"DELETE FROM `{spec.Table}`");
+    }
+
     public async Task DeleteAsync(MasterSpec spec, Dictionary<string, object?> keys)
     {
         var k = keys.Keys.ToList();
