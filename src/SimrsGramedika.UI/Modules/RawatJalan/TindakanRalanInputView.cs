@@ -74,7 +74,7 @@ internal sealed class TindakanRalanInputView : UserControl
         _dokter.PlaceholderText = "Pilih dokter";
         _petugas.PlaceholderText = "Pilih petugas";
         _layout = new Grid { RowDefinitions = new("Auto,Auto,*,Auto,Auto"), RowSpacing = 8, Margin = new Thickness(12) };
-        var controls = new Control[] { Ui.Title(asal is null ? "Input Tindakan" : $"Ubah Tindakan {asal.Kode} — pilih tarif pengganti"), form, _tarif, Ui.Bar(_simpan, _total), _status };
+        var controls = new Control[] { Ui.Title(asal is null ? "Input Tindakan" : $"Ubah Tindakan {asal.Kode}, pilih tarif pengganti"), form, _tarif, Ui.Bar(_simpan, _total), _status };
         for (var i = 0; i < controls.Length; i++)
         {
             Grid.SetRow(controls[i], i);

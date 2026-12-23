@@ -130,7 +130,7 @@ public class LogistikStokKeluarView : PageView
         foreach (var b in terisi) _items.Add(b);
         foreach (var b in list.Where(b => terisi.All(t => t.Item.Kode != b.Kode))) _items.Add(new Baris(b));
         UpdateTotal();
-        Ui.Info(StatusText, list.Count == 500 ? "500 barang pertama — persempit pencarian." : $"{list.Count} barang");
+        Ui.Info(StatusText, list.Count == 500 ? "500 barang pertama, persempit pencarian." : $"{list.Count} barang");
     });
 
     private async Task MuatPermintaanAsync()

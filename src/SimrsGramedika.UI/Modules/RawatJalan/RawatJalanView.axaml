@@ -166,8 +166,8 @@
                             </Button.Flyout>
                         </Button>
                         <TextBlock Name="QueueCountText" Text="0 kunjungan" Classes="pageSubtitle" VerticalAlignment="Center" />
+                        <Button Name="PageFooter" Content="Keluar" Classes="navigasi" Click="OnBackClick" />
                     </WrapPanel>
-                    <Button Name="PageFooter" Grid.Column="1" Content="Keluar" Click="OnBackClick" VerticalAlignment="Bottom" />
                 </Grid>
             </StackPanel>
         </Border>

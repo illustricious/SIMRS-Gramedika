@@ -14,7 +14,7 @@ public sealed class TiketLoketWindow : GramedikaWindow
 {
     private readonly DatabaseSettings _settings;
     private readonly TiketLoketRepository _repo;
-    private readonly TextBlock _nomor = new() { Text = "—", FontSize = 80, FontWeight = Avalonia.Media.FontWeight.Bold, TextAlignment = TextAlignment.Center };
+    private readonly TextBlock _nomor = new() { Text = "-", FontSize = 80, FontWeight = Avalonia.Media.FontWeight.Bold, TextAlignment = TextAlignment.Center };
     private readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center };
     private readonly Button _ambil = new() { Content = "Ambil & Cetak Tiket", IsEnabled = false };
     private readonly Button _ulang = new() { Content = "Cetak Ulang Tiket Terakhir", IsEnabled = false };
@@ -45,7 +45,7 @@ public sealed class TiketLoketWindow : GramedikaWindow
             var kop = await KopInstansi.MuatAsync(_settings);
             var tiket = await _repo.AmbilAsync();
             _terakhir = tiket;
-            _nomor.Text = "—";
+            _nomor.Text = "-";
             _status.Text = $"Tiket {tiket.Nomor} tersimpan. Pilih Cetak Ulang jika PDF gagal dibuka.";
             BukaPdf(tiket, kop);
             _status.Text = $"Tiket {tiket.Nomor} tersimpan. Cetak PDF dari penampil.";

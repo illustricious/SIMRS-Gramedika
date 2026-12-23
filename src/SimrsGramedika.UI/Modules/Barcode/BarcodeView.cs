@@ -232,6 +232,6 @@ public class BarcodeView : PageView
             Ui.FillRows(_hasilTindakan, []);
             Ui.FillRows(_hasilObat, []);
             _noRawat.Focus();
-        }, "Proses selesai — tindakan, obat, stok & jurnal tersimpan.");
+        }, "Proses selesai, tindakan, obat, stok & jurnal tersimpan.");
     }
 }

@@ -23,6 +23,7 @@ public class ReportView : PageView
     private string _keterangan = "";
     private string[] _total = [];
     private readonly WrapPanel _bar;
+    private readonly WrapPanel _aksi;
 
     private readonly string? _visit;
 
@@ -53,16 +54,18 @@ public class ReportView : PageView
         var tampilkan = Ui.Btn("Tampilkan", async (_, _) => await ReloadAsync());
         tampilkan.Classes.Add("accent");
         filters.Add(tampilkan);
-        filters.Add(Ui.Btn("Ekspor CSV", async (_, _) => await ExportAsync()));
-        filters.Add(Ui.Btn("Cetak PDF", async (_, _) => await CetakAsync()));
 
         _bar = Ui.Bar(filters.ToArray());
         _bar.Margin = default;
-        Build(spec.Title, _grid, spec.Hint, _bar);
+        // Seperti Khanza: baris pencarian di atas, baris Cetak dan Keluar di bawahnya.
+        _aksi = Ui.Bar(Ui.Btn("Cetak", async (_, _) => await CetakAsync()), Ui.Btn("Ekspor CSV", async (_, _) => await ExportAsync()));
+        _aksi.Margin = default;
+        HitungRecord(_grid);
+        Build(spec.Title, _grid, spec.Hint, new StackPanel { Spacing = 4, Children = { _bar, _aksi } });
     }
 
     /// <summary>Perintah tambahan yang menerima baris terpilih, bila ada.</summary>
-    public void TambahAksi(string label, Func<Row?, Task> aksi) => _bar.Children.Add(Ui.Btn(label, async (_, _) =>
+    public void TambahAksi(string label, Func<Row?, Task> aksi) => _aksi.Children.Add(Ui.Btn(label, async (_, _) =>
     {
         try { await aksi(Ui.Selected<Row>(_grid)); }
         catch (Exception ex) { Ui.Err(StatusText, ex.Message); }

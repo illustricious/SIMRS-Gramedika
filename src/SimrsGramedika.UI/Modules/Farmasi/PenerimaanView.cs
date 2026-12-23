@@ -69,7 +69,7 @@ public class PenerimaanView : PageView
                 _setInfo,
                 _hasil,
                 Ui.Bar(Ui.Btn("Hapus Baris", (_, _) => { if (_lines.SelectedItem is PenerimaanLine l) { _items.Remove(l); UpdateTotal(); } }),
-                    Ui.Btn("Kosongkan", (_, _) => { _items.Clear(); UpdateTotal(); }),
+                    Ui.Btn("Baru", (_, _) => { _items.Clear(); UpdateTotal(); }),
                     Ui.Btn("Simpan Penerimaan", async (_, _) => await SaveAsync()), _total),
             },
         };

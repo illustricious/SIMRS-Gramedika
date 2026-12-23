@@ -71,8 +71,8 @@ public sealed class SuratKontrolView : PageView
         var aktif = user.HasPermission(SuratKontrolService.Izin);
         var aksi = Ui.Bar(
             Ui.Btn("Baru", async (_, _) => await BaruAsync(), aktif),
-            Ui.Btn("Simpan Baru", async (_, _) => await SimpanAsync(), aktif),
-            Ui.Btn("Ubah", async (_, _) => await UbahAsync(), aktif),
+            Ui.Btn("Simpan", async (_, _) => await SimpanAsync(), aktif),
+            Ui.Btn("Ganti", async (_, _) => await UbahAsync(), aktif),
             Ui.Btn("Hapus", async (_, _) => await HapusAsync(), aktif));
 
         var body = new Avalonia.Controls.Grid { RowDefinitions = new RowDefinitions("Auto,*"), RowSpacing = 6 };

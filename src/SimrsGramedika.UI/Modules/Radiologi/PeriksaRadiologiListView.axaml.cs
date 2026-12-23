@@ -274,7 +274,7 @@ public partial class PeriksaRadiologiListView : UserControl
         var g = SelectedGroup();
         if (g is null) { ShowStatus("Pilih dulu data yang mau dihapus (klik barisnya di tabel).", isError: true); return; }
 
-        if (!await LabUi.ConfirmAsync(this, $"Yakin mau menghapus data pemeriksaan ini?\n{g.Key.NoRawat} — {g.NamaPasien} ({g.Key.Tgl} {g.Key.Jam}, {g.Pemeriksaan.Count} pemeriksaan)")) return;
+        if (!await LabUi.ConfirmAsync(this, $"Yakin mau menghapus data pemeriksaan ini?\n{g.Key.NoRawat} - {g.NamaPasien} ({g.Key.Tgl} {g.Key.Jam}, {g.Pemeriksaan.Count} pemeriksaan)")) return;
         try
         {
             using var db = SimrsGramedikaDbContextFactory.Create(DatabaseSettings.Load());

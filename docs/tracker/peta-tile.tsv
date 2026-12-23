@@ -755,7 +755,7 @@ M	btnSkriningNutrisiAnak	Skrining Nutrisi Pasien Anak	RMSkriningNutrisiAnak	ya	f
 M	btnSkriningGiziKehamilan	Skrining Gizi Kehamilan	RMDataSkriningGiziKehamilan	ya	formulir	tulis ada
 M	btnMasterTemplateHasilRadiologi	Master Template Hasil Radiologi	MasterTemplateHasilRadiologi	ya	master	tulis ada
 M	btnMasterTemplateLaporanOperasi	Master Template Laporan Operasi	MasterTemplateLaporanOperasi	ya	master	tulis ada
-M	btnMasterTemplatePemeriksaanDokter	Master Template Pemeriksaan	MasterTemplatePemeriksaanDokter	ya	master	tulis sebagian
+M	btnMasterTemplatePemeriksaanDokter	Master Template Pemeriksaan	MasterTemplatePemeriksaanDokter	ya	master	tulis ada
 M	btnMasterTemplateInformasiEdukasi	Master Template Informasi & Edukasi	MasterTemplateInformasiEdukasi	ya	master	tulis ada
 M	btnMasterMasalahKeperawatan	Master Masalah Keperawatan	MasterMasalahKeperawatan	ya	master	tulis ada
 M	btnMasterRencanaKeperawatan	Master Rencana Keperawatan	MasterRencanaKeperawatan	ya	master	tulis ada
@@ -1168,8 +1168,8 @@ S	btnPiutangToko	Piutang Toko	TokoPiutang	ya	khusus	tulis ada
 S	btnReturKeSuplierToko	Retur Ke Suplier Toko	TokoReturBeli	ya	khusus	tulis ada
 S	btnReturJualToko	Retur Jual Toko	TokoReturJual	ya	khusus	tulis ada
 S	btnReturPiutangToko	Retur Piutang Toko	TokoReturPiutang	ya	khusus	tulis ada
-S	btnHutangToko	Hutang Toko	KeuanganHutangToko	ya	baca saja	hanya baca
-S	btnBayarPesanToko	Bayar Pesan Toko	KeuanganBayarPesanToko	ya	khusus	hanya baca
+S	btnHutangToko	Hutang Toko	KeuanganHutangToko	ya	baca saja	tulis sebagian
+S	btnBayarPesanToko	Bayar Pesan Toko	KeuanganBayarPesanToko	ya	khusus	tulis sebagian
 S	btnPendapatanHarianToko	Pendapatan Harian Toko	TokoPendapatanHarian	tidak	baca saja	baca ada
 S	btnPenjualanHarianToko	Penjualan Harian Toko	TokoPenjualanHarian	tidak	baca saja	baca ada
 S	btnPiutangHarianToko	Piutang Harian Toko	TokoPiutangHarian	tidak	baca saja	baca ada

@@ -317,10 +317,20 @@ public abstract class PageView : UserControl
     public event EventHandler? BackRequested;
     protected readonly TextBlock StatusText = Ui.Status();
 
-    /// <summary>Susunan seperti Registrasi: judul, isi, lalu bar bawah (filter dan aksi, status, kembali).</summary>
+    private readonly TextBlock _jumlah = new() { IsVisible = false, VerticalAlignment = VerticalAlignment.Center };
+
+    /// <summary>"Record : n" di baris bawah, mengikuti jumlah baris tabel.</summary>
+    protected void HitungRecord(DataGrid grid) => grid.PropertyChanged += (_, e) =>
+    {
+        if (e.Property != DataGrid.ItemsSourceProperty) return;
+        _jumlah.Text = $"Record : {grid.ItemsSource?.Cast<object>().Count() ?? 0}";
+        _jumlah.IsVisible = true;
+    };
+
+    /// <summary>Susunan seperti Khanza: judul, isi, lalu bar bawah (filter, perintah, Record, Keluar, status).</summary>
     protected void Build(string title, Control body, string? hint = null, Control? footer = null)
     {
-        var back = new Button { Content = "Kembali", VerticalAlignment = VerticalAlignment.Bottom };
+        var back = new Button { Content = "Keluar", Classes = { "navigasi" } };
         back.Click += (_, _) => BackRequested?.Invoke(this, EventArgs.Empty);
 
         // Baris status kosong tidak memakan tinggi bar.
@@ -331,18 +341,25 @@ public abstract class PageView : UserControl
         };
         var left = new StackPanel { Spacing = 4, VerticalAlignment = VerticalAlignment.Bottom };
         _bawah = left;
-        if (footer is not null) left.Children.Add(footer);
+        var ekor = new StackPanel
+        {
+            Orientation = Orientation.Horizontal, Spacing = 10, Margin = new Thickness(0, 0, 0, 4), Children = { _jumlah, back },
+        };
+        // Keluar menempel sesudah perintah terakhir, seperti FlowLayout Khanza, bukan di ujung kanan.
+        if (footer is StackPanel { Orientation: Orientation.Vertical } susun && susun.Children.LastOrDefault() is WrapPanel akhir)
+        {
+            susun.Children.Remove(akhir);
+            susun.Children.Add(new BarisPerintah(akhir, ekor));
+            left.Children.Add(susun);
+        }
+        else left.Children.Add(footer is null ? ekor : new BarisPerintah(footer, ekor));
         left.Children.Add(StatusText);
-        var bottom = new Avalonia.Controls.Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto"), ColumnSpacing = 8 };
-        Avalonia.Controls.Grid.SetColumn(back, 1);
-        bottom.Children.Add(left);
-        bottom.Children.Add(back);
 
         var root = new Avalonia.Controls.Grid
         {
             RowDefinitions = new RowDefinitions("Auto,*,Auto"), RowSpacing = 6, Margin = new Thickness(16, 12),
         };
-        var panel = Ui.Panel(bottom, new Thickness(9, 6));
+        var panel = Ui.Panel(left, new Thickness(9, 6));
         Avalonia.Controls.Grid.SetRow(body, 1);
         Avalonia.Controls.Grid.SetRow(panel, 2);
         root.Children.Add(Ui.Heading(title, hint));

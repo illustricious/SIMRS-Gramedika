@@ -292,7 +292,7 @@ public class RawatInapRepository(SimrsGramedikaDbContext db, TimeProvider? clock
         await KunjunganRanap.PastikanBelumDitagihAsync(db, reg, ct);
         var stay = await FindActiveStayAsync(key, ct);
         if (stay.StatusPulang != StatusPulang.BelumPulang)
-            throw new InvalidOperationException("Pasien ini sudah tercatat pulang/pindah — pilih baris yang masih dirawat.");
+            throw new InvalidOperationException("Pasien ini sudah tercatat pulang/pindah, pilih baris yang masih dirawat.");
         if (!Enum.IsDefined(statusPulang) || statusPulang is StatusPulang.BelumPulang or StatusPulang.PindahKamar or StatusPulang.StatusBelumLengkap)
             throw new InvalidOperationException("Pilih status pulang yang valid.");
         if (await db.KamarInapSet.AnyAsync(s => s.NoRawat == key.NoRawat && s.StatusPulang == StatusPulang.BelumPulang &&
@@ -325,7 +325,7 @@ public class RawatInapRepository(SimrsGramedikaDbContext db, TimeProvider? clock
         await KunjunganRanap.PastikanBelumDitagihAsync(db, reg, ct);
         var stay = await FindActiveStayAsync(key, ct);
         if (stay.StatusPulang != StatusPulang.BelumPulang)
-            throw new InvalidOperationException("Pasien ini sudah tercatat pulang/pindah — pilih baris yang masih dirawat.");
+            throw new InvalidOperationException("Pasien ini sudah tercatat pulang/pindah, pilih baris yang masih dirawat.");
         if (string.Equals(kodeKamarBaru, stay.KodeKamar, StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("Kamar tujuan sama dengan kamar saat ini.");
 

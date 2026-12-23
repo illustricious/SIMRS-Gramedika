@@ -119,8 +119,7 @@
                     <Button Grid.Column="4" Content="Cari" Click="OnCariClick" Classes="accent" />
                     <Button Grid.Column="5" Content="Semua" Click="OnSemuaClick" />
                 </Grid>
-                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                    <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="4">
+                <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="4">
                         <Button Content="Masuk" Click="OnMasukClick" />
                         <Button Name="PulangButton" Content="Pulang" Click="OnPulangClick" />
                         <Button Name="PindahButton" Content="Pindah" Click="OnPindahClick" />
@@ -148,9 +147,8 @@
                             </Button.Flyout>
                         </Button>
                         <TextBlock Name="RecordText" Text="Record : 0" Classes="pageSubtitle" VerticalAlignment="Center" />
+                        <Button Content="Keluar" Classes="navigasi" Click="OnBackClick" />
                     </WrapPanel>
-                    <Button Grid.Column="1" Content="Keluar" Click="OnBackClick" />
-                </Grid>
                 <TextBlock Name="StatusText" TextWrapping="Wrap" IsVisible="False" />
             </StackPanel>
         </Border>

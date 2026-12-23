@@ -129,8 +129,8 @@
                             </Button.Flyout>
                         </Button>
                         <TextBlock Name="RecordText" Text="Record : 0" Classes="pageSubtitle" VerticalAlignment="Center" />
+                        <Button Name="BackButton" Content="Keluar" Classes="navigasi" Click="OnBackClick" />
                     </WrapPanel>
-                    <Button Name="BackButton" Grid.Column="1" Content="Keluar" Click="OnBackClick" />
                 </Grid>
                 <TextBlock Name="StatusText" TextWrapping="Wrap" IsVisible="False" />
             </StackPanel>

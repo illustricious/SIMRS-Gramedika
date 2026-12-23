@@ -38,7 +38,7 @@
                     <ComboBox Grid.Column="3" Name="JenisJualCombo" MinWidth="140" />
                 </Grid>
                 <TextBlock Grid.Row="2" Grid.Column="3" Text="Lokasi :" VerticalAlignment="Center" />
-                <TextBox Grid.Row="2" Grid.Column="4" Text="F.A — INSTALASI FARMASI" IsReadOnly="True" Margin="4,2" />
+                <TextBox Grid.Row="2" Grid.Column="4" Text="F.A - INSTALASI FARMASI" IsReadOnly="True" Margin="4,2" />
             </Grid>
         </Border>
 

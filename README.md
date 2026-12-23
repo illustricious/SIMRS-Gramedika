@@ -37,16 +37,16 @@ Measured on the upstream source snapshot `6da4e15` (2 November 2026) used as the
 
 ### The rewrite so far
 
-Measured from tracked source files at commit `a21f141` (17 December 2026). Line counts include blank lines and comments.
+Measured from tracked source files on 23 December 2026. Line counts include blank lines and comments.
 
 | Project | C# files | C# lines | Contents |
 |---|---:|---:|---|
-| `SimrsGramedika.UI` | 178 | 32,983 | Avalonia desktop app, plus 40 AXAML files (4,328 lines) |
-| `SimrsGramedika.Data` | 225 | 43,433 | Repositories, services, screen specifications, journals |
-| `SimrsGramedika.Tests` | 100 | 13,239 | xUnit tests, headless UI tests, database fixtures |
+| `SimrsGramedika.UI` | 198 | 35,928 | Avalonia desktop app, plus 40 AXAML files (4,466 lines) |
+| `SimrsGramedika.Data` | 251 | 48,031 | Repositories, services, screen specifications, journals |
+| `SimrsGramedika.Tests` | 120 | 15,251 | xUnit tests, headless UI tests, database fixtures |
 | `SimrsGramedika.Core` | 13 | 1,992 | Entities, authentication, legacy permission map (partly generated) |
 | `SimrsGramedika.Config` | 3 | 368 | Per-user connection profiles |
-| **Total** | **519** | **92,015** | 96,343 lines including AXAML |
+| **Total** | **585** | **101,570** | 106,036 lines including AXAML |
 
 First commit: 3 November 2026. The line counts of the two code bases are not a progress measure: many screens here are generated from
 short specifications, and covering a screen is far less than matching its behaviour.
@@ -89,7 +89,7 @@ each category where they appear.
 ### 2. Feature parity: the long road
 
 The [feature tracker](docs/tracker/README.md) inventories the Java source and records evidence for every item that has been assessed.
-Status on 21 December 2026:
+Status on 23 December 2026:
 
 | Item type | Total | Complete | Partial | Missing | Deferred | Not yet audited |
 |---|---:|---:|---:|---:|---:|---:|
@@ -104,8 +104,8 @@ flow, so working features often stay "partial". Current numbers are in the [gene
 ### 3. Static mapping of database writes
 
 The [function map](docs/tracker/PETA_FUNGSI.md) matches Java windows and write operations to code in this project.
-It identifies **1,971 of 2,202 table-and-write-operation pairs (90%)**, and all mapped writes for **615 of 743**
-Java windows that write data (712, or 96%, have at least a partial mapping). The map was regenerated on 22 December 2026. The per-tile view (all 1,224 dashboard tiles with their Java window, whether Java writes data, and the Gramedika screen) is in [peta-tile.tsv](docs/tracker/peta-tile.tsv). This is an upper bound, not proven functional equivalence: matching a table and operation
+It identifies **2,155 of 2,202 table-and-write-operation pairs (98%)**, and all mapped writes for **711 of 743**
+Java windows that write data (742 have at least a partial mapping). The map was regenerated on 23 December 2026. The per-tile view (all 1,224 dashboard tiles with their Java window, whether Java writes, and how this project handles each) is in [peta-tile.tsv](docs/tracker/peta-tile.tsv). A matching table write
 does not establish the same validation, workflow, accounting, permissions, or print output. Bridging, journals and stock history are excluded from this measure.
 
 #### Tiles by write capability, per menu
@@ -117,25 +117,25 @@ Only tiles whose Java window writes data are counted. "Generic form" means an ed
 | A | 34 | 32 | 8 | 23 | 1 | 0 | 1 |
 | B | 16 | 14 | 0 | 14 | 0 | 0 | 0 |
 | C | 61 | 41 | 39 | 2 | 0 | 0 | 2 |
-| D | 75 | 33 | 11 | 12 | 10 | 0 | 0 |
-| E | 33 | 15 | 5 | 9 | 1 | 0 | 0 |
+| D | 75 | 33 | 12 | 16 | 5 | 0 | 0 |
+| E | 33 | 15 | 6 | 9 | 0 | 0 | 0 |
 | F | 27 | 13 | 4 | 9 | 0 | 0 | 0 |
-| G | 28 | 27 | 16 | 0 | 11 | 0 | 0 |
+| G | 28 | 27 | 23 | 4 | 0 | 0 | 0 |
 | H | 3 | 2 | 1 | 1 | 0 | 0 | 0 |
-| I | 60 | 2 | 1 | 0 | 1 | 0 | 1 |
-| J | 96 | 6 | 4 | 0 | 2 | 0 | 0 |
-| K | 87 | 54 | 24 | 13 | 17 | 0 | 0 |
+| I | 60 | 2 | 2 | 0 | 0 | 0 | 1 |
+| J | 96 | 6 | 5 | 0 | 1 | 0 | 0 |
+| K | 87 | 54 | 25 | 20 | 9 | 0 | 0 |
 | L | 183 | 97 | 0 | 0 | 0 | 97 | 3 |
 | M | 255 | 242 | 227 | 8 | 7 | 0 | 1 |
-| N | 11 | 11 | 2 | 0 | 9 | 0 | 0 |
+| N | 11 | 11 | 5 | 6 | 0 | 0 | 0 |
 | O | 113 | 0 | 0 | 0 | 0 | 0 | 0 |
 | P | 45 | 43 | 42 | 1 | 0 | 0 | 0 |
-| Q | 16 | 12 | 10 | 0 | 2 | 0 | 0 |
-| R | 10 | 10 | 9 | 0 | 1 | 0 | 0 |
-| S | 25 | 18 | 5 | 11 | 2 | 0 | 0 |
+| Q | 16 | 12 | 12 | 0 | 0 | 0 | 0 |
+| R | 10 | 10 | 10 | 0 | 0 | 0 | 0 |
+| S | 25 | 18 | 5 | 12 | 1 | 0 | 0 |
 | T | 16 | 16 | 16 | 0 | 0 | 0 | 0 |
 | U | 30 | 29 | 21 | 8 | 0 | 0 | 0 |
-| **Total** | **1224** | **717** | **445** | **111** | **64** | **97** | **8** |
+| **Total** | **1224** | **717** | **463** | **133** | **24** | **97** | **8** |
 
 Menu L is deferred in this application; a separate bridging project exists, but its capabilities have not been mapped
 one by one against all 183 Menu L tiles.

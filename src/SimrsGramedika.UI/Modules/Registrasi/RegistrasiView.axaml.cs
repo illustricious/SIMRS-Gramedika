@@ -274,7 +274,7 @@ public partial class RegistrasiView : UserControl
         SelectInputLookups(row);
         status.Classes.Remove("error");
         status.Classes.Remove("saved");
-        status.Text = $"Mengubah {row.NoRawat} — {row.NamaPasien}";
+        status.Text = $"Mengubah {row.NoRawat} - {row.NamaPasien}";
         if (IsInputOpen) await LoadVisitDetailsAsync(row);
     }
 
@@ -504,6 +504,16 @@ public partial class RegistrasiView : UserControl
         var alamat = this.FindControl<TextBox>("InputAlamatPjBox")!.Text?.Trim() ?? "";
         var hubungan = this.FindControl<TextBox>("InputHubunganBox")!.Text?.Trim() ?? "";
 
+        // Simpan untuk registrasi baru, Ganti untuk baris terpilih, seperti Khanza.
+        var ganti = sender is Button { Name: "InputGantiButton" };
+        if (ganti == _newMode)
+        {
+            ShowInputError(status, ganti
+                ? "Pilih registrasi pada tabel lebih dulu, lalu tekan Ganti."
+                : "Registrasi terpilih sudah tersimpan. Tekan Ganti untuk mengubahnya, atau Baru.");
+            return;
+        }
+
         if (string.IsNullOrWhiteSpace(noRekamMedis) || dokter is null || poli is null || penjab is null || (!_newMode && _selected is null))
         {
             ShowInputError(status, _newMode
@@ -536,7 +546,7 @@ public partial class RegistrasiView : UserControl
                 await LoadAsync();
                 status.Classes.Remove("error");
                 status.Classes.Add("saved");
-                status.Text = $"Registrasi baru tersimpan — No.Rawat {noRawat}.";
+                status.Text = $"Registrasi baru tersimpan - No.Rawat {noRawat}.";
                 status.IsVisible = true;
                 return;
             }
@@ -564,7 +574,7 @@ public partial class RegistrasiView : UserControl
             ShowInputError(status, "Pilih registrasi pada tabel yang akan dihapus.");
             return;
         }
-        if (!await Dialogs.ConfirmAsync(this, "Hapus Registrasi", $"Hapus registrasi {row.NoRawat} — {row.NamaPasien}?")) return;
+        if (!await Dialogs.ConfirmAsync(this, "Hapus Registrasi", $"Hapus registrasi {row.NoRawat} - {row.NamaPasien}?")) return;
         try
         {
             await new RegistrasiService(DatabaseSettings.Load()).HapusAsync(row.NoRawat, Akses());
@@ -616,9 +626,9 @@ public partial class RegistrasiView : UserControl
         _selected = row;
         this.FindControl<DataGrid>("RegistrasiGrid")!.SelectedItem = row;
         if (statusBaru == "Batal" && !await Dialogs.ConfirmAsync(this, "Batalkan Pemeriksaan",
-            $"Batalkan pemeriksaan {row.NoRawat} — {row.NamaPasien}? Biaya registrasi akan menjadi Rp0.")) return;
+            $"Batalkan pemeriksaan {row.NoRawat} - {row.NamaPasien}? Biaya registrasi akan menjadi Rp0.")) return;
         if (statusBaru == "Meninggal" && !await Dialogs.ConfirmAsync(this, "Status Meninggal",
-            $"Tandai {row.NoRawat} — {row.NamaPasien} sebagai meninggal?")) return;
+            $"Tandai {row.NoRawat} - {row.NamaPasien} sebagai meninggal?")) return;
 
         // Khanza membuka formulir lanjutan; yang belum ada di aplikasi ini disebutkan kepada petugas.
         var lanjutan = statusBaru switch

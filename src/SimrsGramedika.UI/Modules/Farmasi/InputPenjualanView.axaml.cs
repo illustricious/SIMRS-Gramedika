@@ -258,7 +258,7 @@ public partial class InputPenjualanView : UserControl
         var catatan = this.FindControl<TextBox>("CatatanBox")!.Text?.Trim();
         if (string.IsNullOrWhiteSpace(catatan))
         {
-            ShowStatus("Catatan wajib diisi (jadi keterangan transaksi — kolom NOT NULL di skema legacy).", isError: true);
+            ShowStatus("Catatan wajib diisi (jadi keterangan transaksi, kolom NOT NULL di skema legacy).", isError: true);
             return;
         }
 

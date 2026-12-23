@@ -18,7 +18,7 @@
     -->
     <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Margin="16,12">
         <Border Grid.Row="0" Classes="tegasHeading" Margin="0,0,0,6">
-            <TextBlock Classes="pageTitle" Text="IGD/UGD — Triase" />
+            <TextBlock Classes="pageTitle" Text="IGD/UGD - Triase" />
         </Border>
 
         <StackPanel Grid.Row="1" Spacing="0">
@@ -115,7 +115,7 @@
 
         <Border Grid.Row="4" Classes="servicePanel" Margin="0,6,0,0">
             <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="6">
-                <Button Content="Kembali ke Menu" Click="OnBackClick" />
+                <Button Content="Keluar" Click="OnBackClick" />
             </WrapPanel>
         </Border>
     </Grid>

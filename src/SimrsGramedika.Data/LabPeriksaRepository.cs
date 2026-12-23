@@ -196,7 +196,7 @@ public class LabPeriksaRepository(SimrsGramedikaDbContext db) : ILabPeriksaRepos
 {
     private const int MaxHeaders = 1000;
 
-    private static string Cat(LabCategory c) => c.ToString();                     // PK / PA / MB — also periksa_lab.kategori
+    private static string Cat(LabCategory c) => c.ToString();                     // PK / PA / MB, also periksa_lab.kategori
     private static string Suffix(LabCategory c) => c switch { LabCategory.PA => "pa", LabCategory.MB => "mb", _ => "" };
     private static string AntriTable(LabCategory c) => c switch { LabCategory.PA => "antrilabpa2", LabCategory.MB => "antrilabmb2", _ => "antrilabpk2" };
 

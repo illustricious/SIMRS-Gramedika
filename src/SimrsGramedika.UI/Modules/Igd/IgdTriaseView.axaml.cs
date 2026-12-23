@@ -123,7 +123,7 @@ public partial class IgdTriaseView : UserControl
         _selected = this.FindControl<DataGrid>("AntrianGrid")!.SelectedItem as IgdAntrianItem;
         this.FindControl<TextBlock>("SelectedPatientText")!.Text = _selected is null
             ? "(belum ada pasien dipilih dari antrian)"
-            : $"{_selected.NamaPasien}  —  No.Rawat {_selected.NoRawat}  —  {_selected.NamaPoli}";
+            : $"{_selected.NamaPasien} - No.Rawat {_selected.NoRawat} - {_selected.NamaPoli}";
         this.FindControl<Button>("SimpanButton")!.IsEnabled = _selected is not null;
 
         // Picking a patient clearly means "I want to triage them" — auto-open

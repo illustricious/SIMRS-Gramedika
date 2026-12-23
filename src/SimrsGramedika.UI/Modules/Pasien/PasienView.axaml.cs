@@ -110,7 +110,6 @@ public partial class PasienView : UserControl
         _editingNoRekamMedis = p.NoRekamMedis;
         _siap = false;
         Kotak("NoRmBox").Text = p.NoRekamMedis;
-        this.FindControl<Button>("SavePatientButton")!.Content = "Simpan Perubahan";
         SembunyikanStatus();
         try
         {
@@ -220,7 +219,6 @@ public partial class PasienView : UserControl
         this.FindControl<Button>("HapusButton")!.IsEnabled = false;
         Isi(PasienBaru());
         Kotak("NoRmBox").Text = string.Empty;
-        this.FindControl<Button>("SavePatientButton")!.Content = "Simpan Pasien";
         this.FindControl<DataGrid>("PasienGrid")!.SelectedItem = null;
         SembunyikanStatus();
 
@@ -332,6 +330,15 @@ public partial class PasienView : UserControl
             return;
         }
 
+        var ganti = sender is Button { Name: "GantiButton" };
+        if (ganti != (_editingNoRekamMedis is not null))
+        {
+            Galat(ganti
+                ? "Pilih pasien pada tabel lebih dulu, lalu tekan Ganti."
+                : "Pasien terpilih sudah tersimpan. Tekan Ganti untuk mengubahnya, atau Baru.");
+            return;
+        }
+
         _menyimpan = true;
         try
         {
@@ -346,8 +353,8 @@ public partial class PasienView : UserControl
             var status = this.FindControl<TextBlock>("SaveStatusText")!;
             status.Foreground = Avalonia.Media.Brushes.Green;
             status.Text = ubah
-                ? $"Perubahan pasien tersimpan — No. RM {noRm}, {data.Nama}."
-                : $"Tersimpan — No. RM {noRm}, {data.Nama}.";
+                ? $"Perubahan pasien tersimpan - No. RM {noRm}, {data.Nama}."
+                : $"Tersimpan - No. RM {noRm}, {data.Nama}.";
             status.IsVisible = true;
         }
         catch (Exception ex)

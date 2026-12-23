@@ -141,7 +141,7 @@ public class MenuCScreensTests
                     if (key == "M_KeperawatanGeriatri")
                     {
                         var kosongkan = w.GetVisualDescendants().OfType<Button>()
-                            .Single(b => b.Content?.ToString() == "Kosongkan");
+                            .Single(b => b.Content?.ToString() == "Baru");
                         kosongkan.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     }
                     if (withDb)

@@ -773,7 +773,7 @@ public partial class MainWindow : Window
                 PasangPeminjamanBerkas(daftar);
             if (key == "btnDataTriaseIGD" && _user?.HasPermission("data_triase_igd") == true)
             {
-                daftar.TambahAksi("Ubah", async row =>
+                daftar.TambahAksi("Ganti", async row =>
                 {
                     if (row is null || row.S("no_rawat").Length == 0) throw new InvalidOperationException("Pilih baris yang akan diubah.");
                     if (await Modules.Igd.IgdTriaseUbahDialog.TampilkanAsync(this, _user!, row.S("no_rawat"), row.S("nm_pasien")))
@@ -941,7 +941,7 @@ public partial class MainWindow : Window
         });
 
         if (spec.BisaUbah)
-            daftar.TambahAksi("Ubah", async row =>
+            daftar.TambahAksi("Ganti", async row =>
             {
                 if (row is null || row.S("no_rawat").Length == 0) throw new InvalidOperationException("Pilih baris yang akan diubah.");
                 if (await Modules.RekamMedis.CatatanRanapDialog.TampilkanAsync(this, spec, repo, _user!, row.S("no_rawat"), row.S("nm_pasien"), row))
@@ -1110,7 +1110,7 @@ public partial class MainWindow : Window
         // (LegacyTilePermissions.AdminOnlyTiles), re-check in case it is reachable another way.
         if (_user is null || !_user.IsAdminUtama)
         {
-            await ShowNotImplementedAsync("Pengaturan (akses ditolak — khusus admin)");
+            await ShowNotImplementedAsync("Pengaturan (akses ditolak, khusus admin)");
             return;
         }
 
@@ -1666,7 +1666,7 @@ public partial class MainWindow : Window
                     new TextBlock
                     {
                         [DockPanel.DockProperty] = Dock.Top, Margin = new Thickness(0, 0, 0, 8), FontWeight = FontWeight.Medium,
-                        Text = $"{_user.DisplayName} — {(_user.IsAdminUtama ? "Admin Utama (semua akses)" : "Pegawai")} — {total} menu",
+                        Text = $"{_user.DisplayName} - {(_user.IsAdminUtama ? "Admin Utama (semua akses)" : "Pegawai")} - {total} menu",
                     },
                     new ScrollViewer
                     {

@@ -191,7 +191,7 @@ public partial class RawatJalanView : UserControl
         this.FindControl<MenuItem>("AlurKunjunganButton")!.IsEnabled = _selected is not null;
         this.FindControl<TextBlock>("SelectedPatientText")!.Text = _selected is null
             ? "(belum ada kunjungan dipilih)"
-            : $"{_selected.Pasien}  —  No. RM {_selected.NoRekamMedis}  —  No. Rawat {_selected.NoRawat}  —  {_selected.Poli}";
+            : $"{_selected.Pasien} - No. RM {_selected.NoRekamMedis} - No. Rawat {_selected.NoRawat} - {_selected.Poli}";
         this.FindControl<Button>("SimpanButton")!.IsEnabled = _selected is not null;
         this.FindControl<MenuItem>("TemplateButton")!.IsEnabled = _selected is not null;
         ClearForm();
@@ -513,12 +513,12 @@ public partial class RawatJalanView : UserControl
                     column.Item().Text($"Tensi: {d.Tensi}    Nadi: {d.Nadi}    Suhu: {d.Suhu} °C    Respirasi: {d.Respirasi}");
                     column.Item().Text($"Tinggi: {d.Tinggi} cm    Berat: {d.Berat} kg    SpO2: {d.Spo2}%    GCS: {d.Gcs}");
                     column.Item().Text($"Kesadaran: {d.Kesadaran}    Alergi: {d.Alergi}    Lingkar perut: {d.LingkarPerut} cm");
-                    Narasi(column, "S — Keluhan", d.Keluhan);
-                    Narasi(column, "O — Pemeriksaan", d.Pemeriksaan);
-                    Narasi(column, "A — Penilaian / Diagnosa", d.Penilaian);
-                    Narasi(column, "P — Rencana tindak lanjut", d.Rtl);
-                    Narasi(column, "I — Instruksi", d.Instruksi);
-                    Narasi(column, "E — Evaluasi", d.Evaluasi);
+                    Narasi(column, "S - Keluhan", d.Keluhan);
+                    Narasi(column, "O - Pemeriksaan", d.Pemeriksaan);
+                    Narasi(column, "A - Penilaian / Diagnosa", d.Penilaian);
+                    Narasi(column, "P - Rencana tindak lanjut", d.Rtl);
+                    Narasi(column, "I - Instruksi", d.Instruksi);
+                    Narasi(column, "E - Evaluasi", d.Evaluasi);
                 });
                 page.Footer().AlignRight().Text("Dicetak dari SIMRS").FontSize(8);
             })).GeneratePdf(pdf);
@@ -537,7 +537,7 @@ public partial class RawatJalanView : UserControl
     private static void Narasi(QuestPDF.Fluent.ColumnDescriptor column, string judul, string? isi)
     {
         column.Item().PaddingTop(8).Text(judul).Bold();
-        column.Item().Text(string.IsNullOrWhiteSpace(isi) ? "—" : isi);
+        column.Item().Text(string.IsNullOrWhiteSpace(isi) ? "-" : isi);
     }
 
     private async System.Threading.Tasks.Task RefreshAfterWriteAsync()

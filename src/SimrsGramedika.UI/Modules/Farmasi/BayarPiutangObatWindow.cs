@@ -27,7 +27,7 @@ internal sealed class BayarPiutangObatWindow : GramedikaWindow
         var settings = DatabaseSettings.Load(); _service = new(settings, user); _akunService = new(settings, user);
         Title = "Bayar Piutang Obat"; Width = 620; Height = 420; WindowStartupLocation = WindowStartupLocation.CenterOwner;
         _layout = new Grid { Margin = new Thickness(14), RowSpacing = 8, RowDefinitions = new("Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto") };
-        Control[] isi = [Ui.Title(Title), Ui.L($"Nota {nota} — sisa {sisa.ToString("#,0.####", Ui.Id)}"),
+        Control[] isi = [Ui.Title(Title), Ui.L($"Nota {nota}, sisa {sisa.ToString("#,0.####", Ui.Id)}"),
             Ui.Form(("Akun bayar :", _akun), ("Cicilan :", _cicilan), ("Diskon :", _diskon),
                 ("Tidak terbayar :", _tidak), ("Keterangan :", _catatan)),
             Ui.Bar(Ui.Btn("Isi sisa", (_, _) => IsiSisa()), Ui.Btn("Catat Pembayaran", async (_, _) => await BayarAsync()),

@@ -95,7 +95,7 @@ public class SkpPenilaianView : PageView
             {
                 sasaran = k.Sasaran;
                 var name = sasaran is >= 1 and <= 6 ? SkpSasaran.Names[sasaran - 1] : "";
-                _kriteriaPanel.Children.Add(new TextBlock { Text = $"Sasaran {sasaran} — {name}", FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 6, 0, 2) });
+                _kriteriaPanel.Children.Add(new TextBlock { Text = $"Sasaran {sasaran} - {name}", FontWeight = FontWeight.SemiBold, Margin = new Thickness(0, 6, 0, 2) });
             }
             var jawab = Ui.Choice(["", "Ya", "Tidak"]);
             jawab.MinWidth = 90;

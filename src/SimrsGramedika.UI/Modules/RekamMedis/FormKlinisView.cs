@@ -174,11 +174,17 @@ public sealed class FormKlinisView : PageView
         body.Children.Add(_keterangan);
         body.Children.Add(_grid);
 
+        // Percobaan gaya baru: baru Hemodialisa, sebelum diterapkan ke semua formulir.
+        if (form.Tile == "btnHemodialisa") Classes.Add("gayaBaru");
+        var simpan = Ui.Btn("Simpan", async (_, _) => await JalankanAsync(SimpanAsync));
+        simpan.Classes.Add("accent");
+        var hapus = Ui.Btn("Hapus", async (_, _) => await JalankanAsync(HapusAsync));
+        hapus.Classes.Add("danger");
         _commands = Ui.Bar(
-            Ui.Btn("Kosongkan", (_, _) => Kosongkan()),
-            Ui.Btn("Simpan Baru", async (_, _) => await JalankanAsync(SimpanAsync)),
-            Ui.Btn("Ubah", async (_, _) => await JalankanAsync(UbahAsync)),
-            Ui.Btn("Hapus", async (_, _) => await JalankanAsync(HapusAsync)),
+            simpan,
+            Ui.Btn("Baru", (_, _) => Kosongkan()),
+            hapus,
+            Ui.Btn("Ganti", async (_, _) => await JalankanAsync(UbahAsync)),
             Ui.Btn("Cetak", async (_, _) => await JalankanAsync(CetakAsync)));
         if (form.Tile is "btnPenilaianUlangNyeri" or "btnEdukasiPasienKeluargaRJ")
             _commands.Children.Add(Ui.Btn("Cetak Daftar", async (_, _) => await JalankanAsync(CetakDaftarAsync)));
@@ -199,7 +205,9 @@ public sealed class FormKlinisView : PageView
             _commands.Children.Add(Ui.Btn("Riwayat Persalinan", async (_, _) => await JalankanAsync(BukaRiwayatPersalinanAsync)));
         _commands.Margin = default;
         _commands.IsEnabled = false;
+        HitungRecord(_grid);
         Build(form.Judul, body, null, _commands);
+        if (Classes.Contains("gayaBaru")) this.Bind(BackgroundProperty, this.GetResourceObservable("LatarNetralBrush"));
         Kosongkan();
     }
 
@@ -521,7 +529,7 @@ public sealed class FormKlinisView : PageView
         foreach (var (kode, nama) in _daftarMasalahMpp.Where(x => kata.Length == 0 ||
                      x.Kode.Contains(kata, StringComparison.OrdinalIgnoreCase) || x.Nama.Contains(kata, StringComparison.OrdinalIgnoreCase)))
         {
-            var cek = new CheckBox { Content = $"{kode} — {nama}", Tag = kode, IsChecked = _masalahMppTerpilih.Contains(kode) };
+            var cek = new CheckBox { Content = $"{kode} - {nama}", Tag = kode, IsChecked = _masalahMppTerpilih.Contains(kode) };
             cek.IsCheckedChanged += (_, _) =>
             {
                 if (cek.IsChecked == true) _masalahMppTerpilih.Add(kode);
@@ -559,7 +567,7 @@ public sealed class FormKlinisView : PageView
         foreach (var (kode, nama, _) in daftar.Where(x => kata.Length == 0 ||
                      x.Kode.Contains(kata, StringComparison.OrdinalIgnoreCase) || x.Nama.Contains(kata, StringComparison.OrdinalIgnoreCase)))
         {
-            var cek = new CheckBox { Content = $"{kode} — {nama}", Tag = kode, IsChecked = panel.Terpilih.Contains(kode) };
+            var cek = new CheckBox { Content = $"{kode} - {nama}", Tag = kode, IsChecked = panel.Terpilih.Contains(kode) };
             cek.IsCheckedChanged += (_, _) =>
             {
                 if (cek.IsChecked == true) panel.Terpilih.Add(kode);
@@ -620,13 +628,13 @@ public sealed class FormKlinisView : PageView
         var service = new RiwayatImunisasiService(_settings);
         _imunisasiMaster.Clear();
         _imunisasiMaster.AddRange(await service.MasterAsync());
-        _imunisasiPilih.ItemsSource = _imunisasiMaster.Select(x => $"{x.Kode} — {x.Nama}").ToArray();
+        _imunisasiPilih.ItemsSource = _imunisasiMaster.Select(x => $"{x.Kode} - {x.Nama}").ToArray();
         if (_imunisasiPilih.SelectedIndex < 0 && _imunisasiMaster.Count > 0) _imunisasiPilih.SelectedIndex = 0;
         _imunisasiDaftar.Children.Clear();
         foreach (var item in await service.MuatAsync(noRm))
         {
             var baris = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Spacing = 8 };
-            baris.Children.Add(new TextBlock { Text = $"{item.Kode} — {item.Nama}: dosis {string.Join(", ", item.Dosis)}", VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center });
+            baris.Children.Add(new TextBlock { Text = $"{item.Kode} - {item.Nama}: dosis {string.Join(", ", item.Dosis)}", VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center });
             _imunisasiDaftar.Children.Add(baris);
         }
         if (_imunisasiDaftar.Children.Count == 0) _imunisasiDaftar.Children.Add(new TextBlock { Text = "Belum ada riwayat imunisasi." });

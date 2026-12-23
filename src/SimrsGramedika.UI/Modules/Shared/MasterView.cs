@@ -57,20 +57,43 @@ public class MasterView : PageView
         if (spec.TotalColumn is not null) formRows.Add(("Total :", _total));
         if (spec.ScoreOf is not null) formRows.Add(("Nilai Kepatuhan :", _score));
 
+        // Urutan tombol Khanza: Simpan, Baru, Hapus, Ganti.
         var buttons = new List<Control>();
-        Button? save = null;
+        Button? save = null, ganti = null;
+        if (editable && (spec.CanInsert || spec.Singleton))
+        {
+            save = Ui.Btn("Simpan", async (_, _) =>
+            {
+                if (!spec.Singleton && _editingKeys is not null)
+                    Ui.Err(StatusText, spec.CanEdit
+                        ? "Data terpilih sudah tersimpan. Tekan Ganti untuk mengubahnya, atau Baru untuk data baru."
+                        : "Data terpilih sudah tersimpan. Tekan Baru untuk mengisi data baru.");
+                else await SaveAsync();
+            });
+            save.Classes.Add("accent");
+            buttons.Add(save);
+        }
         if (spec.CanInsert && !spec.Singleton) buttons.Add(Ui.Btn("Baru", async (_, _) =>
         {
             _input!.IsChecked = true;
             await NewAsync();
         }));
-        if (editable)
+        if (spec.CanDelete)
         {
-            save = Ui.Btn("Simpan", async (_, _) => await SaveAsync());
-            save.Classes.Add("accent");
-            buttons.Add(save);
+            var hapus = Ui.Btn("Hapus", async (_, _) => await DeleteAsync());
+            hapus.Classes.Add("danger");
+            buttons.Add(hapus);
         }
-        if (spec.CanDelete) buttons.Add(Ui.Btn("Hapus", async (_, _) => await DeleteAsync()));
+        if (spec.CanEdit && !spec.Singleton)
+        {
+            ganti = Ui.Btn("Ganti", async (_, _) =>
+            {
+                if (_editingKeys is null) Ui.Err(StatusText, "Pilih data yang mau diganti lebih dulu.");
+                else await SaveAsync();
+            });
+            if (save is null) ganti.Classes.Add("accent");
+            buttons.Add(ganti);
+        }
         foreach (var a in spec.Actions) buttons.Add(Ui.Btn(a.Label, async (_, _) => await RunActionAsync(a)));
 
         _commands = Ui.Bar(buttons.ToArray());
@@ -108,16 +131,18 @@ public class MasterView : PageView
         var (panel, toggle) = Ui.InputPanel(new ScrollViewer { Content = fields, MaxHeight = 330, Padding = new Thickness(0, 0, 24, 0) });
         _input = toggle;
         // Simpan hanya aktif saat isiannya terlihat, sama dengan Registrasi.
-        if (save is not null)
+        foreach (var tombol in new[] { save, ganti })
         {
-            save.IsEnabled = false;
-            toggle.IsCheckedChanged += (_, _) => save.IsEnabled = toggle.IsChecked == true;
+            if (tombol is null) continue;
+            tombol.IsEnabled = false;
+            toggle.IsCheckedChanged += (_, _) => tombol.IsEnabled = toggle.IsChecked == true;
         }
 
         var body = new Avalonia.Controls.Grid { RowDefinitions = new RowDefinitions("Auto,*"), RowSpacing = 6 };
         Avalonia.Controls.Grid.SetRow(_grid, 1);
         body.Children.Add(panel);
         body.Children.Add(_grid);
+        HitungRecord(_grid);
         Build(spec.Title, body, spec.Hint, new StackPanel { Spacing = 4, Children = { bar, _commands } });
     }
 

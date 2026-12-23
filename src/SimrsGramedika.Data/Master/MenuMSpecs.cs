@@ -308,7 +308,7 @@ public static class MenuMSpecs
             "SELECT t.no_template,t.kd_dokter,d.nm_dokter,t.keluhan,t.pemeriksaan,t.penilaian,t.rencana,t.instruksi,t.evaluasi FROM template_pemeriksaan_dokter t LEFT JOIN dokter d ON d.kd_dokter=t.kd_dokter WHERE CONCAT_WS(' ',t.no_template,t.kd_dokter,d.nm_dokter,t.keluhan,t.pemeriksaan,t.penilaian,t.rencana,t.instruksi,t.evaluasi) LIKE @p0 ORDER BY d.nm_dokter,t.no_template",
             [("no_template", "No. Template"), ("nm_dokter", "Dokter"), ("keluhan", "Keluhan"), ("pemeriksaan", "Pemeriksaan"),
              ("penilaian", "Penilaian"), ("rencana", "Rencana"), ("instruksi", "Instruksi"), ("evaluasi", "Evaluasi")])
-        { CanDelete = false, Hint = "Template terkait diagnosa, tindakan, resep, dan permintaan penunjang. Penghapusan dinonaktifkan; rincian template dikelola pada alur klinis Khanza." },
+        { Hint = "Menghapus template ikut menghapus rincian diagnosa, tindakan, resep, dan permintaan penunjangnya." },
 
         ["btnMasterTemplateInformasiEdukasi"] = new("Template Informasi & Edukasi", "template_pelaksanaan_informasi_edukasi",
             [Key("no_template", "No. Template", 5), new("materi_edukasi", "Materi Edukasi", MaxLen: 1000) { NullWhenEmpty = true },

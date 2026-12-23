@@ -58,7 +58,7 @@ public partial class ManajemenUserView : UserControl
         C<LookupBox>("IdUserBox").Text = "";
         C<TextBlock>("NamaUserText").Text = "Pilih petugas atau dokter dari data master; ID tetap bisa diketik manual seperti Khanza.";
         C<TextBox>("PasswordUserBox").Text = "";
-        C<TextBlock>("ModeText").Text = "Mode: USER BARU — isi ID (NIK pegawai / kode dokter), password, lalu centang hak aksesnya.";
+        C<TextBlock>("ModeText").Text = "Mode: USER BARU, isi ID (NIK pegawai / kode dokter), password, lalu centang hak aksesnya.";
         foreach (var a in _akses) a.IsChecked = false;
         ApplyFilter();
     }
@@ -72,7 +72,7 @@ public partial class ManajemenUserView : UserControl
             _editingId = row.IdUser;
             SetIdentity(row.IdUser, row.Nama);
             C<TextBox>("PasswordUserBox").Text = "";
-            C<TextBlock>("ModeText").Text = $"Mode: EDIT '{row.IdUser}' {row.Nama} — kosongkan password bila tidak ingin mengubahnya.";
+            C<TextBlock>("ModeText").Text = $"Mode: EDIT '{row.IdUser}' {row.Nama}, kosongkan password bila tidak ingin mengubahnya.";
             foreach (var a in _akses) a.IsChecked = set.Contains(a.Column);
             ApplyFilter();
             SetStatus("", false);

@@ -75,7 +75,6 @@ public partial class KasirView : UserControl
     {
         var piutang = this.FindControl<CheckBox>("PiutangCheck")!.IsChecked == true;
         this.FindControl<StackPanel>("PiutangIsian")!.IsVisible = piutang;
-        this.FindControl<Button>("BayarButton")!.Content = piutang ? "Catat Piutang" : "Catat Pelunasan";
     }
 
     public async Task SearchForAsync(string noRawat)
@@ -106,6 +105,9 @@ public partial class KasirView : UserControl
         _current = null;
         var panel = this.FindControl<StackPanel>("BillPanel")!;
         panel.IsVisible = false;
+        this.FindControl<Button>("BayarButton")!.IsEnabled = false;
+        this.FindControl<Button>("BuktiButton")!.IsVisible = false;
+        this.FindControl<Button>("BatalNotaButton")!.IsVisible = false;
         if (string.IsNullOrWhiteSpace(noRawat)) { Status("Masukkan No. Rawat dulu."); return; }
 
         var cari = this.FindControl<Button>("CariButton")!;
@@ -120,7 +122,6 @@ public partial class KasirView : UserControl
             if (bill is null) { Status($"No. Rawat '{noRawat}' tidak ditemukan."); return; }
             if (!BolehAkses(bill.Ranap)) { Status("Akun ini tidak memiliki hak akses billing untuk jenis kunjungan ini."); return; }
 
-            var lunas = bill.StatusBayar == "Sudah Bayar";
             this.FindControl<Button>("BuktiButton")!.IsVisible = BisaCetakBukti(bill);
             this.FindControl<Button>("BatalNotaButton")!.IsVisible = !string.IsNullOrWhiteSpace(bill.NoNota)
                 && AppSession.CurrentUser is { } petugas && KasirRepository.BolehBatalkanNota(petugas, bill.Ranap);
@@ -153,7 +154,6 @@ public partial class KasirView : UserControl
             TampilkanTombolPenyesuaian(bill);
             var bayar = this.FindControl<Button>("BayarButton")!;
             bayar.IsEnabled = bisaBayar;
-            bayar.Content = bill.StatusPiutang is not null ? "Tercatat sebagai Piutang" : lunas ? "Sudah Lunas" : "Catat Pelunasan";
             var catatan = bill.AlasanBelumBisaBayar;
             if (akunRow.IsVisible && daftarAkun.Count == 0)
             {
@@ -448,6 +448,8 @@ public partial class KasirView : UserControl
         status.Foreground = berhasil ? Avalonia.Media.Brushes.ForestGreen : Avalonia.Media.Brushes.Firebrick;
         status.Text = text;
         status.IsVisible = !string.IsNullOrWhiteSpace(text);
+        // Kotak hanya tampil bila ada tagihan atau pesan.
+        this.FindControl<Border>("KotakIsi")!.IsVisible = status.IsVisible || this.FindControl<StackPanel>("BillPanel")!.IsVisible;
     }
 
     private void OnBackClick(object? sender, RoutedEventArgs e) => BackRequested?.Invoke(this, EventArgs.Empty);

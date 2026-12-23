@@ -90,7 +90,7 @@ public partial class App : Application
             {
                 if (sedangLogout) return;
                 sedangLogout = true;
-                main.Title = "Keluar — menunggu proses antrean selesai";
+                main.Title = "Keluar, menunggu proses antrean selesai";
                 main.IsEnabled = false;
                 await Modules.Antrian.AntrianBoards.TutupSemuaAsync();
                 AppSession.CurrentUser = null;

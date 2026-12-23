@@ -308,13 +308,13 @@ public partial class PeriksaLabListView : UserControl
         {
             var r = SelectedPa();
             if (r is null) { ShowStatus("Pilih dulu data yang mau dihapus (klik barisnya di tabel).", isError: true); return; }
-            key = r.Key; kd = r.KdJenisPrw; who = $"{r.NoRawat} — {r.Pemeriksaan} ({r.Tgl} {r.Jam})";
+            key = r.Key; kd = r.KdJenisPrw; who = $"{r.NoRawat} - {r.Pemeriksaan} ({r.Tgl} {r.Jam})";
         }
         else
         {
             var g = SelectedGroup();
             if (g is null) { ShowStatus("Pilih dulu data yang mau dihapus (klik barisnya di tabel).", isError: true); return; }
-            key = g.Key; who = $"{g.Key.NoRawat} — {g.NamaPasien} ({g.Key.Tgl} {g.Key.Jam}, {g.Pemeriksaan.Count} pemeriksaan)";
+            key = g.Key; who = $"{g.Key.NoRawat} - {g.NamaPasien} ({g.Key.Tgl} {g.Key.Jam}, {g.Pemeriksaan.Count} pemeriksaan)";
         }
 
         if (!await LabUi.ConfirmAsync(this, $"Yakin mau menghapus data pemeriksaan ini?\n{who}")) return;

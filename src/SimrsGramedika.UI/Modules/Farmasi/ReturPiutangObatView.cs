@@ -82,7 +82,7 @@ public sealed class ReturPiutangObatView : PageView
                 Ui.Bar(Ui.L("No. Retur"), _nomor, Ui.L("Tanggal"), _tanggal, Ui.L("Petugas"), _petugas, Ui.L("Lokasi"), _lokasi),
                 Ui.Bar(Ui.L("No. RM"), _noRm, Ui.Btn("Cari Nota", async (_, _) => await CariNotaAsync()), Ui.L("Nota piutang"), _nota,
                     Ui.Btn("Tambah Rincian Nota", async (_, _) => await TambahRincianAsync())),
-                Ui.Bar(Ui.Btn("Simpan", async (_, _) => await SimpanAsync()), Ui.Btn("Kosongkan", (_, _) => { _items.Clear(); UpdateTotal(); }), _total),
+                Ui.Bar(Ui.Btn("Simpan", async (_, _) => await SimpanAsync()), Ui.Btn("Baru", (_, _) => { _items.Clear(); UpdateTotal(); }), _total),
                 Ui.Hint("Cari nota piutang pasien, tambahkan rinciannya, lalu isi Jml.Retur (tidak boleh melebihi Sisa). Harga retur awalnya harga jual bersih nota."),
             },
         };

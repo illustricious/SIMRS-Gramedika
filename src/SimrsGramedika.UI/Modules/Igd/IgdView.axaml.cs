@@ -146,7 +146,7 @@ public partial class IgdView : UserControl
                     pasien.Keluarga, DateTime.Now),
                 new RegistrasiAkses(user?.IsAdminUtama == true, user?.HasPermission("edit_registrasi") == true));
 
-            ShowInputStatus($"Registrasi IGD tersimpan — No.Rawat {noRawat}.", isError: false);
+            ShowInputStatus($"Registrasi IGD tersimpan - No.Rawat {noRawat}.", isError: false);
             ClearInput();
             await LoadAsync();
         }

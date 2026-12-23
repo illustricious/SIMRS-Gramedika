@@ -18,7 +18,7 @@
     <Grid RowDefinitions="Auto,*,Auto" Margin="16,12" RowSpacing="6">
 
         <Border Grid.Row="0" Classes="tegasHeading">
-            <TextBlock Classes="pageTitle" Text="Pengaturan — Admin Only" />
+            <TextBlock Classes="pageTitle" Text="Pengaturan - Admin Only" />
         </Border>
 
         <ScrollViewer Grid.Row="1">
@@ -26,7 +26,7 @@
 
                 <TextBlock Text="Koneksi Database" FontWeight="Medium"
                            Foreground="{DynamicResource ThemeTextBrush}" />
-                <TextBlock Text="Profil server (host, port, database, user, password) diatur di layar Koneksi Database — sama dengan tombol ⚙ di layar login. Disimpan lokal di komputer ini."
+                <TextBlock Text="Profil server (host, port, database, user, password) diatur di layar Koneksi Database, sama dengan tombol ⚙ di layar login. Disimpan lokal di komputer ini."
                            FontSize="11" Foreground="{DynamicResource ThemeTextSecondaryBrush}" TextWrapping="Wrap" />
                 <TextBlock Name="ActiveText" Margin="0,4,0,0" TextWrapping="Wrap" />
                 <StackPanel Orientation="Horizontal" Spacing="8">
@@ -62,14 +62,14 @@
                     <Run FontFamily="Consolas">logo.jpg</Run>,
                     <Run FontFamily="Consolas">wallpaper.jpg</Run> (aset tampilan),
                     <Run FontFamily="Consolas">modem.xml</Run> (gateway SMS), dan konfigurasi
-                    perangkat fingerprint presensi. Belum ada UI untuk mengganti aset/konfigurasi ini di tahap scaffold —
+                    perangkat fingerprint presensi. Belum ada UI untuk mengganti aset/konfigurasi ini di tahap scaffold - 
                     dicatat di docs/handover/04-HISTORY.md sebagai pekerjaan lanjutan.
                 </TextBlock>
             </StackPanel>
         </ScrollViewer>
 
         <Border Grid.Row="2" Classes="servicePanel">
-            <Button Content="Kembali ke Menu" Click="OnBackClick" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+            <Button Content="Keluar" Click="OnBackClick" />
         </Border>
     </Grid>
 

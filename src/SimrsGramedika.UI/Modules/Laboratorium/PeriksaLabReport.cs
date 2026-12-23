@@ -22,7 +22,7 @@ public static class PeriksaLabReport
             {
                 col.Item().Text("SIMRS Gramedika").FontSize(14).Bold();
                 col.Item().Text($"::[ {title} ]::").FontSize(11);
-                col.Item().Text($"Dicetak: {DateTime.Now:dd/MM/yyyy HH:mm}  —  {footer}").FontSize(8).FontColor(Colors.Grey.Medium);
+                col.Item().Text($"Dicetak: {DateTime.Now:dd/MM/yyyy HH:mm} - {footer}").FontSize(8).FontColor(Colors.Grey.Medium);
             });
 
             page.Content().PaddingTop(10).Table(table =>

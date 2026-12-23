@@ -171,7 +171,7 @@ public partial class PeriksaRadiologiFormView : UserControl
             this.FindControl<TextBlock>("InfoText")!.Text = $"{reg.KamarPoli}   |   Cara Bayar : {reg.CaraBayar}   |   {reg.Alamat}";
             var orderText = this.FindControl<TextBlock>("OrderText")!;
             orderText.IsVisible = order is not null;
-            orderText.Text = order is null ? "" : $"Hasil untuk permintaan {noOrder} — pemeriksaan yang diminta sudah dicentang.";
+            orderText.Text = order is null ? "" : $"Hasil untuk permintaan {noOrder}, pemeriksaan yang diminta sudah dicentang.";
 
             IReadOnlyList<RadTarifRow> tarif = order is not null
                 ? await rad.GetTarifByOrderAsync(noOrder!)
@@ -179,7 +179,7 @@ public partial class PeriksaRadiologiFormView : UserControl
             FillTarif(tarif, preTick: order is not null);
             if (_bhp.Count == 0) await LoadBhpAsync();
 
-            if (reg.Stts == "Batal") ShowStatus("Registrasi ini berstatus Batal — data tidak akan bisa disimpan.", isError: true);
+            if (reg.Stts == "Batal") ShowStatus("Registrasi ini berstatus Batal, data tidak akan bisa disimpan.", isError: true);
             else HideStatus();
             RecalcTotal();
         }
@@ -299,7 +299,7 @@ public partial class PeriksaRadiologiFormView : UserControl
 
     private async void OnSimpanClick(object? sender, RoutedEventArgs e)
     {
-        if (_reg is null) { ShowStatus("Pasien belum dipilih — isi No.Rawat lalu Muat.", isError: true); return; }
+        if (_reg is null) { ShowStatus("Pasien belum dipilih, isi No.Rawat lalu Muat.", isError: true); return; }
         var petugas = this.FindControl<ComboBox>("PetugasCombo")!.SelectedItem as LabPick;
         var perujuk = this.FindControl<ComboBox>("PerujukCombo")!.SelectedItem as LabPick;
         var pj = this.FindControl<ComboBox>("PjCombo")!.SelectedItem as LabPick;

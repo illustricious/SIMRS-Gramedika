@@ -68,7 +68,7 @@ public sealed class PembelianView : PageView
                 Ui.Hint(_settings.AktifkanBatchObat ? "Batch aktif: nomor batch dan tanggal kadaluarsa wajib." : "Pembelian langsung: stok masuk ke lokasi dan dibayar lewat akun terpilih."),
                 _hasil,
                 Ui.Bar(Ui.Btn("Hapus Baris", (_, _) => { if (_items.SelectedItem is PembelianLine l) _lines.Remove(l); HitungTotal(); }),
-                    Ui.Btn("Kosongkan", (_, _) => { _lines.Clear(); HitungTotal(); }), Ui.Btn("Simpan Pembelian", async (_, _) => await SimpanAsync()), _total),
+                    Ui.Btn("Baru", (_, _) => { _lines.Clear(); HitungTotal(); }), Ui.Btn("Simpan Pembelian", async (_, _) => await SimpanAsync()), _total),
             },
         };
         var input = new DockPanel();

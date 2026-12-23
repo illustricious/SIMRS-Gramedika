@@ -261,26 +261,27 @@
                     <Button Grid.Column="6" Content="Cari" Classes="accent" Click="OnSearchClick" Margin="8,0,0,0" />
                     <Button Grid.Column="7" Content="Semua" Click="OnSemuaClick" Margin="6,0,0,0" />
                 </Grid>
-                <Grid ColumnDefinitions="*,Auto">
-                    <WrapPanel Name="RegistrasiActions" Orientation="Horizontal" ItemSpacing="6" LineSpacing="4">
-                        <Button Content="Baru" Click="OnBaruClick" />
+                <WrapPanel Name="RegistrasiActions" Orientation="Horizontal" ItemSpacing="6" LineSpacing="4">
                         <Button Name="InputSimpanButton" Content="Simpan" Classes="accent"
                                 IsEnabled="{ReflectionBinding #InputDataToggle.IsChecked, FallbackValue=False, TargetNullValue=False}"
                                 Click="OnInputSimpanClick" />
+                        <Button Content="Baru" Click="OnBaruClick" />
+                        <Button Name="InputGantiButton" Content="Ganti"
+                                IsEnabled="{ReflectionBinding #InputDataToggle.IsChecked, FallbackValue=False, TargetNullValue=False}"
+                                Click="OnInputSimpanClick" />
+                        <Button Content="Hapus" Classes="danger" Click="OnHapusClick" />
                         <Button Content="Cetak" Click="OnCetakClick" />
                         <Button Content="Lainnya" AutomationProperties.Name="Lainnya">
                             <Button.Flyout>
                                 <MenuFlyout>
-                                    <MenuItem Header="Hapus Registrasi" Click="OnHapusClick" />
                                     <MenuItem Header="Periksa Rawat Jalan" Click="OnPeriksaClick" />
                                 </MenuFlyout>
                             </Button.Flyout>
                         </Button>
                         <TextBlock Name="RecordCountText" Text="0 registrasi" Classes="pageSubtitle"
                                    Margin="4,0,0,0" VerticalAlignment="Center" />
+                        <Button Content="Keluar" Classes="navigasi" Click="OnBackClick" />
                     </WrapPanel>
-                    <Button Grid.Column="1" Content="Keluar" Click="OnBackClick" />
-                </Grid>
             </StackPanel>
         </Border>
     </Grid>

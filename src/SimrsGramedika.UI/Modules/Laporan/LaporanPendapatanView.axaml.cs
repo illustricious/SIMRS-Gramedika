@@ -35,7 +35,7 @@ public partial class LaporanPendapatanView : UserControl
             grid.ItemsSource = items;
             var total = items.Sum(i => i.Total);
             var sudahBayar = items.Where(i => i.StatusBayar == "Sudah Bayar").Sum(i => i.Total);
-            ringkasan.Text = $"Total tagihan: Rp {total:N0}  —  Sudah dibayar: Rp {sudahBayar:N0}  —  {items.Count} kunjungan";
+            ringkasan.Text = $"Total tagihan: Rp {total:N0} - Sudah dibayar: Rp {sudahBayar:N0} - {items.Count} kunjungan";
         }
         catch (Exception)
         {

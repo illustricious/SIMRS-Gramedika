@@ -135,7 +135,7 @@ public class LogistikPengadaanView : PageView
         _items.Clear();
         foreach (var b in list) _items.Add(terisi.GetValueOrDefault(b.Kode) ?? new Baris(b));
         UpdateTotal();
-        Ui.Info(StatusText, list.Count == 500 ? "500 barang pertama — persempit pencarian." : $"{list.Count} barang");
+        Ui.Info(StatusText, list.Count == 500 ? "500 barang pertama, persempit pencarian." : $"{list.Count} barang");
     });
 
     private void UpdateTotal()

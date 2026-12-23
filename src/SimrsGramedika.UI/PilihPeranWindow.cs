@@ -36,7 +36,7 @@ public sealed class PilihPeranWindow : GramedikaWindow
 
     public PilihPeranWindow()
     {
-        Title = "Pemasangan Awal — SIMRS Gramedika";
+        Title = "Pemasangan Awal - SIMRS Gramedika";
         Width = 660;
         Height = 620;
         MinWidth = 560;

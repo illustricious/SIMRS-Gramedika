@@ -63,7 +63,7 @@ public static class DatabaseSettingsStore
         }
         catch
         {
-            return new Profiles(); // corrupt/unreadable file — caller falls back to environment variables
+            return new Profiles(); // corrupt/unreadable file, caller falls back to environment variables
         }
     }
 

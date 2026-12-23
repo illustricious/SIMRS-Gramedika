@@ -106,7 +106,7 @@ public class BarcodeRepository(DatabaseSettings settings)
         else
         {
             var col = KelasColumn(c.Kelas);
-            if (col.Length == 0) throw new InvalidOperationException($"Kelas kamar '{c.Kelas}' tidak dikenali — harga obat tidak bisa ditentukan.");
+            if (col.Length == 0) throw new InvalidOperationException($"Kelas kamar '{c.Kelas}' tidak dikenali, harga obat tidak bisa ditentukan.");
             harga = (batch ? "db." : "b.") + col;
         }
         // Legacy ranap+kenaikan+batch reads HPP from databarang, every other combination from the price source table.

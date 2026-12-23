@@ -182,27 +182,27 @@ public partial class RawatInapView : UserControl
         var subtitle = this.FindControl<TextBlock>("ActionSubtitle")!;
         var ok = this.FindControl<Button>("ActionOkButton")!;
         var s = patient;
-        var who = s is null ? "" : $"{s.NamaPasien} — No. Rawat {s.NoRawat} — Kamar {s.Kamar}";
+        var who = s is null ? "" : $"{s.NamaPasien} - No. Rawat {s.NoRawat} - Kamar {s.Kamar}";
 
         switch (mode)
         {
             case ActionMode.Masuk:
-                title.Text = "Masuk — Admit Pasien ke Kamar Inap";
+                title.Text = "Masuk - Admit Pasien ke Kamar Inap";
                 subtitle.Text = "";
                 ok.Content = "Admit";
                 break;
             case ActionMode.Pulang:
-                title.Text = "Pulang — Pulangkan Pasien & Hitung Biaya Kamar";
+                title.Text = "Pulang - Pulangkan Pasien & Hitung Biaya Kamar";
                 subtitle.Text = who;
                 ok.Content = "Pulangkan";
                 break;
             case ActionMode.Pindah:
-                title.Text = "Pindah — Pindah Kamar";
+                title.Text = "Pindah - Pindah Kamar";
                 subtitle.Text = who;
                 ok.Content = "Pindahkan";
                 break;
             case ActionMode.Ganti:
-                title.Text = "Ganti — Jenis Bayar / Diagnosa";
+                title.Text = "Ganti - Jenis Bayar / Diagnosa";
                 subtitle.Text = who;
                 ok.Content = "Simpan Perubahan";
                 break;
@@ -604,7 +604,7 @@ public partial class RawatInapView : UserControl
         }
         if (mustBeActive && !s.BelumPulang)
         {
-            ShowStatus("Baris ini sudah pulang/pindah — pilih pasien yang masih dirawat (Stts.Pulang \"-\").", isError: true);
+            ShowStatus("Baris ini sudah pulang/pindah, pilih pasien yang masih dirawat (Stts.Pulang \"-\").", isError: true);
             return false;
         }
         return true;

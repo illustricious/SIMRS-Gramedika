@@ -127,15 +127,15 @@ D	btnPermintaanResepPulang	Permintaan Resep Pulang	OK	ReportView
 D	btnStokObatPasien	Stok Obat Pasien	OK	MasterView
 D	btnPermintaanMedis	Permintaan Obat & BHP	OK	StokTransaksiView
 D	btnRingkasanPermintaanMedis	Ringkasan Permintaan Obat & BHP	OK	ReportView
-D	btnPengajuanBarangMedis	Pengajuan Obat & BHP	OK	ReportView
+D	btnPengajuanBarangMedis	Pengajuan Obat & BHP	OK	LogistikDokumenView
 D	btnRingkasanPengajuanMedis	Ringkasan Pengajuan Obat & BHP	OK	ReportView
-D	btnSuratPemesananMedis	Surat Pemesanan Obat & BHP	OK	ReportView
+D	btnSuratPemesananMedis	Surat Pemesanan Obat & BHP	OK	LogistikDokumenView
 D	btnRingkasanPemesananMedis	Ringkasan Pemesanan Obat & BHP	OK	ReportView
 D	btnPembelian	Pengadaan Obat & BHP	OK	PembelianView
 D	btnRingkasanPembelianMedis	Ringkasan Pengadaan Obat & BHP	OK	ReportView
 D	btnPemesanan	Penerimaan Obat & BHP	OK	PenerimaanView
 D	btnRingkasanPenerimaanMedis	Ringkasan Penerimaan Obat & BHP	OK	ReportView
-D	btnHibahObatBHP	Hibah Obat & BHP	OK	ReportView
+D	btnHibahObatBHP	Hibah Obat & BHP	OK	HibahObatView
 D	btnRingkasanHibahMedis	Ringkasan Hibah Obat & BHP	OK	ReportView
 D	btnPenjualan	Penjualan Obat & BHP	BUTUH_SETELAN	Gagal memuat katalog barang: Pengaturan Jual Bebas belum lengkap atau PPN obat aktif.
 D	btnRingkasanPenjualanMedis	Ringkasan Penjualan Obat & BHP	OK	ReportView
@@ -150,7 +150,7 @@ D	btnRingkasanReturSuplierObat	Ringkasan Retur Suplier Obat & BHP	OK	ReportView
 D	btnReturJual	Retur Dari Pembeli	OK	ReturJualView
 D	btnRingkasanReturJualObat	Ringkasan Retur Pembeli Obat & BHP	OK	ReportView
 D	btnReturPasien	Retur Obat Ranap	OK	MasterView
-D	btnReturPiutang	Retur Piutang Pembeli	OK	ReportView
+D	btnReturPiutang	Retur Piutang Pembeli	OK	ReturPiutangObatView
 D	btnPengambilanUTD	Pengambilan BHP UTD	OK	ReportView
 D	btnKeuntungan	Keuntungan Penjualan	OK	ReportView
 D	btnKeuntunganObatRanap	Keuntungan Beri Obat 	OK	ReportView
@@ -246,21 +246,21 @@ G	btnKategoriInventaris	Kategori Inventaris	OK	MasterView
 G	btnMerkInventaris	Merk Inventaris	OK	MasterView
 G	btnRuangInventaris	Ruang Inventaris	OK	MasterView
 G	btnProdusenInventaris	Produsen Inventaris	OK	MasterView
-G	btnBarangInventaris	Koleksi Inventaris	OK	ReportView
-G	btnInventaris	Data Inventaris	OK	ReportView
-G	btnSirkulasiInventaris	Sirkulasi Inventaris	OK	ReportView
-G	btnPermintaanPerbaikanInventaris	Permintaan Perbaikan Inventaris	OK	ReportView
-G	btnPerbaikanInventaris	Perbaikan Inventaris	OK	ReportView
-G	btnPemeliharaanInventaris	Pemeliharaan Inventaris	OK	ReportView
-G	btnPengajuanAsetInventaris	Pengajuan Aset/Inventaris	OK	ReportView
+G	btnBarangInventaris	Koleksi Inventaris	OK	MasterView
+G	btnInventaris	Data Inventaris	OK	MasterView
+G	btnSirkulasiInventaris	Sirkulasi Inventaris	OK	MasterView
+G	btnPermintaanPerbaikanInventaris	Permintaan Perbaikan Inventaris	OK	MasterView
+G	btnPerbaikanInventaris	Perbaikan Inventaris	OK	MasterView
+G	btnPemeliharaanInventaris	Pemeliharaan Inventaris	OK	MasterView
+G	btnPengajuanAsetInventaris	Pengajuan Aset/Inventaris	OK	MasterView
 G	btnRekapPengajuanAsetDepartemen	Rekap Pengajuan Aset Departemen	OK	ReportView
 G	btnSuplierInventaris	Suplier Aset/Inventaris	OK	MasterView
-G	btnPengadaanAset	Pengadaan Aset/Inventaris	OK	ReportView
-G	btnPenerimaanAset	Penerimaan Aset/Inventaris	OK	ReportView
-G	btnHibahAsetInventaris	Hibah Aset/Inventaris	OK	ReportView
+G	btnPengadaanAset	Pengadaan Aset/Inventaris	OK	AsetPengadaanView
+G	btnPenerimaanAset	Penerimaan Aset/Inventaris	OK	AsetPengadaanView
+G	btnHibahAsetInventaris	Hibah Aset/Inventaris	OK	AsetPengadaanView
 G	btnPemeliharaanGedung	Pemeliharaan Gedung	OK	MasterView
 G	btnBarangCSSD	Barang CSSD	OK	MasterView
-G	btnSirkulasiInventarisCSSD	Sirkulasi CSSD	OK	ReportView
+G	btnSirkulasiInventarisCSSD	Sirkulasi CSSD	OK	CssdSirkulasiView
 G	btnPemakaianAirPDAM	Pemakaian Air PDAM	OK	MasterView
 G	btnPemakaianAirTanah	Pemakaian Air Tanah	OK	MasterView
 G	btnLimbahB3Medis	Limbah Padat B3 Medis	OK	MasterView
@@ -445,20 +445,20 @@ K	btnAkunPenagihanPiutang	Akun Penagihan Piutang	OK	MasterView
 K	btnAkunAsetInventaris	Akun Jenis Aset/Inventaris	OK	MasterView
 K	btnPengaturanRekening	Pengaturan Rekening	OK	ReportView
 K	btnKategoriPengeluaranHarian	Kategori Pengeluaran Harian	OK	MasterView
-K	btnPengeluaran	Pengeluaran Harian	OK	ReportView
+K	btnPengeluaran	Pengeluaran Harian	OK	KasHarianView
 K	btnKategoriPemasukanLian	Kategori Pemasukan Lain-lain	OK	MasterView
-K	btnPemasukanLain	Pemasukan Lain-Lain	OK	ReportView
+K	btnPemasukanLain	Pemasukan Lain-Lain	OK	KasHarianView
 K	btnKategoriPiutangJasaPerusahaan	Kategori Piutang Jasa Perusahaan	OK	MasterView
 K	btnPiutangJasaPerusahaan	Piutang Jasa Perusahaan	OK	PiutangJasaPerusahaanView
 K	btnPiutangJasaPerusahaanBelumLunas	Piutang Jasa Perusahaan Belum Lunas	OK	ReportView
 K	btnBayarPiutangJasaPerusahaan	Bayar Piutang Jasa Perusahaan	OK	BayarPiutangJasaPerusahaanView
 K	btnRincianPiutangPasien	Rincian Piutang Pasien	OK	ReportView
-K	btnPiutangBelumLunas	Piutang Belum Lunas	OK	ReportView
+K	btnPiutangBelumLunas	Piutang Belum Lunas	OK	PiutangBelumLunasView
 K	btnPiutangObatBelumLunas	Piutang Obat & BHP Belum Lunas	OK	ReportView
 K	btnPiutangPerCaraBayar	Piutang Per Cara Bayar	OK	ReportView
 K	btnNilaiPiutangPerJenisBayarPerBulan	Nilai Piutang Per Cara Bayar Per Bulan	OK	ReportView
 K	btnRingkasanPiutangPerJenisBayar	Ringkasan Piutang Per Cara Bayar	OK	ReportView
-K	btnPenagihanPiutangPasien	Penagihan Piutang Pasien	OK	ReportView
+K	btnPenagihanPiutangPasien	Penagihan Piutang Pasien	OK	PenagihanPiutangView
 K	btnValidasiPenagihanPiutang	Validasi Penagihan Piutang	OK	ReportView
 K	btnRVPPiutangBPJS	RVP Piutang BPJS	OK	ReportView
 K	btnKlaimRawatJalan	Klaim Rawat Jalan	OK	ReportView
@@ -493,9 +493,9 @@ K	btnTagihanHutangDapur	Titip Faktur/Tagihan Dapur	OK	TitipFakturView
 K	btnValidasiTagihanDapur	Validasi Titip Faktur/Tagihan Dapur	OK	ValidasiTagihanView
 K	btnBayarPesanDapur	Bayar Pesan Dapur	OK	BayarPemesananView
 K	btnPeminjamPiutang	Peminjam Piutang	OK	MasterView
-K	btnPiutangLainLain	Piutang Peminjaman Uang	OK	ReportView
-K	btnPiutangPeminjamanUangBelumLunas	Piutang Peminjaman Uang Belum Lunas	OK	ReportView
-K	btnBayarPiutangLainLain	Bayar Piutang Peminjaman Uang	OK	ReportView
+K	btnPiutangLainLain	Piutang Peminjaman Uang	OK	PiutangUangView
+K	btnPiutangPeminjamanUangBelumLunas	Piutang Peminjaman Uang Belum Lunas	OK	PiutangUangView
+K	btnBayarPiutangLainLain	Bayar Piutang Peminjaman Uang	OK	PiutangUangView
 K	btnPemberiHutangLain	Pemberi Hutang Lain	OK	MasterView
 K	btnBebanHutangLain	Beban Hutang Lain	OK	BebanHutangLainView
 K	btnRingkasanBebanHutangLain	Ringkasan Beban Hutang Lain	OK	ReportView
@@ -950,16 +950,16 @@ M	btnMonitoringTOLAC	Monitoring Selama TOLAC	OK	ReportView
 M	btnHasilPersalinanTOLAC	Resume Hasil Persalinan TOLAC	OK	ReportView
 M	btnLaporanTindakan	Laporan Tindakan Medis	OK	ReportView
 N	btnPengambilanUTD2	Pengambilan BHP Medis	OK	ReportView
-N	btnUTDMedisRusak	BHP Medis Rusak	OK	ReportView
+N	btnUTDMedisRusak	BHP Medis Rusak	OK	UtdRusakView
 N	btnPengambilanPenunjangUTD2	Pengambilan BHP Non Medis	OK	ReportView
-N	btnUTDPenunjangRusak	BHP Non Medis Rusak	OK	ReportView
+N	btnUTDPenunjangRusak	BHP Non Medis Rusak	OK	UtdRusakView
 N	btnUTDKomponenDarah	Komponen Darah	OK	MasterView
 N	btnPendonorDarah	Pendonor Darah	OK	MasterView
-N	btnUTDDonorDarah	Donor Darah	OK	ReportView
-N	btnUTDCekalDarah	Pencekalan Darah	OK	ReportView
-N	btnUTDPemisahanDarah	Pemisahan Darah	OK	ReportView
-N	btnUTDStokDarah	Stok Darah	OK	ReportView
-N	btnUTDPenyerahanDarah	Penyerahan Darah	OK	ReportView
+N	btnUTDDonorDarah	Donor Darah	OK	UtdDonorView
+N	btnUTDCekalDarah	Pencekalan Darah	OK	UtdDonorView
+N	btnUTDPemisahanDarah	Pemisahan Darah	OK	UtdDonorView
+N	btnUTDStokDarah	Stok Darah	OK	MasterView
+N	btnUTDPenyerahanDarah	Penyerahan Darah	OK	UtdPenyerahanView
 O	btnGrafikKunjunganPoli	Registrasi Per Poli	OK	ReportView
 O	btnGrafikKunjunganPerDokter	Registrasi Per Dokter	OK	ReportView
 O	btnGrafikKunjunganPerPekerjaan	Registrasi Per Pekerjaan	OK	ReportView

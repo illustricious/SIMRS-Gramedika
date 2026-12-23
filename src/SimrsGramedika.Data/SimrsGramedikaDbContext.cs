@@ -393,7 +393,7 @@ public class SimrsGramedikaDbContext(DbContextOptions<SimrsGramedikaDbContext> o
         modelBuilder.Entity<ResepDokterItem>(e =>
         {
             e.ToTable("resep_dokter");
-            e.HasKey(r => new { r.NoResep, r.KodeBarang }); // no declared PK in legacy schema — see entity doc comment
+            e.HasKey(r => new { r.NoResep, r.KodeBarang }); // no declared PK in legacy schema, see entity doc comment
             e.Property(r => r.NoResep).HasColumnName("no_resep").HasMaxLength(14);
             e.Property(r => r.KodeBarang).HasColumnName("kode_brng").HasMaxLength(15);
             e.Property(r => r.Jumlah).HasColumnName("jml");
@@ -415,7 +415,7 @@ public class SimrsGramedikaDbContext(DbContextOptions<SimrsGramedikaDbContext> o
         modelBuilder.Entity<DetailPengeluaranObatBhp>(e =>
         {
             e.ToTable("detail_pengeluaran_obat_bhp");
-            e.HasKey(d => new { d.NoKeluar, d.KodeBarang }); // no declared PK in legacy schema — see entity doc comment
+            e.HasKey(d => new { d.NoKeluar, d.KodeBarang }); // no declared PK in legacy schema, see entity doc comment
             e.Property(d => d.NoKeluar).HasColumnName("no_keluar").HasMaxLength(15);
             e.Property(d => d.KodeBarang).HasColumnName("kode_brng").HasMaxLength(15);
             e.Property(d => d.KodeSatuan).HasColumnName("kode_sat").HasMaxLength(4);

@@ -89,7 +89,7 @@ public partial class AntrianBoardWindow : GramedikaWindow
             var snap = await new AntrianRepository(db).LoadAsync(_kind, _kdPoli, _kdDokter);
             Apply(snap);
             this.FindControl<TextBlock>("StatusText")!.Text =
-                $"Diperbarui {DateTime.Now:HH:mm:ss} — otomatis tiap {(int)_refresh.Interval.TotalSeconds} detik";
+                $"Diperbarui {DateTime.Now:HH:mm:ss}, otomatis tiap {(int)_refresh.Interval.TotalSeconds} detik";
             await MuatBannerAsync(settings);
         }
         catch (Exception ex)

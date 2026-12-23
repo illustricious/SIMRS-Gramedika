@@ -81,17 +81,15 @@
                     <Button Grid.Column="6" Content="Cari" Click="OnCariClick" Classes="accent" />
                     <Button Grid.Column="7" Content="Semua" Click="OnSemuaClick" />
                 </Grid>
-                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                    <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="4">
+                <WrapPanel Orientation="Horizontal" ItemSpacing="6" LineSpacing="4">
                         <Button Content="Simpan" Click="OnSimpanClick" Classes="accent"
                                 IsEnabled="{ReflectionBinding #InputToggle.IsChecked, FallbackValue=False, TargetNullValue=False}" />
                         <Button Content="Baru" Click="OnBaruClick" />
                         <Button Content="Cetak" Click="OnCetakClick" />
                         <Button Content="Triase" Click="OnTriaseClick" />
                         <TextBlock Name="RecordText" Text="Record : 0" Classes="pageSubtitle" VerticalAlignment="Center" />
+                        <Button Content="Keluar" Classes="navigasi" Click="OnBackClick" />
                     </WrapPanel>
-                    <Button Grid.Column="1" Content="Keluar" Click="OnBackClick" />
-                </Grid>
                 <TextBlock Name="StatusText" TextWrapping="Wrap" IsVisible="False" />
             </StackPanel>
         </Border>

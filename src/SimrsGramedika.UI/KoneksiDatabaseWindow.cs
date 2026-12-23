@@ -47,7 +47,7 @@ public sealed class KoneksiDatabaseWindow : GramedikaWindow
 
     public KoneksiDatabaseWindow(bool firstRun = false)
     {
-        Title = "Koneksi Database — SIMRS Gramedika";
+        Title = "Koneksi Database - SIMRS Gramedika";
         Width = 640;
         Height = 505;
         MinWidth = 540;

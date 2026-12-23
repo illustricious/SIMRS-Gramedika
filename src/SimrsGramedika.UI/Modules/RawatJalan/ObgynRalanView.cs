@@ -39,7 +39,7 @@ internal sealed class ObgynRalanView : UserControl
         _grid.SelectionChanged += (_, _) => { if (Ui.Selected<Row>(_grid) is { } row) Isi(row); };
         _layout = new Grid { RowDefinitions = new("Auto,160,*,Auto,Auto"), RowSpacing = 8, Margin = new Avalonia.Thickness(12) };
         Control[] controls = [Ui.Title(_title), _grid,
-            new ScrollViewer { Content = form }, Ui.Bar(Ui.Btn("Simpan baru", async (_, _) => await JalankanAsync(SimpanAsync)), Ui.Btn("Ubah", async (_, _) => await JalankanAsync(UbahAsync)), Ui.Btn("Hapus", async (_, _) => await JalankanAsync(HapusAsync)), Ui.Btn("Simpan PDF", async (_, _) => await JalankanAsync(CetakAsync)), Ui.Btn("Muat ulang", async (_, _) => await JalankanAsync(MuatAsync))), _status];
+            new ScrollViewer { Content = form }, Ui.Bar(Ui.Btn("Simpan", async (_, _) => await JalankanAsync(SimpanAsync)), Ui.Btn("Ganti", async (_, _) => await JalankanAsync(UbahAsync)), Ui.Btn("Hapus", async (_, _) => await JalankanAsync(HapusAsync)), Ui.Btn("Simpan PDF", async (_, _) => await JalankanAsync(CetakAsync)), Ui.Btn("Muat ulang", async (_, _) => await JalankanAsync(MuatAsync))), _status];
         for (var i = 0; i < controls.Length; i++) { Grid.SetRow(controls[i], i); _layout.Children.Add(controls[i]); }
         Content = _layout;
         Loaded += async (_, _) => await JalankanAsync(MuatAsync);

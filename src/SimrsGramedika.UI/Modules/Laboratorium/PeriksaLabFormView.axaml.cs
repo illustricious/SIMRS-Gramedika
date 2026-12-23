@@ -198,14 +198,14 @@ public partial class PeriksaLabFormView : UserControl
             this.FindControl<TextBlock>("InfoText")!.Text = $"{reg.KamarPoli}   |   Cara Bayar : {reg.CaraBayar}   |   {reg.Alamat}";
             var orderText = this.FindControl<TextBlock>("OrderText")!;
             orderText.IsVisible = order is not null;
-            orderText.Text = order is null ? "" : $"Hasil untuk permintaan {noOrder} — pemeriksaan dan item yang diminta sudah dicentang.";
+            orderText.Text = order is null ? "" : $"Hasil untuk permintaan {noOrder}, pemeriksaan dan item yang diminta sudah dicentang.";
 
             IReadOnlyList<LabTarifRow> tarif = order is not null
                 ? await repo.GetTarifByKodeAsync(_category, order.KdJenisPrw)
                 : await repo.GetTarifAsync(_category, reg, this.FindControl<TextBox>("CariBox")!.Text);
             FillTarif(tarif, preTick: order is not null);
 
-            if (reg.Stts == "Batal") ShowStatus("Registrasi ini berstatus Batal — data tidak akan bisa disimpan.", isError: true);
+            if (reg.Stts == "Batal") ShowStatus("Registrasi ini berstatus Batal, data tidak akan bisa disimpan.", isError: true);
             else HideStatus();
             await SyncDetailAsync();
         }
@@ -310,7 +310,7 @@ public partial class PeriksaLabFormView : UserControl
         if (!_ready) return;
         foreach (var row in _detail.Where(d => d.IsItem && d.Template is not null))
         {
-            if (row.NilaiRujukan != row.AutoRujukan) continue; // user edited it — leave it alone
+            if (row.NilaiRujukan != row.AutoRujukan) continue; // user edited it, leave it alone
             var v = PickRujukan(row.Template!);
             row.NilaiRujukan = v;
             row.AutoRujukan = v;
@@ -392,7 +392,7 @@ public partial class PeriksaLabFormView : UserControl
 
     private async void OnSimpanClick(object? sender, RoutedEventArgs e)
     {
-        if (_reg is null) { ShowStatus("Pasien belum dipilih — isi No.Rawat lalu Muat.", isError: true); return; }
+        if (_reg is null) { ShowStatus("Pasien belum dipilih, isi No.Rawat lalu Muat.", isError: true); return; }
         var petugas = this.FindControl<ComboBox>("PetugasCombo")!.SelectedItem as LabPick;
         var perujuk = this.FindControl<ComboBox>("PerujukCombo")!.SelectedItem as LabPick;
         var pj = this.FindControl<ComboBox>("PjCombo")!.SelectedItem as LabPick;

@@ -81,7 +81,7 @@ public class StokTransaksiView : PageView
         var actions = new List<Control>
         {
             Ui.Btn("Hapus Baris", (_, _) => { if (_lines.SelectedItem is StokLine l) { _items.Remove(l); UpdateTotal(); } }),
-            Ui.Btn("Kosongkan", (_, _) => Clear()),
+            Ui.Btn("Baru", (_, _) => Clear()),
         };
         if (mode is StokMode.Mutasi or StokMode.StokKeluar) actions.Add(Ui.Btn("Ambil dari Permintaan", async (_, _) => await AmbilPermintaanAsync()));
         actions.Add(Ui.Btn("Simpan", async (_, _) => await SaveAsync()));
@@ -183,7 +183,7 @@ public class StokTransaksiView : PageView
             : await _repo.CariStokAsync(lokasi, _cari.Text, includeZero: _mode == StokMode.Opname);
         Ui.FillRows(_hasil, list.Select(i => new GridRow(
             [i.Kode, i.Nama, i.Satuan, i.NoBatch, i.NoFaktur, i.Kadaluarsa?.ToString("dd/MM/yyyy") ?? "", Num(i.Stok), Ui.Money(i.Harga)], i)));
-        Ui.Info(StatusText, list.Count == 500 ? "500 barang pertama — persempit pencarian." : $"{list.Count} barang");
+        Ui.Info(StatusText, list.Count == 500 ? "500 barang pertama, persempit pencarian." : $"{list.Count} barang");
     });
 
     private static string Num(double v) => v.ToString("0.##", Ui.Id);

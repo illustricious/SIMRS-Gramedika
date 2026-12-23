@@ -13,12 +13,12 @@ public static class AntrianBoards
     public static IReadOnlyList<(string Menu, AntrianBoardKind Kind)> Items { get; } =
     [
         ("Antrian Unit/Poliklinik 2", AntrianBoardKind.JadwalPoli),
-        ("Antrian Apotek — Apotek 2", AntrianBoardKind.Apotek2),
-        ("Antrian Apotek — Apotek 2 Racikan", AntrianBoardKind.Apotek2Racikan),
-        ("Antrian Apotek — Apotek 2 Non Racikan", AntrianBoardKind.Apotek2NonRacikan),
-        ("Antrian Laborat — Laborat Patologi Klinis", AntrianBoardKind.LabPk),
-        ("Antrian Laborat — Laborat Patologi Anatomi", AntrianBoardKind.LabPa),
-        ("Antrian Laborat — Laborat Mikrobiologi & Bio Molekuler", AntrianBoardKind.LabMb),
+        ("Antrian Apotek - Apotek 2", AntrianBoardKind.Apotek2),
+        ("Antrian Apotek - Apotek 2 Racikan", AntrianBoardKind.Apotek2Racikan),
+        ("Antrian Apotek - Apotek 2 Non Racikan", AntrianBoardKind.Apotek2NonRacikan),
+        ("Antrian Laborat - Laborat Patologi Klinis", AntrianBoardKind.LabPk),
+        ("Antrian Laborat - Laborat Patologi Anatomi", AntrianBoardKind.LabPa),
+        ("Antrian Laborat - Laborat Mikrobiologi & Bio Molekuler", AntrianBoardKind.LabMb),
         ("Antrian Radiologi", AntrianBoardKind.Radiologi),
     ];
 

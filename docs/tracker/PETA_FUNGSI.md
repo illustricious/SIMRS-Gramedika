@@ -11,14 +11,14 @@ Gramedika, tetapi validasi, jurnal, cetak dan cabang layarnya belum tentu setara
 
 | Ukuran | Ada | Total | Persen |
 |---|---:|---:|---:|
-| Pasangan tabel dan aksi tulis (tambah/ubah/hapus) yang dilakukan jendela Java | 2151 | 2202 | 98% |
-| Tabel yang ditulis jendela Java dan juga ditulis Gramedika | 972 | 980 | 99% |
-| Jendela Java yang menulis data, seluruh tulisannya ada | 710 | 743 | 96% |
-| Jendela Java yang menulis data, minimal sebagian ada | 740 | 743 | 100% |
+| Pasangan tabel dan aksi tulis (tambah/ubah/hapus) yang dilakukan jendela Java | 2155 | 2202 | 98% |
+| Tabel yang ditulis jendela Java dan juga ditulis Gramedika | 973 | 980 | 99% |
+| Jendela Java yang menulis data, seluruh tulisannya ada | 711 | 743 | 96% |
+| Jendela Java yang menulis data, minimal sebagian ada | 742 | 743 | 100% |
 
 Angka di atas tidak memasukkan bridging, tabel sementara, catatan sistem, jurnal dan riwayat stok.
 
-Dari 710 jendela yang seluruh tulisannya ada, 297 tercakup oleh layar master generik (tambah/ubah/hapus satu tabel).
+Dari 711 jendela yang seluruh tulisannya ada, 298 tercakup oleh layar master generik (tambah/ubah/hapus satu tabel).
 
 ## Jendela alur inti
 
@@ -41,14 +41,14 @@ Aksi tulis adalah pasangan tabel dan tambah/ubah/hapus. "Ada" di sini juga batas
 
 ## Sisa pekerjaan menurut jenis
 
-Jendela yang menulis data dan belum seluruhnya ada: 33. Setiap jendela dihitung sekali, pada baris pertama yang cocok.
+Jendela yang menulis data dan belum seluruhnya ada: 32. Setiap jendela dihitung sekali, pada baris pertama yang cocok.
 
 | Jenis | Jendela | Di antaranya sebagian | Dibuka dari alur inti |
 |---|---:|---:|---:|
 | Transaksi stok (riwayat stok, sebagian besar juga jurnal) | 5 | 5 | 2 |
-| Pembayaran, tagihan dan jurnal tanpa stok | 21 | 19 | 5 |
+| Pembayaran, tagihan dan jurnal tanpa stok | 21 | 21 | 5 |
 | Formulir rekam medis dengan satu tabel isi | 0 | 0 | 0 |
-| Formulir rekam medis dengan tabel tambahan | 2 | 2 | 0 |
+| Formulir rekam medis dengan tabel tambahan | 1 | 1 | 0 |
 | Surat dan persetujuan | 0 | 0 | 0 |
 | Restore data terhapus | 0 | 0 | 0 |
 | Lainnya (master, permintaan, pengaturan, pelayanan) | 5 | 4 | 1 |
@@ -57,9 +57,9 @@ Jendela yang menulis data dan belum seluruhnya ada: 33. Setiap jendela dihitung 
 
 | Status | Jendela |
 |---|---:|
-| tulis ada | 710 |
-| tulis sebagian | 30 |
-| hanya baca | 3 |
+| tulis ada | 711 |
+| tulis sebagian | 31 |
+| hanya baca | 1 |
 | baca ada | 513 |
 | baca sebagian | 5 |
 | belum ada | 0 |
@@ -79,13 +79,13 @@ Jendela yang menulis data dan belum seluruhnya ada: 33. Setiap jendela dihitung 
 | inventory | 117 | 63 | 60 | 3 | 0 | 0 | 98% |
 | ipsrs | 43 | 22 | 21 | 1 | 0 | 0 | 97% |
 | kepegawaian | 73 | 44 | 44 | 0 | 0 | 0 | 100% |
-| keuangan | 168 | 71 | 51 | 17 | 3 | 0 | 94% |
+| keuangan | 168 | 71 | 51 | 19 | 1 | 0 | 95% |
 | laporan | 107 | 11 | 11 | 0 | 0 | 0 | 100% |
 | parkir | 3 | 2 | 2 | 0 | 0 | 0 | 100% |
 | pcraicra | 12 | 10 | 10 | 0 | 0 | 0 | 100% |
 | permintaan | 17 | 17 | 15 | 2 | 0 | 0 | 95% |
 | perpustakaan | 16 | 12 | 12 | 0 | 0 | 0 | 100% |
-| rekammedis | 252 | 228 | 226 | 2 | 0 | 0 | 99% |
+| rekammedis | 252 | 228 | 227 | 1 | 0 | 0 | 100% |
 | restore | 18 | 18 | 18 | 0 | 0 | 0 | 100% |
 | setting | 34 | 30 | 30 | 0 | 0 | 0 | 100% |
 | simrskhanza | 71 | 54 | 51 | 3 | 0 | 0 | 94% |
@@ -156,8 +156,7 @@ membuka jendela itu, lalu jumlah pembuka. Urutan ini ukuran keterhubungan, bukan
 | KeuanganBayarPemesananDapur | keuangan | 0 | 2 | pembayaran_pihak_ke3_bankmandiri hapus, pembayaran_pihak_ke3_bankmandiri tambah |
 | KeuanganBayarPemesananFarmasi | keuangan | 0 | 2 | pembayaran_pihak_ke3_bankmandiri hapus, pembayaran_pihak_ke3_bankmandiri tambah |
 | KeuanganBayarPemesananNonMedis | keuangan | 0 | 2 | pembayaran_pihak_ke3_bankmandiri hapus, pembayaran_pihak_ke3_bankmandiri tambah |
-| KeuanganBayarPesanToko | keuangan | 0 | 2 | pembayaran_pihak_ke3_bankmandiri hapus, pembayaran_pihak_ke3_bankmandiri tambah, toko_bayar_pemesanan hapus, toko_bayar_pemesanan tambah, tokopemesanan ubah |
-| MasterTemplatePemeriksaanDokter | rekammedis | 0 | 2 | template_pemeriksaan_dokter hapus |
+| KeuanganBayarPesanToko | keuangan | 0 | 2 | pembayaran_pihak_ke3_bankmandiri hapus, pembayaran_pihak_ke3_bankmandiri tambah |
 | DapurCariPemesanan | dapur | 0 | 1 | bukti_pemesanan_dapur tambah |
 | DlgCariPemesanan | inventory | 0 | 1 | bukti_pemesanan tambah |
 | DlgKasirRalan | simrskhanza | 0 | 1 | bayar_detail_periksa_lab_perujuk hapus, bayar_detail_periksa_lab hapus, bayar_operasi_dokter_anak hapus, bayar_operasi_dokter_anestesi hapus, bayar_operasi_dokter_pjanak hapus (+16) |
@@ -167,7 +166,7 @@ membuka jendela itu, lalu jumlah pembuka. Urutan ini ukuran keterhubungan, bukan
 | KeuanganBayarJMDokter | keuangan | 0 | 1 | pembayaran_pihak_ke3_bankmandiri tambah |
 | KeuanganCariBayarJMDokter | keuangan | 0 | 1 | pembayaran_pihak_ke3_bankmandiri hapus |
 | KeuanganCariPenagihanPiutangPasien | keuangan | 0 | 1 | bukti_penagihan_piutang tambah |
-| KeuanganHutangToko | keuangan | 0 | 1 | pembayaran_pihak_ke3_bankmandiri tambah, toko_bayar_pemesanan tambah, tokopemesanan ubah |
+| KeuanganHutangToko | keuangan | 0 | 1 | pembayaran_pihak_ke3_bankmandiri tambah |
 | RMPelaporanEfekSampingObat | rekammedis | 0 | 0 | monitoring_efek_samping_obat hapus, monitoring_efek_samping_obat tambah, monitoring_efek_samping_obat ubah |
 
 ## Jurnal atau riwayat stok belum terlihat
@@ -219,7 +218,7 @@ melakukannya. Perlu diperiksa satu per satu; 39 jendela.
 
 ## Tabel yang sama sekali belum pernah ditulis
 
-8 tabel. Tiga puluh yang paling banyak dipakai jendela Java: `pembayaran_pihak_ke3_bankmandiri` (15), `toko_bayar_pemesanan` (2), `detail_permintaan_lab` (1), `lis_order` (1), `lis_order_detail` (1), `monitoring_efek_samping_obat` (1), `order_in` (1), `order_out` (1).
+7 tabel. Tiga puluh yang paling banyak dipakai jendela Java: `pembayaran_pihak_ke3_bankmandiri` (15), `detail_permintaan_lab` (1), `lis_order` (1), `lis_order_detail` (1), `monitoring_efek_samping_obat` (1), `order_in` (1), `order_out` (1).
 
 ## Batas analisis
 

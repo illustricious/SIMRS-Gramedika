@@ -14,6 +14,9 @@
             <Thickness x:Key="MenuFlyoutPresenterThemePadding">3</Thickness>
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="LatarNetralBrush">#F7F8FA</SolidColorBrush>
+                    <SolidColorBrush x:Key="BahayaBrush">#C42B1C</SolidColorBrush>
+                    <SolidColorBrush x:Key="BahayaLatarBrush">#FDECEA</SolidColorBrush>
                     <SolidColorBrush x:Key="BoardOnPrimaryMutedBrush">#C7D2FE</SolidColorBrush>
                     <SolidColorBrush x:Key="BoardBannerTextBrush">#172554</SolidColorBrush>
                     <SolidColorBrush x:Key="ShortcutBarBrush">#EAF1FC</SolidColorBrush>
@@ -64,6 +67,9 @@
                     <StaticResource x:Key="MenuFlyoutSubItemChevronDisabled" ResourceKey="ThemeTextSecondaryBrush" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="LatarNetralBrush">#121923</SolidColorBrush>
+                    <SolidColorBrush x:Key="BahayaBrush">#FF8A80</SolidColorBrush>
+                    <SolidColorBrush x:Key="BahayaLatarBrush">#3A2224</SolidColorBrush>
                     <SolidColorBrush x:Key="BoardOnPrimaryMutedBrush">#C7D2FE</SolidColorBrush>
                     <SolidColorBrush x:Key="BoardBannerTextBrush">#172554</SolidColorBrush>
                     <SolidColorBrush x:Key="ShortcutBarBrush">#222E3B</SolidColorBrush>
@@ -643,6 +649,91 @@
         </Style>
         <Style Selector="ContentControl.biruTegas TextBox, ContentControl.biruTegas ComboBox">
             <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}" />
+        </Style>
+        <!-- Gaya baru (percobaan): judul polos, latar netral, dan tombol berperan. Hanya untuk layar ber-kelas gayaBaru. -->
+        <Style Selector=":is(UserControl).gayaBaru Border.tegasHeading">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="Padding" Value="0,0,0,8" />
+        </Style>
+        <Style Selector=":is(UserControl).gayaBaru TextBlock.pageTitle">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector=":is(UserControl).gayaBaru DataGridColumnHeader">
+            <Setter Property="Background" Value="{DynamicResource ThemeTableHeaderBrush}" />
+        </Style>
+        <Style Selector=":is(UserControl).gayaBaru DataGridColumnHeader /template/ Grid#PART_ColumnHeaderRoot">
+            <Setter Property="Background" Value="{DynamicResource ThemeTableHeaderBrush}" />
+        </Style>
+        <Style Selector=":is(UserControl).gayaBaru DataGridColumnHeader">
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextBrush}" />
+        </Style>
+        <Style Selector=":is(UserControl).gayaBaru DataGridColumnHeader /template/ ContentPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextBrush}" />
+        </Style>
+        <Style Selector=":is(UserControl).gayaBaru DataGridColumnHeader">
+            <Setter Property="SeparatorBrush" Value="{DynamicResource ThemeBorderBrush}" />
+        </Style>
+        <Style Selector=":is(UserControl).gayaBaru Button.accent">
+            <Setter Property="Background" Value="{DynamicResource TegasActionBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource ThemeOnPrimaryBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource TegasActionBrush}" />
+        </Style>
+        <Style Selector=":is(UserControl).gayaBaru Button.accent /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource TegasActionBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource ThemeOnPrimaryBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource TegasActionBrush}" />
+        </Style>
+        <Style Selector=":is(UserControl).gayaBaru Button.accent">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="16,4" />
+        </Style>
+        <Style Selector=":is(UserControl).gayaBaru Button.accent:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource LoginButtonHoverBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource ThemeOnPrimaryBrush}" />
+        </Style>
+        <Style Selector=":is(UserControl).gayaBaru Button.danger">
+            <Setter Property="Foreground" Value="{DynamicResource BahayaBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BahayaBrush}" />
+        </Style>
+        <Style Selector=":is(UserControl).gayaBaru Button.danger /template/ ContentPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource BahayaBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BahayaBrush}" />
+        </Style>
+        <Style Selector=":is(UserControl).gayaBaru Button.danger:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource BahayaLatarBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource BahayaBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BahayaBrush}" />
+        </Style>
+        <Style Selector=":is(UserControl).gayaBaru Button.navigasi">
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource ThemeIconBrush}" />
+        </Style>
+        <Style Selector=":is(UserControl).gayaBaru Button.navigasi /template/ ContentPresenter">
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource ThemeIconBrush}" />
+        </Style>
+        <Style Selector=":is(UserControl).gayaBaru Button.navigasi:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeIconBackgroundBrush}" />
+        </Style>
+        <Style Selector=":is(UserControl).gayaBaru Button.accent:disabled /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextSecondaryBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}" />
+        </Style>
+        <Style Selector=":is(UserControl).gayaBaru Button.danger:disabled /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeSurfaceBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource ThemeTextSecondaryBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeBorderBrush}" />
+        </Style>
+        <Style Selector=":is(UserControl).gayaBaru TextBlock.angkaUtama">
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="FontWeight" Value="Bold" />
         </Style>
         <Style Selector="ToggleButton.inputData">
             <Setter Property="Foreground" Value="{DynamicResource ThemeIconBrush}" />

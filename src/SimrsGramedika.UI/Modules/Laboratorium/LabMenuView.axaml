@@ -19,7 +19,7 @@
         <Grid Grid.Row="1" Name="TilePanel" ColumnSpacing="8" HorizontalAlignment="Stretch" VerticalAlignment="Top" />
 
         <Border Grid.Row="2" Classes="servicePanel" Margin="0,6,0,0">
-            <Button Content="Kembali ke Menu" Click="OnBackClick" HorizontalAlignment="Right" />
+            <Button Content="Keluar" Click="OnBackClick" />
         </Border>
     </Grid>
 

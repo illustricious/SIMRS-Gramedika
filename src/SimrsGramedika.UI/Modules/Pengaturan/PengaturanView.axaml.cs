@@ -20,7 +20,7 @@ public partial class PengaturanView : UserControl
     public System.Threading.Tasks.Task ReloadAsync()
     {
         var settings = DatabaseSettings.Load();
-        this.FindControl<TextBlock>("ActiveText")!.Text = $"Profil aktif: {settings.Name}  —  {settings.User}@{settings.Summary}";
+        this.FindControl<TextBlock>("ActiveText")!.Text = $"Profil aktif: {settings.Name} - {settings.User}@{settings.Summary}";
         this.FindControl<CheckBox>("BatchBox")!.IsChecked = settings.AktifkanBatchObat;
         this.FindControl<ComboBox>("HppBox")!.SelectedIndex = settings.HppColumn == "h_beli" ? 1 : 0;
         this.FindControl<TextBlock>("StatusText")!.IsVisible = false;

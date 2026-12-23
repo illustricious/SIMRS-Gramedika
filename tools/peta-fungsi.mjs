@@ -317,8 +317,8 @@ const manual = {
   'SimrsGramedika.Data/Master/PraKonstruksiSpecs.cs': [['pcra_icra_pengkajian_risiko_prakonstruksi pcra_icra_pengkajian_risiko_prakonstruksi_kelompok_area pcra_icra_pengkajian_risiko_prakonstruksi_infeksi pcra_icra_pengkajian_risiko_prakonstruksi_kebakaran pcra_icra_pengkajian_risiko_prakonstruksi_keselamatan pcra_icra_pengkajian_risiko_prakonstruksi_utilitas pcra_icra_pengkajian_risiko_prakonstruksi_pengendalian pcra_icra_pengkajian_risiko_prakonstruksi_persyaratan', [T, U, H]]],
   // Bayar pesan: pembayaran dan pembatalan hutang pesanan, status pesanan ikut berubah; jurnal lewat JurnalPoster.
   'SimrsGramedika.Data/Keuangan/BayarPemesananRepository.cs': [
-    ['bayar_pemesanan bayar_pemesanan_non_medis bayar_pemesanan_inventaris bayar_pemesanan_dapur', [T, H]],
-    ['pemesanan ipsrspemesanan inventaris_pemesanan dapurpemesanan', [U]]],
+    ['bayar_pemesanan bayar_pemesanan_non_medis bayar_pemesanan_inventaris bayar_pemesanan_dapur toko_bayar_pemesanan', [T, H]],
+    ['pemesanan ipsrspemesanan inventaris_pemesanan dapurpemesanan tokopemesanan', [U]]],
 };
 // Berkas baru yang merakit nama tabel harus didaftar di atas, supaya petanya tidak diam-diam kurang hitung.
 const generik = ['Master/MasterSpec.cs', 'RekamMedis/FormKlinisService.cs', 'Inventaris/LogisticsMasterSpecs.cs'].map(f => 'SimrsGramedika.Data/' + f);

@@ -53,7 +53,7 @@ public sealed class AntrianLoket2Window : GramedikaWindow
             Margin = new Thickness(20), Spacing = 8,
             Children = { new TextBlock { Text = "Loket" }, _loket, new TextBlock { Text = "Nomor antrean" }, _nomor, bar, _status, _papan }
         };
-        _papan.Text = "—";
+        _papan.Text = "-";
         _loket.SelectionChanged += (_, _) =>
         {
             Tampilkan(null, bunyi: false);
@@ -132,7 +132,7 @@ public sealed class AntrianLoket2Window : GramedikaWindow
     private void Tampilkan(AntrianLoketCall? panggilan, bool bunyi)
     {
         _tampil = panggilan;
-        _papan.Text = panggilan?.Antrian.ToString() ?? "—";
+        _papan.Text = panggilan?.Antrian.ToString() ?? "-";
         if (_display?.BodyContent is StackPanel panel)
         {
             ((TextBlock)panel.Children[0]).Text = $"Loket {Loket}";

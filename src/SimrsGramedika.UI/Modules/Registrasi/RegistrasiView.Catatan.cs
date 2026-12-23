@@ -44,7 +44,7 @@ public partial class RegistrasiView
             isi = $"Catatan pasien tidak dapat dimuat: {ex.Message}";
         }
         if (versi != _catatanVersi || string.IsNullOrWhiteSpace(isi)) return;
-        this.FindControl<TextBlock>("CatatanJudul")!.Text = $"Catatan pasien {noRekamMedis} — {namaPasien}";
+        this.FindControl<TextBlock>("CatatanJudul")!.Text = $"Catatan pasien {noRekamMedis} - {namaPasien}";
         this.FindControl<SelectableTextBlock>("CatatanIsi")!.Text = isi;
         this.FindControl<Border>("CatatanBanner")!.IsVisible = true;
     }

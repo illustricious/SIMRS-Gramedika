@@ -2,12 +2,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:data="using:SimrsGramedika.Data"
              x:Class="SimrsGramedika.UI.Modules.Kasir.KasirView"
-             Background="{DynamicResource TegasPageBrush}">
+             Classes="gayaBaru"
+             Background="{DynamicResource LatarNetralBrush}">
 
     <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="16,12" RowSpacing="6">
 
         <Border Grid.Row="0" Classes="tegasHeading">
-            <TextBlock Classes="pageTitle" Text="Kasir — Tagihan Pasien" />
+            <TextBlock Classes="pageTitle" Text="Kasir - Tagihan Pasien" />
         </Border>
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
@@ -20,7 +21,7 @@
         </StackPanel>
 
         <ScrollViewer Grid.Row="2" Margin="0,10,0,0">
-          <Border Background="{DynamicResource ThemeSurfaceBrush}" CornerRadius="4" Padding="14" VerticalAlignment="Top">
+          <Border Name="KotakIsi" IsVisible="False" Background="{DynamicResource ThemePanelBrush}" BorderBrush="{DynamicResource ThemeBorderBrush}" BorderThickness="1" CornerRadius="6" Padding="14" VerticalAlignment="Top">
             <StackPanel Spacing="8">
             <TextBlock Name="NotFoundText" Foreground="{DynamicResource ThemeAccentBrush}" TextWrapping="Wrap" IsVisible="False" />
             <StackPanel Spacing="6" Name="BillPanel" IsVisible="False">
@@ -39,14 +40,14 @@
                 <StackPanel Name="PenyesuaianRow" Orientation="Horizontal" Spacing="8" IsVisible="False">
                     <Button Name="ObatLangsungButton" Content="Obat &amp; BHP Langsung" Click="OnObatLangsungClick" />
                     <Button Name="ReturObatButton" Content="Retur Obat" Click="OnReturObatClick" />
-                    <Button Name="BatalkanReturButton" Content="Batalkan Retur Obat" Click="OnBatalkanReturClick" />
+                    <Button Name="BatalkanReturButton" Classes="danger" Content="Batalkan Retur Obat" Click="OnBatalkanReturClick" />
                     <Button Name="TambahanButton" Content="Tambahan Biaya" Click="OnTambahanClick" />
                     <Button Name="PotonganButton" Content="Potongan Biaya" Click="OnPotonganClick" />
                     <Button Name="UbahLamaInapButton" Content="Ubah Lama Inap" Click="OnUbahLamaInapClick" IsVisible="False" />
                 </StackPanel>
                 <Grid ColumnDefinitions="180,*" RowDefinitions="Auto,Auto,Auto">
-                    <TextBlock Text="Total Tagihan" FontWeight="Bold" />
-                    <TextBlock Grid.Column="1" Name="TotalText" FontWeight="Bold" />
+                    <TextBlock Text="Total Tagihan" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Name="TotalText" Classes="angkaUtama" />
                     <TextBlock Grid.Row="1" Text="Status Bayar" />
                     <TextBlock Grid.Row="1" Grid.Column="1" Name="StatusBayarText" />
                     <TextBlock Grid.Row="2" Name="DepositLabel" Text="Deposit" IsVisible="False" />
@@ -67,19 +68,19 @@
                         <CalendarDatePicker Name="TempoPicker" />
                     </StackPanel>
                 </StackPanel>
-                <Button Name="BayarButton" Content="Catat Pelunasan" Click="OnBayarClick"
-                        HorizontalAlignment="Left" Margin="0,8,0,0" />
-                <Button Name="BuktiButton" Content="Cetak Ulang Kuitansi / Nota (PDF)" Click="OnBuktiClick"
-                        HorizontalAlignment="Left" IsVisible="False" />
-                <Button Name="BatalNotaButton" Content="Batalkan Nota" Click="OnBatalNotaClick"
-                        HorizontalAlignment="Left" IsVisible="False" />
             </StackPanel>
             </StackPanel>
           </Border>
         </ScrollViewer>
 
         <Border Grid.Row="3" Classes="servicePanel">
-            <Button Content="Kembali ke Menu" Click="OnBackClick" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+            <WrapPanel Orientation="Horizontal">
+                <Button Name="BayarButton" Classes="accent" Content="Simpan" Click="OnBayarClick" IsEnabled="False" Margin="0,0,6,0" />
+                <Button Name="BuktiButton" Content="Nota" Click="OnBuktiClick" IsVisible="False" Margin="0,0,6,0"
+                        ToolTip.Tip="Cetak ulang kuitansi / nota (PDF)" />
+                <Button Name="BatalNotaButton" Classes="danger" Content="Batalkan Nota" Click="OnBatalNotaClick" IsVisible="False" Margin="0,0,6,0" />
+                <Button Classes="navigasi" Content="Keluar" Click="OnBackClick" />
+            </WrapPanel>
         </Border>
     </Grid>
 

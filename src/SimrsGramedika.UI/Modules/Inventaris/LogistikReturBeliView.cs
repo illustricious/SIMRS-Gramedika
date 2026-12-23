@@ -124,7 +124,7 @@ public class LogistikReturBeliView : PageView
         foreach (var b in terisi) _items.Add(b);
         foreach (var b in list.Where(b => terisi.All(t => t.Item.Kode != b.Kode))) _items.Add(new Baris(b));
         UpdateTotal();
-        Ui.Info(StatusText, list.Count == 500 ? "500 barang pertama — persempit pencarian." : $"{list.Count} barang");
+        Ui.Info(StatusText, list.Count == 500 ? "500 barang pertama, persempit pencarian." : $"{list.Count} barang");
     });
 
     private void UpdateTotal() => _total.Text = "Total retur " + Ui.Money(LogistikReturBeliService.Total(_items.Select(b => b.Data)));

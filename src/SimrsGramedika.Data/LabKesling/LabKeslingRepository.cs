@@ -103,7 +103,7 @@ public class LabKeslingRepository(DatabaseSettings settings)
             }
             catch (MySqlException e) when (e.ErrorCode == MySqlErrorCode.DuplicateKeyEntry && attempt < 2)
             {
-                await db.DisposeTxAsync(); // number taken by another user — regenerate
+                await db.DisposeTxAsync(); // number taken by another user, regenerate
             }
         }
     }
@@ -189,7 +189,7 @@ public class LabKeslingRepository(DatabaseSettings settings)
     {
         await using var db = await OpenAsync();
         if (dapat && await db.StrAsync("SELECT status FROM labkesling_permintaan_pengujian_sampel_dilayani WHERE no_permintaan=@p0", no) != "Belum Ada Penugasan")
-            throw new InvalidOperationException("Sudah ada penugasan — hapus penugasannya dulu.");
+            throw new InvalidOperationException("Sudah ada penugasan, hapus penugasannya dulu.");
         await db.BeginAsync();
         await db.ExecAsync(dapat
             ? "DELETE FROM labkesling_permintaan_pengujian_sampel_dilayani WHERE no_permintaan=@p0"
@@ -268,7 +268,7 @@ public class LabKeslingRepository(DatabaseSettings settings)
     {
         await using var db = await OpenAsync();
         if (await db.CountAsync("SELECT COUNT(*) FROM labkesling_hasil_pengujian_sampel WHERE no_penugasan=@p0", noPenugasan) > 0)
-            throw new InvalidOperationException("Penugasan sudah ada hasilnya — hapus data hasil dulu.");
+            throw new InvalidOperationException("Penugasan sudah ada hasilnya, hapus data hasil dulu.");
         var noPermintaan = await db.StrAsync("SELECT no_permintaan FROM labkesling_penugasan_pengujian_sampel WHERE no_penugasan=@p0", noPenugasan);
         await db.BeginAsync();
         await db.ExecAsync("DELETE FROM labkesling_detail_penugasan_pengujian_sampel WHERE no_penugasan=@p0", noPenugasan);
@@ -321,7 +321,7 @@ public class LabKeslingRepository(DatabaseSettings settings)
     {
         await using var db = await OpenAsync();
         if (await db.StrAsync("SELECT status FROM labkesling_hasil_pengujian_sampel WHERE no_penugasan=@p0 AND kode_parameter=@p1", noPenugasan, kodeParameter) == "Sudah Diverifikasi")
-            throw new InvalidOperationException("Hasil sudah diverifikasi — hapus verifikasinya dulu.");
+            throw new InvalidOperationException("Hasil sudah diverifikasi, hapus verifikasinya dulu.");
         await db.BeginAsync();
         await db.ExecAsync("DELETE FROM labkesling_hasil_pengujian_sampel WHERE no_penugasan=@p0 AND kode_parameter=@p1", noPenugasan, kodeParameter);
         await db.ExecAsync("UPDATE labkesling_penugasan_pengujian_sampel SET status='Belum Keluar Hasil' WHERE no_penugasan=@p0", noPenugasan);
@@ -427,7 +427,7 @@ public class LabKeslingRepository(DatabaseSettings settings)
     {
         await using var db = await OpenAsync();
         if (await db.StrAsync("SELECT status FROM labkesling_verifikasi_pengujian_sampel WHERE no_verifikasi=@p0", noVerifikasi) != "Belum Divalidasi")
-            throw new InvalidOperationException("Verifikasi sudah divalidasi — hapus validasinya dulu.");
+            throw new InvalidOperationException("Verifikasi sudah divalidasi, hapus validasinya dulu.");
         await db.BeginAsync();
         foreach (var d in await db.QueryAsync("SELECT no_penugasan, kode_parameter FROM labkesling_detail_verifikasi_pengujian_sampel WHERE no_verifikasi=@p0", noVerifikasi))
             await db.ExecAsync("UPDATE labkesling_hasil_pengujian_sampel SET status='Belum Diverifikasi' WHERE no_penugasan=@p0 AND kode_parameter=@p1",
@@ -588,7 +588,7 @@ public class LabKeslingRepository(DatabaseSettings settings)
             JOIN labkesling_permintaan_pengujian_sampel pm ON pm.no_permintaan=x.no_permintaan
             JOIN labkesling_pelanggan pl ON pl.kode_pelanggan=pm.kode_pelanggan WHERE x.no_validasi=@p0
             """, noValidasi) ?? throw new InvalidOperationException("Validasi tidak ditemukan.");
-        if (x.S("status") != "Belum Bayar") throw new InvalidOperationException("Validasi sudah dibayar — hapus pembayarannya dulu (Rekap Pembayaran).");
+        if (x.S("status") != "Belum Bayar") throw new InvalidOperationException("Validasi sudah dibayar, hapus pembayarannya dulu (Rekap Pembayaran).");
         var detail = await db.QueryAsync("SELECT * FROM labkesling_detail_validasi_pengujian_sampel WHERE no_validasi=@p0", noValidasi);
 
         await db.BeginAsync();

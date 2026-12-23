@@ -1,4 +1,4 @@
-# Uji otomatis semua layar (19 Desember 2026)
+# Uji otomatis semua layar (23 Desember 2026)
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\klik-headless.ps1 -SemuaLayar

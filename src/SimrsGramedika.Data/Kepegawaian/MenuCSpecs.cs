@@ -310,7 +310,7 @@ public static class MenuCSpecs
          ("biaya_penelitian", "Biaya"), ("asal_dana", "Dana")]);
 
     private static readonly MasterSpec Sms = new(
-        "SMS Gateway — Pesan Masuk", "sms",
+        "SMS Gateway - Pesan Masuk", "sms",
         [new("id_pesan", "ID", Integer, Key: true), new("no_hp", "No.HP", MaxLen: 15), new("tgl_sms", "Tanggal", FieldKind.DateTime), new("sms_masuk", "Pesan", Memo, MaxLen: 255)],
         "SELECT * FROM sms WHERE tgl_sms BETWEEN @p1 AND @p2 AND CONCAT_WS(' ',sms_masuk,no_hp,pdu_pesan) LIKE @p0 ORDER BY id_pesan DESC",
         [("id_pesan", "ID"), ("tgl_sms", "Tanggal"), ("no_hp", "No.HP"), ("sms_masuk", "Pesan"), ("id_gateway", "Gateway")])
