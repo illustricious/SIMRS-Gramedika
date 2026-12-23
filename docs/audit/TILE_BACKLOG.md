@@ -1,6 +1,6 @@
 # Tile yang belum membuka layar
 
-Per 23 Desember 2026, 1.082 dari 1.224 tile katalog sudah memiliki rute layar. Daftar ini mencatat 142 kemunculan tile tanpa rute layar. Tile yang muncul pada beberapa menu dihitung di setiap menu. Cakupan layar diperiksa dari katalog dan rute di kode. Kesetaraan fungsi dan hasil query memerlukan verifikasi terpisah.
+Per 23 Desember 2026, 1.086 dari 1.224 tile katalog sudah memiliki rute layar. Daftar ini mencatat 138 kemunculan tile tanpa rute layar. Tile yang muncul pada beberapa menu dihitung di setiap menu. Cakupan layar diperiksa dari katalog dan rute di kode. Kesetaraan fungsi dan hasil query memerlukan verifikasi terpisah.
 
 | Menu | Area | Dengan layar | Belum |
 |---|---|---:|---:|
@@ -15,7 +15,7 @@ Per 23 Desember 2026, 1.082 dari 1.224 tile katalog sudah memiliki rute layar. D
 | I | Olah Data Tagihan Rawat Inap & Rawat Jalan | 60/60 | 0 |
 | J | Olah Data Penyakit, Laporan DKK, Laporal RL & Laporan Internal | 96/96 | 0 |
 | K | Tarif Pelayanan, Menejemen Keuangan & Akuntansi | 87/87 | 0 |
-| L | Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes & Pihak Ke 3 | 41/183 | 142 |
+| L | Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes & Pihak Ke 3 | 45/183 | 138 |
 | M | Olah Data Rekam Medis Pasien | 255/255 | 0 |
 | N | Unit Pelayanan Tranfusi Darah | 11/11 | 0 |
 | O | Analisa, Dashboard & Info Grafik | 113/113 | 0 |
@@ -33,10 +33,6 @@ Semua 87 tile sudah membuka layar. Lihat `MENU_K_STATUS.md`.
 ## L · Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes & Pihak Ke 3
 
 - Cek SKDP VClaim (`btnCekBPJSSKDP`)
-- Mapping Poli VClaim (`btnMapingPoliBPJS`)
-- Mapping Dokter DPJP VClaim (`btnMappingDokterDPJPVClaim`)
-- Monitoring Verifikasi Klaim BPJS (`btnMonitoringKlaim`)
-- Rujukan Khusus VClaim (`btnBPJSRujukanKhusus`)
 - Task ID Mobile JKN (`btnBPJSTaskIDMobileJKN`)
 - Antrean Per Tanggal Mobile JKN (`btnBPJSAntreanPerTanggalMobileJKN`)
 - Referensi DPHO Apotek BPJS (`btnBPJSReferensiDPHOApotek`)

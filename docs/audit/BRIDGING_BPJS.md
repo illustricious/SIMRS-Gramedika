@@ -28,6 +28,8 @@ Gramedika membacanya dari impor `database.xml` di Pengaturan Koneksi, lalu menyi
 - Data Rujukan Keluar VClaim (`RujukanKeluarView`, `RujukanBpjsService`): terbit (di Khanza dari layar SEP), ganti, hapus, cetak surat dan daftar.
 - Program PRB di VClaim (`PrbView`, `PrbService`): terbit, ganti, hapus, obat PRB, cetak surat dan daftar. Keduanya juga dibuka dari klik kanan data SEP; rujukan keluar dari klik kanan pasien.
 
+- Mapping Poli VClaim dan Mapping Dokter DPJP VClaim (`MappingBpjsView`), Rujukan Khusus VClaim (`RujukanKhususView`, juga dari Data Rujukan Keluar), Monitoring Verifikasi Klaim (`MonitoringKlaimView`).
+
 ## SEP: supaya tidak ganda atau hilang
 
 1. Data dicoba simpan ke `bridging_sep` lalu dibatalkan. Bila database menolak, BPJS tidak dihubungi.
@@ -58,13 +60,15 @@ Bila `ADDANTRIANAPIMOBILEJKN=yes` di `database.xml`, antrean onsite Mobile JKN d
 - Rujukan keluar: Ganti menyimpan juga Tgl. Rujukan dan memperbarui tujuan di catatan rujukan; Khanza tidak. Bila jawaban simpan tidak diterima, daftar rujukan keluar di BPJS diperiksa (nama isiannya belum dibuktikan ke server asli).
 - PRB: program tidak bisa diganti sesudah terbit karena tidak dikirim pada Update. Obat dipilih satu per satu, tanggal Tgl.SRB hanya disimpan lokal. Bila jawaban simpan tidak diterima tidak ada pemeriksaan otomatis; petugas memeriksa di VClaim.
 - Cetak surat rujukan dan rujuk balik memuat isi laporan Khanza, tata letaknya tidak sama persis.
+- Rujukan khusus: hanya untuk No.Rujukan yang ada di Data Rujukan Keluar (dicek sebelum dikirim ke BPJS); tanpa prosedur dikirim daftar kosong (Khanza mengirim JSON tidak sah); Hapus juga membuang baris utamanya (Khanza menyisakannya).
+- Mapping: satu kode poli VClaim hanya untuk satu unit RS, ditolak dengan pesan sebelum menyentuh database.
 - Antrean memakai jadwal pada tanggal SEP; Khanza memakai hari ini.
 - Klaim Jasa Raharja: Khanza mengisi 19 nilai untuk 18 judul kolom sehingga isinya bergeser sejak Diagnosa. Di sini kolom Poli diberi judul sendiri.
 
 ## Belum ada
 
 - Tile Cek NIK, Cek No.Kartu, dan empat tile cek rujukan di Khanza juga bisa menerbitkan SEP. Di sini tile itu hanya mengecek; SEP diterbitkan dari Data Bridging SEP VClaim.
-- Print SEP Model 2 sampai 4, dan menu di layar SEP untuk rujukan khusus dan SEP Apotek.
+- Print SEP Model 2 sampai 4, dan menu di layar SEP untuk SEP Apotek.
 - Setelah tanggal pulang, Khanza menawarkan membuka Kamar Inap; di sini hanya pesan pengingat.
 - Ubah jadwal HFIS.
 - Dukcapil Jakarta, yang mengirim kata sandi di alamat URL.
@@ -73,6 +77,6 @@ Bila `ADDANTRIANAPIMOBILEJKN=yes` di `database.xml`, antrean onsite Mobile JKN d
 
 1. Coba layar baca dengan kredensial rumah sakit (perlu persetujuan pemilik sistem), mulai dari referensi poli.
 2. Coba SEP di lingkungan uji (development) BPJS sebelum dipakai untuk pasien.
-3. Rujukan khusus; mapping poli dan dokter DPJP; monitoring klaim.
+3. Sisa menu VClaim di layar SEP (SEP Apotek, klaim Jasa Raharja perlu kredensial).
 4. Antrean Mobile JKN lainnya (batal, status) dan task ID. Service Java yang masih berjalan harus dimatikan per modul agar tidak mengirim ganda ([recon](BRIDGING_RECON.md)).
 5. Aplicare, Apotek BPJS, ICare, lalu PCare, INA-CBG, Sisrute dan SIRS sesuai kebutuhan rumah sakit.

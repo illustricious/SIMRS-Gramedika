@@ -54,6 +54,7 @@ public sealed class RujukanKeluarView : BridgingLayar
         Perintah = Ui.Bar(simpan, Ui.Btn("Baru", (_, _) => Kosongkan()), hapus, Ui.Btn("Ganti", async (_, _) => await KerjaAsync(GantiAsync), boleh),
             Ui.Btn("Cetak Surat", async (_, _) => await KerjaAsync(CetakSuratAsync), boleh),
             Ui.Btn("Cetak Daftar", async (_, _) => await KerjaAsync(CetakDaftarAsync), boleh),
+            Ui.Btn("Rujukan Khusus", async (_, _) => await KhususAsync(user), user.HasPermission(RujukanKhususService.Izin)),
             Ui.Btn("Semua", async (_, _) => { _cari.Text = ""; await KerjaAsync(MuatDaftarAsync); }));
         Perintah.Margin = default;
         HitungRecord(_grid);
@@ -191,6 +192,18 @@ public sealed class RujukanKeluarView : BridgingLayar
             await MuatDaftarAsync();
             Ui.Ok(StatusText, $"Rujukan {nomor} terhapus.");
         });
+    }
+
+    private async Task KhususAsync(AuthenticatedUser user)
+    {
+        if (_data.NoRujukan.Length == 0) { Ui.Err(StatusText, "Silakan pilih dulu data rujukan."); return; }
+        var view = new RujukanKhususView(user, _data.NoRujukan, _settings);
+        var jendela = new GramedikaWindow
+        {
+            Title = "Rujukan Khusus VClaim", Width = 1000, Height = 700, WindowStartupLocation = WindowStartupLocation.CenterOwner, Content = view,
+        };
+        view.BackRequested += (_, _) => jendela.Close();
+        if (TopLevel.GetTopLevel(this) is Window pemilik) await jendela.ShowDialog(pemilik);
     }
 
     private async Task MuatDaftarAsync()

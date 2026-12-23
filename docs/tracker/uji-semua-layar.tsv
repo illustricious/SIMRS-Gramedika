@@ -524,7 +524,7 @@ L	btnCekBPJSRujukanKartuRS	Cek Rujukan Kartu RS di VClaim	BUTUH_SETELAN	Kredensi
 L	btnBPJSHistoriPelayanan	Histori Pelayanan BPJS	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIBPJS, CONSIDAPIBPJS, SECRETKEYAPIBPJS, USERKEYAPIBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
 L	btnCekBPJSDiagnosa	Referensi Diagnosa VClaim	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIBPJS, CONSIDAPIBPJS, SECRETKEYAPIBPJS, USERKEYAPIBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
 L	btnCekBPJSPoli	Referensi Poli VClaim	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIBPJS, CONSIDAPIBPJS, SECRETKEYAPIBPJS, USERKEYAPIBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
-L	btnMapingPoliBPJS	Mapping Poli VClaim	DIALOG	Mapping Poli VClaim
+L	btnMapingPoliBPJS	Mapping Poli VClaim	OK	MappingBpjsView
 L	btnCekBPJSFaskes	Referensi Faskes VClaim	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIBPJS, CONSIDAPIBPJS, SECRETKEYAPIBPJS, USERKEYAPIBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
 L	btnCekReferensiProsedurBPJS	Referensi Prosedur VClaim	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIBPJS, CONSIDAPIBPJS, SECRETKEYAPIBPJS, USERKEYAPIBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
 L	btnCekReferensiKelasRawatBPJS	Referensi Kelas Rawat VClaim	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIBPJS, CONSIDAPIBPJS, SECRETKEYAPIBPJS, USERKEYAPIBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
@@ -541,11 +541,11 @@ L	btnBPJSReferensiDiagnosaPRB	Referensi Diagnosa PRB VClaim	BUTUH_SETELAN	Kreden
 L	btnBPJSReferensiObatPRB	Referensi Obat PRB VClaim	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIBPJS, CONSIDAPIBPJS, SECRETKEYAPIBPJS, USERKEYAPIBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
 L	btnBPJSProgramPRB	Program PRB di VClaim	OK	PrbView
 L	btnBPJSPotensiPRB	Potensi PRB di VClaim	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIBPJS, CONSIDAPIBPJS, SECRETKEYAPIBPJS, USERKEYAPIBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
-L	btnMappingDokterDPJPVClaim	Mapping Dokter DPJP VClaim	DIALOG	Mapping Dokter DPJP VClaim
+L	btnMappingDokterDPJPVClaim	Mapping Dokter DPJP VClaim	OK	MappingBpjsView
 L	btnBPJSSEP	Data Bridging SEP VClaim	OK	SepView
 L	btnCekSEP	Cek Nomor SEP	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIBPJS, CONSIDAPIBPJS, SECRETKEYAPIBPJS, USERKEYAPIBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
 L	btnRujukanKeluarBPJS	Data Rujukan Keluar VClaim	OK	RujukanKeluarView
-L	btnMonitoringKlaim	Monitoring Verifikasi Klaim BPJS	DIALOG	Monitoring Verifikasi Klaim BPJS
+L	btnMonitoringKlaim	Monitoring Verifikasi Klaim BPJS	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIBPJS, CONSIDAPIBPJS, SECRETKEYAPIBPJS, USERKEYAPIBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
 L	btnBPJSSuratKontrol	Surat Kontrol VClaim	OK	SuratBpjsView
 L	btnBPJSSuratPRI	Surat PRI VClaim	OK	SuratBpjsView
 L	btnBPJSSuplesiJasaRaharja	Suplesi Jasa Raharja di VClaim	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIBPJS, CONSIDAPIBPJS, SECRETKEYAPIBPJS, USERKEYAPIBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
@@ -553,7 +553,7 @@ L	btnBPJSDataIndukKecelakaan	Data Induk Kecelakaan VClaim	BUTUH_SETELAN	Kredensi
 L	btnBPJSDataSEPInternal	Data SEP Internal VClaim	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIBPJS, CONSIDAPIBPJS, SECRETKEYAPIBPJS, USERKEYAPIBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
 L	btnBPJSKlaimJasaRaharja	Klaim Jaminan Jasa Raharja VClaim	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIBPJS, CONSIDAPIBPJS, SECRETKEYAPIBPJS, USERKEYAPIBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
 L	btnBPJSPasienFinger	Pasien Finger Print VClaim	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIBPJS, CONSIDAPIBPJS, SECRETKEYAPIBPJS, USERKEYAPIBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
-L	btnBPJSRujukanKhusus	Rujukan Khusus VClaim	DIALOG	Rujukan Khusus VClaim
+L	btnBPJSRujukanKhusus	Rujukan Khusus VClaim	OK	RujukanKhususView
 L	btnBPJSReferensiPoliHFIS	Referensi Poli HFIS	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIMOBILEJKN, CONSIDAPIMOBILEJKN, SECRETKEYAPIMOBILEJKN, USERKEYAPIMOBILEJKN. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
 L	btnBPJSReferensiDokterHFIS	Referensi Dokter HFIS	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIMOBILEJKN, CONSIDAPIMOBILEJKN, SECRETKEYAPIMOBILEJKN, USERKEYAPIMOBILEJKN. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
 L	btnBPJSReferensiJadwalHFIS	Referensi Jadwal HFIS	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIMOBILEJKN, CONSIDAPIMOBILEJKN, SECRETKEYAPIMOBILEJKN, USERKEYAPIMOBILEJKN. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.

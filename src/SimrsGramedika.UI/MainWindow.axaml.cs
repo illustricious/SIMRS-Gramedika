@@ -429,6 +429,30 @@ public partial class MainWindow : Window
             return;
         }
 
+        if (key == "btnMapingPoliBPJS" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.MappingBpjsView(dokter: false));
+            return;
+        }
+
+        if (key == "btnMappingDokterDPJPVClaim" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.MappingBpjsView(dokter: true));
+            return;
+        }
+
+        if (key == "btnBPJSRujukanKhusus" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.RujukanKhususView(_user));
+            return;
+        }
+
+        if (key == "btnMonitoringKlaim" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.MonitoringKlaimView());
+            return;
+        }
+
         // [L] Bridging BPJS: layar baca saja (cek peserta, rujukan, referensi, monitoring).
         if (SimrsGramedika.Data.Bridging.BpjsSpecs.Tiles.TryGetValue(key, out var bpjs))
         {

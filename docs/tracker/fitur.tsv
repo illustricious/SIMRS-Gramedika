@@ -15151,7 +15151,7 @@ tile|L|btnCekBPJSRujukanKartuRS	tile	L > Cek Rujukan Kartu RS di VClaim	LegacyMe
 tile|L|btnBPJSHistoriPelayanan	tile	L > Histori Pelayanan BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnCekBPJSDiagnosa	tile	L > Referensi Diagnosa VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnCekBPJSPoli	tile	L > Referensi Poli VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|L|btnMapingPoliBPJS	tile	L > Mapping Poli VClaim	LegacyMenuCatalog.cs	ditunda	
+tile|L|btnMapingPoliBPJS	tile	L > Mapping Poli VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnCekBPJSFaskes	tile	L > Referensi Faskes VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnCekReferensiProsedurBPJS	tile	L > Referensi Prosedur VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnCekReferensiKelasRawatBPJS	tile	L > Referensi Kelas Rawat VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
@@ -15168,11 +15168,11 @@ tile|L|btnBPJSReferensiDiagnosaPRB	tile	L > Referensi Diagnosa PRB VClaim	Legacy
 tile|L|btnBPJSReferensiObatPRB	tile	L > Referensi Obat PRB VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnBPJSProgramPRB	tile	L > Program PRB di VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnBPJSPotensiPRB	tile	L > Potensi PRB di VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|L|btnMappingDokterDPJPVClaim	tile	L > Mapping Dokter DPJP VClaim	LegacyMenuCatalog.cs	ditunda	
+tile|L|btnMappingDokterDPJPVClaim	tile	L > Mapping Dokter DPJP VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnBPJSSEP	tile	L > Data Bridging SEP VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnCekSEP	tile	L > Cek Nomor SEP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnRujukanKeluarBPJS	tile	L > Data Rujukan Keluar VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
-tile|L|btnMonitoringKlaim	tile	L > Monitoring Verifikasi Klaim BPJS	LegacyMenuCatalog.cs	ditunda	
+tile|L|btnMonitoringKlaim	tile	L > Monitoring Verifikasi Klaim BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnBPJSSuratKontrol	tile	L > Surat Kontrol VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnBPJSSuratPRI	tile	L > Surat PRI VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnBPJSSuplesiJasaRaharja	tile	L > Suplesi Jasa Raharja di VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
@@ -15180,7 +15180,7 @@ tile|L|btnBPJSDataIndukKecelakaan	tile	L > Data Induk Kecelakaan VClaim	LegacyMe
 tile|L|btnBPJSDataSEPInternal	tile	L > Data SEP Internal VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnBPJSKlaimJasaRaharja	tile	L > Klaim Jaminan Jasa Raharja VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnBPJSPasienFinger	tile	L > Pasien Finger Print VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|L|btnBPJSRujukanKhusus	tile	L > Rujukan Khusus VClaim	LegacyMenuCatalog.cs	ditunda	
+tile|L|btnBPJSRujukanKhusus	tile	L > Rujukan Khusus VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnBPJSReferensiPoliHFIS	tile	L > Referensi Poli HFIS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnBPJSReferensiDokterHFIS	tile	L > Referensi Dokter HFIS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnBPJSReferensiJadwalHFIS	tile	L > Referensi Jadwal HFIS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
