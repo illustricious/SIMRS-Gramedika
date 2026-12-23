@@ -137,6 +137,15 @@ public sealed class LayananTerkaitTests
                 '-','Jawa','Indonesia','-','-','-','Belum Dikonfirmasi')
             """);
         Assert.Single(await mcu.PengajuanAsync());
+        await db.ExecAsync("INSERT INTO set_urut_no_rkm_medis VALUES('Straight','No','No','Depan')");
+        await db.ExecAsync("INSERT INTO perusahaan_pasien(kode_perusahaan,nama_perusahaan) VALUES('-','-')");
+        // Booking MCU yang gagal ikut membatalkan pasien, sehingga konfirmasi ulang tidak membuat pasien ganda.
+        var sebelum = await db.CountAsync("SELECT COUNT(*) FROM pasien");
+        await db.ExecAsync("CREATE TRIGGER gagal_mcu BEFORE INSERT ON booking_mcu_perusahaan FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='uji gagal'");
+        await Assert.ThrowsAnyAsync<Exception>(() => mcu.KonfirmasiAsync("PG1", "A01"));
+        Assert.Equal(sebelum, await db.CountAsync("SELECT COUNT(*) FROM pasien"));
+        Assert.Single(await mcu.PengajuanAsync());
+        await db.ExecAsync("DROP TRIGGER gagal_mcu");
         var baru = await mcu.KonfirmasiAsync("PG1", "A01");
         Assert.Equal("MCU202612280001", baru.NoMcu);
         Assert.Empty(await mcu.PengajuanAsync());

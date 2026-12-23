@@ -171,14 +171,21 @@ public class PasienBaruService(DatabaseSettings settings, AuthenticatedUser peng
     }
 
     /// <summary>Menyimpan pasien dan memajukan penomoran dalam satu transaksi. Mengembalikan No. RM.</summary>
-    public async Task<string> SimpanAsync(PasienBaruData isian, DateOnly? hariIni = null)
+    public Task<string> SimpanAsync(PasienBaruData isian, DateOnly? hariIni = null) => SimpanAsync(isian, hariIni, null);
+
+    /// <summary>
+    /// Seperti di atas, dengan langkah lanjutan dalam transaksi yang sama: bila langkah itu gagal, pasien ikut batal.
+    /// </summary>
+    internal async Task<string> SimpanAsync(PasienBaruData isian, DateOnly? hariIni,
+        Func<SimrsGramedikaDbContext, string, CancellationToken, Task>? sesudahSimpan)
     {
         var (data, today) = await SiapkanAsync(isian, hariIni);
         var pasien = new Pasien { TanggalDaftar = today };
         Terapkan(pasien, data, today);
 
         using var context = SimrsGramedikaDbContextFactory.Create(settings);
-        await new PasienRepository(context).SaveNewAsync(pasien, ct => TerapkanWilayahAsync(context, pasien, data.Wilayah, ct));
+        await new PasienRepository(context).SaveNewAsync(pasien, ct => TerapkanWilayahAsync(context, pasien, data.Wilayah, ct),
+            sesudahSimpan: sesudahSimpan is null ? null : ct => sesudahSimpan(context, pasien.NoRekamMedis, ct));
         return pasien.NoRekamMedis;
     }
 

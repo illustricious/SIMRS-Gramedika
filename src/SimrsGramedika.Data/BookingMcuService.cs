@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using SimrsGramedika.Config;
 using SimrsGramedika.Core.Auth;
 using SimrsGramedika.Core.Entities;
@@ -154,17 +155,22 @@ public sealed class BookingMcuService(DatabaseSettings settings, AuthenticatedUs
             CacatFisik = await IdAsync(db, "cacat_fisik", "nama_cacat", x.S("cacat_fisik")),
             Perusahaan = x.S("perusahaan_pasien"),
         };
-        var rm = await new PasienBaruService(settings, user).SimpanAsync(data);
-
-        await db.BeginAsync();
-        var noMcu = await db.AutoNomorAsync("SELECT IFNULL(MAX(CONVERT(RIGHT(no_mcu,4),SIGNED)),0) FROM booking_mcu_perusahaan WHERE tanggal_mcu=@p0",
-            $"MCU{mcu:yyyyMMdd}", 4, mcu.Date);
-        await db.ExecAsync("""
-            INSERT INTO booking_mcu_perusahaan(tanggal_booking,jam_booking,no_rkm_medis,tanggal_mcu,no_mcu,status,kode_perusahaan)
-            VALUES(CURRENT_DATE(),CURRENT_TIME(),@p0,@p1,@p2,'Terdaftar',@p3)
-            """, rm, mcu.Date, noMcu, x.S("perusahaan_pasien"));
-        await db.ExecAsync("UPDATE booking_mcu_perusahaan_pasien_baru SET status='Sudah Dikonfirmasi' WHERE no_pengajuan=@p0", noPengajuan);
-        await db.CommitAsync();
+        // Pasien, booking, dan status pengajuan disimpan sekaligus agar konfirmasi ulang tidak membuat pasien ganda.
+        var noMcu = "";
+        var rm = await new PasienBaruService(settings, user).SimpanAsync(data, null, async (context, noRm, ct) =>
+        {
+            if (await context.Database.ExecuteSqlAsync(
+                    $"UPDATE booking_mcu_perusahaan_pasien_baru SET status='Sudah Dikonfirmasi' WHERE no_pengajuan={noPengajuan} AND status<>'Sudah Dikonfirmasi'", ct) != 1)
+                throw new InvalidOperationException("Pengajuan sudah dikonfirmasi dari komputer lain.");
+            var urut = await context.Database.SqlQuery<long>(
+                $"SELECT CAST(IFNULL(MAX(CONVERT(RIGHT(no_mcu,4),SIGNED)),0) AS SIGNED) AS `Value` FROM booking_mcu_perusahaan WHERE tanggal_mcu={mcu.Date}")
+                .ToListAsync(ct);
+            noMcu = $"MCU{mcu:yyyyMMdd}{urut[0] + 1:0000}";
+            await context.Database.ExecuteSqlAsync($"""
+                INSERT INTO booking_mcu_perusahaan(tanggal_booking,jam_booking,no_rkm_medis,tanggal_mcu,no_mcu,status,kode_perusahaan)
+                VALUES(CURRENT_DATE(),CURRENT_TIME(),{noRm},{mcu.Date},{noMcu},'Terdaftar',{x.S("perusahaan_pasien")})
+                """, ct);
+        });
         return (rm, noMcu);
     }
 
