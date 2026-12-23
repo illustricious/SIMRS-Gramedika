@@ -1,3 +1,4 @@
+import {petaProgres, badgeProgres} from './peta-progres.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -103,6 +104,13 @@ const grafik = rows.map(row => ({
   evidence: status[row.id]?.bukti || (!status[row.id] && row.screen && !row.deferred ? 'Rute layar di '+row.screen+'. Kesetaraan fungsi belum diaudit.' : '')
 }));
 fs.writeFileSync(path.join(dir,'grafik-data.js'), 'window.TRACKER_DATA='+JSON.stringify(grafik).replaceAll('<','\\u003c')+';\n');
+const padanan = new Map(read(path.join(dir,'peta-tile.tsv')).split(/\r?\n/).slice(1).map(l => l.split('\t')).map(k => [k[0]+'|'+k[1], k[7]]));
+const tilePeta = rows.filter(r => r.kind === 'tile').map(r => ({
+  menu: r.route.split(' > ')[0], padanan: padanan.get(r.id.split('|').slice(1).join('|')), label: r.route.split(' > ').slice(1).join(' > '),
+  state: status[r.id]?.status ?? (r.deferred ? 'ditunda' : r.screen ? 'layar tersedia' : 'belum diaudit'),
+}));
+fs.writeFileSync(path.join(dir,'progres.svg'), petaProgres(tilePeta));
+for (const [nama, isi] of Object.entries(badgeProgres(tilePeta))) fs.writeFileSync(path.join(dir,nama), isi);
 const table = ['| Jenis | '+states.join(' | ')+' | Total |','|---|---:|---:|---:|---:|---:|---:|---:|'];
 for (const [kind, counts] of totals) table.push('| '+[kind,...counts,counts.reduce((a,b)=>a+b)].join(' | ')+' |');
 const menus = ['| Menu | Tile | Punya layar | Belum |', '|---|---:|---:|---:|'];

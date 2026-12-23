@@ -1,0 +1,1298 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" width="1000" height="780" font-family="Segoe UI,Arial,sans-serif">
+<rect width="1000" height="780" rx="6" fill="#0d1117"/>
+<text x="10" y="24" font-size="17" font-weight="700" fill="#fff">Padanan tabel dengan Khanza: 82.52% (1010/1224 menu)</text>
+<rect x="10" y="34" width="11" height="11" fill="#ffffff"/><text x="26" y="44" font-size="12" fill="#c9d1d9">diaudit selesai: 0</text>
+<rect x="340" y="34" width="11" height="11" fill="#2ea043"/><text x="356" y="44" font-size="12" fill="#c9d1d9">semua tabel yang ditulis Khanza juga ditulis: 589</text>
+<rect x="670" y="34" width="11" height="11" fill="#1f6feb"/><text x="686" y="44" font-size="12" fill="#c9d1d9">tampilan: semua tabel Khanza dibaca: 421</text>
+<rect x="10" y="51" width="11" height="11" fill="#f2cc0c"/><text x="26" y="61" font-size="12" fill="#c9d1d9">baru sebagian tabel atau kurang: 46</text>
+<rect x="340" y="51" width="11" height="11" fill="#f85149"/><text x="356" y="61" font-size="12" fill="#c9d1d9">ada layar, tabelnya belum tersentuh: 0</text>
+<rect x="670" y="51" width="11" height="11" fill="#db61a2"/><text x="686" y="61" font-size="12" fill="#c9d1d9">ada layar, tidak ada tabel untuk dibandingkan: 30</text>
+<rect x="10" y="68" width="11" height="11" fill="#484f58"/><text x="26" y="78" font-size="12" fill="#c9d1d9">belum ada layar: 138</text>
+<g><title>M · Olah Data Rekam Medis Pasien · 226/255</title><rect x="8" y="92" width="349.55" height="394.22" fill="#161b22"/>
+<text x="11" y="104" font-size="11" fill="#fff">M · Olah Data Rekam Medis Pasien · 226/255</text>
+<rect x="10" y="108" width="22.04" height="21.13" fill="#2ea043"><title>Instansi/Perusahaan Pasien: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="33.04" y="108" width="22.04" height="21.13" fill="#2ea043"><title>Suku/Bangsa Pasien: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="56.07" y="108" width="22.04" height="21.13" fill="#2ea043"><title>Bahasa Pasien: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="79.11" y="108" width="22.04" height="21.13" fill="#2ea043"><title>Golongan TNI: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="102.15" y="108" width="22.04" height="21.13" fill="#2ea043"><title>Satuan TNI: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="125.18" y="108" width="22.04" height="21.13" fill="#2ea043"><title>Jabatan TNI: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="148.22" y="108" width="22.04" height="21.13" fill="#2ea043"><title>Pangkat TNI: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="171.26" y="108" width="22.04" height="21.13" fill="#2ea043"><title>Golongan POLRI: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="194.29" y="108" width="22.04" height="21.13" fill="#2ea043"><title>Satuan POLRI: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="217.33" y="108" width="22.04" height="21.13" fill="#2ea043"><title>Jabatan POLRI: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="240.37" y="108" width="22.04" height="21.13" fill="#2ea043"><title>Pangkat POLRI: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="263.4" y="108" width="22.04" height="21.13" fill="#2ea043"><title>Cacat Fisik: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="286.44" y="108" width="22.04" height="21.13" fill="#2ea043"><title>Pasien: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="309.48" y="108" width="22.04" height="21.13" fill="#2ea043"><title>Pasien Meninggal: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="332.51" y="108" width="22.04" height="21.13" fill="#2ea043"><title>Insiden Keselamatan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="10" y="130.13" width="22.04" height="21.13" fill="#2ea043"><title>Data HAIs: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="33.04" y="130.13" width="22.04" height="21.13" fill="#2ea043"><title>Klasifikasi Pasien Ranap: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="56.07" y="130.13" width="22.04" height="21.13" fill="#2ea043"><title>Data Insiden Keselamatan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="79.11" y="130.13" width="22.04" height="21.13" fill="#2ea043"><title>Peminjaman Berkas RM: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="102.15" y="130.13" width="22.04" height="21.13" fill="#2ea043"><title>Master Triase Pemeriksaan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="125.18" y="130.13" width="22.04" height="21.13" fill="#2ea043"><title>Master Triase Macam Kasus: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="148.22" y="130.13" width="22.04" height="21.13" fill="#2ea043"><title>Master Triase Skala 1: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="171.26" y="130.13" width="22.04" height="21.13" fill="#2ea043"><title>Master Triase Skala 2: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="194.29" y="130.13" width="22.04" height="21.13" fill="#2ea043"><title>Master Triase Skala 3: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="217.33" y="130.13" width="22.04" height="21.13" fill="#2ea043"><title>Master Triase Skala 4: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="240.37" y="130.13" width="22.04" height="21.13" fill="#2ea043"><title>Master Triase Skala 5: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="263.4" y="130.13" width="22.04" height="21.13" fill="#2ea043"><title>Data Triase IGD: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="286.44" y="130.13" width="22.04" height="21.13" fill="#2ea043"><title>Resume Pasien Ralan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="309.48" y="130.13" width="22.04" height="21.13" fill="#2ea043"><title>Resume Pasien Ranap: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="332.51" y="130.13" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Gizi Lanjut: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="10" y="152.26" width="22.04" height="21.13" fill="#2ea043"><title>Monitoring Asuhan Gizi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="33.04" y="152.26" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Nutrisi Pasien Dewasa: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="56.07" y="152.26" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Nutrisi Pasien Lansia: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="79.11" y="152.26" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Nutrisi Pasien Anak: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="102.15" y="152.26" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Gizi Kehamilan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="125.18" y="152.26" width="22.04" height="21.13" fill="#2ea043"><title>Master Template Hasil Radiologi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="148.22" y="152.26" width="22.04" height="21.13" fill="#2ea043"><title>Master Template Laporan Operasi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="171.26" y="152.26" width="22.04" height="21.13" fill="#2ea043"><title>Master Template Pemeriksaan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="194.29" y="152.26" width="22.04" height="21.13" fill="#2ea043"><title>Master Template Informasi &amp; Edukasi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="217.33" y="152.26" width="22.04" height="21.13" fill="#2ea043"><title>Master Masalah Keperawatan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="240.37" y="152.26" width="22.04" height="21.13" fill="#2ea043"><title>Master Rencana Keperawatan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="263.4" y="152.26" width="22.04" height="21.13" fill="#2ea043"><title>Master Masalah Keperawatan Gigi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="286.44" y="152.26" width="22.04" height="21.13" fill="#2ea043"><title>Master Rencana Keperawatan Gigi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="309.48" y="152.26" width="22.04" height="21.13" fill="#2ea043"><title>Master Masalah Keperawatan Bayi/Anak: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="332.51" y="152.26" width="22.04" height="21.13" fill="#2ea043"><title>Master Rencana Keperawatan Bayi/Anak: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="10" y="174.39" width="22.04" height="21.13" fill="#2ea043"><title>Master Masalah Keperawatan Mata: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="33.04" y="174.39" width="22.04" height="21.13" fill="#2ea043"><title>Master Rencana Keperawatan Mata: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="56.07" y="174.39" width="22.04" height="21.13" fill="#2ea043"><title>Master Masalah Keperawatan IGD: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="79.11" y="174.39" width="22.04" height="21.13" fill="#2ea043"><title>Master Rencana Keperawatan IGD: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="102.15" y="174.39" width="22.04" height="21.13" fill="#2ea043"><title>Master Masalah Keperawatan Psikiatri: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="125.18" y="174.39" width="22.04" height="21.13" fill="#2ea043"><title>Master Rencana Keperawatan Psikiatri: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="148.22" y="174.39" width="22.04" height="21.13" fill="#2ea043"><title>Master Masalah Keperawatan Geriatri: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="171.26" y="174.39" width="22.04" height="21.13" fill="#2ea043"><title>Master Rencana Keperawatan Geriatri: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="194.29" y="174.39" width="22.04" height="21.13" fill="#2ea043"><title>Master Masalah Keperawatan Neonatus: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="217.33" y="174.39" width="22.04" height="21.13" fill="#2ea043"><title>Master Rencana Keperawatan Neonatus: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="240.37" y="174.39" width="22.04" height="21.13" fill="#2ea043"><title>Master Imunisasi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="263.4" y="174.39" width="22.04" height="21.13" fill="#2ea043"><title>Awal Keperawatan Ralan Umum: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="286.44" y="174.39" width="22.04" height="21.13" fill="#2ea043"><title>Awal Keperawatan Ranap Umum: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="309.48" y="174.39" width="22.04" height="21.13" fill="#2ea043"><title>Awal Keperawatan IGD: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="332.51" y="174.39" width="22.04" height="21.13" fill="#2ea043"><title>Awal Keperawatan Gigi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="10" y="196.52" width="22.04" height="21.13" fill="#2ea043"><title>Awal Keperawatan Ralan Kebidanan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="33.04" y="196.52" width="22.04" height="21.13" fill="#2ea043"><title>Awal Keperawatan Ranap Kebidanan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="56.07" y="196.52" width="22.04" height="21.13" fill="#2ea043"><title>Awal Keperawatan Ralan Bayi/Anak: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="79.11" y="196.52" width="22.04" height="21.13" fill="#2ea043"><title>Awal Keperawatan Ranap Bayi/Anak: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="102.15" y="196.52" width="22.04" height="21.13" fill="#2ea043"><title>Awal Keperawatan Ralan Psikiatri: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="125.18" y="196.52" width="22.04" height="21.13" fill="#2ea043"><title>Awal Keperawatan Ralan Geriatri: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="148.22" y="196.52" width="22.04" height="21.13" fill="#2ea043"><title>Awal Keperawatan Ranap Neonatus: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="171.26" y="196.52" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis IGD: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="194.29" y="196.52" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis IGD Psikiatri: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="217.33" y="196.52" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis Ralan Umum: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="240.37" y="196.52" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis Ranap Umum: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="263.4" y="196.52" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis Ranap Neonatus: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="286.44" y="196.52" width="22.04" height="21.13" fill="#2ea043"><title>Pengkajian Bayi Baru Lahir: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="309.48" y="196.52" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis Ralan Bayi/Anak: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="332.51" y="196.52" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis Ralan Kandungan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="10" y="218.65" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis Ranap Kandungan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="33.04" y="218.65" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis Ralan Jantung: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="56.07" y="218.65" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis Ranap Jantung: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="79.11" y="218.65" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis Ralan Urologi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="102.15" y="218.65" width="22.04" height="21.13" fill="#2ea043"><title>Hasil USG Kandungan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="125.18" y="218.65" width="22.04" height="21.13" fill="#2ea043"><title>Hasil USG Urologi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="148.22" y="218.65" width="22.04" height="21.13" fill="#2ea043"><title>Hasil USG Gynecologi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="171.26" y="218.65" width="22.04" height="21.13" fill="#2ea043"><title>Hasil USG Neonatus: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="194.29" y="218.65" width="22.04" height="21.13" fill="#2ea043"><title>Hasil USG Abdomen: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="217.33" y="218.65" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis Ralan THT: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="240.37" y="218.65" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis Ralan Psikiatri: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="263.4" y="218.65" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis Ranap Psikiatri: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="286.44" y="218.65" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis Ralan Penyakit Dalam: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="309.48" y="218.65" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis Ralan Mata: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="332.51" y="218.65" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis Ralan Neurologi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="10" y="240.78" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis Ralan Orthopedi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="33.04" y="240.78" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis Ralan Bedah: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="56.07" y="240.78" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis Ralan Bedah Mulut: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="79.11" y="240.78" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis Ralan Geriatri: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="102.15" y="240.78" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis Ralan Kulit &amp; Kelamin: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="125.18" y="240.78" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis Ralan Paru: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="148.22" y="240.78" width="22.04" height="21.13" fill="#2ea043"><title>Awal Medis Pasien Hemodialisa: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="171.26" y="240.78" width="22.04" height="21.13" fill="#2ea043"><title>Hasil Pemeriksaan EKG: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="194.29" y="240.78" width="22.04" height="21.13" fill="#2ea043"><title>Hasil Pemeriksaan Treadmill: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="217.33" y="240.78" width="22.04" height="21.13" fill="#2ea043"><title>Hasil Pemeriksaan Slit Lamp: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="240.37" y="240.78" width="22.04" height="21.13" fill="#2ea043"><title>Hasil Pemeriksaan OCT: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="263.4" y="240.78" width="22.04" height="21.13" fill="#2ea043"><title>Hasil Pemeriksaan ECHO: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="286.44" y="240.78" width="22.04" height="21.13" fill="#2ea043"><title>Hasil Pemeriksaan ECHO Pediatrik: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="309.48" y="240.78" width="22.04" height="21.13" fill="#2ea043"><title>Hasil Endoskopi Faring/Laring: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="332.51" y="240.78" width="22.04" height="21.13" fill="#2ea043"><title>Hasil Endoskopi Hidung: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="10" y="262.91" width="22.04" height="21.13" fill="#2ea043"><title>Hasil Endoskopi Telinga: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="33.04" y="262.91" width="22.04" height="21.13" fill="#2ea043"><title>Pengkajian Tambahan Bunuh Diri: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="56.07" y="262.91" width="22.04" height="21.13" fill="#2ea043"><title>Pengkajian Tambahan Perilaku Kekerasan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="79.11" y="262.91" width="22.04" height="21.13" fill="#2ea043"><title>Pengkajian Tambahan Melarikan Diri: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="102.15" y="262.91" width="22.04" height="21.13" fill="#2ea043"><title>Pengkajian Pasien Terminal: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="125.18" y="262.91" width="22.04" height="21.13" fill="#2ea043"><title>Pengkajian Korban Kekerasan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="148.22" y="262.91" width="22.04" height="21.13" fill="#2ea043"><title>Catatan Observasi IGD: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="171.26" y="262.91" width="22.04" height="21.13" fill="#2ea043"><title>Catatan Observasi Ranap: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="194.29" y="262.91" width="22.04" height="21.13" fill="#2ea043"><title>Catatan Observasi Ranap Kebidanan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="217.33" y="262.91" width="22.04" height="21.13" fill="#2ea043"><title>Catatan Observasi Ranap Post Partum: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="240.37" y="262.91" width="22.04" height="21.13" fill="#2ea043"><title>Catatan Observasi Ruang Operasi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="263.4" y="262.91" width="22.04" height="21.13" fill="#2ea043"><title>Catatan Observasi Bayi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="286.44" y="262.91" width="22.04" height="21.13" fill="#2ea043"><title>Catatan Observasi CHBP: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="309.48" y="262.91" width="22.04" height="21.13" fill="#2ea043"><title>Catatan Observasi Induksi Persalinan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="332.51" y="262.91" width="22.04" height="21.13" fill="#2ea043"><title>Catatan Observasi Restrain Nonfarmakologi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="10" y="285.04" width="22.04" height="21.13" fill="#2ea043"><title>Catatan Observasi Ventilator: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="33.04" y="285.04" width="22.04" height="21.13" fill="#2ea043"><title>Catatan Observasi Hemodialisa: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="56.07" y="285.04" width="22.04" height="21.13" fill="#2ea043"><title>Keseimbangan Cairan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="79.11" y="285.04" width="22.04" height="21.13" fill="#2ea043"><title>Catatan Cairan Hemodialisa: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="102.15" y="285.04" width="22.04" height="21.13" fill="#2ea043"><title>Follow Up DBD: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="125.18" y="285.04" width="22.04" height="21.13" fill="#2ea043"><title>Catatan Keperawatan Ralan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="148.22" y="285.04" width="22.04" height="21.13" fill="#2ea043"><title>Catatan Keperawatan Ranap: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="171.26" y="285.04" width="22.04" height="21.13" fill="#2ea043"><title>Monitoring Reaksi Tranfusi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="194.29" y="285.04" width="22.04" height="21.13" fill="#2ea043"><title>Laporan Reaksi Tranfusi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="217.33" y="285.04" width="22.04" height="21.13" fill="#2ea043"><title>Penilaian GRACE Score: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="240.37" y="285.04" width="22.04" height="21.13" fill="#2ea043"><title>Penilaian BISHOP Score: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="263.4" y="285.04" width="22.04" height="21.13" fill="#2ea043"><title>Pemantauan PEWS Pasien Anak: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="286.44" y="285.04" width="22.04" height="21.13" fill="#2ea043"><title>Pemantauan EWS Pasien Dewasa: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="309.48" y="285.04" width="22.04" height="21.13" fill="#2ea043"><title>Pemantauan MEOWS Pasien Obstetri: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="332.51" y="285.04" width="22.04" height="21.13" fill="#2ea043"><title>Pemantauan EWS Pasien Neonatus: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="10" y="307.17" width="22.04" height="21.13" fill="#2ea043"><title>Awal Fisioterapi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="33.04" y="307.17" width="22.04" height="21.13" fill="#2ea043"><title>Pengkajian Terapi Wicara: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="56.07" y="307.17" width="22.04" height="21.13" fill="#2ea043"><title>Penatalaksanaan Terapi Okupasi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="79.11" y="307.17" width="22.04" height="21.13" fill="#2ea043"><title>Pengkajian Psikologi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="102.15" y="307.17" width="22.04" height="21.13" fill="#2ea043"><title>Pengkajian Psikologi Klinis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="125.18" y="307.17" width="22.04" height="21.13" fill="#2ea043"><title>Pengkajian Pre Induksi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="148.22" y="307.17" width="22.04" height="21.13" fill="#2ea043"><title>Check List Pre Operasi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="171.26" y="307.17" width="22.04" height="21.13" fill="#2ea043"><title>Check List Post Operasi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="194.29" y="307.17" width="22.04" height="21.13" fill="#2ea043"><title>Pengkajian Pre Operasi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="217.33" y="307.17" width="22.04" height="21.13" fill="#2ea043"><title>Skor Aldrette Pasca Anestesi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="240.37" y="307.17" width="22.04" height="21.13" fill="#2ea043"><title>Skor Steward Pasca Anestesi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="263.4" y="307.17" width="22.04" height="21.13" fill="#2ea043"><title>Skor Bromage Pasca Anestesi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="286.44" y="307.17" width="22.04" height="21.13" fill="#2ea043"><title>Catatan Pengkajian Paska Operasi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="309.48" y="307.17" width="22.04" height="21.13" fill="#2ea043"><title>Check List Kriteria Masuk HCU: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="332.51" y="307.17" width="22.04" height="21.13" fill="#2ea043"><title>Check List Kriteria Keluar HCU: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="10" y="329.31" width="22.04" height="21.13" fill="#2ea043"><title>Check List Kriteria Masuk NICU: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="33.04" y="329.31" width="22.04" height="21.13" fill="#2ea043"><title>Check List Kriteria Keluar NICU: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="56.07" y="329.31" width="22.04" height="21.13" fill="#2ea043"><title>Check List Kriteria Masuk PICU: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="79.11" y="329.31" width="22.04" height="21.13" fill="#2ea043"><title>Check List Kriteria Keluar PICU: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="102.15" y="329.31" width="22.04" height="21.13" fill="#2ea043"><title>Check List Kriteria Masuk ICU: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="125.18" y="329.31" width="22.04" height="21.13" fill="#2ea043"><title>Check List Kriteria Keluar ICU: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="148.22" y="329.31" width="22.04" height="21.13" fill="#2ea043"><title>Check List Kriteria Masuk Isolasi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="171.26" y="329.31" width="22.04" height="21.13" fill="#2ea043"><title>Check List Kriteria Keluar Isolasi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="194.29" y="329.31" width="22.04" height="21.13" fill="#2ea043"><title>Perencanaan Pemulangan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="217.33" y="329.31" width="22.04" height="21.13" fill="#2ea043"><title>Pengkajian Lanjutan Risiko Jatuh Dewasa: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="240.37" y="329.31" width="22.04" height="21.13" fill="#2ea043"><title>Pengkajian Lanjutan Risiko Jatuh Anak: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="263.4" y="329.31" width="22.04" height="21.13" fill="#2ea043"><title>Pengkajian Lanjutan Risiko Jatuh Lansia: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="286.44" y="329.31" width="22.04" height="21.13" fill="#2ea043"><title>Pengkajian Lanjutan Risiko Jatuh Geriatri: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="309.48" y="329.31" width="22.04" height="21.13" fill="#2ea043"><title>Pengkajian Lanjutan Risiko Jatuh Neonatus: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="332.51" y="329.31" width="22.04" height="21.13" fill="#2ea043"><title>Pengkajian Lanjutan Risiko Jatuh Psikiatri: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="10" y="351.44" width="22.04" height="21.13" fill="#2ea043"><title>Pengkajian Lanjutan Skrining Fungsional: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="33.04" y="351.44" width="22.04" height="21.13" fill="#2ea043"><title>Intervensi Nyeri Farmakologi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="56.07" y="351.44" width="22.04" height="21.13" fill="#2ea043"><title>Intervensi Nyeri Non Farmakologi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="79.11" y="351.44" width="22.04" height="21.13" fill="#2ea043"><title>Pengkajian Risiko Dekubitus: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="102.15" y="351.44" width="22.04" height="21.13" fill="#2ea043"><title>Layanan Program KFR: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="125.18" y="351.44" width="22.04" height="21.13" fill="#2ea043"><title>Uji Fungsi/Prosedur KFR: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="148.22" y="351.44" width="22.04" height="21.13" fill="#2ea043"><title>Master Kesimpulan &amp; Anjuran MCU: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="171.26" y="351.44" width="22.04" height="21.13" fill="#2ea043"><title>Pengkajian MCU: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="194.29" y="351.44" width="22.04" height="21.13" fill="#2ea043"><title>Konseling Farmasi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="217.33" y="351.44" width="22.04" height="21.13" fill="#2ea043"><title>Pelayanan Informasi Obat: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="240.37" y="351.44" width="22.04" height="21.13" fill="#2ea043"><title>Konsultasi Medik: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="263.4" y="351.44" width="22.04" height="21.13" fill="#2ea043"><title>Konsultasi Perawat: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="286.44" y="351.44" width="22.04" height="21.13" fill="#2ea043"><title>Transfer Pasien Antar Ruang: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="309.48" y="351.44" width="22.04" height="21.13" fill="#2ea043"><title>Pengkajian Restrain: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="332.51" y="351.44" width="22.04" height="21.13" fill="#2ea043"><title>Catatan Cek GDS: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="10" y="373.57" width="22.04" height="21.13" fill="#2ea043"><title>Rekonsiliasi Obat: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="33.04" y="373.57" width="22.04" height="21.13" fill="#2ea043"><title>Check List Pemberian Fibrinolitik: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="56.07" y="373.57" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Manajer Pelayanan Pasien: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="79.11" y="373.57" width="22.04" height="21.13" fill="#2ea043"><title>Evaluasi Awal Manajer Pelayanan Pasien: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="102.15" y="373.57" width="22.04" height="21.13" fill="#2ea043"><title>Catatan Implementasi Manajer Pelayanan Pasien: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="125.18" y="373.57" width="22.04" height="21.13" fill="#2ea043"><title>Pelaksanaan Informasi &amp; Edukasi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="148.22" y="373.57" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Merokok Usia Sekolah &amp; Remaja: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="171.26" y="373.57" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Kekerasan Pada Perempuan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="194.29" y="373.57" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Obesitas: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="217.33" y="373.57" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Risiko Kanker Payudara: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="240.37" y="373.57" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Risiko Kanker Paru: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="263.4" y="373.57" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Risiko Kanker Serviks: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="286.44" y="373.57" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Kesehatan Gigi Mulut Remaja: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="309.48" y="373.57" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Kesehatan Gigi Mulut Balita: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="332.51" y="373.57" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Kesehatan Gigi Mulut Lansia: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="10" y="395.7" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Kesehatan Gigi Mulut Dewasa: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="33.04" y="395.7" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Anemia: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="56.07" y="395.7" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Hipertensi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="79.11" y="395.7" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Kesehatan Penglihatan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="102.15" y="395.7" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Indra Pendengaran: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="125.18" y="395.7" width="22.04" height="21.13" fill="#2ea043"><title>Skrining TBC: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="148.22" y="395.7" width="22.04" height="21.13" fill="#2ea043"><title>Skrining PUMA: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="171.26" y="395.7" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Adiksi Nikotin: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="194.29" y="395.7" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Thalassemia: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="217.33" y="395.7" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Instrumen SDQ: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="240.37" y="395.7" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Instrumen SRQ: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="263.4" y="395.7" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Instrumen ACRS: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="286.44" y="395.7" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Instrumen Mental Emosional Anak: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="309.48" y="395.7" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Instrumen AMT: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="332.51" y="395.7" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Instrumen ESAT: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="10" y="417.83" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Pneumonia Severity Index: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="33.04" y="417.83" width="22.04" height="21.13" fill="#2ea043"><title>Skrining CURB-65: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="56.07" y="417.83" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Kanker Kolorektal: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="79.11" y="417.83" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Diabetes Melitus: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="102.15" y="417.83" width="22.04" height="21.13" fill="#2ea043"><title>Skrining Frailty Syndrome: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="125.18" y="417.83" width="22.04" height="21.13" fill="#2ea043"><title>Skrining TOLAC: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="148.22" y="417.83" width="22.04" height="21.13" fill="#2ea043"><title>Monitoring Selama TOLAC: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="171.26" y="417.83" width="22.04" height="21.13" fill="#1f6feb"><title>Catatan Pasien: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="194.29" y="417.83" width="22.04" height="21.13" fill="#1f6feb"><title>Diagnosa Pasien: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="217.33" y="417.83" width="22.04" height="21.13" fill="#1f6feb"><title>SOAP Perawatan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="240.37" y="417.83" width="22.04" height="21.13" fill="#1f6feb"><title>SOAP Ralan Anggota POLRI: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="263.4" y="417.83" width="22.04" height="21.13" fill="#1f6feb"><title>SOAP Ranap Anggota POLRI: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="286.44" y="417.83" width="22.04" height="21.13" fill="#1f6feb"><title>SOAP Ralan Anggota TNI: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="309.48" y="417.83" width="22.04" height="21.13" fill="#1f6feb"><title>SOAP Ranap Anggota TNI: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="332.51" y="417.83" width="22.04" height="21.13" fill="#1f6feb"><title>Riwayat Kamar Pasien: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="10" y="439.96" width="22.04" height="21.13" fill="#1f6feb"><title>Riwayat Perawatan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="33.04" y="439.96" width="22.04" height="21.13" fill="#f2cc0c"><title>Kelahiran Bayi: baru sebagian tabel atau kurang</title></rect>
+<rect x="56.07" y="439.96" width="22.04" height="21.13" fill="#f2cc0c"><title>Berkas Digital Perawatan: baru sebagian tabel atau kurang</title></rect>
+<rect x="79.11" y="439.96" width="22.04" height="21.13" fill="#f2cc0c"><title>Asuhan Gizi: baru sebagian tabel atau kurang</title></rect>
+<rect x="102.15" y="439.96" width="22.04" height="21.13" fill="#f2cc0c"><title>Catatan ADIME Gizi: baru sebagian tabel atau kurang</title></rect>
+<rect x="125.18" y="439.96" width="22.04" height="21.13" fill="#f2cc0c"><title>Awal Medis Ralan Fisik &amp; Rehabilitasi: baru sebagian tabel atau kurang</title></rect>
+<rect x="148.22" y="439.96" width="22.04" height="21.13" fill="#f2cc0c"><title>Pengkajian Tambahan Pasien Geriatri: baru sebagian tabel atau kurang</title></rect>
+<rect x="171.26" y="439.96" width="22.04" height="21.13" fill="#f2cc0c"><title>Pengkajian Pasien Penyakit Menular: baru sebagian tabel atau kurang</title></rect>
+<rect x="194.29" y="439.96" width="22.04" height="21.13" fill="#f2cc0c"><title>Pengkajian Pasien Imunitas Rendah: baru sebagian tabel atau kurang</title></rect>
+<rect x="217.33" y="439.96" width="22.04" height="21.13" fill="#f2cc0c"><title>Pengkajian Derajat Dehidrasi: baru sebagian tabel atau kurang</title></rect>
+<rect x="240.37" y="439.96" width="22.04" height="21.13" fill="#f2cc0c"><title>Pengkajian Pasien Keracunan: baru sebagian tabel atau kurang</title></rect>
+<rect x="263.4" y="439.96" width="22.04" height="21.13" fill="#f2cc0c"><title>Pengkajian Level Kecemasan Ranap Anak: baru sebagian tabel atau kurang</title></rect>
+<rect x="286.44" y="439.96" width="22.04" height="21.13" fill="#f2cc0c"><title>Catatan Persalinan: baru sebagian tabel atau kurang</title></rect>
+<rect x="309.48" y="439.96" width="22.04" height="21.13" fill="#f2cc0c"><title>Hemodialisa: baru sebagian tabel atau kurang</title></rect>
+<rect x="332.51" y="439.96" width="22.04" height="21.13" fill="#f2cc0c"><title>Sign-In Sebelum Anestesi: baru sebagian tabel atau kurang</title></rect>
+<rect x="10" y="462.09" width="22.04" height="21.13" fill="#f2cc0c"><title>Time-Out Sebelum Insisi: baru sebagian tabel atau kurang</title></rect>
+<rect x="33.04" y="462.09" width="22.04" height="21.13" fill="#f2cc0c"><title>Sign-Out Sebelum Menutup Luka: baru sebagian tabel atau kurang</title></rect>
+<rect x="56.07" y="462.09" width="22.04" height="21.13" fill="#f2cc0c"><title>Pengkajian Pre Anestesi: baru sebagian tabel atau kurang</title></rect>
+<rect x="79.11" y="462.09" width="22.04" height="21.13" fill="#f2cc0c"><title>Check List Kesiapan Anestesi: baru sebagian tabel atau kurang</title></rect>
+<rect x="102.15" y="462.09" width="22.04" height="21.13" fill="#f2cc0c"><title>Catatan Anestesi-Sedasi: baru sebagian tabel atau kurang</title></rect>
+<rect x="125.18" y="462.09" width="22.04" height="21.13" fill="#f2cc0c"><title>Pengkajian Ulang Nyeri: baru sebagian tabel atau kurang</title></rect>
+<rect x="148.22" y="462.09" width="22.04" height="21.13" fill="#f2cc0c"><title>Layanan Kedokteran Fisik &amp; Rehabilitasi: baru sebagian tabel atau kurang</title></rect>
+<rect x="171.26" y="462.09" width="22.04" height="21.13" fill="#f2cc0c"><title>Dokumentasi Tindakan ESWL: baru sebagian tabel atau kurang</title></rect>
+<rect x="194.29" y="462.09" width="22.04" height="21.13" fill="#f2cc0c"><title>Edukasi Pasien &amp; Keluarga Rawat Jalan: baru sebagian tabel atau kurang</title></rect>
+<rect x="217.33" y="462.09" width="22.04" height="21.13" fill="#f2cc0c"><title>Admisi &amp; Skoring TOLAC: baru sebagian tabel atau kurang</title></rect>
+<rect x="240.37" y="462.09" width="22.04" height="21.13" fill="#f2cc0c"><title>Resume Hasil Persalinan TOLAC: baru sebagian tabel atau kurang</title></rect>
+<rect x="263.4" y="462.09" width="22.04" height="21.13" fill="#f2cc0c"><title>Laporan Tindakan Medis: baru sebagian tabel atau kurang</title></rect>
+<rect x="286.44" y="462.09" width="22.04" height="21.13" fill="#db61a2"><title>Retensi Berkas R.M.: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="309.48" y="462.09" width="22.04" height="21.13" fill="#db61a2"><title>Mutasi Berkas RM: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="332.51" y="462.09" width="22.04" height="21.13" fill="#db61a2"><title>Pengaduan/Chat: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+</g>
+<g><title>L · Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes &amp; Pihak Ke 3 · 36/183</title><rect x="8" y="490.22" width="349.55" height="281.78" fill="#161b22"/>
+<text x="11" y="502.22" font-size="11" fill="#fff">L 36/183</text>
+<rect x="10" y="506.22" width="22.04" height="19.29" fill="#2ea043"><title>Cek No.Kartu VClaim: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="33.04" y="506.22" width="22.04" height="19.29" fill="#2ea043"><title>Cek NIK VClaim: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="56.07" y="506.22" width="22.04" height="19.29" fill="#2ea043"><title>Cek No.Rujukan PCare di VClaim: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="79.11" y="506.22" width="22.04" height="19.29" fill="#2ea043"><title>Cek No.Rujukan RS di VClaim: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="102.15" y="506.22" width="22.04" height="19.29" fill="#2ea043"><title>Cek Rujukan Kartu PCare di VClaim: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="125.18" y="506.22" width="22.04" height="19.29" fill="#2ea043"><title>Cek Rujukan Kartu RS di VClaim: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="148.22" y="506.22" width="22.04" height="19.29" fill="#2ea043"><title>Mapping Poli VClaim: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="171.26" y="506.22" width="22.04" height="19.29" fill="#2ea043"><title>Program PRB di VClaim: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="194.29" y="506.22" width="22.04" height="19.29" fill="#2ea043"><title>Mapping Dokter DPJP VClaim: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="217.33" y="506.22" width="22.04" height="19.29" fill="#2ea043"><title>Data Bridging SEP VClaim: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="240.37" y="506.22" width="22.04" height="19.29" fill="#2ea043"><title>Data Rujukan Keluar VClaim: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="263.4" y="506.22" width="22.04" height="19.29" fill="#2ea043"><title>Surat Kontrol VClaim: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="286.44" y="506.22" width="22.04" height="19.29" fill="#2ea043"><title>Surat PRI VClaim: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="309.48" y="506.22" width="22.04" height="19.29" fill="#2ea043"><title>Rujukan Khusus VClaim: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="332.51" y="506.22" width="22.04" height="19.29" fill="#1f6feb"><title>Riwayat Rujukan PCare di VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="10" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Riwayat Rujukan RS di VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="33.04" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Tanggal Rujukan di VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="56.07" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Diagnosa VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="79.11" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Poli VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="102.15" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Faskes VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="125.18" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Prosedur VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="148.22" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Dokter VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="171.26" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Dokter DPJP VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="194.29" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Diagnosa PRB VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="217.33" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Obat PRB VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="240.37" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Potensi PRB di VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="263.4" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Cek Nomor SEP: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="286.44" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Monitoring Verifikasi Klaim BPJS: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="309.48" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Suplesi Jasa Raharja di VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="332.51" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Data Induk Kecelakaan VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="10" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Data SEP Internal VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="33.04" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Klaim Jaminan Jasa Raharja VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="56.07" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Pasien Finger Print VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="79.11" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Poli HFIS: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="102.15" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Dokter HFIS: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="125.18" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Jadwal HFIS: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="148.22" y="546.8" width="22.04" height="19.29" fill="#db61a2"><title>Histori Pelayanan BPJS: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="171.26" y="546.8" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Kelas Rawat VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="194.29" y="546.8" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Spesialistik VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="217.33" y="546.8" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Ruang Rawat VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="240.37" y="546.8" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Cara Keluar VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="263.4" y="546.8" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Pasca Pulang VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="286.44" y="546.8" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Propinsi VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="309.48" y="546.8" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Kabupaten VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="332.51" y="546.8" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Kecamatan VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="10" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Cek SKDP VClaim: belum ada layar</title></rect>
+<rect x="33.04" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Task ID Mobile JKN: belum ada layar</title></rect>
+<rect x="56.07" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Antrean Per Tanggal Mobile JKN: belum ada layar</title></rect>
+<rect x="79.11" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Referensi DPHO Apotek BPJS: belum ada layar</title></rect>
+<rect x="102.15" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Referensi Poli Apotek BPJS: belum ada layar</title></rect>
+<rect x="125.18" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Referensi Faskes Apotek BPJS: belum ada layar</title></rect>
+<rect x="148.22" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Referensi Spesialistik Apotek BPJS: belum ada layar</title></rect>
+<rect x="171.26" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Referensi Setting PPK Apotek BPJS: belum ada layar</title></rect>
+<rect x="194.29" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Referensi Obat Apotek BPJS: belum ada layar</title></rect>
+<rect x="217.33" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Mapping Obat Apotek BPJS: belum ada layar</title></rect>
+<rect x="240.37" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Pencarian SEP Apotek BPJS: belum ada layar</title></rect>
+<rect x="263.4" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Monitoring Klaim Apotek BPJS: belum ada layar</title></rect>
+<rect x="286.44" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Daftar Pelayanan Obat Apotek BPJS: belum ada layar</title></rect>
+<rect x="309.48" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Riwayat Pelayanan Obat Apotek BPJS: belum ada layar</title></rect>
+<rect x="332.51" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Rekap Peserta PRB Apotek BPJS: belum ada layar</title></rect>
+<rect x="10" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Resep Obat Apotek BPJS: belum ada layar</title></rect>
+<rect x="33.04" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Obat ApOL Apotek BPJS: belum ada layar</title></rect>
+<rect x="56.07" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Permintaan Resep Iterasi Apotek BPJS: belum ada layar</title></rect>
+<rect x="79.11" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Mapping Prosedur Smart Klaim BPJS: belum ada layar</title></rect>
+<rect x="102.15" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Mapping Penyakit Smart Klaim BPJS: belum ada layar</title></rect>
+<rect x="125.18" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Kirim FHIR Smart Klaim BPJS: belum ada layar</title></rect>
+<rect x="148.22" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Riwayat Perawatan ICare BPJS: belum ada layar</title></rect>
+<rect x="171.26" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Reklasifikasi Ralan: belum ada layar</title></rect>
+<rect x="194.29" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Reklasifikasi Ranap: belum ada layar</title></rect>
+<rect x="217.33" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Referensi Kamar Aplicare: belum ada layar</title></rect>
+<rect x="240.37" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Ketersediaan Kamar Aplicare: belum ada layar</title></rect>
+<rect x="263.4" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Coder NIK INACBG: belum ada layar</title></rect>
+<rect x="286.44" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Klaim Baru Otomatis INACBG: belum ada layar</title></rect>
+<rect x="309.48" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Klaim Baru Manual INACBG: belum ada layar</title></rect>
+<rect x="332.51" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Klaim Baru Manual INACBG 2: belum ada layar</title></rect>
+<rect x="10" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Referensi Ruang Rawat Inhealth: belum ada layar</title></rect>
+<rect x="33.04" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Referensi Poli Inhealth: belum ada layar</title></rect>
+<rect x="56.07" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Mapping Poli Inhealth: belum ada layar</title></rect>
+<rect x="79.11" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Mapping Dokter Inhealth: belum ada layar</title></rect>
+<rect x="102.15" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Tarif Ralan Inhealth: belum ada layar</title></rect>
+<rect x="125.18" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Tarif Ranap Inhealth: belum ada layar</title></rect>
+<rect x="148.22" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Tarif Radiologi Inhealth: belum ada layar</title></rect>
+<rect x="171.26" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Tarif Laborat Inhealth: belum ada layar</title></rect>
+<rect x="194.29" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Tarif Operasi Inhealth: belum ada layar</title></rect>
+<rect x="217.33" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Referensi Faskes Inhealth: belum ada layar</title></rect>
+<rect x="240.37" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Cek Eligibilitas Inhealth: belum ada layar</title></rect>
+<rect x="263.4" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Data Bridging SJP Inhealth: belum ada layar</title></rect>
+<rect x="286.44" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Tagihan Inhealth: belum ada layar</title></rect>
+<rect x="309.48" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Referensi Diagnosa PCare: belum ada layar</title></rect>
+<rect x="332.51" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Referensi Kesadaran PCare: belum ada layar</title></rect>
+<rect x="10" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Dokter PCare: belum ada layar</title></rect>
+<rect x="33.04" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Poli PCare: belum ada layar</title></rect>
+<rect x="56.07" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Provider PCare: belum ada layar</title></rect>
+<rect x="79.11" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Stts Pulang PCare: belum ada layar</title></rect>
+<rect x="102.15" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Spesialis PCare: belum ada layar</title></rect>
+<rect x="125.18" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Subspesialis PCare: belum ada layar</title></rect>
+<rect x="148.22" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Sarana PCare: belum ada layar</title></rect>
+<rect x="171.26" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Alergi PCare: belum ada layar</title></rect>
+<rect x="194.29" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Prognosa PCare: belum ada layar</title></rect>
+<rect x="217.33" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Khusus PCare: belum ada layar</title></rect>
+<rect x="240.37" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Obat PCare: belum ada layar</title></rect>
+<rect x="263.4" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Tindakan PCare: belum ada layar</title></rect>
+<rect x="286.44" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi TACC PCare: belum ada layar</title></rect>
+<rect x="309.48" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Faskes Subspesialis PCare: belum ada layar</title></rect>
+<rect x="332.51" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Faskes Alih Rawat PCare: belum ada layar</title></rect>
+<rect x="10" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Faskes Thalasemia &amp; Hemofili PCare: belum ada layar</title></rect>
+<rect x="33.04" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Mapping Obat PCare: belum ada layar</title></rect>
+<rect x="56.07" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Tarif Ralan PCare: belum ada layar</title></rect>
+<rect x="79.11" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Tarif Ranap PCare: belum ada layar</title></rect>
+<rect x="102.15" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Mapping Dokter PCare: belum ada layar</title></rect>
+<rect x="125.18" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Mapping Poli PCare: belum ada layar</title></rect>
+<rect x="148.22" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Club Prolanis PCare: belum ada layar</title></rect>
+<rect x="171.26" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Kegiatan Kelompok PCare: belum ada layar</title></rect>
+<rect x="194.29" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Peserta Keg Kelompok PCare: belum ada layar</title></rect>
+<rect x="217.33" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Cek No.Kartu PCare: belum ada layar</title></rect>
+<rect x="240.37" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Data Pendaftaran PCare: belum ada layar</title></rect>
+<rect x="263.4" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Cek Rujukan PCare: belum ada layar</title></rect>
+<rect x="286.44" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Pemberian Obat PCare: belum ada layar</title></rect>
+<rect x="309.48" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Pemberian Tindakan PCare: belum ada layar</title></rect>
+<rect x="332.51" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Referensi Faskes Sisrute: belum ada layar</title></rect>
+<rect x="10" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Referensi Alasan Rujuk Sisrute: belum ada layar</title></rect>
+<rect x="33.04" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Referensi Diagnosa Sisrute: belum ada layar</title></rect>
+<rect x="56.07" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Rujukan Masuk Sisrute: belum ada layar</title></rect>
+<rect x="79.11" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Rujukan Keluar Sisrute: belum ada layar</title></rect>
+<rect x="102.15" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Ketersediaan Kamar SIRANAP: belum ada layar</title></rect>
+<rect x="125.18" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Pasien Corona: belum ada layar</title></rect>
+<rect x="148.22" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Diagnosa Pasien Corona: belum ada layar</title></rect>
+<rect x="171.26" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Perawatan Pasien Corona: belum ada layar</title></rect>
+<rect x="194.29" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Referensi Pendaftaran Mobile JKN: belum ada layar</title></rect>
+<rect x="217.33" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Batal Pendaftaran Mobile JKN: belum ada layar</title></rect>
+<rect x="240.37" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Host To Host Bank Jateng: belum ada layar</title></rect>
+<rect x="263.4" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Host To Host Bank Jabar: belum ada layar</title></rect>
+<rect x="286.44" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Integrasi BRI API: belum ada layar</title></rect>
+<rect x="309.48" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Host To Host Bank Papua: belum ada layar</title></rect>
+<rect x="332.51" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Host To Host Bank Mandiri: belum ada layar</title></rect>
+<rect x="10" y="688.84" width="22.04" height="19.29" fill="#484f58"><title>Metode Pembayaran Bank Mandiri: belum ada layar</title></rect>
+<rect x="33.04" y="688.84" width="22.04" height="19.29" fill="#484f58"><title>Bank Tujuan Transfer Bank Mandiri: belum ada layar</title></rect>
+<rect x="56.07" y="688.84" width="22.04" height="19.29" fill="#484f58"><title>Kode Transaksi Tujuan Transfer Bank Mandiri: belum ada layar</title></rect>
+<rect x="79.11" y="688.84" width="22.04" height="19.29" fill="#484f58"><title>Referensi Praktisi Satu Sehat: belum ada layar</title></rect>
+<rect x="102.15" y="688.84" width="22.04" height="19.29" fill="#484f58"><title>Referensi Pasien Satu Sehat: belum ada layar</title></rect>
+<rect x="125.18" y="688.84" width="22.04" height="19.29" fill="#484f58"><title>Mapping Organisasi Satu Sehat: belum ada layar</title></rect>
+<rect x="148.22" y="688.84" width="22.04" height="19.29" fill="#484f58"><title>Mapping Lokasi Satu Sehat: belum ada layar</title></rect>
+<rect x="171.26" y="688.84" width="22.04" height="19.29" fill="#484f58"><title>Mapping Vaksin Satu Sehat: belum ada layar</title></rect>
+<rect x="194.29" y="688.84" width="22.04" height="19.29" fill="#484f58"><title>Kirim Encounter Satu Sehat: belum ada layar</title></rect>
+<rect x="217.33" y="688.84" width="22.04" height="19.29" fill="#484f58"><title>Kirim Condition Satu Sehat: belum ada layar</title></rect>
+<rect x="240.37" y="688.84" width="22.04" height="19.29" fill="#484f58"><title>Kirim Observation-TTV Satu Sehat: belum ada layar</title></rect>
+<rect x="263.4" y="688.84" width="22.04" height="19.29" fill="#484f58"><title>Kirim Procedure Satu Sehat: belum ada layar</title></rect>
+<rect x="286.44" y="688.84" width="22.04" height="19.29" fill="#484f58"><title>Kirim Imunisasi Satu Sehat: belum ada layar</title></rect>
+<rect x="309.48" y="688.84" width="22.04" height="19.29" fill="#484f58"><title>Kirim Clinical Impression Satu Sehat: belum ada layar</title></rect>
+<rect x="332.51" y="688.84" width="22.04" height="19.29" fill="#484f58"><title>Kirim Diet Satu Sehat: belum ada layar</title></rect>
+<rect x="10" y="709.13" width="22.04" height="19.29" fill="#484f58"><title>Mapping Obat/Alkes/BHP Satu Sehat: belum ada layar</title></rect>
+<rect x="33.04" y="709.13" width="22.04" height="19.29" fill="#484f58"><title>Kirim Medication Satu Sehat: belum ada layar</title></rect>
+<rect x="56.07" y="709.13" width="22.04" height="19.29" fill="#484f58"><title>Kirim Medication Request Satu Sehat: belum ada layar</title></rect>
+<rect x="79.11" y="709.13" width="22.04" height="19.29" fill="#484f58"><title>Kirim Medication Dispense Satu Sehat: belum ada layar</title></rect>
+<rect x="102.15" y="709.13" width="22.04" height="19.29" fill="#484f58"><title>Kirim Medication Statement Satu Sehat: belum ada layar</title></rect>
+<rect x="125.18" y="709.13" width="22.04" height="19.29" fill="#484f58"><title>Kirim Q.R. Telaah Farmasi Satu Sehat: belum ada layar</title></rect>
+<rect x="148.22" y="709.13" width="22.04" height="19.29" fill="#484f58"><title>Kirim Allergy Intolerance Satu Sehat: belum ada layar</title></rect>
+<rect x="171.26" y="709.13" width="22.04" height="19.29" fill="#484f58"><title>Mapping Tindakan Ralan KPTL Satu Sehat: belum ada layar</title></rect>
+<rect x="194.29" y="709.13" width="22.04" height="19.29" fill="#484f58"><title>Mapping Tindakan Ranap KPTL Satu Sehat: belum ada layar</title></rect>
+<rect x="217.33" y="709.13" width="22.04" height="19.29" fill="#484f58"><title>Mapping Tindakan Radiologi KPTL Satu Sehat: belum ada layar</title></rect>
+<rect x="240.37" y="709.13" width="22.04" height="19.29" fill="#484f58"><title>Mapping Tindakan Lab KPTL Satu Sehat: belum ada layar</title></rect>
+<rect x="263.4" y="709.13" width="22.04" height="19.29" fill="#484f58"><title>Mapping Tindakan Operasi KPTL Satu Sehat: belum ada layar</title></rect>
+<rect x="286.44" y="709.13" width="22.04" height="19.29" fill="#484f58"><title>Mapping Tarif Kamar KPTL Satu Sehat: belum ada layar</title></rect>
+<rect x="309.48" y="709.13" width="22.04" height="19.29" fill="#484f58"><title>Kirim Composition Satu Sehat: belum ada layar</title></rect>
+<rect x="332.51" y="709.13" width="22.04" height="19.29" fill="#484f58"><title>Bridging TTE Satu Sehat: belum ada layar</title></rect>
+<rect x="10" y="729.42" width="22.04" height="19.29" fill="#484f58"><title>Mapping Tindakan Radiologi Satu Sehat: belum ada layar</title></rect>
+<rect x="33.04" y="729.42" width="22.04" height="19.29" fill="#484f58"><title>Mapping Tindakan Lab PK &amp; MB Satu Sehat: belum ada layar</title></rect>
+<rect x="56.07" y="729.42" width="22.04" height="19.29" fill="#484f58"><title>Kirim Service Request Radiologi Satu Sehat: belum ada layar</title></rect>
+<rect x="79.11" y="729.42" width="22.04" height="19.29" fill="#484f58"><title>Kirim Specimen Radiologi Satu Sehat: belum ada layar</title></rect>
+<rect x="102.15" y="729.42" width="22.04" height="19.29" fill="#484f58"><title>Kirim Observation Radiologi Satu Sehat: belum ada layar</title></rect>
+<rect x="125.18" y="729.42" width="22.04" height="19.29" fill="#484f58"><title>Kirim Diagnostic Report Radiologi Satu Sehat: belum ada layar</title></rect>
+<rect x="148.22" y="729.42" width="22.04" height="19.29" fill="#484f58"><title>Kirim Service Request Lab PK Satu Sehat: belum ada layar</title></rect>
+<rect x="171.26" y="729.42" width="22.04" height="19.29" fill="#484f58"><title>Kirim Specimen Lab PK Satu Sehat: belum ada layar</title></rect>
+<rect x="194.29" y="729.42" width="22.04" height="19.29" fill="#484f58"><title>Kirim Observation Lab PK Satu Sehat: belum ada layar</title></rect>
+<rect x="217.33" y="729.42" width="22.04" height="19.29" fill="#484f58"><title>Kirim Diagnostic Report Lab PK Satu Sehat: belum ada layar</title></rect>
+<rect x="240.37" y="729.42" width="22.04" height="19.29" fill="#484f58"><title>Kirim Service Request Lab MB Satu Sehat: belum ada layar</title></rect>
+<rect x="263.4" y="729.42" width="22.04" height="19.29" fill="#484f58"><title>Kirim Specimen Lab MB Satu Sehat: belum ada layar</title></rect>
+<rect x="286.44" y="729.42" width="22.04" height="19.29" fill="#484f58"><title>Kirim Observation Lab MB Satu Sehat: belum ada layar</title></rect>
+<rect x="309.48" y="729.42" width="22.04" height="19.29" fill="#484f58"><title>Kirim Diagnostic Report Lab MB Satu Sehat: belum ada layar</title></rect>
+<rect x="332.51" y="729.42" width="22.04" height="19.29" fill="#484f58"><title>Kirim Care Plan Satu Sehat: belum ada layar</title></rect>
+<rect x="10" y="749.71" width="22.04" height="19.29" fill="#484f58"><title>Referensi Poli Mobile JKN FKTP: belum ada layar</title></rect>
+<rect x="33.04" y="749.71" width="22.04" height="19.29" fill="#484f58"><title>Referensi Dokter Mobile JKN FKTP: belum ada layar</title></rect>
+<rect x="56.07" y="749.71" width="22.04" height="19.29" fill="#484f58"><title>Rekap Keluar Duta Parking: belum ada layar</title></rect>
+</g>
+<g><title>O · Analisa, Dashboard &amp; Info Grafik · 113/113</title><rect x="361.55" y="92" width="238.21" height="253.59" fill="#161b22"/>
+<text x="364.55" y="104" font-size="11" fill="#fff">O 113/113</text>
+<rect x="363.55" y="108" width="20.29" height="20.42" fill="#1f6feb"><title>Registrasi Per Poli: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="384.84" y="108" width="20.29" height="20.42" fill="#1f6feb"><title>Registrasi Per Dokter: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="406.13" y="108" width="20.29" height="20.42" fill="#1f6feb"><title>Registrasi Per Pekerjaan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="427.42" y="108" width="20.29" height="20.42" fill="#1f6feb"><title>Registrasi Per Pendidikan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="448.71" y="108" width="20.29" height="20.42" fill="#1f6feb"><title>Registrasi Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="470.01" y="108" width="20.29" height="20.42" fill="#1f6feb"><title>Registrasi Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="491.3" y="108" width="20.29" height="20.42" fill="#1f6feb"><title>Registrasi Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="512.59" y="108" width="20.29" height="20.42" fill="#1f6feb"><title>Demografi Registrasi: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="533.88" y="108" width="20.29" height="20.42" fill="#1f6feb"><title>Registrasi Lama Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="555.17" y="108" width="20.29" height="20.42" fill="#1f6feb"><title>Registrasi Baru Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="576.46" y="108" width="20.29" height="20.42" fill="#1f6feb"><title>Registrasi Lama Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="363.55" y="129.42" width="20.29" height="20.42" fill="#1f6feb"><title>Registrasi Baru Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="384.84" y="129.42" width="20.29" height="20.42" fill="#1f6feb"><title>Registrasi Lama Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="406.13" y="129.42" width="20.29" height="20.42" fill="#1f6feb"><title>Registrasi Baru Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="427.42" y="129.42" width="20.29" height="20.42" fill="#1f6feb"><title>Batal Periksa Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="448.71" y="129.42" width="20.29" height="20.42" fill="#1f6feb"><title>Batal Periksa Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="470.01" y="129.42" width="20.29" height="20.42" fill="#1f6feb"><title>Batal Periksa Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="491.3" y="129.42" width="20.29" height="20.42" fill="#1f6feb"><title>Registrasi Per Cara Bayar: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="512.59" y="129.42" width="20.29" height="20.42" fill="#1f6feb"><title>Kunjungan Ranap Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="533.88" y="129.42" width="20.29" height="20.42" fill="#1f6feb"><title>Kunjungan Lab Ralan Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="555.17" y="129.42" width="20.29" height="20.42" fill="#1f6feb"><title>Kunjungan Rad Ralan Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="576.46" y="129.42" width="20.29" height="20.42" fill="#1f6feb"><title>Registrasi Per Perujuk: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="363.55" y="150.83" width="20.29" height="20.42" fill="#1f6feb"><title>Kunjungan Lab Ralan Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="384.84" y="150.83" width="20.29" height="20.42" fill="#1f6feb"><title>Kunjungan Rad Ralan Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="406.13" y="150.83" width="20.29" height="20.42" fill="#1f6feb"><title>Kunjungan Lab Ralan Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="427.42" y="150.83" width="20.29" height="20.42" fill="#1f6feb"><title>Kunjungan Rad Ralan Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="448.71" y="150.83" width="20.29" height="20.42" fill="#1f6feb"><title>Kejadian IKP Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="470.01" y="150.83" width="20.29" height="20.42" fill="#1f6feb"><title>Kejadian IKP Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="491.3" y="150.83" width="20.29" height="20.42" fill="#1f6feb"><title>Kejadian IKP Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="512.59" y="150.83" width="20.29" height="20.42" fill="#1f6feb"><title>Kejadian IKP Per Jenis: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="533.88" y="150.83" width="20.29" height="20.42" fill="#1f6feb"><title>Kejadian IKP Per Dampak: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="555.17" y="150.83" width="20.29" height="20.42" fill="#1f6feb"><title>Registrasi Per Agama: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="576.46" y="150.83" width="20.29" height="20.42" fill="#1f6feb"><title>Registrasi Per Umur: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="363.55" y="172.25" width="20.29" height="20.42" fill="#1f6feb"><title>Registrasi Per Suku/Bangsa: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="384.84" y="172.25" width="20.29" height="20.42" fill="#1f6feb"><title>Registrasi Per Bahasa: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="406.13" y="172.25" width="20.29" height="20.42" fill="#1f6feb"><title>Registrasi Per Cacat Fisik: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="427.42" y="172.25" width="20.29" height="20.42" fill="#1f6feb"><title>Periode Laporan TB: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="448.71" y="172.25" width="20.29" height="20.42" fill="#1f6feb"><title>Rujukan TB: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="470.01" y="172.25" width="20.29" height="20.42" fill="#1f6feb"><title>Riwayat TB: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="491.3" y="172.25" width="20.29" height="20.42" fill="#1f6feb"><title>Tipe Diagnosis TB: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="512.59" y="172.25" width="20.29" height="20.42" fill="#1f6feb"><title>Status HIV TB: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="533.88" y="172.25" width="20.29" height="20.42" fill="#1f6feb"><title>Skoring Anak TB: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="555.17" y="172.25" width="20.29" height="20.42" fill="#1f6feb"><title>Konfirmasi Skoring 5 TB: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="576.46" y="172.25" width="20.29" height="20.42" fill="#1f6feb"><title>Konfirmasi Skoring 6 TB: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="363.55" y="193.67" width="20.29" height="20.42" fill="#1f6feb"><title>Sumber Obat TB: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="384.84" y="193.67" width="20.29" height="20.42" fill="#1f6feb"><title>Hasil Akhir Pengobatan TB: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="406.13" y="193.67" width="20.29" height="20.42" fill="#1f6feb"><title>Hasil Tes HIV TB: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="427.42" y="193.67" width="20.29" height="20.42" fill="#1f6feb"><title>Pemakaian Air PDAM Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="448.71" y="193.67" width="20.29" height="20.42" fill="#1f6feb"><title>Pemakaian Air PDAM Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="470.01" y="193.67" width="20.29" height="20.42" fill="#1f6feb"><title>Pemakaian Air Tanah Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="491.3" y="193.67" width="20.29" height="20.42" fill="#1f6feb"><title>Pemakaian Air Tanah Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="512.59" y="193.67" width="20.29" height="20.42" fill="#1f6feb"><title>Limbah B3 Medis Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="533.88" y="193.67" width="20.29" height="20.42" fill="#1f6feb"><title>Limbah B3 Medis Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="555.17" y="193.67" width="20.29" height="20.42" fill="#1f6feb"><title>Limbah Padat Domestik Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="576.46" y="193.67" width="20.29" height="20.42" fill="#1f6feb"><title>Limbah Padat Domestik Medis Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="363.55" y="215.09" width="20.29" height="20.42" fill="#1f6feb"><title>K3 Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="384.84" y="215.09" width="20.29" height="20.42" fill="#1f6feb"><title>K3 Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="406.13" y="215.09" width="20.29" height="20.42" fill="#1f6feb"><title>K3 Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="427.42" y="215.09" width="20.29" height="20.42" fill="#1f6feb"><title>K3 Per Jenis Cidera: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="448.71" y="215.09" width="20.29" height="20.42" fill="#1f6feb"><title>K3 Per Penyebab Kecelakaan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="470.01" y="215.09" width="20.29" height="20.42" fill="#1f6feb"><title>K3 Per Jenis Luka: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="491.3" y="215.09" width="20.29" height="20.42" fill="#1f6feb"><title>K3 Per Lokasi Kejadian: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="512.59" y="215.09" width="20.29" height="20.42" fill="#1f6feb"><title>K3 Per Dampak Cidera: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="533.88" y="215.09" width="20.29" height="20.42" fill="#1f6feb"><title>K3 Per Jenis Pekerjaan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="555.17" y="215.09" width="20.29" height="20.42" fill="#1f6feb"><title>K3 Per Bagian Tubuh: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="576.46" y="215.09" width="20.29" height="20.42" fill="#1f6feb"><title>Kunjungan Ranap Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="363.55" y="236.5" width="20.29" height="20.42" fill="#1f6feb"><title>Kunjungan Ranap Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="384.84" y="236.5" width="20.29" height="20.42" fill="#1f6feb"><title>Kunjungan Ranap Per Ruang: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="406.13" y="236.5" width="20.29" height="20.42" fill="#1f6feb"><title>Pegawai Per Jenjang Jabatan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="427.42" y="236.5" width="20.29" height="20.42" fill="#1f6feb"><title>Pegawai Per Bidang/Bagian: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="448.71" y="236.5" width="20.29" height="20.42" fill="#1f6feb"><title>Pegawai Per Departemen: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="470.01" y="236.5" width="20.29" height="20.42" fill="#1f6feb"><title>Pegawai Per Pendidikan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="491.3" y="236.5" width="20.29" height="20.42" fill="#1f6feb"><title>Pegawai Per Status WP: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="512.59" y="236.5" width="20.29" height="20.42" fill="#1f6feb"><title>Pegawai Per Status Kerja: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="533.88" y="236.5" width="20.29" height="20.42" fill="#1f6feb"><title>Status Pulang Ranap: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="555.17" y="236.5" width="20.29" height="20.42" fill="#1f6feb"><title>Item Apotek Per Jenis: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="576.46" y="236.5" width="20.29" height="20.42" fill="#1f6feb"><title>Item Apotek Per Kategori: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="363.55" y="257.92" width="20.29" height="20.42" fill="#1f6feb"><title>Item Apotek Per Golongan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="384.84" y="257.92" width="20.29" height="20.42" fill="#1f6feb"><title>Item Apotek Per Industri Farmasi: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="406.13" y="257.92" width="20.29" height="20.42" fill="#1f6feb"><title>Pengajuan Aset Per Urgensi: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="427.42" y="257.92" width="20.29" height="20.42" fill="#1f6feb"><title>Pengajuan Aset Per Status: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="448.71" y="257.92" width="20.29" height="20.42" fill="#1f6feb"><title>Pengajuan Aset Per Departemen: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="470.01" y="257.92" width="20.29" height="20.42" fill="#1f6feb"><title>Pegawai Per Kelompok Jabatan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="491.3" y="257.92" width="20.29" height="20.42" fill="#1f6feb"><title>Pegawai Per Risiko Kerja: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="512.59" y="257.92" width="20.29" height="20.42" fill="#1f6feb"><title>Pegawai Per Emergency Index: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="533.88" y="257.92" width="20.29" height="20.42" fill="#1f6feb"><title>Jumlah Inventaris Per Ruang: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="555.17" y="257.92" width="20.29" height="20.42" fill="#1f6feb"><title>Jumlah Inventaris Per Jenis: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="576.46" y="257.92" width="20.29" height="20.42" fill="#1f6feb"><title>Pasien HAIs Per Ruang: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="363.55" y="279.34" width="20.29" height="20.42" fill="#1f6feb"><title>Pasien HAIs Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="384.84" y="279.34" width="20.29" height="20.42" fill="#1f6feb"><title>Laju HAIs VAP Per Ruang: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="406.13" y="279.34" width="20.29" height="20.42" fill="#1f6feb"><title>Laju HAIs IAD Per Ruang: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="427.42" y="279.34" width="20.29" height="20.42" fill="#1f6feb"><title>Laju HAIs Plebitis Per Ruang: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="448.71" y="279.34" width="20.29" height="20.42" fill="#1f6feb"><title>Laju HAIs ISK Per Ruang: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="470.01" y="279.34" width="20.29" height="20.42" fill="#1f6feb"><title>Laju HAIs ILO Per Ruang: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="491.3" y="279.34" width="20.29" height="20.42" fill="#1f6feb"><title>Laju HAIs HAP Per Ruang: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="512.59" y="279.34" width="20.29" height="20.42" fill="#1f6feb"><title>Penerimaan Obat, Alkes &amp; BHP Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="533.88" y="279.34" width="20.29" height="20.42" fill="#1f6feb"><title>Hemodialisa Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="555.17" y="279.34" width="20.29" height="20.42" fill="#1f6feb"><title>Hemodialisa Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="576.46" y="279.34" width="20.29" height="20.42" fill="#1f6feb"><title>Hemodialisa Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="363.55" y="300.75" width="20.29" height="20.42" fill="#1f6feb"><title>Pasien Meninggal Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="384.84" y="300.75" width="20.29" height="20.42" fill="#1f6feb"><title>Jumlah Inventaris Per Kategori: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="406.13" y="300.75" width="20.29" height="20.42" fill="#1f6feb"><title>Jumlah Inventaris Per Merk: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="427.42" y="300.75" width="20.29" height="20.42" fill="#1f6feb"><title>Jumlah Inventaris Per Produsen: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="448.71" y="300.75" width="20.29" height="20.42" fill="#1f6feb"><title>Porsi Diet Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="470.01" y="300.75" width="20.29" height="20.42" fill="#1f6feb"><title>Porsi Diet Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="491.3" y="300.75" width="20.29" height="20.42" fill="#1f6feb"><title>Porsi Diet Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="512.59" y="300.75" width="20.29" height="20.42" fill="#1f6feb"><title>Porsi Diet Per Ruang: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="533.88" y="300.75" width="20.29" height="20.42" fill="#1f6feb"><title>Perbaikan Inventaris Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="555.17" y="300.75" width="20.29" height="20.42" fill="#1f6feb"><title>Perbaikan Inventaris Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="576.46" y="300.75" width="20.29" height="20.42" fill="#1f6feb"><title>Perbaikan Inventaris Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="363.55" y="322.17" width="20.29" height="20.42" fill="#1f6feb"><title>Perbaikan Inventaris Per Pelaksana &amp; Status: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="384.84" y="322.17" width="20.29" height="20.42" fill="#1f6feb"><title>Limbah B3 Cair Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="406.13" y="322.17" width="20.29" height="20.42" fill="#1f6feb"><title>Limbah B3 Cair Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+</g>
+<g><title>J · Olah Data Penyakit, Laporan DKK, Laporal RL &amp; Laporan Internal · 95/96</title><rect x="603.75" y="92" width="201.77" height="253.59" fill="#161b22"/>
+<text x="606.75" y="104" font-size="11" fill="#fff">J 95/96</text>
+<rect x="605.75" y="108" width="20.97" height="20.42" fill="#2ea043"><title>ICD 9: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="627.73" y="108" width="20.97" height="20.42" fill="#2ea043"><title>ICD 10: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="649.7" y="108" width="20.97" height="20.42" fill="#2ea043"><title>Penyakit AFP &amp; PD3I: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="671.68" y="108" width="20.97" height="20.42" fill="#2ea043"><title>Obat Penyakit: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="693.65" y="108" width="20.97" height="20.42" fill="#2ea043"><title>Sisa Diet Pasien: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="715.63" y="108" width="20.97" height="20.42" fill="#1f6feb"><title>Surveilans AFP &amp; PD3I: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="737.6" y="108" width="20.97" height="20.42" fill="#1f6feb"><title>Surveilans Ralan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="759.57" y="108" width="20.97" height="20.42" fill="#1f6feb"><title>Surveilans Ranap: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="781.55" y="108" width="20.97" height="20.42" fill="#1f6feb"><title>Pny Tdk Menular Ralan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="605.75" y="129.42" width="20.97" height="20.42" fill="#1f6feb"><title>Pny Tdk Menular Ranap: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="627.73" y="129.42" width="20.97" height="20.42" fill="#1f6feb"><title>Pny Menular Ralan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="649.7" y="129.42" width="20.97" height="20.42" fill="#1f6feb"><title>Pny Menular Ranap: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="671.68" y="129.42" width="20.97" height="20.42" fill="#1f6feb"><title>Frekuensi Penyakit Ralan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="693.65" y="129.42" width="20.97" height="20.42" fill="#1f6feb"><title>Frekuensi Penyakit Ranap: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="715.63" y="129.42" width="20.97" height="20.42" fill="#1f6feb"><title>Kunjungan Ralan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="737.6" y="129.42" width="20.97" height="20.42" fill="#1f6feb"><title>Kunjungan Ranap: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="759.57" y="129.42" width="20.97" height="20.42" fill="#1f6feb"><title>Kedatangan Pasien Per Jam: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="781.55" y="129.42" width="20.97" height="20.42" fill="#1f6feb"><title>Rekap Kunjungan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="605.75" y="150.83" width="20.97" height="20.42" fill="#1f6feb"><title>Kunjungan Lab Ralan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="627.73" y="150.83" width="20.97" height="20.42" fill="#1f6feb"><title>Kunjungan Lab Ranap: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="649.7" y="150.83" width="20.97" height="20.42" fill="#1f6feb"><title>Kunjungan Radiologi Ralan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="671.68" y="150.83" width="20.97" height="20.42" fill="#1f6feb"><title>Kunjungan Radiologi Ranap: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="693.65" y="150.83" width="20.97" height="20.42" fill="#1f6feb"><title>Sensus Harian Poli: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="715.63" y="150.83" width="20.97" height="20.42" fill="#1f6feb"><title>Sensus Harian Ralan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="737.6" y="150.83" width="20.97" height="20.42" fill="#1f6feb"><title>RL 1.3 Ketersediaan Tempat Tidur: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="759.57" y="150.83" width="20.97" height="20.42" fill="#1f6feb"><title>RL 3.2 Rawat Darurat: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="781.55" y="150.83" width="20.97" height="20.42" fill="#1f6feb"><title>RL 3.3 Gigi dan Mulut: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="605.75" y="172.25" width="20.97" height="20.42" fill="#1f6feb"><title>RL 3.4 Kebidanan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="627.73" y="172.25" width="20.97" height="20.42" fill="#1f6feb"><title>RL 3.6 Pembedahan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="649.7" y="172.25" width="20.97" height="20.42" fill="#1f6feb"><title>RL 3.7 Radiologi: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="671.68" y="172.25" width="20.97" height="20.42" fill="#1f6feb"><title>RL 3.8 Laboratorium: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="693.65" y="172.25" width="20.97" height="20.42" fill="#1f6feb"><title>RL 4A Morbiditas Ranap: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="715.63" y="172.25" width="20.97" height="20.42" fill="#1f6feb"><title>RL 4B Morbiditas Ralan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="737.6" y="172.25" width="20.97" height="20.42" fill="#1f6feb"><title>RL 4A Sebab Morbiditas Ranap: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="759.57" y="172.25" width="20.97" height="20.42" fill="#1f6feb"><title>RL 4B Sebab Morbiditas Ralan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="781.55" y="172.25" width="20.97" height="20.42" fill="#1f6feb"><title>Lama Pelayanan Ralan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="605.75" y="193.67" width="20.97" height="20.42" fill="#1f6feb"><title>Lama Pelayanan Apotek: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="627.73" y="193.67" width="20.97" height="20.42" fill="#1f6feb"><title>Lama Pelayanan Radiologi: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="649.7" y="193.67" width="20.97" height="20.42" fill="#1f6feb"><title>Lama Pelayanan Lab PK: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="671.68" y="193.67" width="20.97" height="20.42" fill="#1f6feb"><title>Lama Pelayanan Lab PA: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="693.65" y="193.67" width="20.97" height="20.42" fill="#1f6feb"><title>Lama Pelayanan Lab MB: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="715.63" y="193.67" width="20.97" height="20.42" fill="#1f6feb"><title>Lama Pelayanan Poli: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="737.6" y="193.67" width="20.97" height="20.42" fill="#1f6feb"><title>Lama Penyiapan RM: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="759.57" y="193.67" width="20.97" height="20.42" fill="#1f6feb"><title>Lama Pelayanan Pasien: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="781.55" y="193.67" width="20.97" height="20.42" fill="#1f6feb"><title>Lama Operasi: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="605.75" y="215.09" width="20.97" height="20.42" fill="#1f6feb"><title>Lama Pelayanan CSSD: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="627.73" y="215.09" width="20.97" height="20.42" fill="#1f6feb"><title>Dosis Radiologi: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="649.7" y="215.09" width="20.97" height="20.42" fill="#1f6feb"><title>Harian HAIs: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="671.68" y="215.09" width="20.97" height="20.42" fill="#1f6feb"><title>Harian HAIs 2: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="693.65" y="215.09" width="20.97" height="20.42" fill="#1f6feb"><title>Bulanan HAIs: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="715.63" y="215.09" width="20.97" height="20.42" fill="#1f6feb"><title>HAIs Per Kamar/Bangsal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="737.6" y="215.09" width="20.97" height="20.42" fill="#1f6feb"><title>Hitung BOR: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="759.57" y="215.09" width="20.97" height="20.42" fill="#1f6feb"><title>Hitung ALOS: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="781.55" y="215.09" width="20.97" height="20.42" fill="#1f6feb"><title>Pembatalan Periksa Per Dokter: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="605.75" y="236.5" width="20.97" height="20.42" fill="#1f6feb"><title>Cek Entry Ralan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="627.73" y="236.5" width="20.97" height="20.42" fill="#1f6feb"><title>Ranap Per Ruang: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="649.7" y="236.5" width="20.97" height="20.42" fill="#1f6feb"><title>Poli Asal Pasien Ranap: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="671.68" y="236.5" width="20.97" height="20.42" fill="#1f6feb"><title>Dokter Asal Pasien Ranap: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="693.65" y="236.5" width="20.97" height="20.42" fill="#1f6feb"><title>Penyakit Ranap Per Cara Bayar: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="715.63" y="236.5" width="20.97" height="20.42" fill="#1f6feb"><title>Rekap Lab Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="737.6" y="236.5" width="20.97" height="20.42" fill="#1f6feb"><title>Perujuk Lab Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="759.57" y="236.5" width="20.97" height="20.42" fill="#1f6feb"><title>Rekap Radiologi Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="781.55" y="236.5" width="20.97" height="20.42" fill="#1f6feb"><title>Perujuk Radiologi Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="605.75" y="257.92" width="20.97" height="20.42" fill="#1f6feb"><title>Rekap Bulanan Porsi Diet: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="627.73" y="257.92" width="20.97" height="20.42" fill="#1f6feb"><title>Rekap Bulanan Macam Diet: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="649.7" y="257.92" width="20.97" height="20.42" fill="#1f6feb"><title>Rekap Permintaan Diet: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="671.68" y="257.92" width="20.97" height="20.42" fill="#1f6feb"><title>Rekap Mutasi Berkas: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="693.65" y="257.92" width="20.97" height="20.42" fill="#1f6feb"><title>Skrining Pernapasan Ralan Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="715.63" y="257.92" width="20.97" height="20.42" fill="#1f6feb"><title>Masuk Ruang Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="737.6" y="257.92" width="20.97" height="20.42" fill="#1f6feb"><title>KIP Pasien Ranap: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="759.57" y="257.92" width="20.97" height="20.42" fill="#1f6feb"><title>KIP Pasien Ralan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="781.55" y="257.92" width="20.97" height="20.42" fill="#1f6feb"><title>Daftar Pasien Ranap: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="605.75" y="279.34" width="20.97" height="20.42" fill="#1f6feb"><title>Anggota TNI Dirawat: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="627.73" y="279.34" width="20.97" height="20.42" fill="#1f6feb"><title>Daftar Pasien Ranap TNI: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="649.7" y="279.34" width="20.97" height="20.42" fill="#1f6feb"><title>Anggota POLRI Dirawat: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="671.68" y="279.34" width="20.97" height="20.42" fill="#1f6feb"><title>Daftar Pasien Ranap POLRI: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="693.65" y="279.34" width="20.97" height="20.42" fill="#1f6feb"><title>Laporan Penyakit POLRI: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="715.63" y="279.34" width="20.97" height="20.42" fill="#1f6feb"><title>Laporan Penyakit TNI: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="737.6" y="279.34" width="20.97" height="20.42" fill="#1f6feb"><title>Jumlah Pengunjung Ralan POLRI: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="759.57" y="279.34" width="20.97" height="20.42" fill="#1f6feb"><title>Jumlah Pengunjung Ralan TNI: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="781.55" y="279.34" width="20.97" height="20.42" fill="#1f6feb"><title>Registrasi Poli Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="605.75" y="300.75" width="20.97" height="20.42" fill="#1f6feb"><title>Laporan Tahunan IRJ: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="627.73" y="300.75" width="20.97" height="20.42" fill="#1f6feb"><title>Laporan Bulanan IRJ: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="649.7" y="300.75" width="20.97" height="20.42" fill="#1f6feb"><title>Laporan Tahunan IGD: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="671.68" y="300.75" width="20.97" height="20.42" fill="#1f6feb"><title>Bulanan Klasifikasi Pasien Ranap: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="693.65" y="300.75" width="20.97" height="20.42" fill="#1f6feb"><title>Harian Klasifikasi Pasien Ranap: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="715.63" y="300.75" width="20.97" height="20.42" fill="#1f6feb"><title>Klasifikasi Pasien Per Ruang: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="737.6" y="300.75" width="20.97" height="20.42" fill="#1f6feb"><title>Demografi Umur Kunjungan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="759.57" y="300.75" width="20.97" height="20.42" fill="#1f6feb"><title>Status Data RM: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="781.55" y="300.75" width="20.97" height="20.42" fill="#1f6feb"><title>Kepatuhan Kelengkapan Keselamatan Bedah: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="605.75" y="322.17" width="20.97" height="20.42" fill="#1f6feb"><title>Operasi Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="627.73" y="322.17" width="20.97" height="20.42" fill="#1f6feb"><title>Laporan Tahunan Penolakan Anjuran Medis: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="649.7" y="322.17" width="20.97" height="20.42" fill="#1f6feb"><title>Pemeriksaan Fisik Ralan Per Penyakit: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="671.68" y="322.17" width="20.97" height="20.42" fill="#1f6feb"><title>Data Sasaran Usia Produktif: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="693.65" y="322.17" width="20.97" height="20.42" fill="#1f6feb"><title>Data Sasaran Usia Lansia: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="715.63" y="322.17" width="20.97" height="20.42" fill="#f2cc0c"><title>Data TB: baru sebagian tabel atau kurang</title></rect>
+</g>
+<g><title>K · Tarif Pelayanan, Menejemen Keuangan &amp; Akuntansi · 74/87</title><rect x="809.52" y="92" width="182.48" height="253.59" fill="#161b22"/>
+<text x="812.52" y="104" font-size="11" fill="#fff">K 74/87</text>
+<rect x="811.52" y="108" width="21.31" height="20.42" fill="#2ea043"><title>Kamar: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="833.83" y="108" width="21.31" height="20.42" fill="#2ea043"><title>Tarif Ralan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="856.14" y="108" width="21.31" height="20.42" fill="#2ea043"><title>Tarif Ranap: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="878.45" y="108" width="21.31" height="20.42" fill="#2ea043"><title>Tarif Lab: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="900.76" y="108" width="21.31" height="20.42" fill="#2ea043"><title>Tarif Radiologi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="923.07" y="108" width="21.31" height="20.42" fill="#2ea043"><title>Tarif Operasi/VK: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="945.38" y="108" width="21.31" height="20.42" fill="#2ea043"><title>Tarif UTD: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="967.69" y="108" width="21.31" height="20.42" fill="#2ea043"><title>Set Tarif Online: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="811.52" y="129.42" width="21.31" height="20.42" fill="#2ea043"><title>Asuransi/Askes/Jenis Bayar: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="833.83" y="129.42" width="21.31" height="20.42" fill="#2ea043"><title>Akun Rekening: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="856.14" y="129.42" width="21.31" height="20.42" fill="#2ea043"><title>Rekening Tahun: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="878.45" y="129.42" width="21.31" height="20.42" fill="#2ea043"><title>Akun Bayar: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="900.76" y="129.42" width="21.31" height="20.42" fill="#2ea043"><title>Akun Bayar Hutang: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="923.07" y="129.42" width="21.31" height="20.42" fill="#2ea043"><title>Akun Piutang: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="945.38" y="129.42" width="21.31" height="20.42" fill="#2ea043"><title>Akun Penagihan Piutang: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="967.69" y="129.42" width="21.31" height="20.42" fill="#2ea043"><title>Akun Jenis Aset/Inventaris: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="811.52" y="150.83" width="21.31" height="20.42" fill="#2ea043"><title>Pengaturan Rekening: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="833.83" y="150.83" width="21.31" height="20.42" fill="#2ea043"><title>Kategori Pengeluaran Harian: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="856.14" y="150.83" width="21.31" height="20.42" fill="#2ea043"><title>Kategori Pemasukan Lain-lain: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="878.45" y="150.83" width="21.31" height="20.42" fill="#2ea043"><title>Pemasukan Lain-Lain: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="900.76" y="150.83" width="21.31" height="20.42" fill="#2ea043"><title>Kategori Piutang Jasa Perusahaan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="923.07" y="150.83" width="21.31" height="20.42" fill="#2ea043"><title>Piutang Jasa Perusahaan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="945.38" y="150.83" width="21.31" height="20.42" fill="#2ea043"><title>Piutang Jasa Perusahaan Belum Lunas: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="967.69" y="150.83" width="21.31" height="20.42" fill="#2ea043"><title>Bayar Piutang Jasa Perusahaan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="811.52" y="172.25" width="21.31" height="20.42" fill="#2ea043"><title>Deposit Pasien: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="833.83" y="172.25" width="21.31" height="20.42" fill="#2ea043"><title>Piutang Belum Lunas: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="856.14" y="172.25" width="21.31" height="20.42" fill="#2ea043"><title>Piutang Obat &amp; BHP Belum Lunas: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="878.45" y="172.25" width="21.31" height="20.42" fill="#2ea043"><title>Penagihan Piutang Pasien: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="900.76" y="172.25" width="21.31" height="20.42" fill="#2ea043"><title>Bayar Piutang: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="923.07" y="172.25" width="21.31" height="20.42" fill="#2ea043"><title>Titip Faktur/Tagihan Obat &amp; BHP: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="945.38" y="172.25" width="21.31" height="20.42" fill="#2ea043"><title>Titip Faktur/Tagihan Non Medis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="967.69" y="172.25" width="21.31" height="20.42" fill="#2ea043"><title>Titip Faktur/Tagihan Aset/Inventaris: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="811.52" y="193.67" width="21.31" height="20.42" fill="#2ea043"><title>Titip Faktur/Tagihan Dapur: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="833.83" y="193.67" width="21.31" height="20.42" fill="#2ea043"><title>Peminjam Piutang: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="856.14" y="193.67" width="21.31" height="20.42" fill="#2ea043"><title>Piutang Peminjaman Uang: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="878.45" y="193.67" width="21.31" height="20.42" fill="#2ea043"><title>Piutang Peminjaman Uang Belum Lunas: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="900.76" y="193.67" width="21.31" height="20.42" fill="#2ea043"><title>Bayar Piutang Peminjaman Uang: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="923.07" y="193.67" width="21.31" height="20.42" fill="#2ea043"><title>Pemberi Hutang Lain: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="945.38" y="193.67" width="21.31" height="20.42" fill="#2ea043"><title>Beban Hutang Lain: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="967.69" y="193.67" width="21.31" height="20.42" fill="#2ea043"><title>Pengajuan Biaya: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="811.52" y="215.09" width="21.31" height="20.42" fill="#2ea043"><title>Persetujuan Pengajuan Biaya: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="833.83" y="215.09" width="21.31" height="20.42" fill="#1f6feb"><title>Saldo Akun Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="856.14" y="215.09" width="21.31" height="20.42" fill="#1f6feb"><title>Piutang Pasien: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="878.45" y="215.09" width="21.31" height="20.42" fill="#1f6feb"><title>Rincian Piutang Pasien: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="900.76" y="215.09" width="21.31" height="20.42" fill="#1f6feb"><title>Piutang Per Cara Bayar: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="923.07" y="215.09" width="21.31" height="20.42" fill="#1f6feb"><title>Nilai Piutang Per Cara Bayar Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="945.38" y="215.09" width="21.31" height="20.42" fill="#1f6feb"><title>Ringkasan Piutang Per Cara Bayar: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="967.69" y="215.09" width="21.31" height="20.42" fill="#1f6feb"><title>Validasi Penagihan Piutang: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="811.52" y="236.5" width="21.31" height="20.42" fill="#1f6feb"><title>Klaim Rawat Jalan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="833.83" y="236.5" width="21.31" height="20.42" fill="#1f6feb"><title>Penerimaan/Omset/Kas Masuk: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="856.14" y="236.5" width="21.31" height="20.42" fill="#1f6feb"><title>Pengembalian Deposit Pasien: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="878.45" y="236.5" width="21.31" height="20.42" fill="#1f6feb"><title>Pendapatan Per Cara Bayar: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="900.76" y="236.5" width="21.31" height="20.42" fill="#1f6feb"><title>Pembayaran Bank Jateng: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="923.07" y="236.5" width="21.31" height="20.42" fill="#1f6feb"><title>Pembayaran BRIVA: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="945.38" y="236.5" width="21.31" height="20.42" fill="#1f6feb"><title>Pembayaran Bank Papua: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="967.69" y="236.5" width="21.31" height="20.42" fill="#1f6feb"><title>Pembayaran Bank Jabar: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="811.52" y="257.92" width="21.31" height="20.42" fill="#1f6feb"><title>Pembayaran Bank Mandiri: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="833.83" y="257.92" width="21.31" height="20.42" fill="#1f6feb"><title>Ringkasan Hutang Vendor Farmasi: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="856.14" y="257.92" width="21.31" height="20.42" fill="#1f6feb"><title>Validasi Titip Faktur/Tagihan Obat &amp; BHP: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="878.45" y="257.92" width="21.31" height="20.42" fill="#1f6feb"><title>Ringkasan Hutang Vendor Non Medis: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="900.76" y="257.92" width="21.31" height="20.42" fill="#1f6feb"><title>Validasi Titip Faktur/Tagihan Non Medis: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="923.07" y="257.92" width="21.31" height="20.42" fill="#1f6feb"><title>Validasi Titip Faktur/Tagihan Aset/Inventaris: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="945.38" y="257.92" width="21.31" height="20.42" fill="#1f6feb"><title>Ringkasan Hutang Vendor Aset/Inventaris: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="967.69" y="257.92" width="21.31" height="20.42" fill="#1f6feb"><title>Ringkasan Hutang Vendor Dapur: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="811.52" y="279.34" width="21.31" height="20.42" fill="#1f6feb"><title>Validasi Titip Faktur/Tagihan Dapur: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="833.83" y="279.34" width="21.31" height="20.42" fill="#1f6feb"><title>Ringkasan Beban Hutang Lain: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="856.14" y="279.34" width="21.31" height="20.42" fill="#1f6feb"><title>Validasi Persetujuan Pengajuan Biaya: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="878.45" y="279.34" width="21.31" height="20.42" fill="#1f6feb"><title>Rekap Pengajuan Biaya: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="900.76" y="279.34" width="21.31" height="20.42" fill="#1f6feb"><title>Pengeluaran-pengeluaran/Kas Keluar: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="923.07" y="279.34" width="21.31" height="20.42" fill="#1f6feb"><title>Posting Jurnal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="945.38" y="279.34" width="21.31" height="20.42" fill="#1f6feb"><title>Jurnal Harian: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="967.69" y="279.34" width="21.31" height="20.42" fill="#1f6feb"><title>Buku Besar: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="811.52" y="300.75" width="21.31" height="20.42" fill="#1f6feb"><title>Cash Flow: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="833.83" y="300.75" width="21.31" height="20.42" fill="#1f6feb"><title>Keuangan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="856.14" y="300.75" width="21.31" height="20.42" fill="#f2cc0c"><title>Pengeluaran Harian: baru sebagian tabel atau kurang</title></rect>
+<rect x="878.45" y="300.75" width="21.31" height="20.42" fill="#f2cc0c"><title>RVP Piutang BPJS: baru sebagian tabel atau kurang</title></rect>
+<rect x="900.76" y="300.75" width="21.31" height="20.42" fill="#f2cc0c"><title>Pembayaran Pihak Ke 3 Bank Mandiri: baru sebagian tabel atau kurang</title></rect>
+<rect x="923.07" y="300.75" width="21.31" height="20.42" fill="#f2cc0c"><title>Hutang Obat &amp; BHP: baru sebagian tabel atau kurang</title></rect>
+<rect x="945.38" y="300.75" width="21.31" height="20.42" fill="#f2cc0c"><title>Bayar Pesan Obat/BHP: baru sebagian tabel atau kurang</title></rect>
+<rect x="967.69" y="300.75" width="21.31" height="20.42" fill="#f2cc0c"><title>Hutang Non Medis: baru sebagian tabel atau kurang</title></rect>
+<rect x="811.52" y="322.17" width="21.31" height="20.42" fill="#f2cc0c"><title>Bayar Pesan Non Medis: baru sebagian tabel atau kurang</title></rect>
+<rect x="833.83" y="322.17" width="21.31" height="20.42" fill="#f2cc0c"><title>Hutang Aset/Inventaris: baru sebagian tabel atau kurang</title></rect>
+<rect x="856.14" y="322.17" width="21.31" height="20.42" fill="#f2cc0c"><title>Bayar Pesan Aset/Inventaris: baru sebagian tabel atau kurang</title></rect>
+<rect x="878.45" y="322.17" width="21.31" height="20.42" fill="#f2cc0c"><title>Hutang Barang Dapur: baru sebagian tabel atau kurang</title></rect>
+<rect x="900.76" y="322.17" width="21.31" height="20.42" fill="#f2cc0c"><title>Bayar Pesan Dapur: baru sebagian tabel atau kurang</title></rect>
+<rect x="923.07" y="322.17" width="21.31" height="20.42" fill="#f2cc0c"><title>Bayar Beban Hutang Lain: baru sebagian tabel atau kurang</title></rect>
+<rect x="945.38" y="322.17" width="21.31" height="20.42" fill="#f2cc0c"><title>Bayar JM Dokter: baru sebagian tabel atau kurang</title></rect>
+</g>
+<g><title>D · Transaksi Inventory Obat, BHP Medis, Alat Kesehatan Pasien · 73/75</title><rect x="361.55" y="349.59" width="172.09" height="231.15" fill="#161b22"/>
+<text x="364.55" y="361.59" font-size="11" fill="#fff">D 73/75</text>
+<rect x="363.55" y="365.59" width="20.01" height="20.32" fill="#2ea043"><title>Asal Hibah: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="384.56" y="365.59" width="20.01" height="20.32" fill="#2ea043"><title>Industri Farmasi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="405.57" y="365.59" width="20.01" height="20.32" fill="#2ea043"><title>Suplier Obat/Alkes/BHP: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="426.58" y="365.59" width="20.01" height="20.32" fill="#2ea043"><title>Satuan Barang: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="447.6" y="365.59" width="20.01" height="20.32" fill="#2ea043"><title>Metode Racik: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="468.61" y="365.59" width="20.01" height="20.32" fill="#2ea043"><title>Konversi Satuan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="489.62" y="365.59" width="20.01" height="20.32" fill="#2ea043"><title>Jenis Obat, Alkes &amp; BHP: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="510.63" y="365.59" width="20.01" height="20.32" fill="#2ea043"><title>Kategori Obat, Alkes &amp; BHP: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="363.55" y="386.9" width="20.01" height="20.32" fill="#2ea043"><title>Golongan Obat, Alkes &amp; BHP: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="384.56" y="386.9" width="20.01" height="20.32" fill="#2ea043"><title>Obat, Alkes &amp; BHP: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="405.57" y="386.9" width="20.01" height="20.32" fill="#2ea043"><title>Stok Opname Obat &amp; BHP: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="426.58" y="386.9" width="20.01" height="20.32" fill="#2ea043"><title>Mutasi Obat &amp; BHP: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="447.6" y="386.9" width="20.01" height="20.32" fill="#2ea043"><title>Permintaan Stok Obat Pasien: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="468.61" y="386.9" width="20.01" height="20.32" fill="#2ea043"><title>Permintaan Resep Pulang: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="489.62" y="386.9" width="20.01" height="20.32" fill="#2ea043"><title>Stok Obat Pasien: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="510.63" y="386.9" width="20.01" height="20.32" fill="#2ea043"><title>Permintaan Obat &amp; BHP: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="363.55" y="408.22" width="20.01" height="20.32" fill="#2ea043"><title>Pengajuan Obat &amp; BHP: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="384.56" y="408.22" width="20.01" height="20.32" fill="#2ea043"><title>Surat Pemesanan Obat &amp; BHP: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="405.57" y="408.22" width="20.01" height="20.32" fill="#2ea043"><title>Pengadaan Obat &amp; BHP: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="426.58" y="408.22" width="20.01" height="20.32" fill="#2ea043"><title>Penerimaan Obat &amp; BHP: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="447.6" y="408.22" width="20.01" height="20.32" fill="#2ea043"><title>Hibah Obat &amp; BHP: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="468.61" y="408.22" width="20.01" height="20.32" fill="#2ea043"><title>Penjualan Obat &amp; BHP: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="489.62" y="408.22" width="20.01" height="20.32" fill="#2ea043"><title>Daftar Resep Dokter: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="510.63" y="408.22" width="20.01" height="20.32" fill="#2ea043"><title>Stok Keluar Medis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="363.55" y="429.53" width="20.01" height="20.32" fill="#2ea043"><title>Retur Ke Suplier: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="384.56" y="429.53" width="20.01" height="20.32" fill="#2ea043"><title>Retur Obat Ranap: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="405.57" y="429.53" width="20.01" height="20.32" fill="#2ea043"><title>Retur Piutang Pembeli: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="426.58" y="429.53" width="20.01" height="20.32" fill="#2ea043"><title>Pengambilan BHP UTD: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="447.6" y="429.53" width="20.01" height="20.32" fill="#2ea043"><title>Data Batch: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="468.61" y="429.53" width="20.01" height="20.32" fill="#2ea043"><title>Resep Luar: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="489.62" y="429.53" width="20.01" height="20.32" fill="#2ea043"><title>Pengkajian Resep &amp; Obat: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="510.63" y="429.53" width="20.01" height="20.32" fill="#1f6feb"><title>Ringkasan Permintaan Obat &amp; BHP: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="363.55" y="450.85" width="20.01" height="20.32" fill="#1f6feb"><title>Ringkasan Pengajuan Obat &amp; BHP: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="384.56" y="450.85" width="20.01" height="20.32" fill="#1f6feb"><title>Ringkasan Pemesanan Obat &amp; BHP: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="405.57" y="450.85" width="20.01" height="20.32" fill="#1f6feb"><title>Ringkasan Pengadaan Obat &amp; BHP: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="426.58" y="450.85" width="20.01" height="20.32" fill="#1f6feb"><title>Ringkasan Penerimaan Obat &amp; BHP: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="447.6" y="450.85" width="20.01" height="20.32" fill="#1f6feb"><title>Ringkasan Hibah Obat &amp; BHP: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="468.61" y="450.85" width="20.01" height="20.32" fill="#1f6feb"><title>Ringkasan Penjualan Obat &amp; BHP: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="489.62" y="450.85" width="20.01" height="20.32" fill="#1f6feb"><title>Ringkasan Beri Obat &amp; BHP: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="510.63" y="450.85" width="20.01" height="20.32" fill="#1f6feb"><title>Ringkasan Piutang Obat &amp; BHP: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="363.55" y="472.16" width="20.01" height="20.32" fill="#1f6feb"><title>Ringkasan Stok Keluar Obat &amp; BHP: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="384.56" y="472.16" width="20.01" height="20.32" fill="#1f6feb"><title>Ringkasan Retur Suplier Obat &amp; BHP: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="405.57" y="472.16" width="20.01" height="20.32" fill="#1f6feb"><title>Ringkasan Retur Pembeli Obat &amp; BHP: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="426.58" y="472.16" width="20.01" height="20.32" fill="#1f6feb"><title>Keuntungan Penjualan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="447.6" y="472.16" width="20.01" height="20.32" fill="#1f6feb"><title>Keuntungan Beri Obat : tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="468.61" y="472.16" width="20.01" height="20.32" fill="#1f6feb"><title>Keuntungan Beri Obat 2: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="489.62" y="472.16" width="20.01" height="20.32" fill="#1f6feb"><title>Sirkulasi Obat, Alkes &amp; BHP: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="510.63" y="472.16" width="20.01" height="20.32" fill="#1f6feb"><title>Sirkulasi Obat, Alkes &amp; BHP 2: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="363.55" y="493.48" width="20.01" height="20.32" fill="#1f6feb"><title>Sirkulasi Obat, Alkes &amp; BHP 3: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="384.56" y="493.48" width="20.01" height="20.32" fill="#1f6feb"><title>Sirkulasi Obat, Alkes &amp; BHP 4: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="405.57" y="493.48" width="20.01" height="20.32" fill="#1f6feb"><title>Sirkulasi Obat, Alkes &amp; BHP 5: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="426.58" y="493.48" width="20.01" height="20.32" fill="#1f6feb"><title>Sirkulasi Obat, Alkes &amp; BHP 6: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="447.6" y="493.48" width="20.01" height="20.32" fill="#1f6feb"><title>Obat/Alkes/BHP Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="468.61" y="493.48" width="20.01" height="20.32" fill="#1f6feb"><title>Penjualan Bebas Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="489.62" y="493.48" width="20.01" height="20.32" fill="#1f6feb"><title>Riwayat Obat, Alkes &amp; BHP: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="510.63" y="493.48" width="20.01" height="20.32" fill="#1f6feb"><title>Darurat Stok: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="363.55" y="514.8" width="20.01" height="20.32" fill="#1f6feb"><title>Pengguna Obat/Alkes/BHP Resep: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="384.56" y="514.8" width="20.01" height="20.32" fill="#1f6feb"><title>Rekap Penerimaan Obat &amp; BHP: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="405.57" y="514.8" width="20.01" height="20.32" fill="#1f6feb"><title>Riwayat Batch: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="426.58" y="514.8" width="20.01" height="20.32" fill="#1f6feb"><title>Kegiatan Farmasi: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="447.6" y="514.8" width="20.01" height="20.32" fill="#1f6feb"><title>PPN Obat: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="468.61" y="514.8" width="20.01" height="20.32" fill="#1f6feb"><title>Kadaluarsa Batch: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="489.62" y="514.8" width="20.01" height="20.32" fill="#1f6feb"><title>Sisa Stok: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="510.63" y="514.8" width="20.01" height="20.32" fill="#1f6feb"><title>Obat Per Resep: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="363.55" y="536.11" width="20.01" height="20.32" fill="#1f6feb"><title>10 Obat Terbanyak Poli: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="384.56" y="536.11" width="20.01" height="20.32" fill="#1f6feb"><title>Rekap Obat Per Poli: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="405.57" y="536.11" width="20.01" height="20.32" fill="#1f6feb"><title>Rekap Obat Per Pasien: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="426.58" y="536.11" width="20.01" height="20.32" fill="#1f6feb"><title>Verifikasi Penerimaan Obat/Alkes/BHP: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="447.6" y="536.11" width="20.01" height="20.32" fill="#1f6feb"><title>Penggunaan BHP OK/VK: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="468.61" y="536.11" width="20.01" height="20.32" fill="#1f6feb"><title>Stok Akhir Farmasi Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="489.62" y="536.11" width="20.01" height="20.32" fill="#1f6feb"><title>Ringkasan Biaya Obat Pasien Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="510.63" y="536.11" width="20.01" height="20.32" fill="#1f6feb"><title>Nilai Penerimaan Vendor Farmasi Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="363.55" y="557.43" width="20.01" height="20.32" fill="#1f6feb"><title>Obat/Alkes/BHP Tidak Bergerak: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="384.56" y="557.43" width="20.01" height="20.32" fill="#f2cc0c"><title>Piutang Obat &amp; BHP: baru sebagian tabel atau kurang</title></rect>
+<rect x="405.57" y="557.43" width="20.01" height="20.32" fill="#f2cc0c"><title>Retur Dari Pembeli: baru sebagian tabel atau kurang</title></rect>
+</g>
+<g><title>C · Presensi, Manajemen &amp; Penggajian Pegawai Rumah Sakit · 51/61</title><rect x="361.55" y="584.74" width="172.09" height="187.26" fill="#161b22"/>
+<text x="364.55" y="596.74" font-size="11" fill="#fff">C 51/61</text>
+<rect x="363.55" y="600.74" width="20.01" height="20.16" fill="#2ea043"><title>Petugas: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="384.56" y="600.74" width="20.01" height="20.16" fill="#2ea043"><title>Dokter: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="405.57" y="600.74" width="20.01" height="20.16" fill="#2ea043"><title>Barcode Presensi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="426.58" y="600.74" width="20.01" height="20.16" fill="#2ea043"><title>Sidik Jari: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="447.6" y="600.74" width="20.01" height="20.16" fill="#2ea043"><title>Jam Presensi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="468.61" y="600.74" width="20.01" height="20.16" fill="#2ea043"><title>Jadwal Pegawai: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="489.62" y="600.74" width="20.01" height="20.16" fill="#2ea043"><title>Jadwal Tambahan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="510.63" y="600.74" width="20.01" height="20.16" fill="#2ea043"><title>Presensi Harian: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="363.55" y="621.9" width="20.01" height="20.16" fill="#2ea043"><title>Presensi Bulanan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="384.56" y="621.9" width="20.01" height="20.16" fill="#2ea043"><title>Temporary Presensi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="405.57" y="621.9" width="20.01" height="20.16" fill="#2ea043"><title>Pengajuan Cuti: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="426.58" y="621.9" width="20.01" height="20.16" fill="#2ea043"><title>Master Berkas Pegawai: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="447.6" y="621.9" width="20.01" height="20.16" fill="#2ea043"><title>Jenis Cidera K3: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="468.61" y="621.9" width="20.01" height="20.16" fill="#2ea043"><title>Penyebab Kecelakaan K3: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="489.62" y="621.9" width="20.01" height="20.16" fill="#2ea043"><title>Jenis Luka K3: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="510.63" y="621.9" width="20.01" height="20.16" fill="#2ea043"><title>Lokasi Kejadian K3: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="363.55" y="643.06" width="20.01" height="20.16" fill="#2ea043"><title>Dampak Cidera K3: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="384.56" y="643.06" width="20.01" height="20.16" fill="#2ea043"><title>Jenis Pekerjaan K3: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="405.57" y="643.06" width="20.01" height="20.16" fill="#2ea043"><title>Bagian Tubuh K3: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="426.58" y="643.06" width="20.01" height="20.16" fill="#2ea043"><title>Peristiwa K3: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="447.6" y="643.06" width="20.01" height="20.16" fill="#2ea043"><title>Audit Kepatuhan APD: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="468.61" y="643.06" width="20.01" height="20.16" fill="#2ea043"><title>Audit Cuci Tangan Medis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="489.62" y="643.06" width="20.01" height="20.16" fill="#2ea043"><title>Ruang/Unit Audit Kepatuhan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="510.63" y="643.06" width="20.01" height="20.16" fill="#2ea043"><title>Audit Pembuangan Limbah: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="363.55" y="664.21" width="20.01" height="20.16" fill="#2ea043"><title>Audit Pembuangan Benda Tajam &amp; Jarum: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="384.56" y="664.21" width="20.01" height="20.16" fill="#2ea043"><title>Audit Penanganan Darah: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="405.57" y="664.21" width="20.01" height="20.16" fill="#2ea043"><title>Audit Pengelolaan Linen Kotor: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="426.58" y="664.21" width="20.01" height="20.16" fill="#2ea043"><title>Audit Penempatan Pasien: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="447.6" y="664.21" width="20.01" height="20.16" fill="#2ea043"><title>Audit Kamar Jenazah: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="468.61" y="664.21" width="20.01" height="20.16" fill="#2ea043"><title>Audit Bundle IADP: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="489.62" y="664.21" width="20.01" height="20.16" fill="#2ea043"><title>Audit Bundle IDO: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="510.63" y="664.21" width="20.01" height="20.16" fill="#2ea043"><title>Audit Fasilitas Kebersihan Tangan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="363.55" y="685.37" width="20.01" height="20.16" fill="#2ea043"><title>Audit Fasilitas APD: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="384.56" y="685.37" width="20.01" height="20.16" fill="#2ea043"><title>Audit Pembuangan Limbah Cair Infeksius: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="405.57" y="685.37" width="20.01" height="20.16" fill="#2ea043"><title>Audit Sterilisasi Alat: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="426.58" y="685.37" width="20.01" height="20.16" fill="#2ea043"><title>Audit Bundle ISK: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="447.6" y="685.37" width="20.01" height="20.16" fill="#2ea043"><title>Audit Bundle PLABSI: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="468.61" y="685.37" width="20.01" height="20.16" fill="#2ea043"><title>Audit Bundle VAP: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="489.62" y="685.37" width="20.01" height="20.16" fill="#2ea043"><title>Kategori Pengkajian SKP: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="510.63" y="685.37" width="20.01" height="20.16" fill="#2ea043"><title>Kriteria Pengkajian SKP: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="363.55" y="706.53" width="20.01" height="20.16" fill="#2ea043"><title>Pengkajian SKP Petugas/Dokter: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="384.56" y="706.53" width="20.01" height="20.16" fill="#1f6feb"><title>Rekap Kehadiran 2: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="405.57" y="706.53" width="20.01" height="20.16" fill="#1f6feb"><title>Berkas Kepegawaian: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="426.58" y="706.53" width="20.01" height="20.16" fill="#1f6feb"><title>Jenis Cidera K3 Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="447.6" y="706.53" width="20.01" height="20.16" fill="#1f6feb"><title>Penyebab Kecelakaan K3 Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="468.61" y="706.53" width="20.01" height="20.16" fill="#1f6feb"><title>Jenis Luka K3 Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="489.62" y="706.53" width="20.01" height="20.16" fill="#1f6feb"><title>Lokasi Kejadian K3 Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="510.63" y="706.53" width="20.01" height="20.16" fill="#1f6feb"><title>Dampak Cidera K3 Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="363.55" y="727.69" width="20.01" height="20.16" fill="#1f6feb"><title>Jenis Pekerjaan K3 Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="384.56" y="727.69" width="20.01" height="20.16" fill="#1f6feb"><title>Bagian Tubuh K3 Per Tahun: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="405.57" y="727.69" width="20.01" height="20.16" fill="#1f6feb"><title>Rekapitulasi Pengkajian SKP: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="426.58" y="727.69" width="20.01" height="20.16" fill="#db61a2"><title>Rekap Kehadiran: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="447.6" y="727.69" width="20.01" height="20.16" fill="#db61a2"><title>Kepegawaian &amp; Gaji: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="468.61" y="727.69" width="20.01" height="20.16" fill="#db61a2"><title>Riwayat Jabatan: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="489.62" y="727.69" width="20.01" height="20.16" fill="#db61a2"><title>Riwayat Pendidikan: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="510.63" y="727.69" width="20.01" height="20.16" fill="#db61a2"><title>Riwayat Naik Gaji: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="363.55" y="748.84" width="20.01" height="20.16" fill="#db61a2"><title>Kegiatan Ilmiah &amp; Pelatihan: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="384.56" y="748.84" width="20.01" height="20.16" fill="#db61a2"><title>Riwayat Penghargaan: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="405.57" y="748.84" width="20.01" height="20.16" fill="#db61a2"><title>Riwayat Surat Peringatan: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="426.58" y="748.84" width="20.01" height="20.16" fill="#db61a2"><title>Riwayat Penelitian: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="447.6" y="748.84" width="20.01" height="20.16" fill="#db61a2"><title>SMS Gateway: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+</g>
+<g><title>I · Olah Data Tagihan Rawat Inap &amp; Rawat Jalan · 59/60</title><rect x="537.64" y="349.59" width="175.98" height="180.06" fill="#161b22"/>
+<text x="540.64" y="361.59" font-size="11" fill="#fff">I 59/60</text>
+<rect x="539.64" y="365.59" width="20.5" height="19.26" fill="#2ea043"><title>Deposit Pasien: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="561.14" y="365.59" width="20.5" height="19.26" fill="#2ea043"><title>Payment Point: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="582.64" y="365.59" width="20.5" height="19.26" fill="#1f6feb"><title>Harian Dokter Poli: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="604.13" y="365.59" width="20.5" height="19.26" fill="#1f6feb"><title>Harian Kamar: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="625.63" y="365.59" width="20.5" height="19.26" fill="#1f6feb"><title>Harian Dokter Ralan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="647.13" y="365.59" width="20.5" height="19.26" fill="#1f6feb"><title>Obat Per Poli: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="668.62" y="365.59" width="20.5" height="19.26" fill="#1f6feb"><title>Obat Per Kamar: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="690.12" y="365.59" width="20.5" height="19.26" fill="#1f6feb"><title>Obat Per Dokter Ralan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="539.64" y="385.85" width="20.5" height="19.26" fill="#1f6feb"><title>Obat Per Dokter Ranap: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="561.14" y="385.85" width="20.5" height="19.26" fill="#1f6feb"><title>Obat Per Dokter Peresep: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="582.64" y="385.85" width="20.5" height="19.26" fill="#1f6feb"><title>Obat Per Cara Bayar: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="604.13" y="385.85" width="20.5" height="19.26" fill="#1f6feb"><title>Detail Tindakan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="625.63" y="385.85" width="20.5" height="19.26" fill="#1f6feb"><title>Detail JM Dokter: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="647.13" y="385.85" width="20.5" height="19.26" fill="#1f6feb"><title>Detail JM Dokter 2: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="668.62" y="385.85" width="20.5" height="19.26" fill="#1f6feb"><title>Harian Dokter: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="690.12" y="385.85" width="20.5" height="19.26" fill="#1f6feb"><title>Bulanan Dokter: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="539.64" y="406.1" width="20.5" height="19.26" fill="#1f6feb"><title>Rekap JM Dokter: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="561.14" y="406.1" width="20.5" height="19.26" fill="#1f6feb"><title>Rekap Biaya Registrasi: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="582.64" y="406.1" width="20.5" height="19.26" fill="#1f6feb"><title>Harian Paramedis: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="604.13" y="406.1" width="20.5" height="19.26" fill="#1f6feb"><title>Bulanan Paramedis: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="625.63" y="406.1" width="20.5" height="19.26" fill="#1f6feb"><title>Harian Jasa Sarana: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="647.13" y="406.1" width="20.5" height="19.26" fill="#1f6feb"><title>Bulanan Jasa Sarana: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="668.62" y="406.1" width="20.5" height="19.26" fill="#1f6feb"><title>Harian KSO: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="690.12" y="406.1" width="20.5" height="19.26" fill="#1f6feb"><title>Bulanan KSO: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="539.64" y="426.36" width="20.5" height="19.26" fill="#1f6feb"><title>Harian Menejemen: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="561.14" y="426.36" width="20.5" height="19.26" fill="#1f6feb"><title>Bulanan Menejemen: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="582.64" y="426.36" width="20.5" height="19.26" fill="#1f6feb"><title>Harian BHP Medis/Paket Obat: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="604.13" y="426.36" width="20.5" height="19.26" fill="#1f6feb"><title>Bulanan BHP Medis/Paket Obat: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="625.63" y="426.36" width="20.5" height="19.26" fill="#1f6feb"><title>Ringkasan Tindakan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="647.13" y="426.36" width="20.5" height="19.26" fill="#1f6feb"><title>Fee Visit Dokter: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="668.62" y="426.36" width="20.5" height="19.26" fill="#1f6feb"><title>Fee Bacaan EKG: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="690.12" y="426.36" width="20.5" height="19.26" fill="#1f6feb"><title>Fee Rujukan Rontgen: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="539.64" y="446.62" width="20.5" height="19.26" fill="#1f6feb"><title>Fee Periksa Ralan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="561.14" y="446.62" width="20.5" height="19.26" fill="#1f6feb"><title>Detail VK &amp; OK: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="582.64" y="446.62" width="20.5" height="19.26" fill="#1f6feb"><title>Jasa Tindakan Pasien: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="604.13" y="446.62" width="20.5" height="19.26" fill="#1f6feb"><title>Ringkasan Jasa Tindakan Pasien: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="625.63" y="446.62" width="20.5" height="19.26" fill="#1f6feb"><title>Pembayaran Ralan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="647.13" y="446.62" width="20.5" height="19.26" fill="#1f6feb"><title>Pembayaran Ranap: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="668.62" y="446.62" width="20.5" height="19.26" fill="#1f6feb"><title>Piutang Pasien: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="690.12" y="446.62" width="20.5" height="19.26" fill="#1f6feb"><title>Piutang Ralan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="539.64" y="466.88" width="20.5" height="19.26" fill="#1f6feb"><title>Piutang Ranap: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="561.14" y="466.88" width="20.5" height="19.26" fill="#1f6feb"><title>Rekap Pembayaran Ralan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="582.64" y="466.88" width="20.5" height="19.26" fill="#1f6feb"><title>Rekap Pembayaran Ranap: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="604.13" y="466.88" width="20.5" height="19.26" fill="#1f6feb"><title>Pembayaran Per Unit: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="625.63" y="466.88" width="20.5" height="19.26" fill="#1f6feb"><title>Rekap Pembayaran Per Unit: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="647.13" y="466.88" width="20.5" height="19.26" fill="#1f6feb"><title>Tagihan Masuk: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="668.62" y="466.88" width="20.5" height="19.26" fill="#1f6feb"><title>Tambahan Biaya Pasien: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="690.12" y="466.88" width="20.5" height="19.26" fill="#1f6feb"><title>Potongan Biaya Pasien: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="539.64" y="487.13" width="20.5" height="19.26" fill="#1f6feb"><title>Rekap Poli Anak: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="561.14" y="487.13" width="20.5" height="19.26" fill="#1f6feb"><title>Rekap Uang Pershift: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="582.64" y="487.13" width="20.5" height="19.26" fill="#1f6feb"><title>Payment Point 2: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="604.13" y="487.13" width="20.5" height="19.26" fill="#1f6feb"><title>Pembayaran Per Akun Bayar: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="625.63" y="487.13" width="20.5" height="19.26" fill="#1f6feb"><title>Pembayaran Per Akun Bayar 2: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="647.13" y="487.13" width="20.5" height="19.26" fill="#1f6feb"><title>Pembayaran Per Akun Bayar 3: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="668.62" y="487.13" width="20.5" height="19.26" fill="#1f6feb"><title>Pembayaran Per Akun Bayar 4: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="690.12" y="487.13" width="20.5" height="19.26" fill="#1f6feb"><title>Pembayaran Per Akun Bayar 5: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="539.64" y="507.39" width="20.5" height="19.26" fill="#1f6feb"><title>Piutang Per Akun Piutang: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="561.14" y="507.39" width="20.5" height="19.26" fill="#1f6feb"><title>Pendapatan Per Akun Rekening: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="582.64" y="507.39" width="20.5" height="19.26" fill="#1f6feb"><title>Pendapatan Per Akun Closing: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="604.13" y="507.39" width="20.5" height="19.26" fill="#db61a2"><title>Fee Rujukan Ranap: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+</g>
+<g><title>P · Manajemen Surat Masuk &amp; Keluar, Pengumuman E-Pasien · 43/45</title><rect x="537.64" y="533.65" width="175.98" height="134.05" fill="#161b22"/>
+<text x="540.64" y="545.65" font-size="11" fill="#fff">P 43/45</text>
+<rect x="539.64" y="549.65" width="20.5" height="18.34" fill="#2ea043"><title>Indeks Surat: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="561.14" y="549.65" width="20.5" height="18.34" fill="#2ea043"><title>Map Surat: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="582.64" y="549.65" width="20.5" height="18.34" fill="#2ea043"><title>Almari Surat: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="604.13" y="549.65" width="20.5" height="18.34" fill="#2ea043"><title>Rak Surat: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="625.63" y="549.65" width="20.5" height="18.34" fill="#2ea043"><title>Ruang Surat: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="647.13" y="549.65" width="20.5" height="18.34" fill="#2ea043"><title>Klasifikasi Surat: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="668.62" y="549.65" width="20.5" height="18.34" fill="#2ea043"><title>Status Surat: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="690.12" y="549.65" width="20.5" height="18.34" fill="#2ea043"><title>Sifat Surat: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="539.64" y="568.99" width="20.5" height="18.34" fill="#2ea043"><title>Stts Balas Surat: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="561.14" y="568.99" width="20.5" height="18.34" fill="#2ea043"><title>Surat Keterangan Sakit: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="582.64" y="568.99" width="20.5" height="18.34" fill="#2ea043"><title>Surat Keterangan Sakit Pihak 2: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="604.13" y="568.99" width="20.5" height="18.34" fill="#2ea043"><title>Surat Hamil: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="625.63" y="568.99" width="20.5" height="18.34" fill="#2ea043"><title>Surat Cuti Hamil: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="647.13" y="568.99" width="20.5" height="18.34" fill="#2ea043"><title>Surat Kontrol: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="668.62" y="568.99" width="20.5" height="18.34" fill="#2ea043"><title>Surat Bebas Narkoba: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="690.12" y="568.99" width="20.5" height="18.34" fill="#2ea043"><title>Surat Keterangan Covid: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="539.64" y="588.33" width="20.5" height="18.34" fill="#2ea043"><title>Surat Keterangan Rawat Inap: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="561.14" y="588.33" width="20.5" height="18.34" fill="#2ea043"><title>Surat Keterangan Sehat: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="582.64" y="588.33" width="20.5" height="18.34" fill="#2ea043"><title>Surat Bebas TBC: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="604.13" y="588.33" width="20.5" height="18.34" fill="#2ea043"><title>Surat Keterangan Buta Warna: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="625.63" y="588.33" width="20.5" height="18.34" fill="#2ea043"><title>Surat Bebas Tato: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="647.13" y="588.33" width="20.5" height="18.34" fill="#2ea043"><title>Surat Keterangan Layak Terbang: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="668.62" y="588.33" width="20.5" height="18.34" fill="#2ea043"><title>Surat Keterangan Berobat: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="690.12" y="588.33" width="20.5" height="18.34" fill="#2ea043"><title>Surat Kewaspadaan Kesehatan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="539.64" y="607.67" width="20.5" height="18.34" fill="#2ea043"><title>Pengumuman E-Pasien: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="561.14" y="607.67" width="20.5" height="18.34" fill="#2ea043"><title>Template Persetujuan Penolakan Tindakan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="582.64" y="607.67" width="20.5" height="18.34" fill="#2ea043"><title>Persetujuan/Penolakan Tindakan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="604.13" y="607.67" width="20.5" height="18.34" fill="#2ea043"><title>Pulang Atas Permintaan Sendiri: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="625.63" y="607.67" width="20.5" height="18.34" fill="#2ea043"><title>Pernyataan Pasien Umum: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="647.13" y="607.67" width="20.5" height="18.34" fill="#2ea043"><title>Persetujuan Umum: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="668.62" y="607.67" width="20.5" height="18.34" fill="#2ea043"><title>Persetujuan Rawat Inap: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="690.12" y="607.67" width="20.5" height="18.34" fill="#2ea043"><title>Persetujuan Penundaan Pelayanan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="539.64" y="627.02" width="20.5" height="18.34" fill="#2ea043"><title>Master Menolak Anjuran Medis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="561.14" y="627.02" width="20.5" height="18.34" fill="#2ea043"><title>Penolakan Anjuran Medis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="582.64" y="627.02" width="20.5" height="18.34" fill="#2ea043"><title>Persetujuan Pemeriksaan HIV: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="604.13" y="627.02" width="20.5" height="18.34" fill="#2ea043"><title>Surat Pernyataan Memilih DPJP: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="625.63" y="627.02" width="20.5" height="18.34" fill="#2ea043"><title>Serah Terima Anggota Tubuh/Barang: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="647.13" y="627.02" width="20.5" height="18.34" fill="#2ea043"><title>Persetujuan Bimbingan Rohani &amp; Mental: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="668.62" y="627.02" width="20.5" height="18.34" fill="#2ea043"><title>Permintaan Perlindungan Diri Dari Kekerasan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="690.12" y="627.02" width="20.5" height="18.34" fill="#2ea043"><title>Surat Permohonan Privasi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="539.64" y="646.36" width="20.5" height="18.34" fill="#2ea043"><title>Surat Permintaan Second Opinion: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="561.14" y="646.36" width="20.5" height="18.34" fill="#2ea043"><title>Surat Penolakan Resusitasi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="582.64" y="646.36" width="20.5" height="18.34" fill="#2ea043"><title>Surat Pegajuan Cuti Perawatan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="604.13" y="646.36" width="20.5" height="18.34" fill="#db61a2"><title>Surat Masuk: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="625.63" y="646.36" width="20.5" height="18.34" fill="#db61a2"><title>Surat Keluar: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+</g>
+<g><title>A · Registrasi, Tagihan Ranap &amp; Ralan, Pelayanan &amp; Billing Pasien · 31/34</title><rect x="537.64" y="671.7" width="175.98" height="100.3" fill="#161b22"/>
+<text x="540.64" y="683.7" font-size="11" fill="#fff">A 31/34</text>
+<rect x="539.64" y="687.7" width="20.5" height="15.46" fill="#2ea043"><title>Jadwal Praktek: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="561.14" y="687.7" width="20.5" height="15.46" fill="#2ea043"><title>Registrasi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="582.64" y="687.7" width="20.5" height="15.46" fill="#2ea043"><title>Booking Periksa: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="604.13" y="687.7" width="20.5" height="15.46" fill="#2ea043"><title>Booking Registrasi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="625.63" y="687.7" width="20.5" height="15.46" fill="#2ea043"><title>Booking MCU Perusahaan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="647.13" y="687.7" width="20.5" height="15.46" fill="#2ea043"><title>IGD/UGD: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="668.62" y="687.7" width="20.5" height="15.46" fill="#2ea043"><title>Tindakan Ralan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="690.12" y="687.7" width="20.5" height="15.46" fill="#2ea043"><title>Permintaan Rawat Inap: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="539.64" y="704.16" width="20.5" height="15.46" fill="#2ea043"><title>Rawat Inap: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="561.14" y="704.16" width="20.5" height="15.46" fill="#2ea043"><title>Jadwal Operasi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="582.64" y="704.16" width="20.5" height="15.46" fill="#2ea043"><title>Permintaan Lab PA: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="604.13" y="704.16" width="20.5" height="15.46" fill="#2ea043"><title>Permintaan Lab MB: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="625.63" y="704.16" width="20.5" height="15.46" fill="#2ea043"><title>Permintaan Layanan Program KFR: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="647.13" y="704.16" width="20.5" height="15.46" fill="#2ea043"><title>DPJP Ranap: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="668.62" y="704.16" width="20.5" height="15.46" fill="#2ea043"><title>Tindakan Ranap: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="690.12" y="704.16" width="20.5" height="15.46" fill="#2ea043"><title>Operasi/VK: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="539.64" y="720.62" width="20.5" height="15.46" fill="#2ea043"><title>Rujukan Keluar: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="561.14" y="720.62" width="20.5" height="15.46" fill="#2ea043"><title>Rujukan Masuk: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="582.64" y="720.62" width="20.5" height="15.46" fill="#2ea043"><title>Beri Obat/BHP: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="604.13" y="720.62" width="20.5" height="15.46" fill="#2ea043"><title>Resep Pulang: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="625.63" y="720.62" width="20.5" height="15.46" fill="#2ea043"><title>No. Resep: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="647.13" y="720.62" width="20.5" height="15.46" fill="#2ea043"><title>Diet Pasien: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="668.62" y="720.62" width="20.5" height="15.46" fill="#2ea043"><title>Skrining Rawat Jalan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="690.12" y="720.62" width="20.5" height="15.46" fill="#2ea043"><title>Deteksi Dini Corona: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="539.64" y="737.08" width="20.5" height="15.46" fill="#2ea043"><title>Periksa Lab PK: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="561.14" y="737.08" width="20.5" height="15.46" fill="#2ea043"><title>Periksa Lab PA: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="582.64" y="737.08" width="20.5" height="15.46" fill="#2ea043"><title>Periksa Lab MB: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="604.13" y="737.08" width="20.5" height="15.46" fill="#2ea043"><title>Periksa Radiologi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="625.63" y="737.08" width="20.5" height="15.46" fill="#2ea043"><title>Deposit Pasien: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="647.13" y="737.08" width="20.5" height="15.46" fill="#2ea043"><title>Perkiraan Biaya Ranap: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="668.62" y="737.08" width="20.5" height="15.46" fill="#1f6feb"><title>Informasi Kamar: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="690.12" y="737.08" width="20.5" height="15.46" fill="#f2cc0c"><title>Permintaan Lab PK: baru sebagian tabel atau kurang</title></rect>
+<rect x="539.64" y="753.54" width="20.5" height="15.46" fill="#f2cc0c"><title>Permintaan Radiologi: baru sebagian tabel atau kurang</title></rect>
+<rect x="561.14" y="753.54" width="20.5" height="15.46" fill="#db61a2"><title>Rawat Jalan: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+</g>
+<g><title>E · Transaksi Inventory Barang Non Medis, Penunjang ( Lab &amp; RO ) · 33/33</title><rect x="717.62" y="349.59" width="141.82" height="120.95" fill="#161b22"/>
+<text x="720.62" y="361.59" font-size="11" fill="#fff">E 33/33</text>
+<rect x="719.62" y="365.59" width="18.69" height="19.59" fill="#2ea043"><title>Asal Hibah: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="739.31" y="365.59" width="18.69" height="19.59" fill="#2ea043"><title>Satuan Barang: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="759" y="365.59" width="18.69" height="19.59" fill="#2ea043"><title>Jenis Barang Non Medis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="778.68" y="365.59" width="18.69" height="19.59" fill="#2ea043"><title>Barang Non Medis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="798.37" y="365.59" width="18.69" height="19.59" fill="#2ea043"><title>Suplier Non Medis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="818.06" y="365.59" width="18.69" height="19.59" fill="#2ea043"><title>Permintaan Barang Non Medis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="837.75" y="365.59" width="18.69" height="19.59" fill="#2ea043"><title>Pengajuan Barang Non Medis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="719.62" y="386.18" width="18.69" height="19.59" fill="#2ea043"><title>Surat Pemesanan Barang Non Medis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="739.31" y="386.18" width="18.69" height="19.59" fill="#2ea043"><title>Pengadaan Barang Non Medis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="759" y="386.18" width="18.69" height="19.59" fill="#2ea043"><title>Penerimaan Barang Non Medis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="778.68" y="386.18" width="18.69" height="19.59" fill="#2ea043"><title>Hibah Non Medis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="798.37" y="386.18" width="18.69" height="19.59" fill="#2ea043"><title>Stok Keluar Non Medis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="818.06" y="386.18" width="18.69" height="19.59" fill="#2ea043"><title>Retur Ke Suplier Non Medis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="837.75" y="386.18" width="18.69" height="19.59" fill="#2ea043"><title>Pengambilan UTD: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="719.62" y="406.77" width="18.69" height="19.59" fill="#2ea043"><title>Stok Opname Non Medis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="739.31" y="406.77" width="18.69" height="19.59" fill="#1f6feb"><title>Ringkasan Permintaan Barang Non Medis: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="759" y="406.77" width="18.69" height="19.59" fill="#1f6feb"><title>Ringkasan Pengajuan Non Medis: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="778.68" y="406.77" width="18.69" height="19.59" fill="#1f6feb"><title>Ringkasan Pemesanan Non Medis: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="798.37" y="406.77" width="18.69" height="19.59" fill="#1f6feb"><title>Ringkasan Pengadaan Non Medis: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="818.06" y="406.77" width="18.69" height="19.59" fill="#1f6feb"><title>Ringkasan Penerimaan Non Medis: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="837.75" y="406.77" width="18.69" height="19.59" fill="#1f6feb"><title>Ringkasan Stok Keluar Non Medis: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="719.62" y="427.36" width="18.69" height="19.59" fill="#1f6feb"><title>Ringkasan Retur Suplier Non Medis: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="739.31" y="427.36" width="18.69" height="19.59" fill="#1f6feb"><title>Riwayat Barang Non Medis: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="759" y="427.36" width="18.69" height="19.59" fill="#1f6feb"><title>Biaya Pengadaan Non Medis: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="778.68" y="427.36" width="18.69" height="19.59" fill="#1f6feb"><title>Rekap Pengadaan Non Medis: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="798.37" y="427.36" width="18.69" height="19.59" fill="#1f6feb"><title>Rekap Stok Keluar Non Medis: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="818.06" y="427.36" width="18.69" height="19.59" fill="#1f6feb"><title>Pengadaan Non Medis Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="837.75" y="427.36" width="18.69" height="19.59" fill="#1f6feb"><title>Stok Keluar Non Medis Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="719.62" y="447.95" width="18.69" height="19.59" fill="#1f6feb"><title>Rekap Penerimaan Non Medis: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="739.31" y="447.95" width="18.69" height="19.59" fill="#1f6feb"><title>Sirkulasi Non Medis: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="759" y="447.95" width="18.69" height="19.59" fill="#1f6feb"><title>Sirkulasi Non Medis 2: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="778.68" y="447.95" width="18.69" height="19.59" fill="#1f6feb"><title>Verifikasi Penerimaan Non Medis: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="798.37" y="447.95" width="18.69" height="19.59" fill="#1f6feb"><title>Nilai Penerimaan Vendor Non Medis Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+</g>
+<g><title>U · Pengaturan Program Aplikasi HMS · 29/30</title><rect x="863.44" y="349.59" width="128.56" height="120.95" fill="#161b22"/>
+<text x="866.44" y="361.59" font-size="11" fill="#fff">U 29/30</text>
+<rect x="865.44" y="365.59" width="19.76" height="19.59" fill="#2ea043"><title>Set Aplikasi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="886.2" y="365.59" width="19.76" height="19.59" fill="#2ea043"><title>Set Admin: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="906.96" y="365.59" width="19.76" height="19.59" fill="#2ea043"><title>Set P.J. Unit Penunjang: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="927.72" y="365.59" width="19.76" height="19.59" fill="#2ea043"><title>Set Oto Lokasi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="948.48" y="365.59" width="19.76" height="19.59" fill="#2ea043"><title>Set Kamar Inap: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="969.24" y="365.59" width="19.76" height="19.59" fill="#2ea043"><title>Set Harga Kamar: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="865.44" y="386.18" width="19.76" height="19.59" fill="#2ea043"><title>Set Embalase &amp; Tuslah: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="886.2" y="386.18" width="19.76" height="19.59" fill="#2ea043"><title>Set User: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="906.96" y="386.18" width="19.76" height="19.59" fill="#2ea043"><title>Set E-Eksekutif: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="927.72" y="386.18" width="19.76" height="19.59" fill="#2ea043"><title>Tracker Login: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="948.48" y="386.18" width="19.76" height="19.59" fill="#2ea043"><title>Display Antrian Registrasi &amp; Poli: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="969.24" y="386.18" width="19.76" height="19.59" fill="#2ea043"><title>Display Antrian Apotek: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="865.44" y="406.77" width="19.76" height="19.59" fill="#2ea043"><title>Set Harga Obat: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="886.2" y="406.77" width="19.76" height="19.59" fill="#2ea043"><title>Set Obat Ralan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="906.96" y="406.77" width="19.76" height="19.59" fill="#2ea043"><title>Set Obat Ranap: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="927.72" y="406.77" width="19.76" height="19.59" fill="#2ea043"><title>Set Penggunaan Tarif: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="948.48" y="406.77" width="19.76" height="19.59" fill="#2ea043"><title>Set Oto Ralan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="969.24" y="406.77" width="19.76" height="19.59" fill="#2ea043"><title>Biaya Harian: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="865.44" y="427.36" width="19.76" height="19.59" fill="#2ea043"><title>Biaya Masuk Sekali: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="886.2" y="427.36" width="19.76" height="19.59" fill="#2ea043"><title>Set RM: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="906.96" y="427.36" width="19.76" height="19.59" fill="#2ea043"><title>Set Billing: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="927.72" y="427.36" width="19.76" height="19.59" fill="#2ea043"><title>Closing Kasir: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="948.48" y="427.36" width="19.76" height="19.59" fill="#2ea043"><title>Set Keterlambatan Presensi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="969.24" y="427.36" width="19.76" height="19.59" fill="#2ea043"><title>Set Input Parsial: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="865.44" y="447.95" width="19.76" height="19.59" fill="#2ea043"><title>Password BPJS: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="886.2" y="447.95" width="19.76" height="19.59" fill="#2ea043"><title>Set Harga Toko: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="906.96" y="447.95" width="19.76" height="19.59" fill="#2ea043"><title>Jam Diet Pasien: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="927.72" y="447.95" width="19.76" height="19.59" fill="#2ea043"><title>Ruang Operasi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="948.48" y="447.95" width="19.76" height="19.59" fill="#2ea043"><title>Set Resep Per Cara Bayar: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="969.24" y="447.95" width="19.76" height="19.59" fill="#db61a2"><title>Vakum Table: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+</g>
+<g><title>G · Aset, Inventaris Barang &amp; Instalasi Kesehatan Lingkungan · 28/28</title><rect x="717.62" y="474.54" width="137.72" height="105.08" fill="#161b22"/>
+<text x="720.62" y="486.54" font-size="11" fill="#fff">G 28/28</text>
+<rect x="719.62" y="490.54" width="18.1" height="20.77" fill="#2ea043"><title>Asal Hibah: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="738.72" y="490.54" width="18.1" height="20.77" fill="#2ea043"><title>Jenis Inventaris: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="757.82" y="490.54" width="18.1" height="20.77" fill="#2ea043"><title>Kategori Inventaris: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="776.93" y="490.54" width="18.1" height="20.77" fill="#2ea043"><title>Merk Inventaris: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="796.03" y="490.54" width="18.1" height="20.77" fill="#2ea043"><title>Ruang Inventaris: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="815.13" y="490.54" width="18.1" height="20.77" fill="#2ea043"><title>Produsen Inventaris: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="834.24" y="490.54" width="18.1" height="20.77" fill="#2ea043"><title>Koleksi Inventaris: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="719.62" y="512.31" width="18.1" height="20.77" fill="#2ea043"><title>Data Inventaris: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="738.72" y="512.31" width="18.1" height="20.77" fill="#2ea043"><title>Sirkulasi Inventaris: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="757.82" y="512.31" width="18.1" height="20.77" fill="#2ea043"><title>Permintaan Perbaikan Inventaris: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="776.93" y="512.31" width="18.1" height="20.77" fill="#2ea043"><title>Perbaikan Inventaris: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="796.03" y="512.31" width="18.1" height="20.77" fill="#2ea043"><title>Pemeliharaan Inventaris: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="815.13" y="512.31" width="18.1" height="20.77" fill="#2ea043"><title>Pengajuan Aset/Inventaris: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="834.24" y="512.31" width="18.1" height="20.77" fill="#2ea043"><title>Suplier Aset/Inventaris: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="719.62" y="534.08" width="18.1" height="20.77" fill="#2ea043"><title>Pengadaan Aset/Inventaris: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="738.72" y="534.08" width="18.1" height="20.77" fill="#2ea043"><title>Penerimaan Aset/Inventaris: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="757.82" y="534.08" width="18.1" height="20.77" fill="#2ea043"><title>Hibah Aset/Inventaris: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="776.93" y="534.08" width="18.1" height="20.77" fill="#2ea043"><title>Pemeliharaan Gedung: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="796.03" y="534.08" width="18.1" height="20.77" fill="#2ea043"><title>Barang CSSD: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="815.13" y="534.08" width="18.1" height="20.77" fill="#2ea043"><title>Sirkulasi CSSD: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="834.24" y="534.08" width="18.1" height="20.77" fill="#2ea043"><title>Pemakaian Air PDAM: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="719.62" y="555.85" width="18.1" height="20.77" fill="#2ea043"><title>Pemakaian Air Tanah: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="738.72" y="555.85" width="18.1" height="20.77" fill="#2ea043"><title>Limbah Padat B3 Medis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="757.82" y="555.85" width="18.1" height="20.77" fill="#2ea043"><title>Limbah Cair B3 Medis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="776.93" y="555.85" width="18.1" height="20.77" fill="#2ea043"><title>Limbah Padat Domestik: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="796.03" y="555.85" width="18.1" height="20.77" fill="#2ea043"><title>Mutu Air Limbah: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="815.13" y="555.85" width="18.1" height="20.77" fill="#2ea043"><title>Pest Control: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="834.24" y="555.85" width="18.1" height="20.77" fill="#1f6feb"><title>Rekap Pengajuan Aset Departemen: tampilan: semua tabel Khanza dibaca</title></rect>
+</g>
+<g><title>F · Transaksi Inventory Barang Dapur Kering &amp; Basah · 27/27</title><rect x="859.34" y="474.54" width="132.66" height="105.08" fill="#161b22"/>
+<text x="862.34" y="486.54" font-size="11" fill="#fff">F 27/27</text>
+<rect x="861.34" y="490.54" width="20.44" height="16.42" fill="#2ea043"><title>Asal Hibah: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="882.78" y="490.54" width="20.44" height="16.42" fill="#2ea043"><title>Satuan Barang: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="904.23" y="490.54" width="20.44" height="16.42" fill="#2ea043"><title>Barang Dapur: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="925.67" y="490.54" width="20.44" height="16.42" fill="#2ea043"><title>Stok Opname Barang Dapur: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="947.11" y="490.54" width="20.44" height="16.42" fill="#2ea043"><title>Suplier Dapur: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="968.56" y="490.54" width="20.44" height="16.42" fill="#2ea043"><title>Pengajuan Barang Dapur: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="861.34" y="507.95" width="20.44" height="16.42" fill="#2ea043"><title>Surat Pemesanan Barang Dapur: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="882.78" y="507.95" width="20.44" height="16.42" fill="#2ea043"><title>Pengadaan Barang Dapur: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="904.23" y="507.95" width="20.44" height="16.42" fill="#2ea043"><title>Penerimaan Barang Dapur: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="925.67" y="507.95" width="20.44" height="16.42" fill="#2ea043"><title>Hibah Barang Dapur: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="947.11" y="507.95" width="20.44" height="16.42" fill="#2ea043"><title>Stok Keluar Dapur: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="968.56" y="507.95" width="20.44" height="16.42" fill="#2ea043"><title>Retur Ke Suplier Dapur: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="861.34" y="525.37" width="20.44" height="16.42" fill="#2ea043"><title>Permintaan Barang Dapur: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="882.78" y="525.37" width="20.44" height="16.42" fill="#1f6feb"><title>Ringkasan Pengajuan Dapur: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="904.23" y="525.37" width="20.44" height="16.42" fill="#1f6feb"><title>Ringkasan Pemesanan Dapur: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="925.67" y="525.37" width="20.44" height="16.42" fill="#1f6feb"><title>Ringkasan Pengadaan Dapur: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="947.11" y="525.37" width="20.44" height="16.42" fill="#1f6feb"><title>Ringkasan Penerimaan Dapur: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="968.56" y="525.37" width="20.44" height="16.42" fill="#1f6feb"><title>Ringkasan Stok Keluar Dapur: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="861.34" y="542.79" width="20.44" height="16.42" fill="#1f6feb"><title>Ringkasan Retur Suplier Dapur: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="882.78" y="542.79" width="20.44" height="16.42" fill="#1f6feb"><title>Riwayat Barang Dapur: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="904.23" y="542.79" width="20.44" height="16.42" fill="#1f6feb"><title>Biaya Pengadaan Dapur: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="925.67" y="542.79" width="20.44" height="16.42" fill="#1f6feb"><title>Rekap Pengadaan Dapur: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="947.11" y="542.79" width="20.44" height="16.42" fill="#1f6feb"><title>Stok Keluar Dapur Per Tanggal: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="968.56" y="542.79" width="20.44" height="16.42" fill="#1f6feb"><title>Sirkulasi Barang Dapur: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="861.34" y="560.2" width="20.44" height="16.42" fill="#1f6feb"><title>Sirkulasi Barang Dapur 2: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="882.78" y="560.2" width="20.44" height="16.42" fill="#1f6feb"><title>Verifikasi Penerimaan Dapur: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="904.23" y="560.2" width="20.44" height="16.42" fill="#1f6feb"><title>Nilai Penerimaan Vendor Dapur Per Bulan: tampilan: semua tabel Khanza dibaca</title></rect>
+</g>
+<g><title>S · Toko / Minimarket / Koperasi · 23/25</title><rect x="717.62" y="583.62" width="113.67" height="113.31" fill="#161b22"/>
+<text x="720.62" y="595.62" font-size="11" fill="#fff">S 23/25</text>
+<rect x="719.62" y="599.62" width="20.93" height="18.06" fill="#2ea043"><title>Satuan Barang: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="741.55" y="599.62" width="20.93" height="18.06" fill="#2ea043"><title>Suplier Toko: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="763.49" y="599.62" width="20.93" height="18.06" fill="#2ea043"><title>Jenis Barang Toko: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="785.42" y="599.62" width="20.93" height="18.06" fill="#2ea043"><title>Barang Toko: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="807.35" y="599.62" width="20.93" height="18.06" fill="#2ea043"><title>Stok Opname Toko: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="719.62" y="618.68" width="20.93" height="18.06" fill="#2ea043"><title>Pengajuan Barang Toko: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="741.55" y="618.68" width="20.93" height="18.06" fill="#2ea043"><title>Surat Pemesanan Toko: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="763.49" y="618.68" width="20.93" height="18.06" fill="#2ea043"><title>Penerimaan Barang Toko: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="785.42" y="618.68" width="20.93" height="18.06" fill="#2ea043"><title>Pengadaan Barang Toko: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="807.35" y="618.68" width="20.93" height="18.06" fill="#2ea043"><title>Member Toko: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="719.62" y="637.74" width="20.93" height="18.06" fill="#2ea043"><title>Penjualan Toko: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="741.55" y="637.74" width="20.93" height="18.06" fill="#2ea043"><title>Piutang Toko: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="763.49" y="637.74" width="20.93" height="18.06" fill="#2ea043"><title>Retur Ke Suplier Toko: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="785.42" y="637.74" width="20.93" height="18.06" fill="#2ea043"><title>Retur Jual Toko: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="807.35" y="637.74" width="20.93" height="18.06" fill="#2ea043"><title>Retur Piutang Toko: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="719.62" y="656.8" width="20.93" height="18.06" fill="#2ea043"><title>Bayar Piutang Toko: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="741.55" y="656.8" width="20.93" height="18.06" fill="#1f6feb"><title>Riwayat Barang Toko: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="763.49" y="656.8" width="20.93" height="18.06" fill="#1f6feb"><title>Pendapatan Harian Toko: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="785.42" y="656.8" width="20.93" height="18.06" fill="#1f6feb"><title>Penjualan Harian Toko: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="807.35" y="656.8" width="20.93" height="18.06" fill="#1f6feb"><title>Piutang Harian Toko: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="719.62" y="675.86" width="20.93" height="18.06" fill="#1f6feb"><title>Keuntungan Barang Toko: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="741.55" y="675.86" width="20.93" height="18.06" fill="#1f6feb"><title>Sirkulasi Barang Toko: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="763.49" y="675.86" width="20.93" height="18.06" fill="#1f6feb"><title>Sirkulasi Barang Toko 2: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="785.42" y="675.86" width="20.93" height="18.06" fill="#f2cc0c"><title>Hutang Toko: baru sebagian tabel atau kurang</title></rect>
+<rect x="807.35" y="675.86" width="20.93" height="18.06" fill="#f2cc0c"><title>Bayar Pesan Toko: baru sebagian tabel atau kurang</title></rect>
+</g>
+<g><title>B · Tindakan &amp; Obat &amp; BHP Via Barcode, Lab Kesehatan Lingkungan · 16/16</title><rect x="717.62" y="700.92" width="113.67" height="71.08" fill="#161b22"/>
+<text x="720.62" y="712.92" font-size="11" fill="#fff">B 16/16</text>
+<rect x="719.62" y="716.92" width="17.28" height="16.69" fill="#2ea043"><title>Rawat Jalan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="737.9" y="716.92" width="17.28" height="16.69" fill="#2ea043"><title>Rawat Inap: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="756.17" y="716.92" width="17.28" height="16.69" fill="#2ea043"><title>Pelanggan Lab Kesling: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="774.45" y="716.92" width="17.28" height="16.69" fill="#2ea043"><title>Master Sampel Lab Kesling: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="792.73" y="716.92" width="17.28" height="16.69" fill="#2ea043"><title>Parameter Pengujian Lab Kesling: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="811.01" y="716.92" width="17.28" height="16.69" fill="#2ea043"><title>Nilai Normal Baku Mutu Lab Kesling: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="719.62" y="734.62" width="17.28" height="16.69" fill="#2ea043"><title>Permintaan Pengujian Sampel Lab Kesling: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="737.9" y="734.62" width="17.28" height="16.69" fill="#2ea043"><title>Sampel Pengujian Lab Kesling Tidak Dapat Dilayani: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="756.17" y="734.62" width="17.28" height="16.69" fill="#2ea043"><title>Sampel Pengujian Lab Kesling Dapat Dilayani: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="774.45" y="734.62" width="17.28" height="16.69" fill="#2ea043"><title>Data Penugasan Pengujian Sampel Lab Kesling: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="792.73" y="734.62" width="17.28" height="16.69" fill="#2ea043"><title>Data Hasil Pengujian Sampel Lab Kesling: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="811.01" y="734.62" width="17.28" height="16.69" fill="#2ea043"><title>Data Verifikasi Pengujian Sampel Lab Kesling: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="719.62" y="752.31" width="17.28" height="16.69" fill="#2ea043"><title>Data Validasi Pengujian Sampel Lab Kesling: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="737.9" y="752.31" width="17.28" height="16.69" fill="#2ea043"><title>Rekap Pembayaran Lab Kesling: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="756.17" y="752.31" width="17.28" height="16.69" fill="#1f6feb"><title>Rekap Pelayanan Lab Kesling: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="774.45" y="752.31" width="17.28" height="16.69" fill="#1f6feb"><title>Pembayaran Pengujian Sampel Lab Kesling: tampilan: semua tabel Khanza dibaca</title></rect>
+</g>
+<g><title>Q · Manajemen Perpustakaan &amp; Koleksi Pustaka Digital · 13/16</title><rect x="835.28" y="583.62" width="76.36" height="105.93" fill="#161b22"/>
+<text x="838.28" y="595.62" font-size="11" fill="#fff">Q 13/16</text>
+<rect x="837.28" y="599.62" width="17.09" height="20.98" fill="#2ea043"><title>Ruang Perpustakaan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="855.37" y="599.62" width="17.09" height="20.98" fill="#2ea043"><title>Kategori Koleksi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="873.46" y="599.62" width="17.09" height="20.98" fill="#2ea043"><title>Jenis Koleksi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="891.55" y="599.62" width="17.09" height="20.98" fill="#2ea043"><title>Pengarang/Penulis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="837.28" y="621.6" width="17.09" height="20.98" fill="#2ea043"><title>Penerbit Koleksi: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="855.37" y="621.6" width="17.09" height="20.98" fill="#2ea043"><title>Koleksi Perpustakaan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="873.46" y="621.6" width="17.09" height="20.98" fill="#2ea043"><title>Inventaris Perpustakaan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="891.55" y="621.6" width="17.09" height="20.98" fill="#2ea043"><title>Pengaturan Peminjaman: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="837.28" y="643.58" width="17.09" height="20.98" fill="#2ea043"><title>Denda Perpustakaan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="855.37" y="643.58" width="17.09" height="20.98" fill="#2ea043"><title>Anggota Perpustakaan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="873.46" y="643.58" width="17.09" height="20.98" fill="#2ea043"><title>Peminjaman Koleksi Perpustakaan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="891.55" y="643.58" width="17.09" height="20.98" fill="#2ea043"><title>Bayar Denda Perpustakaan: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="837.28" y="665.57" width="17.09" height="20.98" fill="#1f6feb"><title>Cari Inventaris Perpustakaan: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="855.37" y="665.57" width="17.09" height="20.98" fill="#db61a2"><title>Data Koleksi Ebook: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="873.46" y="665.57" width="17.09" height="20.98" fill="#db61a2"><title>Koleksi Penelitian: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="891.55" y="665.57" width="17.09" height="20.98" fill="#db61a2"><title>Cari Koleksi Ebook: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+</g>
+<g><title>T · Pengelolaan Data Filantropi, CSR, Zakat, Infaq &amp; Shodaqoh · 16/16</title><rect x="915.64" y="583.62" width="76.36" height="105.93" fill="#161b22"/>
+<text x="918.64" y="595.62" font-size="11" fill="#fff">T 16/16</text>
+<rect x="917.64" y="599.62" width="17.09" height="20.98" fill="#2ea043"><title>Ket Pengeluaran Penerima Dankes: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="935.73" y="599.62" width="17.09" height="20.98" fill="#2ea043"><title>Ket Penghasilan Penerima Dankes: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="953.82" y="599.62" width="17.09" height="20.98" fill="#2ea043"><title>Ukuran Rumah Penerima Dankes: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="971.91" y="599.62" width="17.09" height="20.98" fill="#2ea043"><title>Dinding Rumah Penerima Dankes: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="917.64" y="621.6" width="17.09" height="20.98" fill="#2ea043"><title>Lantai Rumah Penerima Dankes: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="935.73" y="621.6" width="17.09" height="20.98" fill="#2ea043"><title>Atap Rumah Penerima Dankes: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="953.82" y="621.6" width="17.09" height="20.98" fill="#2ea043"><title>Kepemilikan Rumah Penerima Dankes: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="971.91" y="621.6" width="17.09" height="20.98" fill="#2ea043"><title>Kamar Mandi Penerima Dankes: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="917.64" y="643.58" width="17.09" height="20.98" fill="#2ea043"><title>Dapur Rumah Penerima Dankes: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="935.73" y="643.58" width="17.09" height="20.98" fill="#2ea043"><title>Kursi Rumah Penerima Dankes: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="953.82" y="643.58" width="17.09" height="20.98" fill="#2ea043"><title>Kategori PHBS Penerima Dankes: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="971.91" y="643.58" width="17.09" height="20.98" fill="#2ea043"><title>Elektronik Penerima Dankes: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="917.64" y="665.57" width="17.09" height="20.98" fill="#2ea043"><title>Ternak Penerima Dankes: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="935.73" y="665.57" width="17.09" height="20.98" fill="#2ea043"><title>Jenis Simpanan Penerima Dankes: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="953.82" y="665.57" width="17.09" height="20.98" fill="#2ea043"><title>Kategori Asnaf Penerima Dankes: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="971.91" y="665.57" width="17.09" height="20.98" fill="#2ea043"><title>Patologis Penerima Dankes: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+</g>
+<g><title>N · Unit Pelayanan Tranfusi Darah · 11/11</title><rect x="835.28" y="693.55" width="69.66" height="78.45" fill="#161b22"/>
+<text x="838.28" y="705.55" font-size="11" fill="#fff">N 11/11</text>
+<rect x="837.28" y="709.55" width="20.89" height="14.11" fill="#2ea043"><title>Pengambilan BHP Medis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="859.17" y="709.55" width="20.89" height="14.11" fill="#2ea043"><title>BHP Medis Rusak: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="881.06" y="709.55" width="20.89" height="14.11" fill="#2ea043"><title>Pengambilan BHP Non Medis: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="837.28" y="724.66" width="20.89" height="14.11" fill="#2ea043"><title>BHP Non Medis Rusak: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="859.17" y="724.66" width="20.89" height="14.11" fill="#2ea043"><title>Komponen Darah: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="881.06" y="724.66" width="20.89" height="14.11" fill="#2ea043"><title>Pendonor Darah: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="837.28" y="739.78" width="20.89" height="14.11" fill="#2ea043"><title>Donor Darah: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="859.17" y="739.78" width="20.89" height="14.11" fill="#2ea043"><title>Pencekalan Darah: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="881.06" y="739.78" width="20.89" height="14.11" fill="#2ea043"><title>Pemisahan Darah: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="837.28" y="754.89" width="20.89" height="14.11" fill="#2ea043"><title>Stok Darah: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="859.17" y="754.89" width="20.89" height="14.11" fill="#2ea043"><title>Penyerahan Darah: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+</g>
+<g><title>R · Pre-Construction &amp; Infection Control Risk Assessment · 10/10</title><rect x="908.95" y="693.55" width="62.96" height="78.45" fill="#161b22"/>
+<text x="911.95" y="705.55" font-size="11" fill="#fff">R 10/10</text>
+<rect x="910.95" y="709.55" width="18.65" height="14.11" fill="#2ea043"><title>Jenis Aktivitas Proyek PCRA: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="930.6" y="709.55" width="18.65" height="14.11" fill="#2ea043"><title>Lokasi &amp; Kelompok Risiko Area PCRA: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="950.26" y="709.55" width="18.65" height="14.11" fill="#2ea043"><title>Kelas Risiko/Kelas Pencegahan PCRA: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="910.95" y="724.66" width="18.65" height="14.11" fill="#2ea043"><title>Tindakan Pengendalian PCRA: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="930.6" y="724.66" width="18.65" height="14.11" fill="#2ea043"><title>Identifikasi Risiko Infeksi PCRA: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="950.26" y="724.66" width="18.65" height="14.11" fill="#2ea043"><title>Identifikasi Risiko Keselamatan PCRA: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="910.95" y="739.78" width="18.65" height="14.11" fill="#2ea043"><title>Identifikasi Risiko Kebakaran PCRA: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="930.6" y="739.78" width="18.65" height="14.11" fill="#2ea043"><title>Identifikasi Risiko Utilitas PCRA: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="950.26" y="739.78" width="18.65" height="14.11" fill="#2ea043"><title>Persyaratan Harus Dipenuhi PCRA: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="910.95" y="754.89" width="18.65" height="14.11" fill="#2ea043"><title>Pengkajian Risiko Pra Konstruksi/PCRA: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+</g>
+<g><title>H · Menejemen Parkir Kendaraan Pasien &amp; Karyawan · 3/3</title><rect x="975.91" y="693.55" width="16.09" height="78.45" fill="#161b22"/>
+<text x="978.91" y="705.55" font-size="11" fill="#fff">H 3/3</text>
+<rect x="977.91" y="709.55" width="11.09" height="19.15" fill="#2ea043"><title>Jenis Parkir: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="977.91" y="729.7" width="11.09" height="19.15" fill="#2ea043"><title>Barcode Parkir: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="977.91" y="749.85" width="11.09" height="19.15" fill="#1f6feb"><title>Parkir Masuk: tampilan: semua tabel Khanza dibaca</title></rect>
+</g>
+</svg>

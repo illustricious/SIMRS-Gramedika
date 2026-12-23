@@ -285,6 +285,12 @@ const manual = {
   'SimrsGramedika.Data/Inventaris/TokoReturBeliService.cs': [
     ['tokoreturbeli toko_detail_returbeli toko_riwayat_barang', [T]],
     ['tokobarang', [U]]],
+  // Bridging BPJS: nama tabel dari daftar tetap (mapping, SEP, surat kontrol/SPRI, rujukan khusus).
+  'SimrsGramedika.Data/Bridging/MappingBpjsService.cs': [['maping_poli_bpjs maping_dokter_dpjpvclaim', [T, U, H]]],
+  'SimrsGramedika.Data/Bridging/SepService.cs': [['bridging_sep bridging_sep_internal', [T]]],
+  'SimrsGramedika.Data/Bridging/SuratBpjsService.cs': [['bridging_surat_kontrol_bpjs bridging_surat_pri_bpjs', [T, U, H]]],
+  'SimrsGramedika.Data/Bridging/RujukanKhususService.cs': [
+    ['bridging_rujukan_bpjs_khusus bridging_rujukan_bpjs_khusus_diagnosa bridging_rujukan_bpjs_khusus_prosedur', [H]]],
   'SimrsGramedika.Data/PasienMiliterService.cs': [['pasien_tni pasien_polri', [T, H]]],
   'SimrsGramedika.Data/RekamMedis/PeminjamanBerkas.cs': [['peminjaman_berkas',[T,U,H]]],
   'SimrsGramedika.Data/RekamMedis/CatatanRanap.cs': [
@@ -357,9 +363,9 @@ for (const j of jendela.values()) {
   const ada = wajib.filter(k => tulisG.has(k));
   const kurang = wajib.filter(k => !tulisG.has(k));
   const tidakDibaca = dibaca.filter(t => !bacaG.has(t) && !tabelDitulisG.has(t));
+  // Padanan dihitung juga untuk bridging; kolom status tetap "bridging" agar ringkasan lama tidak berubah.
   let status;
-  if (bridging(j)) status = 'bridging';
-  else if (wajib.length) status = !kurang.length ? 'tulis ada' : ada.length ? 'tulis sebagian'
+  if (wajib.length) status = !kurang.length ? 'tulis ada' : ada.length ? 'tulis sebagian'
     : wajib.some(k => bacaG.has(k.split('|')[0])) ? 'hanya baca' : 'belum ada';
   else if (dibaca.length) status = !tidakDibaca.length ? 'baca ada' : tidakDibaca.length < dibaca.length ? 'baca sebagian' : 'belum ada';
   else status = 'tanpa data';
@@ -367,6 +373,8 @@ for (const j of jendela.values()) {
   // misalnya stok barang yang bisa diketik di master barang, bukan alur yang sama.
   if (status === 'tulis sebagian' && (j.jurnal || j.stok) && ada.every(k => [...tulisG.get(k)].every(f => f.startsWith('spesifikasi:'))))
     status = 'hanya baca';
+  const padanan = status;
+  if (bridging(j)) status = 'bridging';
   const tanda = [];
   if (status.startsWith('tulis')) {
     const berkas = new Set(ada.flatMap(k => [...tulisG.get(k)]));
@@ -374,7 +382,7 @@ for (const j of jendela.values()) {
     if (j.stok && ![...berkas].some(f => pakai(f, /riwayat_barang_medis|\bCatatAsync\b|\bMutasiResepAsync\b/))) tanda.push('riwayat stok');
   }
   const pembuka = [...(dibukaOleh.get(j.nama) ?? [])];
-  hasil.push({ ...j, wajib, ada, kurang, dibaca, tidakDibaca, status, tanda,
+  hasil.push({ ...j, wajib, ada, kurang, dibaca, tidakDibaca, status, padanan, tanda,
     inti: pembuka.filter(p => alurInti.has(p)), pembuka: pembuka.length,
     tile: tile.filter(t => t.kelas === j.nama).map(t => t.menu + ':' + t.kunci) });
 }
@@ -404,6 +412,7 @@ for (const t of tile) {
     : 'lain';
   t.javaMenulis = j ? j.wajib.length > 0 : null;
   t.status = j?.status ?? '';
+  t.padanan = j?.padanan ?? '';
 }
 
 // ---------- keluaran ----------
@@ -413,8 +422,8 @@ fs.writeFileSync(path.join(keluaran, 'peta-fungsi.tsv'), [
   ...hasil.map(h => [h.modul, h.nama, h.status, h.tanda.join(', '), h.ada.join(' '), h.kurang.join(' '), h.tidakDibaca.join(' '), h.cetak,
     h.inti.join(' '), h.tile.join(' '), h.file].map(bersihkan).join('\t')),
 ].join('\n') + '\n');
-fs.writeFileSync(path.join(keluaran, 'peta-tile.tsv'), ['Menu\tTile\tJudul\tJendela Java\tJava menulis\tLayar Gramedika\tStatus jendela',
-  ...tile.map(t => [t.menu, t.kunci, t.judul, t.kelas ?? '', t.javaMenulis === null ? '?' : t.javaMenulis ? 'ya' : 'tidak', t.layar, t.status].map(bersihkan).join('\t'))]
+fs.writeFileSync(path.join(keluaran, 'peta-tile.tsv'), ['Menu\tTile\tJudul\tJendela Java\tJava menulis\tLayar Gramedika\tStatus jendela\tPadanan tabel',
+  ...tile.map(t => [t.menu, t.kunci, t.judul, t.kelas ?? '', t.javaMenulis === null ? '?' : t.javaMenulis ? 'ya' : 'tidak', t.layar, t.status, t.padanan].map(bersihkan).join('\t'))]
   .join('\n') + '\n');
 
 const urutan = ['tulis ada', 'tulis sebagian', 'hanya baca', 'baca ada', 'baca sebagian', 'belum ada', 'tanpa data', 'bridging'];
