@@ -74,8 +74,8 @@ for (const line of catalog().split('\n')) {
   const group = String.fromCharCode(64+category);
   const screen = routedBy.get(m[1].toLowerCase());
   const [total, routed] = menuTotals.get(group) ?? [0, 0];
-  menuTotals.set(group, [total + 1, routed + (screen && group !== 'L' ? 1 : 0)]);
-  rows.push({kind:'tile',id:['tile',group,m[1]].join('|'),file:'LegacyMenuCatalog.cs',route:group+' > '+m[2],deferred:group==='L',screen});
+  menuTotals.set(group, [total + 1, routed + (screen ? 1 : 0)]);
+  rows.push({kind:'tile',id:['tile',group,m[1]].join('|'),file:'LegacyMenuCatalog.cs',route:group+' > '+m[2],deferred:group==='L' && !screen,screen});
 }
 const status = JSON.parse(read(path.join(dir,'status.json')));
 const ids = new Set(rows.map(r => r.id));

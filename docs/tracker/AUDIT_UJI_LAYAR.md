@@ -9,9 +9,9 @@ dan membuka tiap tab, lalu mencatat pengecualian dan pesan merah. Kira-kira 12 m
 
 | Hasil | Tile |
 |---|---:|
-| Terbuka tanpa error | 1.029 |
-| Butuh pengaturan atau tabel tambahan di database uji | 4 |
-| Kategori L, memang belum dibuat (ditunda) | 183 |
+| Terbuka tanpa error | 1.032 |
+| Butuh pengaturan atau tabel tambahan di database uji (36 di antaranya kredensial BPJS) | 40 |
+| Menu L yang belum dibuat (status DIALOG di rincian) | 144 |
 | **Jumlah** | **1.216** |
 
 ## Temuan yang diperbaiki
@@ -23,8 +23,9 @@ dan membuka tiap tab, lalu mencatat pengecualian dan pesan merah. Kira-kira 12 m
 - Penjualan farmasi: pengaturan Jual Bebas.
 - Pasien dan Kelahiran Bayi: `set_urut_no_rkm_medis`.
 - Kepemilikan Rumah Dankes: `docs/audit/menu_t_kepemilikan_rumah.sql`.
+- 36 layar baca BPJS: kredensial BPJS, sengaja kosong saat uji.
 
-Keempatnya belum diuji lebih jauh daripada pesan tersebut.
+Empat layar pertama belum diuji lebih jauh daripada pesan tersebut.
 
 ## Yang tidak dibuktikan uji ini
 

@@ -57,7 +57,7 @@ The current source version is `0.6.5-alpha.202612191456`; see [Download](#downlo
 
 The measures below describe different kinds of coverage. None alone measures readiness for hospital use.
 
-### 1. Screen coverage: 1,041 of 1,224 dashboard tiles (85%)
+### 1. Screen coverage: 1,080 of 1,224 dashboard tiles (88%)
 
 A tile counts when it opens a screen. It does **not** mean the screen does everything the Java version does. Shared tiles are counted in
 each category where they appear.
@@ -75,7 +75,7 @@ each category where they appear.
 | I | Billing, deposits, receivables, drug and procedure reports | 60/60 | Read-only reports; fee summaries cover procedures only ([notes](docs/audit/MENU_BELUM_DAN_PELAJARAN_I.md)) |
 | J | ICD masters, visit, diagnosis and operational reports | 96/96 | ([notes](docs/audit/MENU_J_STATUS.md)) |
 | K | Tariffs, finance masters, payables, receivables, journals | 87/87 | Tariffs and accounts, manual journal, payables, receivables and doctor fee payment; some ledgers read-only ([notes](docs/audit/MENU_K_STATUS.md)) |
-| L | Bridging (BPJS VClaim, Aplicare, PCare, INA-CBG, Ministry of Health, third parties) | 0/183 | Deferred: needs credentials and external test environments |
+| L | Bridging (BPJS VClaim, Aplicare, PCare, INA-CBG, Ministry of Health, third parties) | 39/183 | BPJS lookups (membership, referrals, references, HFIS), SEP issue/update/delete, control letters and inpatient orders (SPRI), not yet tried against the real servers; the rest needs work ([notes](docs/audit/BRIDGING_BPJS.md)) |
 | M | Patient records | 255/255 | Clinical forms and reports; many other records remain read-only ([audit](docs/tracker/AUDIT_REKAM_MEDIS.md)) |
 | N | Blood transfusion unit | 11/11 | Editable references; donations and stock read-only ([notes](docs/audit/MENU_NR_STATUS.md)) |
 | O | Analytics and infographics | 113/113 | Aggregate tables; charts not drawn yet ([notes](docs/audit/MENU_O_STATUS.md)) |
@@ -137,8 +137,8 @@ Only tiles whose Java window writes data are counted. "Generic form" means an ed
 | U | 30 | 29 | 21 | 8 | 0 | 0 | 0 |
 | **Total** | **1224** | **717** | **463** | **133** | **24** | **97** | **8** |
 
-Menu L is deferred in this application; a separate bridging project exists, but its capabilities have not been mapped
-one by one against all 183 Menu L tiles.
+Menu L is mostly deferred: 37 BPJS screens exist here (36 read-only, plus SEP). SATUSEHAT is sent by the owner's separate service, whose
+capabilities have not been mapped one by one against the remaining 144 Menu L tiles.
 
 ## What you can do today
 

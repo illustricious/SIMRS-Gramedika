@@ -1,6 +1,6 @@
 # Tile yang belum membuka layar
 
-Per 22 November 2026, 1.041 dari 1.224 tile katalog sudah memiliki rute layar. Daftar ini mencatat 183 kemunculan tile tanpa rute layar. Tile yang muncul pada beberapa menu dihitung di setiap menu. Cakupan layar diperiksa dari katalog dan rute di kode. Kesetaraan fungsi dan hasil query memerlukan verifikasi terpisah.
+Per 23 Desember 2026, 1.080 dari 1.224 tile katalog sudah memiliki rute layar. Daftar ini mencatat 144 kemunculan tile tanpa rute layar. Tile yang muncul pada beberapa menu dihitung di setiap menu. Cakupan layar diperiksa dari katalog dan rute di kode. Kesetaraan fungsi dan hasil query memerlukan verifikasi terpisah.
 
 | Menu | Area | Dengan layar | Belum |
 |---|---|---:|---:|
@@ -15,7 +15,7 @@ Per 22 November 2026, 1.041 dari 1.224 tile katalog sudah memiliki rute layar. D
 | I | Olah Data Tagihan Rawat Inap & Rawat Jalan | 60/60 | 0 |
 | J | Olah Data Penyakit, Laporan DKK, Laporal RL & Laporan Internal | 96/96 | 0 |
 | K | Tarif Pelayanan, Menejemen Keuangan & Akuntansi | 87/87 | 0 |
-| L | Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes & Pihak Ke 3 | 0/183 | 183 |
+| L | Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes & Pihak Ke 3 | 39/183 | 144 |
 | M | Olah Data Rekam Medis Pasien | 255/255 | 0 |
 | N | Unit Pelayanan Tranfusi Darah | 11/11 | 0 |
 | O | Analisa, Dashboard & Info Grafik | 113/113 | 0 |
@@ -32,52 +32,13 @@ Semua 87 tile sudah membuka layar. Lihat `MENU_K_STATUS.md`.
 
 ## L · Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes & Pihak Ke 3
 
-- Cek No.Kartu VClaim (`btnCekBPJSKartu`)
-- Cek NIK VClaim (`btnCekBPJSNik`)
 - Cek SKDP VClaim (`btnCekBPJSSKDP`)
-- Riwayat Rujukan PCare di VClaim (`btnCekBPJSRiwayatRujukanPCare`)
-- Riwayat Rujukan RS di VClaim (`btnCekBPJSRiwayatRujukanRS`)
-- Tanggal Rujukan di VClaim (`btnCekBPJSTanggalRujukan`)
-- Cek No.Rujukan PCare di VClaim (`btnCekBPJSNomorRujukanPCare`)
-- Cek No.Rujukan RS di VClaim (`btnCekBPJSNomorRujukanRS`)
-- Cek Rujukan Kartu PCare di VClaim (`btnCekBPJSRujukanKartuPCare`)
-- Cek Rujukan Kartu RS di VClaim (`btnCekBPJSRujukanKartuRS`)
-- Histori Pelayanan BPJS (`btnBPJSHistoriPelayanan`)
-- Referensi Diagnosa VClaim (`btnCekBPJSDiagnosa`)
-- Referensi Poli VClaim (`btnCekBPJSPoli`)
 - Mapping Poli VClaim (`btnMapingPoliBPJS`)
-- Referensi Faskes VClaim (`btnCekBPJSFaskes`)
-- Referensi Prosedur VClaim (`btnCekReferensiProsedurBPJS`)
-- Referensi Kelas Rawat VClaim (`btnCekReferensiKelasRawatBPJS`)
-- Referensi Dokter VClaim (`btnCekReferensiDokterBPJS`)
-- Referensi Spesialistik VClaim (`btnCekReferensiSpesialistikBPJS`)
-- Referensi Ruang Rawat VClaim (`btnCekReferensiRuangRawatBPJS`)
-- Referensi Cara Keluar VClaim (`btnCekReferensiCaraKeluarBPJS`)
-- Referensi Pasca Pulang VClaim (`btnCekReferensiPascaPulangBPJS`)
-- Referensi Propinsi VClaim (`btnCekReferensiPropinsiBPJS`)
-- Referensi Kabupaten VClaim (`btnCekReferensiKabupatenBPJS`)
-- Referensi Kecamatan VClaim (`btnCekReferensiKecamatanBPJS`)
-- Referensi Dokter DPJP VClaim (`btnCekReferensiDokterDPJPBPJS`)
-- Referensi Diagnosa PRB VClaim (`btnBPJSReferensiDiagnosaPRB`)
-- Referensi Obat PRB VClaim (`btnBPJSReferensiObatPRB`)
 - Program PRB di VClaim (`btnBPJSProgramPRB`)
-- Potensi PRB di VClaim (`btnBPJSPotensiPRB`)
 - Mapping Dokter DPJP VClaim (`btnMappingDokterDPJPVClaim`)
-- Data Bridging SEP VClaim (`btnBPJSSEP`)
-- Cek Nomor SEP (`btnCekSEP`)
 - Data Rujukan Keluar VClaim (`btnRujukanKeluarBPJS`)
 - Monitoring Verifikasi Klaim BPJS (`btnMonitoringKlaim`)
-- Surat Kontrol VClaim (`btnBPJSSuratKontrol`)
-- Surat PRI VClaim (`btnBPJSSuratPRI`)
-- Suplesi Jasa Raharja di VClaim (`btnBPJSSuplesiJasaRaharja`)
-- Data Induk Kecelakaan VClaim (`btnBPJSDataIndukKecelakaan`)
-- Data SEP Internal VClaim (`btnBPJSDataSEPInternal`)
-- Klaim Jaminan Jasa Raharja VClaim (`btnBPJSKlaimJasaRaharja`)
-- Pasien Finger Print VClaim (`btnBPJSPasienFinger`)
 - Rujukan Khusus VClaim (`btnBPJSRujukanKhusus`)
-- Referensi Poli HFIS (`btnBPJSReferensiPoliHFIS`)
-- Referensi Dokter HFIS (`btnBPJSReferensiDokterHFIS`)
-- Referensi Jadwal HFIS (`btnBPJSReferensiJadwalHFIS`)
 - Task ID Mobile JKN (`btnBPJSTaskIDMobileJKN`)
 - Antrean Per Tanggal Mobile JKN (`btnBPJSAntreanPerTanggalMobileJKN`)
 - Referensi DPHO Apotek BPJS (`btnBPJSReferensiDPHOApotek`)

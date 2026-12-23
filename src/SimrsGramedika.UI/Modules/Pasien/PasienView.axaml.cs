@@ -45,6 +45,7 @@ public partial class PasienView : UserControl
         Combo("StatusNikahCombo").ItemsSource = PilihanIdentitas.StatusNikah;
         Combo("HubunganPjCombo").ItemsSource = PilihanIdentitas.Hubungan;
         Combo("PendidikanCombo").ItemsSource = PasienBaruService.Pendidikan;
+        PasangCekIdentitas();
         // Pilihan awal sudah terisi sebelum Baru diklik.
         Isi(PasienBaru());
     }

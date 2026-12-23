@@ -1,0 +1,72 @@
+# Bridging BPJS dan Dukcapil
+
+Status 23 Desember 2026. Kode: `src/SimrsGramedika.Data/Bridging`, layar: `Modules/Bridging/BpjsView.cs` (baca) dan `SepView.cs` (SEP) dan `SuratBpjsView.cs` (surat kontrol, SPRI). SATUSEHAT tidak dibuat di sini karena dikirim layanan Rust milik pemilik.
+
+**Belum pernah dicoba ke server BPJS atau Dukcapil asli.** Uji memakai server tiruan dan data sintetis. Tanda tangan dan dekripsi dicocokkan dengan keluaran kelas Java Khanza (`ApiBPJSLZString`, `ApiBPJSEnc`).
+
+## Kredensial
+
+Khanza memakai kredensial milik rumah sakit sendiri yang diterbitkan BPJS atau Dukcapil, bukan kredensial bersama Khanza. Nilainya ada di `setting/database.xml` tiap komputer, terenkripsi AES dengan kunci yang sama untuk semua pemasangan dan tertulis di source publik. Siapa pun yang memegang berkas itu bisa membukanya, jadi berkasnya harus dijaga seperti kata sandi.
+
+Gramedika membacanya dari impor `database.xml` di Pengaturan Koneksi, lalu menyimpannya di profil pengguna (DPAPI di Windows). Tidak ada nilai di repo.
+
+| Layanan | Kunci |
+|---|---|
+| VClaim | `URLAPIBPJS`, `CONSIDAPIBPJS`, `SECRETKEYAPIBPJS`, `USERKEYAPIBPJS` |
+| HFIS / Mobile JKN | `URLAPIMOBILEJKN`, `CONSIDAPIMOBILEJKN`, `SECRETKEYAPIMOBILEJKN`, `USERKEYAPIMOBILEJKN` |
+| Dukcapil | `URLDUKCAPIL`, `USERDUKCAPIL`, `PASSDUKCAPIL`, `IPUSERDUKCAPIL` |
+
+## Yang sudah ada
+
+- 36 tile Menu L hanya baca, termasuk Cek Nomor SEP (`BpjsSpecs.Tiles`): cek peserta lewat NIK dan kartu, rujukan PCare dan RS, histori pelayanan, referensi VClaim, potensi PRB, Jasa Raharja, SEP internal, finger print, dan referensi HFIS.
+- Form Pasien: klik kanan pada No. KTP atau No. Peserta untuk cek ke BPJS atau Dukcapil, seperti `jPopupMenu2` di `DlgPasien`.
+
+- Data Bridging SEP VClaim (`SepView`, `SepService`, dari `BPJSDataSEP`): terbit, ganti, hapus, hapus SEP internal, tanggal pulang, pengajuan dan aproval backdate/finger, status finger, ambil SEP di VClaim, cetak daftar, dan Print SEP Model 1. Dibuka dari Menu L atau klik kanan pasien, SEP BPJS.
+
+- Surat Kontrol VClaim dan Surat PRI VClaim (`SuratBpjsView`, `SuratBpjsService`, dari `BPJSSuratKontrol` dan `BPJSSPRI`): terbit, ganti, hapus, form PRB, poli dan jadwal dokter dari BPJS, cetak surat dan daftar, serta booking registrasi bila `JADIKANBOOKINGSURATKONTROLAPIBPJS=yes`. Dibuka dari Menu L, klik kanan data SEP, atau klik kanan pasien, Surat Kontrol BPJS.
+
+## SEP: supaya tidak ganda atau hilang
+
+1. Data dicoba simpan ke `bridging_sep` lalu dibatalkan. Bila database menolak, BPJS tidak dihubungi.
+2. Satu kartu diproses satu komputer pada satu waktu (named lock MySQL). Komputer yang memakai Khanza Java tidak ikut lock ini.
+3. Bila jawaban BPJS tidak diterima atau tidak terbaca, histori pelayanan diperiksa. SEP yang ternyata terbit disebut nomornya dan harus disimpan lewat Ambil SEP di VClaim. Tekan Simpan berikutnya memeriksa histori dulu. Catatan ini hanya diingat selama aplikasi terbuka; setelah aplikasi ditutup, penolakan ganda bergantung pada BPJS.
+4. Bila SEP terbit tetapi penyimpanan gagal, nomornya ditampilkan di dialog.
+5. Ganti, hapus, dan tanggal pulang dijalankan di transaksi lokal yang baru disahkan sesudah BPJS menerima.
+
+Bila `ADDANTRIANAPIMOBILEJKN=yes` di `database.xml`, antrean onsite Mobile JKN dikirim sebelum SEP rawat jalan, sama dengan Khanza. Bila antrean gagal, SEP tidak diterbitkan.
+
+## Perbedaan dari Khanza
+
+- Sertifikat TLS diperiksa. Khanza menerima sertifikat apa pun, sehingga kredensial dan data pasien bisa disadap.
+- Kredensial, NIK, dan isi jawaban tidak ditulis ke log. Khanza mencetaknya ke konsol.
+- Cek yang gagal tidak mengosongkan form Pasien; hanya nilai yang diberikan server yang mengisi isian. Khanza menimpa dengan teks kosong.
+- NIK harus 16 angka sebelum server dihubungi.
+- Server dihubungi saat Tampilkan ditekan, tidak saat layar dibuka.
+- Tab PCare dan RS pada Tanggal Rujukan, serta rawat inap dan jalan pada DPJP, digabung dengan kolom pembeda.
+- SEP, Ganti: Khanza menyimpan Eksekutif, COB, Katarak, dan Suplesi sebagai "0"/"1" ke kolom enum, sehingga "1" terbaca "0. Tidak" dan "0" menjadi kosong. Di sini nilainya disimpan utuh.
+- SEP, menu finger: di Khanza label Aproval dan Pengajuan SEP Finger tertukar alamatnya. Di sini label sesuai alamat.
+- SEP, batas ganda memakai No. Kartu di form. Khanza memakai variabel yang kosong bila layar dibuka dari Menu Utama.
+- SEP, Simpan ditolak bila isian berasal dari SEP yang sudah ada.
+- SEP, Ambil SEP di VClaim menolak nomor milik peserta lain, dan juga mencatat rujukan masuk.
+- SEP, tombol Histori Pelayanan mengisi No. Rujukan dengan No. SEP; Khanza memakai sel yang diklik.
+- Surat kontrol dan SPRI: simpan lokal dicoba dulu sebelum BPJS dihubungi. Bila jawaban tidak diterima, daftar rencana kontrol di BPJS diperiksa dan nomor yang belum tercatat bisa disimpan ke SIMRS. Khanza tidak memeriksa. Nama isian jawaban daftar itu (`noSuratKontrol`, `jnsKontrol`, `tglRencanaKontrol`) belum dibuktikan ke server asli.
+- Surat kontrol dan SPRI: Hapus minta konfirmasi; Khanza langsung menghapus.
+- Form PRB: nilai harus angka paling banyak 5 huruf sebelum dikirim. Bila Status PRB kosong, isian PRB tidak disimpan.
+- Antrean memakai jadwal pada tanggal SEP; Khanza memakai hari ini.
+- Klaim Jasa Raharja: Khanza mengisi 19 nilai untuk 18 judul kolom sehingga isinya bergeser sejak Diagnosa. Di sini kolom Poli diberi judul sendiri.
+
+## Belum ada
+
+- Tile Cek NIK, Cek No.Kartu, dan empat tile cek rujukan di Khanza juga bisa menerbitkan SEP. Di sini tile itu hanya mengecek; SEP diterbitkan dari Data Bridging SEP VClaim.
+- Print SEP Model 2 sampai 4, dan menu di layar SEP untuk rujukan keluar, rujukan khusus, PRB, dan SEP Apotek.
+- Setelah tanggal pulang, Khanza menawarkan membuka Kamar Inap; di sini hanya pesan pengingat.
+- Ubah jadwal HFIS.
+- Dukcapil Jakarta, yang mengirim kata sandi di alamat URL.
+
+## Urutan berikutnya
+
+1. Coba layar baca dengan kredensial rumah sakit (perlu persetujuan pemilik sistem), mulai dari referensi poli.
+2. Coba SEP di lingkungan uji (development) BPJS sebelum dipakai untuk pasien.
+3. Rujukan keluar dan PRB; mapping poli dan dokter DPJP; monitoring klaim.
+4. Antrean Mobile JKN lainnya (batal, status) dan task ID. Service Java yang masih berjalan harus dimatikan per modul agar tidak mengirim ganda ([recon](BRIDGING_RECON.md)).
+5. Aplicare, Apotek BPJS, ICare, lalu PCare, INA-CBG, Sisrute dan SIRS sesuai kebutuhan rumah sakit.

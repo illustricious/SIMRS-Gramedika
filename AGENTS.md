@@ -5,7 +5,7 @@ SIMRS Gramedika: aplikasi desktop C#, .NET 10 dan Avalonia di atas skema MySQL/M
 **Baca dulu, berurutan:**
 
 1. [Handover untuk agen lain](docs/handover/15-HANDOVER-AGEN-LAIN.md): posisi terakhir, aturan pemilik, lingkungan dan cara kerja.
-2. [Handover](docs/handover/README.md) dan [log sesi terbaru (139)](docs/handover/139-SESSION-2026-12-23.md).
+2. [Handover](docs/handover/README.md) dan [log sesi terbaru (140)](docs/handover/140-SESSION-2026-12-23.md).
 3. [Arsitektur](docs/handover/02-ARCHITECTURE.md) dan [runbook](docs/handover/01-RUNBOOK.md).
 
 ## Aturan yang tidak boleh dilanggar

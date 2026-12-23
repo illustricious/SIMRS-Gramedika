@@ -405,6 +405,25 @@ public partial class MainWindow : Window
                 return;
         }
 
+        if (key == "btnBPJSSEP" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.SepView(_user));
+            return;
+        }
+
+        if (key is "btnBPJSSuratKontrol" or "btnBPJSSuratPRI" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.SuratBpjsView(_user, spri: key == "btnBPJSSuratPRI"));
+            return;
+        }
+
+        // [L] Bridging BPJS: layar baca saja (cek peserta, rujukan, referensi, monitoring).
+        if (SimrsGramedika.Data.Bridging.BpjsSpecs.Tiles.TryGetValue(key, out var bpjs))
+        {
+            await OpenPageAsync(new Modules.Bridging.BpjsView(bpjs));
+            return;
+        }
+
         if (SimrsGramedika.Data.Pengaturan.MenuUSpecs.Tiles.TryGetValue(key, out var menuU))
         {
             await OpenMenuUAsync(label, menuU);
@@ -1909,11 +1928,15 @@ public partial class MainWindow : Window
 
             case PatientMenuAction.SepBpjs when _user?.HasPermission(SepBpjsReport.Izin) == true &&
                 !string.IsNullOrWhiteSpace(request.NoRawat):
-                await OpenPageAsync(new ReportView(SepBpjsReport.Kunjungan, visit: request.NoRawat));
+                var sep = new Modules.Bridging.SepView(_user, request.NoRawat, request.Ranap);
+                sep.BackRequested += Back;
+                await OpenFeatureAsync(sep, sep.ReloadAsync);
                 return;
             case PatientMenuAction.SuratKontrolBpjs when _user?.HasPermission(SepBpjsReport.IzinKontrol) == true &&
                 !string.IsNullOrWhiteSpace(request.NoRawat):
-                await OpenPageAsync(new ReportView(SepBpjsReport.SuratKontrol, visit: request.NoRawat));
+                var surat = new Modules.Bridging.SuratBpjsView(_user, spri: false, request.NoRawat);
+                surat.BackRequested += Back;
+                await OpenFeatureAsync(surat, surat.ReloadAsync);
                 return;
             case PatientMenuAction.RujukanKeluarBpjs when _user?.HasPermission(SepBpjsReport.IzinRujukan) == true &&
                 !string.IsNullOrWhiteSpace(request.NoRawat):
