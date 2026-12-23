@@ -248,8 +248,12 @@ public sealed class SepView : PageView
             if (!dalam) isi.Add(Item("Update Tanggal Pulang", PulangAsync, sep));
             isi.Add(Item("Detail SEP Peserta", DetailAsync, sep));
             var grid = dalam ? _gridInternal : _grid;
-            isi.Add(Item("Surat Kontrol VClaim", () => SuratLayarAsync(grid, false), _user.HasPermission(SuratBpjsService.IzinKontrol)));
-            isi.Add(Item("Surat PRI VClaim", () => SuratLayarAsync(grid, true), _user.HasPermission(SuratBpjsService.IzinSpri)));
+            isi.Add(Item("Surat Kontrol VClaim", () => BukaDariSepAsync(grid, "Surat Kontrol VClaim", n => new SuratBpjsView(_user, false, n, _settings)), _user.HasPermission(SuratBpjsService.IzinKontrol)));
+            isi.Add(Item("Surat PRI VClaim", () => BukaDariSepAsync(grid, "Surat PRI VClaim", n => new SuratBpjsView(_user, true, n, _settings), rawat: true), _user.HasPermission(SuratBpjsService.IzinSpri)));
+            isi.Add(Item("Rujukan Keluar VClaim", () => BukaDariSepAsync(grid, "Rujukan Keluar VClaim", n => new RujukanKeluarView(_user, n, _settings)),
+                _user.HasPermission(RujukanBpjsService.Izin)));
+            isi.Add(Item("Program PRB", () => BukaDariSepAsync(grid, "Program PRB di VClaim", n => new PrbView(_user, n, _settings)),
+                _user.HasPermission(PrbService.Izin)));
             isi.Add(Item("Tampilkan Tanggal SEP & Tanggal Rujuk Sama", Tampil("", true)));
             isi.Add(Item("Tampilkan Tanggal SEP & Tanggal Rujuk Beda", Tampil("", false)));
             isi.Add(Item("Tampilkan SEP Rawat Jalan", Tampil("2", null)));
@@ -593,15 +597,16 @@ public sealed class SepView : PageView
         await jendela.ShowDialog(pemilik);
     }
 
-    private async Task SuratLayarAsync(DataGrid grid, bool spri)
+    /// <param name="rawat">Layar memuat dari No.Rawat; selain itu dari No.SEP baris yang dipilih.</param>
+    private async Task BukaDariSepAsync(DataGrid grid, string judul, Func<string, PageView> buat, bool rawat = false)
     {
         if (Ui.Selected<Row>(grid) is not { } r || TopLevel.GetTopLevel(this) is not Window pemilik)
         {
             Ui.Err(StatusText, "Silakan pilih dulu data SEP.");
             return;
         }
-        var view = new SuratBpjsView(_user, spri, r.S("no_rawat"), _settings);
-        var jendela = new GramedikaWindow { Title = spri ? "Surat PRI VClaim" : "Surat Kontrol VClaim", Width = 1100, Height = 720, Content = view,
+        var view = buat(r.S(rawat ? "no_rawat" : "no_sep"));
+        var jendela = new GramedikaWindow { Title = judul, Width = 1100, Height = 720, Content = view,
             WindowStartupLocation = WindowStartupLocation.CenterOwner };
         view.BackRequested += (_, _) => jendela.Close();
         jendela.Opened += async (_, _) => await view.ReloadAsync();

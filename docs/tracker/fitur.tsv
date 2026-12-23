@@ -15166,12 +15166,12 @@ tile|L|btnCekReferensiKecamatanBPJS	tile	L > Referensi Kecamatan VClaim	LegacyMe
 tile|L|btnCekReferensiDokterDPJPBPJS	tile	L > Referensi Dokter DPJP VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnBPJSReferensiDiagnosaPRB	tile	L > Referensi Diagnosa PRB VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnBPJSReferensiObatPRB	tile	L > Referensi Obat PRB VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|L|btnBPJSProgramPRB	tile	L > Program PRB di VClaim	LegacyMenuCatalog.cs	ditunda	
+tile|L|btnBPJSProgramPRB	tile	L > Program PRB di VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnBPJSPotensiPRB	tile	L > Potensi PRB di VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnMappingDokterDPJPVClaim	tile	L > Mapping Dokter DPJP VClaim	LegacyMenuCatalog.cs	ditunda	
 tile|L|btnBPJSSEP	tile	L > Data Bridging SEP VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnCekSEP	tile	L > Cek Nomor SEP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|L|btnRujukanKeluarBPJS	tile	L > Data Rujukan Keluar VClaim	LegacyMenuCatalog.cs	ditunda	
+tile|L|btnRujukanKeluarBPJS	tile	L > Data Rujukan Keluar VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnMonitoringKlaim	tile	L > Monitoring Verifikasi Klaim BPJS	LegacyMenuCatalog.cs	ditunda	
 tile|L|btnBPJSSuratKontrol	tile	L > Surat Kontrol VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnBPJSSuratPRI	tile	L > Surat PRI VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.

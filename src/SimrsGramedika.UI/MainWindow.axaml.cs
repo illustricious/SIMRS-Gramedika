@@ -417,6 +417,18 @@ public partial class MainWindow : Window
             return;
         }
 
+        if (key == "btnRujukanKeluarBPJS" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.RujukanKeluarView(_user));
+            return;
+        }
+
+        if (key == "btnBPJSProgramPRB" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.PrbView(_user));
+            return;
+        }
+
         // [L] Bridging BPJS: layar baca saja (cek peserta, rujukan, referensi, monitoring).
         if (SimrsGramedika.Data.Bridging.BpjsSpecs.Tiles.TryGetValue(key, out var bpjs))
         {
@@ -1940,7 +1952,9 @@ public partial class MainWindow : Window
                 return;
             case PatientMenuAction.RujukanKeluarBpjs when _user?.HasPermission(SepBpjsReport.IzinRujukan) == true &&
                 !string.IsNullOrWhiteSpace(request.NoRawat):
-                await OpenPageAsync(new ReportView(SepBpjsReport.RujukanKeluar, visit: request.NoRawat));
+                var rujukan = new Modules.Bridging.RujukanKeluarView(_user, request.NoRawat);
+                rujukan.BackRequested += Back;
+                await OpenFeatureAsync(rujukan, rujukan.ReloadAsync);
                 return;
             case PatientMenuAction.Report when request.TileKey is { } reportKey && _user is { } reportUser &&
                 LegacyTilePermissions.CanSeeTile(reportUser, reportKey) &&

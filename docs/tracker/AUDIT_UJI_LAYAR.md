@@ -9,9 +9,9 @@ dan membuka tiap tab, lalu mencatat pengecualian dan pesan merah. Kira-kira 12 m
 
 | Hasil | Tile |
 |---|---:|
-| Terbuka tanpa error | 1.032 |
+| Terbuka tanpa error | 1.034 |
 | Butuh pengaturan atau tabel tambahan di database uji (36 di antaranya kredensial BPJS) | 40 |
-| Menu L yang belum dibuat (status DIALOG di rincian) | 144 |
+| Menu L yang belum dibuat (status DIALOG di rincian) | 142 |
 | **Jumlah** | **1.216** |
 
 ## Temuan yang diperbaiki

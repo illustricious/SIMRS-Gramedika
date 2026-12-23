@@ -11,7 +11,7 @@ Sesi terbaru: [log 140](140-SESSION-2026-12-23.md) (bridging BPJS: cek data dan 
 1. Buka [handover terbaru](15-HANDOVER-AGEN-LAIN.md) dan [log sesi terbaru](140-SESSION-2026-12-23.md). Rincian fitur 27 dan 28 November ada di [log 12](12-SESSION-2026-11-27.md).
 2. Cek `git status --short` dan `git log -5 --oneline`. Commit source, EXE lokal di `dist/`, dan release GitHub adalah tiga hal terpisah.
 3. Jalankan `powershell -ExecutionPolicy Bypass -File tools\uji-fixture.ps1` untuk memastikan keadaan awal ([runbook](01-RUNBOOK.md#skrip-tes-fixture)).
-4. Buka [peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md), [tracker HTML](../tracker/GRAFIK.html) dan [prioritas](../tracker/PRIORITAS.md). Angka 1.080 dari 1.224 adalah cakupan tile yang punya layar, bukan kesetaraan fungsi. Tile Menu L yang belum ada berjumlah 146. SATUSEHAT dikirim layanan terpisah milik pemilik; bridging lain dikerjakan di sini ([BRIDGING_BPJS](../audit/BRIDGING_BPJS.md)).
+4. Buka [peta fungsi](../tracker/AUDIT_PETA_FUNGSI.md), [tracker HTML](../tracker/GRAFIK.html) dan [prioritas](../tracker/PRIORITAS.md). Angka 1.082 dari 1.224 adalah cakupan tile yang punya layar, bukan kesetaraan fungsi. Tile Menu L yang belum ada berjumlah 146. SATUSEHAT dikirim layanan terpisah milik pemilik; bridging lain dikerjakan di sini ([BRIDGING_BPJS](../audit/BRIDGING_BPJS.md)).
 5. Gunakan skema sintetis. Akses database rumah sakit memerlukan persetujuan pemilik sistem; jangan arahkan pengembangan ke database produksi.
 
 | Dokumen | Isi |
