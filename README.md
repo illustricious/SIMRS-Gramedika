@@ -33,7 +33,7 @@ yang berbeda, jadi angkanya batas atas, bukan tanda siap dipakai.
 
 | Ukuran (23 Desember 2026) | Angka |
 |---|---:|
-| Menu yang punya layar | 1.092 dari 1.224 |
+| Menu yang punya layar | 1.103 dari 1.224 |
 | Pasangan tabel dan aksi tulis Java yang juga ada di sini ([peta fungsi](docs/tracker/PETA_FUNGSI.md)) | 2.156 dari 2.202 |
 | Jendela Java penulis data yang seluruh tulisannya ada | 711 dari 743 |
 | Tombol, popup, dan jendela yang sudah diaudit ([pelacak](docs/tracker/RINGKASAN.md)) | 1.673 dari 14.619 |
@@ -42,8 +42,8 @@ yang berbeda, jadi angkanya batas atas, bukan tanda siap dipakai.
 "Selesai" mensyaratkan bukti untuk seluruh alur, sehingga fitur yang sudah jalan pun sering masih tercatat "sebagian".
 Pemetaan tabel tidak memasukkan bridging, jurnal, dan riwayat stok pada dua baris tabel dan jendela di atas.
 
-Menu yang paling banyak sisanya adalah **L (bridging)**: 51 dari 183 sudah punya layar. Yang sudah ada antara lain pengecekan data
-BPJS, SEP, surat kontrol dan SPRI, rujukan keluar dan khusus, PRB, mapping VClaim, monitoring klaim, antrean dan pendaftaran Mobile JKN, serta ketersediaan kamar Aplicare
+Menu yang paling banyak sisanya adalah **L (bridging)**: 62 dari 183 sudah punya layar. Yang sudah ada antara lain pengecekan data
+BPJS, SEP, surat kontrol dan SPRI, rujukan keluar dan khusus, PRB, mapping VClaim, monitoring klaim, antrean dan pendaftaran Mobile JKN, ketersediaan kamar Aplicare, Sisrute, SIRANAP, ICare, dan INA-CBG
 ([catatan](docs/audit/BRIDGING_BPJS.md)). Semuanya **belum dicoba ke server BPJS asli**. SATUSEHAT dikirim oleh layanan terpisah milik
 pengelola proyek.
 
@@ -158,7 +158,7 @@ pengguna (`%APPDATA%\SimrsGramedika` di Windows, `~/.config/SimrsGramedika` di L
 ### Tes
 
 - Suite fixture penuh terakhir yang seluruhnya lulus (19 Desember 2026): 135 fixture, 121 skema penuh, 10 pasang server.
-- 23 Desember 2026: 344 tes tanpa database lulus (156 dilewati) dan 24 tes SEP/bridging pada database sintetis lulus.
+- 23 Desember 2026: 344 tes tanpa database lulus (159 dilewati) dan 27 tes SEP/bridging pada database sintetis lulus.
 - 23 Desember 2026: semua menu dibuka otomatis pada skema kosong ([hasil](docs/tracker/AUDIT_UJI_LAYAR.md)).
 
 Tes yang lulus tidak mencakup semua formulir atau cabang, dan hasil cetak belum diperiksa. Di Windows, `tools\uji-fixture.ps1`

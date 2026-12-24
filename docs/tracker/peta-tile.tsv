@@ -590,7 +590,7 @@ L	btnReklasifikasiRalan	Reklasifikasi Ralan	ReklasifikasiRalan	tidak	ditunda	bri
 L	btnReklasifikasiRanap	Reklasifikasi Ranap	ReklasifikasiRanap	tidak	ditunda	bridging	baca sebagian
 L	btnAplicareReferensiKamar	Referensi Kamar Aplicare	AplicareCekReferensiKamar	tidak	ditunda	bridging	baca ada
 L	btnAplicareKetersediaanKamar	Ketersediaan Kamar Aplicare	AplicareKetersediaanKamar	ya	ditunda	bridging	tulis ada
-L	btnInaCBGCoderNIK	Coder NIK INACBG	INACBGCoderNIK	ya	ditunda	bridging	belum ada
+L	btnInaCBGCoderNIK	Coder NIK INACBG	INACBGCoderNIK	ya	ditunda	bridging	tulis ada
 L	btnInaCBGKlaimBaruOtomatis	Klaim Baru Otomatis INACBG		?	ditunda		
 L	btnInaCBGKlaimBaruManual	Klaim Baru Manual INACBG		?	ditunda		
 L	btnInaCBGKlaimBaruManual2	Klaim Baru Manual INACBG 2		?	ditunda		
@@ -642,8 +642,8 @@ L	btnCekSisruteFaskes	Referensi Faskes Sisrute	SisruteCekReferensiFaskes	tidak	d
 L	btnCekSisruteAlasanRujuk	Referensi Alasan Rujuk Sisrute	SisruteCekReferensiAlasanRujuk	tidak	ditunda	bridging	baca ada
 L	btnCekSisruteDiagnosa	Referensi Diagnosa Sisrute	SisruteCekReferensiDiagnosa	tidak	ditunda	bridging	baca ada
 L	btnRujukanMasukSisrute	Rujukan Masuk Sisrute	SisruteRujukanMasukan	tidak	ditunda	bridging	baca ada
-L	btnRujukanKeluarSisrute	Rujukan Keluar Sisrute	SisruteRujukanKeluar	ya	ditunda	bridging	tulis sebagian
-L	btnSiranapKetersediaanKamar	Ketersediaan Kamar SIRANAP	SiranapKetersediaanKamar	ya	ditunda	bridging	belum ada
+L	btnRujukanKeluarSisrute	Rujukan Keluar Sisrute	SisruteRujukanKeluar	ya	ditunda	bridging	tulis ada
+L	btnSiranapKetersediaanKamar	Ketersediaan Kamar SIRANAP	SiranapKetersediaanKamar	ya	ditunda	bridging	tulis ada
 L	btnPasienCorona	Pasien Corona	CoronaPasien	ya	ditunda	bridging	tulis sebagian
 L	btnDiagnosaPasienCorona	Diagnosa Pasien Corona	CoronaDiagnosa	ya	ditunda	bridging	belum ada
 L	btnPerawatanPasienCorona	Perawatan Pasien Corona	INACBGPerawatanCorona	ya	ditunda	bridging	tulis sebagian

@@ -9,7 +9,7 @@ using SimrsGramedika.Config;
 namespace SimrsGramedika.Data.Bridging;
 
 /// <summary>Layanan BPJS dengan pasangan kredensial masing-masing di database.xml Khanza.</summary>
-public enum LayananBpjs { VClaim, MobileJkn, Aplicare }
+public enum LayananBpjs { VClaim, MobileJkn, Aplicare, ICare }
 
 /// <summary>Kredensial milik rumah sakit dari BPJS. Jangan ditulis ke log atau pesan galat.</summary>
 public sealed class KredensialBpjs
@@ -21,7 +21,8 @@ public sealed class KredensialBpjs
 
     public static KredensialBpjs Baca(DatabaseSettings settings, LayananBpjs layanan)
     {
-        var akhiran = layanan switch { LayananBpjs.VClaim => "APIBPJS", LayananBpjs.MobileJkn => "APIMOBILEJKN", _ => "APIAPLICARE" };
+        var akhiran = layanan switch { LayananBpjs.VClaim => "APIBPJS", LayananBpjs.MobileJkn => "APIMOBILEJKN",
+            LayananBpjs.ICare => "APIICARE", _ => "APIAPLICARE" };
         var kosong = new List<string>();
         string Nilai(string kunci)
         {
@@ -137,12 +138,14 @@ internal static class Integrasi
     public static async Task<JsonDocument> KirimAsync(HttpClient http, HttpRequestMessage minta, string nama, CancellationToken ct)
     {
         var mengubah = minta.Method != HttpMethod.Get;
+        // Layanan yang perubahannya tidak boleh diulang tanpa diperiksa dulu.
+        var tulis = nama is "BPJS" or "Sisrute" or "SIRANAP";
         try
         {
             using var jawab = await http.SendAsync(minta, ct);
             var teks = await jawab.Content.ReadAsStringAsync(ct);
             try { return JsonDocument.Parse(teks); }
-            catch (JsonException) when (mengubah && nama == "BPJS")
+            catch (JsonException) when (mengubah && tulis)
             {
                 throw new HasilTidakPastiException($"Server {nama} memberi jawaban yang tidak dikenal (HTTP {(int)jawab.StatusCode}).");
             }
@@ -153,7 +156,7 @@ internal static class Integrasi
             throw new InvalidOperationException($"Sertifikat keamanan server {nama} tidak dapat dipercaya. Periksa alamat dan tanggal komputer.");
         }
         // Gagal sebelum tersambung berarti permintaan pasti belum sampai.
-        catch (HttpRequestException ex) when (mengubah && nama == "BPJS" && ex.HttpRequestError is not
+        catch (HttpRequestException ex) when (mengubah && tulis && ex.HttpRequestError is not
             (HttpRequestError.NameResolutionError or HttpRequestError.ConnectionError or HttpRequestError.ProxyTunnelError))
         {
             throw new HasilTidakPastiException($"Koneksi ke server {nama} terputus saat menunggu jawaban.");
@@ -162,7 +165,7 @@ internal static class Integrasi
         catch (TaskCanceledException) when (!ct.IsCancellationRequested)
         {
             var pesan = $"Server {nama} tidak menjawab dalam {http.Timeout.TotalSeconds:0} detik.";
-            throw mengubah && nama == "BPJS" ? new HasilTidakPastiException(pesan) : new InvalidOperationException(pesan);
+            throw mengubah && tulis ? new HasilTidakPastiException(pesan) : new InvalidOperationException(pesan);
         }
     }
 

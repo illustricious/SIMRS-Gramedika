@@ -1,6 +1,6 @@
 # Tile yang belum membuka layar
 
-Per 23 Desember 2026, 1.092 dari 1.224 tile katalog sudah memiliki rute layar. Daftar ini mencatat 132 kemunculan tile tanpa rute layar. Tile yang muncul pada beberapa menu dihitung di setiap menu. Cakupan layar diperiksa dari katalog dan rute di kode. Kesetaraan fungsi dan hasil query memerlukan verifikasi terpisah.
+Per 23 Desember 2026, 1.103 dari 1.224 tile katalog sudah memiliki rute layar. Daftar ini mencatat 121 kemunculan tile tanpa rute layar. Tile yang muncul pada beberapa menu dihitung di setiap menu. Cakupan layar diperiksa dari katalog dan rute di kode. Kesetaraan fungsi dan hasil query memerlukan verifikasi terpisah.
 
 | Menu | Area | Dengan layar | Belum |
 |---|---|---:|---:|
@@ -15,7 +15,7 @@ Per 23 Desember 2026, 1.092 dari 1.224 tile katalog sudah memiliki rute layar. D
 | I | Olah Data Tagihan Rawat Inap & Rawat Jalan | 60/60 | 0 |
 | J | Olah Data Penyakit, Laporan DKK, Laporal RL & Laporan Internal | 96/96 | 0 |
 | K | Tarif Pelayanan, Menejemen Keuangan & Akuntansi | 87/87 | 0 |
-| L | Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes & Pihak Ke 3 | 51/183 | 132 |
+| L | Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes & Pihak Ke 3 | 62/183 | 121 |
 | M | Olah Data Rekam Medis Pasien | 255/255 | 0 |
 | N | Unit Pelayanan Tranfusi Darah | 11/11 | 0 |
 | O | Analisa, Dashboard & Info Grafik | 113/113 | 0 |
@@ -51,13 +51,8 @@ Semua 87 tile sudah membuka layar. Lihat `MENU_K_STATUS.md`.
 - Mapping Prosedur Smart Klaim BPJS (`btnMappingProsedurSmartKlaimBPJS`)
 - Mapping Penyakit Smart Klaim BPJS (`btnMappingPenyakitSmartKlaimBPJS`)
 - Kirim FHIR Smart Klaim BPJS (`btnKirimFHIRSmartKlaimBPJS`)
-- Riwayat Perawatan ICare BPJS (`btnRiwayatPerawatanICare`)
 - Reklasifikasi Ralan (`btnReklasifikasiRalan`)
 - Reklasifikasi Ranap (`btnReklasifikasiRanap`)
-- Coder NIK INACBG (`btnInaCBGCoderNIK`)
-- Klaim Baru Otomatis INACBG (`btnInaCBGKlaimBaruOtomatis`)
-- Klaim Baru Manual INACBG (`btnInaCBGKlaimBaruManual`)
-- Klaim Baru Manual INACBG 2 (`btnInaCBGKlaimBaruManual2`)
 - Referensi Ruang Rawat Inhealth (`btnReferensiKamarInhealth`)
 - Referensi Poli Inhealth (`btnCekInhealthPoli`)
 - Mapping Poli Inhealth (`btnMappingPoliInhealth`)
@@ -102,12 +97,6 @@ Semua 87 tile sudah membuka layar. Lihat `MENU_K_STATUS.md`.
 - Cek Rujukan PCare (`btnCekPCareRujukan`)
 - Pemberian Obat PCare (`btnPCareBeriObat`)
 - Pemberian Tindakan PCare (`btnPCareBeriTindakan`)
-- Referensi Faskes Sisrute (`btnCekSisruteFaskes`)
-- Referensi Alasan Rujuk Sisrute (`btnCekSisruteAlasanRujuk`)
-- Referensi Diagnosa Sisrute (`btnCekSisruteDiagnosa`)
-- Rujukan Masuk Sisrute (`btnRujukanMasukSisrute`)
-- Rujukan Keluar Sisrute (`btnRujukanKeluarSisrute`)
-- Ketersediaan Kamar SIRANAP (`btnSiranapKetersediaanKamar`)
 - Pasien Corona (`btnPasienCorona`)
 - Diagnosa Pasien Corona (`btnDiagnosaPasienCorona`)
 - Perawatan Pasien Corona (`btnPerawatanPasienCorona`)

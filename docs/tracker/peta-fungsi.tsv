@@ -97,8 +97,8 @@ bridging	DlgDataTB	bridging		data_tb|ubah	data_tb|hapus data_tb|tambah		1	DlgIGD
 bridging	DutaParkingRekapKeluar	bridging					0		L:btnRekapKeluarDutaParking	bridging/DutaParkingRekapKeluar.java
 bridging	ICareRiwayatPerawatan	bridging					0	DlgIGD DlgKasirRalan DlgReg	L:btnRiwayatPerawatanICare	bridging/ICareRiwayatPerawatan.java
 bridging	ICareRiwayatPerawatanFKTP	bridging					0	DlgIGD DlgKasirRalan DlgReg		bridging/ICareRiwayatPerawatanFKTP.java
-bridging	INACBGCariCoderNIK	bridging				inacbg_coder_nik	0			bridging/INACBGCariCoderNIK.java
-bridging	INACBGCoderNIK	bridging			inacbg_coder_nik|tambah	inacbg_coder_nik	0		L:btnInaCBGCoderNIK	bridging/INACBGCoderNIK.java
+bridging	INACBGCariCoderNIK	bridging					0			bridging/INACBGCariCoderNIK.java
+bridging	INACBGCoderNIK	bridging		inacbg_coder_nik|tambah			0		L:btnInaCBGCoderNIK	bridging/INACBGCoderNIK.java
 bridging	INACBGHybrid	bridging				temppanggilnorawat	0			bridging/INACBGHybrid.java
 bridging	INACBGPerawatanCorona	bridging		perawatan_corona|ubah	perawatan_corona|hapus perawatan_corona|tambah		1	DlgIGD DlgKamarInap DlgKasirRalan DlgReg	L:btnPerawatanPasienCorona	bridging/INACBGPerawatanCorona.java
 bridging	InhealthCariReferensiJenpelRuang	bridging				inhealth_jenpel_ruang_rawat	0			bridging/InhealthCariReferensiJenpelRuang.java
@@ -214,7 +214,7 @@ bridging	SatuSehatReferensiLOINC	bridging					0			bridging/SatuSehatReferensiLOI
 bridging	SatuSehatReferensiPasien	bridging					1		L:btnReferensiPasienSatuSehat	bridging/SatuSehatReferensiPasien.java
 bridging	SatuSehatReferensiPraktisi	bridging					1		L:btnReferensiDokterSatuSehat	bridging/SatuSehatReferensiPraktisi.java
 bridging	SatuSehatReferensiSnomed	bridging					0			bridging/SatuSehatReferensiSnomed.java
-bridging	SiranapKetersediaanKamar	bridging			siranap_ketersediaan_kamar|hapus siranap_ketersediaan_kamar|tambah	siranap_ketersediaan_kamar	1		L:btnSiranapKetersediaanKamar	bridging/SiranapKetersediaanKamar.java
+bridging	SiranapKetersediaanKamar	bridging		siranap_ketersediaan_kamar|hapus siranap_ketersediaan_kamar|tambah			1		L:btnSiranapKetersediaanKamar	bridging/SiranapKetersediaanKamar.java
 bridging	SisruteCekReferensiAlasanRujuk	bridging					1		L:btnCekSisruteAlasanRujuk	bridging/SisruteCekReferensiAlasanRujuk.java
 bridging	SisruteCekReferensiDiagnosa	bridging					1		L:btnCekSisruteDiagnosa	bridging/SisruteCekReferensiDiagnosa.java
 bridging	SisruteCekReferensiFaskes	bridging					1		L:btnCekSisruteFaskes	bridging/SisruteCekReferensiFaskes.java
@@ -227,7 +227,7 @@ bridging	SisruteCekReferensiKriteriaRujukan	bridging					0			bridging/SisruteCek
 bridging	SisruteCekReferensiKriteriaSDM	bridging					0			bridging/SisruteCekReferensiKriteriaSDM.java
 bridging	SisruteCekReferensiKriteriaSarana	bridging					0			bridging/SisruteCekReferensiKriteriaSarana.java
 bridging	SisruteCekReferensiPelayanan	bridging					1			bridging/SisruteCekReferensiPelayanan.java
-bridging	SisruteRujukanKeluar	bridging		rujuk|hapus rujuk|tambah sisrute_rujukan_keluar|ubah	sisrute_rujukan_keluar|hapus sisrute_rujukan_keluar|tambah		2	DlgIGD DlgKamarInap DlgKasirRalan DlgReg	L:btnRujukanKeluarSisrute	bridging/SisruteRujukanKeluar.java
+bridging	SisruteRujukanKeluar	bridging		rujuk|hapus rujuk|tambah sisrute_rujukan_keluar|hapus sisrute_rujukan_keluar|tambah sisrute_rujukan_keluar|ubah			2	DlgIGD DlgKamarInap DlgKasirRalan DlgReg	L:btnRujukanKeluarSisrute	bridging/SisruteRujukanKeluar.java
 bridging	SisruteRujukanMasukan	bridging					1		L:btnRujukanMasukSisrute	bridging/SisruteRujukanMasukan.java
 bridging	SmartKlaimBPJSKirimFHIR	bridging			bridging_smart_klaim_bpjs|tambah	bridging_smart_klaim_bpjs mapping_penyakit_smart_klaim_bpjs mapping_prosedur_smart_klaim_bpjs satu_sehat_mapping_lab satu_sehat_mapping_obat satu_sehat_mapping_radiologi satu_sehat_medication satu_sehat_observation_lab satu_sehat_observation_lab_mb satu_sehat_observation_radiologi satu_sehat_servicerequest_lab satu_sehat_servicerequest_lab_mb satu_sehat_servicerequest_radiologi satu_sehat_specimen_lab satu_sehat_specimen_lab_mb satu_sehat_specimen_radiologi	0		L:btnKirimFHIRSmartKlaimBPJS	bridging/SmartKlaimBPJSKirimFHIR.java
 bridging	SmartKlaimBPJSMappingPenyakit	bridging			mapping_penyakit_smart_klaim_bpjs|tambah mapping_penyakit_smart_klaim_bpjs|ubah	mapping_penyakit_smart_klaim_bpjs	1		L:btnMappingPenyakitSmartKlaimBPJS	bridging/SmartKlaimBPJSMappingPenyakit.java
@@ -1395,7 +1395,7 @@ simrskhanza	DlgSuku	tulis ada		suku_bangsa|hapus suku_bangsa|tambah			0		M:btnSu
 simrskhanza	DlgTagihanOperasi	tulis ada		beri_obat_operasi|tambah laporan_operasi|tambah operasi|tambah			0	DlgBilingRalan DlgBilingRanap DlgIGD DlgKamarInap DlgKasirRalan DlgReg		simrskhanza/DlgTagihanOperasi.java
 simrskhanza	DlgUbahNilaiLab	tulis ada		detail_periksa_lab|ubah periksa_lab|ubah permintaan_lab|ubah			0			simrskhanza/DlgUbahNilaiLab.java
 simrskhanza	DlgUbahPeriksaLab	tulis ada		detail_periksa_lab|hapus detail_periksa_lab|tambah periksa_lab|hapus periksa_lab|tambah			0			simrskhanza/DlgUbahPeriksaLab.java
-simrskhanza	frmUtama	tulis ada		tracker|tambah		inacbg_coder_nik	0			simrskhanza/frmUtama.java
+simrskhanza	frmUtama	tulis ada		tracker|tambah			0			simrskhanza/frmUtama.java
 smsui	DlgLihatPesan	baca ada					0			smsui/DlgLihatPesan.java
 smsui	DlgPesanMasuk	baca ada					1			smsui/DlgPesanMasuk.java
 smsui	frmSmsView	tanpa data					0			smsui/frmSmsView.java

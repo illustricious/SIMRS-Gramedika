@@ -577,15 +577,15 @@ L	btnPermintaanResepIterasiApotekBPJS	Permintaan Resep Iterasi Apotek BPJS	DIALO
 L	btnMappingProsedurSmartKlaimBPJS	Mapping Prosedur Smart Klaim BPJS	DIALOG	Mapping Prosedur Smart Klaim BPJS
 L	btnMappingPenyakitSmartKlaimBPJS	Mapping Penyakit Smart Klaim BPJS	DIALOG	Mapping Penyakit Smart Klaim BPJS
 L	btnKirimFHIRSmartKlaimBPJS	Kirim FHIR Smart Klaim BPJS	DIALOG	Kirim FHIR Smart Klaim BPJS
-L	btnRiwayatPerawatanICare	Riwayat Perawatan ICare BPJS	DIALOG	Riwayat Perawatan ICare BPJS
+L	btnRiwayatPerawatanICare	Riwayat Perawatan ICare BPJS	OK	IcareView
 L	btnReklasifikasiRalan	Reklasifikasi Ralan	DIALOG	Reklasifikasi Ralan
 L	btnReklasifikasiRanap	Reklasifikasi Ranap	DIALOG	Reklasifikasi Ranap
 L	btnAplicareReferensiKamar	Referensi Kamar Aplicare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIAPLICARE, CONSIDAPIAPLICARE, SECRETKEYAPIAPLICARE, USERKEYAPIAPLICARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
 L	btnAplicareKetersediaanKamar	Ketersediaan Kamar Aplicare	OK	AplicareKamarView
-L	btnInaCBGCoderNIK	Coder NIK INACBG	DIALOG	Coder NIK INACBG
-L	btnInaCBGKlaimBaruOtomatis	Klaim Baru Otomatis INACBG	DIALOG	Klaim Baru Otomatis INACBG
-L	btnInaCBGKlaimBaruManual	Klaim Baru Manual INACBG	DIALOG	Klaim Baru Manual INACBG
-L	btnInaCBGKlaimBaruManual2	Klaim Baru Manual INACBG 2	DIALOG	Klaim Baru Manual INACBG 2
+L	btnInaCBGCoderNIK	Coder NIK INACBG	OK	CoderNikView
+L	btnInaCBGKlaimBaruOtomatis	Klaim Baru Otomatis INACBG	OK	InacbgKlaimView
+L	btnInaCBGKlaimBaruManual	Klaim Baru Manual INACBG	OK	InacbgKlaimView
+L	btnInaCBGKlaimBaruManual2	Klaim Baru Manual INACBG 2	OK	InacbgKlaimView
 L	btnReferensiKamarInhealth	Referensi Ruang Rawat Inhealth	DIALOG	Referensi Ruang Rawat Inhealth
 L	btnCekInhealthPoli	Referensi Poli Inhealth	DIALOG	Referensi Poli Inhealth
 L	btnMappingPoliInhealth	Mapping Poli Inhealth	DIALOG	Mapping Poli Inhealth
@@ -630,12 +630,12 @@ L	btnPCarePendaftaran	Data Pendaftaran PCare	DIALOG	Data Pendaftaran PCare
 L	btnCekPCareRujukan	Cek Rujukan PCare	DIALOG	Cek Rujukan PCare
 L	btnPCareBeriObat	Pemberian Obat PCare	DIALOG	Pemberian Obat PCare
 L	btnPCareBeriTindakan	Pemberian Tindakan PCare	DIALOG	Pemberian Tindakan PCare
-L	btnCekSisruteFaskes	Referensi Faskes Sisrute	DIALOG	Referensi Faskes Sisrute
-L	btnCekSisruteAlasanRujuk	Referensi Alasan Rujuk Sisrute	DIALOG	Referensi Alasan Rujuk Sisrute
-L	btnCekSisruteDiagnosa	Referensi Diagnosa Sisrute	DIALOG	Referensi Diagnosa Sisrute
-L	btnRujukanMasukSisrute	Rujukan Masuk Sisrute	DIALOG	Rujukan Masuk Sisrute
-L	btnRujukanKeluarSisrute	Rujukan Keluar Sisrute	DIALOG	Rujukan Keluar Sisrute
-L	btnSiranapKetersediaanKamar	Ketersediaan Kamar SIRANAP	DIALOG	Ketersediaan Kamar SIRANAP
+L	btnCekSisruteFaskes	Referensi Faskes Sisrute	BUTUH_SETELAN	Kredensial Kemenkes belum lengkap: IDSISRUTE. Impor database.xml Khanza lewat Pengaturan Koneksi di layar login.
+L	btnCekSisruteAlasanRujuk	Referensi Alasan Rujuk Sisrute	BUTUH_SETELAN	Kredensial Kemenkes belum lengkap: IDSISRUTE. Impor database.xml Khanza lewat Pengaturan Koneksi di layar login.
+L	btnCekSisruteDiagnosa	Referensi Diagnosa Sisrute	BUTUH_SETELAN	Kredensial Kemenkes belum lengkap: IDSISRUTE. Impor database.xml Khanza lewat Pengaturan Koneksi di layar login.
+L	btnRujukanMasukSisrute	Rujukan Masuk Sisrute	BUTUH_SETELAN	Kredensial Kemenkes belum lengkap: IDSISRUTE. Impor database.xml Khanza lewat Pengaturan Koneksi di layar login.
+L	btnRujukanKeluarSisrute	Rujukan Keluar Sisrute	OK	SisruteKeluarView
+L	btnSiranapKetersediaanKamar	Ketersediaan Kamar SIRANAP	OK	SiranapView
 L	btnPasienCorona	Pasien Corona	DIALOG	Pasien Corona
 L	btnDiagnosaPasienCorona	Diagnosa Pasien Corona	DIALOG	Diagnosa Pasien Corona
 L	btnPerawatanPasienCorona	Perawatan Pasien Corona	DIALOG	Perawatan Pasien Corona

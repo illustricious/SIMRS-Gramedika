@@ -1,6 +1,6 @@
 # Status per menu
 
-Hitungan per 23 Desember 2026: **1.092 dari 1.224 tile** punya layar. Tile yang muncul di beberapa menu dihitung di tiap menu. Daftar tile belum berlayar ada di [TILE_BACKLOG.md](../audit/TILE_BACKLOG.md).
+Hitungan per 23 Desember 2026: **1.103 dari 1.224 tile** punya layar. Tile yang muncul di beberapa menu dihitung di tiap menu. Daftar tile belum berlayar ada di [TILE_BACKLOG.md](../audit/TILE_BACKLOG.md).
 
 Legenda: **Edit** = bisa tambah/ubah. **Baca** = daftar hanya-baca (transaksi dicatat di Khanza). **Khusus** = layar dengan alur sendiri.
 
@@ -37,7 +37,7 @@ Fitur klinis di luar katalog menu (toolbar): Registrasi, Rawat Jalan (pemeriksaa
 
 | Menu | Area | Sudah/Total | Catatan pengerjaan |
 |---|---|---:|---|
-| L | Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes, pihak ke-3 | 51/183 | Layar baca BPJS, SEP, surat kontrol, SPRI, rujukan keluar dan khusus, PRB, mapping, dan monitoring klaim ada, lihat [BRIDGING_BPJS](../audit/BRIDGING_BPJS.md). Sisanya butuh pengerjaan; SATUSEHAT di luar aplikasi ini |
+| L | Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes, pihak ke-3 | 62/183 | Layar baca BPJS, SEP, surat kontrol, SPRI, rujukan keluar dan khusus, PRB, mapping, dan monitoring klaim ada, lihat [BRIDGING_BPJS](../audit/BRIDGING_BPJS.md). Sisanya butuh pengerjaan; SATUSEHAT di luar aplikasi ini |
 
 ## Keterbatasan lintas menu
 

@@ -33,6 +33,21 @@ Gramedika membacanya dari impor `database.xml` di Pengaturan Koneksi, lalu menyi
 - Antrean Mobile JKN: Antrean Per Tanggal, Task ID, Referensi Pendaftaran, dan Batal Pendaftaran (`MobileJknView`); Referensi Kamar Aplicare.
 - Ketersediaan Kamar Aplicare (`AplicareKamarView`): simpan, ganti, hapus, hitung dari kamar. Buat, ubah, dan hapus dikirim ke Aplicare; perubahan lokal hanya disimpan bila diterima.
 
+## Kemenkes, ICare, dan INA-CBG
+
+- Sisrute: referensi faskes, alasan, diagnosa; rujukan masuk (lihat dan jawab); rujukan keluar (kirim, ganti, batal).
+- SIRANAP: ketersediaan kamar. ICare: riwayat perawatan dibuka di peramban.
+- INA-CBG: Coder NIK dan tiga menu Klaim Baru, yang membuka `webapps/inacbg` di peramban seperti Khanza.
+
+Perbedaan dari Khanza dan yang belum ada:
+
+- Perubahan lokal hanya disimpan bila server Kemenkes menerima. Sertifikat TLS diperiksa.
+- Rujukan masuk belum punya tombol Registrasi dan cetak; rujukan keluar belum punya cetak surat.
+- SIRANAP: urutan kode di alamat hapus di Khanza tidak seragam; yang dipakai di sini kelas lalu ruang. Rumus `terpakai` mengikuti Khanza apa adanya.
+- Klaim INA-CBG membawa akun HYBRIDWEB di alamat, sama dengan Khanza, sehingga bisa tersimpan di riwayat peramban.
+- Smart Klaim BPJS (mapping dan kirim FHIR) belum dibuat.
+- Semuanya baru diuji dengan server tiruan.
+
 ## SEP: supaya tidak ganda atau hilang
 
 1. Data dicoba simpan ke `bridging_sep` lalu dibatalkan. Bila database menolak, BPJS tidak dihubungi.

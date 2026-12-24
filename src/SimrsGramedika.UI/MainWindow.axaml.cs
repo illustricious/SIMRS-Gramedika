@@ -477,6 +477,72 @@ public partial class MainWindow : Window
             return;
         }
 
+        if (key == "btnRiwayatPerawatanICare" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.IcareView());
+            return;
+        }
+
+        if (key == "btnInaCBGCoderNIK" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.CoderNikView());
+            return;
+        }
+
+        if (key == "btnCekSisruteFaskes" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.SisruteReferensiView("Referensi Faskes Sisrute", "/referensi/faskes", true));
+            return;
+        }
+
+        if (key == "btnCekSisruteAlasanRujuk" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.SisruteReferensiView("Referensi Alasan Rujuk Sisrute", "/referensi/alasanrujukan"));
+            return;
+        }
+
+        if (key == "btnCekSisruteDiagnosa" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.SisruteReferensiView("Referensi Diagnosa Sisrute", "/referensi/diagnosa", true));
+            return;
+        }
+
+        if (key == "btnRujukanMasukSisrute" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.SisruteMasukView());
+            return;
+        }
+
+        if (key == "btnRujukanKeluarSisrute" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.SisruteKeluarView());
+            return;
+        }
+
+        if (key == "btnSiranapKetersediaanKamar" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.SiranapView());
+            return;
+        }
+
+        if (key == "btnInaCBGKlaimBaruOtomatis" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.InacbgKlaimView("Klaim Baru Otomatis INACBG", "KlaimBaruOtomatis", _user.UserId, _user.IsAdminUtama));
+            return;
+        }
+
+        if (key == "btnInaCBGKlaimBaruManual" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.InacbgKlaimView("Klaim Baru Manual INACBG", "KlaimBaruManual", _user.UserId, _user.IsAdminUtama));
+            return;
+        }
+
+        if (key == "btnInaCBGKlaimBaruManual2" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.InacbgKlaimView("Klaim Baru Manual INACBG 2", "KlaimBaruManual2", _user.UserId, _user.IsAdminUtama));
+            return;
+        }
+
         // [L] Bridging BPJS: layar baca saja (cek peserta, rujukan, referensi, monitoring).
         if (SimrsGramedika.Data.Bridging.BpjsSpecs.Tiles.TryGetValue(key, out var bpjs))
         {
