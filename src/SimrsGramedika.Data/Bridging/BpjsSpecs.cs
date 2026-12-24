@@ -61,6 +61,16 @@ public static class BpjsSpecs
 
     public static readonly IReadOnlyDictionary<string, BpjsSpec> Tiles = new Dictionary<string, BpjsSpec>
     {
+        // BPJSAntreanPerTanggal, AplicareCekReferensiKamar
+        ["btnBPJSAntreanPerTanggalMobileJKN"] = new("Antrean Per Tanggal Mobile JKN", [new("tanggal", "Tanggal", Tanggal)],
+            [("/antrean/pendaftaran/tanggal/{tanggal}", "")], "",
+            [new("kodebooking", "Kode Booking"), new("tanggal", "Tanggal"), new("kodepoli", "Kode Poli"), new("kodedokter", "Kode Dokter"),
+             new("jampraktek", "Jam Praktek"), new("nik", "NIK"), new("nokapst", "No.Kartu"), new("nohp", "No.HP"), new("norekammedis", "No.RM"),
+             new("jeniskunjungan", "Jenis Kunjungan"), new("nomorreferensi", "No.Referensi"), new("sumberdata", "Sumber Data"),
+             new("ispeserta", "Peserta"), new("noantrean", "No.Antrean"), new("status", "Status")])
+            { Layanan = LayananBpjs.MobileJkn },
+        ["btnAplicareReferensiKamar"] = new("Referensi Kamar Aplicare", [], [("/rest/ref/kelas", "")], "list",
+            [new("kodekelas", "Kode Kelas"), new("namakelas", "Nama Kelas")]) { Layanan = LayananBpjs.Aplicare },
         // BPJSCekDetailSEP2
         ["btnCekSEP"] = new("Cek Nomor SEP", [new("nosep", "No. SEP")], [("/SEP/{nosep}", "")], "",
             [new("noSep", "Nomor SEP"), new("tglSep", "Tanggal SEP"), new("jnsPelayanan", "Jenis Pelayanan"), new("kelasRawat", "Kelas Rawat"),

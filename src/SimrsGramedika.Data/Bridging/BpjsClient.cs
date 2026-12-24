@@ -9,7 +9,7 @@ using SimrsGramedika.Config;
 namespace SimrsGramedika.Data.Bridging;
 
 /// <summary>Layanan BPJS dengan pasangan kredensial masing-masing di database.xml Khanza.</summary>
-public enum LayananBpjs { VClaim, MobileJkn }
+public enum LayananBpjs { VClaim, MobileJkn, Aplicare }
 
 /// <summary>Kredensial milik rumah sakit dari BPJS. Jangan ditulis ke log atau pesan galat.</summary>
 public sealed class KredensialBpjs
@@ -21,7 +21,7 @@ public sealed class KredensialBpjs
 
     public static KredensialBpjs Baca(DatabaseSettings settings, LayananBpjs layanan)
     {
-        var akhiran = layanan == LayananBpjs.VClaim ? "APIBPJS" : "APIMOBILEJKN";
+        var akhiran = layanan switch { LayananBpjs.VClaim => "APIBPJS", LayananBpjs.MobileJkn => "APIMOBILEJKN", _ => "APIAPLICARE" };
         var kosong = new List<string>();
         string Nilai(string kunci)
         {
@@ -102,8 +102,8 @@ public sealed class BpjsClient(DatabaseSettings settings, HttpClient? http = nul
         var meta = akar.RootElement.Isi("metaData");
         var kode = meta.Isi("code").Teks();
         if (kode.Length == 0 && kirim is not null) throw new HasilTidakPastiException("Jawaban BPJS tidak memuat kode hasil.");
-        // Referensi Mobile JKN memakai kode 1 untuk sukses, layanan lain 200.
-        if (kode != "200" && !(layanan == LayananBpjs.MobileJkn && kode == "1"))
+        // Referensi Mobile JKN dan Aplicare memakai kode 1 untuk sukses, layanan lain 200.
+        if (kode != "200" && !(layanan != LayananBpjs.VClaim && kode == "1"))
             throw new BpjsException(kode, meta.Isi("message").Teks() is { Length: > 0 } pesan ? pesan : $"BPJS menolak permintaan (kode {kode}).");
         var isi = akar.RootElement.Isi("response");
         if (isi.ValueKind != JsonValueKind.String) return isi.ValueKind == JsonValueKind.Undefined ? default : isi.Clone();

@@ -1,6 +1,6 @@
 # Tile yang belum membuka layar
 
-Per 23 Desember 2026, 1.086 dari 1.224 tile katalog sudah memiliki rute layar. Daftar ini mencatat 138 kemunculan tile tanpa rute layar. Tile yang muncul pada beberapa menu dihitung di setiap menu. Cakupan layar diperiksa dari katalog dan rute di kode. Kesetaraan fungsi dan hasil query memerlukan verifikasi terpisah.
+Per 23 Desember 2026, 1.092 dari 1.224 tile katalog sudah memiliki rute layar. Daftar ini mencatat 132 kemunculan tile tanpa rute layar. Tile yang muncul pada beberapa menu dihitung di setiap menu. Cakupan layar diperiksa dari katalog dan rute di kode. Kesetaraan fungsi dan hasil query memerlukan verifikasi terpisah.
 
 | Menu | Area | Dengan layar | Belum |
 |---|---|---:|---:|
@@ -15,7 +15,7 @@ Per 23 Desember 2026, 1.086 dari 1.224 tile katalog sudah memiliki rute layar. D
 | I | Olah Data Tagihan Rawat Inap & Rawat Jalan | 60/60 | 0 |
 | J | Olah Data Penyakit, Laporan DKK, Laporal RL & Laporan Internal | 96/96 | 0 |
 | K | Tarif Pelayanan, Menejemen Keuangan & Akuntansi | 87/87 | 0 |
-| L | Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes & Pihak Ke 3 | 45/183 | 138 |
+| L | Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes & Pihak Ke 3 | 51/183 | 132 |
 | M | Olah Data Rekam Medis Pasien | 255/255 | 0 |
 | N | Unit Pelayanan Tranfusi Darah | 11/11 | 0 |
 | O | Analisa, Dashboard & Info Grafik | 113/113 | 0 |
@@ -33,8 +33,6 @@ Semua 87 tile sudah membuka layar. Lihat `MENU_K_STATUS.md`.
 ## L · Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes & Pihak Ke 3
 
 - Cek SKDP VClaim (`btnCekBPJSSKDP`)
-- Task ID Mobile JKN (`btnBPJSTaskIDMobileJKN`)
-- Antrean Per Tanggal Mobile JKN (`btnBPJSAntreanPerTanggalMobileJKN`)
 - Referensi DPHO Apotek BPJS (`btnBPJSReferensiDPHOApotek`)
 - Referensi Poli Apotek BPJS (`btnBPJSReferensiPoliApotek`)
 - Referensi Faskes Apotek BPJS (`btnBPJSReferensiFaskesApotek`)
@@ -56,8 +54,6 @@ Semua 87 tile sudah membuka layar. Lihat `MENU_K_STATUS.md`.
 - Riwayat Perawatan ICare BPJS (`btnRiwayatPerawatanICare`)
 - Reklasifikasi Ralan (`btnReklasifikasiRalan`)
 - Reklasifikasi Ranap (`btnReklasifikasiRanap`)
-- Referensi Kamar Aplicare (`btnAplicareReferensiKamar`)
-- Ketersediaan Kamar Aplicare (`btnAplicareKetersediaanKamar`)
 - Coder NIK INACBG (`btnInaCBGCoderNIK`)
 - Klaim Baru Otomatis INACBG (`btnInaCBGKlaimBaruOtomatis`)
 - Klaim Baru Manual INACBG (`btnInaCBGKlaimBaruManual`)
@@ -115,8 +111,6 @@ Semua 87 tile sudah membuka layar. Lihat `MENU_K_STATUS.md`.
 - Pasien Corona (`btnPasienCorona`)
 - Diagnosa Pasien Corona (`btnDiagnosaPasienCorona`)
 - Perawatan Pasien Corona (`btnPerawatanPasienCorona`)
-- Referensi Pendaftaran Mobile JKN (`btnReferensiPendaftaranMobileJKN`)
-- Batal Pendaftaran Mobile JKN (`btnBatalPendaftaranMobileJKN`)
 - Host To Host Bank Jateng (`btnAkunRekeningHtHBankJateng`)
 - Host To Host Bank Jabar (`btnAkunRekeningHtHBankJabar`)
 - Integrasi BRI API (`btnIntegrasiBRIApi`)

@@ -4,7 +4,7 @@ bridging	AkunRekeningBankJateng	bridging			set_akun_bankjateng|hapus set_akun_ba
 bridging	AkunRekeningBankMandiri	bridging			set_akun_mandiri|hapus set_akun_mandiri|tambah		0		L:btnHostToHostBankMandiri	bridging/AkunRekeningBankMandiri.java
 bridging	AkunRekeningBankPapua	bridging			set_akun_bankpapua|hapus set_akun_bankpapua|tambah	set_akun_bankpapua	0		L:btnAkunRekeningHtHBankPapua	bridging/AkunRekeningBankPapua.java
 bridging	AplicareCekReferensiKamar	bridging					1		L:btnAplicareReferensiKamar	bridging/AplicareCekReferensiKamar.java
-bridging	AplicareKetersediaanKamar	bridging			aplicare_ketersediaan_kamar|hapus aplicare_ketersediaan_kamar|tambah aplicare_ketersediaan_kamar|ubah	aplicare_ketersediaan_kamar	1		L:btnAplicareKetersediaanKamar	bridging/AplicareKetersediaanKamar.java
+bridging	AplicareKetersediaanKamar	bridging		aplicare_ketersediaan_kamar|hapus aplicare_ketersediaan_kamar|tambah aplicare_ketersediaan_kamar|ubah			1		L:btnAplicareKetersediaanKamar	bridging/AplicareKetersediaanKamar.java
 bridging	ApotekBPJSCekReferensiDPHO	bridging					1		L:btnBPJSReferensiDPHOApotek	bridging/ApotekBPJSCekReferensiDPHO.java
 bridging	ApotekBPJSCekReferensiFaskes	bridging					1		L:btnBPJSReferensiFaskesApotek	bridging/ApotekBPJSCekReferensiFaskes.java
 bridging	ApotekBPJSCekReferensiObat	bridging					1		L:btnBPJSReferensiObatApotek	bridging/ApotekBPJSCekReferensiObat.java
@@ -124,8 +124,8 @@ bridging	MandiriKodeTransaksiTujuanTransfer	bridging			kodetransaksi_tujuan_tran
 bridging	MandiriMetodePembayaran	bridging			metode_pembayaran_bankmandiri|hapus metode_pembayaran_bankmandiri|tambah metode_pembayaran_bankmandiri|ubah	metode_pembayaran_bankmandiri	0		L:btnMandiriMetodePembayaran	bridging/MandiriMetodePembayaran.java
 bridging	MobileJKNFKTPReferensiDokter	bridging					1		L:btnReferensiDokterMobileJKNFKTP	bridging/MobileJKNFKTPReferensiDokter.java
 bridging	MobileJKNFKTPReferensiPoli	bridging					1		L:btnReferensiPoliMobileJKNFKTP	bridging/MobileJKNFKTPReferensiPoli.java
-bridging	MobileJKNPembatalanPendaftaran	bridging			referensi_mobilejkn_bpjs_batal|hapus		1		L:btnBatalPendaftaranMobileJKN	bridging/MobileJKNPembatalanPendaftaran.java
-bridging	MobileJKNReferensiPendaftaran	bridging		referensi_mobilejkn_bpjs|ubah	referensi_mobilejkn_bpjs_batal|hapus referensi_mobilejkn_bpjs_batal|tambah		1		L:btnReferensiPendaftaranMobileJKN	bridging/MobileJKNReferensiPendaftaran.java
+bridging	MobileJKNPembatalanPendaftaran	bridging		referensi_mobilejkn_bpjs_batal|hapus			1		L:btnBatalPendaftaranMobileJKN	bridging/MobileJKNPembatalanPendaftaran.java
+bridging	MobileJKNReferensiPendaftaran	bridging		referensi_mobilejkn_bpjs_batal|hapus referensi_mobilejkn_bpjs_batal|tambah referensi_mobilejkn_bpjs|ubah			1		L:btnReferensiPendaftaranMobileJKN	bridging/MobileJKNReferensiPendaftaran.java
 bridging	OrthancDICOM	bridging					0			bridging/OrthancDICOM.java
 bridging	OrthancDataACSN	bridging					0			bridging/OrthancDataACSN.java
 bridging	PCareCariKegiatanKelompok	bridging			pcare_kegiatan_kelompok|tambah		0			bridging/PCareCariKegiatanKelompok.java

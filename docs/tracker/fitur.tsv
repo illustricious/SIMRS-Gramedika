@@ -15184,8 +15184,8 @@ tile|L|btnBPJSRujukanKhusus	tile	L > Rujukan Khusus VClaim	LegacyMenuCatalog.cs	
 tile|L|btnBPJSReferensiPoliHFIS	tile	L > Referensi Poli HFIS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnBPJSReferensiDokterHFIS	tile	L > Referensi Dokter HFIS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnBPJSReferensiJadwalHFIS	tile	L > Referensi Jadwal HFIS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|L|btnBPJSTaskIDMobileJKN	tile	L > Task ID Mobile JKN	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnBPJSAntreanPerTanggalMobileJKN	tile	L > Antrean Per Tanggal Mobile JKN	LegacyMenuCatalog.cs	ditunda	
+tile|L|btnBPJSTaskIDMobileJKN	tile	L > Task ID Mobile JKN	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnBPJSAntreanPerTanggalMobileJKN	tile	L > Antrean Per Tanggal Mobile JKN	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnBPJSReferensiDPHOApotek	tile	L > Referensi DPHO Apotek BPJS	LegacyMenuCatalog.cs	ditunda	
 tile|L|btnBPJSReferensiPoliApotek	tile	L > Referensi Poli Apotek BPJS	LegacyMenuCatalog.cs	ditunda	
 tile|L|btnBPJSReferensiFaskesApotek	tile	L > Referensi Faskes Apotek BPJS	LegacyMenuCatalog.cs	ditunda	
@@ -15207,8 +15207,8 @@ tile|L|btnKirimFHIRSmartKlaimBPJS	tile	L > Kirim FHIR Smart Klaim BPJS	LegacyMen
 tile|L|btnRiwayatPerawatanICare	tile	L > Riwayat Perawatan ICare BPJS	LegacyMenuCatalog.cs	ditunda	
 tile|L|btnReklasifikasiRalan	tile	L > Reklasifikasi Ralan	LegacyMenuCatalog.cs	ditunda	
 tile|L|btnReklasifikasiRanap	tile	L > Reklasifikasi Ranap	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnAplicareReferensiKamar	tile	L > Referensi Kamar Aplicare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnAplicareKetersediaanKamar	tile	L > Ketersediaan Kamar Aplicare	LegacyMenuCatalog.cs	ditunda	
+tile|L|btnAplicareReferensiKamar	tile	L > Referensi Kamar Aplicare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnAplicareKetersediaanKamar	tile	L > Ketersediaan Kamar Aplicare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnInaCBGCoderNIK	tile	L > Coder NIK INACBG	LegacyMenuCatalog.cs	ditunda	
 tile|L|btnInaCBGKlaimBaruOtomatis	tile	L > Klaim Baru Otomatis INACBG	LegacyMenuCatalog.cs	ditunda	
 tile|L|btnInaCBGKlaimBaruManual	tile	L > Klaim Baru Manual INACBG	LegacyMenuCatalog.cs	ditunda	
@@ -15266,8 +15266,8 @@ tile|L|btnSiranapKetersediaanKamar	tile	L > Ketersediaan Kamar SIRANAP	LegacyMen
 tile|L|btnPasienCorona	tile	L > Pasien Corona	LegacyMenuCatalog.cs	ditunda	
 tile|L|btnDiagnosaPasienCorona	tile	L > Diagnosa Pasien Corona	LegacyMenuCatalog.cs	ditunda	
 tile|L|btnPerawatanPasienCorona	tile	L > Perawatan Pasien Corona	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnReferensiPendaftaranMobileJKN	tile	L > Referensi Pendaftaran Mobile JKN	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnBatalPendaftaranMobileJKN	tile	L > Batal Pendaftaran Mobile JKN	LegacyMenuCatalog.cs	ditunda	
+tile|L|btnReferensiPendaftaranMobileJKN	tile	L > Referensi Pendaftaran Mobile JKN	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnBatalPendaftaranMobileJKN	tile	L > Batal Pendaftaran Mobile JKN	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnAkunRekeningHtHBankJateng	tile	L > Host To Host Bank Jateng	LegacyMenuCatalog.cs	ditunda	
 tile|L|btnAkunRekeningHtHBankJabar	tile	L > Host To Host Bank Jabar	LegacyMenuCatalog.cs	ditunda	
 tile|L|btnIntegrasiBRIApi	tile	L > Integrasi BRI API	LegacyMenuCatalog.cs	ditunda	

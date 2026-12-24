@@ -589,7 +589,7 @@ L	btnRiwayatPerawatanICare	Riwayat Perawatan ICare BPJS	ICareRiwayatPerawatan	ti
 L	btnReklasifikasiRalan	Reklasifikasi Ralan	ReklasifikasiRalan	tidak	ditunda	bridging	baca sebagian
 L	btnReklasifikasiRanap	Reklasifikasi Ranap	ReklasifikasiRanap	tidak	ditunda	bridging	baca sebagian
 L	btnAplicareReferensiKamar	Referensi Kamar Aplicare	AplicareCekReferensiKamar	tidak	ditunda	bridging	baca ada
-L	btnAplicareKetersediaanKamar	Ketersediaan Kamar Aplicare	AplicareKetersediaanKamar	ya	ditunda	bridging	belum ada
+L	btnAplicareKetersediaanKamar	Ketersediaan Kamar Aplicare	AplicareKetersediaanKamar	ya	ditunda	bridging	tulis ada
 L	btnInaCBGCoderNIK	Coder NIK INACBG	INACBGCoderNIK	ya	ditunda	bridging	belum ada
 L	btnInaCBGKlaimBaruOtomatis	Klaim Baru Otomatis INACBG		?	ditunda		
 L	btnInaCBGKlaimBaruManual	Klaim Baru Manual INACBG		?	ditunda		
@@ -647,8 +647,8 @@ L	btnSiranapKetersediaanKamar	Ketersediaan Kamar SIRANAP	SiranapKetersediaanKama
 L	btnPasienCorona	Pasien Corona	CoronaPasien	ya	ditunda	bridging	tulis sebagian
 L	btnDiagnosaPasienCorona	Diagnosa Pasien Corona	CoronaDiagnosa	ya	ditunda	bridging	belum ada
 L	btnPerawatanPasienCorona	Perawatan Pasien Corona	INACBGPerawatanCorona	ya	ditunda	bridging	tulis sebagian
-L	btnReferensiPendaftaranMobileJKN	Referensi Pendaftaran Mobile JKN	MobileJKNReferensiPendaftaran	ya	ditunda	bridging	tulis sebagian
-L	btnBatalPendaftaranMobileJKN	Batal Pendaftaran Mobile JKN	MobileJKNPembatalanPendaftaran	ya	ditunda	bridging	belum ada
+L	btnReferensiPendaftaranMobileJKN	Referensi Pendaftaran Mobile JKN	MobileJKNReferensiPendaftaran	ya	ditunda	bridging	tulis ada
+L	btnBatalPendaftaranMobileJKN	Batal Pendaftaran Mobile JKN	MobileJKNPembatalanPendaftaran	ya	ditunda	bridging	tulis ada
 L	btnAkunRekeningHtHBankJateng	Host To Host Bank Jateng	AkunRekeningBankJateng	ya	ditunda	bridging	belum ada
 L	btnAkunRekeningHtHBankJabar	Host To Host Bank Jabar	AkunRekeningBankJabar	ya	ditunda	bridging	belum ada
 L	btnIntegrasiBRIApi	Integrasi BRI API	BRIApiIntegrasi	ya	ditunda	bridging	belum ada

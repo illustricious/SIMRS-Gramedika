@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" width="1000" height="780" font-family="Segoe UI,Arial,sans-serif">
 <rect width="1000" height="780" rx="6" fill="#0d1117"/>
-<text x="10" y="24" font-size="17" font-weight="700" fill="#fff">Padanan tabel dengan Khanza: 82.52% (1010/1224 menu)</text>
+<text x="10" y="24" font-size="17" font-weight="700" fill="#fff">Padanan tabel dengan Khanza: 83.01% (1016/1224 menu)</text>
 <rect x="10" y="34" width="11" height="11" fill="#ffffff"/><text x="26" y="44" font-size="12" fill="#c9d1d9">diaudit selesai: 0</text>
-<rect x="340" y="34" width="11" height="11" fill="#2ea043"/><text x="356" y="44" font-size="12" fill="#c9d1d9">semua tabel yang ditulis Khanza juga ditulis: 589</text>
-<rect x="670" y="34" width="11" height="11" fill="#1f6feb"/><text x="686" y="44" font-size="12" fill="#c9d1d9">tampilan: semua tabel Khanza dibaca: 421</text>
+<rect x="340" y="34" width="11" height="11" fill="#2ea043"/><text x="356" y="44" font-size="12" fill="#c9d1d9">semua tabel yang ditulis Khanza juga ditulis: 592</text>
+<rect x="670" y="34" width="11" height="11" fill="#1f6feb"/><text x="686" y="44" font-size="12" fill="#c9d1d9">tampilan: semua tabel Khanza dibaca: 424</text>
 <rect x="10" y="51" width="11" height="11" fill="#f2cc0c"/><text x="26" y="61" font-size="12" fill="#c9d1d9">baru sebagian tabel atau kurang: 46</text>
 <rect x="340" y="51" width="11" height="11" fill="#f85149"/><text x="356" y="61" font-size="12" fill="#c9d1d9">ada layar, tabelnya belum tersentuh: 0</text>
 <rect x="670" y="51" width="11" height="11" fill="#db61a2"/><text x="686" y="61" font-size="12" fill="#c9d1d9">ada layar, tidak ada tabel untuk dibandingkan: 30</text>
-<rect x="10" y="68" width="11" height="11" fill="#484f58"/><text x="26" y="78" font-size="12" fill="#c9d1d9">belum ada layar: 138</text>
+<rect x="10" y="68" width="11" height="11" fill="#484f58"/><text x="26" y="78" font-size="12" fill="#c9d1d9">belum ada layar: 132</text>
 <g><title>M · Olah Data Rekam Medis Pasien · 226/255</title><rect x="8" y="92" width="349.55" height="394.22" fill="#161b22"/>
 <text x="11" y="104" font-size="11" fill="#fff">M · Olah Data Rekam Medis Pasien · 226/255</text>
 <rect x="10" y="108" width="22.04" height="21.13" fill="#2ea043"><title>Instansi/Perusahaan Pasien: semua tabel yang ditulis Khanza juga ditulis</title></rect>
@@ -266,8 +266,8 @@
 <rect x="309.48" y="462.09" width="22.04" height="21.13" fill="#db61a2"><title>Mutasi Berkas RM: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
 <rect x="332.51" y="462.09" width="22.04" height="21.13" fill="#db61a2"><title>Pengaduan/Chat: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
 </g>
-<g><title>L · Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes &amp; Pihak Ke 3 · 36/183</title><rect x="8" y="490.22" width="349.55" height="281.78" fill="#161b22"/>
-<text x="11" y="502.22" font-size="11" fill="#fff">L 36/183</text>
+<g><title>L · Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes &amp; Pihak Ke 3 · 42/183</title><rect x="8" y="490.22" width="349.55" height="281.78" fill="#161b22"/>
+<text x="11" y="502.22" font-size="11" fill="#fff">L 42/183</text>
 <rect x="10" y="506.22" width="22.04" height="19.29" fill="#2ea043"><title>Cek No.Kartu VClaim: semua tabel yang ditulis Khanza juga ditulis</title></rect>
 <rect x="33.04" y="506.22" width="22.04" height="19.29" fill="#2ea043"><title>Cek NIK VClaim: semua tabel yang ditulis Khanza juga ditulis</title></rect>
 <rect x="56.07" y="506.22" width="22.04" height="19.29" fill="#2ea043"><title>Cek No.Rujukan PCare di VClaim: semua tabel yang ditulis Khanza juga ditulis</title></rect>
@@ -282,122 +282,122 @@
 <rect x="263.4" y="506.22" width="22.04" height="19.29" fill="#2ea043"><title>Surat Kontrol VClaim: semua tabel yang ditulis Khanza juga ditulis</title></rect>
 <rect x="286.44" y="506.22" width="22.04" height="19.29" fill="#2ea043"><title>Surat PRI VClaim: semua tabel yang ditulis Khanza juga ditulis</title></rect>
 <rect x="309.48" y="506.22" width="22.04" height="19.29" fill="#2ea043"><title>Rujukan Khusus VClaim: semua tabel yang ditulis Khanza juga ditulis</title></rect>
-<rect x="332.51" y="506.22" width="22.04" height="19.29" fill="#1f6feb"><title>Riwayat Rujukan PCare di VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
-<rect x="10" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Riwayat Rujukan RS di VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
-<rect x="33.04" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Tanggal Rujukan di VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
-<rect x="56.07" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Diagnosa VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
-<rect x="79.11" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Poli VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
-<rect x="102.15" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Faskes VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
-<rect x="125.18" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Prosedur VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
-<rect x="148.22" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Dokter VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
-<rect x="171.26" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Dokter DPJP VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
-<rect x="194.29" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Diagnosa PRB VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
-<rect x="217.33" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Obat PRB VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
-<rect x="240.37" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Potensi PRB di VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
-<rect x="263.4" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Cek Nomor SEP: tampilan: semua tabel Khanza dibaca</title></rect>
-<rect x="286.44" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Monitoring Verifikasi Klaim BPJS: tampilan: semua tabel Khanza dibaca</title></rect>
-<rect x="309.48" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Suplesi Jasa Raharja di VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
-<rect x="332.51" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Data Induk Kecelakaan VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
-<rect x="10" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Data SEP Internal VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
-<rect x="33.04" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Klaim Jaminan Jasa Raharja VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
-<rect x="56.07" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Pasien Finger Print VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
-<rect x="79.11" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Poli HFIS: tampilan: semua tabel Khanza dibaca</title></rect>
-<rect x="102.15" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Dokter HFIS: tampilan: semua tabel Khanza dibaca</title></rect>
-<rect x="125.18" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Jadwal HFIS: tampilan: semua tabel Khanza dibaca</title></rect>
-<rect x="148.22" y="546.8" width="22.04" height="19.29" fill="#db61a2"><title>Histori Pelayanan BPJS: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
-<rect x="171.26" y="546.8" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Kelas Rawat VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
-<rect x="194.29" y="546.8" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Spesialistik VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
-<rect x="217.33" y="546.8" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Ruang Rawat VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
-<rect x="240.37" y="546.8" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Cara Keluar VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
-<rect x="263.4" y="546.8" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Pasca Pulang VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
-<rect x="286.44" y="546.8" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Propinsi VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
-<rect x="309.48" y="546.8" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Kabupaten VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
-<rect x="332.51" y="546.8" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Kecamatan VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
-<rect x="10" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Cek SKDP VClaim: belum ada layar</title></rect>
-<rect x="33.04" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Task ID Mobile JKN: belum ada layar</title></rect>
-<rect x="56.07" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Antrean Per Tanggal Mobile JKN: belum ada layar</title></rect>
-<rect x="79.11" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Referensi DPHO Apotek BPJS: belum ada layar</title></rect>
-<rect x="102.15" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Referensi Poli Apotek BPJS: belum ada layar</title></rect>
-<rect x="125.18" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Referensi Faskes Apotek BPJS: belum ada layar</title></rect>
-<rect x="148.22" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Referensi Spesialistik Apotek BPJS: belum ada layar</title></rect>
-<rect x="171.26" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Referensi Setting PPK Apotek BPJS: belum ada layar</title></rect>
-<rect x="194.29" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Referensi Obat Apotek BPJS: belum ada layar</title></rect>
-<rect x="217.33" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Mapping Obat Apotek BPJS: belum ada layar</title></rect>
-<rect x="240.37" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Pencarian SEP Apotek BPJS: belum ada layar</title></rect>
-<rect x="263.4" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Monitoring Klaim Apotek BPJS: belum ada layar</title></rect>
-<rect x="286.44" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Daftar Pelayanan Obat Apotek BPJS: belum ada layar</title></rect>
-<rect x="309.48" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Riwayat Pelayanan Obat Apotek BPJS: belum ada layar</title></rect>
-<rect x="332.51" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Rekap Peserta PRB Apotek BPJS: belum ada layar</title></rect>
-<rect x="10" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Resep Obat Apotek BPJS: belum ada layar</title></rect>
-<rect x="33.04" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Obat ApOL Apotek BPJS: belum ada layar</title></rect>
-<rect x="56.07" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Permintaan Resep Iterasi Apotek BPJS: belum ada layar</title></rect>
-<rect x="79.11" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Mapping Prosedur Smart Klaim BPJS: belum ada layar</title></rect>
-<rect x="102.15" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Mapping Penyakit Smart Klaim BPJS: belum ada layar</title></rect>
-<rect x="125.18" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Kirim FHIR Smart Klaim BPJS: belum ada layar</title></rect>
-<rect x="148.22" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Riwayat Perawatan ICare BPJS: belum ada layar</title></rect>
-<rect x="171.26" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Reklasifikasi Ralan: belum ada layar</title></rect>
-<rect x="194.29" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Reklasifikasi Ranap: belum ada layar</title></rect>
-<rect x="217.33" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Referensi Kamar Aplicare: belum ada layar</title></rect>
-<rect x="240.37" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Ketersediaan Kamar Aplicare: belum ada layar</title></rect>
-<rect x="263.4" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Coder NIK INACBG: belum ada layar</title></rect>
-<rect x="286.44" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Klaim Baru Otomatis INACBG: belum ada layar</title></rect>
-<rect x="309.48" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Klaim Baru Manual INACBG: belum ada layar</title></rect>
-<rect x="332.51" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Klaim Baru Manual INACBG 2: belum ada layar</title></rect>
-<rect x="10" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Referensi Ruang Rawat Inhealth: belum ada layar</title></rect>
-<rect x="33.04" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Referensi Poli Inhealth: belum ada layar</title></rect>
-<rect x="56.07" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Mapping Poli Inhealth: belum ada layar</title></rect>
-<rect x="79.11" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Mapping Dokter Inhealth: belum ada layar</title></rect>
-<rect x="102.15" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Tarif Ralan Inhealth: belum ada layar</title></rect>
-<rect x="125.18" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Tarif Ranap Inhealth: belum ada layar</title></rect>
-<rect x="148.22" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Tarif Radiologi Inhealth: belum ada layar</title></rect>
-<rect x="171.26" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Tarif Laborat Inhealth: belum ada layar</title></rect>
-<rect x="194.29" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Tarif Operasi Inhealth: belum ada layar</title></rect>
-<rect x="217.33" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Referensi Faskes Inhealth: belum ada layar</title></rect>
-<rect x="240.37" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Cek Eligibilitas Inhealth: belum ada layar</title></rect>
-<rect x="263.4" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Data Bridging SJP Inhealth: belum ada layar</title></rect>
-<rect x="286.44" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Tagihan Inhealth: belum ada layar</title></rect>
-<rect x="309.48" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Referensi Diagnosa PCare: belum ada layar</title></rect>
-<rect x="332.51" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Referensi Kesadaran PCare: belum ada layar</title></rect>
-<rect x="10" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Dokter PCare: belum ada layar</title></rect>
-<rect x="33.04" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Poli PCare: belum ada layar</title></rect>
-<rect x="56.07" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Provider PCare: belum ada layar</title></rect>
-<rect x="79.11" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Stts Pulang PCare: belum ada layar</title></rect>
-<rect x="102.15" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Spesialis PCare: belum ada layar</title></rect>
-<rect x="125.18" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Subspesialis PCare: belum ada layar</title></rect>
-<rect x="148.22" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Sarana PCare: belum ada layar</title></rect>
-<rect x="171.26" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Alergi PCare: belum ada layar</title></rect>
-<rect x="194.29" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Prognosa PCare: belum ada layar</title></rect>
-<rect x="217.33" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Khusus PCare: belum ada layar</title></rect>
-<rect x="240.37" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Obat PCare: belum ada layar</title></rect>
-<rect x="263.4" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Tindakan PCare: belum ada layar</title></rect>
-<rect x="286.44" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi TACC PCare: belum ada layar</title></rect>
-<rect x="309.48" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Faskes Subspesialis PCare: belum ada layar</title></rect>
-<rect x="332.51" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Faskes Alih Rawat PCare: belum ada layar</title></rect>
-<rect x="10" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Faskes Thalasemia &amp; Hemofili PCare: belum ada layar</title></rect>
-<rect x="33.04" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Mapping Obat PCare: belum ada layar</title></rect>
-<rect x="56.07" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Tarif Ralan PCare: belum ada layar</title></rect>
-<rect x="79.11" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Tarif Ranap PCare: belum ada layar</title></rect>
-<rect x="102.15" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Mapping Dokter PCare: belum ada layar</title></rect>
-<rect x="125.18" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Mapping Poli PCare: belum ada layar</title></rect>
-<rect x="148.22" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Club Prolanis PCare: belum ada layar</title></rect>
-<rect x="171.26" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Kegiatan Kelompok PCare: belum ada layar</title></rect>
-<rect x="194.29" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Peserta Keg Kelompok PCare: belum ada layar</title></rect>
-<rect x="217.33" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Cek No.Kartu PCare: belum ada layar</title></rect>
-<rect x="240.37" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Data Pendaftaran PCare: belum ada layar</title></rect>
-<rect x="263.4" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Cek Rujukan PCare: belum ada layar</title></rect>
-<rect x="286.44" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Pemberian Obat PCare: belum ada layar</title></rect>
-<rect x="309.48" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Pemberian Tindakan PCare: belum ada layar</title></rect>
-<rect x="332.51" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Referensi Faskes Sisrute: belum ada layar</title></rect>
-<rect x="10" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Referensi Alasan Rujuk Sisrute: belum ada layar</title></rect>
-<rect x="33.04" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Referensi Diagnosa Sisrute: belum ada layar</title></rect>
-<rect x="56.07" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Rujukan Masuk Sisrute: belum ada layar</title></rect>
-<rect x="79.11" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Rujukan Keluar Sisrute: belum ada layar</title></rect>
-<rect x="102.15" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Ketersediaan Kamar SIRANAP: belum ada layar</title></rect>
-<rect x="125.18" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Pasien Corona: belum ada layar</title></rect>
-<rect x="148.22" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Diagnosa Pasien Corona: belum ada layar</title></rect>
-<rect x="171.26" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Perawatan Pasien Corona: belum ada layar</title></rect>
-<rect x="194.29" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Referensi Pendaftaran Mobile JKN: belum ada layar</title></rect>
-<rect x="217.33" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Batal Pendaftaran Mobile JKN: belum ada layar</title></rect>
+<rect x="332.51" y="506.22" width="22.04" height="19.29" fill="#2ea043"><title>Ketersediaan Kamar Aplicare: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="10" y="526.51" width="22.04" height="19.29" fill="#2ea043"><title>Referensi Pendaftaran Mobile JKN: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="33.04" y="526.51" width="22.04" height="19.29" fill="#2ea043"><title>Batal Pendaftaran Mobile JKN: semua tabel yang ditulis Khanza juga ditulis</title></rect>
+<rect x="56.07" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Riwayat Rujukan PCare di VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="79.11" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Riwayat Rujukan RS di VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="102.15" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Tanggal Rujukan di VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="125.18" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Diagnosa VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="148.22" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Poli VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="171.26" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Faskes VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="194.29" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Prosedur VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="217.33" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Dokter VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="240.37" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Dokter DPJP VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="263.4" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Diagnosa PRB VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="286.44" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Obat PRB VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="309.48" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Potensi PRB di VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="332.51" y="526.51" width="22.04" height="19.29" fill="#1f6feb"><title>Cek Nomor SEP: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="10" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Monitoring Verifikasi Klaim BPJS: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="33.04" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Suplesi Jasa Raharja di VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="56.07" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Data Induk Kecelakaan VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="79.11" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Data SEP Internal VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="102.15" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Klaim Jaminan Jasa Raharja VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="125.18" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Pasien Finger Print VClaim: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="148.22" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Poli HFIS: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="171.26" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Dokter HFIS: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="194.29" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Jadwal HFIS: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="217.33" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Task ID Mobile JKN: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="240.37" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Antrean Per Tanggal Mobile JKN: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="263.4" y="546.8" width="22.04" height="19.29" fill="#1f6feb"><title>Referensi Kamar Aplicare: tampilan: semua tabel Khanza dibaca</title></rect>
+<rect x="286.44" y="546.8" width="22.04" height="19.29" fill="#db61a2"><title>Histori Pelayanan BPJS: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="309.48" y="546.8" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Kelas Rawat VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="332.51" y="546.8" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Spesialistik VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="10" y="567.09" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Ruang Rawat VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="33.04" y="567.09" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Cara Keluar VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="56.07" y="567.09" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Pasca Pulang VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="79.11" y="567.09" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Propinsi VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="102.15" y="567.09" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Kabupaten VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="125.18" y="567.09" width="22.04" height="19.29" fill="#db61a2"><title>Referensi Kecamatan VClaim: ada layar, tidak ada tabel untuk dibandingkan</title></rect>
+<rect x="148.22" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Cek SKDP VClaim: belum ada layar</title></rect>
+<rect x="171.26" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Referensi DPHO Apotek BPJS: belum ada layar</title></rect>
+<rect x="194.29" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Referensi Poli Apotek BPJS: belum ada layar</title></rect>
+<rect x="217.33" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Referensi Faskes Apotek BPJS: belum ada layar</title></rect>
+<rect x="240.37" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Referensi Spesialistik Apotek BPJS: belum ada layar</title></rect>
+<rect x="263.4" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Referensi Setting PPK Apotek BPJS: belum ada layar</title></rect>
+<rect x="286.44" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Referensi Obat Apotek BPJS: belum ada layar</title></rect>
+<rect x="309.48" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Mapping Obat Apotek BPJS: belum ada layar</title></rect>
+<rect x="332.51" y="567.09" width="22.04" height="19.29" fill="#484f58"><title>Pencarian SEP Apotek BPJS: belum ada layar</title></rect>
+<rect x="10" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Monitoring Klaim Apotek BPJS: belum ada layar</title></rect>
+<rect x="33.04" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Daftar Pelayanan Obat Apotek BPJS: belum ada layar</title></rect>
+<rect x="56.07" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Riwayat Pelayanan Obat Apotek BPJS: belum ada layar</title></rect>
+<rect x="79.11" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Rekap Peserta PRB Apotek BPJS: belum ada layar</title></rect>
+<rect x="102.15" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Resep Obat Apotek BPJS: belum ada layar</title></rect>
+<rect x="125.18" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Obat ApOL Apotek BPJS: belum ada layar</title></rect>
+<rect x="148.22" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Permintaan Resep Iterasi Apotek BPJS: belum ada layar</title></rect>
+<rect x="171.26" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Mapping Prosedur Smart Klaim BPJS: belum ada layar</title></rect>
+<rect x="194.29" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Mapping Penyakit Smart Klaim BPJS: belum ada layar</title></rect>
+<rect x="217.33" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Kirim FHIR Smart Klaim BPJS: belum ada layar</title></rect>
+<rect x="240.37" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Riwayat Perawatan ICare BPJS: belum ada layar</title></rect>
+<rect x="263.4" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Reklasifikasi Ralan: belum ada layar</title></rect>
+<rect x="286.44" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Reklasifikasi Ranap: belum ada layar</title></rect>
+<rect x="309.48" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Coder NIK INACBG: belum ada layar</title></rect>
+<rect x="332.51" y="587.38" width="22.04" height="19.29" fill="#484f58"><title>Klaim Baru Otomatis INACBG: belum ada layar</title></rect>
+<rect x="10" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Klaim Baru Manual INACBG: belum ada layar</title></rect>
+<rect x="33.04" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Klaim Baru Manual INACBG 2: belum ada layar</title></rect>
+<rect x="56.07" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Referensi Ruang Rawat Inhealth: belum ada layar</title></rect>
+<rect x="79.11" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Referensi Poli Inhealth: belum ada layar</title></rect>
+<rect x="102.15" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Mapping Poli Inhealth: belum ada layar</title></rect>
+<rect x="125.18" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Mapping Dokter Inhealth: belum ada layar</title></rect>
+<rect x="148.22" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Tarif Ralan Inhealth: belum ada layar</title></rect>
+<rect x="171.26" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Tarif Ranap Inhealth: belum ada layar</title></rect>
+<rect x="194.29" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Tarif Radiologi Inhealth: belum ada layar</title></rect>
+<rect x="217.33" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Tarif Laborat Inhealth: belum ada layar</title></rect>
+<rect x="240.37" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Tarif Operasi Inhealth: belum ada layar</title></rect>
+<rect x="263.4" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Referensi Faskes Inhealth: belum ada layar</title></rect>
+<rect x="286.44" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Cek Eligibilitas Inhealth: belum ada layar</title></rect>
+<rect x="309.48" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Data Bridging SJP Inhealth: belum ada layar</title></rect>
+<rect x="332.51" y="607.67" width="22.04" height="19.29" fill="#484f58"><title>Tagihan Inhealth: belum ada layar</title></rect>
+<rect x="10" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Diagnosa PCare: belum ada layar</title></rect>
+<rect x="33.04" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Kesadaran PCare: belum ada layar</title></rect>
+<rect x="56.07" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Dokter PCare: belum ada layar</title></rect>
+<rect x="79.11" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Poli PCare: belum ada layar</title></rect>
+<rect x="102.15" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Provider PCare: belum ada layar</title></rect>
+<rect x="125.18" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Stts Pulang PCare: belum ada layar</title></rect>
+<rect x="148.22" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Spesialis PCare: belum ada layar</title></rect>
+<rect x="171.26" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Subspesialis PCare: belum ada layar</title></rect>
+<rect x="194.29" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Sarana PCare: belum ada layar</title></rect>
+<rect x="217.33" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Alergi PCare: belum ada layar</title></rect>
+<rect x="240.37" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Prognosa PCare: belum ada layar</title></rect>
+<rect x="263.4" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Khusus PCare: belum ada layar</title></rect>
+<rect x="286.44" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Obat PCare: belum ada layar</title></rect>
+<rect x="309.48" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi Tindakan PCare: belum ada layar</title></rect>
+<rect x="332.51" y="627.96" width="22.04" height="19.29" fill="#484f58"><title>Referensi TACC PCare: belum ada layar</title></rect>
+<rect x="10" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Faskes Subspesialis PCare: belum ada layar</title></rect>
+<rect x="33.04" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Faskes Alih Rawat PCare: belum ada layar</title></rect>
+<rect x="56.07" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Faskes Thalasemia &amp; Hemofili PCare: belum ada layar</title></rect>
+<rect x="79.11" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Mapping Obat PCare: belum ada layar</title></rect>
+<rect x="102.15" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Tarif Ralan PCare: belum ada layar</title></rect>
+<rect x="125.18" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Tarif Ranap PCare: belum ada layar</title></rect>
+<rect x="148.22" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Mapping Dokter PCare: belum ada layar</title></rect>
+<rect x="171.26" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Mapping Poli PCare: belum ada layar</title></rect>
+<rect x="194.29" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Club Prolanis PCare: belum ada layar</title></rect>
+<rect x="217.33" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Kegiatan Kelompok PCare: belum ada layar</title></rect>
+<rect x="240.37" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Peserta Keg Kelompok PCare: belum ada layar</title></rect>
+<rect x="263.4" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Cek No.Kartu PCare: belum ada layar</title></rect>
+<rect x="286.44" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Data Pendaftaran PCare: belum ada layar</title></rect>
+<rect x="309.48" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Cek Rujukan PCare: belum ada layar</title></rect>
+<rect x="332.51" y="648.26" width="22.04" height="19.29" fill="#484f58"><title>Pemberian Obat PCare: belum ada layar</title></rect>
+<rect x="10" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Pemberian Tindakan PCare: belum ada layar</title></rect>
+<rect x="33.04" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Referensi Faskes Sisrute: belum ada layar</title></rect>
+<rect x="56.07" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Referensi Alasan Rujuk Sisrute: belum ada layar</title></rect>
+<rect x="79.11" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Referensi Diagnosa Sisrute: belum ada layar</title></rect>
+<rect x="102.15" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Rujukan Masuk Sisrute: belum ada layar</title></rect>
+<rect x="125.18" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Rujukan Keluar Sisrute: belum ada layar</title></rect>
+<rect x="148.22" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Ketersediaan Kamar SIRANAP: belum ada layar</title></rect>
+<rect x="171.26" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Pasien Corona: belum ada layar</title></rect>
+<rect x="194.29" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Diagnosa Pasien Corona: belum ada layar</title></rect>
+<rect x="217.33" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Perawatan Pasien Corona: belum ada layar</title></rect>
 <rect x="240.37" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Host To Host Bank Jateng: belum ada layar</title></rect>
 <rect x="263.4" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Host To Host Bank Jabar: belum ada layar</title></rect>
 <rect x="286.44" y="668.55" width="22.04" height="19.29" fill="#484f58"><title>Integrasi BRI API: belum ada layar</title></rect>

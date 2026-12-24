@@ -557,8 +557,8 @@ L	btnBPJSRujukanKhusus	Rujukan Khusus VClaim	OK	RujukanKhususView
 L	btnBPJSReferensiPoliHFIS	Referensi Poli HFIS	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIMOBILEJKN, CONSIDAPIMOBILEJKN, SECRETKEYAPIMOBILEJKN, USERKEYAPIMOBILEJKN. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
 L	btnBPJSReferensiDokterHFIS	Referensi Dokter HFIS	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIMOBILEJKN, CONSIDAPIMOBILEJKN, SECRETKEYAPIMOBILEJKN, USERKEYAPIMOBILEJKN. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
 L	btnBPJSReferensiJadwalHFIS	Referensi Jadwal HFIS	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIMOBILEJKN, CONSIDAPIMOBILEJKN, SECRETKEYAPIMOBILEJKN, USERKEYAPIMOBILEJKN. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
-L	btnBPJSTaskIDMobileJKN	Task ID Mobile JKN	DIALOG	Task ID Mobile JKN
-L	btnBPJSAntreanPerTanggalMobileJKN	Antrean Per Tanggal Mobile JKN	DIALOG	Antrean Per Tanggal Mobile JKN
+L	btnBPJSTaskIDMobileJKN	Task ID Mobile JKN	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIMOBILEJKN, CONSIDAPIMOBILEJKN, SECRETKEYAPIMOBILEJKN, USERKEYAPIMOBILEJKN. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnBPJSAntreanPerTanggalMobileJKN	Antrean Per Tanggal Mobile JKN	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIMOBILEJKN, CONSIDAPIMOBILEJKN, SECRETKEYAPIMOBILEJKN, USERKEYAPIMOBILEJKN. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
 L	btnBPJSReferensiDPHOApotek	Referensi DPHO Apotek BPJS	DIALOG	Referensi DPHO Apotek BPJS
 L	btnBPJSReferensiPoliApotek	Referensi Poli Apotek BPJS	DIALOG	Referensi Poli Apotek BPJS
 L	btnBPJSReferensiFaskesApotek	Referensi Faskes Apotek BPJS	DIALOG	Referensi Faskes Apotek BPJS
@@ -580,8 +580,8 @@ L	btnKirimFHIRSmartKlaimBPJS	Kirim FHIR Smart Klaim BPJS	DIALOG	Kirim FHIR Smart
 L	btnRiwayatPerawatanICare	Riwayat Perawatan ICare BPJS	DIALOG	Riwayat Perawatan ICare BPJS
 L	btnReklasifikasiRalan	Reklasifikasi Ralan	DIALOG	Reklasifikasi Ralan
 L	btnReklasifikasiRanap	Reklasifikasi Ranap	DIALOG	Reklasifikasi Ranap
-L	btnAplicareReferensiKamar	Referensi Kamar Aplicare	DIALOG	Referensi Kamar Aplicare
-L	btnAplicareKetersediaanKamar	Ketersediaan Kamar Aplicare	DIALOG	Ketersediaan Kamar Aplicare
+L	btnAplicareReferensiKamar	Referensi Kamar Aplicare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIAPLICARE, CONSIDAPIAPLICARE, SECRETKEYAPIAPLICARE, USERKEYAPIAPLICARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnAplicareKetersediaanKamar	Ketersediaan Kamar Aplicare	OK	AplicareKamarView
 L	btnInaCBGCoderNIK	Coder NIK INACBG	DIALOG	Coder NIK INACBG
 L	btnInaCBGKlaimBaruOtomatis	Klaim Baru Otomatis INACBG	DIALOG	Klaim Baru Otomatis INACBG
 L	btnInaCBGKlaimBaruManual	Klaim Baru Manual INACBG	DIALOG	Klaim Baru Manual INACBG
@@ -639,8 +639,8 @@ L	btnSiranapKetersediaanKamar	Ketersediaan Kamar SIRANAP	DIALOG	Ketersediaan Kam
 L	btnPasienCorona	Pasien Corona	DIALOG	Pasien Corona
 L	btnDiagnosaPasienCorona	Diagnosa Pasien Corona	DIALOG	Diagnosa Pasien Corona
 L	btnPerawatanPasienCorona	Perawatan Pasien Corona	DIALOG	Perawatan Pasien Corona
-L	btnReferensiPendaftaranMobileJKN	Referensi Pendaftaran Mobile JKN	DIALOG	Referensi Pendaftaran Mobile JKN
-L	btnBatalPendaftaranMobileJKN	Batal Pendaftaran Mobile JKN	DIALOG	Batal Pendaftaran Mobile JKN
+L	btnReferensiPendaftaranMobileJKN	Referensi Pendaftaran Mobile JKN	OK	MobileJknView
+L	btnBatalPendaftaranMobileJKN	Batal Pendaftaran Mobile JKN	OK	MobileJknView
 L	btnAkunRekeningHtHBankJateng	Host To Host Bank Jateng	DIALOG	Host To Host Bank Jateng
 L	btnAkunRekeningHtHBankJabar	Host To Host Bank Jabar	DIALOG	Host To Host Bank Jabar
 L	btnIntegrasiBRIApi	Integrasi BRI API	DIALOG	Integrasi BRI API

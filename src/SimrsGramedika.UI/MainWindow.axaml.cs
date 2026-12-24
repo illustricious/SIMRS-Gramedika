@@ -453,6 +453,30 @@ public partial class MainWindow : Window
             return;
         }
 
+        if (key == "btnReferensiPendaftaranMobileJKN" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.MobileJknView(Modules.Bridging.HalamanJkn.Pendaftaran));
+            return;
+        }
+
+        if (key == "btnBatalPendaftaranMobileJKN" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.MobileJknView(Modules.Bridging.HalamanJkn.Pembatalan));
+            return;
+        }
+
+        if (key == "btnBPJSTaskIDMobileJKN" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.MobileJknView(Modules.Bridging.HalamanJkn.TaskId));
+            return;
+        }
+
+        if (key == "btnAplicareKetersediaanKamar" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.AplicareKamarView());
+            return;
+        }
+
         // [L] Bridging BPJS: layar baca saja (cek peserta, rujukan, referensi, monitoring).
         if (SimrsGramedika.Data.Bridging.BpjsSpecs.Tiles.TryGetValue(key, out var bpjs))
         {

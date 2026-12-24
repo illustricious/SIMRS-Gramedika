@@ -30,6 +30,9 @@ Gramedika membacanya dari impor `database.xml` di Pengaturan Koneksi, lalu menyi
 
 - Mapping Poli VClaim dan Mapping Dokter DPJP VClaim (`MappingBpjsView`), Rujukan Khusus VClaim (`RujukanKhususView`, juga dari Data Rujukan Keluar), Monitoring Verifikasi Klaim (`MonitoringKlaimView`).
 
+- Antrean Mobile JKN: Antrean Per Tanggal, Task ID, Referensi Pendaftaran, dan Batal Pendaftaran (`MobileJknView`); Referensi Kamar Aplicare.
+- Ketersediaan Kamar Aplicare (`AplicareKamarView`): simpan, ganti, hapus, hitung dari kamar. Buat, ubah, dan hapus dikirim ke Aplicare; perubahan lokal hanya disimpan bila diterima.
+
 ## SEP: supaya tidak ganda atau hilang
 
 1. Data dicoba simpan ke `bridging_sep` lalu dibatalkan. Bila database menolak, BPJS tidak dihubungi.
@@ -62,6 +65,8 @@ Bila `ADDANTRIANAPIMOBILEJKN=yes` di `database.xml`, antrean onsite Mobile JKN d
 - Cetak surat rujukan dan rujuk balik memuat isi laporan Khanza, tata letaknya tidak sama persis.
 - Rujukan khusus: hanya untuk No.Rujukan yang ada di Data Rujukan Keluar (dicek sebelum dikirim ke BPJS); tanpa prosedur dikirim daftar kosong (Khanza mengirim JSON tidak sah); Hapus juga membuang baris utamanya (Khanza menyisakannya).
 - Mapping: satu kode poli VClaim hanya untuk satu unit RS, ditolak dengan pesan sebelum menyentuh database.
+- Pembagian dengan service Rust (`bridging-rust`): antrean, task ID, dan pembatalan dikirim Rust. Tombol Batal di sini hanya menulis `referensi_mobilejkn_bpjs_batal` berstatus `Belum`. Untuk Aplicare, Rust hanya mengirim `update` (tiap 15 menit); buat dan hapus kamar dikirim dari layar ini.
+- Antrean Per Tanggal menampilkan satu tanggal per pencarian; Task ID dibatasi 500 kunjungan.
 - Antrean memakai jadwal pada tanggal SEP; Khanza memakai hari ini.
 - Klaim Jasa Raharja: Khanza mengisi 19 nilai untuk 18 judul kolom sehingga isinya bergeser sejak Diagnosa. Di sini kolom Poli diberi judul sendiri.
 
@@ -78,5 +83,5 @@ Bila `ADDANTRIANAPIMOBILEJKN=yes` di `database.xml`, antrean onsite Mobile JKN d
 1. Coba layar baca dengan kredensial rumah sakit (perlu persetujuan pemilik sistem), mulai dari referensi poli.
 2. Coba SEP di lingkungan uji (development) BPJS sebelum dipakai untuk pasien.
 3. Sisa menu VClaim di layar SEP (SEP Apotek, klaim Jasa Raharja perlu kredensial).
-4. Antrean Mobile JKN lainnya (batal, status) dan task ID. Service Java yang masih berjalan harus dimatikan per modul agar tidak mengirim ganda ([recon](BRIDGING_RECON.md)).
-5. Aplicare, Apotek BPJS, ICare, lalu PCare, INA-CBG, Sisrute dan SIRS sesuai kebutuhan rumah sakit.
+4. Antrean Mobile JKN dan task ID tetap dikirim service Rust; jangan dibuat ulang di sini. Service Java yang masih berjalan harus dimatikan per modul agar tidak mengirim ganda ([recon](BRIDGING_RECON.md)).
+5. Apotek BPJS, ICare, lalu PCare, INA-CBG, Sisrute dan SIRS sesuai kebutuhan rumah sakit.
