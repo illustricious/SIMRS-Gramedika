@@ -7,8 +7,8 @@
         Legacy DlgCariPermintaanLab / ...PA / ...MB: "Data Permintaan Laboratorium ..." —
         Rawat Jalan / Rawat Inap tabs, each with "Data Permintaan" and "Detail Permintaan"
         views. Grids are built in code (columns differ per category: PA has the specimen
-        columns, PK/MB have the template-item detail). LIS bridging buttons (LICA, Sysmex,
-        ELIMS, ...) and barcode/lembar printing are not ported.
+        columns, PK/MB have the template-item detail). LIS bridging (PK only, as in legacy) sits under the
+        "Bridging LIS" button. Barcode/lembar printing is not ported.
     -->
     <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" Margin="16,12">
         <Border Grid.Row="0" Classes="tegasHeading" Margin="0,0,0,6">
@@ -95,6 +95,7 @@
                 <Button Content="Hapus" Click="OnHapusClick" />
                 <Button Content="Sampel" Click="OnSampelClick" />
                 <Button Content="Hasil" Click="OnHasilClick" />
+                <Button Name="LisButton" Content="Bridging LIS" />
                 <Button Content="Semua" Click="OnSemuaClick" />
                 <Button Content="Cetak" Click="OnCetakClick" />
                 <TextBlock Name="RecordText" Text="Record : 0" VerticalAlignment="Center" Margin="12,0,0,0" />

@@ -97,6 +97,29 @@ public sealed class RegistrasiGabungService(DatabaseSettings settings, Authentic
         await db.CountAsync("SELECT COUNT(*) FROM billing WHERE no_rawat=@p0", noRawat) > 0
         || await db.CountAsync("SELECT COUNT(*) FROM reg_periksa WHERE no_rawat=@p0 AND stts='Batal'", noRawat) > 0;
 
+    /// <summary>
+    /// Sequel.bentrokNoRawat: tabel yang kunci utamanya memuat no_rawat dan sudah berisi baris berkunci sama di kedua kunjungan.
+    /// </summary>
+    private static async Task<List<string>> BentrokAsync(Db db, string sumber, string tujuan)
+    {
+        // Khanza menggabungkan key_column_usage dengan dirinya sendiri; di MariaDB itu bisa lebih dari 30 detik, jadi dibaca sekali.
+        var kunci = await db.QueryAsync(
+            "SELECT table_name t,column_name c,constraint_name n,referenced_table_name rt,referenced_column_name rc FROM information_schema.key_column_usage WHERE table_schema=DATABASE()");
+        var berelasi = kunci.Where(r => r.S("rt") == "reg_periksa" && r.S("rc") == "no_rawat" && r.S("c") == "no_rawat").Select(r => r.S("t"))
+            .Where(t => !t.StartsWith("satu_sehat", StringComparison.Ordinal) && !t.StartsWith("referensi_mobilejkn", StringComparison.Ordinal) &&
+                t is not ("diagnosa_pasien" or "prosedur_pasien" or "dpjp_ranap" or "rujukan_internal_poli"))
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var bentrok = new List<string>();
+        foreach (var tabel in kunci.Where(r => r.S("n") == "PRIMARY" && berelasi.Contains(r.S("t"))).GroupBy(r => r.S("t")).OrderBy(g => g.Key))
+        {
+            if (tabel.All(r => r.S("c") != "no_rawat")) continue;
+            var syarat = string.Concat(tabel.Where(r => r.S("c") != "no_rawat").Select(r => $" AND b.`{r.S("c")}`=l.`{r.S("c")}`"));
+            if (await db.CountAsync($"SELECT COUNT(*) FROM `{tabel.Key}` l JOIN `{tabel.Key}` b ON b.no_rawat=@p1{syarat} WHERE l.no_rawat=@p0", sumber, tujuan) > 0)
+                bentrok.Add(tabel.Key.Replace('_', ' '));
+        }
+        return bentrok;
+    }
+
     /// <summary>Syarat penggabungan dan apakah sumber perlu konfirmasi tambahan. Melempar bila tidak boleh digabung.</summary>
     public async Task<PeriksaGabungNoRawat> PeriksaAsync(string noRawatSumber, string noRawatTujuan)
     {
@@ -115,6 +138,10 @@ public sealed class RegistrasiGabungService(DatabaseSettings settings, Authentic
             ?? throw new InvalidOperationException("Registrasi tujuan tidak ditemukan.");
         if (await TerverifikasiAsync(db, tujuan)) throw new InvalidOperationException("Data billing sudah terverifikasi..!!");
         if (s.S("no_rkm_medis") != t.S("no_rkm_medis")) throw new InvalidOperationException("Tidak bisa digabung karena No.RM berbeda");
+        var bentrok = await BentrokAsync(db, sumber, tujuan);
+        if (bentrok.Count > 0)
+            throw new InvalidOperationException("Tidak bisa digabung, data berikut sudah ada di kedua No.Rawat: " + string.Join(", ", bentrok) +
+                ". Hapus salah satunya dulu, lalu gabungkan kembali.");
         return new PeriksaGabungNoRawat(await TerverifikasiAsync(db, sumber));
     }
 

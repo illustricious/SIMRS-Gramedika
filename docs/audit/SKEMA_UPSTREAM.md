@@ -59,3 +59,19 @@ Celah 1 dan 2 di atas sudah ditangani.
 Berbeda dari Java: catatan dan alergi pasien disimpan dalam satu transaksi (Java menyimpannya terpisah dan mengabaikan kegagalan).
 
 Belum: penilaian awal keperawatan dan hemodialisa (Gramedika belum punya input-nya), klik UI, dan uji berdampingan dengan klien Java.
+
+## Acuan dipindahkan ke `ea9d85c` (24 Desember 2026)
+
+`docs/audit/schema_sik.sql` sekarang mengikuti `sik.sql` upstream `ea9d85c` (155 commit sesudah `6da4e15`): 60 tabel baru, tidak ada tabel atau kolom yang hilang.
+
+Perubahan perilaku yang sudah diikuti:
+
+- Gabung No. Rawat ditolak bila kedua kunjungan sudah berisi data berkunci sama (`Sequel.bentrokNoRawat`).
+- Keseimbangan jurnal dibandingkan sampai pecahan (dulu dipotong ke bilangan bulat).
+- Pilihan form baru: kesadaran Somnolen/Sopor/Koma pada enam penilaian medis ralan, pilihan `-` pada MCU, skor MNA butir D menjadi 2, ejaan tanpa spasi depan. Database lama tetap diterima.
+
+Belum:
+
+- Fitur baru upstream: PCRA/ICRA, asesmen keperawatan intensif, USG kepala/mammae/testis, spirometri, MESO, medis gigi dan mulut, profil ringkas ralan, odontogram, dua surat IGD.
+- Batas panjang isian lain yang diperlebar (selain alergi penilaian medis) masih memakai batas lama.
+- Perubahan Java dibandingkan lewat teks SQL, bukan dibaca baris per baris; perbaikan di luar SQL bisa terlewat.

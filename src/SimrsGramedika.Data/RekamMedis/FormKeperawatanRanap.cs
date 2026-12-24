@@ -88,7 +88,7 @@ public static class FormKeperawatanRanap
             new("pemeriksaan_gastrointestinal_lidah_keterangan", "Gastrointestinal Lidah Keterangan", Maks: 50),
             new("pemeriksaan_gastrointestinal_tenggorokan", "Gastrointestinal Tenggorokan", Pilihan: ["TAK", "Gangguan Menelan", "Sakit Menelan", "Lain-lain"]),
             new("pemeriksaan_gastrointestinal_tenggorokan_keterangan", "Gastrointestinal Tenggorokan Keterangan", Maks: 50),
-            new("pemeriksaan_gastrointestinal_abdomen", "Gastrointestinal Abdomen", Pilihan: ["Supel", "Asictes", " Tegang", "Nyeri Tekan/Lepas", "Lain-lain"]),
+            new("pemeriksaan_gastrointestinal_abdomen", "Gastrointestinal Abdomen", Pilihan: ["Supel", "Asictes", "Tegang", "Nyeri Tekan/Lepas", "Lain-lain"]),
             new("pemeriksaan_gastrointestinal_abdomen_keterangan", "Gastrointestinal Abdomen Keterangan", Maks: 50),
             new("pemeriksaan_gastrointestinal_peistatik_usus", "Gastrointestinal Peistatik Usus", Pilihan: ["TAK", "Tidak Ada Bising Usus", "Hiperistaltik"]),
             new("pemeriksaan_gastrointestinal_anus", "Gastrointestinal Anus", Pilihan: ["TAK", "Atresia Ani"]),

@@ -127,6 +127,21 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
     /// <summary>Akun ini tidak boleh memilih tanggal dan jam catatan.</summary>
     public bool TanggalTerkunci => form.IkutKunciTanggal && KunciTanggal.Aktif(settings, user.IsAdminUtama);
 
+    private async Task<Dictionary<string, HashSet<string>>> EnumDbAsync(Db db) => (await db.QueryAsync(
+            "SELECT COLUMN_NAME k,COLUMN_TYPE t FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=@p0 AND DATA_TYPE='enum'",
+            form.Tabel))
+        .ToDictionary(r => r.S("k"), r => System.Text.RegularExpressions.Regex.Matches(r.S("t"), "'((?:[^']|'')*)'")
+            .Select(m => m.Groups[1].Value.Replace("''", "'")).ToHashSet(StringComparer.Ordinal), StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Database yang belum di-upgrade masih memakai ejaan atau skor lama; simpan dalam bentuk yang diterimanya.</summary>
+    private string SesuaiDatabase(string kolom, string teks, HashSet<string> diterima)
+    {
+        if (diterima.Contains(teks)) return teks;
+        if (diterima.Contains(" " + teks)) return " " + teks;
+        // MNA butir D: skor "tidak" adalah 2; skema lama hanya menerima 1.
+        return form.Tabel == "skrining_nutrisi_lansia" && kolom == "nilai4" && teks == "2" && diterima.Contains("1") ? "1" : teks;
+    }
+
     public Task SimpanAsync(DateTime waktu, string pemilik, IReadOnlyDictionary<string, string> isi,
         IReadOnlyCollection<string>? masalahMpp = null, IReadOnlyDictionary<string, IReadOnlyCollection<string>>? kodeRincian = null) =>
         TulisAsync(null, waktu, pemilik, isi, masalahMpp, kodeRincian);
@@ -148,6 +163,7 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
         waktu = await KunciTanggal.WaktuAsync(db, TanggalTerkunci, waktu, lama?.Waktu);
         var kunjungan = await KunjunganAsync(db);
         var maksAlergi = KolomAlergi is { } alergi ? await MaksKolomAsync(db, alergi) : 0;
+        var enumDb = await EnumDbAsync(db);
         var nilai = Periksa(isi, lama, kunjungan, maksAlergi);
         if (pemilik.Length == 0) throw new InvalidOperationException($"Pilih {form.SebutanPemilik} terlebih dahulu.");
         await NamaPemilikAsync(db, pemilik);
@@ -192,6 +208,7 @@ public sealed class FormKlinisService(DatabaseSettings settings, AuthenticatedUs
                     : DateOnly.ParseExact(teks, "yyyy-MM-dd", CultureInfo.InvariantCulture));
                 continue;
             }
+            if (teks.Length > 0 && enumDb.TryGetValue(isian.Kolom, out var diterima)) teks = SesuaiDatabase(isian.Kolom, teks, diterima);
             // Pilihan dan angka hitungan yang kosong disimpan NULL; teks kosong tetap string kosong seperti Khanza.
             args.Add(teks.Length == 0 && isian.KosongSebagaiNull &&
                 (isian.Pilihan is not null || isian.Otomatis || isian.LookupSql is not null) ? null : teks);

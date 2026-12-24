@@ -170,6 +170,30 @@ public partial class PeriksaLabFormView : UserControl
         await LoadVisitAsync(noRawat, string.IsNullOrWhiteSpace(noOrder) ? null : noOrder);
     }
 
+    /// <summary>Isi hasil dari LIS; hanya item yang ada hasilnya yang dicentang. Belum menyimpan.</summary>
+    public async System.Threading.Tasks.Task IsiDariLisAsync(SimrsGramedika.Data.Bridging.Lis lis, string noOrder)
+    {
+        var nama = SimrsGramedika.Data.Bridging.LisLabService.Nama(lis);
+        try
+        {
+            var hasil = await new SimrsGramedika.Data.Bridging.LisLabService(DatabaseSettings.Load()).HasilAsync(lis, noOrder);
+            var terisi = 0;
+            foreach (var row in _detail.Where(d => d.IsItem && d.Template is not null))
+            {
+                if (hasil.TryGetValue(SimrsGramedika.Data.Bridging.LisLabService.Kunci(lis, row.Template!.IdTemplate, row.Template.Pemeriksaan), out var h))
+                {
+                    (row.Hasil, row.NilaiRujukan, row.Keterangan, row.Dipilih) = (h.Nilai, h.NilaiRujukan, h.Keterangan, true);
+                    terisi++;
+                }
+                else row.Dipilih = false;
+            }
+            RecalcTotal();
+            ShowStatus(terisi == 0 ? $"Belum ada hasil di {nama} untuk permintaan {noOrder}."
+                : $"{terisi} hasil diambil dari {nama}. Periksa lalu tekan Simpan.", isError: terisi == 0);
+        }
+        catch (Exception ex) { ShowStatus($"Gagal mengambil hasil {nama}: {ex.Message}", isError: true); }
+    }
+
     private async System.Threading.Tasks.Task LoadVisitAsync(string noRawat, string? noOrder)
     {
         try

@@ -1242,7 +1242,7 @@ internal static class FormSkrining
         skor: [("sg1", "nilai1", ["0", "1", "2"]),
             ("sg2", "nilai2", ["0", "1", "2", "3"]),
             ("sg3", "nilai3", ["0", "1", "2"]),
-            ("sg4", "nilai4", ["0", "1"]),
+            ("sg4", "nilai4", ["0", "2"]),
             ("sg5", "nilai5", ["0", "1", "2"])],
         lanjut: isi =>
         {

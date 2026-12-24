@@ -75,6 +75,7 @@ dokumen audit.
 | Logistik non medis dan dapur | Stok opname, pengeluaran, pembelian, penerimaan, retur, hibah, pemesanan, permintaan |
 | Toko dan koperasi | Penjualan tunai dan kredit, retur, pembelian, pemesanan, penerimaan, stok opname |
 | Bridging BPJS | SEP, surat kontrol, SPRI, rujukan, PRB, mapping, monitoring klaim, referensi Apotek dan PCare, pendaftaran PCare (belum diuji ke server asli) |
+| LIS dan RIS | LICA, Sysmex, ELIMS, TERAS, MEDQLAB, SMARTLAB, SOFTMEDIX, VANSLAB, SLIMS, RIS FUJI, dan RIS Care Stream (belum diuji ke alat atau server asli) |
 
 Klik kanan baris pasien membuka menu yang disaring menurut hak akses Khanza. Laporan bisa diekspor ke CSV atau PDF berkop. Surat
 rujukan, surat sakit, dan resume rawat jalan memuat kode QR dokter seperti Khanza, **bukan** tanda tangan elektronik tersertifikasi.

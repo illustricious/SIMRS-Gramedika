@@ -1475,7 +1475,7 @@ public partial class MainWindow : Window
         view.BackRequested += (_, _) => ShowPage(Page.Menu);
         view.PatientMenuRequested += async (_, request) => await HandlePatientMenuAsync(request);
         view.HasilRequested += async (_, req) =>
-            await OpenPeriksaLabFormAsync(req.Category, req.NoRawat, req.NoOrder, () => OpenPermintaanLabAsync(req.Category));
+            await OpenPeriksaLabFormAsync(req.Category, req.NoRawat, req.NoOrder, () => OpenPermintaanLabAsync(req.Category), req.AmbilDari);
 
         this.FindControl<ContentControl>("PageHost")!.Content = view;
         ShowPage(Page.Feature);
@@ -1496,7 +1496,8 @@ public partial class MainWindow : Window
     }
 
     private async System.Threading.Tasks.Task OpenPeriksaLabFormAsync(
-        SimrsGramedika.Data.LabCategory category, string? noRawat, string? noOrder, Func<System.Threading.Tasks.Task> back)
+        SimrsGramedika.Data.LabCategory category, string? noRawat, string? noOrder, Func<System.Threading.Tasks.Task> back,
+        SimrsGramedika.Data.Bridging.Lis? ambilDari = null)
     {
         var view = new Modules.Laboratorium.PeriksaLabFormView(category);
         view.BackRequested += async (_, _) => await back();
@@ -1506,6 +1507,7 @@ public partial class MainWindow : Window
         ShowPage(Page.Feature);
         if (noRawat is not null) await view.PrefillAsync(noRawat, noOrder);
         else await view.ReloadAsync();
+        if (ambilDari is { } lis && noOrder is not null) await view.IsiDariLisAsync(lis, noOrder);
     }
 
     private async System.Threading.Tasks.Task OpenRadiologiMenuAsync()
@@ -1538,7 +1540,7 @@ public partial class MainWindow : Window
         view.BackRequested += (_, _) => ShowPage(Page.Menu);
         view.PatientMenuRequested += async (_, request) => await HandlePatientMenuAsync(request);
         view.HasilRequested += async (_, req) =>
-            await OpenPeriksaRadiologiFormAsync(req.NoRawat, req.NoOrder, OpenPermintaanRadiologiAsync);
+            await OpenPeriksaRadiologiFormAsync(req.NoRawat, req.NoOrder, OpenPermintaanRadiologiAsync, req.DariFuji);
 
         this.FindControl<ContentControl>("PageHost")!.Content = view;
         ShowPage(Page.Feature);
@@ -1559,7 +1561,7 @@ public partial class MainWindow : Window
     }
 
     private async System.Threading.Tasks.Task OpenPeriksaRadiologiFormAsync(
-        string? noRawat, string? noOrder, Func<System.Threading.Tasks.Task> back)
+        string? noRawat, string? noOrder, Func<System.Threading.Tasks.Task> back, bool dariFuji = false)
     {
         var view = new Modules.Radiologi.PeriksaRadiologiFormView();
         view.BackRequested += async (_, _) => await back();
@@ -1569,6 +1571,7 @@ public partial class MainWindow : Window
         ShowPage(Page.Feature);
         if (noRawat is not null) await view.PrefillAsync(noRawat, noOrder);
         else await view.ReloadAsync();
+        if (dariFuji && noOrder is not null) await view.IsiDariFujiAsync(noOrder);
     }
 
     private async System.Threading.Tasks.Task OpenIgdAsync()

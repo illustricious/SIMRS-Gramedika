@@ -9,7 +9,7 @@ using SimrsGramedika.UI.Modules.Shared;
 namespace SimrsGramedika.UI.Modules.Radiologi;
 
 /// <summary>Raised by the "Hasil" button — the parent opens the periksa radiologi (result entry) screen for this permintaan.</summary>
-public record RadiologiHasilRequest(string NoRawat, string NoOrder);
+public record RadiologiHasilRequest(string NoRawat, string NoOrder, bool DariFuji = false);
 
 public partial class PermintaanRadiologiListView : UserControl
 {
@@ -282,6 +282,35 @@ public partial class PermintaanRadiologiListView : UserControl
             CloseConfirm();
             ShowStatus($"Gagal: {ex.Message}", isError: true);
         }
+    }
+
+    private async void OnKirimFujiClick(object? sender, RoutedEventArgs e) => await KirimRisAsync("RIS FUJI", (s, no) => s.KirimFujiAsync(no));
+
+    private async void OnKirimCareStreamClick(object? sender, RoutedEventArgs e) =>
+        await KirimRisAsync("RIS Care Stream", (s, no) => s.KirimCareStreamAsync(no));
+
+    private async System.Threading.Tasks.Task KirimRisAsync(string nama,
+        Func<SimrsGramedika.Data.Bridging.RisRadiologiService, string, System.Threading.Tasks.Task> kirim)
+    {
+        var row = SelectedRow();
+        if (row is null)
+        {
+            ShowStatus("Maaf, silakan pilih data permintaan.", isError: true);
+            return;
+        }
+        try
+        {
+            await kirim(new SimrsGramedika.Data.Bridging.RisRadiologiService(DatabaseSettings.Load()), row.NoOrder);
+            ShowStatus($"Permintaan {row.NoOrder} terkirim ke {nama}.", isError: false);
+        }
+        catch (Exception ex) { ShowStatus($"Gagal mengirim ke {nama}: {ex.Message}", isError: true); }
+    }
+
+    private void OnAmbilFujiClick(object? sender, RoutedEventArgs e)
+    {
+        var row = SelectedRow();
+        if (row is null) ShowStatus("Maaf, silakan pilih data permintaan.", isError: true);
+        else HasilRequested?.Invoke(this, new RadiologiHasilRequest(row.NoRawat, row.NoOrder, DariFuji: true));
     }
 
     private void OnHasilClick(object? sender, RoutedEventArgs e)

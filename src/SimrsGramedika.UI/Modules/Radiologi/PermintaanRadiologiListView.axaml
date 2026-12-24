@@ -94,6 +94,15 @@
                 <Button Content="Hapus" Click="OnHapusClick" />
                 <Button Content="Sampel" Click="OnSampelClick" />
                 <Button Content="Hasil" Click="OnHasilClick" />
+                <Button Content="Bridging RIS">
+                    <Button.Flyout>
+                        <MenuFlyout Placement="Top">
+                            <MenuItem Header="Kirim Permintaan ke RIS FUJI" Click="OnKirimFujiClick" />
+                            <MenuItem Header="Ambil Hasil dari RIS FUJI" Click="OnAmbilFujiClick" />
+                            <MenuItem Header="Kirim Permintaan ke RIS Care Stream" Click="OnKirimCareStreamClick" />
+                        </MenuFlyout>
+                    </Button.Flyout>
+                </Button>
                 <Button Content="Semua" Click="OnSemuaClick" />
                 <Button Content="Cetak" Click="OnCetakClick" />
                 <TextBlock Name="RecordText" Text="Record : 0" VerticalAlignment="Center" Margin="12,0,0,0" />

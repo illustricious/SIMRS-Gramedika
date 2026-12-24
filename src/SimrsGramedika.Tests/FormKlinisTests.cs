@@ -601,7 +601,10 @@ public sealed class FormKlinisTests
             var semuaKolomForm = kunci.Concat(form.Isian.Select(i => i.Kolom)).Concat(form.KolomIntegrasi).ToArray();
             var diForm = semuaKolomForm.ToHashSet();
             Assert.Equal(semuaKolomForm.Length, diForm.Count);
-            var kurang = kolom.Keys.Except(diForm).Order().ToArray();
+            // Penampung ID bridging SATUSEHAT (bawaan kosong) diisi layanan bridging, bukan formulir.
+            var kurang = kolom.Keys.Except(diForm)
+                .Where(k => !Regex.IsMatch(ddl, $@"`{k}`\s+varchar\(\d+\)\s+DEFAULT\s+''") || !Regex.IsMatch(k, "^id_[a-z]+_"))
+                .Where(k => k is not ("id_composition" or "id_nutritionorder")).Order().ToArray();
             var berlebih = diForm.Except(kolom.Keys).Order().ToArray();
             Assert.True(kurang.Length == 0 && berlebih.Length == 0,
                 $"{form.Tabel}: kolom belum ditangani [{string.Join(", ", kurang)}]; kolom tidak ada [{string.Join(", ", berlebih)}]");
@@ -615,7 +618,9 @@ public sealed class FormKlinisTests
                 Assert.Equal(tipe == "date", isian.Tanggal);
                 if (tipe == "enum")
                 {
-                    var enumDb = Enum(rinci);
+                    // Khanza terbaru menambah ejaan tanpa spasi di depan; ejaan lama tetap ada di skema tetapi tidak ditawarkan.
+                    var semuaEnum = Enum(rinci).ToList();
+                    var enumDb = semuaEnum.Where(v => !(v.StartsWith(' ') && semuaEnum.Contains(v.Trim()))).ToList();
                     // Layar Java kriteria keluar isolasi tidak menawarkan "Tidak Berlaku" walau kolomnya menerima.
                     if (isian.Pilihan is { } pilihan)
                     {

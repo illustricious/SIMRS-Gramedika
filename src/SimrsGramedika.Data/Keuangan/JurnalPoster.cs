@@ -29,10 +29,10 @@ public static class JurnalPoster
             throw new InvalidOperationException(
                 "Rekening akuntansi belum di-setting (set_akun / set_akun2). Atur dulu di Khanza: Keuangan → Pengaturan Rekening.");
 
-        // Legacy compares getInt(debet)==getInt(kredit).
+        // Khanza terbaru membandingkan getDouble (sebelumnya getInt); dibulatkan ke sen supaya galat pecahan biner tidak menolak jurnal.
         var debet = merged.Sum(l => l.Debet);
         var kredit = merged.Sum(l => l.Kredit);
-        if ((long)debet != (long)kredit)
+        if (Math.Round(debet, 2) != Math.Round(kredit, 2))
             throw new InvalidOperationException($"Jurnal tidak seimbang (debet {debet:N0} ≠ kredit {kredit:N0}).");
 
         DateTime now;

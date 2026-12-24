@@ -4,12 +4,13 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using SimrsGramedika.Config;
 using SimrsGramedika.Data;
+using SimrsGramedika.Data.Bridging;
 using SimrsGramedika.UI.Modules.Shared;
 
 namespace SimrsGramedika.UI.Modules.Laboratorium;
 
 /// <summary>Raised by the "Hasil" button — the parent opens the periksa (result entry) screen for this permintaan.</summary>
-public record LabHasilRequest(LabCategory Category, string NoRawat, string NoOrder);
+public record LabHasilRequest(LabCategory Category, string NoRawat, string NoOrder, Lis? AmbilDari = null);
 
 public partial class PermintaanLabListView : UserControl
 {
@@ -82,6 +83,10 @@ public partial class PermintaanLabListView : UserControl
                 PatientContextMenu.Attach<RowVm>(grid,
                     row => row.Source is { } patient ? new(patient.NoRawat, patient.NoRm, patient.NamaPasien) : null,
                     request => PatientMenuRequested?.Invoke(this, request), PatientMenuKind.Diagnostic);
+
+        var tombolLis = this.FindControl<Button>("LisButton")!;
+        tombolLis.IsVisible = category == LabCategory.PK;
+        tombolLis.Flyout = MenuLis();
 
         FromPickerDefaults();
         _ready = true;
@@ -340,6 +345,65 @@ public partial class PermintaanLabListView : UserControl
         }
         HasilRequested?.Invoke(this, new LabHasilRequest(_category, row.NoRawat, row.NoOrder));
     }
+
+    private MenuFlyout MenuLis()
+    {
+        var menu = new MenuFlyout { Placement = PlacementMode.Top };
+        foreach (var lis in Enum.GetValues<Lis>())
+        {
+            var nama = LisLabService.Nama(lis);
+            var kirim = new MenuItem { Header = $"Kirim Permintaan ke {nama}" };
+            kirim.Click += async (_, _) => await KirimLisAsync(lis);
+            menu.Items.Add(kirim);
+            if (!LisLabService.BisaAmbil(lis)) continue;
+            var ambil = new MenuItem { Header = $"Ambil Hasil dari {nama}" };
+            ambil.Click += (_, _) => AmbilLis(lis);
+            menu.Items.Add(ambil);
+        }
+        return menu;
+    }
+
+    private async System.Threading.Tasks.Task KirimLisAsync(Lis lis)
+    {
+        var row = SelectedRow();
+        if (row is null)
+        {
+            ShowStatus("Maaf, silakan pilih data permintaan.", isError: true);
+            return;
+        }
+        var tombol = this.FindControl<Button>("LisButton")!;
+        tombol.IsEnabled = false;
+        try
+        {
+            var layanan = new LisLabService(DatabaseSettings.Load());
+            if (lis == Lis.Teras)
+            {
+                BukaHalaman(layanan.HalamanTeras(row.NoOrder, ambil: false));
+                return;
+            }
+            ShowStatus($"Mengirim permintaan {row.NoOrder} ke {LisLabService.Nama(lis)}...", isError: false);
+            var jawaban = await layanan.KirimAsync(lis, row.NoOrder);
+            ShowStatus($"Permintaan {row.NoOrder} ({row.NamaPasien}) terkirim ke {LisLabService.Nama(lis)}. {jawaban}".TrimEnd(), isError: false);
+        }
+        catch (Exception ex) { ShowStatus($"Gagal mengirim ke {LisLabService.Nama(lis)}: {ex.Message}", isError: true); }
+        finally { tombol.IsEnabled = true; }
+    }
+
+    private void AmbilLis(Lis lis)
+    {
+        var row = SelectedRow();
+        if (row is null) ShowStatus("Maaf, silakan pilih data permintaan.", isError: true);
+        else if (row.TglSampel.Length == 0) ShowStatus("Maaf, silakan ambil sampel terlebih dahulu.", isError: true);
+        else if (lis != Lis.Teras) HasilRequested?.Invoke(this, new LabHasilRequest(_category, row.NoRawat, row.NoOrder, lis));
+        else
+        {
+            try { BukaHalaman(new LisLabService(DatabaseSettings.Load()).HalamanTeras(row.NoOrder, ambil: true)); }
+            catch (Exception ex) { ShowStatus($"Gagal membuka TERAS: {ex.Message}", isError: true); }
+        }
+    }
+
+    private static void BukaHalaman(Uri alamat) =>
+        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(alamat.AbsoluteUri) { UseShellExecute = true });
 
     private void OnCetakClick(object? sender, RoutedEventArgs e)
     {

@@ -112,6 +112,33 @@ Kirim menyusun JSON (10 jenis resource yang bisa dicentang) untuk diperiksa, Sim
 
 Resource obat, radiologi, dan laboratorium memakai mapping dan data SATUSEHAT, sama seperti Khanza. Kunci database.xml: `URLAPISMARTCLAIM`, `CONSIDAPISMARTCLAIM`, `SECRETKEYAPISMARTCLAIM`, `USERKEYAPISMARTCLAIM`. Belum dicoba ke server asli, dan isi resource obat, alat, radiologi, serta lab belum diuji dengan data (hanya query-nya yang dijalankan).
 
+## LIS dan RIS
+
+Data Permintaan Laboratorium Patologi Klinis, tombol Bridging LIS:
+
+| LIS | Jalur | Kirim | Ambil hasil | Kunci database.xml |
+|---|---|---|---|---|
+| VANSLAB, ELIMS, SLIMS | database perantara | ya | ya | `HOST/PORT/DATABASE/USER/PAS` + nama |
+| Sysmex | database (`LIS_ORDER`, `RESDT`) | ya | ya, dicocokkan nama pemeriksaan | sama, akhiran `SYSMEX` |
+| SMARTLAB | database (`HisToLis*`) | ya | tidak ada di Khanza | sama, akhiran `SMARTLAB` |
+| LICA | web service | ya | ya | `HOSTWSLICA`, `KEYWSLICA` |
+| SOFTMEDIX | web service | ya | ya | `URLAPISOFTMEDIX`, `PRODUCT/VERSION/USERID/KEYSOFTMEDIX` |
+| MEDQLAB | web service | ya | ya | `URLAPIMEDQLAB`, `CONSIDAPIMEDQLAB`, `SECRETKEYAPIMEDQLAB` |
+| TERAS | halaman PHP di server web | membuka browser | membuka browser | `HOSTHYBRIDWEB`, `PORTWEB`, `HYBRIDWEB` |
+
+Data Permintaan Radiologi, tombol Bridging RIS: RIS FUJI kirim (`order_in`) dan ambil (`order_out`, eksposi dan ekspertise), RIS Care Stream kirim (`URLCARESTREAM`). Tombol ambil Care Stream di Khanza tidak punya aksi, jadi tidak dibuat.
+
+Perbedaan dari Khanza:
+
+- Hasil hanya mengisi form; tersimpan sesudah Simpan. Jawaban web service tidak disimpan dulu ke `temporary_permintaan_lab`.
+- Item tanpa hasil tetap tampil tetapi tidak dicentang.
+- Kirim ulang ditolak pada jalur database (tabelnya tanpa kunci unik). Jalur web service mengikuti jawaban server.
+- Rincian ditulis sebelum kepala order pada VANSLAB, ELIMS, SLIMS, dan Sysmex; isian dipotong sesuai lebar kolom pada tiga yang pertama.
+- JSON disusun dengan benar (Khanza menyambung teks) dan sertifikat TLS diperiksa.
+- RIS FUJI: Khanza mengirim nomor tanpa awalan `PR` tetapi mencari hasil dengan awalan; di sini konsisten tanpa awalan.
+
+Belum diuji ke LIS atau RIS asli. Kolom tabel Sysmex, SMARTLAB, dan `order_in` tidak ada di repo Khanza, jadi diisi berurutan seperti Java dan hanya diuji pada tiruan. Profil yang sudah diimpor harus diimpor ulang. Gambar Orthanc belum dibuat.
+
 ## Belum ada
 
 - SATUSEHAT: dikerjakan service Rust terpisah.

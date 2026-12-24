@@ -143,6 +143,26 @@ public partial class PeriksaRadiologiFormView : UserControl
         await LoadVisitAsync(noRawat, string.IsNullOrWhiteSpace(noOrder) ? null : noOrder);
     }
 
+    /// <summary>Isi parameter eksposi dan ekspertise dari RIS FUJI. Belum menyimpan.</summary>
+    public async System.Threading.Tasks.Task IsiDariFujiAsync(string noOrder)
+    {
+        try
+        {
+            var hasil = await new SimrsGramedika.Data.Bridging.RisRadiologiService(DatabaseSettings.Load()).HasilFujiAsync(noOrder);
+            foreach (var t in _tarif.Where(t => t.Dipilih))
+            {
+                if (!hasil.Eksposi.TryGetValue(t.Tarif.KdJenisPrw, out var x)) continue;
+                (t.Proyeksi, t.KV, t.MAs, t.Ffd, t.Bsf, t.Inak, t.JmlPenyinaran, t.Dosis) =
+                    (x.Proyeksi, x.Kv, x.Mas, x.Ffd, x.Bsf, x.Inak, x.JmlPenyinaran, x.Dosis);
+            }
+            if (hasil.Ekspertise.Length > 0) this.FindControl<TextBox>("HasilBox")!.Text = hasil.Ekspertise;
+            var ada = hasil.Eksposi.Count > 0 || hasil.Ekspertise.Length > 0;
+            ShowStatus(ada ? "Data diambil dari RIS FUJI. Periksa lalu tekan Simpan."
+                : $"Belum ada hasil di RIS FUJI untuk permintaan {noOrder}.", isError: !ada);
+        }
+        catch (Exception ex) { ShowStatus($"Gagal mengambil hasil RIS FUJI: {ex.Message}", isError: true); }
+    }
+
     private async System.Threading.Tasks.Task LoadVisitAsync(string noRawat, string? noOrder)
     {
         try
