@@ -201,8 +201,14 @@ jobs:
           - Linux amd64 and arm64: .deb and .rpm packages, with .NET included.
           - macOS: separate Intel (x64) and Apple Silicon (arm64) disk images, with .NET included. These apps are ad-hoc signed and are not notarized.
 
-          This alpha includes Green and Pink themes, simplified database connection settings, and outpatient partial billing with payment and reversal history. Apply [the partial billing migration](https://github.com/illustricious/SIMRS-Gramedika/blob/master/docs/migrations/20261130_billing_parsial.sql) before using partial billing.
-          See the README for feature coverage and limitations.
+          This beta adds, since 0.6.5 alpha:
+
+          - BPJS bridging: SEP, surat kontrol and SPRI, referrals and PRB, claim monitoring, Mobile JKN, Aplicare, Apotek, PCare, ICare, INA-CBG, and Smart Klaim FHIR.
+          - Other bridging: Sisrute, SIRANAP, Inhealth, laboratory LIS (nine systems), and radiology RIS (FUJI, Care Stream).
+          - More transactions: receivables and collections, daily expenses and other income, assets, blood transfusion unit, grants, inpatient dispensing, returns, and MCU booking.
+          - Upstream Khanza updates: merge-visit conflict check, exact journal balancing, and new clinical form options.
+
+          **Beta.** Bridging has only been tested against simulated servers, not real BPJS, LIS, or RIS systems. These packages were built by GitHub Actions and have not been installed or run; the arm64 Windows and Linux packages have never been tried on real hardware. Do not use them against a production database. Import your Khanza database.xml again so that the new bridging settings are read. Checksums are in `SHA256SUMS.txt`. See the README for coverage and limitations.
           EOF
           gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" $pre \
             --verify-tag --title "SIMRS Gramedika ${GITHUB_REF_NAME#v}" --notes-file release-notes.md

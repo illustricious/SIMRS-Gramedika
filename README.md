@@ -6,7 +6,7 @@ beserta akun dan hak aksesnya.
 
 [![Padanan tabel](docs/tracker/badge-tabel.svg)](#progres) [![Menu punya layar](docs/tracker/badge-layar.svg)](#progres) [![Diaudit selesai](docs/tracker/badge-audit.svg)](#progres)
 
-> **Masih alpha.** Banyak layar hanya bisa melihat data, sebagian besar tombol lama belum diaudit, dan transaksi baru diuji pada
+> **Masih beta.** Banyak layar hanya bisa melihat data, sebagian besar tombol lama belum diaudit, dan transaksi baru diuji pada
 > database sintetis. Baca [Sebelum memakai data asli](#sebelum-memakai-data-asli).
 
 ## Progres
@@ -159,7 +159,8 @@ pengguna (`%APPDATA%\SimrsGramedika` di Windows, `~/.config/SimrsGramedika` di L
 ### Tes
 
 - Suite fixture penuh terakhir yang seluruhnya lulus (19 Desember 2026): 135 fixture, 121 skema penuh, 10 pasang server.
-- 23 Desember 2026: 344 tes tanpa database lulus (159 dilewati) dan 27 tes SEP/bridging pada database sintetis lulus.
+- 24 Desember 2026: suite fixture lulus (135 fixture, 173 skema penuh, 10 pasang server), 345 tes tanpa database lulus (165 dilewati)
+  dan 34 tes SEP/bridging pada database sintetis lulus.
 - 23 Desember 2026: semua menu dibuka otomatis pada skema kosong ([hasil](docs/tracker/AUDIT_UJI_LAYAR.md)).
 
 Tes yang lulus tidak mencakup semua formulir atau cabang, dan hasil cetak belum diperiksa. Di Windows, `tools\uji-fixture.ps1`
@@ -172,8 +173,8 @@ SIMRS_DB_SMOKE=1 dotnet test SimrsGramedika.sln
 
 ### Unduh
 
-Pre-release terakhir: [0.6.5 alpha](https://github.com/illustricious/SIMRS-Gramedika/releases/tag/v0.6.5-alpha.202612191456)
-(19 Desember 2026), belum memuat bridging BPJS terbaru.
+Pre-release terakhir: [0.7.0 beta](https://github.com/illustricious/SIMRS-Gramedika/releases/tag/v0.7.0-beta.202612241516)
+(24 Desember 2026).
 
 | Platform | x64 / amd64 | arm64 |
 |---|---|---|
