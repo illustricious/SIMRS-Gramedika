@@ -37,7 +37,7 @@ Fitur klinis di luar katalog menu (toolbar): Registrasi, Rawat Jalan (pemeriksaa
 
 | Menu | Area | Sudah/Total | Catatan pengerjaan |
 |---|---|---:|---|
-| L | Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes, pihak ke-3 | 62/183 | Layar baca BPJS, SEP, surat kontrol, SPRI, rujukan keluar dan khusus, PRB, mapping, dan monitoring klaim ada, lihat [BRIDGING_BPJS](../audit/BRIDGING_BPJS.md). Sisanya butuh pengerjaan; SATUSEHAT di luar aplikasi ini |
+| L | Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes, pihak ke-3 | 140/183 | Semua tile di luar SATUSEHAT membuka layar kecuali Kirim FHIR Smart Klaim; PCare, Apotek, dan Corona masih sebagian, lihat [BRIDGING_BPJS](../audit/BRIDGING_BPJS.md). SATUSEHAT di luar aplikasi ini |
 
 ## Keterbatasan lintas menu
 

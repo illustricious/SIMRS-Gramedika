@@ -52,6 +52,24 @@ public static class BpjsSpecs
     private static BpjsSpec Referensi(string judul, string nama, string daftar, IsianBpjs[] isian, params string[] jalur) =>
         new(judul, isian, jalur.Select(j => (j, "")).ToArray(), daftar, [new("kode", "Kode " + nama), new("nama", "Nama " + nama)]);
 
+    private static KolomBpjs[] Kolom(string[] k) => k.Select(x => x.Split(':', 2)).Select(x => new KolomBpjs(x[0], x[1])).ToArray();
+
+    private static BpjsSpec Satu(LayananBpjs layanan, string judul, IsianBpjs[] isian, string jalur, string daftar, string[] kolom) =>
+        new(judul, isian, [(jalur, "")], daftar, Kolom(kolom)) { Layanan = layanan };
+
+    private static BpjsSpec Apotek(string judul, IsianBpjs[] isian, string jalur, string daftar, params string[] kolom) =>
+        Satu(LayananBpjs.Apotek, judul, isian, jalur, daftar, kolom);
+
+    private static BpjsSpec Pcare(string judul, IsianBpjs[] isian, string jalur, params string[] kolom) =>
+        Satu(LayananBpjs.PCare, judul, isian, jalur, "list", kolom);
+
+    private static BpjsSpec Fktp(string judul, IsianBpjs[] isian, string jalur, params string[] kolom) =>
+        Satu(LayananBpjs.Fktp, judul, isian, jalur, "list", kolom);
+
+    private static BpjsSpec Faskes(string judul, IsianBpjs[] isian, string jalur) => Pcare(judul, isian, jalur, "kdppk:Kode PPK",
+        "nmppk:Nama PPK", "alamatPpk:Alamat", "telpPpk:Telepon", "kelas:Kelas", "nmkc:Kantor Cabang", "distance:Jarak", "jadwal:Jadwal",
+        "jmlRujuk:Jml. Rujuk", "kapasitas:Kapasitas", "persentase:Persentase");
+
     /// <summary>Rujukan milik satu kartu untuk mengisi form SEP (BPJSCekRiwayatRujukanTerakhir).</summary>
     public static readonly BpjsSpec RujukanSep = new("Riwayat Rujukan", [NoKartu],
         [("/Rujukan/List/Peserta/{nokartu}", "PCare"), ("/Rujukan/RS/List/Peserta/{nokartu}", "RS")], "rujukan",
@@ -71,6 +89,99 @@ public static class BpjsSpecs
             { Layanan = LayananBpjs.MobileJkn },
         ["btnAplicareReferensiKamar"] = new("Referensi Kamar Aplicare", [], [("/rest/ref/kelas", "")], "list",
             [new("kodekelas", "Kode Kelas"), new("namakelas", "Nama Kelas")]) { Layanan = LayananBpjs.Aplicare },
+        // ApotekBPJSCek*, PCareCek*, MobileJKNFKTPReferensi*
+        ["btnBPJSReferensiDPHOApotek"] = Apotek("Referensi DPHO Apotek BPJS", [], "/referensi/dpho",
+            "list", "kodeobat:Kode Obat", "namaobat:Nama Obat", "generik:Generik", "restriksi:Restriksi", "prb:PRB", "kronis:Kronis",
+            "kemo:Kemo", "harga:Harga", "aktif:Aktif", "sedia:Sedia", "stok:Stok"),
+        ["btnBPJSReferensiPoliApotek"] = Apotek("Referensi Poli Apotek BPJS", [new("cari", "Kode/Nama Poli")], "/referensi/poli/{cari}",
+            "list", "kode:Kode", "nama:Nama"),
+        ["btnBPJSReferensiFaskesApotek"] = Apotek("Referensi Faskes Apotek BPJS",
+            [new("jenis", "Jenis", Pilihan, "1=Faskes 1", "2=Faskes 2/RS"), new("cari", "Nama Faskes")], "/referensi/ppk/{jenis}/{cari}",
+            "list", "kode:Kode", "nama:Nama"),
+        ["btnBPJSReferensiSpesialistikApotek"] = Apotek("Referensi Spesialistik Apotek BPJS", [], "/referensi/spesialistik",
+            "list", "kode:Kode", "nama:Nama"),
+        ["btnBPJSReferensiSettingPPKApotek"] = Apotek("Referensi Setting PPK Apotek BPJS", [new("cari", "Kode PPK Apotek")],
+            "/referensi/settingppk/read/{cari}", "", "kode:Kode", "namaapoteker:Apoteker", "namakepala:Kepala", "jabatankepala:Jabatan",
+            "nipkepala:NIP Kepala", "siup:SIUP", "alamat:Alamat", "kota:Kota", "namaverifikator:Verifikator", "nppverifikator:NPP",
+            "namapetugasapotek:Petugas", "nippetugasapotek:NIP Petugas", "checkstock:Cek Stok") with { Tegak = true },
+        ["btnBPJSReferensiObatApotek"] = Apotek("Referensi Obat Apotek BPJS",
+            [new("jenis", "Jenis", Pilihan, "1=Obat PRB", "2=Obat Kronis Belum Stabil", "3=Obat Kemoterapi"), Tgl, new("cari", "Nama Obat")],
+            "/referensi/obat/{jenis}/{tanggal}/{cari}", "list", "kode:Kode", "nama:Nama", "harga:Harga"),
+        ["btnBPJSKunjunganSEPApotek"] = Apotek("Pencarian SEP Apotek BPJS", [new("cari", "No. SEP")], "/sep/{cari}", "",
+            "noSep:No.SEP", "faskesasalresep:Kode Faskes Asal", "nmfaskesasalresep:Faskes Asal", "nokartu:No.Kartu", "namapeserta:Peserta",
+            "jnskelamin:J.K.", "tgllhr:Tgl.Lahir", "pisat:Pisat", "kdjenispeserta:Kode Jenis", "nmjenispeserta:Jenis Peserta",
+            "kodebu:Kode BU", "namabu:Badan Usaha", "tglsep:Tgl.SEP", "tglplgsep:Pulang", "jnspelayanan:Pelayanan", "nmdiag:Diagnosa",
+            "poli:Poli", "flagprb:PRB", "namaprb:Nama PRB", "kodedokter:Kode Dokter", "namadokter:Dokter") with { Tegak = true },
+        ["btnBPJSMonitoringKlaimApotek"] = Apotek("Monitoring Klaim Apotek BPJS",
+            [new("bulan", "Bulan", Bulan), new("tahun", "Tahun", Tahun),
+             new("jenis", "Jenis", Pilihan, "0=Semua", "1=Obat PRB", "2=Obat Kronis Belum Stabil", "3=Obat Kemoterapi"),
+             new("status", "Status", Pilihan, "0=Belum diverifikasi", "1=Sudah Verifikasi")],
+            "/monitoring/klaim/{bulan}/{tahun}/{jenis}/{status}", "listsep", "nosepapotek:No.SEP Apotek", "nosepaasal:No.SEP Asal",
+            "nokartu:No.Kartu", "namapeserta:Peserta", "noresep:No.Resep", "nmjnsobat:Jenis Obat", "tglpelayanan:Tgl.Pelayanan",
+            "biayapengajuan:Pengajuan", "biayasetujui:Disetujui"),
+        ["btnBPJSRiwayatPelayananObatApotek"] = Apotek("Riwayat Pelayanan Obat Apotek BPJS", [NoKartu, Dari, Sampai],
+            "/riwayatobat/{dari}/{sampai}/{nokartu}", "list.history", "nosjp:No.SJP", "tglpelayanan:Tgl.Pelayanan", "noresep:No.Resep",
+            "kodeobat:Kode Obat", "namaobat:Nama Obat", "jmlobat:Jumlah"),
+        ["btnBPJSRekapPesertaPRBObatApotek"] = Apotek("Rekap Peserta PRB Apotek BPJS", [new("tahun", "Tahun", Tahun), new("bulan", "Bulan", Bulan)],
+            "/Prb/rekappeserta/tahun/{tahun}/bulan/{bulan}", "list", "No:No.", "NamaPeserta:Peserta", "NomorKaPst:No.Kartu", "Alamat:Alamat",
+            "TglSRB:Tgl.SRB", "Diagnosa:Diagnosa", "Obat:Obat", "DPJP:DPJP", "AsalFaskes:Asal Faskes"),
+
+        // PCareCekKartu (pendaftarannya di menu Pendaftaran PCare), BPJSCekSKDP (pencarian surat kontrol).
+        ["btnPCareCekKartu"] = Pcare("Cek Kartu PCare", [NoKartu], "/peserta/{nokartu}", "noKartu:No.Kartu", "nama:Nama", "sex:J.K.",
+            "tglLahir:Tgl.Lahir", "noKTP:NIK", "noHP:No. HP", "aktif:Aktif", "ketAktif:Keterangan", "hubunganKeluarga:Hubungan",
+            "kdProviderPst.kdProvider|kdProviderPst.nmProvider:Provider", "jnsKelas.nama:Kelas", "jnsPeserta.nama:Jenis Peserta",
+            "golDarah:Gol. Darah", "pstProl:Prolanis", "pstPrb:PRB", "tunggakan:Tunggakan") with { Daftar = "", Tegak = true },
+        ["btnCekBPJSSKDP"] = new("Cek SKDP VClaim", [new("nosurat", "No. SKDP/Surat Kontrol")],
+            [("/RencanaKontrol/noSuratKontrol/{nosurat}", "")], "",
+            [new("noSuratKontrol", "No. Surat"), new("tglRencanaKontrol", "Rencana Kontrol"), new("tglTerbit", "Tgl. Terbit"),
+             new("jnsKontrol", "Jenis"), new("poliTujuan|namaPoliTujuan", "Poli Tujuan"), new("kodeDokter|namaDokter", "Dokter"),
+             new("sep.noSep", "No. SEP Asal"), new("sep.tglSep", "Tgl. SEP"), new("sep.jnsPelayanan", "Pelayanan"), new("sep.diagnosa", "Diagnosa"),
+             new("sep.peserta.noKartu", "No.Kartu"), new("sep.peserta.nama", "Peserta"), new("sep.peserta.tglLahir", "Tgl.Lahir", null)])
+            { Tegak = true },
+        ["btnCekPCareDiagnosa"] = Pcare("Referensi Diagnosa PCare", [new("cari", "Kode/Nama Penyakit")], "/diagnosa/{cari}/0/500",
+            "kdDiag:Kode", "nmDiag:Nama", "nonSpesialis:Non Spesialis"),
+        ["btnCekPCareKesadaran"] = Pcare("Referensi Kesadaran PCare", [], "/kesadaran", "kdSadar:Kode", "nmSadar:Nama"),
+        ["btnPCareReferensiDokter"] = Pcare("Referensi Dokter PCare", [], "/dokter/0/500", "kdDokter:Kode", "nmDokter:Nama"),
+        ["btnPCareReferensiPoli"] = Pcare("Referensi Poli PCare", [], "/poli/fktp/0/500", "kdPoli:Kode", "nmPoli:Nama"),
+        ["btnPCareReferensiProvider"] = Pcare("Referensi Provider PCare", [], "/provider/0/10000", "kdProvider:Kode", "nmProvider:Nama"),
+        ["btnPCareReferensiStatusPulang"] = Pcare("Referensi Status Pulang PCare",
+            [new("inap", "Rawat Inap", Pilihan, "false=Tidak", "true=Ya")], "/statuspulang/rawatInap/{inap}",
+            "kdStatusPulang:Kode", "nmStatusPulang:Nama"),
+        ["btnPCareReferensiSpesialis"] = Pcare("Referensi Spesialis PCare", [], "/spesialis", "kdSpesialis:Kode", "nmSpesialis:Nama"),
+        ["btnPCareReferensiSubspesialis"] = Pcare("Referensi Subspesialis PCare", [new("kode", "Kode Spesialis")],
+            "/spesialis/{kode}/subspesialis", "kdSubSpesialis:Kode", "nmSubSpesialis:Nama"),
+        ["btnPCareReferensiSarana"] = Pcare("Referensi Sarana PCare", [], "/spesialis/sarana", "kdSarana:Kode", "nmSarana:Nama"),
+        ["btnPCareReferensiKhusus"] = Pcare("Referensi Khusus PCare", [], "/spesialis/khusus", "kdKhusus:Kode", "nmKhusus:Nama"),
+        ["btnPCareReferensiAlergi"] = Pcare("Referensi Alergi PCare", [new("jenis", "Jenis", Pilihan, "01=Makanan", "02=Udara", "03=Obat")],
+            "/alergi/jenis/{jenis}", "kdAlergi:Kode", "nmAlergi:Nama"),
+        ["btnPCareReferensiPrognosa"] = Pcare("Referensi Prognosa PCare", [], "/prognosa", "kdPrognosa:Kode", "nmPrognosa:Nama"),
+        ["btnPCareReferensiObat"] = Pcare("Referensi Obat PCare", [new("cari", "Nama Obat")], "/obat/dpho/{cari}/0/10000",
+            "kdObat:Kode", "nmObat:Nama", "sedia:Sedia"),
+        ["btnPCareReferensiTindakan"] = Pcare("Referensi Tindakan PCare",
+            [new("jenis", "Jenis", Pilihan, "10=RJTP", "20=RITP", "50=Promotif")], "/tindakan/kdTkp/{jenis}/0/10000",
+            "kdTindakan:Kode", "nmTindakan:Nama", "maxTarif:Maks. Tarif"),
+        ["btnPCareFaskesSubspesialis"] = Faskes("Faskes Rujukan Subspesialis PCare",
+            [new("sub", "Kode Subspesialis"), new("sarana", "Kode Sarana"), new("tanggal", "Tgl. Rujuk", TanggalPcare)],
+            "/spesialis/rujuk/subspesialis/{sub}/sarana/{sarana}/tglEstRujuk/{tanggal}"),
+        ["btnPCareFaskesAlihRawat"] = Faskes("Faskes Alih Rawat PCare",
+            [new("khusus", "Khusus", Pilihan, "IGD=Alih Rawat IGD", "HDL=Hemodialisa", "JIW=Jiwa", "KLT=Kusta", "PAR=TB-MDR",
+                "KEM=Sarana Kemoterapi", "RAT=Sarana Radioterapi"), NoKartu, new("tanggal", "Tgl. Rujuk", TanggalPcare)],
+            "/spesialis/rujuk/khusus/{khusus}/noKartu/{nokartu}/tglEstRujuk/{tanggal}"),
+        ["btnPCareFaskesThalasemia"] = Faskes("Faskes Thalasemia dan Hemofili PCare",
+            [new("khusus", "Khusus", Pilihan, "THA=Thalasemia", "HEM=Hemofili"), new("sub", "Kode Subspesialis"), NoKartu,
+             new("tanggal", "Tgl. Rujuk", TanggalPcare)],
+            "/spesialis/rujuk/khusus/{khusus}/subspesialis/{sub}/noKartu/{nokartu}/tglEstRujuk/{tanggal}"),
+        ["btnCekPCareRujukan"] = Pcare("Cek Rujukan PCare", [new("cari", "No. Rujukan")], "/kunjungan/rujukan/{cari}",
+            "noRujukan:No.Rujukan", "ppk:PPK", "tglKunjungan:Tgl.Kunjungan", "poli:Poli", "nokaPst:No.Kartu", "nmPst:Peserta",
+            "tglLahir:Tgl.Lahir", "sex:J.K.", "diag1:Diagnosa", "dokter:Dokter", "tacc:TACC", "infoDenda:Info Denda") with { Daftar = "", Tegak = true },
+        ["btnPCareClubProlanis"] = Pcare("Club Prolanis PCare", [new("kode", "Jenis", Pilihan, "01=Diabetes Melitus", "02=Hipertensi")],
+            "/kelompok/club/{kode}", "clubId:Club ID", "nama:Nama", "jnsKelompok.nmProgram:Jenis", "tglMulai:Mulai", "tglAkhir:Akhir",
+            "alamat:Alamat", "ketua_nama:Ketua", "ketua_noHP:No. HP"),
+        ["btnReferensiPoliMobileJKNFKTP"] = Fktp("Referensi Poli Mobile JKN FKTP", [Tgl], "/ref/poli/tanggal/{tanggal}",
+            "kodepoli:Kode Poli", "namapoli:Nama Poli", "kdsubspesialis:Kode Subspesialis", "nmsubspesialis:Subspesialis"),
+        ["btnReferensiDokterMobileJKNFKTP"] = Fktp("Referensi Dokter Mobile JKN FKTP", [new("poli", "Kode Poli"), Tgl],
+            "/ref/dokter/kodepoli/{poli}/tanggal/{tanggal}", "kodedokter:Kode Dokter", "namadokter:Nama Dokter",
+            "jampraktek:Jam Praktek", "kapasitas:Kapasitas"),
         // BPJSCekDetailSEP2
         ["btnCekSEP"] = new("Cek Nomor SEP", [new("nosep", "No. SEP")], [("/SEP/{nosep}", "")], "",
             [new("noSep", "Nomor SEP"), new("tglSep", "Tanggal SEP"), new("jnsPelayanan", "Jenis Pelayanan"), new("kelasRawat", "Kelas Rawat"),

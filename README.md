@@ -31,10 +31,10 @@ yang berbeda, jadi angkanya batas atas, bukan tanda siap dipakai.
 
 ### Tiga ukuran yang berbeda
 
-| Ukuran (23 Desember 2026) | Angka |
+| Ukuran (24 Desember 2026) | Angka |
 |---|---:|
-| Menu yang punya layar | 1.103 dari 1.224 |
-| Pasangan tabel dan aksi tulis Java yang juga ada di sini ([peta fungsi](docs/tracker/PETA_FUNGSI.md)) | 2.156 dari 2.202 |
+| Menu yang punya layar | 1.181 dari 1.224 |
+| Pasangan tabel dan aksi tulis Java yang juga ada di sini ([peta fungsi](docs/tracker/PETA_FUNGSI.md)) | 2.157 dari 2.202 |
 | Jendela Java penulis data yang seluruh tulisannya ada | 711 dari 743 |
 | Tombol, popup, dan jendela yang sudah diaudit ([pelacak](docs/tracker/RINGKASAN.md)) | 1.673 dari 14.619 |
 | Di antaranya dinyatakan selesai | 13 |
@@ -42,8 +42,8 @@ yang berbeda, jadi angkanya batas atas, bukan tanda siap dipakai.
 "Selesai" mensyaratkan bukti untuk seluruh alur, sehingga fitur yang sudah jalan pun sering masih tercatat "sebagian".
 Pemetaan tabel tidak memasukkan bridging, jurnal, dan riwayat stok pada dua baris tabel dan jendela di atas.
 
-Menu yang paling banyak sisanya adalah **L (bridging)**: 62 dari 183 sudah punya layar. Yang sudah ada antara lain pengecekan data
-BPJS, SEP, surat kontrol dan SPRI, rujukan keluar dan khusus, PRB, mapping VClaim, monitoring klaim, antrean dan pendaftaran Mobile JKN, ketersediaan kamar Aplicare, Sisrute, SIRANAP, ICare, dan INA-CBG
+Menu yang paling banyak sisanya adalah **L (bridging)**: 140 dari 183 sudah punya layar (42 sisanya SATUSEHAT). Yang sudah ada antara lain pengecekan data
+BPJS, SEP, surat kontrol dan SPRI, rujukan keluar dan khusus, PRB, mapping VClaim, monitoring klaim, antrean dan pendaftaran Mobile JKN, ketersediaan kamar Aplicare, Sisrute, SIRANAP, ICare, INA-CBG, Apotek Online, PCare, Inhealth, dan mapping bridging; sebagian layarnya lebih sempit dari Khanza
 ([catatan](docs/audit/BRIDGING_BPJS.md)). Semuanya **belum dicoba ke server BPJS asli**. SATUSEHAT dikirim oleh layanan terpisah milik
 pengelola proyek.
 
@@ -74,7 +74,7 @@ dokumen audit.
 | Keuangan | Jurnal manual, tarif dan rekening, hutang pemasok, hutang lain, piutang jasa, pembayaran jasa medis |
 | Logistik non medis dan dapur | Stok opname, pengeluaran, pembelian, penerimaan, retur, hibah, pemesanan, permintaan |
 | Toko dan koperasi | Penjualan tunai dan kredit, retur, pembelian, pemesanan, penerimaan, stok opname |
-| Bridging BPJS | SEP, surat kontrol, SPRI, rujukan, PRB, mapping, monitoring klaim (belum diuji ke server asli) |
+| Bridging BPJS | SEP, surat kontrol, SPRI, rujukan, PRB, mapping, monitoring klaim, referensi Apotek dan PCare, pendaftaran PCare (belum diuji ke server asli) |
 
 Klik kanan baris pasien membuka menu yang disaring menurut hak akses Khanza. Laporan bisa diekspor ke CSV atau PDF berkop. Surat
 rujukan, surat sakit, dan resume rawat jalan memuat kode QR dokter seperti Khanza, **bukan** tanda tangan elektronik tersertifikasi.

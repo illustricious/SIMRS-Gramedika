@@ -291,6 +291,8 @@ const manual = {
   'SimrsGramedika.Data/Bridging/SuratBpjsService.cs': [['bridging_surat_kontrol_bpjs bridging_surat_pri_bpjs', [T, U, H]]],
   'SimrsGramedika.Data/Bridging/RujukanKhususService.cs': [
     ['bridging_rujukan_bpjs_khusus bridging_rujukan_bpjs_khusus_diagnosa bridging_rujukan_bpjs_khusus_prosedur', [H]]],
+  // Mapping bridging dan rekening host to host: satu repository, nama tabel dari MapSpecs.
+  'SimrsGramedika.Data/Bridging/MapSpecs.cs': [['maping_obat_apotek_bpjs mapping_prosedur_smart_klaim_bpjs mapping_penyakit_smart_klaim_bpjs inhealth_jenpel_ruang_rawat inhealth_maping_poli inhealth_maping_dokter inhealth_tindakan_ralan inhealth_tindakan_ranap inhealth_tindakan_radiologi inhealth_tindakan_laborat inhealth_tindakan_operasi maping_obat_pcare maping_tindakan_pcare maping_tindakan_ranap_pcare maping_dokter_pcare maping_poliklinik_pcare set_akun_bankjateng set_akun_bankpapua set_akun_bankjabar set_akun_bankbri set_akun_mandiri perawatan_corona metode_pembayaran_bankmandiri bank_tujuan_transfer_bankmandiri kodetransaksi_tujuan_transfer_bankmandiri', [T, U, H]]],
   'SimrsGramedika.Data/PasienMiliterService.cs': [['pasien_tni pasien_polri', [T, H]]],
   'SimrsGramedika.Data/RekamMedis/PeminjamanBerkas.cs': [['peminjaman_berkas',[T,U,H]]],
   'SimrsGramedika.Data/RekamMedis/CatatanRanap.cs': [

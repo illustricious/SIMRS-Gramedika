@@ -85,7 +85,26 @@ Bila `ADDANTRIANAPIMOBILEJKN=yes` di `database.xml`, antrean onsite Mobile JKN d
 - Antrean memakai jadwal pada tanggal SEP; Khanza memakai hari ini.
 - Klaim Jasa Raharja: Khanza mengisi 19 nilai untuk 18 judul kolom sehingga isinya bergeser sejak Diagnosa. Di sini kolom Poli diberi judul sendiri.
 
+## Apotek, PCare, Inhealth, mapping, dan layar lain
+
+Semua tile menu L di luar SATUSEHAT sudah membuka layar, kecuali Kirim FHIR Smart Klaim. Sebagian layarnya lebih sempit dari Khanza:
+
+- PCare: yang dikirim hanya pendaftaran (simpan dan hapus), kegiatan kelompok beserta pesertanya, dan penghapusan obat serta tindakan. Kunjungan, rujukan, dan penambahan obat atau tindakan belum dikirim. Cek Kartu hanya mengecek; di Khanza bisa langsung mendaftarkan.
+- Pendaftaran PCare yang berhasil dicatat lokal; Khanza juga menulis antrean Mobile JKN FKTP, di sini tidak.
+- Hapus obat dan tindakan PCare hanya membatalkan di PCare dan catatan PCare lokal. Stok, tagihan, dan jurnal dibatalkan dari layar asalnya; Khanza membatalkannya sekaligus.
+- Obat ApOL dan Permintaan Resep Iterasi hanya melihat. Kirim resep ke Apotek Online belum ada.
+- Pasien Corona dan Diagnosa Corona hanya melihat data lokal, tanpa input dan tanpa kirim ke Kemenkes. Perawatan Corona bisa diisi.
+- Reklasifikasi Ralan dan Ranap merangkum tabel `billing`, jadi hanya kunjungan yang tagihannya sudah diproses; kolomnya tidak sama dengan laporan Khanza.
+- Cek SKDP hanya mencari nomor surat kontrol di VClaim; layar Khanza juga membuat SEP dari sana.
+- Tagihan Inhealth berupa daftar dan cetak PDF.
+- Rekap Keluar Duta Parking membaca database parkir terpisah (kunci `*DUTAPARKING` di database.xml). Profil yang diimpor sebelum 24 Desember 2026 harus diimpor ulang.
+- Referensi TACC berasal dari daftar tetap, isinya sama dengan cache Khanza.
+- Belum satu pun dicoba ke server Apotek, PCare, atau Inhealth asli; nama isian jawaban diambil dari sumber Khanza.
+
 ## Belum ada
+
+- Kirim FHIR Smart Klaim BPJS (`btnKirimFHIRSmartKlaimBPJS`).
+- SATUSEHAT: dikerjakan service Rust terpisah.
 
 - Tile Cek NIK, Cek No.Kartu, dan empat tile cek rujukan di Khanza juga bisa menerbitkan SEP. Di sini tile itu hanya mengecek; SEP diterbitkan dari Data Bridging SEP VClaim.
 - Print SEP Model 2 sampai 4, dan menu di layar SEP untuk SEP Apotek.
@@ -99,4 +118,4 @@ Bila `ADDANTRIANAPIMOBILEJKN=yes` di `database.xml`, antrean onsite Mobile JKN d
 2. Coba SEP di lingkungan uji (development) BPJS sebelum dipakai untuk pasien.
 3. Sisa menu VClaim di layar SEP (SEP Apotek, klaim Jasa Raharja perlu kredensial).
 4. Antrean Mobile JKN dan task ID tetap dikirim service Rust; jangan dibuat ulang di sini. Service Java yang masih berjalan harus dimatikan per modul agar tidak mengirim ganda ([recon](BRIDGING_RECON.md)).
-5. Apotek BPJS, ICare, lalu PCare, INA-CBG, Sisrute dan SIRS sesuai kebutuhan rumah sakit.
+5. Lengkapi PCare (kunjungan dan rujukan) dan kirim resep Apotek Online bila rumah sakit memakainya.

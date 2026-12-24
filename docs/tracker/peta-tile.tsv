@@ -573,7 +573,7 @@ L	btnBPJSReferensiFaskesApotek	Referensi Faskes Apotek BPJS	ApotekBPJSCekReferen
 L	btnBPJSReferensiSpesialistikApotek	Referensi Spesialistik Apotek BPJS	ApotekBPJSCekReferensiSpesialistik	tidak	ditunda	bridging	tanpa data
 L	btnBPJSReferensiSettingPPKApotek	Referensi Setting PPK Apotek BPJS	ApotekBPJSCekReferensiSettingPPK	tidak	ditunda	bridging	baca ada
 L	btnBPJSReferensiObatApotek	Referensi Obat Apotek BPJS	ApotekBPJSCekReferensiObat	tidak	ditunda	bridging	baca ada
-L	btnBPJSMapingObatApotek	Mapping Obat Apotek BPJS	ApotekBPJSMapingObat	ya	ditunda	bridging	belum ada
+L	btnBPJSMapingObatApotek	Mapping Obat Apotek BPJS	ApotekBPJSMapingObat	ya	ditunda	bridging	tulis ada
 L	btnBPJSKunjunganSEPApotek	Pencarian SEP Apotek BPJS	ApotekBPJSKunjunganSEP	tidak	ditunda	bridging	baca ada
 L	btnBPJSMonitoringKlaimApotek	Monitoring Klaim Apotek BPJS	ApotekBPJSMonitoringKlaim	tidak	ditunda	bridging	baca ada
 L	btnBPJSDaftarPelayananObatApotek	Daftar Pelayanan Obat Apotek BPJS	ApotekBPJSDaftarPelayananObat	tidak	ditunda	bridging	baca ada
@@ -581,9 +581,9 @@ L	btnBPJSRiwayatPelayananObatApotek	Riwayat Pelayanan Obat Apotek BPJS	ApotekBPJ
 L	btnBPJSRekapPesertaPRBObatApotek	Rekap Peserta PRB Apotek BPJS	ApotekBPJSRekapPesertaPRB	tidak	ditunda	bridging	baca ada
 L	btnBPJSResepObatApotek	Resep Obat Apotek BPJS	ApotekBPJSResepObat	tidak	ditunda	bridging	baca ada
 L	btnObatApolApotekBPJS	Obat ApOL Apotek BPJS	ApotekBPJSDaftarResepObat	ya	ditunda	bridging	tulis sebagian
-L	btnPermintaanResepIterasiApotekBPJS	Permintaan Resep Iterasi Apotek BPJS	ApotekBPJSDaftarPermintaanResepIterasi	tidak	ditunda	bridging	baca sebagian
-L	btnMappingProsedurSmartKlaimBPJS	Mapping Prosedur Smart Klaim BPJS	SmartKlaimBPJSMappingProsedur	ya	ditunda	bridging	belum ada
-L	btnMappingPenyakitSmartKlaimBPJS	Mapping Penyakit Smart Klaim BPJS	SmartKlaimBPJSMappingPenyakit	ya	ditunda	bridging	belum ada
+L	btnPermintaanResepIterasiApotekBPJS	Permintaan Resep Iterasi Apotek BPJS	ApotekBPJSDaftarPermintaanResepIterasi	tidak	ditunda	bridging	baca ada
+L	btnMappingProsedurSmartKlaimBPJS	Mapping Prosedur Smart Klaim BPJS	SmartKlaimBPJSMappingProsedur	ya	ditunda	bridging	tulis ada
+L	btnMappingPenyakitSmartKlaimBPJS	Mapping Penyakit Smart Klaim BPJS	SmartKlaimBPJSMappingPenyakit	ya	ditunda	bridging	tulis ada
 L	btnKirimFHIRSmartKlaimBPJS	Kirim FHIR Smart Klaim BPJS	SmartKlaimBPJSKirimFHIR	ya	ditunda	bridging	belum ada
 L	btnRiwayatPerawatanICare	Riwayat Perawatan ICare BPJS	ICareRiwayatPerawatan	tidak	ditunda	bridging	tanpa data
 L	btnReklasifikasiRalan	Reklasifikasi Ralan	ReklasifikasiRalan	tidak	ditunda	bridging	baca sebagian
@@ -594,19 +594,19 @@ L	btnInaCBGCoderNIK	Coder NIK INACBG	INACBGCoderNIK	ya	ditunda	bridging	tulis ad
 L	btnInaCBGKlaimBaruOtomatis	Klaim Baru Otomatis INACBG		?	ditunda		
 L	btnInaCBGKlaimBaruManual	Klaim Baru Manual INACBG		?	ditunda		
 L	btnInaCBGKlaimBaruManual2	Klaim Baru Manual INACBG 2		?	ditunda		
-L	btnReferensiKamarInhealth	Referensi Ruang Rawat Inhealth	InhealthReferensiJenpelRuang	ya	ditunda	bridging	belum ada
+L	btnReferensiKamarInhealth	Referensi Ruang Rawat Inhealth	InhealthReferensiJenpelRuang	ya	ditunda	bridging	tulis ada
 L	btnCekInhealthPoli	Referensi Poli Inhealth	InhealthCekReferensiPoli	tidak	ditunda	bridging	baca ada
-L	btnMappingPoliInhealth	Mapping Poli Inhealth	InhealthMapingPoli	ya	ditunda	bridging	belum ada
-L	btnMappingDokterInhealth	Mapping Dokter Inhealth	InhealthMapingDokter	ya	ditunda	bridging	belum ada
-L	btnMappingTindakanRalanInhealth	Tarif Ralan Inhealth	InhealthTindakanRalan	ya	ditunda	bridging	belum ada
-L	btnMappingTindakanRanapInhealth	Tarif Ranap Inhealth	InhealthTindakanRanap	ya	ditunda	bridging	belum ada
-L	btnMappingTindakanRadiologiInhealth	Tarif Radiologi Inhealth	InhealthTindakanRadiologi	ya	ditunda	bridging	belum ada
-L	btnMappingTindakanLaboratInhealth	Tarif Laborat Inhealth	InhealthTindakanLaborat	ya	ditunda	bridging	belum ada
-L	btnMappingTindakanOperasiInhealth	Tarif Operasi Inhealth	InhealthTindakanOperasi	ya	ditunda	bridging	belum ada
+L	btnMappingPoliInhealth	Mapping Poli Inhealth	InhealthMapingPoli	ya	ditunda	bridging	tulis ada
+L	btnMappingDokterInhealth	Mapping Dokter Inhealth	InhealthMapingDokter	ya	ditunda	bridging	tulis ada
+L	btnMappingTindakanRalanInhealth	Tarif Ralan Inhealth	InhealthTindakanRalan	ya	ditunda	bridging	tulis ada
+L	btnMappingTindakanRanapInhealth	Tarif Ranap Inhealth	InhealthTindakanRanap	ya	ditunda	bridging	tulis ada
+L	btnMappingTindakanRadiologiInhealth	Tarif Radiologi Inhealth	InhealthTindakanRadiologi	ya	ditunda	bridging	tulis ada
+L	btnMappingTindakanLaboratInhealth	Tarif Laborat Inhealth	InhealthTindakanLaborat	ya	ditunda	bridging	tulis ada
+L	btnMappingTindakanOperasiInhealth	Tarif Operasi Inhealth	InhealthTindakanOperasi	ya	ditunda	bridging	tulis ada
 L	btnCekInhealthFaskes	Referensi Faskes Inhealth	InhealthCekReferensiFaskes	tidak	ditunda	bridging	baca ada
-L	btnCekEligibilitasInhealth	Cek Eligibilitas Inhealth	InhealthCekEligibilitas	ya	ditunda	bridging	tulis sebagian
-L	btnInhealthSJP	Data Bridging SJP Inhealth	InhealthDataSJP	ya	ditunda	bridging	tulis sebagian
-L	btnKirimTagihanInheath	Tagihan Inhealth	InhealthTagihan	tidak	ditunda	bridging	baca sebagian
+L	btnCekEligibilitasInhealth	Cek Eligibilitas Inhealth	InhealthCekEligibilitas	ya	ditunda	bridging	tulis ada
+L	btnInhealthSJP	Data Bridging SJP Inhealth	InhealthDataSJP	ya	ditunda	bridging	tulis ada
+L	btnKirimTagihanInheath	Tagihan Inhealth	InhealthTagihan	tidak	ditunda	bridging	baca ada
 L	btnCekPCareDiagnosa	Referensi Diagnosa PCare	PCareCekReferensiPenyakit	tidak	ditunda	bridging	baca ada
 L	btnCekPCareKesadaran	Referensi Kesadaran PCare	PCareCekReferensiKesadaran	tidak	ditunda	bridging	baca ada
 L	btnPCareReferensiDokter	Referensi Dokter PCare	PCareCekReferensiDokter	tidak	ditunda	bridging	baca ada
@@ -625,18 +625,18 @@ L	btnCekPCareTACC	Referensi TACC PCare	PCareCekReferensiTACC	tidak	ditunda	bridg
 L	btnPCareFaskesSubspesialis	Faskes Subspesialis PCare	PCareCekFaskesSubspesialis	tidak	ditunda	bridging	baca ada
 L	btnPCareFaskesAlihRawat	Faskes Alih Rawat PCare	PCareCekFaskesAlihRawat	tidak	ditunda	bridging	baca ada
 L	btnPCareFaskesThalasemia	Faskes Thalasemia & Hemofili PCare	PCareCekFaskesThalasemia	tidak	ditunda	bridging	baca ada
-L	btnPCareMapingObat	Mapping Obat PCare	PCareMapingObat	ya	ditunda	bridging	belum ada
-L	btnPCareMapingTindakan	Tarif Ralan PCare	PCareMapingTindakanRalan	ya	ditunda	bridging	belum ada
-L	btnPCareMapingTindakanRanap	Tarif Ranap PCare	PCareMapingTindakanRanap	ya	ditunda	bridging	belum ada
-L	btnPCareMapingDokter	Mapping Dokter PCare	PCareMapingDokter	ya	ditunda	bridging	belum ada
-L	btnPCareMapingPoli	Mapping Poli PCare	PCareMapingPoli	ya	ditunda	bridging	belum ada
+L	btnPCareMapingObat	Mapping Obat PCare	PCareMapingObat	ya	ditunda	bridging	tulis ada
+L	btnPCareMapingTindakan	Tarif Ralan PCare	PCareMapingTindakanRalan	ya	ditunda	bridging	tulis ada
+L	btnPCareMapingTindakanRanap	Tarif Ranap PCare	PCareMapingTindakanRanap	ya	ditunda	bridging	tulis ada
+L	btnPCareMapingDokter	Mapping Dokter PCare	PCareMapingDokter	ya	ditunda	bridging	tulis ada
+L	btnPCareMapingPoli	Mapping Poli PCare	PCareMapingPoli	ya	ditunda	bridging	tulis ada
 L	btnPCareClubProlanis	Club Prolanis PCare	PCareClubProlanis	tidak	ditunda	bridging	baca ada
-L	btnPCareKegiatanKelompok	Kegiatan Kelompok PCare	PCareKegiatanKelompok	ya	ditunda	bridging	belum ada
-L	btnPCarePesertaKegiatanKelompok	Peserta Keg Kelompok PCare	PCarePesertaKegiatanKelompok	ya	ditunda	bridging	belum ada
-L	btnPCareCekKartu	Cek No.Kartu PCare	PCareCekKartu	ya	ditunda	bridging	tulis sebagian
+L	btnPCareKegiatanKelompok	Kegiatan Kelompok PCare	PCareKegiatanKelompok	ya	ditunda	bridging	tulis ada
+L	btnPCarePesertaKegiatanKelompok	Peserta Keg Kelompok PCare	PCarePesertaKegiatanKelompok	ya	ditunda	bridging	tulis ada
+L	btnPCareCekKartu	Cek No.Kartu PCare	PCareCekKartu	ya	ditunda	bridging	tulis ada
 L	btnPCarePendaftaran	Data Pendaftaran PCare	PCareDataPendaftaran	ya	ditunda	bridging	tulis sebagian
 L	btnCekPCareRujukan	Cek Rujukan PCare	PCareCekRujukan	tidak	ditunda	bridging	baca ada
-L	btnPCareBeriObat	Pemberian Obat PCare	PCareDataPemberianObat	ya	ditunda	bridging	tulis sebagian
+L	btnPCareBeriObat	Pemberian Obat PCare	PCareDataPemberianObat	ya	ditunda	bridging	tulis ada
 L	btnPCareBeriTindakan	Pemberian Tindakan PCare	PCareDataPemberianTindakan	ya	ditunda	bridging	tulis sebagian
 L	btnCekSisruteFaskes	Referensi Faskes Sisrute	SisruteCekReferensiFaskes	tidak	ditunda	bridging	baca ada
 L	btnCekSisruteAlasanRujuk	Referensi Alasan Rujuk Sisrute	SisruteCekReferensiAlasanRujuk	tidak	ditunda	bridging	baca ada
@@ -645,18 +645,18 @@ L	btnRujukanMasukSisrute	Rujukan Masuk Sisrute	SisruteRujukanMasukan	tidak	ditun
 L	btnRujukanKeluarSisrute	Rujukan Keluar Sisrute	SisruteRujukanKeluar	ya	ditunda	bridging	tulis ada
 L	btnSiranapKetersediaanKamar	Ketersediaan Kamar SIRANAP	SiranapKetersediaanKamar	ya	ditunda	bridging	tulis ada
 L	btnPasienCorona	Pasien Corona	CoronaPasien	ya	ditunda	bridging	tulis sebagian
-L	btnDiagnosaPasienCorona	Diagnosa Pasien Corona	CoronaDiagnosa	ya	ditunda	bridging	belum ada
-L	btnPerawatanPasienCorona	Perawatan Pasien Corona	INACBGPerawatanCorona	ya	ditunda	bridging	tulis sebagian
+L	btnDiagnosaPasienCorona	Diagnosa Pasien Corona	CoronaDiagnosa	ya	ditunda	bridging	hanya baca
+L	btnPerawatanPasienCorona	Perawatan Pasien Corona	INACBGPerawatanCorona	ya	ditunda	bridging	tulis ada
 L	btnReferensiPendaftaranMobileJKN	Referensi Pendaftaran Mobile JKN	MobileJKNReferensiPendaftaran	ya	ditunda	bridging	tulis ada
 L	btnBatalPendaftaranMobileJKN	Batal Pendaftaran Mobile JKN	MobileJKNPembatalanPendaftaran	ya	ditunda	bridging	tulis ada
-L	btnAkunRekeningHtHBankJateng	Host To Host Bank Jateng	AkunRekeningBankJateng	ya	ditunda	bridging	belum ada
-L	btnAkunRekeningHtHBankJabar	Host To Host Bank Jabar	AkunRekeningBankJabar	ya	ditunda	bridging	belum ada
-L	btnIntegrasiBRIApi	Integrasi BRI API	BRIApiIntegrasi	ya	ditunda	bridging	belum ada
-L	btnAkunRekeningHtHBankPapua	Host To Host Bank Papua	AkunRekeningBankPapua	ya	ditunda	bridging	belum ada
-L	btnHostToHostBankMandiri	Host To Host Bank Mandiri	AkunRekeningBankMandiri	ya	ditunda	bridging	hanya baca
-L	btnMandiriMetodePembayaran	Metode Pembayaran Bank Mandiri	MandiriMetodePembayaran	ya	ditunda	bridging	belum ada
-L	btnMandiriBankTujuanTRansfer	Bank Tujuan Transfer Bank Mandiri	MandiriBankTujuanTransfer	ya	ditunda	bridging	belum ada
-L	btnMandiriKodeTransaksiTujuanTRansfer	Kode Transaksi Tujuan Transfer Bank Mandiri	MandiriKodeTransaksiTujuanTransfer	ya	ditunda	bridging	belum ada
+L	btnAkunRekeningHtHBankJateng	Host To Host Bank Jateng	AkunRekeningBankJateng	ya	ditunda	bridging	tulis ada
+L	btnAkunRekeningHtHBankJabar	Host To Host Bank Jabar	AkunRekeningBankJabar	ya	ditunda	bridging	tulis ada
+L	btnIntegrasiBRIApi	Integrasi BRI API	BRIApiIntegrasi	ya	ditunda	bridging	tulis ada
+L	btnAkunRekeningHtHBankPapua	Host To Host Bank Papua	AkunRekeningBankPapua	ya	ditunda	bridging	tulis ada
+L	btnHostToHostBankMandiri	Host To Host Bank Mandiri	AkunRekeningBankMandiri	ya	ditunda	bridging	tulis ada
+L	btnMandiriMetodePembayaran	Metode Pembayaran Bank Mandiri	MandiriMetodePembayaran	ya	ditunda	bridging	tulis ada
+L	btnMandiriBankTujuanTRansfer	Bank Tujuan Transfer Bank Mandiri	MandiriBankTujuanTransfer	ya	ditunda	bridging	tulis ada
+L	btnMandiriKodeTransaksiTujuanTRansfer	Kode Transaksi Tujuan Transfer Bank Mandiri	MandiriKodeTransaksiTujuanTransfer	ya	ditunda	bridging	tulis ada
 L	btnReferensiDokterSatuSehat	Referensi Praktisi Satu Sehat	SatuSehatReferensiPraktisi	tidak	ditunda	bridging	baca ada
 L	btnReferensiPasienSatuSehat	Referensi Pasien Satu Sehat	SatuSehatReferensiPasien	tidak	ditunda	bridging	baca ada
 L	btnMappingOrganisasiSatuSehat	Mapping Organisasi Satu Sehat	SatuSehatMapingOrganisasi	ya	ditunda	bridging	belum ada

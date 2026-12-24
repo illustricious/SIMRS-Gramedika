@@ -543,6 +543,42 @@ public partial class MainWindow : Window
             return;
         }
 
+        if (SimrsGramedika.Data.Bridging.MapSpecs.Tiles.TryGetValue(key, out var mapping) && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.MapView(mapping));
+            return;
+        }
+
+        if (key == "btnPCarePendaftaran" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.PcarePendaftaranView());
+            return;
+        }
+
+        if (key == "btnPCareKegiatanKelompok" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.PcareKegiatanView());
+            return;
+        }
+
+        if (key == "btnInhealthSJP" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.InhealthSjpView("Data SJP Inhealth", _user.UserId));
+            return;
+        }
+
+        if (key == "btnCekEligibilitasInhealth" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.InhealthSjpView("Cek Eligibilitas Inhealth", _user.UserId));
+            return;
+        }
+
+        if (Modules.Bridging.DaftarSpecs.Tiles.TryGetValue(key, out var layarDaftar) && _user is not null)
+        {
+            await OpenPageAsync(layarDaftar(DatabaseSettings.Load()));
+            return;
+        }
+
         // [L] Bridging BPJS: layar baca saja (cek peserta, rujukan, referensi, monitoring).
         if (SimrsGramedika.Data.Bridging.BpjsSpecs.Tiles.TryGetValue(key, out var bpjs))
         {

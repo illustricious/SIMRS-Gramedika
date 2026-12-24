@@ -11,7 +11,7 @@ Gramedika, tetapi validasi, jurnal, cetak dan cabang layarnya belum tentu setara
 
 | Ukuran | Ada | Total | Persen |
 |---|---:|---:|---:|
-| Pasangan tabel dan aksi tulis (tambah/ubah/hapus) yang dilakukan jendela Java | 2156 | 2202 | 98% |
+| Pasangan tabel dan aksi tulis (tambah/ubah/hapus) yang dilakukan jendela Java | 2157 | 2202 | 98% |
 | Tabel yang ditulis jendela Java dan juga ditulis Gramedika | 973 | 980 | 99% |
 | Jendela Java yang menulis data, seluruh tulisannya ada | 711 | 743 | 96% |
 | Jendela Java yang menulis data, minimal sebagian ada | 742 | 743 | 100% |
@@ -31,7 +31,7 @@ Aksi tulis adalah pasangan tabel dan tambah/ubah/hapus. "Ada" di sini juga batas
 | DlgRawatJalan | tulis ada | 20/20 | - |
 | DlgRawatInap | tulis ada | 18/18 | - |
 | DlgKamarInap | tulis ada | 11/11 | - |
-| DlgKasirRalan | tulis sebagian | 216/236 | bayar_detail_periksa_lab_perujuk, bayar_detail_periksa_lab, bayar_operasi_dokter_anak, bayar_operasi_dokter_anestesi, bayar_operasi_dokter_pjanak, bayar_operasi_dokter_umum |
+| DlgKasirRalan | tulis sebagian | 217/236 | bayar_detail_periksa_lab_perujuk, bayar_detail_periksa_lab, bayar_operasi_dokter_anak, bayar_operasi_dokter_anestesi, bayar_operasi_dokter_pjanak, bayar_operasi_dokter_umum |
 | DlgBilingRalan | tulis sebagian | 22/27 | tagihan_bpd_jabar, tagihan_bpd_jateng, tagihan_bpd_papua, tagihan_briva, tagihan_mandiri |
 | DlgBilingRanap | tulis sebagian | 25/30 | tagihan_bpd_jabar, tagihan_bpd_jateng, tagihan_bpd_papua, tagihan_briva, tagihan_mandiri |
 | DlgPeriksaLaboratorium | tulis ada | 6/6 | - |
@@ -88,7 +88,7 @@ Jendela yang menulis data dan belum seluruhnya ada: 32. Setiap jendela dihitung 
 | rekammedis | 252 | 228 | 227 | 1 | 0 | 0 | 100% |
 | restore | 18 | 18 | 18 | 0 | 0 | 0 | 100% |
 | setting | 34 | 30 | 30 | 0 | 0 | 0 | 100% |
-| simrskhanza | 71 | 54 | 51 | 3 | 0 | 0 | 94% |
+| simrskhanza | 71 | 54 | 51 | 3 | 0 | 0 | 95% |
 | smsui | 3 | 0 | 0 | 0 | 0 | 0 | - |
 | surat | 47 | 43 | 43 | 0 | 0 | 0 | 100% |
 | toko | 34 | 24 | 24 | 0 | 0 | 0 | 100% |
@@ -159,7 +159,7 @@ membuka jendela itu, lalu jumlah pembuka. Urutan ini ukuran keterhubungan, bukan
 | KeuanganBayarPesanToko | keuangan | 0 | 2 | pembayaran_pihak_ke3_bankmandiri hapus, pembayaran_pihak_ke3_bankmandiri tambah |
 | DapurCariPemesanan | dapur | 0 | 1 | bukti_pemesanan_dapur tambah |
 | DlgCariPemesanan | inventory | 0 | 1 | bukti_pemesanan tambah |
-| DlgKasirRalan | simrskhanza | 0 | 1 | bayar_detail_periksa_lab_perujuk hapus, bayar_detail_periksa_lab hapus, bayar_operasi_dokter_anak hapus, bayar_operasi_dokter_anestesi hapus, bayar_operasi_dokter_pjanak hapus (+15) |
+| DlgKasirRalan | simrskhanza | 0 | 1 | bayar_detail_periksa_lab_perujuk hapus, bayar_detail_periksa_lab hapus, bayar_operasi_dokter_anak hapus, bayar_operasi_dokter_anestesi hapus, bayar_operasi_dokter_pjanak hapus (+14) |
 | DlgLhtPembayaranPihakKe3BankMandiri | keuangan | 0 | 1 | pembayaran_pihak_ke3_bankmandiri ubah |
 | InventarisCariPemesanan | inventaris | 0 | 1 | inventaris_bukti_pemesanan tambah |
 | IPSRSCariPemesanan | ipsrs | 0 | 1 | bukti_pemesanan_logistik tambah |

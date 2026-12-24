@@ -9,7 +9,7 @@ using SimrsGramedika.Config;
 namespace SimrsGramedika.Data.Bridging;
 
 /// <summary>Layanan BPJS dengan pasangan kredensial masing-masing di database.xml Khanza.</summary>
-public enum LayananBpjs { VClaim, MobileJkn, Aplicare, ICare }
+public enum LayananBpjs { VClaim, MobileJkn, Aplicare, ICare, Apotek, PCare, Fktp }
 
 /// <summary>Kredensial milik rumah sakit dari BPJS. Jangan ditulis ke log atau pesan galat.</summary>
 public sealed class KredensialBpjs
@@ -21,8 +21,12 @@ public sealed class KredensialBpjs
 
     public static KredensialBpjs Baca(DatabaseSettings settings, LayananBpjs layanan)
     {
-        var akhiran = layanan switch { LayananBpjs.VClaim => "APIBPJS", LayananBpjs.MobileJkn => "APIMOBILEJKN",
-            LayananBpjs.ICare => "APIICARE", _ => "APIAPLICARE" };
+        var akhiran = layanan switch
+        {
+            LayananBpjs.VClaim => "APIBPJS", LayananBpjs.MobileJkn => "APIMOBILEJKN", LayananBpjs.ICare => "APIICARE",
+            LayananBpjs.Apotek => "APIAPOTEKBPJS", LayananBpjs.PCare => "APIPCARE", LayananBpjs.Fktp => "MOBILEJKNFKTP",
+            _ => "APIAPLICARE",
+        };
         var kosong = new List<string>();
         string Nilai(string kunci)
         {
@@ -30,6 +34,7 @@ public sealed class KredensialBpjs
             if (v.Length == 0) kosong.Add(kunci);
             return v;
         }
+        // Kunci FKTP di database.xml tidak memakai awalan API.
         string url = Nilai("URL" + akhiran), id = Nilai("CONSID" + akhiran),
             rahasia = Nilai("SECRETKEY" + akhiran), user = Nilai("USERKEY" + akhiran);
         if (kosong.Count > 0)
@@ -93,18 +98,32 @@ public sealed class BpjsClient(DatabaseSettings settings, HttpClient? http = nul
         minta.Headers.TryAddWithoutValidation("X-Timestamp", waktu);
         minta.Headers.TryAddWithoutValidation("X-Signature", TandaTangan(k.ConsId, k.SecretKey, waktu));
         minta.Headers.TryAddWithoutValidation("user_key", k.UserKey);
+        // PCare dan antrean FKTP juga meminta akun aplikasi faskes (kode aplikasi 095).
+        if (layanan is LayananBpjs.PCare or LayananBpjs.Fktp)
+        {
+            var akun = layanan == LayananBpjs.PCare ? "PCARE" : "MOBILEJKNFKTP";
+            var user = settings.KhanzaProperties.GetValueOrDefault("USER" + akun, "");
+            var pass = settings.KhanzaProperties.GetValueOrDefault("PASS" + akun, "");
+            if (user.Length == 0 || pass.Length == 0) throw new InvalidOperationException($"Kredensial BPJS belum lengkap: USER{akun}, PASS{akun}.");
+            minta.Headers.TryAddWithoutValidation("X-Authorization", "Basic " + Convert.ToBase64String(Encoding.UTF8.GetBytes($"{user}:{pass}:095")));
+        }
         // GET tanpa isi, tetapi Khanza selalu menyertakan Content-Type dan sebagian gateway memeriksanya.
         minta.Content = new ByteArrayContent(kirim is null ? [] : Encoding.UTF8.GetBytes(kirim.ToJsonString(JsonApaAdanya)));
         // VClaim meminta tipe form walau isinya JSON, sama dengan yang dikirim Khanza.
         minta.Content.Headers.TryAddWithoutValidation("Content-Type",
-            kirim is not null && layanan == LayananBpjs.VClaim ? "application/x-www-form-urlencoded" : "application/json");
+            kirim is null ? "application/json" : layanan switch
+            {
+                LayananBpjs.VClaim or LayananBpjs.Apotek => "application/x-www-form-urlencoded",
+                LayananBpjs.PCare => "text/plain", _ => "application/json",
+            });
 
         using var akar = await Integrasi.KirimAsync(_http, minta, "BPJS", ct);
         var meta = akar.RootElement.Isi("metaData");
         var kode = meta.Isi("code").Teks();
         if (kode.Length == 0 && kirim is not null) throw new HasilTidakPastiException("Jawaban BPJS tidak memuat kode hasil.");
         // Referensi Mobile JKN dan Aplicare memakai kode 1 untuk sukses, layanan lain 200.
-        if (kode != "200" && !(layanan != LayananBpjs.VClaim && kode == "1"))
+        // PCare menjawab 201 untuk data yang berhasil dibuat.
+        if (kode != "200" && !(layanan != LayananBpjs.VClaim && kode == "1") && !(layanan == LayananBpjs.PCare && kirim is not null && kode == "201"))
             throw new BpjsException(kode, meta.Isi("message").Teks() is { Length: > 0 } pesan ? pesan : $"BPJS menolak permintaan (kode {kode}).");
         var isi = akar.RootElement.Isi("response");
         if (isi.ValueKind != JsonValueKind.String) return isi.ValueKind == JsonValueKind.Undefined ? default : isi.Clone();

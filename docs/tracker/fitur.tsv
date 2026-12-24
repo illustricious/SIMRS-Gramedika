@@ -15140,7 +15140,7 @@ tile|K|btnCashFlow	tile	K > Cash Flow	LegacyMenuCatalog.cs	layar tersedia	Rute l
 tile|K|btnLabaRugi	tile	K > Keuangan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuKFinanceSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnCekBPJSKartu	tile	L > Cek No.Kartu VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnCekBPJSNik	tile	L > Cek NIK VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|L|btnCekBPJSSKDP	tile	L > Cek SKDP VClaim	LegacyMenuCatalog.cs	ditunda	
+tile|L|btnCekBPJSSKDP	tile	L > Cek SKDP VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnCekBPJSRiwayatRujukanPCare	tile	L > Riwayat Rujukan PCare di VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnCekBPJSRiwayatRujukanRS	tile	L > Riwayat Rujukan RS di VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnCekBPJSTanggalRujukan	tile	L > Tanggal Rujukan di VClaim	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
@@ -15186,96 +15186,96 @@ tile|L|btnBPJSReferensiDokterHFIS	tile	L > Referensi Dokter HFIS	LegacyMenuCatal
 tile|L|btnBPJSReferensiJadwalHFIS	tile	L > Referensi Jadwal HFIS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnBPJSTaskIDMobileJKN	tile	L > Task ID Mobile JKN	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnBPJSAntreanPerTanggalMobileJKN	tile	L > Antrean Per Tanggal Mobile JKN	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|L|btnBPJSReferensiDPHOApotek	tile	L > Referensi DPHO Apotek BPJS	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnBPJSReferensiPoliApotek	tile	L > Referensi Poli Apotek BPJS	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnBPJSReferensiFaskesApotek	tile	L > Referensi Faskes Apotek BPJS	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnBPJSReferensiSpesialistikApotek	tile	L > Referensi Spesialistik Apotek BPJS	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnBPJSReferensiSettingPPKApotek	tile	L > Referensi Setting PPK Apotek BPJS	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnBPJSReferensiObatApotek	tile	L > Referensi Obat Apotek BPJS	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnBPJSMapingObatApotek	tile	L > Mapping Obat Apotek BPJS	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnBPJSKunjunganSEPApotek	tile	L > Pencarian SEP Apotek BPJS	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnBPJSMonitoringKlaimApotek	tile	L > Monitoring Klaim Apotek BPJS	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnBPJSDaftarPelayananObatApotek	tile	L > Daftar Pelayanan Obat Apotek BPJS	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnBPJSRiwayatPelayananObatApotek	tile	L > Riwayat Pelayanan Obat Apotek BPJS	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnBPJSRekapPesertaPRBObatApotek	tile	L > Rekap Peserta PRB Apotek BPJS	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnBPJSResepObatApotek	tile	L > Resep Obat Apotek BPJS	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnObatApolApotekBPJS	tile	L > Obat ApOL Apotek BPJS	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPermintaanResepIterasiApotekBPJS	tile	L > Permintaan Resep Iterasi Apotek BPJS	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnMappingProsedurSmartKlaimBPJS	tile	L > Mapping Prosedur Smart Klaim BPJS	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnMappingPenyakitSmartKlaimBPJS	tile	L > Mapping Penyakit Smart Klaim BPJS	LegacyMenuCatalog.cs	ditunda	
+tile|L|btnBPJSReferensiDPHOApotek	tile	L > Referensi DPHO Apotek BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnBPJSReferensiPoliApotek	tile	L > Referensi Poli Apotek BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnBPJSReferensiFaskesApotek	tile	L > Referensi Faskes Apotek BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnBPJSReferensiSpesialistikApotek	tile	L > Referensi Spesialistik Apotek BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnBPJSReferensiSettingPPKApotek	tile	L > Referensi Setting PPK Apotek BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnBPJSReferensiObatApotek	tile	L > Referensi Obat Apotek BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnBPJSMapingObatApotek	tile	L > Mapping Obat Apotek BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnBPJSKunjunganSEPApotek	tile	L > Pencarian SEP Apotek BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnBPJSMonitoringKlaimApotek	tile	L > Monitoring Klaim Apotek BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnBPJSDaftarPelayananObatApotek	tile	L > Daftar Pelayanan Obat Apotek BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di DaftarSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnBPJSRiwayatPelayananObatApotek	tile	L > Riwayat Pelayanan Obat Apotek BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnBPJSRekapPesertaPRBObatApotek	tile	L > Rekap Peserta PRB Apotek BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnBPJSResepObatApotek	tile	L > Resep Obat Apotek BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di DaftarSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnObatApolApotekBPJS	tile	L > Obat ApOL Apotek BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di DaftarSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPermintaanResepIterasiApotekBPJS	tile	L > Permintaan Resep Iterasi Apotek BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di DaftarSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnMappingProsedurSmartKlaimBPJS	tile	L > Mapping Prosedur Smart Klaim BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnMappingPenyakitSmartKlaimBPJS	tile	L > Mapping Penyakit Smart Klaim BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnKirimFHIRSmartKlaimBPJS	tile	L > Kirim FHIR Smart Klaim BPJS	LegacyMenuCatalog.cs	ditunda	
 tile|L|btnRiwayatPerawatanICare	tile	L > Riwayat Perawatan ICare BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
-tile|L|btnReklasifikasiRalan	tile	L > Reklasifikasi Ralan	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnReklasifikasiRanap	tile	L > Reklasifikasi Ranap	LegacyMenuCatalog.cs	ditunda	
+tile|L|btnReklasifikasiRalan	tile	L > Reklasifikasi Ralan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di DaftarSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnReklasifikasiRanap	tile	L > Reklasifikasi Ranap	LegacyMenuCatalog.cs	layar tersedia	Rute layar di DaftarSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnAplicareReferensiKamar	tile	L > Referensi Kamar Aplicare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnAplicareKetersediaanKamar	tile	L > Ketersediaan Kamar Aplicare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnInaCBGCoderNIK	tile	L > Coder NIK INACBG	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnInaCBGKlaimBaruOtomatis	tile	L > Klaim Baru Otomatis INACBG	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnInaCBGKlaimBaruManual	tile	L > Klaim Baru Manual INACBG	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnInaCBGKlaimBaruManual2	tile	L > Klaim Baru Manual INACBG 2	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
-tile|L|btnReferensiKamarInhealth	tile	L > Referensi Ruang Rawat Inhealth	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnCekInhealthPoli	tile	L > Referensi Poli Inhealth	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnMappingPoliInhealth	tile	L > Mapping Poli Inhealth	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnMappingDokterInhealth	tile	L > Mapping Dokter Inhealth	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnMappingTindakanRalanInhealth	tile	L > Tarif Ralan Inhealth	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnMappingTindakanRanapInhealth	tile	L > Tarif Ranap Inhealth	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnMappingTindakanRadiologiInhealth	tile	L > Tarif Radiologi Inhealth	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnMappingTindakanLaboratInhealth	tile	L > Tarif Laborat Inhealth	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnMappingTindakanOperasiInhealth	tile	L > Tarif Operasi Inhealth	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnCekInhealthFaskes	tile	L > Referensi Faskes Inhealth	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnCekEligibilitasInhealth	tile	L > Cek Eligibilitas Inhealth	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnInhealthSJP	tile	L > Data Bridging SJP Inhealth	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnKirimTagihanInheath	tile	L > Tagihan Inhealth	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnCekPCareDiagnosa	tile	L > Referensi Diagnosa PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnCekPCareKesadaran	tile	L > Referensi Kesadaran PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareReferensiDokter	tile	L > Referensi Dokter PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareReferensiPoli	tile	L > Referensi Poli PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareReferensiProvider	tile	L > Referensi Provider PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareReferensiStatusPulang	tile	L > Referensi Stts Pulang PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareReferensiSpesialis	tile	L > Referensi Spesialis PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareReferensiSubspesialis	tile	L > Referensi Subspesialis PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareReferensiSarana	tile	L > Referensi Sarana PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareReferensiAlergi	tile	L > Referensi Alergi PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareReferensiPrognosa	tile	L > Referensi Prognosa PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareReferensiKhusus	tile	L > Referensi Khusus PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareReferensiObat	tile	L > Referensi Obat PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareReferensiTindakan	tile	L > Referensi Tindakan PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnCekPCareTACC	tile	L > Referensi TACC PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareFaskesSubspesialis	tile	L > Faskes Subspesialis PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareFaskesAlihRawat	tile	L > Faskes Alih Rawat PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareFaskesThalasemia	tile	L > Faskes Thalasemia & Hemofili PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareMapingObat	tile	L > Mapping Obat PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareMapingTindakan	tile	L > Tarif Ralan PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareMapingTindakanRanap	tile	L > Tarif Ranap PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareMapingDokter	tile	L > Mapping Dokter PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareMapingPoli	tile	L > Mapping Poli PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareClubProlanis	tile	L > Club Prolanis PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareKegiatanKelompok	tile	L > Kegiatan Kelompok PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCarePesertaKegiatanKelompok	tile	L > Peserta Keg Kelompok PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareCekKartu	tile	L > Cek No.Kartu PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCarePendaftaran	tile	L > Data Pendaftaran PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnCekPCareRujukan	tile	L > Cek Rujukan PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareBeriObat	tile	L > Pemberian Obat PCare	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPCareBeriTindakan	tile	L > Pemberian Tindakan PCare	LegacyMenuCatalog.cs	ditunda	
+tile|L|btnReferensiKamarInhealth	tile	L > Referensi Ruang Rawat Inhealth	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnCekInhealthPoli	tile	L > Referensi Poli Inhealth	LegacyMenuCatalog.cs	layar tersedia	Rute layar di DaftarSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnMappingPoliInhealth	tile	L > Mapping Poli Inhealth	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnMappingDokterInhealth	tile	L > Mapping Dokter Inhealth	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnMappingTindakanRalanInhealth	tile	L > Tarif Ralan Inhealth	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnMappingTindakanRanapInhealth	tile	L > Tarif Ranap Inhealth	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnMappingTindakanRadiologiInhealth	tile	L > Tarif Radiologi Inhealth	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnMappingTindakanLaboratInhealth	tile	L > Tarif Laborat Inhealth	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnMappingTindakanOperasiInhealth	tile	L > Tarif Operasi Inhealth	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnCekInhealthFaskes	tile	L > Referensi Faskes Inhealth	LegacyMenuCatalog.cs	layar tersedia	Rute layar di DaftarSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnCekEligibilitasInhealth	tile	L > Cek Eligibilitas Inhealth	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnInhealthSJP	tile	L > Data Bridging SJP Inhealth	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnKirimTagihanInheath	tile	L > Tagihan Inhealth	LegacyMenuCatalog.cs	layar tersedia	Rute layar di DaftarSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnCekPCareDiagnosa	tile	L > Referensi Diagnosa PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnCekPCareKesadaran	tile	L > Referensi Kesadaran PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareReferensiDokter	tile	L > Referensi Dokter PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareReferensiPoli	tile	L > Referensi Poli PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareReferensiProvider	tile	L > Referensi Provider PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareReferensiStatusPulang	tile	L > Referensi Stts Pulang PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareReferensiSpesialis	tile	L > Referensi Spesialis PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareReferensiSubspesialis	tile	L > Referensi Subspesialis PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareReferensiSarana	tile	L > Referensi Sarana PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareReferensiAlergi	tile	L > Referensi Alergi PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareReferensiPrognosa	tile	L > Referensi Prognosa PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareReferensiKhusus	tile	L > Referensi Khusus PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareReferensiObat	tile	L > Referensi Obat PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareReferensiTindakan	tile	L > Referensi Tindakan PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnCekPCareTACC	tile	L > Referensi TACC PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di DaftarSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareFaskesSubspesialis	tile	L > Faskes Subspesialis PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareFaskesAlihRawat	tile	L > Faskes Alih Rawat PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareFaskesThalasemia	tile	L > Faskes Thalasemia & Hemofili PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareMapingObat	tile	L > Mapping Obat PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareMapingTindakan	tile	L > Tarif Ralan PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareMapingTindakanRanap	tile	L > Tarif Ranap PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareMapingDokter	tile	L > Mapping Dokter PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareMapingPoli	tile	L > Mapping Poli PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareClubProlanis	tile	L > Club Prolanis PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareKegiatanKelompok	tile	L > Kegiatan Kelompok PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCarePesertaKegiatanKelompok	tile	L > Peserta Keg Kelompok PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di DaftarSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareCekKartu	tile	L > Cek No.Kartu PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCarePendaftaran	tile	L > Data Pendaftaran PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnCekPCareRujukan	tile	L > Cek Rujukan PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareBeriObat	tile	L > Pemberian Obat PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di DaftarSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPCareBeriTindakan	tile	L > Pemberian Tindakan PCare	LegacyMenuCatalog.cs	layar tersedia	Rute layar di DaftarSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnCekSisruteFaskes	tile	L > Referensi Faskes Sisrute	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnCekSisruteAlasanRujuk	tile	L > Referensi Alasan Rujuk Sisrute	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnCekSisruteDiagnosa	tile	L > Referensi Diagnosa Sisrute	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnRujukanMasukSisrute	tile	L > Rujukan Masuk Sisrute	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnRujukanKeluarSisrute	tile	L > Rujukan Keluar Sisrute	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnSiranapKetersediaanKamar	tile	L > Ketersediaan Kamar SIRANAP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
-tile|L|btnPasienCorona	tile	L > Pasien Corona	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnDiagnosaPasienCorona	tile	L > Diagnosa Pasien Corona	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnPerawatanPasienCorona	tile	L > Perawatan Pasien Corona	LegacyMenuCatalog.cs	ditunda	
+tile|L|btnPasienCorona	tile	L > Pasien Corona	LegacyMenuCatalog.cs	layar tersedia	Rute layar di DaftarSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnDiagnosaPasienCorona	tile	L > Diagnosa Pasien Corona	LegacyMenuCatalog.cs	layar tersedia	Rute layar di DaftarSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnPerawatanPasienCorona	tile	L > Perawatan Pasien Corona	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnReferensiPendaftaranMobileJKN	tile	L > Referensi Pendaftaran Mobile JKN	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnBatalPendaftaranMobileJKN	tile	L > Batal Pendaftaran Mobile JKN	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
-tile|L|btnAkunRekeningHtHBankJateng	tile	L > Host To Host Bank Jateng	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnAkunRekeningHtHBankJabar	tile	L > Host To Host Bank Jabar	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnIntegrasiBRIApi	tile	L > Integrasi BRI API	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnAkunRekeningHtHBankPapua	tile	L > Host To Host Bank Papua	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnHostToHostBankMandiri	tile	L > Host To Host Bank Mandiri	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnMandiriMetodePembayaran	tile	L > Metode Pembayaran Bank Mandiri	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnMandiriBankTujuanTRansfer	tile	L > Bank Tujuan Transfer Bank Mandiri	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnMandiriKodeTransaksiTujuanTRansfer	tile	L > Kode Transaksi Tujuan Transfer Bank Mandiri	LegacyMenuCatalog.cs	ditunda	
+tile|L|btnAkunRekeningHtHBankJateng	tile	L > Host To Host Bank Jateng	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnAkunRekeningHtHBankJabar	tile	L > Host To Host Bank Jabar	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnIntegrasiBRIApi	tile	L > Integrasi BRI API	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnAkunRekeningHtHBankPapua	tile	L > Host To Host Bank Papua	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnHostToHostBankMandiri	tile	L > Host To Host Bank Mandiri	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnMandiriMetodePembayaran	tile	L > Metode Pembayaran Bank Mandiri	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnMandiriBankTujuanTRansfer	tile	L > Bank Tujuan Transfer Bank Mandiri	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnMandiriKodeTransaksiTujuanTRansfer	tile	L > Kode Transaksi Tujuan Transfer Bank Mandiri	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnReferensiDokterSatuSehat	tile	L > Referensi Praktisi Satu Sehat	LegacyMenuCatalog.cs	ditunda	
 tile|L|btnReferensiPasienSatuSehat	tile	L > Referensi Pasien Satu Sehat	LegacyMenuCatalog.cs	ditunda	
 tile|L|btnMappingOrganisasiSatuSehat	tile	L > Mapping Organisasi Satu Sehat	LegacyMenuCatalog.cs	ditunda	
@@ -15318,9 +15318,9 @@ tile|L|btnKirimSpecimenLabMBSatuSehat	tile	L > Kirim Specimen Lab MB Satu Sehat	
 tile|L|btnKirimObservationLabMBSatuSehat	tile	L > Kirim Observation Lab MB Satu Sehat	LegacyMenuCatalog.cs	ditunda	
 tile|L|btnKirimDiagnosticReportLabMBSatuSehat	tile	L > Kirim Diagnostic Report Lab MB Satu Sehat	LegacyMenuCatalog.cs	ditunda	
 tile|L|btnKirimCarePlanSatuSehat	tile	L > Kirim Care Plan Satu Sehat	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnReferensiPoliMobileJKNFKTP	tile	L > Referensi Poli Mobile JKN FKTP	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnReferensiDokterMobileJKNFKTP	tile	L > Referensi Dokter Mobile JKN FKTP	LegacyMenuCatalog.cs	ditunda	
-tile|L|btnRekapKeluarDutaParking	tile	L > Rekap Keluar Duta Parking	LegacyMenuCatalog.cs	ditunda	
+tile|L|btnReferensiPoliMobileJKNFKTP	tile	L > Referensi Poli Mobile JKN FKTP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnReferensiDokterMobileJKNFKTP	tile	L > Referensi Dokter Mobile JKN FKTP	LegacyMenuCatalog.cs	layar tersedia	Rute layar di BpjsSpecs.cs. Kesetaraan fungsi belum diaudit.
+tile|L|btnRekapKeluarDutaParking	tile	L > Rekap Keluar Duta Parking	LegacyMenuCatalog.cs	layar tersedia	Rute layar di DaftarSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnPerusahaan	tile	M > Instansi/Perusahaan Pasien	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnSuku	tile	M > Suku/Bangsa Pasien	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnBahasa	tile	M > Bahasa Pasien	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.

@@ -513,7 +513,7 @@ K	btnCashFlow	Cash Flow	OK	ReportView
 K	btnLabaRugi	Keuangan	OK	ReportView
 L	btnCekBPJSKartu	Cek No.Kartu VClaim	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIBPJS, CONSIDAPIBPJS, SECRETKEYAPIBPJS, USERKEYAPIBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
 L	btnCekBPJSNik	Cek NIK VClaim	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIBPJS, CONSIDAPIBPJS, SECRETKEYAPIBPJS, USERKEYAPIBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
-L	btnCekBPJSSKDP	Cek SKDP VClaim	DIALOG	Cek SKDP VClaim
+L	btnCekBPJSSKDP	Cek SKDP VClaim	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIBPJS, CONSIDAPIBPJS, SECRETKEYAPIBPJS, USERKEYAPIBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
 L	btnCekBPJSRiwayatRujukanPCare	Riwayat Rujukan PCare di VClaim	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIBPJS, CONSIDAPIBPJS, SECRETKEYAPIBPJS, USERKEYAPIBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
 L	btnCekBPJSRiwayatRujukanRS	Riwayat Rujukan RS di VClaim	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIBPJS, CONSIDAPIBPJS, SECRETKEYAPIBPJS, USERKEYAPIBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
 L	btnCekBPJSTanggalRujukan	Tanggal Rujukan di VClaim	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIBPJS, CONSIDAPIBPJS, SECRETKEYAPIBPJS, USERKEYAPIBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
@@ -559,96 +559,96 @@ L	btnBPJSReferensiDokterHFIS	Referensi Dokter HFIS	BUTUH_SETELAN	Kredensial BPJS
 L	btnBPJSReferensiJadwalHFIS	Referensi Jadwal HFIS	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIMOBILEJKN, CONSIDAPIMOBILEJKN, SECRETKEYAPIMOBILEJKN, USERKEYAPIMOBILEJKN. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
 L	btnBPJSTaskIDMobileJKN	Task ID Mobile JKN	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIMOBILEJKN, CONSIDAPIMOBILEJKN, SECRETKEYAPIMOBILEJKN, USERKEYAPIMOBILEJKN. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
 L	btnBPJSAntreanPerTanggalMobileJKN	Antrean Per Tanggal Mobile JKN	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIMOBILEJKN, CONSIDAPIMOBILEJKN, SECRETKEYAPIMOBILEJKN, USERKEYAPIMOBILEJKN. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
-L	btnBPJSReferensiDPHOApotek	Referensi DPHO Apotek BPJS	DIALOG	Referensi DPHO Apotek BPJS
-L	btnBPJSReferensiPoliApotek	Referensi Poli Apotek BPJS	DIALOG	Referensi Poli Apotek BPJS
-L	btnBPJSReferensiFaskesApotek	Referensi Faskes Apotek BPJS	DIALOG	Referensi Faskes Apotek BPJS
-L	btnBPJSReferensiSpesialistikApotek	Referensi Spesialistik Apotek BPJS	DIALOG	Referensi Spesialistik Apotek BPJS
-L	btnBPJSReferensiSettingPPKApotek	Referensi Setting PPK Apotek BPJS	DIALOG	Referensi Setting PPK Apotek BPJS
-L	btnBPJSReferensiObatApotek	Referensi Obat Apotek BPJS	DIALOG	Referensi Obat Apotek BPJS
-L	btnBPJSMapingObatApotek	Mapping Obat Apotek BPJS	DIALOG	Mapping Obat Apotek BPJS
-L	btnBPJSKunjunganSEPApotek	Pencarian SEP Apotek BPJS	DIALOG	Pencarian SEP Apotek BPJS
-L	btnBPJSMonitoringKlaimApotek	Monitoring Klaim Apotek BPJS	DIALOG	Monitoring Klaim Apotek BPJS
-L	btnBPJSDaftarPelayananObatApotek	Daftar Pelayanan Obat Apotek BPJS	DIALOG	Daftar Pelayanan Obat Apotek BPJS
-L	btnBPJSRiwayatPelayananObatApotek	Riwayat Pelayanan Obat Apotek BPJS	DIALOG	Riwayat Pelayanan Obat Apotek BPJS
-L	btnBPJSRekapPesertaPRBObatApotek	Rekap Peserta PRB Apotek BPJS	DIALOG	Rekap Peserta PRB Apotek BPJS
-L	btnBPJSResepObatApotek	Resep Obat Apotek BPJS	DIALOG	Resep Obat Apotek BPJS
-L	btnObatApolApotekBPJS	Obat ApOL Apotek BPJS	DIALOG	Obat ApOL Apotek BPJS
-L	btnPermintaanResepIterasiApotekBPJS	Permintaan Resep Iterasi Apotek BPJS	DIALOG	Permintaan Resep Iterasi Apotek BPJS
-L	btnMappingProsedurSmartKlaimBPJS	Mapping Prosedur Smart Klaim BPJS	DIALOG	Mapping Prosedur Smart Klaim BPJS
-L	btnMappingPenyakitSmartKlaimBPJS	Mapping Penyakit Smart Klaim BPJS	DIALOG	Mapping Penyakit Smart Klaim BPJS
+L	btnBPJSReferensiDPHOApotek	Referensi DPHO Apotek BPJS	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIAPOTEKBPJS, CONSIDAPIAPOTEKBPJS, SECRETKEYAPIAPOTEKBPJS, USERKEYAPIAPOTEKBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnBPJSReferensiPoliApotek	Referensi Poli Apotek BPJS	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIAPOTEKBPJS, CONSIDAPIAPOTEKBPJS, SECRETKEYAPIAPOTEKBPJS, USERKEYAPIAPOTEKBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnBPJSReferensiFaskesApotek	Referensi Faskes Apotek BPJS	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIAPOTEKBPJS, CONSIDAPIAPOTEKBPJS, SECRETKEYAPIAPOTEKBPJS, USERKEYAPIAPOTEKBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnBPJSReferensiSpesialistikApotek	Referensi Spesialistik Apotek BPJS	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIAPOTEKBPJS, CONSIDAPIAPOTEKBPJS, SECRETKEYAPIAPOTEKBPJS, USERKEYAPIAPOTEKBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnBPJSReferensiSettingPPKApotek	Referensi Setting PPK Apotek BPJS	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIAPOTEKBPJS, CONSIDAPIAPOTEKBPJS, SECRETKEYAPIAPOTEKBPJS, USERKEYAPIAPOTEKBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnBPJSReferensiObatApotek	Referensi Obat Apotek BPJS	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIAPOTEKBPJS, CONSIDAPIAPOTEKBPJS, SECRETKEYAPIAPOTEKBPJS, USERKEYAPIAPOTEKBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnBPJSMapingObatApotek	Mapping Obat Apotek BPJS	OK	MapView
+L	btnBPJSKunjunganSEPApotek	Pencarian SEP Apotek BPJS	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIAPOTEKBPJS, CONSIDAPIAPOTEKBPJS, SECRETKEYAPIAPOTEKBPJS, USERKEYAPIAPOTEKBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnBPJSMonitoringKlaimApotek	Monitoring Klaim Apotek BPJS	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIAPOTEKBPJS, CONSIDAPIAPOTEKBPJS, SECRETKEYAPIAPOTEKBPJS, USERKEYAPIAPOTEKBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnBPJSDaftarPelayananObatApotek	Daftar Pelayanan Obat Apotek BPJS	OK	DaftarView
+L	btnBPJSRiwayatPelayananObatApotek	Riwayat Pelayanan Obat Apotek BPJS	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIAPOTEKBPJS, CONSIDAPIAPOTEKBPJS, SECRETKEYAPIAPOTEKBPJS, USERKEYAPIAPOTEKBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnBPJSRekapPesertaPRBObatApotek	Rekap Peserta PRB Apotek BPJS	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIAPOTEKBPJS, CONSIDAPIAPOTEKBPJS, SECRETKEYAPIAPOTEKBPJS, USERKEYAPIAPOTEKBPJS. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnBPJSResepObatApotek	Resep Obat Apotek BPJS	BUTUH_SETELAN	Kredensial BPJS belum lengkap: KODEPPKAPOTEKBPJS. Impor database.xml Khanza lewat Pengaturan Koneksi.
+L	btnObatApolApotekBPJS	Obat ApOL Apotek BPJS	OK	DaftarView
+L	btnPermintaanResepIterasiApotekBPJS	Permintaan Resep Iterasi Apotek BPJS	OK	DaftarView
+L	btnMappingProsedurSmartKlaimBPJS	Mapping Prosedur Smart Klaim BPJS	OK	MapView
+L	btnMappingPenyakitSmartKlaimBPJS	Mapping Penyakit Smart Klaim BPJS	OK	MapView
 L	btnKirimFHIRSmartKlaimBPJS	Kirim FHIR Smart Klaim BPJS	DIALOG	Kirim FHIR Smart Klaim BPJS
 L	btnRiwayatPerawatanICare	Riwayat Perawatan ICare BPJS	OK	IcareView
-L	btnReklasifikasiRalan	Reklasifikasi Ralan	DIALOG	Reklasifikasi Ralan
-L	btnReklasifikasiRanap	Reklasifikasi Ranap	DIALOG	Reklasifikasi Ranap
+L	btnReklasifikasiRalan	Reklasifikasi Ralan	OK	DaftarView
+L	btnReklasifikasiRanap	Reklasifikasi Ranap	OK	DaftarView
 L	btnAplicareReferensiKamar	Referensi Kamar Aplicare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIAPLICARE, CONSIDAPIAPLICARE, SECRETKEYAPIAPLICARE, USERKEYAPIAPLICARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
 L	btnAplicareKetersediaanKamar	Ketersediaan Kamar Aplicare	OK	AplicareKamarView
 L	btnInaCBGCoderNIK	Coder NIK INACBG	OK	CoderNikView
 L	btnInaCBGKlaimBaruOtomatis	Klaim Baru Otomatis INACBG	OK	InacbgKlaimView
 L	btnInaCBGKlaimBaruManual	Klaim Baru Manual INACBG	OK	InacbgKlaimView
 L	btnInaCBGKlaimBaruManual2	Klaim Baru Manual INACBG 2	OK	InacbgKlaimView
-L	btnReferensiKamarInhealth	Referensi Ruang Rawat Inhealth	DIALOG	Referensi Ruang Rawat Inhealth
-L	btnCekInhealthPoli	Referensi Poli Inhealth	DIALOG	Referensi Poli Inhealth
-L	btnMappingPoliInhealth	Mapping Poli Inhealth	DIALOG	Mapping Poli Inhealth
-L	btnMappingDokterInhealth	Mapping Dokter Inhealth	DIALOG	Mapping Dokter Inhealth
-L	btnMappingTindakanRalanInhealth	Tarif Ralan Inhealth	DIALOG	Tarif Ralan Inhealth
-L	btnMappingTindakanRanapInhealth	Tarif Ranap Inhealth	DIALOG	Tarif Ranap Inhealth
-L	btnMappingTindakanRadiologiInhealth	Tarif Radiologi Inhealth	DIALOG	Tarif Radiologi Inhealth
-L	btnMappingTindakanLaboratInhealth	Tarif Laborat Inhealth	DIALOG	Tarif Laborat Inhealth
-L	btnMappingTindakanOperasiInhealth	Tarif Operasi Inhealth	DIALOG	Tarif Operasi Inhealth
-L	btnCekInhealthFaskes	Referensi Faskes Inhealth	DIALOG	Referensi Faskes Inhealth
-L	btnCekEligibilitasInhealth	Cek Eligibilitas Inhealth	DIALOG	Cek Eligibilitas Inhealth
-L	btnInhealthSJP	Data Bridging SJP Inhealth	DIALOG	Data Bridging SJP Inhealth
-L	btnKirimTagihanInheath	Tagihan Inhealth	DIALOG	Tagihan Inhealth
-L	btnCekPCareDiagnosa	Referensi Diagnosa PCare	DIALOG	Referensi Diagnosa PCare
-L	btnCekPCareKesadaran	Referensi Kesadaran PCare	DIALOG	Referensi Kesadaran PCare
-L	btnPCareReferensiDokter	Referensi Dokter PCare	DIALOG	Referensi Dokter PCare
-L	btnPCareReferensiPoli	Referensi Poli PCare	DIALOG	Referensi Poli PCare
-L	btnPCareReferensiProvider	Referensi Provider PCare	DIALOG	Referensi Provider PCare
-L	btnPCareReferensiStatusPulang	Referensi Stts Pulang PCare	DIALOG	Referensi Stts Pulang PCare
-L	btnPCareReferensiSpesialis	Referensi Spesialis PCare	DIALOG	Referensi Spesialis PCare
-L	btnPCareReferensiSubspesialis	Referensi Subspesialis PCare	DIALOG	Referensi Subspesialis PCare
-L	btnPCareReferensiSarana	Referensi Sarana PCare	DIALOG	Referensi Sarana PCare
-L	btnPCareReferensiAlergi	Referensi Alergi PCare	DIALOG	Referensi Alergi PCare
-L	btnPCareReferensiPrognosa	Referensi Prognosa PCare	DIALOG	Referensi Prognosa PCare
-L	btnPCareReferensiKhusus	Referensi Khusus PCare	DIALOG	Referensi Khusus PCare
-L	btnPCareReferensiObat	Referensi Obat PCare	DIALOG	Referensi Obat PCare
-L	btnPCareReferensiTindakan	Referensi Tindakan PCare	DIALOG	Referensi Tindakan PCare
-L	btnCekPCareTACC	Referensi TACC PCare	DIALOG	Referensi TACC PCare
-L	btnPCareFaskesSubspesialis	Faskes Subspesialis PCare	DIALOG	Faskes Subspesialis PCare
-L	btnPCareFaskesAlihRawat	Faskes Alih Rawat PCare	DIALOG	Faskes Alih Rawat PCare
-L	btnPCareFaskesThalasemia	Faskes Thalasemia & Hemofili PCare	DIALOG	Faskes Thalasemia & Hemofili PCare
-L	btnPCareMapingObat	Mapping Obat PCare	DIALOG	Mapping Obat PCare
-L	btnPCareMapingTindakan	Tarif Ralan PCare	DIALOG	Tarif Ralan PCare
-L	btnPCareMapingTindakanRanap	Tarif Ranap PCare	DIALOG	Tarif Ranap PCare
-L	btnPCareMapingDokter	Mapping Dokter PCare	DIALOG	Mapping Dokter PCare
-L	btnPCareMapingPoli	Mapping Poli PCare	DIALOG	Mapping Poli PCare
-L	btnPCareClubProlanis	Club Prolanis PCare	DIALOG	Club Prolanis PCare
-L	btnPCareKegiatanKelompok	Kegiatan Kelompok PCare	DIALOG	Kegiatan Kelompok PCare
-L	btnPCarePesertaKegiatanKelompok	Peserta Keg Kelompok PCare	DIALOG	Peserta Keg Kelompok PCare
-L	btnPCareCekKartu	Cek No.Kartu PCare	DIALOG	Cek No.Kartu PCare
-L	btnPCarePendaftaran	Data Pendaftaran PCare	DIALOG	Data Pendaftaran PCare
-L	btnCekPCareRujukan	Cek Rujukan PCare	DIALOG	Cek Rujukan PCare
-L	btnPCareBeriObat	Pemberian Obat PCare	DIALOG	Pemberian Obat PCare
-L	btnPCareBeriTindakan	Pemberian Tindakan PCare	DIALOG	Pemberian Tindakan PCare
+L	btnReferensiKamarInhealth	Referensi Ruang Rawat Inhealth	OK	MapView
+L	btnCekInhealthPoli	Referensi Poli Inhealth	OK	DaftarView
+L	btnMappingPoliInhealth	Mapping Poli Inhealth	OK	MapView
+L	btnMappingDokterInhealth	Mapping Dokter Inhealth	OK	MapView
+L	btnMappingTindakanRalanInhealth	Tarif Ralan Inhealth	OK	MapView
+L	btnMappingTindakanRanapInhealth	Tarif Ranap Inhealth	OK	MapView
+L	btnMappingTindakanRadiologiInhealth	Tarif Radiologi Inhealth	OK	MapView
+L	btnMappingTindakanLaboratInhealth	Tarif Laborat Inhealth	OK	MapView
+L	btnMappingTindakanOperasiInhealth	Tarif Operasi Inhealth	OK	MapView
+L	btnCekInhealthFaskes	Referensi Faskes Inhealth	OK	DaftarView
+L	btnCekEligibilitasInhealth	Cek Eligibilitas Inhealth	OK	InhealthSjpView
+L	btnInhealthSJP	Data Bridging SJP Inhealth	OK	InhealthSjpView
+L	btnKirimTagihanInheath	Tagihan Inhealth	OK	DaftarView
+L	btnCekPCareDiagnosa	Referensi Diagnosa PCare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIPCARE, CONSIDAPIPCARE, SECRETKEYAPIPCARE, USERKEYAPIPCARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnCekPCareKesadaran	Referensi Kesadaran PCare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIPCARE, CONSIDAPIPCARE, SECRETKEYAPIPCARE, USERKEYAPIPCARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnPCareReferensiDokter	Referensi Dokter PCare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIPCARE, CONSIDAPIPCARE, SECRETKEYAPIPCARE, USERKEYAPIPCARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnPCareReferensiPoli	Referensi Poli PCare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIPCARE, CONSIDAPIPCARE, SECRETKEYAPIPCARE, USERKEYAPIPCARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnPCareReferensiProvider	Referensi Provider PCare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIPCARE, CONSIDAPIPCARE, SECRETKEYAPIPCARE, USERKEYAPIPCARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnPCareReferensiStatusPulang	Referensi Stts Pulang PCare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIPCARE, CONSIDAPIPCARE, SECRETKEYAPIPCARE, USERKEYAPIPCARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnPCareReferensiSpesialis	Referensi Spesialis PCare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIPCARE, CONSIDAPIPCARE, SECRETKEYAPIPCARE, USERKEYAPIPCARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnPCareReferensiSubspesialis	Referensi Subspesialis PCare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIPCARE, CONSIDAPIPCARE, SECRETKEYAPIPCARE, USERKEYAPIPCARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnPCareReferensiSarana	Referensi Sarana PCare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIPCARE, CONSIDAPIPCARE, SECRETKEYAPIPCARE, USERKEYAPIPCARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnPCareReferensiAlergi	Referensi Alergi PCare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIPCARE, CONSIDAPIPCARE, SECRETKEYAPIPCARE, USERKEYAPIPCARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnPCareReferensiPrognosa	Referensi Prognosa PCare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIPCARE, CONSIDAPIPCARE, SECRETKEYAPIPCARE, USERKEYAPIPCARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnPCareReferensiKhusus	Referensi Khusus PCare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIPCARE, CONSIDAPIPCARE, SECRETKEYAPIPCARE, USERKEYAPIPCARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnPCareReferensiObat	Referensi Obat PCare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIPCARE, CONSIDAPIPCARE, SECRETKEYAPIPCARE, USERKEYAPIPCARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnPCareReferensiTindakan	Referensi Tindakan PCare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIPCARE, CONSIDAPIPCARE, SECRETKEYAPIPCARE, USERKEYAPIPCARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnCekPCareTACC	Referensi TACC PCare	OK	DaftarView
+L	btnPCareFaskesSubspesialis	Faskes Subspesialis PCare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIPCARE, CONSIDAPIPCARE, SECRETKEYAPIPCARE, USERKEYAPIPCARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnPCareFaskesAlihRawat	Faskes Alih Rawat PCare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIPCARE, CONSIDAPIPCARE, SECRETKEYAPIPCARE, USERKEYAPIPCARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnPCareFaskesThalasemia	Faskes Thalasemia & Hemofili PCare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIPCARE, CONSIDAPIPCARE, SECRETKEYAPIPCARE, USERKEYAPIPCARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnPCareMapingObat	Mapping Obat PCare	OK	MapView
+L	btnPCareMapingTindakan	Tarif Ralan PCare	OK	MapView
+L	btnPCareMapingTindakanRanap	Tarif Ranap PCare	OK	MapView
+L	btnPCareMapingDokter	Mapping Dokter PCare	OK	MapView
+L	btnPCareMapingPoli	Mapping Poli PCare	OK	MapView
+L	btnPCareClubProlanis	Club Prolanis PCare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIPCARE, CONSIDAPIPCARE, SECRETKEYAPIPCARE, USERKEYAPIPCARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnPCareKegiatanKelompok	Kegiatan Kelompok PCare	OK	PcareKegiatanView
+L	btnPCarePesertaKegiatanKelompok	Peserta Keg Kelompok PCare	OK	DaftarView
+L	btnPCareCekKartu	Cek No.Kartu PCare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIPCARE, CONSIDAPIPCARE, SECRETKEYAPIPCARE, USERKEYAPIPCARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnPCarePendaftaran	Data Pendaftaran PCare	OK	PcarePendaftaranView
+L	btnCekPCareRujukan	Cek Rujukan PCare	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLAPIPCARE, CONSIDAPIPCARE, SECRETKEYAPIPCARE, USERKEYAPIPCARE. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnPCareBeriObat	Pemberian Obat PCare	OK	DaftarView
+L	btnPCareBeriTindakan	Pemberian Tindakan PCare	OK	DaftarView
 L	btnCekSisruteFaskes	Referensi Faskes Sisrute	BUTUH_SETELAN	Kredensial Kemenkes belum lengkap: IDSISRUTE. Impor database.xml Khanza lewat Pengaturan Koneksi di layar login.
 L	btnCekSisruteAlasanRujuk	Referensi Alasan Rujuk Sisrute	BUTUH_SETELAN	Kredensial Kemenkes belum lengkap: IDSISRUTE. Impor database.xml Khanza lewat Pengaturan Koneksi di layar login.
 L	btnCekSisruteDiagnosa	Referensi Diagnosa Sisrute	BUTUH_SETELAN	Kredensial Kemenkes belum lengkap: IDSISRUTE. Impor database.xml Khanza lewat Pengaturan Koneksi di layar login.
 L	btnRujukanMasukSisrute	Rujukan Masuk Sisrute	BUTUH_SETELAN	Kredensial Kemenkes belum lengkap: IDSISRUTE. Impor database.xml Khanza lewat Pengaturan Koneksi di layar login.
 L	btnRujukanKeluarSisrute	Rujukan Keluar Sisrute	OK	SisruteKeluarView
 L	btnSiranapKetersediaanKamar	Ketersediaan Kamar SIRANAP	OK	SiranapView
-L	btnPasienCorona	Pasien Corona	DIALOG	Pasien Corona
-L	btnDiagnosaPasienCorona	Diagnosa Pasien Corona	DIALOG	Diagnosa Pasien Corona
-L	btnPerawatanPasienCorona	Perawatan Pasien Corona	DIALOG	Perawatan Pasien Corona
+L	btnPasienCorona	Pasien Corona	OK	DaftarView
+L	btnDiagnosaPasienCorona	Diagnosa Pasien Corona	OK	DaftarView
+L	btnPerawatanPasienCorona	Perawatan Pasien Corona	OK	MapView
 L	btnReferensiPendaftaranMobileJKN	Referensi Pendaftaran Mobile JKN	OK	MobileJknView
 L	btnBatalPendaftaranMobileJKN	Batal Pendaftaran Mobile JKN	OK	MobileJknView
-L	btnAkunRekeningHtHBankJateng	Host To Host Bank Jateng	DIALOG	Host To Host Bank Jateng
-L	btnAkunRekeningHtHBankJabar	Host To Host Bank Jabar	DIALOG	Host To Host Bank Jabar
-L	btnIntegrasiBRIApi	Integrasi BRI API	DIALOG	Integrasi BRI API
-L	btnAkunRekeningHtHBankPapua	Host To Host Bank Papua	DIALOG	Host To Host Bank Papua
-L	btnHostToHostBankMandiri	Host To Host Bank Mandiri	DIALOG	Host To Host Bank Mandiri
-L	btnMandiriMetodePembayaran	Metode Pembayaran Bank Mandiri	DIALOG	Metode Pembayaran Bank Mandiri
-L	btnMandiriBankTujuanTRansfer	Bank Tujuan Transfer Bank Mandiri	DIALOG	Bank Tujuan Transfer Bank Mandiri
-L	btnMandiriKodeTransaksiTujuanTRansfer	Kode Transaksi Tujuan Transfer Bank Mandiri	DIALOG	Kode Transaksi Tujuan Transfer Bank Mandiri
+L	btnAkunRekeningHtHBankJateng	Host To Host Bank Jateng	OK	MapView
+L	btnAkunRekeningHtHBankJabar	Host To Host Bank Jabar	OK	MapView
+L	btnIntegrasiBRIApi	Integrasi BRI API	OK	MapView
+L	btnAkunRekeningHtHBankPapua	Host To Host Bank Papua	OK	MapView
+L	btnHostToHostBankMandiri	Host To Host Bank Mandiri	OK	MapView
+L	btnMandiriMetodePembayaran	Metode Pembayaran Bank Mandiri	OK	MapView
+L	btnMandiriBankTujuanTRansfer	Bank Tujuan Transfer Bank Mandiri	OK	MapView
+L	btnMandiriKodeTransaksiTujuanTRansfer	Kode Transaksi Tujuan Transfer Bank Mandiri	OK	MapView
 L	btnReferensiDokterSatuSehat	Referensi Praktisi Satu Sehat	DIALOG	Referensi Praktisi Satu Sehat
 L	btnReferensiPasienSatuSehat	Referensi Pasien Satu Sehat	DIALOG	Referensi Pasien Satu Sehat
 L	btnMappingOrganisasiSatuSehat	Mapping Organisasi Satu Sehat	DIALOG	Mapping Organisasi Satu Sehat
@@ -691,9 +691,9 @@ L	btnKirimSpecimenLabMBSatuSehat	Kirim Specimen Lab MB Satu Sehat	DIALOG	Kirim S
 L	btnKirimObservationLabMBSatuSehat	Kirim Observation Lab MB Satu Sehat	DIALOG	Kirim Observation Lab MB Satu Sehat
 L	btnKirimDiagnosticReportLabMBSatuSehat	Kirim Diagnostic Report Lab MB Satu Sehat	DIALOG	Kirim Diagnostic Report Lab MB Satu Sehat
 L	btnKirimCarePlanSatuSehat	Kirim Care Plan Satu Sehat	DIALOG	Kirim Care Plan Satu Sehat
-L	btnReferensiPoliMobileJKNFKTP	Referensi Poli Mobile JKN FKTP	DIALOG	Referensi Poli Mobile JKN FKTP
-L	btnReferensiDokterMobileJKNFKTP	Referensi Dokter Mobile JKN FKTP	DIALOG	Referensi Dokter Mobile JKN FKTP
-L	btnRekapKeluarDutaParking	Rekap Keluar Duta Parking	DIALOG	Rekap Keluar Duta Parking
+L	btnReferensiPoliMobileJKNFKTP	Referensi Poli Mobile JKN FKTP	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLMOBILEJKNFKTP, CONSIDMOBILEJKNFKTP, SECRETKEYMOBILEJKNFKTP, USERKEYMOBILEJKNFKTP. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnReferensiDokterMobileJKNFKTP	Referensi Dokter Mobile JKN FKTP	BUTUH_SETELAN	Kredensial BPJS belum lengkap: URLMOBILEJKNFKTP, CONSIDMOBILEJKNFKTP, SECRETKEYMOBILEJKNFKTP, USERKEYMOBILEJKNFKTP. Impor database.xml Khanza rumah sakit lewat Pengaturan Koneksi di layar login.
+L	btnRekapKeluarDutaParking	Rekap Keluar Duta Parking	BUTUH_SETELAN	Setelan database Duta Parking belum lengkap. Impor database.xml Khanza lewat Pengaturan Koneksi.
 M	btnPerusahaan	Instansi/Perusahaan Pasien	OK	MasterView
 M	btnSuku	Suku/Bangsa Pasien	OK	MasterView
 M	btnBahasa	Bahasa Pasien	OK	MasterView

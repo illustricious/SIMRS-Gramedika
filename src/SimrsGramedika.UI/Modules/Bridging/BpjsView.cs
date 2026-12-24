@@ -71,6 +71,16 @@ public sealed class BpjsView : PageView
                 bulan.SelectedIndex = DateTime.Today.Month - 1;
                 _isian[i.Kunci] = () => (bulan.SelectedIndex + 1).ToString("00", CultureInfo.InvariantCulture);
                 return bulan;
+            case JenisIsian.Pilihan:
+                var pilihan = i.Pilihan.Select(p => p.Split('=', 2)).ToArray();
+                var daftar = Ui.Choice(pilihan.Select(p => p[1]));
+                daftar.SelectedIndex = 0;
+                _isian[i.Kunci] = () => pilihan[Math.Max(0, daftar.SelectedIndex)][0];
+                return daftar;
+            case JenisIsian.TanggalPcare:
+                var hari = new CalendarDatePicker { SelectedDate = DateTime.Today };
+                _isian[i.Kunci] = () => hari.SelectedDate?.ToString("dd-MM-yyyy", CultureInfo.InvariantCulture) ?? "";
+                return hari;
             case JenisIsian.Tahun:
                 var tahun = new NumericUpDown { Minimum = 2000, Maximum = 2100, Value = DateTime.Today.Year, Width = 110, FormatString = "0" };
                 _isian[i.Kunci] = () => ((int)(tahun.Value ?? DateTime.Today.Year)).ToString(CultureInfo.InvariantCulture);

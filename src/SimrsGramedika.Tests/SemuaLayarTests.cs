@@ -112,7 +112,7 @@ public class SemuaLayarTests
     /// <summary>Pesan yang wajar pada database kosong: pengaturan atau tabel tambahan belum disiapkan.</summary>
     private static readonly string[] ButuhSetelan =
     [
-        "set_urut_no_rkm_medis", "Kredensial BPJS belum lengkap", "Kredensial Kemenkes belum lengkap", "Pengaturan Jual Bebas belum lengkap",
+        "set_urut_no_rkm_medis", "Kredensial BPJS belum lengkap", "Setelan database Duta Parking belum lengkap", "Kredensial Kemenkes belum lengkap", "Pengaturan Jual Bebas belum lengkap",
         "zis_keterangan_kepemilikan_rumah_penerima_dankes", // docs/audit/menu_t_kepemilikan_rumah.sql
     ];
 

@@ -1,4 +1,4 @@
-# Uji otomatis semua layar (23 Desember 2026)
+# Uji otomatis semua layar (24 Desember 2026)
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\klik-headless.ps1 -SemuaLayar
@@ -9,9 +9,9 @@ dan membuka tiap tab, lalu mencatat pengecualian dan pesan merah. Kira-kira 12 m
 
 | Hasil | Tile |
 |---|---:|
-| Terbuka tanpa error | 1.047 |
-| Butuh pengaturan atau tabel tambahan di database uji (44 di antaranya kredensial BPJS atau Kemenkes) | 48 |
-| Menu L yang belum dibuat (status DIALOG di rincian) | 121 |
+| Terbuka tanpa error | 1.090 |
+| Butuh pengaturan atau tabel tambahan di database uji (sebagian besar kredensial bridging) | 83 |
+| Menu L yang belum dibuat (status DIALOG di rincian) | 43 |
 | **Jumlah** | **1.216** |
 
 ## Temuan yang diperbaiki
@@ -23,7 +23,7 @@ dan membuka tiap tab, lalu mencatat pengecualian dan pesan merah. Kira-kira 12 m
 - Penjualan farmasi: pengaturan Jual Bebas.
 - Pasien dan Kelahiran Bayi: `set_urut_no_rkm_medis`.
 - Kepemilikan Rumah Dankes: `docs/audit/menu_t_kepemilikan_rumah.sql`.
-- 40 layar BPJS: kredensial BPJS, sengaja kosong saat uji.
+- Layar BPJS, Kemenkes, dan Duta Parking: kredensial atau setelan database, sengaja kosong saat uji.
 
 Empat layar pertama belum diuji lebih jauh daripada pesan tersebut.
 

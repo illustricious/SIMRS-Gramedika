@@ -5,9 +5,10 @@ using SimrsGramedika.Data.Sql;
 
 namespace SimrsGramedika.Data.Bridging;
 
-public enum JenisIsian { Teks, Tanggal, Bulan, Tahun }
+public enum JenisIsian { Teks, Tanggal, Bulan, Tahun, Pilihan, TanggalPcare }
 
-public sealed record IsianBpjs(string Kunci, string Label, JenisIsian Jenis = JenisIsian.Teks);
+/// <param name="Pilihan">Untuk jenis Pilihan: "nilai=teks yang tampil".</param>
+public sealed record IsianBpjs(string Kunci, string Label, JenisIsian Jenis = JenisIsian.Teks, params string[] Pilihan);
 
 /// <param name="Sumber">Jalur JSON per baris; beberapa jalur dipisah "|" digabung dengan spasi. "#" berarti penanda alamat.</param>
 public sealed record KolomBpjs(string Sumber, string Judul, Func<string, string>? Ubah = null);

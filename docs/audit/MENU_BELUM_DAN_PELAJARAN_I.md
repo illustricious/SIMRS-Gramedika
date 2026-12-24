@@ -12,7 +12,7 @@ README proyek mencatat 407 dari 1.224 tile membuka layar; angka dihitung per kem
 |---|---|---:|---|
 | I | Tagihan rawat inap dan rawat jalan | 60 | 1 tersedia, 59 belum; Deposit Pasien memakai layar Menu A |
 | K | Tarif, keuangan dan akuntansi | 87 | Bagian dari 4 tile tersedia bersama Menu I, M, S; rincian perlu audit |
-| L | Bridging dan pihak ketiga | 183 | 36 layar baca BPJS, SEP, surat kontrol, SPRI, rujukan keluar dan khusus, PRB, mapping, dan monitoring klaim, dan Mobile JKN dan kamar Aplicare tersedia, 121 belum |
+| L | Bridging dan pihak ketiga | 183 | 140 tile membuka layar (sebagian lebih sempit dari Khanza); sisa 42 SATUSEHAT (service terpisah) dan 1 Smart Klaim FHIR |
 | M | Rekam medis | 255 | Bagian dari 4 tile tersedia bersama Menu I, K, S; rincian perlu audit |
 | N | Transfusi darah | 11 | Belum tercatat membuka layar |
 | O | Analisis, dashboard dan grafik | 113 | Belum tercatat membuka layar |

@@ -1,6 +1,6 @@
 # Tile yang belum membuka layar
 
-Per 23 Desember 2026, 1.103 dari 1.224 tile katalog sudah memiliki rute layar. Daftar ini mencatat 121 kemunculan tile tanpa rute layar. Tile yang muncul pada beberapa menu dihitung di setiap menu. Cakupan layar diperiksa dari katalog dan rute di kode. Kesetaraan fungsi dan hasil query memerlukan verifikasi terpisah.
+Per 24 Desember 2026, 1.181 dari 1.224 tile katalog sudah memiliki rute layar. Daftar ini mencatat 43 kemunculan tile tanpa rute layar. Tile yang muncul pada beberapa menu dihitung di setiap menu. Cakupan layar diperiksa dari katalog dan rute di kode. Kesetaraan fungsi dan hasil query memerlukan verifikasi terpisah.
 
 | Menu | Area | Dengan layar | Belum |
 |---|---|---:|---:|
@@ -15,7 +15,7 @@ Per 23 Desember 2026, 1.103 dari 1.224 tile katalog sudah memiliki rute layar. D
 | I | Olah Data Tagihan Rawat Inap & Rawat Jalan | 60/60 | 0 |
 | J | Olah Data Penyakit, Laporan DKK, Laporal RL & Laporan Internal | 96/96 | 0 |
 | K | Tarif Pelayanan, Menejemen Keuangan & Akuntansi | 87/87 | 0 |
-| L | Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes & Pihak Ke 3 | 62/183 | 121 |
+| L | Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes & Pihak Ke 3 | 140/183 | 43 |
 | M | Olah Data Rekam Medis Pasien | 255/255 | 0 |
 | N | Unit Pelayanan Tranfusi Darah | 11/11 | 0 |
 | O | Analisa, Dashboard & Info Grafik | 113/113 | 0 |
@@ -32,82 +32,7 @@ Semua 87 tile sudah membuka layar. Lihat `MENU_K_STATUS.md`.
 
 ## L · Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes & Pihak Ke 3
 
-- Cek SKDP VClaim (`btnCekBPJSSKDP`)
-- Referensi DPHO Apotek BPJS (`btnBPJSReferensiDPHOApotek`)
-- Referensi Poli Apotek BPJS (`btnBPJSReferensiPoliApotek`)
-- Referensi Faskes Apotek BPJS (`btnBPJSReferensiFaskesApotek`)
-- Referensi Spesialistik Apotek BPJS (`btnBPJSReferensiSpesialistikApotek`)
-- Referensi Setting PPK Apotek BPJS (`btnBPJSReferensiSettingPPKApotek`)
-- Referensi Obat Apotek BPJS (`btnBPJSReferensiObatApotek`)
-- Mapping Obat Apotek BPJS (`btnBPJSMapingObatApotek`)
-- Pencarian SEP Apotek BPJS (`btnBPJSKunjunganSEPApotek`)
-- Monitoring Klaim Apotek BPJS (`btnBPJSMonitoringKlaimApotek`)
-- Daftar Pelayanan Obat Apotek BPJS (`btnBPJSDaftarPelayananObatApotek`)
-- Riwayat Pelayanan Obat Apotek BPJS (`btnBPJSRiwayatPelayananObatApotek`)
-- Rekap Peserta PRB Apotek BPJS (`btnBPJSRekapPesertaPRBObatApotek`)
-- Resep Obat Apotek BPJS (`btnBPJSResepObatApotek`)
-- Obat ApOL Apotek BPJS (`btnObatApolApotekBPJS`)
-- Permintaan Resep Iterasi Apotek BPJS (`btnPermintaanResepIterasiApotekBPJS`)
-- Mapping Prosedur Smart Klaim BPJS (`btnMappingProsedurSmartKlaimBPJS`)
-- Mapping Penyakit Smart Klaim BPJS (`btnMappingPenyakitSmartKlaimBPJS`)
 - Kirim FHIR Smart Klaim BPJS (`btnKirimFHIRSmartKlaimBPJS`)
-- Reklasifikasi Ralan (`btnReklasifikasiRalan`)
-- Reklasifikasi Ranap (`btnReklasifikasiRanap`)
-- Referensi Ruang Rawat Inhealth (`btnReferensiKamarInhealth`)
-- Referensi Poli Inhealth (`btnCekInhealthPoli`)
-- Mapping Poli Inhealth (`btnMappingPoliInhealth`)
-- Mapping Dokter Inhealth (`btnMappingDokterInhealth`)
-- Tarif Ralan Inhealth (`btnMappingTindakanRalanInhealth`)
-- Tarif Ranap Inhealth (`btnMappingTindakanRanapInhealth`)
-- Tarif Radiologi Inhealth (`btnMappingTindakanRadiologiInhealth`)
-- Tarif Laborat Inhealth (`btnMappingTindakanLaboratInhealth`)
-- Tarif Operasi Inhealth (`btnMappingTindakanOperasiInhealth`)
-- Referensi Faskes Inhealth (`btnCekInhealthFaskes`)
-- Cek Eligibilitas Inhealth (`btnCekEligibilitasInhealth`)
-- Data Bridging SJP Inhealth (`btnInhealthSJP`)
-- Tagihan Inhealth (`btnKirimTagihanInheath`)
-- Referensi Diagnosa PCare (`btnCekPCareDiagnosa`)
-- Referensi Kesadaran PCare (`btnCekPCareKesadaran`)
-- Referensi Dokter PCare (`btnPCareReferensiDokter`)
-- Referensi Poli PCare (`btnPCareReferensiPoli`)
-- Referensi Provider PCare (`btnPCareReferensiProvider`)
-- Referensi Stts Pulang PCare (`btnPCareReferensiStatusPulang`)
-- Referensi Spesialis PCare (`btnPCareReferensiSpesialis`)
-- Referensi Subspesialis PCare (`btnPCareReferensiSubspesialis`)
-- Referensi Sarana PCare (`btnPCareReferensiSarana`)
-- Referensi Alergi PCare (`btnPCareReferensiAlergi`)
-- Referensi Prognosa PCare (`btnPCareReferensiPrognosa`)
-- Referensi Khusus PCare (`btnPCareReferensiKhusus`)
-- Referensi Obat PCare (`btnPCareReferensiObat`)
-- Referensi Tindakan PCare (`btnPCareReferensiTindakan`)
-- Referensi TACC PCare (`btnCekPCareTACC`)
-- Faskes Subspesialis PCare (`btnPCareFaskesSubspesialis`)
-- Faskes Alih Rawat PCare (`btnPCareFaskesAlihRawat`)
-- Faskes Thalasemia & Hemofili PCare (`btnPCareFaskesThalasemia`)
-- Mapping Obat PCare (`btnPCareMapingObat`)
-- Tarif Ralan PCare (`btnPCareMapingTindakan`)
-- Tarif Ranap PCare (`btnPCareMapingTindakanRanap`)
-- Mapping Dokter PCare (`btnPCareMapingDokter`)
-- Mapping Poli PCare (`btnPCareMapingPoli`)
-- Club Prolanis PCare (`btnPCareClubProlanis`)
-- Kegiatan Kelompok PCare (`btnPCareKegiatanKelompok`)
-- Peserta Keg Kelompok PCare (`btnPCarePesertaKegiatanKelompok`)
-- Cek No.Kartu PCare (`btnPCareCekKartu`)
-- Data Pendaftaran PCare (`btnPCarePendaftaran`)
-- Cek Rujukan PCare (`btnCekPCareRujukan`)
-- Pemberian Obat PCare (`btnPCareBeriObat`)
-- Pemberian Tindakan PCare (`btnPCareBeriTindakan`)
-- Pasien Corona (`btnPasienCorona`)
-- Diagnosa Pasien Corona (`btnDiagnosaPasienCorona`)
-- Perawatan Pasien Corona (`btnPerawatanPasienCorona`)
-- Host To Host Bank Jateng (`btnAkunRekeningHtHBankJateng`)
-- Host To Host Bank Jabar (`btnAkunRekeningHtHBankJabar`)
-- Integrasi BRI API (`btnIntegrasiBRIApi`)
-- Host To Host Bank Papua (`btnAkunRekeningHtHBankPapua`)
-- Host To Host Bank Mandiri (`btnHostToHostBankMandiri`)
-- Metode Pembayaran Bank Mandiri (`btnMandiriMetodePembayaran`)
-- Bank Tujuan Transfer Bank Mandiri (`btnMandiriBankTujuanTRansfer`)
-- Kode Transaksi Tujuan Transfer Bank Mandiri (`btnMandiriKodeTransaksiTujuanTRansfer`)
 - Referensi Praktisi Satu Sehat (`btnReferensiDokterSatuSehat`)
 - Referensi Pasien Satu Sehat (`btnReferensiPasienSatuSehat`)
 - Mapping Organisasi Satu Sehat (`btnMappingOrganisasiSatuSehat`)
@@ -150,9 +75,6 @@ Semua 87 tile sudah membuka layar. Lihat `MENU_K_STATUS.md`.
 - Kirim Observation Lab MB Satu Sehat (`btnKirimObservationLabMBSatuSehat`)
 - Kirim Diagnostic Report Lab MB Satu Sehat (`btnKirimDiagnosticReportLabMBSatuSehat`)
 - Kirim Care Plan Satu Sehat (`btnKirimCarePlanSatuSehat`)
-- Referensi Poli Mobile JKN FKTP (`btnReferensiPoliMobileJKNFKTP`)
-- Referensi Dokter Mobile JKN FKTP (`btnReferensiDokterMobileJKNFKTP`)
-- Rekap Keluar Duta Parking (`btnRekapKeluarDutaParking`)
 
 ## M · Olah Data Rekam Medis Pasien
 Semua 255 tile Menu M sudah memiliki rute layar.
