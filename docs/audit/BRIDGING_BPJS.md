@@ -87,7 +87,7 @@ Bila `ADDANTRIANAPIMOBILEJKN=yes` di `database.xml`, antrean onsite Mobile JKN d
 
 ## Apotek, PCare, Inhealth, mapping, dan layar lain
 
-Semua tile menu L di luar SATUSEHAT sudah membuka layar, kecuali Kirim FHIR Smart Klaim. Sebagian layarnya lebih sempit dari Khanza:
+Semua tile menu L di luar SATUSEHAT sudah membuka layar. Sebagian layarnya lebih sempit dari Khanza:
 
 - PCare: yang dikirim hanya pendaftaran (simpan dan hapus), kegiatan kelompok beserta pesertanya, dan penghapusan obat serta tindakan. Kunjungan, rujukan, dan penambahan obat atau tindakan belum dikirim. Cek Kartu hanya mengecek; di Khanza bisa langsung mendaftarkan.
 - Pendaftaran PCare yang berhasil dicatat lokal; Khanza juga menulis antrean Mobile JKN FKTP, di sini tidak.
@@ -101,9 +101,19 @@ Semua tile menu L di luar SATUSEHAT sudah membuka layar, kecuali Kirim FHIR Smar
 - Referensi TACC berasal dari daftar tetap, isinya sama dengan cache Khanza.
 - Belum satu pun dicoba ke server Apotek, PCare, atau Inhealth asli; nama isian jawaban diambil dari sumber Khanza.
 
+## Smart Klaim FHIR
+
+Kirim menyusun JSON (10 jenis resource yang bisa dicentang) untuk diperiksa, Simpan mengirimnya. Isi dan ID resource mengikuti `SmartKlaimBPJSKirimFHIR`. Perbedaan:
+
+- JSON dibangun sebagai objek, jadi tanda kutip dan baris baru di isian tidak merusak berkas.
+- Bulan SEP dikirim benar; Khanza membuang angka 0 sehingga Oktober terkirim sebagai 1.
+- Simpan minta konfirmasi, dan kirim ulang memperbarui tanggal kirim.
+- Sertifikat server diperiksa; Khanza menerima sertifikat apa pun.
+
+Resource obat, radiologi, dan laboratorium memakai mapping dan data SATUSEHAT, sama seperti Khanza. Kunci database.xml: `URLAPISMARTCLAIM`, `CONSIDAPISMARTCLAIM`, `SECRETKEYAPISMARTCLAIM`, `USERKEYAPISMARTCLAIM`. Belum dicoba ke server asli, dan isi resource obat, alat, radiologi, serta lab belum diuji dengan data (hanya query-nya yang dijalankan).
+
 ## Belum ada
 
-- Kirim FHIR Smart Klaim BPJS (`btnKirimFHIRSmartKlaimBPJS`).
 - SATUSEHAT: dikerjakan service Rust terpisah.
 
 - Tile Cek NIK, Cek No.Kartu, dan empat tile cek rujukan di Khanza juga bisa menerbitkan SEP. Di sini tile itu hanya mengecek; SEP diterbitkan dari Data Bridging SEP VClaim.

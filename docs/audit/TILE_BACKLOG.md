@@ -1,6 +1,6 @@
 # Tile yang belum membuka layar
 
-Per 24 Desember 2026, 1.181 dari 1.224 tile katalog sudah memiliki rute layar. Daftar ini mencatat 43 kemunculan tile tanpa rute layar. Tile yang muncul pada beberapa menu dihitung di setiap menu. Cakupan layar diperiksa dari katalog dan rute di kode. Kesetaraan fungsi dan hasil query memerlukan verifikasi terpisah.
+Per 24 Desember 2026, 1.182 dari 1.224 tile katalog sudah memiliki rute layar. Daftar ini mencatat 42 kemunculan tile tanpa rute layar. Tile yang muncul pada beberapa menu dihitung di setiap menu. Cakupan layar diperiksa dari katalog dan rute di kode. Kesetaraan fungsi dan hasil query memerlukan verifikasi terpisah.
 
 | Menu | Area | Dengan layar | Belum |
 |---|---|---:|---:|
@@ -15,7 +15,7 @@ Per 24 Desember 2026, 1.181 dari 1.224 tile katalog sudah memiliki rute layar. D
 | I | Olah Data Tagihan Rawat Inap & Rawat Jalan | 60/60 | 0 |
 | J | Olah Data Penyakit, Laporan DKK, Laporal RL & Laporan Internal | 96/96 | 0 |
 | K | Tarif Pelayanan, Menejemen Keuangan & Akuntansi | 87/87 | 0 |
-| L | Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes & Pihak Ke 3 | 140/183 | 43 |
+| L | Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes & Pihak Ke 3 | 141/183 | 42 |
 | M | Olah Data Rekam Medis Pasien | 255/255 | 0 |
 | N | Unit Pelayanan Tranfusi Darah | 11/11 | 0 |
 | O | Analisa, Dashboard & Info Grafik | 113/113 | 0 |
@@ -32,7 +32,6 @@ Semua 87 tile sudah membuka layar. Lihat `MENU_K_STATUS.md`.
 
 ## L · Bridging VClaim, Aplicare, PCare, INACBG, Kemenkes & Pihak Ke 3
 
-- Kirim FHIR Smart Klaim BPJS (`btnKirimFHIRSmartKlaimBPJS`)
 - Referensi Praktisi Satu Sehat (`btnReferensiDokterSatuSehat`)
 - Referensi Pasien Satu Sehat (`btnReferensiPasienSatuSehat`)
 - Mapping Organisasi Satu Sehat (`btnMappingOrganisasiSatuSehat`)

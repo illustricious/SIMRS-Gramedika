@@ -9,7 +9,7 @@ using SimrsGramedika.Config;
 namespace SimrsGramedika.Data.Bridging;
 
 /// <summary>Layanan BPJS dengan pasangan kredensial masing-masing di database.xml Khanza.</summary>
-public enum LayananBpjs { VClaim, MobileJkn, Aplicare, ICare, Apotek, PCare, Fktp }
+public enum LayananBpjs { VClaim, MobileJkn, Aplicare, ICare, Apotek, PCare, Fktp, SmartClaim }
 
 /// <summary>Kredensial milik rumah sakit dari BPJS. Jangan ditulis ke log atau pesan galat.</summary>
 public sealed class KredensialBpjs
@@ -24,7 +24,7 @@ public sealed class KredensialBpjs
         var akhiran = layanan switch
         {
             LayananBpjs.VClaim => "APIBPJS", LayananBpjs.MobileJkn => "APIMOBILEJKN", LayananBpjs.ICare => "APIICARE",
-            LayananBpjs.Apotek => "APIAPOTEKBPJS", LayananBpjs.PCare => "APIPCARE", LayananBpjs.Fktp => "MOBILEJKNFKTP",
+            LayananBpjs.Apotek => "APIAPOTEKBPJS", LayananBpjs.SmartClaim => "APISMARTCLAIM", LayananBpjs.PCare => "APIPCARE", LayananBpjs.Fktp => "MOBILEJKNFKTP",
             _ => "APIAPLICARE",
         };
         var kosong = new List<string>();

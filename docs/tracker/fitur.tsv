@@ -15203,7 +15203,7 @@ tile|L|btnObatApolApotekBPJS	tile	L > Obat ApOL Apotek BPJS	LegacyMenuCatalog.cs
 tile|L|btnPermintaanResepIterasiApotekBPJS	tile	L > Permintaan Resep Iterasi Apotek BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di DaftarSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnMappingProsedurSmartKlaimBPJS	tile	L > Mapping Prosedur Smart Klaim BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnMappingPenyakitSmartKlaimBPJS	tile	L > Mapping Penyakit Smart Klaim BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MapSpecs.cs. Kesetaraan fungsi belum diaudit.
-tile|L|btnKirimFHIRSmartKlaimBPJS	tile	L > Kirim FHIR Smart Klaim BPJS	LegacyMenuCatalog.cs	ditunda	
+tile|L|btnKirimFHIRSmartKlaimBPJS	tile	L > Kirim FHIR Smart Klaim BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnRiwayatPerawatanICare	tile	L > Riwayat Perawatan ICare BPJS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnReklasifikasiRalan	tile	L > Reklasifikasi Ralan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di DaftarSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|L|btnReklasifikasiRanap	tile	L > Reklasifikasi Ranap	LegacyMenuCatalog.cs	layar tersedia	Rute layar di DaftarSpecs.cs. Kesetaraan fungsi belum diaudit.

@@ -33,7 +33,7 @@ yang berbeda, jadi angkanya batas atas, bukan tanda siap dipakai.
 
 | Ukuran (24 Desember 2026) | Angka |
 |---|---:|
-| Menu yang punya layar | 1.181 dari 1.224 |
+| Menu yang punya layar | 1.182 dari 1.224 |
 | Pasangan tabel dan aksi tulis Java yang juga ada di sini ([peta fungsi](docs/tracker/PETA_FUNGSI.md)) | 2.157 dari 2.202 |
 | Jendela Java penulis data yang seluruh tulisannya ada | 711 dari 743 |
 | Tombol, popup, dan jendela yang sudah diaudit ([pelacak](docs/tracker/RINGKASAN.md)) | 1.673 dari 14.619 |
@@ -42,8 +42,8 @@ yang berbeda, jadi angkanya batas atas, bukan tanda siap dipakai.
 "Selesai" mensyaratkan bukti untuk seluruh alur, sehingga fitur yang sudah jalan pun sering masih tercatat "sebagian".
 Pemetaan tabel tidak memasukkan bridging, jurnal, dan riwayat stok pada dua baris tabel dan jendela di atas.
 
-Menu yang paling banyak sisanya adalah **L (bridging)**: 140 dari 183 sudah punya layar (42 sisanya SATUSEHAT). Yang sudah ada antara lain pengecekan data
-BPJS, SEP, surat kontrol dan SPRI, rujukan keluar dan khusus, PRB, mapping VClaim, monitoring klaim, antrean dan pendaftaran Mobile JKN, ketersediaan kamar Aplicare, Sisrute, SIRANAP, ICare, INA-CBG, Apotek Online, PCare, Inhealth, dan mapping bridging; sebagian layarnya lebih sempit dari Khanza
+Menu yang paling banyak sisanya adalah **L (bridging)**: 141 dari 183 sudah punya layar (42 sisanya SATUSEHAT). Yang sudah ada antara lain pengecekan data
+BPJS, SEP, surat kontrol dan SPRI, rujukan keluar dan khusus, PRB, mapping VClaim, monitoring klaim, antrean dan pendaftaran Mobile JKN, ketersediaan kamar Aplicare, Sisrute, SIRANAP, ICare, INA-CBG, Apotek Online, PCare, Inhealth, Smart Klaim FHIR, dan mapping bridging; sebagian layarnya lebih sempit dari Khanza
 ([catatan](docs/audit/BRIDGING_BPJS.md)). Semuanya **belum dicoba ke server BPJS asli**. SATUSEHAT dikirim oleh layanan terpisah milik
 pengelola proyek.
 

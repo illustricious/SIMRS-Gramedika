@@ -1,3 +1,7 @@
+using System.IO.Compression;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
 using SimrsGramedika.Data.Bridging;
 using SimrsGramedika.Data.Sql;
 using SimrsGramedika.UI.Modules.Bridging;
@@ -89,5 +93,67 @@ public partial class SepTests
         server.Jawab["DELETE /kelompok/kegiatan/EDUUJI"] = () => Terima;
         await layanan.HapusKegiatanAsync("EDUUJI");
         Assert.Equal(0, await Jumlah());
+    }
+
+    [FixtureFact]
+    public async Task Fhir_SemuaResource_DisusunDanDikirimTersandi()
+    {
+        var (db, d, _) = await KontrolAsync();
+        await using var tutup = db;
+        await db.ExecAsync("SET FOREIGN_KEY_CHECKS=0");
+        await db.ExecAsync("INSERT IGNORE INTO kelurahan(kd_kel,nm_kel) VALUES(1,'KEL')");
+        await db.ExecAsync("INSERT IGNORE INTO kecamatan(kd_kec,nm_kec) VALUES(1,'KEC')");
+        await db.ExecAsync("INSERT IGNORE INTO kabupaten(kd_kab,nm_kab) VALUES(1,'KAB')");
+        await db.ExecAsync("INSERT IGNORE INTO propinsi(kd_prop,nm_prop) VALUES(1,'PROP')");
+        await db.ExecAsync("UPDATE pasien SET kd_kel=1,kd_kec=1,kd_kab=1,kd_prop=1 WHERE no_rkm_medis=@p0", d.NoRm);
+        await db.ExecAsync("INSERT IGNORE INTO setting(nama_instansi,kode_ppk,aktifkan) VALUES('RS UJI','0001R001','Yes')");
+        await db.ExecAsync("INSERT IGNORE INTO mapping_penyakit_smart_klaim_bpjs(icd10,kode_snomed,display,system) " +
+                           "SELECT diagawal,'111','Uji \"kutip\"','http://snomed.info/sct' FROM bridging_sep WHERE no_sep=@p0", Nomor(d));
+        await db.ExecAsync("REPLACE INTO resume_pasien(no_rawat,keluhan_utama,jalannya_penyakit) VALUES(@p0,'demam\nbatuk','baik')", d.NoRawat);
+        await db.ExecAsync("REPLACE INTO resume_pasien_ranap(no_rawat,keluhan_utama,jalannya_penyakit) VALUES(@p0,'sesak','baik')", d.NoRawat);
+        await db.ExecAsync("DELETE FROM bridging_smart_klaim_bpjs WHERE no_sep=@p0", Nomor(d));
+
+        var setelan = Setelan();
+        foreach (var k in new[] { "URL", "CONSID", "SECRETKEY", "USERKEY" })
+            setelan.KhanzaProperties[k + "APISMARTCLAIM"] = setelan.KhanzaProperties[k + "APIBPJS"];
+        var server = new Bpjs { Jawab = { ["POST /eclaim/rekammedis/insert"] = () => Terima } };
+        var layanan = new FhirKlaimService(setelan, new HttpClient(server));
+        var semua = FhirKlaimService.Resource.ToHashSet();
+        var hari = DateOnly.FromDateTime(DateTime.Today);
+        async Task<Row> BarisAsync() => Assert.Single(await layanan.DaftarAsync(hari.AddYears(-2), hari.AddYears(2), "Semua", "Semua", Nomor(d)));
+
+        foreach (var (jenis, keluhan) in new[] { ("2", "demam<br>batuk"), ("1", "sesak") })
+        {
+            await db.ExecAsync("UPDATE bridging_sep SET jnspelayanan=@p0 WHERE no_sep=@p1", jenis, Nomor(d));
+            var json = await layanan.SusunAsync(await BarisAsync(), semua);
+            var akar = JsonDocument.Parse(json).RootElement;
+            var jenisnya = akar.GetProperty("entry").EnumerateArray().Select(e => e.GetProperty("resource"))
+                .Where(x => x.ValueKind == JsonValueKind.Object).Select(x => x.GetProperty("resourceType").GetString()).ToList();
+            foreach (var wajib in new[] { "Patient", "Organization", "Encounter", "Composition" }) Assert.Contains(wajib, jenisnya);
+            Assert.Contains(keluhan, json);
+        }
+
+        var baris = await BarisAsync();
+        var kirim = await layanan.SusunAsync(baris, semua);
+        var tanggal = await layanan.KirimAsync(baris, kirim);
+        var (_, isi, _) = Assert.Single(server.Permintaan);
+        var sandi = JsonDocument.Parse(isi).RootElement.GetProperty("request").GetProperty("dataMR").GetString()!;
+        var kunci = SHA256.HashData(Encoding.UTF8.GetBytes(
+            setelan.KhanzaProperties["CONSIDAPIBPJS"].Trim() + setelan.KhanzaProperties["SECRETKEYAPIBPJS"].Trim() +
+            await db.StrAsync("SELECT kode_ppk FROM setting ORDER BY (aktifkan='Yes') DESC,nama_instansi LIMIT 1")));
+        using var aes = Aes.Create();
+        aes.Key = kunci;
+        var padat = Convert.FromBase64String(Encoding.UTF8.GetString(aes.DecryptCbc(Convert.FromBase64String(sandi), kunci.AsSpan(0, 16))));
+        using var buka = new StreamReader(new GZipStream(new MemoryStream(padat), CompressionMode.Decompress));
+        Assert.Equal(kirim, await buka.ReadToEndAsync());
+        Assert.Equal(1, await db.CountAsync("SELECT COUNT(*) FROM bridging_smart_klaim_bpjs WHERE no_sep=@p0", Nomor(d)));
+        Assert.Equal(hari, tanggal);
+    }
+
+    [Fact]
+    public void Fhir_UuidSamaDenganKhanza()
+    {
+        // SHA-256("abc") diambil 16 byte pertama, seperti jadikanUUID.
+        Assert.Equal("ba7816bf-8f01-cfea-4141-40de5dae2223", FhirKlaimService.Uuid("abc"));
     }
 }

@@ -579,6 +579,12 @@ public partial class MainWindow : Window
             return;
         }
 
+        if (key == "btnKirimFHIRSmartKlaimBPJS" && _user is not null)
+        {
+            await OpenPageAsync(new Modules.Bridging.FhirKlaimView());
+            return;
+        }
+
         // [L] Bridging BPJS: layar baca saja (cek peserta, rujukan, referensi, monitoring).
         if (SimrsGramedika.Data.Bridging.BpjsSpecs.Tiles.TryGetValue(key, out var bpjs))
         {

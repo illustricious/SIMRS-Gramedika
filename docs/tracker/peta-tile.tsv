@@ -584,7 +584,7 @@ L	btnObatApolApotekBPJS	Obat ApOL Apotek BPJS	ApotekBPJSDaftarResepObat	ya	ditun
 L	btnPermintaanResepIterasiApotekBPJS	Permintaan Resep Iterasi Apotek BPJS	ApotekBPJSDaftarPermintaanResepIterasi	tidak	ditunda	bridging	baca ada
 L	btnMappingProsedurSmartKlaimBPJS	Mapping Prosedur Smart Klaim BPJS	SmartKlaimBPJSMappingProsedur	ya	ditunda	bridging	tulis ada
 L	btnMappingPenyakitSmartKlaimBPJS	Mapping Penyakit Smart Klaim BPJS	SmartKlaimBPJSMappingPenyakit	ya	ditunda	bridging	tulis ada
-L	btnKirimFHIRSmartKlaimBPJS	Kirim FHIR Smart Klaim BPJS	SmartKlaimBPJSKirimFHIR	ya	ditunda	bridging	belum ada
+L	btnKirimFHIRSmartKlaimBPJS	Kirim FHIR Smart Klaim BPJS	SmartKlaimBPJSKirimFHIR	ya	ditunda	bridging	tulis ada
 L	btnRiwayatPerawatanICare	Riwayat Perawatan ICare BPJS	ICareRiwayatPerawatan	tidak	ditunda	bridging	tanpa data
 L	btnReklasifikasiRalan	Reklasifikasi Ralan	ReklasifikasiRalan	tidak	ditunda	bridging	baca sebagian
 L	btnReklasifikasiRanap	Reklasifikasi Ranap	ReklasifikasiRanap	tidak	ditunda	bridging	baca sebagian
@@ -662,15 +662,15 @@ L	btnReferensiPasienSatuSehat	Referensi Pasien Satu Sehat	SatuSehatReferensiPasi
 L	btnMappingOrganisasiSatuSehat	Mapping Organisasi Satu Sehat	SatuSehatMapingOrganisasi	ya	ditunda	bridging	belum ada
 L	btnMappingLokasiSatuSehat	Mapping Lokasi Satu Sehat	SatuSehatMapingLokasi	ya	ditunda	bridging	belum ada
 L	btnMappingVaksinSatuSehat	Mapping Vaksin Satu Sehat	SatuSehatMapingVaksin	ya	ditunda	bridging	belum ada
-L	btnKirimEncounterSatuSehat	Kirim Encounter Satu Sehat	SatuSehatKirimEncounter	ya	ditunda	bridging	belum ada
+L	btnKirimEncounterSatuSehat	Kirim Encounter Satu Sehat	SatuSehatKirimEncounter	ya	ditunda	bridging	hanya baca
 L	btnKirimConditionSatuSehat	Kirim Condition Satu Sehat	SatuSehatKirimCondition	ya	ditunda	bridging	belum ada
 L	btnKirimObservationTTVSatuSehat	Kirim Observation-TTV Satu Sehat	SatuSehatKirimObservationTTV	ya	ditunda	bridging	belum ada
 L	btnKirimProcedureSatuSehat	Kirim Procedure Satu Sehat	SatuSehatKirimProcedure	ya	ditunda	bridging	belum ada
 L	btnKirimVaksinSatuSehat	Kirim Imunisasi Satu Sehat	SatuSehatKirimVaksin	ya	ditunda	bridging	belum ada
 L	btnKirimClinicalImpressionSatuSehat	Kirim Clinical Impression Satu Sehat	SatuSehatKirimClinicalImpression	ya	ditunda	bridging	belum ada
 L	btnKirimDietSatuSehat	Kirim Diet Satu Sehat	SatuSehatKirimDiet	ya	ditunda	bridging	belum ada
-L	btnMappingObatSatuSehat	Mapping Obat/Alkes/BHP Satu Sehat	SatuSehatMapingObatAlkes	ya	ditunda	bridging	belum ada
-L	btnKirimMedicationSatuSehat	Kirim Medication Satu Sehat	SatuSehatKirimMedication	ya	ditunda	bridging	belum ada
+L	btnMappingObatSatuSehat	Mapping Obat/Alkes/BHP Satu Sehat	SatuSehatMapingObatAlkes	ya	ditunda	bridging	hanya baca
+L	btnKirimMedicationSatuSehat	Kirim Medication Satu Sehat	SatuSehatKirimMedication	ya	ditunda	bridging	hanya baca
 L	btnKirimMedicationRequestSatuSehat	Kirim Medication Request Satu Sehat	SatuSehatKirimMedicationRequest	ya	ditunda	bridging	belum ada
 L	btnKirimMedicationDispenseSatuSehat	Kirim Medication Dispense Satu Sehat	SatuSehatKirimMedicationDispense	ya	ditunda	bridging	belum ada
 L	btnKirimMedicationStatementSatuSehat	Kirim Medication Statement Satu Sehat	SatuSehatKirimMedicationStatement	ya	ditunda	bridging	belum ada
@@ -684,15 +684,15 @@ L	btnMapingTarifTindakanOperasiKPTLSatuSehat	Mapping Tindakan Operasi KPTL Satu 
 L	btnMapingTarifKamarKPTLSatuSehat	Mapping Tarif Kamar KPTL Satu Sehat	SatuSehatMapingTarifKamarKPTL	ya	ditunda	bridging	belum ada
 L	btnBridgingCompositionRMESatuSehat	Kirim Composition Satu Sehat	SatuSehatKirimCompositionRME	ya	ditunda	bridging	tulis ada
 L	btnBridgingTTESatuSehat	Bridging TTE Satu Sehat	SatuSehatBridgingTTE	tidak	ditunda	bridging	baca ada
-L	btnMappingRadiologiSatuSehat	Mapping Tindakan Radiologi Satu Sehat	SatuSehatMapingRadiologi	ya	ditunda	bridging	belum ada
-L	btnMappingLaboratSatuSehat	Mapping Tindakan Lab PK & MB Satu Sehat	SatuSehatMapingLaborat	ya	ditunda	bridging	belum ada
-L	btnKirimServiceRequestRadiologiSatuSehat	Kirim Service Request Radiologi Satu Sehat	SatuSehatKirimServiceRequestRadiologi	ya	ditunda	bridging	belum ada
-L	btnKirimSpecimenRadiologiSatuSehat	Kirim Specimen Radiologi Satu Sehat	SatuSehatKirimSpecimenRadiologi	ya	ditunda	bridging	belum ada
-L	btnKirimObservationRadiologiSatuSehat	Kirim Observation Radiologi Satu Sehat	SatuSehatKirimObservationRadiologi	ya	ditunda	bridging	belum ada
+L	btnMappingRadiologiSatuSehat	Mapping Tindakan Radiologi Satu Sehat	SatuSehatMapingRadiologi	ya	ditunda	bridging	hanya baca
+L	btnMappingLaboratSatuSehat	Mapping Tindakan Lab PK & MB Satu Sehat	SatuSehatMapingLaborat	ya	ditunda	bridging	hanya baca
+L	btnKirimServiceRequestRadiologiSatuSehat	Kirim Service Request Radiologi Satu Sehat	SatuSehatKirimServiceRequestRadiologi	ya	ditunda	bridging	hanya baca
+L	btnKirimSpecimenRadiologiSatuSehat	Kirim Specimen Radiologi Satu Sehat	SatuSehatKirimSpecimenRadiologi	ya	ditunda	bridging	hanya baca
+L	btnKirimObservationRadiologiSatuSehat	Kirim Observation Radiologi Satu Sehat	SatuSehatKirimObservationRadiologi	ya	ditunda	bridging	hanya baca
 L	btnKirimDiagnosticReportSatuSehat	Kirim Diagnostic Report Radiologi Satu Sehat	SatuSehatKirimDiagnosticReportRadiologi	ya	ditunda	bridging	belum ada
-L	btnKirimServiceRequestLabPKSatuSehat	Kirim Service Request Lab PK Satu Sehat	SatuSehatKirimServiceRequestLabPK	ya	ditunda	bridging	belum ada
-L	btnKirimSpecimenLabPKSatuSehat	Kirim Specimen Lab PK Satu Sehat	SatuSehatKirimSpecimenLabPK	ya	ditunda	bridging	belum ada
-L	btnKirimObservationLabPKSatuSehat	Kirim Observation Lab PK Satu Sehat	SatuSehatKirimObservationLabPK	ya	ditunda	bridging	belum ada
+L	btnKirimServiceRequestLabPKSatuSehat	Kirim Service Request Lab PK Satu Sehat	SatuSehatKirimServiceRequestLabPK	ya	ditunda	bridging	hanya baca
+L	btnKirimSpecimenLabPKSatuSehat	Kirim Specimen Lab PK Satu Sehat	SatuSehatKirimSpecimenLabPK	ya	ditunda	bridging	hanya baca
+L	btnKirimObservationLabPKSatuSehat	Kirim Observation Lab PK Satu Sehat	SatuSehatKirimObservationLabPK	ya	ditunda	bridging	hanya baca
 L	btnKirimDiagnosticReportLabPKSatuSehat	Kirim Diagnostic Report Lab PK Satu Sehat	SatuSehatKirimDiagnosticReportLabPK	ya	ditunda	bridging	belum ada
 L	btnKirimServiceRequestLabMBSatuSehat	Kirim Service Request Lab MB Satu Sehat	SatuSehatKirimServiceRequestLabMB	ya	ditunda	bridging	belum ada
 L	btnKirimSpecimenLabMBSatuSehat	Kirim Specimen Lab MB Satu Sehat	SatuSehatKirimSpecimenLabMB	ya	ditunda	bridging	belum ada

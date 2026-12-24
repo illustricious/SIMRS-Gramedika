@@ -576,7 +576,7 @@ L	btnObatApolApotekBPJS	Obat ApOL Apotek BPJS	OK	DaftarView
 L	btnPermintaanResepIterasiApotekBPJS	Permintaan Resep Iterasi Apotek BPJS	OK	DaftarView
 L	btnMappingProsedurSmartKlaimBPJS	Mapping Prosedur Smart Klaim BPJS	OK	MapView
 L	btnMappingPenyakitSmartKlaimBPJS	Mapping Penyakit Smart Klaim BPJS	OK	MapView
-L	btnKirimFHIRSmartKlaimBPJS	Kirim FHIR Smart Klaim BPJS	DIALOG	Kirim FHIR Smart Klaim BPJS
+L	btnKirimFHIRSmartKlaimBPJS	Kirim FHIR Smart Klaim BPJS	OK	FhirKlaimView
 L	btnRiwayatPerawatanICare	Riwayat Perawatan ICare BPJS	OK	IcareView
 L	btnReklasifikasiRalan	Reklasifikasi Ralan	OK	DaftarView
 L	btnReklasifikasiRanap	Reklasifikasi Ranap	OK	DaftarView

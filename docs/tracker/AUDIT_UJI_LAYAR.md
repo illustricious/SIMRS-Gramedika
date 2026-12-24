@@ -9,9 +9,9 @@ dan membuka tiap tab, lalu mencatat pengecualian dan pesan merah. Kira-kira 12 m
 
 | Hasil | Tile |
 |---|---:|
-| Terbuka tanpa error | 1.090 |
+| Terbuka tanpa error | 1.091 |
 | Butuh pengaturan atau tabel tambahan di database uji (sebagian besar kredensial bridging) | 83 |
-| Menu L yang belum dibuat (status DIALOG di rincian) | 43 |
+| Menu L yang belum dibuat (status DIALOG di rincian) | 42 |
 | **Jumlah** | **1.216** |
 
 ## Temuan yang diperbaiki
