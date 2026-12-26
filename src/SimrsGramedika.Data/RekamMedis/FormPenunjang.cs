@@ -9,8 +9,8 @@ internal static class FormPenunjang
     public static readonly FormKlinis EndoskopiFaringLaring = new(
         "btnHasilEndoskopiFaringLaring", "Hasil Endoskopi Faring/Laring", "hasil_endoskopi_faring_laring", "hasil_endoskopi_faring_laring", PemilikForm.Dokter,
         [
-            new("diagnosa_klinis", "Kiriman Dari", 50, Wajib: true),
-            new("kiriman_dari", "Diagnosa Klinis", 50),
+            new("diagnosa_klinis", "Diagnosa Klinis", 50, Wajib: true),
+            new("kiriman_dari", "Kiriman Dari", 50),
             new("faring_uvula", "Uvula", 50),
             new("faring_arkus_faring", "Arkus Faring", 50),
             new("faring_dinding_posterior", "Dinding Posterior", 50),
@@ -35,8 +35,8 @@ internal static class FormPenunjang
     public static readonly FormKlinis EndoskopiHidung = new(
         "btnHasilEndoskopiHidung", "Hasil Endoskopi Hidung", "hasil_endoskopi_hidung", "hasil_endoskopi_hidung", PemilikForm.Dokter,
         [
-            new("diagnosa_klinis", "Kiriman Dari", 50, Wajib: true),
-            new("kiriman_dari", "Diagnosa Klinis", 50),
+            new("diagnosa_klinis", "Diagnosa Klinis", 50, Wajib: true),
+            new("kiriman_dari", "Kiriman Dari", 50),
             new("kondisi_hidung_kanan", "Hidung Kanan", Pilihan: ["Lapang", "Sempit", "Mukosa Edema"]),
             new("kondisi_hidung_kiri", "Hidung Kiri", Pilihan: ["Lapang", "Sempit", "Mukosa Edema"]),
             new("kavum_nasi_kanan", "Kavum Nasi Kanan", Pilihan: ["Mukosa Pucat", "Mukosa Hiperemis", "Massa", "Polip"]),
@@ -61,8 +61,8 @@ internal static class FormPenunjang
     public static readonly FormKlinis EndoskopiTelinga = new(
         "btnHasilEndoskopiTelinga", "Hasil Endoskopi Telinga", "hasil_endoskopi_telinga", "hasil_endoskopi_telinga", PemilikForm.Dokter,
         [
-            new("diagnosa_klinis", "Kiriman Dari", 50, Wajib: true),
-            new("kiriman_dari", "Diagnosa Klinis", 50),
+            new("diagnosa_klinis", "Diagnosa Klinis", 50, Wajib: true),
+            new("kiriman_dari", "Kiriman Dari", 50),
             new("bentuk_liang_telinga_kanan", "Telinga Kanan", Pilihan: ["Lapang", "Sempit", "Destruksi"]),
             new("bentuk_liang_telinga_kiri", "Telinga Kiri", Pilihan: ["Lapang", "Sempit", "Destruksi"]),
             new("kondisi_liang_telinga_kanan", "Liang Telinga Kanan", Pilihan: ["Serumen", "Sekret", "Jamur", "Kolesteatoma", "Massa/Jaringan", "Benda Asing", "Lainnya"]),
@@ -98,8 +98,8 @@ internal static class FormPenunjang
     public static readonly FormKlinis EKG = new(
         "btnHasilPemeriksaanEKG", "Hasil Pemeriksaan EKG", "hasil_pemeriksaan_ekg", "hasil_pemeriksaan_ekg", PemilikForm.Dokter,
         [
-            new("diagnosa_klinis", "Kiriman Dari", 50, Wajib: true),
-            new("kiriman_dari", "Diagnosa Klinis", 50),
+            new("diagnosa_klinis", "Diagnosa Klinis", 50, Wajib: true),
+            new("kiriman_dari", "Kiriman Dari", 50),
             new("irama", "Irama", 40, Wajib: true),
             new("laju_jantung", "Laju Jantung", 30),
             new("gelombangp", "Gelombang P", 15),
@@ -170,8 +170,8 @@ internal static class FormPenunjang
     public static readonly FormKlinis OCT = new(
         "btnHasilPemeriksaanOCT", "Hasil Pemeriksaan OCT", "hasil_pemeriksaan_oct", "hasil_pemeriksaan_oct", PemilikForm.Dokter,
         [
-            new("diagnosa_klinis", "Kiriman Dari", 50, Wajib: true),
-            new("kiriman_dari", "Diagnosa Klinis", 50),
+            new("diagnosa_klinis", "Diagnosa Klinis", 50, Wajib: true),
+            new("kiriman_dari", "Kiriman Dari", 50),
             new("hasil_pemeriksaan", "Hasil Pemeriksaan", 1000, Wajib: true),
         ])
     {
@@ -182,8 +182,8 @@ internal static class FormPenunjang
     public static readonly FormKlinis SlitLamp = new(
         "btnHasilPemeriksaanSlitLamp", "Hasil Pemeriksaan Slit Lamp", "hasil_pemeriksaan_slit_lamp", "hasil_pemeriksaan_slit_lamp", PemilikForm.Dokter,
         [
-            new("diagnosa_klinis", "Kiriman Dari", 50, Wajib: true),
-            new("kiriman_dari", "Diagnosa Klinis", 50),
+            new("diagnosa_klinis", "Diagnosa Klinis", 50, Wajib: true),
+            new("kiriman_dari", "Kiriman Dari", 50),
             new("hasil_pemeriksaan", "Hasil Pemeriksaan", 1000, Wajib: true),
         ])
     {
@@ -215,8 +215,8 @@ internal static class FormPenunjang
     public static readonly FormKlinis USG = new(
         "btnHasilPemeriksaanUSG", "Hasil USG Kandungan", "hasil_pemeriksaan_usg", "hasil_pemeriksaan_usg", PemilikForm.Dokter,
         [
-            new("diagnosa_klinis", "Kiriman Dari", 50, Wajib: true),
-            new("kiriman_dari", "Diagnosa Klinis", 50),
+            new("diagnosa_klinis", "Diagnosa Klinis", 50, Wajib: true),
+            new("kiriman_dari", "Kiriman Dari", 50),
             new("hta", "HTA", 40, Wajib: true),
             new("kantong_gestasi", "Jenis Prestasi", 6),
             new("ukuran_bokongkepala", "GS", 6),
@@ -242,8 +242,8 @@ internal static class FormPenunjang
     public static readonly FormKlinis USGAbdomen = new(
         "btnHasilUSGAbdomen", "Hasil USG Abdomen", "hasil_pemeriksaan_usg_abdomen", "hasil_pemeriksaan_usg_abdomen", PemilikForm.Dokter,
         [
-            new("diagnosa_klinis", "Kiriman Dari", 50, Wajib: true),
-            new("kiriman_dari", "Diagnosa Klinis", 50),
+            new("diagnosa_klinis", "Diagnosa Klinis", 50, Wajib: true),
+            new("kiriman_dari", "Kiriman Dari", 50),
             new("esofagus", "Esofagus", 200),
             new("colon", "Colon", 200),
             new("gaster", "Gaster", 200),
@@ -263,8 +263,8 @@ internal static class FormPenunjang
     public static readonly FormKlinis USGGynecologi = new(
         "btnHasilUSGGynecologi", "Hasil USG Gynecologi", "hasil_pemeriksaan_usg_gynecologi", "hasil_usg_gynecologi", PemilikForm.Dokter,
         [
-            new("diagnosa_klinis", "Kiriman Dari", 50, Wajib: true),
-            new("kiriman_dari", "Diagnosa Klinis", 50),
+            new("diagnosa_klinis", "Diagnosa Klinis", 50, Wajib: true),
+            new("kiriman_dari", "Kiriman Dari", 50),
             new("uterus", "Uterus", 200),
             new("parametrium", "Parametrium", 200),
             new("ovarium", "Ovarium", 200),
@@ -279,8 +279,8 @@ internal static class FormPenunjang
     public static readonly FormKlinis USGNeonatus = new(
         "btnHasilUSGNeonatus", "Hasil USG Neonatus", "hasil_pemeriksaan_usg_neonatus", "hasil_usg_neonatus", PemilikForm.Dokter,
         [
-            new("diagnosa_klinis", "Kiriman Dari", 50, Wajib: true),
-            new("kiriman_dari", "Diagnosa Klinis", 50),
+            new("diagnosa_klinis", "Diagnosa Klinis", 50, Wajib: true),
+            new("kiriman_dari", "Kiriman Dari", 50),
             new("ventrikal_sinistra", "Ventrikel Sinistra", 200, Wajib: true),
             new("ventrikal_dextra", "Ventrikel Dextra", 200, Wajib: true),
             new("kesan", "Kesan", 200),
@@ -295,8 +295,8 @@ internal static class FormPenunjang
     public static readonly FormKlinis USGUrologi = new(
         "btnHasilUSGUrologi", "Hasil USG Urologi", "hasil_pemeriksaan_usg_urologi", "hasil_usg_urologi", PemilikForm.Dokter,
         [
-            new("diagnosa_klinis", "Kiriman Dari", 50, Wajib: true),
-            new("kiriman_dari", "Diagnosa Klinis", 50),
+            new("diagnosa_klinis", "Diagnosa Klinis", 50, Wajib: true),
+            new("kiriman_dari", "Kiriman Dari", 50),
             new("ginjal_kanan", "Ginjal Kanan", 200, Wajib: true),
             new("ginjal_kiri", "Ginjal Kiri", 200, Wajib: true),
             new("vesica_urinaria", "Vesica Urinaria", 200),

@@ -279,7 +279,7 @@ public static class FormKlinisKatalog
     public static readonly IReadOnlyList<FormKlinis> Semua =
         [CatatanKeperawatanRalan, CatatanKeperawatanRanap, ObservasiIgd, SkriningGizi, RisikoJatuhDewasa, MedisRalan, .. FormKriteriaRuang.Semua,
             .. FormObservasi.Semua, .. FormEws.Semua, .. FormPenilaianAwalMedis.Semua,
-            .. FormSkrining.Semua, .. FormLainLain.Semua, .. FormPenunjang.Semua, FormKecemasan.LevelKecemasanRanapAnak,
+            .. FormSkrining.Semua, .. FormLainLain.Semua, .. FormPenunjang.Semua, .. FormUpstream.Semua, FormKecemasan.LevelKecemasanRanapAnak,
             FormMcu.PenilaianMcu, FormHemodialisa.PenilaianAwal, FormKeperawatanMata.PenilaianAwal,
             FormKeperawatanRalan.PenilaianAwal, FormKeperawatanGigi.PenilaianAwal, FormKeperawatanIgd.PenilaianAwal,
             FormKeperawatanGeriatri.PenilaianAwal,

@@ -26,6 +26,14 @@ public static partial class LegacyTilePermissions
         ["btnCekReferensiCaraKeluarBPJS"] = ["bpjs_cek_carakeluar"],
         ["btnLamaPelayananLabPA"] = ["lama_pelayanan_lab"],
         ["btnLamaPelayananLabMB"] = ["lama_pelayanan_lab"],
+        // Formulir upstream Desember 2026, hanya ada di menu klik kanan pasien.
+        ["btnHasilSpirometri"] = ["hasil_spirometri"],
+        ["btnHasilUSGKepala"] = ["hasil_usg_kepala"],
+        ["btnHasilUSGMammae"] = ["hasil_usg_mammae"],
+        ["btnHasilUSGTestis"] = ["hasil_usg_testis"],
+        ["btnProfilRingkasRawatJalan"] = ["profil_ringkas_rawat_jalan"],
+        ["btnPenilaianMoCAINA"] = ["penilaian_awal_fungsi_kognitif_moca_ina"],
+        ["btnPenilaianInvasifNonBedah"] = ["penilaian_awal_keperawatan_invasif_non_bedah"],
     };
 
     public static bool CanSeeTile(AuthenticatedUser user, string tileKey)

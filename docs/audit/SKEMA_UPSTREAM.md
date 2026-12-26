@@ -72,6 +72,15 @@ Perubahan perilaku yang sudah diikuti:
 
 Belum:
 
-- Fitur baru upstream: PCRA/ICRA, asesmen keperawatan intensif, USG kepala/mammae/testis, spirometri, MESO, medis gigi dan mulut, profil ringkas ralan, odontogram, dua surat IGD.
+- Fitur baru upstream: PCRA/ICRA, asesmen keperawatan intensif, MESO, medis gigi dan mulut beserta odontogram, dua surat IGD.
 - Batas panjang isian lain yang diperlebar (selain alergi penilaian medis) masih memakai batas lama.
 - Perubahan Java dibandingkan lewat teks SQL, bukan dibaca baris per baris; perbaikan di luar SQL bisa terlewat.
+
+## Formulir upstream yang sudah dibuat (26 Desember 2026)
+
+Spirometri, USG kepala, mammae, dan testis, profil ringkas rawat jalan, MoCA-Ina, dan keperawatan invasif non bedah (acuan `1e5a6e1`). Kolom, pilihan, dan panjang dibaca dari Java dan `sik.sql`.
+
+Belum disamakan: cetakan khusus Khanza, isian otomatis dari data pasien (misalnya alergi dan diagnosis pada profil ringkas), dan lampiran gambar USG (Orthanc). Menu muncul di klik kanan pasien dan Menu Klinis rawat jalan, bukan tile Menu Utama.
+
+Label Kiriman Dari dan Diagnosa Klinis pada 11 formulir hasil penunjang lama tadinya tertukar (mengikuti header tabel Java, bukan label isiannya). Sekarang mengikuti label isian. Catatan yang sudah disimpan lewat aplikasi ini dengan label lama mungkin terisi terbalik.
+
