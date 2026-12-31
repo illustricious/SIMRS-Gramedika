@@ -980,6 +980,7 @@ public static class LegacyMenuCatalog
             ("btnPengkajianRestrain", "Pengkajian Restrain"),
             ("btnCatatanCekGDS", "Catatan Cek GDS"),
             ("btnRekonsiliasiObat", "Rekonsiliasi Obat"),
+            ("btnLaporanMESO", "Laporan Monitoring Efek Samping Obat"),
             ("btnChecklistPemberianFibrinolitik", "Check List Pemberian Fibrinolitik"),
             ("btnSkriningManagerPelayananPasien", "Skrining Manajer Pelayanan Pasien"),
             ("btnSkriningMPPFormA", "Evaluasi Awal Manajer Pelayanan Pasien"),
@@ -1195,6 +1196,8 @@ public static class LegacyMenuCatalog
             ("btnSuratPermintaanSecondOpinion", "Surat Permintaan Second Opinion"),
             ("btnSuratPenolakanResusitasi", "Surat Penolakan Resusitasi"),
             ("btnSuratPengajuanCutiPerawatan", "Surat Pegajuan Cuti Perawatan"),
+            ("btnSuratPernyataanBersediaDirujuk", "Surat Pernyataan Bersedia Dirujuk"),
+            ("btnSuratPernyataanBersediaMenungguDiIGD", "Surat Bersedia Menunggu Di IGD/UGD"),
         ],
         [
             ("btnRuangPerpustakaan", "Ruang Perpustakaan"),

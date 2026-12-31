@@ -84,3 +84,7 @@ Belum disamakan: cetakan khusus Khanza, isian otomatis dari data pasien (misalny
 
 Label Kiriman Dari dan Diagnosa Klinis pada 11 formulir hasil penunjang lama tadinya tertukar (mengikuti header tabel Java, bukan label isiannya). Sekarang mengikuti label isian. Catatan yang sudah disimpan lewat aplikasi ini dengan label lama mungkin terisi terbalik.
 
+
+Menyusul pada hari yang sama: Surat Pernyataan Bersedia Dirujuk dan Surat Bersedia Menunggu di IGD/UGD (Menu P), dengan antrean tanda tangan. Cetaknya masih di Khanza, dan belum ada pintasan dari klik kanan IGD atau registrasi seperti di Java. Masih belum: asesmen keperawatan intensif, MESO, medis gigi beserta odontogram, dan PCRA/ICRA.
+
+31 Desember 2026: Laporan MESO (`MesoSpecs`, Menu M) sudah dibuat, dengan skor Naranjo dan rincian obat. Berbeda dari Java: obat diisi di jendela sendiri sesudah laporan disimpan, sehingga syarat minimal satu obat dicurigai tidak dipaksakan. Belum: cetakan formulir ESO dan pencarian jumlah obat (`RMCariJumlahObatMeso`).

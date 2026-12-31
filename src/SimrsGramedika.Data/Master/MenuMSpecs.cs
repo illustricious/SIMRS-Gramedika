@@ -353,6 +353,7 @@ public static class MenuMSpecs
             "SELECT kesimpulan,anjuran FROM master_kesimpulan_anjuran_mcu WHERE CONCAT_WS(' ',kesimpulan,anjuran) LIKE @p0 ORDER BY kesimpulan,anjuran",
             [("kesimpulan", "Kesimpulan"), ("anjuran", "Anjuran")])
         .HapusBilaTakDipakai(),
+        ["btnLaporanMESO"] = MesoSpecs.Laporan,
     };
 
     public static readonly IReadOnlyDictionary<string, ReportSpec> Reports = new Dictionary<string, ReportSpec>

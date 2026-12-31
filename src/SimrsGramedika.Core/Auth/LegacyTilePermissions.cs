@@ -26,6 +26,9 @@ public static partial class LegacyTilePermissions
         ["btnCekReferensiCaraKeluarBPJS"] = ["bpjs_cek_carakeluar"],
         ["btnLamaPelayananLabPA"] = ["lama_pelayanan_lab"],
         ["btnLamaPelayananLabMB"] = ["lama_pelayanan_lab"],
+        ["btnSuratPernyataanBersediaDirujuk"] = ["surat_pernyataan_bersedia_dirujuk"],
+        ["btnSuratPernyataanBersediaMenungguDiIGD"] = ["surat_kesediaan_menunggu_igd"],
+        ["btnLaporanMESO"] = ["laporan_meso"],
         // Formulir upstream Desember 2026, hanya ada di menu klik kanan pasien.
         ["btnHasilSpirometri"] = ["hasil_spirometri"],
         ["btnHasilUSGKepala"] = ["hasil_usg_kepala"],

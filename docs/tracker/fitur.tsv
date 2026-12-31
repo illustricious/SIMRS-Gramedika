@@ -15536,6 +15536,7 @@ tile|M|btnTransferPasienAntarRuang	tile	M > Transfer Pasien Antar Ruang	LegacyMe
 tile|M|btnPengkajianRestrain	tile	M > Pengkajian Restrain	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnCatatanCekGDS	tile	M > Catatan Cek GDS	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnRekonsiliasiObat	tile	M > Rekonsiliasi Obat	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
+tile|M|btnLaporanMESO	tile	M > Laporan Monitoring Efek Samping Obat	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LegacyTilePermissions.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnChecklistPemberianFibrinolitik	tile	M > Check List Pemberian Fibrinolitik	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnSkriningManagerPelayananPasien	tile	M > Skrining Manajer Pelayanan Pasien	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuMSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|M|btnSkriningMPPFormA	tile	M > Evaluasi Awal Manajer Pelayanan Pasien	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MainWindow.axaml.cs. Kesetaraan fungsi belum diaudit.
@@ -15745,6 +15746,8 @@ tile|P|btnSuratPermohonanPrivasi	tile	P > Surat Permohonan Privasi	LegacyMenuCat
 tile|P|btnSuratPermintaanSecondOpinion	tile	P > Surat Permintaan Second Opinion	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSuratPersetujuan.cs. Kesetaraan fungsi belum diaudit.
 tile|P|btnSuratPenolakanResusitasi	tile	P > Surat Penolakan Resusitasi	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSuratPersetujuan.cs. Kesetaraan fungsi belum diaudit.
 tile|P|btnSuratPengajuanCutiPerawatan	tile	P > Surat Pegajuan Cuti Perawatan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuPSuratPersetujuan.cs. Kesetaraan fungsi belum diaudit.
+tile|P|btnSuratPernyataanBersediaDirujuk	tile	P > Surat Pernyataan Bersedia Dirujuk	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LegacyTilePermissions.cs. Kesetaraan fungsi belum diaudit.
+tile|P|btnSuratPernyataanBersediaMenungguDiIGD	tile	P > Surat Bersedia Menunggu Di IGD/UGD	LegacyMenuCatalog.cs	layar tersedia	Rute layar di LegacyTilePermissions.cs. Kesetaraan fungsi belum diaudit.
 tile|Q|btnRuangPerpustakaan	tile	Q > Ruang Perpustakaan	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuQSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|Q|btnKategoriPerpustakaan	tile	Q > Kategori Koleksi	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuQSpecs.cs. Kesetaraan fungsi belum diaudit.
 tile|Q|btnJenisPerpustakaan	tile	Q > Jenis Koleksi	LegacyMenuCatalog.cs	layar tersedia	Rute layar di MenuQSpecs.cs. Kesetaraan fungsi belum diaudit.

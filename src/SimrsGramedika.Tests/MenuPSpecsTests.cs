@@ -11,7 +11,7 @@ public class MenuPSpecsTests
         var index = Array.FindIndex(LegacyMenuCatalog.Categories, name => name.StartsWith("[P]", StringComparison.Ordinal));
         Assert.True(index >= 0);
         var catalog = LegacyMenuCatalog.Tiles[index].Select(tile => tile.Key).ToArray();
-        Assert.Equal(45, catalog.Length);
+        Assert.Equal(47, catalog.Length);
         Assert.Equal(catalog.Order(), MenuPSpecs.Masters.Keys.Concat(MenuPSpecs.Reports.Keys).Order());
     }
 

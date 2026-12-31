@@ -340,6 +340,7 @@ public static class ReferensiTerkait
         ("btnSisaDietPasien", [LayananTerkait.SisaDiet]),
         ("btnPengaduan", [LayananTerkait.Balasan, LayananTerkait.HapusPengaduan]),
         ("btnMetodeRacik", [LayananTerkait.AturanPakai]),
+        ("btnLaporanMESO", [MesoSpecs.Obat]),
         ("btnMasterTemplatePemeriksaanDokter", TemplateDokterRincian.Semua),
         ("btnPCRAICRAPengkajianRisikoPraKonstruksi", PraKonstruksiSpecs.Semua),
         ("btnTelaahResep", [LayananTerkait.Iterasi]),
